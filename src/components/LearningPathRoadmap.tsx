@@ -919,7 +919,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                       <div className="text-center text-[10px] text-slate-500 dark:text-slate-400 font-medium py-0.5">
                                         Data proyek terkunci &amp; diverifikasi
                                       </div>
-                                    ) : (capTitle || isCapRevision || isCapInReview) && onOpenCapstoneModal ? (
+                                    ) : (capTitle || isCapRevision) && !isCapInReview && onOpenCapstoneModal ? (
                                       <button
                                         type="button"
                                         onClick={(e) => {
