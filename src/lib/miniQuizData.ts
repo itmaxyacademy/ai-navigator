@@ -63,7 +63,10 @@ export function getSectionCheckpointQuestion(
     }
   }
 
-  // Generative fallback based on module content for all other modules
+  const written = module.content.checkpoints?.[section];
+  if (written) return { id: `m${modId}-${section}-cp`, ...written };
+
+  // Template fallback for modules without written checkpoints
   if (section === 'overview') {
     const dev = module.content.overview.developer;
     const tag = module.content.overview.tagline;

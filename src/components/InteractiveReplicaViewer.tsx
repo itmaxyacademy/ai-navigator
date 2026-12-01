@@ -184,9 +184,9 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
       case 5:
         return 'Ketik topik pencarian untuk melihat bagaimana Perplexity AI menyajikan jawaban terstruktur dengan sitasi sumber klaim!';
       case 6:
-        return 'Uji 3 gaya respons Copilot (Creative, Balanced, Precise) untuk melihat perbedaan nada bahasa dan integrasi Office!';
+        return 'Jelajahi antarmuka Copilot dan klik tiap bagian untuk melihat fungsinya.';
       case 7:
-        return 'Simulasikan percakapan dengan model open-weights Meta AI Llama 3 untuk pembuatan teks & ide konten media sosial!';
+        return 'Jelajahi antarmuka Meta AI dan klik tiap bagian untuk melihat fungsinya.';
       case 8:
         return 'Aktifkan mode "Reasoning Chain R1" untuk melihat langkah penalaran terperinci AI sebelum memberikan jawaban akhir!';
       case 9:

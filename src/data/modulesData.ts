@@ -2,4842 +2,7193 @@ import { CourseModule } from '../types';
 
 export const MODULES_DATA: CourseModule[] = [
   {
-    id: 1,
-    slug: 'prompting-rctf',
-    title: 'Teknik Prompting RCTF',
-    subtitle: 'Kuasai Formula Role, Context, Task, & Format',
-    icon: 'Sparkles',
-    badge: 'Dasar Utama',
-    estimatedMinutes: 10,
-    content: {
-      overview: {
-        tagline: 'Landasan komunikasi paling efektif dengan Large Language Model',
-        description: 'Large Language Model (LLM) bekerja dengan memprediksi kata berikutnya berdasarkan petunjuk (prompt) yang diberikan. Teknik RCTF adalah kerangka kerja sederhana namun sangat ampuh untuk menghasilkan jawaban AI yang akurat, relevan, dan bebas dari instruksi ambigu.',
-        developer: 'Komunitas AI & Prompt Engineering Standards',
-        releaseYear: '2023 - Sekarang',
-        keyAdvantages: [
+    "id": 1,
+    "slug": "prompting-rctf",
+    "title": "Teknik Prompting RCTF",
+    "subtitle": "Kuasai Formula Role, Context, Task, & Format",
+    "icon": "Sparkles",
+    "badge": "Dasar Utama",
+    "estimatedMinutes": 10,
+    "content": {
+      "overview": {
+        "tagline": "Empat bagian prompt yang membuat jawaban AI lebih tepat sasaran",
+        "description": "Model bahasa besar (LLM) menjawab berdasarkan teks yang Anda kirim. Prompt yang samar menghasilkan jawaban yang samar. RCTF adalah kerangka sederhana dari komunitas pengguna AI: tulis Role, Context, Task, dan Format agar model tahu siapa yang berbicara, untuk siapa, apa yang dikerjakan, dan seperti apa hasil akhirnya.",
+        "developer": "Praktik komunitas (bukan produk satu vendor)",
+        "releaseYear": "Sejak chatbot LLM dipakai luas",
+        "keyAdvantages": [
           {
-            title: 'R = Role (Peran)',
-            description: 'Menentukan persona AI (misal: "Anda adalah pakar pemasaran digital senior" atau "Anda adalah guru fisika SMA").',
-            icon: 'UserCheck',
+            "title": "R = Role (Peran)",
+            "description": "Menetapkan sudut pandang dan gaya jawaban, misalnya \"Anda adalah dosen statistik yang menjelaskan ke mahasiswa semester awal\".",
+            "icon": "UserCheck"
           },
           {
-            title: 'C = Context (Konteks)',
-            description: 'Memberikan latar belakang situasi, audiens target, batasan, atau data penting agar AI memahami kondisi nyata.',
-            icon: 'FileText',
+            "title": "C = Context (Konteks)",
+            "description": "Memberi latar belakang yang tidak bisa ditebak model: siapa audiensnya, tujuan, data yang tersedia, dan batasan yang berlaku.",
+            "icon": "FileText"
           },
           {
-            title: 'T = Task (Tugas Utama)',
-            description: 'Instruksi tindakan spesifik yang harus dilakukan AI (misal: "Buat 5 ide konten Instagram Carousel").',
-            icon: 'Target',
+            "title": "T = Task (Tugas)",
+            "description": "Satu perintah dengan kata kerja jelas, misalnya \"Tulis 5 judul email penawaran\" dan bukan \"Bantu soal email\".",
+            "icon": "Target"
           },
           {
-            title: 'F = Format (Format Output)',
-            description: 'Bentuk hasil akhir yang diinginkan (misal: "Tabel 3 kolom", "Poin-poin singkat", "Email formal", atau "JSON").',
-            icon: 'Layout',
-          },
+            "title": "F = Format (Format Output)",
+            "description": "Bentuk hasil yang Anda butuhkan: tabel 3 kolom, maksimal 100 kata, daftar bernomor, atau email formal.",
+            "icon": "Layout"
+          }
         ],
-        bestFor: [
-          'Membuat instruksi AI yang presisi dan profesional',
-          'Mencegah jawaban AI yang terlalu umum atau bertele-tele',
-          'Menghemat waktu dalam merevisi hasil jawaban AI',
+        "bestFor": [
+          "Tugas harian yang sering diulang, seperti email, ringkasan, dan draf laporan",
+          "Mengurangi bolak-balik revisi karena jawaban pertama terlalu umum",
+          "Menyusun template prompt yang bisa dipakai rekan satu tim"
         ],
-        uniqueCapabilities: [
-          'Dapat diterapkan di SEMUA platform LLM (ChatGPT, Claude, Gemini, dll.)',
-          'Meningkatkan relevansi respon hingga 80% dibanding prompt acak',
-          'Mudah diingat dan dikombinasikan dengan teknik Advanced Prompting',
-        ],
+        "uniqueCapabilities": [
+          "Berlaku di ChatGPT, Claude, Gemini, dan LLM lain karena hanya mengatur isi teks prompt",
+          "Mudah dicek: jika hasil kurang pas, Anda tahu bagian mana yang perlu diperjelas",
+          "Bisa dikombinasikan dengan contoh (few-shot) dan permintaan penalaran bertahap"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'RCTF Interactive Prompt Builder',
-        badgeText: 'Simulator Framework',
-        themeColor: 'from-amber-500 to-orange-600',
-        initialPrompt: '[ROLE]: Sebagai Pakar Komunikasi\n[CONTEXT]: Untuk mahasiswa yang baru belajar AI\n[TASK]: Jelaskan apa itu LLM dalam 2 kalimat\n[FORMAT]: Poin-poin dengan analogi sederhana',
-        simulatedResponse: 'Berikut adalah penjelasan LLM untuk pemula:\n\n1. **Definisi**: Large Language Model (LLM) adalah program komputer cerdas yang telah membaca jutaan buku dan artikel untuk memahami dan menghasilkan bahasa manusia.\n2. **Analogi**: Bayangkan LLM seperti "asisten pemikir" yang sangat cepat membaca dan mengingat informasi, siap menjawab pertanyaan atau menulis teks sesuai arahan Anda.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "RCTF Interactive Prompt Builder",
+        "badgeText": "Simulator Framework",
+        "themeColor": "from-amber-500 to-orange-600",
+        "initialPrompt": "[ROLE]: Anda adalah dosen pengantar teknologi informasi.\n[CONTEXT]: Pembaca adalah mahasiswa semester 1 yang belum pernah memakai AI.\n[TASK]: Jelaskan apa itu LLM.\n[FORMAT]: Dua poin, masing-masing satu kalimat, satu poin memakai analogi sehari-hari.",
+        "simulatedResponse": "1. LLM adalah program yang dilatih dengan teks dalam jumlah sangat besar sehingga bisa menyusun kalimat yang masuk akal sebagai jawaban atas pertanyaan.\n2. Analogi: seperti fitur saran kata di keyboard ponsel, tetapi jauh lebih luas, karena ia menebak kelanjutan seluruh paragraf, bukan satu kata.",
+        "hotspots": [
           {
-            id: 'role-component',
-            x: 20,
-            y: 25,
-            title: 'Elemen R (Role)',
-            description: 'Mengarahkan cara berpikir dan sudut pandang AI berdasarkan kepakaran tertentu.',
-            iconName: 'User',
-            tag: 'Komponen 1',
+            "id": "role-component",
+            "x": 20,
+            "y": 25,
+            "title": "R: Role",
+            "description": "Menentukan sudut pandang dan gaya bahasa jawaban. Tanpa peran, model memakai gaya generik.",
+            "iconName": "User",
+            "tag": "Komponen 1"
           },
           {
-            id: 'context-component',
-            x: 50,
-            y: 25,
-            title: 'Elemen C (Context)',
-            description: 'Menyediakan batasan dan latar belakang situasi nyata agar AI tidak berspekulasi.',
-            iconName: 'Info',
-            tag: 'Komponen 2',
+            "id": "context-component",
+            "x": 50,
+            "y": 25,
+            "title": "C: Context",
+            "description": "Memuat audiens, tujuan, dan batasan. Bagian ini paling sering dilewati dan paling sering menyebabkan jawaban terlalu umum.",
+            "iconName": "Info",
+            "tag": "Komponen 2"
           },
           {
-            id: 'task-component',
-            x: 80,
-            y: 25,
-            title: 'Elemen T (Task)',
-            description: 'Kata kerja tindakan langsung yang menentukan inti dari apa yang harus dikerjakan AI.',
-            iconName: 'CheckCircle2',
-            tag: 'Komponen 3',
+            "id": "task-component",
+            "x": 80,
+            "y": 25,
+            "title": "T: Task",
+            "description": "Satu perintah dengan kata kerja jelas (tulis, bandingkan, ringkas). Dua tugas dalam satu prompt sering membuat salah satunya terabaikan.",
+            "iconName": "CheckCircle2",
+            "tag": "Komponen 3"
           },
           {
-            id: 'format-component',
-            x: 50,
-            y: 75,
-            title: 'Elemen F (Format)',
-            description: 'Menentukan visualisasi output seperti tabel, bullet points, gaya bahasa, atau skrip.',
-            iconName: 'FileSpreadsheet',
-            tag: 'Komponen 4',
-          },
+            "id": "format-component",
+            "x": 50,
+            "y": 75,
+            "title": "F: Format",
+            "description": "Menentukan bentuk dan panjang hasil, misalnya tabel, poin, atau jumlah kata, agar bisa langsung dipakai.",
+            "iconName": "FileSpreadsheet",
+            "tag": "Komponen 4"
+          }
         ],
-        specialControls: {
-          type: 'rctf-builder',
-          title: 'Interactive RCTF Builder',
-          description: 'Ubah parameter Role, Context, Task, dan Format di bawah untuk melihat bagaimana prompt RCTF dibentuk!',
-        },
+        "specialControls": {
+          "type": "rctf-builder",
+          "title": "Interactive RCTF Builder",
+          "description": "Ubah isi Role, Context, Task, dan Format di bawah, lalu lihat bagaimana prompt gabungannya terbentuk."
+        }
       },
-      promptingGuide: {
-        llmName: 'Framework RCTF',
-        summary: 'Kerangka kerja universal Role, Context, Task, dan Format untuk menghasilkan instruksi AI yang presisi tinggi dan bebas ambiguitas di semua platform LLM.',
-        bestPractices: [
-          'Tentukan Peran (Role) spesifik untuk mengunci sudut pandang kepakaran AI.',
-          'Berikan Konteks (Context) kondisi nyata beserta batasan apa yang boleh dan tidak boleh dilakukan.',
-          'Definisikan Tugas (Task) menggunakan kata kerja aksi yang jelas dan terukur.',
+      "promptingGuide": {
+        "llmName": "Framework RCTF",
+        "summary": "Susun prompt dalam empat bagian: Role, Context, Task, Format. Tambahkan contoh jika Anda butuh gaya atau struktur yang konsisten, dan revisi satu bagian per percobaan.",
+        "bestPractices": [
+          "Tulis peran yang spesifik (\"editor majalah bisnis\"), bukan peran umum (\"ahli\").",
+          "Masukkan konteks yang tidak bisa ditebak model: audiens, tujuan, batasan, dan data yang boleh dipakai.",
+          "Satu prompt satu tugas utama; pecah pekerjaan besar menjadi beberapa prompt berurutan.",
+          "Jika hasil kurang pas, ubah satu bagian saja lalu bandingkan, jangan menulis ulang semuanya."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Formulasi Prompt Bisnis & Strategi dengan RCTF',
-            featureName: 'Core Framework',
-            badge: 'Universal',
-            promptExample: `[ROLE]: Anda adalah Konsultan Pemasaran Digital Senior dengan keahlian khusus di industri B2B SaaS.\n[CONTEXT]: Perusahaan kami baru saja meluncurkan produk manajemen tugas untuk tim remote dengan target 500 pengguna pertama bulan ini. Anggaran iklan terbatas.\n[TASK]: Susun 3 strategi akuisisi pengguna organik berbiaya rendah yang paling realistis.\n[FORMAT]: Sajikan dalam tabel 4 kolom (Nama Strategi, Langkah Eksekusi, Estimasi Waktu, Indikator Keberhasilan KPI).`,
-            explanation: 'Penggunaan tag eksplisit [ROLE], [CONTEXT], [TASK], [FORMAT] membantu LLM memisahkan logika instruksi dengan sangat rapi.',
-            proTip: 'Tambahkan batasan negatif di bagian Context seperti "Jangan menyarankan iklan berbayar Google Ads".'
+            "title": "Prompt RCTF lengkap untuk strategi pemasaran",
+            "featureName": "Core Framework",
+            "badge": "Universal",
+            "promptExample": "[ROLE]: Anda adalah konsultan pemasaran digital untuk startup B2B SaaS.\n[CONTEXT]: Kami baru merilis aplikasi manajemen tugas untuk tim remote di Indonesia. Anggaran iklan nol rupiah bulan ini. Tim kami hanya dua orang.\n[TASK]: Usulkan 3 cara mendapatkan pengguna pertama tanpa iklan berbayar.\n[FORMAT]: Tabel dengan kolom Strategi, Langkah Eksekusi, Waktu Pengerjaan, dan Cara Mengukur Hasil.",
+            "explanation": "Label eksplisit memisahkan peran, situasi, perintah, dan bentuk hasil. Batasan di Context (anggaran nol, tim dua orang) mencegah saran yang tidak bisa dijalankan.",
+            "proTip": "Tulis batasan negatif di Context, misalnya \"jangan sarankan Google Ads\", agar saran yang tidak relevan tidak muncul."
           },
           {
-            title: 'Teknik Few-Shot Prompting (Memberi Contoh Output)',
-            featureName: 'Advanced RCTF',
-            badge: 'Presisi Tinggi',
-            promptExample: `[ROLE]: Pakar Copywriting Produk\n[CONTEXT]: Menulis deskripsi singkat produk e-commerce.\n[TASK]: Ubah fitur teknis menjadi benefit konsumen.\n[EXAMPLES]:\nFitur: Baterai 5000 mAh -> Benefit: Nikmati musik seharian tanpa perlu repot membawa powerbank.\nFitur: Layar AMOLED 120Hz -> Benefit: Scroll media sosial super mulus dan nyaman di mata.\n[NOW DO THIS]: Fitur: Waterproof IP68 -> Benefit: ?\n[FORMAT]: 1 kalimat menarik dan persuasif.`,
-            explanation: 'Memberikan 2-3 contoh pasangan input-output (Few-Shot) meningkatkan akurasi format AI hingga mendekati 100%.',
-            proTip: 'Gunakan Few-Shot ketika Anda menginginkan gaya penulisan atau struktur JSON yang sangat spesifik.'
+            "title": "Few-shot: memberi contoh pasangan input dan output",
+            "featureName": "RCTF + Contoh",
+            "badge": "Konsisten",
+            "promptExample": "[ROLE]: Anda penulis deskripsi produk e-commerce.\n[CONTEXT]: Pembeli adalah pengguna ponsel awam yang tidak paham istilah teknis.\n[TASK]: Ubah fitur menjadi manfaat satu kalimat.\n[CONTOH]:\nFitur: Baterai 5000 mAh -> Manfaat: Dipakai seharian tanpa perlu mencari colokan.\nFitur: Layar 120 Hz -> Manfaat: Gulir media sosial terasa lebih halus.\n[KERJAKAN]: Fitur: Tahan air IP68 -> Manfaat:\n[FORMAT]: Satu kalimat, maksimal 15 kata.",
+            "explanation": "Dua contoh menunjukkan pola yang Anda inginkan lebih jelas daripada deskripsi panjang. Model meniru panjang, nada, dan struktur contoh.",
+            "proTip": "Pakai dua sampai tiga contoh yang beragam. Jika semua contoh mirip, jawaban juga cenderung mirip."
+          },
+          {
+            "title": "Minta AI bertanya balik sebelum mengerjakan",
+            "featureName": "Klarifikasi",
+            "badge": "Hemat Revisi",
+            "promptExample": "[ROLE]: Anda adalah mentor karier.\n[CONTEXT]: Saya fresh graduate akuntansi yang ingin pindah ke bidang analisis data.\n[TASK]: Buat rencana belajar 3 bulan. Sebelum menulis rencana, ajukan maksimal 4 pertanyaan yang Anda butuhkan, lalu tunggu jawaban saya.\n[FORMAT]: Pertanyaan bernomor.",
+            "explanation": "Jika konteks Anda belum lengkap, model bisa menanyakan bagian yang kurang daripada menebaknya. Hasil rencana lebih sesuai dengan kondisi Anda.",
+            "proTip": "Setelah menjawab pertanyaan, tambahkan format akhir yang Anda mau, misalnya tabel mingguan."
           }
         ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q1-1',
-          question: 'Apa kepanjangan dari teknik prompting RCTF?',
-          options: [
-            'Read, Context, Test, Final',
-            'Role, Context, Task, Format',
-            'Request, Code, Translate, Form',
-            'Response, Content, Topic, Feedback',
+          "id": "q1-1",
+          "question": "Rekan Anda menulis: \"Buatkan email penawaran.\" Hasilnya terlalu umum. Perbaikan mana yang paling tepat sasaran?",
+          "options": [
+            "Tambahkan peran: \"Anda adalah copywriter penjualan berpengalaman sepuluh tahun\"",
+            "Minta model membuat tiga versi email lalu pilih yang paling mendekati",
+            "Tambahkan konteks: produk apa, siapa penerimanya, dan apa tujuan emailnya",
+            "Tambahkan format: minta email berisi salam, tiga paragraf, dan penutup"
           ],
-          correctAnswer: 1,
-          explanation: 'RCTF adalah singkatan dari Role (Peran), Context (Konteks), Task (Tugas), dan Format (Format Output).',
+          "correctAnswer": 2,
+          "explanation": "Model tidak tahu produk, penerima, maupun tujuan. Peran, format, atau banyak versi tidak memberi informasi baru."
         },
         {
-          id: 'q1-2',
-          question: 'Manakah contoh komponen "Role" yang paling tepat dalam prompt?',
-          options: [
-            'Buatlah tabel perbandingan harga.',
-            'Anda adalah seorang Ahli Gizi Senior dengan pengalaman 10 tahun.',
-            'Target pembaca adalah remaja usia 15-18 tahun.',
-            'Gunakan bahasa Indonesia yang santai.',
+          "id": "q1-2",
+          "question": "Manakah yang termasuk komponen Format?",
+          "options": [
+            "Tulis dalam tabel tiga kolom dan maksimal 120 kata",
+            "Anda adalah auditor internal dengan pengalaman sepuluh tahun",
+            "Pembaca laporan ini adalah direksi yang hanya punya waktu lima menit",
+            "Bandingkan tiga vendor cloud berdasarkan harga dan dukungan"
           ],
-          correctAnswer: 1,
-          explanation: 'Menentukan persona seperti "Ahli Gizi Senior" adalah contoh komponen Role yang mengarahkan sudut pandang AI.',
+          "correctAnswer": 0,
+          "explanation": "Format mengatur bentuk dan panjang hasil. Pilihan lain berturut-turut adalah Role, Context, dan Task."
         },
         {
-          id: 'q1-3',
-          question: 'Mengapa komponen "Format" penting dimasukkan dalam prompt?',
-          options: [
-            'Agar AI mau menjawab pertanyaan.',
-            'Agar AI menggunakan memori komputer lebih sedikit.',
-            'Agar bentuk output (seperti tabel, poin, atau email) sesuai ekspektasi tanpa perlu dirapikan manual.',
-            'Format adalah satu-satunya komponen yang wajib.',
+          "id": "q1-3",
+          "question": "Anda ingin satu prompt yang meringkas artikel, menerjemahkannya, lalu membuat lima soal kuis. Apa risiko utamanya?",
+          "options": [
+            "Model menjalankan ketiga tugas dalam satu langkah, jadi urutan penulisan tidak berpengaruh pada hasil",
+            "Hasil lebih akurat karena model mendapat banyak instruksi yang saling melengkapi",
+            "Model akan menyalin isi artikel ke setiap jawaban sehingga hasilnya menjadi terlalu panjang",
+            "Beberapa tugas bisa terabaikan atau dikerjakan setengah, jadi lebih baik dipecah per langkah"
           ],
-          correctAnswer: 2,
-          explanation: 'Format memastikan AI memproduksi struktur tampilan yang siap dipakai (misal: JSON, Tabel, atau Email).',
+          "correctAnswer": 3,
+          "explanation": "Prompt dengan banyak tugas tidak ditolak, tetapi kualitas tiap bagian cenderung turun. Memecah langkah memudahkan Anda mengecek hasil."
         },
-      ],
-    },
+        {
+          "id": "q1-4",
+          "question": "Kapan contoh (few-shot) paling berguna?",
+          "options": [
+            "Saat Anda ingin jawaban singkat atas pertanyaan faktual yang jelas, seperti arti istilah umum",
+            "Saat Anda butuh gaya atau struktur output yang konsisten dan sulit dijelaskan dengan kata",
+            "Saat Anda ingin model memakai informasi terbaru yang belum ada dalam pengetahuannya",
+            "Saat tugasnya sederhana dan hasilnya boleh bergaya apa saja, tanpa struktur tertentu"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Contoh menunjukkan pola yang diinginkan secara langsung. Contoh tidak menambah kemampuan model mengecek fakta terbaru."
+        },
+        {
+          "id": "q1-5",
+          "question": "Prompt Anda memuat peran \"pakar hukum\", tetapi jawabannya salah mengutip pasal. Kesimpulan yang paling tepat?",
+          "options": [
+            "Peran kurang spesifik, jadi ganti dengan \"pakar hukum pidana dengan 20 tahun pengalaman\" dan hasilnya akan benar",
+            "Format belum cukup rinci, jadi minta tabel pasal dan hasilnya terjamin akurat",
+            "Peran mengubah gaya jawaban, tetapi isinya tetap harus diperiksa pada sumber resmi",
+            "Prompt terlalu pendek, sehingga menambah panjang prompt sudah cukup untuk memperbaikinya"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Peran tidak memberi pengetahuan baru kepada model. Fakta hukum tetap perlu diverifikasi, apa pun peran yang ditulis."
+        }
+      ]
+    }
   },
   {
-    id: 2,
-    slug: 'chatgpt',
-    title: 'Pengenalan ChatGPT',
-    subtitle: 'Pelopori Era Generatif AI Modern dari OpenAI',
-    icon: 'MessageSquare',
-    badge: 'Paling Populer',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Asisten kecerdasan buatan paling populer buatan OpenAI',
-        description: 'ChatGPT diluncurkan pada November 2022 oleh OpenAI dan menjadi pemicu utama revolusi AI generatif global. ChatGPT sangat handal dalam percakapan umum, penulisan kreatif, analisis data, pembuatan kode, hingga pemrosesan audio/suara secara langsung.',
-        developer: 'OpenAI',
-        releaseYear: '2022',
-        keyAdvantages: [
+    "id": 2,
+    "slug": "chatgpt",
+    "title": "Pengenalan ChatGPT",
+    "subtitle": "Pelopori Era Generatif AI Modern dari OpenAI",
+    "icon": "MessageSquare",
+    "badge": "Paling Populer",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Asisten AI serbaguna dari OpenAI untuk menulis, riset, analisis data, dan koding",
+        "description": "ChatGPT dirilis OpenAI pada akhir November 2022 dan dipakai luas untuk menulis, merangkum, menerjemahkan, membuat kode, serta menganalisis file. Selain obrolan teks, ia menyediakan unggah file dan gambar, pencarian web, Canvas untuk mengedit dokumen, Projects, GPT kustom, dan mode suara. Model dan batas pemakaian yang tersedia berbeda menurut paket dan berubah dari waktu ke waktu.",
+        "developer": "OpenAI",
+        "releaseYear": "2022",
+        "keyAdvantages": [
           {
-            title: 'Model GPT-4o & O-Series Reasoning',
-            description: 'Memiliki dukungan model multimodal GPT-4o untuk teks/gambar dan seri O (seperti o1/o3-mini) untuk pemikiran logika mendalam.',
-            icon: 'Cpu',
+            "title": "Pilihan model untuk tugas berbeda",
+            "description": "Ada model yang cepat untuk tugas harian dan model penalaran untuk soal logika, matematika, atau koding yang rumit. Daftar model bergantung pada paket Anda.",
+            "icon": "Cpu"
           },
           {
-            title: 'ChatGPT Canvas & Memory',
-            description: 'Memiliki fitur Canvas untuk mengedit dokumen/kode secara berdampingan dan memori jangka panjang antar sesi percakapan.',
-            icon: 'LayoutGrid',
+            "title": "Canvas dan Projects",
+            "description": "Canvas membuka editor di samping chat untuk merevisi dokumen atau kode. Projects mengumpulkan obrolan, file, dan instruksi untuk satu pekerjaan.",
+            "icon": "LayoutGrid"
           },
           {
-            title: 'Advanced Voice Mode',
-            description: 'Dapat melakukan percakapan suara secara real-time dengan ekspresi dan intonasi layaknya manusia sungguhan.',
-            icon: 'Mic',
+            "title": "Memory dan Custom Instructions",
+            "description": "Custom Instructions menyimpan profil dan gaya jawaban yang Anda inginkan. Memory dapat mengingat fakta dari obrolan dan bisa Anda lihat serta hapus di pengaturan.",
+            "icon": "SlidersHorizontal"
           },
           {
-            title: 'Ekosistem GPT Store',
-            description: 'Pengguna dapat menggunakan atau membuat custom GPT khusus untuk tugas spesifik (misal: Canvas Designer, Code Tutor).',
-            icon: 'Store',
-          },
+            "title": "GPT kustom",
+            "description": "Anda dapat memakai atau membuat GPT dengan instruksi dan file acuan sendiri untuk tugas berulang, misalnya asisten penulis laporan atau tutor bahasa.",
+            "icon": "Store"
+          }
         ],
-        bestFor: [
-          'Brainstorming ide cepat dan percakapan interaktif',
-          'Pembuatan dan debugging kode pemrograman',
-          'Latihan percakapan bahasa asing dengan Advanced Voice',
+        "bestFor": [
+          "Brainstorming, menulis draf, dan merangkum dokumen",
+          "Debugging kode dan menjelaskan potongan kode kepada pemula",
+          "Menganalisis tabel atau file yang Anda unggah, lalu membuat ringkasan atau grafik"
         ],
-        uniqueCapabilities: [
-          'Mengingat instruksi khusus pengguna melalui fitur "Custom Instructions" & "Memory"',
-          'Fitur Canvas untuk pengerjaan dokumen atau koding berseri',
-          'Analisis dokumen PDF, Excel, dan gambar menggunakan DALL-E 3 & Code Interpreter',
-        ],
+        "uniqueCapabilities": [
+          "Satu antarmuka untuk teks, gambar, file, pencarian web, dan suara",
+          "Canvas: revisi bagian tertentu dari dokumen tanpa membuat ulang seluruh jawaban",
+          "Pengaturan privasi seperti Temporary Chat dan opsi kontrol data di pengaturan akun"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'ChatGPT (OpenAI)',
-        badgeText: 'GPT-4o / Canvas / Voice',
-        themeColor: 'from-emerald-600 to-teal-700',
-        initialPrompt: 'Buatlah rencana belajar AI untuk 7 hari dalam bentuk tabel.',
-        simulatedResponse: 'Tentu! Berikut adalah rencana belajar AI 7 Hari:\n\n| Hari | Topik Fokus | Aktivitas Praktis |\n|---|---|---|\n| 1 | Pengenalan LLM & Prompting | Pelajari formula RCTF |\n| 2 | ChatGPT & GPT-4o | Eksplorasi Canvas & Memory |\n| 3 | Claude & Artifacts | Coba buat UI web interaktif |\n| 4 | Gemini & Google Ecosystem | Integrasi dengan Docs & Drive |\n| 5 | Perplexity Pro Search | Riset artikel ilmiah dengan sitasi |\n| 6 | Copilot & DeepSeek | Latihan koding & penalaran logika |\n| 7 | Evaluasi & Proyek Pribadi | Kerjakan proyek AI sederhana |',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "ChatGPT (OpenAI)",
+        "badgeText": "Model / Canvas / Voice",
+        "themeColor": "from-emerald-600 to-teal-700",
+        "initialPrompt": "Buatlah rencana belajar AI untuk 7 hari dalam bentuk tabel.",
+        "simulatedResponse": "Berikut rencana belajar AI 7 hari:\n\n| Hari | Topik Fokus | Aktivitas Praktis |\n|---|---|---|\n| 1 | Pengenalan LLM dan prompting | Pelajari formula RCTF |\n| 2 | ChatGPT | Coba Canvas dan Custom Instructions |\n| 3 | Claude | Coba Artifacts untuk membuat halaman web kecil |\n| 4 | Gemini | Hubungkan dengan Docs dan Drive |\n| 5 | Perplexity | Riset dengan sitasi sumber |\n| 6 | Copilot dan DeepSeek | Latihan koding dan penalaran |\n| 7 | Evaluasi | Kerjakan proyek kecil dari awal sampai akhir |",
+        "hotspots": [
           {
-            id: 'chatgpt-model-picker',
-            x: 22,
-            y: 12,
-            title: 'Model Selector',
-            description: 'Pilih model aktif: GPT-4o (cepat & multimodal) atau O-Series (penalaran matematika & sains rumit).',
-            iconName: 'ChevronDown',
-            tag: 'Fitur Utama',
+            "id": "chatgpt-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Pemilih model",
+            "description": "Dropdown di bagian atas chat untuk memilih model. Pilihan yang tampil tergantung paket Anda: ada yang cepat untuk tugas harian, ada yang menalar lebih lama untuk soal rumit.",
+            "tag": "Fitur Utama"
           },
           {
-            id: 'chatgpt-sidebar',
-            x: 8,
-            y: 40,
-            title: 'Sidebar Riwayat Chat & Custom GPTs',
-            description: 'Tempat menyimpan riwayat percakapan sebelumnya dan akses cepat ke GPT Store.',
-            iconName: 'Sidebar',
-            tag: 'Navigasi',
+            "id": "chatgpt-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Sidebar: chat baru, riwayat, GPT",
+            "description": "Menu kiri untuk memulai obrolan baru, membuka riwayat, dan mengakses GPT serta Projects.",
+            "tag": "Navigasi"
           },
           {
-            id: 'chatgpt-canvas-btn',
-            x: 85,
-            y: 12,
-            title: 'ChatGPT Canvas',
-            description: 'Membuka jendela editor berdampingan untuk mengedit dokumen tulisan atau kode program bersama AI.',
-            iconName: 'SquareCode',
-            tag: 'Produktivitas',
+            "id": "chatgpt-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Projects dan GPT kustom",
+            "description": "Projects mengelompokkan obrolan, file, dan instruksi per pekerjaan. GPT kustom menyimpan instruksi dan file acuan untuk tugas berulang.",
+            "tag": "Ekosistem"
           },
           {
-            id: 'chatgpt-voice-btn',
-            x: 90,
-            y: 88,
-            title: 'Advanced Voice Mode',
-            description: 'Aktifkan mode obrolan suara alami dengan jeda sangat rendah dan intonasi ekspresif.',
-            iconName: 'Mic',
-            tag: 'Fitur Suara',
-          },
-        ],
-      },
-      promptingGuide: {
-        llmName: 'ChatGPT',
-        summary: 'Maksimalkan produktivitas dengan fitur Canvas, DALL-E 3, Custom GPTs, Custom Instructions, dan Voice Canvas dari OpenAI.',
-        bestPractices: [
-          'Gunakan kata kunci "Buka Canvas" untuk mengedit dokumen panjang atau kode interaktif.',
-          'Atur Custom Instructions agar ChatGPT selalu mengingat profil dan gaya bahasa Anda di setiap chat.',
-          'Sertakan parameter pencahayaan dan sudut kamera saat memprompt DALL-E 3.',
-        ],
-        tips: [
-          {
-            title: 'Memprompt Canvas untuk Editing Kode & Dokumen Interaktif',
-            featureName: 'ChatGPT Canvas',
-            badge: 'Editing Real-time',
-            promptExample: `Buka Canvas dan buatkan draf artikel blog 1.000 kata tentang "Tren AI Generatif 2026". \n\nSetelah draf selesai, tolong:\n1. Berikan sorotan (highlight) pada bagian yang butuh kutipan sumber data.\n2. Tambahkan widget pembuat ringkasan eksekutif di bagian paling atas.`,
-            explanation: 'Fitur Canvas memungkinkan Anda merevisi bagian teks/kode tertentu secara berdampingan tanpa menghasilkan ulang seluruh obrolan.',
-            proTip: 'Anda bisa menyeleksi paragraf tertentu di Canvas dan mengetikkan instruksi revisi langsung di pop-up toolbar.'
+            "id": "chatgpt-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Menu lampiran (+)",
+            "description": "Tombol + untuk mengunggah file atau foto dan mengaktifkan alat tambahan seperti pencarian web. Alat yang tersedia berbeda menurut paket.",
+            "tag": "Input Multimodal"
           },
           {
-            title: 'Prompting DALL-E 3 untuk Visual Kualitas Fotorealistik',
-            featureName: 'DALL-E 3 Vision',
-            badge: 'Generasi Gambar',
-            promptExample: `Foto studio profesional dari produk botol serum wajah berbahan kaca transparan dengan latar belakang batu alam dan tetesan air segar.\n\nDetail:\n- Pencahayaan: Soft cinematic morning sunlight dari samping kanan\n- Kamera: Shot dengan lensa 85mm f/1.8, depth of field dangkal (background bokeh)\n- Gaya: Minimalis, elegan, dan bersih\n- Rasio: 16:9`,
-            explanation: 'DALL-E 3 sangat responsif terhadap pencahayaan studio, sudut lensa kamera, dan deskripsi tekstur material.',
-            proTip: 'Jika gambar kurang pas, minta ChatGPT untuk memperlihatkan "revised prompt" yang dikirim ke DALL-E 3 lalu sesuaikan parameter teknisnya.'
+            "id": "chatgpt-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Dikte dan Voice",
+            "description": "Ikon mikrofon mengubah ucapan menjadi teks di kolom prompt. Tombol Voice membuka percakapan suara dua arah.",
+            "tag": "Fitur Suara"
           },
           {
-            title: 'Memanfaatkan Custom Instructions & Memory System',
-            featureName: 'System Memory',
-            badge: 'Personalisasi Persisten',
-            promptExample: `Konfigurasi Custom Instructions:\n[Apa yang harus diketahui ChatGPT tentang Anda]: Saya adalah Mahasiswa Teknik Informatika yang sedang belajar React & Tailwind CSS.\n[Bagaimana ChatGPT harus merespons]: Selalu berikan contoh kode lengkap yang bersih, sertakan komentar penjelasan di setiap fungsi utama, dan gunakan gaya bahasa ramah seperti mentor senior.`,
-            explanation: 'Custom Instructions menghilangkan kebutuhan untuk mengetikkan konteks diri Anda berulang kali di setiap obrolan baru.',
-            proTip: 'Ketik "Ingat bahwa saya menyukai output berupa tabel" untuk memasukkan fakta baru secara langsung ke memori ChatGPT.'
+            "id": "chatgpt-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Upgrade dan tampilan",
+            "description": "Tombol Upgrade menampilkan pilihan paket berbayar. Toggle tampilan mengubah tata letak desktop dan mobile.",
+            "tag": "Akun"
           }
         ]
       },
-      quiz: [
-        {
-          id: 'q2-1',
-          question: 'Apa perbedaan utama penggunaan antara model GPT-4o dan model o-series (seperti o1 atau o3-mini) di ChatGPT?',
-          options: [
-            'GPT-4o hanya untuk teks, sedangkan o-series hanya untuk membuat gambar DALL-E.',
-            'GPT-4o dioptimalkan untuk kecepatan dan pemrosesan multimodal (teks, gambar, suara), sedangkan o-series menggunakan teknik deep reasoning untuk memecahkan masalah matematika, logika, dan koding rumit.',
-            'GPT-4o adalah model gratis, sedangkan o-series tidak bisa diakses sama sekali.',
-            'GPT-4o digunakan untuk menerjemahkan bahasa, sedangkan o-series digunakan untuk mencari file di PC.',
-          ],
-          correctAnswer: 1,
-          explanation: 'GPT-4o mengutamakan kecepatan dan kemampuan multimodal harian, sedangkan model seri-o menghabiskan waktu berpikir (chain-of-thought reasoning) untuk memecahkan soal logika, kalkulus, dan arsitektur kode yang kompleks.',
-        },
-        {
-          id: 'q2-2',
-          question: 'Manakah skenario terbaik di mana fitur ChatGPT Canvas paling unggul dibandingkan chat biasa?',
-          options: [
-            'Mengubah teks jawaban menjadi rekaman lagu MP3.',
-            'Mengembangkan draf artikel panjang atau kode program di mana Anda ingin merevisi paragraf/fungsi tertentu secara langsung di editor terpisah bersama AI.',
-            'Mengirim pesan singkat untuk menanyakan cuaca hari ini.',
-            'Menyimpan file foto keluarga secara online.',
-          ],
-          correctAnswer: 1,
-          explanation: 'Canvas menyediakan ruang kerja berdampingan (side-by-side workspace) di mana pengguna dan ChatGPT dapat secara bertahap mengedit, memberi komentar, dan memperbaiki dokumen atau baris kode secara presisi.',
-        },
-        {
-          id: 'q2-3',
-          question: 'Bagaimana cara kerja fitur Memory & Custom Instructions di ChatGPT untuk meningkatkan efisiensi instruksi pengguna?',
-          options: [
-            'Menghapus semua riwayat obrolan setiap kali pengguna keluar dari aplikasi.',
-            'Menyimpan konteks penting tentang latar belakang pengguna (seperti profesi atau preferensi gaya penulisan) sehingga tidak perlu diulang di setiap prompt baru.',
-            'Meningkatkan kecepatan koneksi internet pengguna secara otomatis.',
-            'Memaksa ChatGPT hanya menjawab dalam bahasa Inggris.',
-          ],
-          correctAnswer: 1,
-          explanation: 'Custom Instructions dan Memory menyimpan preferensi serta informasi pengguna agar ChatGPT secara konsisten memberikan jawaban yang relevan tanpa perlu pengulangan instruksi awal.',
-        },
-        {
-          id: 'q2-4',
-          question: 'Keunggulan utama dari Advanced Voice Mode pada ChatGPT dibandingkan fitur Text-to-Speech konvensional adalah...',
-          options: [
-            'Memerlukan pengetikan teks terlebih dahulu sebelum suara muncul.',
-            'Dapat menangkap emosi, intonasi, dan memungkinkan pengguna memotong pembicaraan (interupsi) secara alami dengan jeda respon yang sangat singkat.',
-            'Hanya dapat berbicara dalam satu nada datar tanpa ekspresi.',
-            'Hanya bisa digunakan jika komputer terhubung ke printer.',
-          ],
-          correctAnswer: 1,
-          explanation: 'Advanced Voice Mode menggunakan model audio native sehingga merespons percakapan suara secara real-time lengkap dengan ekspresi, tawa, dan pemahaman intonasi pengguna.',
-        },
-        {
-          id: 'q2-5',
-          question: 'Apa fungsi utama dari GPT Store dalam ekosistem ChatGPT?',
-          options: [
-            'Tempat membeli perangkat keras dan laptop khusus OpenAI.',
-            'Wadah bagi pengguna untuk menemukan atau membuat instruksi/asisten AI kustom (Custom GPT) yang disesuaikan dengan kebutuhan spesifik.',
-            'Toko aplikasi untuk mengunduh game Android di HP.',
-            'Layanan berlangganan Wi-Fi dari OpenAI.',
-          ],
-          correctAnswer: 1,
-          explanation: 'GPT Store memungkinkan pengguna menggunakan atau membagikan Custom GPT yang telah dilengkapi instruksi khusus, berkas pengetahuan (knowledge files), dan aksi API tertentu.',
-        },
-      ],
-    },
-  },
-  {
-    id: 3,
-    slug: 'claude',
-    title: 'Pengenalan Claude',
-    subtitle: 'Keunggulan Penulisan Alami & Fitur Artifacts dari Anthropic',
-    icon: 'Feather',
-    badge: 'Terbaik untuk Teks & Kode',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Asisten AI cerdas berorientasi keamanan dan gaya penulisan bernuansa manusia',
-        description: 'Claude diciptakan oleh Anthropic (didirikan oleh mantan peneliti OpenAI). Claude terkenal dengan gaya bahasa penulisan yang sangat alami, tidak kaku, pemahaman konteks dokumen yang sangat panjang (hingga 200,000+ token), dan fitur unik bernama Artifacts.',
-        developer: 'Anthropic',
-        releaseYear: '2023',
-        keyAdvantages: [
-          {
-            title: 'Gaya Penulisan Sangat Alami',
-            description: 'Hasil generasi teks Claude terasa sangat natural, hangat, dan tidak seperti robot generik.',
-            icon: 'PenTool',
-          },
-          {
-            title: 'Interactive Artifacts Window',
-            description: 'Dapat membuat aplikasi React, diagram SVG, dokumen HTML, dan kode dalam jendela interaktif yang langsung dapat disimulasikan.',
-            icon: 'Code2',
-          },
-          {
-            title: 'Jendela Konteks Sangat Besar',
-            description: 'Sanggup membaca seluruh buku, laporan keuangan 500 halaman, atau repositori kode lengkap sekaligus dalam satu prompt.',
-            icon: 'BookOpen',
-          },
-          {
-            title: 'Prinsip Constitutional AI',
-            description: 'Diatur dengan panduan moral dan keamanan ketat agar respon lebih jujur, aman, dan meminimalkan bias.',
-            icon: 'ShieldCheck',
-          },
+      "promptingGuide": {
+        "llmName": "ChatGPT",
+        "summary": "Pakai alat yang sesuai tugas: Canvas untuk revisi dokumen, Custom Instructions untuk preferensi tetap, unggah file untuk analisis data, dan model penalaran untuk soal rumit.",
+        "bestPractices": [
+          "Tulis tujuan, audiens, dan format hasil di prompt pertama, lalu revisi dengan instruksi pendek.",
+          "Isi Custom Instructions satu kali agar profil dan gaya jawaban tidak perlu diulang.",
+          "Saat mengunggah file, sebutkan pertanyaan yang ingin dijawab dari file itu.",
+          "Periksa angka, kutipan, dan tautan penting sebelum dipakai, karena ChatGPT bisa keliru."
         ],
-        bestFor: [
-          'Penulisan artikel, esai, email, dan konten kreatif bereputasi tinggi',
-          'Pembuatan komponen web React / HTML & visualisasi data instan',
-          'Menganalisis dokumen tebal dan buku teknis secara mendalam',
-        ],
-        uniqueCapabilities: [
-          'Fitur Artifacts: melihat visualisasi live dari kode React/SVG/HTML yang dihasilkan',
-          'Claude Projects: ruang kerja bersama dengan pustaka dokumen konteks khusus',
-          'Model Claude 3.5 Sonnet & Claude 3.7 Sonnet dengan kemampuan coding kelas dunia',
-        ],
-      },
-      interactiveReplica: {
-        llmName: 'Claude (Anthropic)',
-        badgeText: 'Claude 3.7 Sonnet / Artifacts Live',
-        themeColor: 'from-amber-700 to-orange-800',
-        initialPrompt: 'Buatlah komponen tombol interaktif React dengan tailwind.',
-        simulatedResponse: 'Berikut adalah komponen tombol React yang saya buatkan untuk Anda. Anda dapat melihat dan mencoba preview fisiknya langsung pada jendela **Artifacts** di sebelah kanan!',
-        hotspots: [
+        "tips": [
           {
-            id: 'claude-model',
-            x: 20,
-            y: 12,
-            title: 'Model Selector (Claude 3.7 Sonnet)',
-            description: 'Pilih antara Sonnet (seimbang & jenius koding) atau Haiku (super cepat untuk tugas ringan).',
-            iconName: 'Cpu',
-            tag: 'Model AI',
+            "title": "Canvas untuk merevisi draf panjang",
+            "featureName": "Canvas",
+            "badge": "Revisi Bertahap",
+            "promptExample": "Buka Canvas dan tulis draf artikel blog 800 kata untuk mahasiswa tentang cara memakai AI untuk belajar tanpa menyontek. Gunakan 4 subjudul dan nada santai. Setelah itu saya akan meminta revisi per paragraf.",
+            "explanation": "Canvas menampilkan dokumen di samping chat. Anda bisa menyorot satu paragraf dan meminta perubahan di bagian itu saja tanpa menulis ulang seluruh teks.",
+            "proTip": "Sorot paragraf lalu minta: \"Persingkat jadi tiga kalimat dan beri satu contoh nyata.\" Bagian lain tetap utuh."
           },
           {
-            id: 'claude-artifacts-window',
-            x: 75,
-            y: 50,
-            title: 'Jendela Live Artifacts',
-            description: 'Panel kanan yang menampilkan hasil render aplikasi web, diagram Mermaid, atau dokumen HTML interaktif secara real-time!',
-            iconName: 'AppWindow',
-            tag: 'Fitur Utama',
+            "title": "Analisis file Excel atau CSV",
+            "featureName": "Unggah file dan analisis data",
+            "badge": "Data",
+            "promptExample": "Saya mengunggah data penjualan bulanan 2025 (kolom: tanggal, produk, wilayah, omzet). Tolong: 1) hitung omzet per wilayah, 2) sebutkan tiga produk dengan pertumbuhan tertinggi, 3) buat grafik batang omzet per wilayah. Jelaskan asumsi yang Anda pakai.",
+            "explanation": "Dengan alat analisis data, ChatGPT dapat menjalankan kode di balik layar untuk menghitung dan membuat grafik dari file Anda. Meminta asumsi membantu Anda mengecek cara ia menghitung.",
+            "proTip": "Sebelum mengunggah, hapus data pribadi atau rahasia, dan cek beberapa angka hasilnya dengan hitungan manual."
           },
           {
-            id: 'claude-project-knowledge',
-            x: 8,
-            y: 20,
-            title: 'Claude Projects',
-            description: 'Area mengunggah berkas acuan (PDF, TXT, Code) agar Claude membalas percakapan sesuai konteks proyek Anda.',
-            iconName: 'FolderKanban',
-            tag: 'Kontekstual',
-          },
-          {
-            id: 'claude-style-selector',
-            x: 80,
-            y: 88,
-            title: 'Style & Tone Selector',
-            description: 'Atur gaya jawaban Claude: ringkas, mendalam, atau lebih santai.',
-            iconName: 'Sliders',
-            tag: 'Gaya Bahasa',
-          },
-        ],
-        specialControls: {
-          type: 'artifacts',
-          title: 'Claude Artifacts Live Preview Simulator',
-          description: 'Coba klik tab preview untuk melihat bagaimana Claude merender kode React secara otomatis!',
-        },
-      },
-      promptingGuide: {
-        llmName: 'Claude',
-        summary: 'Kuasai keahlian coding & penulisan tingkat lanjut menggunakan Artifacts, XML Tag Structuring, Extended Thinking (Claude 3.7 Sonnet), dan Context Window 200k.',
-        bestPractices: [
-          'Gunakan XML Tags (<context>, <rules>, <data>) untuk memisahkan bagian instruksi dengan sangat jelas.',
-          'Minta Claude membuat "Artifact" untuk komponen React interaktif, diagram SVG, atau dokumen siap cetak.',
-          'Aktifkan Extended Thinking untuk masalah logika matematika rumit dan refactoring kode skala besar.',
-        ],
-        tips: [
-          {
-            title: 'Prompting Artifacts untuk Pembuatan UI React & Diagram Interaktif',
-            featureName: 'Claude Artifacts',
-            badge: 'Side-panel UI',
-            promptExample: `Buatkan sebuah komponen Dashboard Analytics interaktif menggunakan React dan Tailwind CSS di dalam Artifact.\n\nSpesifikasi UI:\n- Header dengan profil pengguna dan tombol filter tanggal\n- 4 Card Metrik Utama (Revenue, Users, Conversion Rate, Bounce Rate)\n- Grafik tren menggunakan Recharts\n- Gunakan tema warna dark mode modern dengan aksen Indigo & Violet.`,
-            explanation: 'Claude akan merender komponen React lengkap di panel Artifacts sebelah kanan sehingga bisa langsung Anda uji coba secara interaktif.',
-            proTip: 'Ketik "Update Artifact ini dengan menambahkan tab analisis baru" untuk merevisi UI tanpa membuat ulang seluruh komponen.'
-          },
-          {
-            title: 'Teknik XML Tag Structuring untuk Jawaban Bebas Halusinasi',
-            featureName: 'XML Tag Prompting',
-            badge: 'Presisi Struktur',
-            promptExample: `<context>\nAnda adalah auditor sistem informasi yang sedang memeriksa log keamanan server.\n</context>\n\n<rules>\n1. HANYA gunakan informasi yang ada di dalam tag <log_data>.\n2. Jika ada kejanggalan yang tidak memiliki bukti log, tulis "Tidak terdeteksi di log".\n3. Jangan berspekulasi.\n</rules>\n\n<log_data>\n[2026-07-27 10:14:02] LOGIN_SUCCESS user: admin ip: 192.168.1.10\n[2026-07-27 10:15:22] FAILED_ATTEMPT user: root ip: 45.33.21.9\n</log_data>\n\n<task>\nSajikan analisis potensi ancaman dalam format poin singkat.\n</task>`,
-            explanation: 'Anthropic merekomendasikan XML tags sebagai standar emas untuk mengunci batasan instruksi pada model Claude.',
-            proTip: 'Gunakan <thinking> tag jika Anda ingin melihat penalaran internal Claude sebelum ia memberikan jawaban akhir.'
-          },
-          {
-            title: 'Extended Thinking untuk Algoritma & Refactoring Kode Rumit',
-            featureName: 'Claude 3.7 Sonnet Thinking',
-            badge: 'Reasoning Mode',
-            promptExample: `[Aktifkan Extended Thinking]\n\nBerikut adalah file sistem antrean pesanan microservice yang mengalami race condition saat traffic tinggi:\n\n[Sertakan Kode]\n\nTolong lakukan:\n1. Menganalisis penyebab utama deadlock secara mendalam.\n2. Merancang arsitektur perbaikan berbasis Distributed Lock dengan Redis.\n3. Menulis ulang modul utama beserta unit test-nya.`,
-            explanation: 'Fitur Extended Thinking memungkinkan Claude mengalokasikan ribuan token penalaran khusus sebelum mulai menulis kode.',
-            proTip: 'Sangat cocok untuk arsitektur sistem, pembuktian teori matematika, dan pencarian bug laten yang sulit ditemukan.'
+            "title": "Custom Instructions untuk gaya jawaban tetap",
+            "featureName": "Custom Instructions",
+            "badge": "Personalisasi",
+            "promptExample": "Kolom 1 (Apa yang perlu ChatGPT ketahui tentang saya): Saya mahasiswa Teknik Informatika semester 5, sedang belajar React dan Tailwind.\nKolom 2 (Bagaimana ChatGPT harus menjawab): Beri contoh kode yang bisa langsung dijalankan, jelaskan per langkah, dan tanyakan dulu jika kebutuhan saya belum jelas.",
+            "explanation": "Instruksi ini berlaku pada obrolan baru sehingga Anda tidak perlu mengulang latar belakang dan preferensi di setiap prompt.",
+            "proTip": "Jika ChatGPT mengingat hal yang tidak ingin Anda simpan, hapus dari pengaturan Memory atau pakai Temporary Chat."
           }
         ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q3-1',
-          question: 'Fitur unik apakah yang membuat Claude Artifacts sangat revolusioner bagi pengembang web dan desainer UI?',
-          options: [
-            'Artifacts otomatis mencetak kode ke kertas HVS.',
-            'Artifacts membuka jendela khusus di sebelah kanan untuk menampilkan preview fisik interaktif secara live dari aplikasi React, komponen HTML, atau diagram SVG yang dibuat Claude.',
-            'Artifacts berfungsi sebagai pemutar musik MP3 di dalam aplikasi.',
-            'Artifacts otomatis mengubah suara pengguna menjadi teks tertulis.',
+          "id": "q2-1",
+          "question": "Anda perlu menyelesaikan soal optimasi dengan beberapa langkah logika. Pilihan yang paling masuk akal di ChatGPT?",
+          "options": [
+            "Memakai Canvas agar langkah hitungan ditulis di editor samping",
+            "Mengaktifkan Temporary Chat agar riwayat soal tidak memengaruhi jawaban dan model lebih teliti menghitung tiap langkah",
+            "Memilih model penalaran bila tersedia di paket Anda, karena model ini berpikir lebih lama sebelum menjawab",
+            "Membuat GPT kustom dengan instruksi \"berpikir langkah demi langkah\""
           ],
-          correctAnswer: 1,
-          explanation: 'Artifacts di Claude memungkinkan kita melihat dan berinteraksi langsung dengan kode web atau diagram yang dibuat oleh AI dalam panel interaktif terpisah.',
+          "correctAnswer": 2,
+          "explanation": "Model penalaran dirancang untuk soal bertahap. Canvas, Temporary Chat, dan GPT kustom mengubah cara kerja atau penyimpanan, bukan kemampuan penalaran model dasar."
         },
         {
-          id: 'q3-2',
-          question: 'Bagaimana fitur Claude Projects membantu tim atau individu dalam mengelola tugas kompleks yang membutuhkan banyak dokumen acuan?',
-          options: [
-            'Mengunci akun Claude agar tidak bisa digunakan orang lain.',
-            'Menyediakan ruang kerja khusus yang memungkinkan pengguna mengunggah kumpulan file dokumen/kode sebagai pustaka pengetahuan (Knowledge Base) serta menentukan instruksi standar proyek.',
-            'Menghapus semua file di laptop yang tidak terpakai.',
-            'Mengubah bahasa antarmuka Claude menjadi bahasa daerah secara otomatis.',
+          "id": "q2-2",
+          "question": "Anda ingin merevisi paragraf ketiga dari draf 2.000 kata tanpa menyentuh bagian lain. Fitur yang paling cocok?",
+          "options": [
+            "Canvas, dengan menyorot paragraf dan meminta revisi",
+            "Projects, dengan memasukkan draf ke satu proyek lalu meminta revisi di chat",
+            "Memory, dengan menyimpan paragraf itu sebagai fakta untuk diingat",
+            "Pencarian web, dengan meminta model mencari versi paragraf yang lebih baik"
           ],
-          correctAnswer: 1,
-          explanation: 'Claude Projects memungkinkan pembuatan ruang kerja khusus di mana berkas PDF, dokumen koding, dan aturan proyek disimpan sebagai acuan permanen untuk setiap percakapan.',
+          "correctAnswer": 0,
+          "explanation": "Canvas memungkinkan revisi bagian tertentu di editor samping. Memory menyimpan fakta tentang Anda dan Projects mengelompokkan file, bukan menyunting bagian dokumen."
         },
         {
-          id: 'q3-3',
-          question: 'Mengapa Claude sangat populer dan banyak direkomendasikan untuk tugas penulisan esai, artikel, atau salinan pemasaran (copywriting)?',
-          options: [
-            'Karena Claude hanya menggunakan kata-kata kasar dan gaul.',
-            'Karena Claude menghasilkan gaya bahasa yang sangat alami, bernuansa manusiawi, tidak terkesan kaku atau repetitif seperti robot generik, serta memahami struktur narasi yang halus.',
-            'Karena Claude tidak bisa menulis kalimat lebih dari 5 kata.',
-            'Karena Claude selalu menambahkan emotikon di setiap kata.',
+          "id": "q2-3",
+          "question": "Apa perbedaan Custom Instructions dan Memory?",
+          "options": [
+            "Custom Instructions menyimpan file acuan, sedangkan Memory menyimpan gaya jawaban",
+            "Memory hanya aktif di Temporary Chat, sedangkan Custom Instructions di chat biasa",
+            "Memory ditulis pengguna, Custom Instructions dibuat otomatis oleh sistem",
+            "Custom Instructions adalah preferensi yang Anda tulis sendiri, sedangkan Memory menyimpan hal yang ChatGPT tangkap dari obrolan dan bisa Anda kelola"
           ],
-          correctAnswer: 1,
-          explanation: 'Anthropic merancang Claude dengan kemampuan berbahasa yang sangat natural, kaya nuansa, dan minim klise generik AI, menjadikannya pilihan utama bagi penulis profesional.',
+          "correctAnswer": 3,
+          "explanation": "Keduanya menyimpan konteks, tetapi sumbernya berbeda: tulisan Anda sendiri versus informasi dari percakapan yang dapat dihapus."
         },
         {
-          id: 'q3-4',
-          question: 'Claude dikenal memiliki Context Window yang sangat besar (200,000+ token). Skenario penggunaan manakah yang paling memanfaatkan keunggulan ini?',
-          options: [
-            'Mengirim pesan singkat "Halo, selamat pagi".',
-            'Menganalisis seluruh laporan keuangan perusahaan 300 halaman atau membaca seluruh basis kode (codebase) proyek sekaligus dalam satu kali pemrosesan.',
-            'Menghitung perkalian sederhana 2 x 2.',
-            'Merekam obrolan suara durasi 5 detik.',
+          "id": "q2-4",
+          "question": "Anda ingin mengobrol soal hal sensitif tanpa disimpan ke Memory. Pilihan yang tepat?",
+          "options": [
+            "Memakai Canvas",
+            "Memakai Temporary Chat",
+            "Memakai GPT kustom milik orang lain",
+            "Menambah Custom Instructions yang lebih panjang"
           ],
-          correctAnswer: 1,
-          explanation: 'Context window yang sangat luas memungkinkan Claude membaca, menganalisis, dan menghubungkan informasi dari berkas dokumen atau repositori kode raksasa tanpa kehilangan konteks awal.',
+          "correctAnswer": 1,
+          "explanation": "Temporary Chat tidak memakai atau membuat Memory. Fitur lain tidak berkaitan dengan penyimpanan memori."
         },
         {
-          id: 'q3-5',
-          question: 'Manakah kombinasi model Claude yang tepat di bawah ini untuk kebutuhan koding/penalaran tinggi vs kecepatan super tinggi untuk tugas ringan?',
-          options: [
-            'Claude Sonnet untuk koding & penalaran mendalam, sedangkan Claude Haiku untuk respon super cepat dan tugas ringan.',
-            'Claude Haiku untuk koding berat, sedangkan Claude Sonnet tidak bisa digunakan koding.',
-            'Claude Opus adalah model paling lambat dan tidak memiliki kemampuan koding.',
-            'Semua versi Claude memiliki kecepatan dan ukuran model yang persis sama.',
+          "id": "q2-5",
+          "question": "Sebuah GPT kustom cocok digunakan ketika...",
+          "options": [
+            "Anda ingin mengganti model bahasa dasar ChatGPT menjadi buatan perusahaan lain",
+            "Anda ingin hasilnya otomatis lebih akurat karena model dilatih ulang dengan data Anda",
+            "Anda sering mengulang tugas yang sama dengan instruksi dan file acuan tetap",
+            "Anda hanya ingin menanyakan satu fakta singkat sekali saja"
           ],
-          correctAnswer: 0,
-          explanation: 'Keluarga model Claude terdiri dari Haiku (super cepat & efisien untuk tugas harian ringan), Sonnet (puncak performa koding, penalaran, & Artifacts), dan Opus (pemikiran konseptual mendalam).',
-        },
+          "correctAnswer": 2,
+          "explanation": "GPT kustom menyimpan instruksi dan file acuan untuk tugas berulang. Ia tidak mengganti model dasar atau menghapus batas paket."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Canvas",
+          "question": "Anda sudah punya draf artikel dari ChatGPT, tetapi hanya paragraf ketiga yang perlu dipersingkat. Fitur mana yang paling sesuai agar paragraf lain tidak berubah?",
+          "options": [
+            "Memory, karena ChatGPT akan mengingat draf lama dan menyalinnya kembali utuh",
+            "Temporary Chat, karena obrolan sementara otomatis menjaga isi dokumen tetap sama",
+            "Canvas, karena dokumen terbuka di samping chat dan bagian tertentu bisa direvisi saja",
+            "Pemilih model, karena model yang lebih besar tidak akan menyentuh paragraf lain sama sekali"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Canvas memungkinkan revisi per bagian tanpa membuat ulang seluruh jawaban. Memory menyimpan fakta tentang Anda, bukan menjaga isi draf, dan Temporary Chat hanya mengatur penyimpanan obrolan."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Menu lampiran",
+          "question": "Anda ingin ChatGPT menghitung omzet dari file Excel. Kontrol mana di kolom prompt yang dipakai untuk memasukkan file itu?",
+          "options": [
+            "Tombol + untuk mengunggah file atau foto dan mengaktifkan alat tambahan",
+            "Ikon mikrofon, karena dikte mengubah isi file menjadi teks di kolom prompt",
+            "Tombol Voice, karena percakapan suara dapat membaca file dari penyimpanan",
+            "Pemilih model, karena file dipilih bersamaan dengan model yang dipakai"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Menu + adalah jalur untuk mengunggah file dan memilih alat seperti pencarian web. Mikrofon hanya mengubah ucapan menjadi teks dan Voice hanya membuka percakapan suara."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Unggah file",
+          "question": "Anda mengunggah data penjualan bulanan ke ChatGPT. Prompt mana yang paling tepat?",
+          "options": [
+            "Tolong analisis file ini dan beri tahu semua hal menarik yang Anda temukan di dalamnya",
+            "Buat grafik dari file ini lalu anggap semua angka hasilnya sudah benar tanpa perlu dicek",
+            "Baca file ini dan simpan isinya ke Memory supaya saya tidak perlu mengunggahnya lagi",
+            "Hitung omzet per wilayah dari file ini, sebutkan tiga produk tumbuh tertinggi, dan jelaskan asumsi yang dipakai"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Pertanyaan yang spesifik dan permintaan menyebut asumsi membuat hasil bisa Anda periksa. Prompt yang terlalu terbuka menghasilkan analisis acak, dan angka tetap perlu dicek manual."
+        }
+      }
+    }
   },
   {
-    id: 4,
-    slug: 'gemini',
-    title: 'Pengenalan Gemini',
-    subtitle: 'Multimodal Asli & Terintegrasi Ekosistem Google',
-    icon: 'Sparkle',
-    badge: 'Multimodal Native',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Model AI multimodal buatan Google dengan integrasi Google Workspace & Search',
-        description: 'Gemini adalah LLM generasi terbaru dari Google yang dibangun sejak awal secara native multimodal (memahami teks, gambar, audio, video, dan kode secara bersamaan). Keunggulan terbesarnya adalah integrasi mulus ke Google Docs, Gmail, Drive, YouTube, dan Google Maps.',
-        developer: 'Google / Google DeepMind',
-        releaseYear: '2023',
-        keyAdvantages: [
+    "id": 3,
+    "slug": "claude",
+    "title": "Pengenalan Claude",
+    "subtitle": "Keunggulan Penulisan Alami & Fitur Artifacts dari Anthropic",
+    "icon": "Feather",
+    "badge": "Terbaik untuk Teks & Kode",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Asisten AI dari Anthropic untuk menulis, menganalisis dokumen panjang, dan membuat kode",
+        "description": "Claude dikembangkan oleh Anthropic, perusahaan riset AI yang didirikan oleh sejumlah mantan peneliti OpenAI, dan mulai dirilis ke publik pada 2023. Claude dikenal untuk tulisan yang mengalir wajar, pembacaan dokumen panjang, dan bantuan koding. Antarmukanya memiliki Artifacts untuk pratinjau hasil, Projects untuk menyimpan dokumen acuan, pencarian web, dan extended thinking pada model yang mendukungnya.",
+        "developer": "Anthropic",
+        "releaseYear": "2023",
+        "keyAdvantages": [
           {
-            title: 'Multimodal Sejak Awal (Native)',
-            description: 'Mampu memahami dan memproses gabungan input gambar, rekaman audio, dan video berdurasi panjang secara langsung.',
-            icon: 'Layers',
+            "title": "Tulisan yang wajar dibaca",
+            "description": "Claude sering dipilih untuk draf artikel, email, dan salinan pemasaran karena nada tulisannya cenderung natural. Anda tetap perlu menyunting hasilnya.",
+            "icon": "PenTool"
           },
           {
-            title: 'Integrasi Ekosistem Google Workspace',
-            description: 'Dapat memanggil berkas dari Google Drive, mencari email di Gmail, hingga merekap video YouTube menggunakan perpanjangan (@Docs, @Gmail, @YouTube).',
-            icon: 'Globe',
+            "title": "Artifacts",
+            "description": "Hasil seperti halaman HTML, komponen React, diagram SVG, atau dokumen tampil di panel samping dan bisa Anda lihat langsung, lalu direvisi lewat chat.",
+            "icon": "Code2"
           },
           {
-            title: 'Google Search Fact-Checking',
-            description: 'Memiliki tombol "Double-check response" yang memverifikasi kebenaran jawaban AI langsung ke mesin pencari Google.',
-            icon: 'SearchCheck',
+            "title": "Konteks panjang",
+            "description": "Banyak model Claude menerima ratusan ribu token dalam satu percakapan, cukup untuk laporan panjang atau beberapa dokumen sekaligus. Batas pastinya berbeda per model dan paket.",
+            "icon": "BookOpen"
           },
           {
-            title: 'Multimodal Live API & Imagen 3',
-            description: 'Mendukung percakapan suara/video real-time serta pembuatan gambar berkualitas tinggi.',
-            icon: 'Image',
-          },
+            "title": "Pendekatan keselamatan Anthropic",
+            "description": "Anthropic melatih Claude dengan pendekatan yang disebut Constitutional AI, yaitu seperangkat prinsip tertulis yang memandu perilaku model.",
+            "icon": "ShieldCheck"
+          }
         ],
-        bestFor: [
-          'Pengguna ekosistem Google (Gmail, Docs, Sheets, Drive, Maps)',
-          'Analisis video YouTube dan dokumen multimodal panjang',
-          'Verifikasi fakta dan riset informasi terbaru lewat pencarian Google',
+        "bestFor": [
+          "Menulis dan menyunting artikel, email, dan salinan pemasaran",
+          "Membaca beberapa dokumen panjang lalu membandingkan isinya",
+          "Membuat prototipe halaman web atau diagram dan melihat hasilnya langsung"
         ],
-        uniqueCapabilities: [
-          'Ekstensi Google Workspace (@Gmail, @Drive, @YouTube, @Maps)',
-          'Jendela konteks hingga 1 juta - 2 juta token (dapat membaca ribuan baris kode atau video 1 jam)',
-          'Verifikasi fakta otomatis dengan menandai teks hijau/oranye sesuai fakta Google',
-        ],
+        "uniqueCapabilities": [
+          "Artifacts: pratinjau langsung untuk HTML, React, SVG, dan dokumen",
+          "Projects: ruang kerja dengan dokumen acuan dan instruksi khusus proyek",
+          "Extended thinking: waktu berpikir lebih lama untuk soal logika dan koding pada model yang mendukungnya"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Google Gemini',
-        badgeText: 'Gemini 2.5/3.6 Flash & Pro / Google Extensions',
-        themeColor: 'from-blue-600 to-indigo-700',
-        initialPrompt: '@YouTube Tolong rangkumkan poin penting dari video ini dan simpan ke @Docs.',
-        simulatedResponse: 'Tentu! Saya telah mengakses ekstensi **@YouTube** untuk menganalisis video tersebut, dan berhasil membuat draf dokumen di **Google Docs** Anda dengan poin-poin berikut:\n\n1. Pemahaman dasar teknologi LLM\n2. Penerapan teknik prompting RCTF\n3. Strategi memilih LLM yang tepat untuk pekerjaan harian',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Claude (Anthropic)",
+        "badgeText": "Claude / Artifacts Live",
+        "themeColor": "from-amber-700 to-orange-800",
+        "initialPrompt": "Buat komponen tombol interaktif dengan React dan Tailwind. Ada tiga varian: utama, sekunder, dan bahaya.",
+        "simulatedResponse": "Komponen tombol sudah dibuat. Anda bisa mencoba pratinjaunya di panel Artifacts di sebelah kanan, lalu minta perubahan warna atau ukuran lewat chat.",
+        "hotspots": [
           {
-            id: 'gemini-model-picker',
-            x: 20,
-            y: 12,
-            title: 'Model Selector (Gemini 2.5 / 3.6)',
-            description: 'Pilih varian Flash untuk kecepatan tinggi atau Pro untuk penalaran multimodal mendalam.',
-            iconName: 'Zap',
-            tag: 'Performa',
+            "id": "claude-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Sidebar: chat baru dan riwayat",
+            "description": "Mulai obrolan baru, buka daftar chat, dan lanjutkan percakapan dari riwayat terbaru.",
+            "tag": "Navigasi"
           },
           {
-            id: 'gemini-extensions',
-            x: 25,
-            y: 88,
-            title: 'Google Extensions Bar (@GApps)',
-            description: 'Gunakan simbol @ untuk mengaktifkan ekstensi Google Docs, Gmail, Drive, Maps, dan YouTube secara langsung.',
-            iconName: 'AtSign',
-            tag: 'Integrasi',
+            "id": "claude-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Projects",
+            "description": "Ruang kerja yang menyimpan dokumen acuan (PDF, teks, kode) dan instruksi, sehingga setiap chat di dalamnya memakai konteks yang sama.",
+            "tag": "Konteks Dokumen"
           },
           {
-            id: 'gemini-double-check',
-            x: 88,
-            y: 12,
-            title: 'Double-Check Response (Google Search)',
-            description: 'Klik logo Google untuk memverifikasi respon AI terhadap pencarian web nyata secara otomatis.',
-            iconName: 'CheckCheck',
-            tag: 'Verifikasi',
+            "id": "claude-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Artifacts",
+            "description": "Panel di samping chat yang menampilkan kode, halaman web, diagram, atau dokumen hasil Claude secara langsung.",
+            "tag": "Fitur Unggulan"
           },
           {
-            id: 'gemini-live-btn',
-            x: 92,
-            y: 88,
-            title: 'Gemini Live',
-            description: 'Mode obrolan multimodal interaktif yang memahami suara dan kamera secara real-time.',
-            iconName: 'Radio',
-            tag: 'Live Voice',
+            "id": "claude-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Pengaturan dan gaya",
+            "description": "Atur preferensi jawaban dan gaya penulisan agar hasil sesuai kebiasaan Anda. Menu yang tampil dapat berbeda menurut paket dan versi aplikasi.",
+            "tag": "Personalisasi"
           },
+          {
+            "id": "claude-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Pemilih model",
+            "description": "Pilih model sesuai kebutuhan. Secara umum ada model yang lebih cepat dan ringan serta model yang lebih kuat untuk tugas kompleks.",
+            "tag": "Pilihan Model"
+          },
+          {
+            "id": "claude-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Menu lampiran (+) dan pencarian web",
+            "description": "Tombol + untuk mengunggah file dan memilih alat tambahan, termasuk pencarian web untuk informasi terbaru. Pintasan prompt di bawah kolom chat membantu memulai tugas umum.",
+            "tag": "Input"
+          }
         ],
-        specialControls: {
-          type: 'google-apps',
-          title: 'Google Workspace Extensions Simulator',
-          description: 'Coba pilih ekstensi Google di bawah untuk merasakan kemudahan akses file Drive & Gmail dalam prompt!',
-        },
+        "specialControls": {
+          "type": "artifacts",
+          "title": "Claude Artifacts Live Preview Simulator",
+          "description": "Coba klik tab preview untuk melihat bagaimana Claude merender kode React secara otomatis!"
+        }
       },
-      promptingGuide: {
-        llmName: 'Google Gemini',
-        summary: 'Integrasikan AI dengan ekosistem Google Anda melalui @Google Workspace Extensions, Search/Maps Grounding, multimodal 2M token, dan kustomisasi Gems.',
-        bestPractices: [
-          'Gunakan simbol `@` untuk memanggil Google Drive, Gmail, Docs, atau Maps secara langsung.',
-          'Manfaatkan tombol "Double-Check Response" untuk memverifikasi fakta melalui Google Search.',
-          'Unggah video panjang, rekaman audio, atau dokumen PDF 1000 halaman berkat jangkauan konteks 2M token.',
+      "promptingGuide": {
+        "llmName": "Claude",
+        "summary": "Gunakan Artifacts untuk hasil yang bisa dilihat langsung, tag XML untuk memisahkan instruksi dari data, Projects untuk dokumen acuan, dan extended thinking untuk soal yang butuh penalaran bertahap.",
+        "bestPractices": [
+          "Pisahkan instruksi dan data dengan tag seperti <dokumen> dan <tugas> agar tidak tercampur.",
+          "Minta hasil sebagai Artifact bila Anda ingin pratinjau halaman web, diagram, atau dokumen, lalu revisi lewat chat.",
+          "Simpan dokumen yang sering dipakai di Projects, jangan unggah ulang di setiap chat.",
+          "Untuk soal logika atau debugging sulit, aktifkan extended thinking jika tersedia di model dan paket Anda."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Prompting @Google Workspace Extensions',
-            featureName: 'Google Workspace',
-            badge: 'Integrasi Ekosistem',
-            promptExample: `@Google Drive Cari dokumen proposal proyek "Maxy AI Education 2026". \n\nSintesiskan poin-poin utama anggaran biaya dari proposal tersebut, lalu buatkan draf balasan email ke tim keuangan di @Gmail untuk meminta persetujuan pencairan dana.`,
-            explanation: 'Gemini dapat membaca dan menulis antar-layanan Google secara seamlessly melalui panggilan ekstensi `@`.',
-            proTip: 'Ketik `@Google Maps cari lokasi co-working space terbaik di Jakarta Selatan dengan rating di atas 4.5 dan buatkan rutenya`.'
+            "title": "Artifacts: prototipe dashboard yang bisa dicoba",
+            "featureName": "Artifacts",
+            "badge": "Pratinjau Langsung",
+            "promptExample": "Buat dashboard penjualan satu halaman dengan React dan Tailwind sebagai Artifact. Isi: 4 kartu metrik (omzet, pesanan, pelanggan baru, tingkat pengembalian), satu grafik garis tren 6 bulan dengan data contoh, dan tabel 5 produk terlaris. Tema gelap dengan aksen biru.",
+            "explanation": "Claude menampilkan hasilnya di panel samping. Anda dapat langsung mencoba tampilannya, lalu meminta perubahan spesifik seperti mengganti warna kartu atau menambah filter.",
+            "proTip": "Revisi dengan instruksi singkat, misalnya \"Tambahkan filter bulan di atas grafik\". Claude memperbarui Artifact yang sama."
           },
           {
-            title: 'Grounding Fakta Real-time dengan Google Search & Maps',
-            featureName: 'Real-time Grounding',
-            badge: 'Akurasi Berita',
-            promptExample: `Berapa harga saham Alphabet (GOOGL) hari ini dan apa 3 berita utama yang mempengaruhi pergerakannya dalam 24 jam terakhir?\n\nSertakan tautan sumber terverifikasi dari Google Search untuk setiap klaim data yang Anda berikan.`,
-            explanation: 'Gemini terhubung secara langsung dengan indeks pencarian Google real-time untuk data finansial dan berita terbaru.',
-            proTip: 'Klik ikon G (Google) di bawah jawaban Gemini untuk menyoroti kalimat mana yang didukung atau dibantah oleh hasil pencarian web.'
+            "title": "Tag XML untuk analisis dokumen yang disiplin",
+            "featureName": "Tag XML",
+            "badge": "Presisi",
+            "promptExample": "<dokumen>\n[tempel notulen rapat di sini]\n</dokumen>\n\n<aturan>\nHanya gunakan isi di dalam <dokumen>. Jika informasi tidak ada, tulis \"tidak disebutkan\".\n</aturan>\n\n<tugas>\nBuat daftar keputusan rapat dan tindak lanjutnya dalam tabel dengan kolom Keputusan, Penanggung Jawab, dan Tenggat.\n</tugas>",
+            "explanation": "Tag memisahkan data dari perintah, sehingga isi dokumen tidak disangka sebagai instruksi. Aturan \"tidak disebutkan\" mengurangi risiko Claude mengisi bagian yang kosong dengan tebakan.",
+            "proTip": "Anthropic menyarankan tag XML dalam dokumentasi prompting-nya. Nama tag bebas, yang penting konsisten."
           },
           {
-            title: 'Analisis Video & Audio Durasi Panjang (Multimodal 2M Token)',
-            featureName: 'Multimodal Context',
-            badge: '2 Juta Token',
-            promptExample: `[Unggah file rekaman kuliah umum / video YouTube durasi 1.5 jam]\n\nTolong:\n1. Buat stempel waktu (timestamps) untuk setiap perubahan topik utama dalam video ini.\n2. Rangkum penjelasan tentang "Penerapan Transformer Architecture" di menit ke 35:20.\n3. Buatkan 5 soal latihan berdasarkan isi video tersebut.`,
-            explanation: 'Kapasitas context window 2 juta token Gemini memungkinkan analisis langsung file video dan audio utuh tanpa perlu transkripsi manual.',
-            proTip: 'Gemini dapat memproses kombinasi teks, gambar, audio, dan video sekaligus dalam satu prompt tunggal.'
+            "title": "Projects: asisten dengan dokumen acuan tetap",
+            "featureName": "Projects",
+            "badge": "Konteks Tetap",
+            "promptExample": "Instruksi Project: Anda membantu tim HR menyusun balasan kepada kandidat. Gunakan pedoman nada pada file panduan-komunikasi.pdf dan template di file template-email.docx. Jika informasi kandidat kurang, tanyakan dulu.\n\nPrompt di chat: Tulis email penolakan sopan untuk kandidat posisi analis data yang sudah sampai tahap wawancara kedua.",
+            "explanation": "Dokumen dan instruksi tersimpan di Project, sehingga setiap chat baru di dalamnya langsung memakai pedoman yang sama tanpa unggah ulang.",
+            "proTip": "Perbarui file di Project saat pedoman berubah, supaya semua chat berikutnya mengikuti versi terbaru."
+          },
+          {
+            "title": "Extended thinking untuk debugging sulit",
+            "featureName": "Extended thinking",
+            "badge": "Penalaran",
+            "promptExample": "Aktifkan extended thinking. Fungsi di bawah kadang menghasilkan pesanan ganda saat dua permintaan masuk bersamaan. Analisis kemungkinan penyebabnya, urutkan dari yang paling mungkin, lalu usulkan perbaikan beserta satu tes untuk membuktikannya.\n\n<kode>\n[tempel kode di sini]\n</kode>",
+            "explanation": "Extended thinking memberi Claude waktu bernalar lebih lama sebelum menjawab. Ini berguna untuk masalah yang butuh beberapa langkah analisis, bukan untuk pertanyaan sederhana.",
+            "proTip": "Untuk pertanyaan singkat, matikan mode ini agar jawaban lebih cepat."
           }
         ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q4-1',
-          question: 'Apa arti dari arsitektur "Native Multimodal" pada Google Gemini?',
-          options: [
-            'Gemini hanya bisa membaca teks dalam bahasa Inggris.',
-            'Gemini dirancang dari dasar (native) untuk memproses dan memahami teks, gambar, rekaman audio, serta video secara bersamaan tanpa bantuan modal terpisah.',
-            'Gemini hanya dapat dijalankan di sistem operasi Android.',
-            'Gemini adalah aplikasi edit foto konvensional.',
+          "id": "q3-1",
+          "question": "Anda ingin melihat langsung hasil halaman HTML yang dibuat Claude tanpa menyalin kode ke editor. Fitur yang tepat?",
+          "options": [
+            "Projects, yang menyimpan dokumen acuan",
+            "Pencarian web, yang mengambil berita terbaru",
+            "Artifacts, yang menampilkan pratinjau di panel samping",
+            "Tag XML, yang memisahkan kode dari penjelasan di dalam jawaban"
           ],
-          correctAnswer: 1,
-          explanation: 'Gemini dibangun arsitekturnya sejak awal untuk memproses berbagai modalitas media (teks, gambar, audio, dan video) dalam satu jaringan saraf terpadu.',
+          "correctAnswer": 2,
+          "explanation": "Artifacts merender HTML, React, atau SVG secara langsung. Projects menyimpan konteks, bukan menampilkan pratinjau."
         },
         {
-          id: 'q4-2',
-          question: 'Bagaimana cara menggunakan ekstensi Google Workspace di dalam percakapan Gemini?',
-          options: [
-            'Mengetikkan simbol @ disusul nama aplikasi seperti @Drive, @Gmail, atau @YouTube untuk merekap berkas atau email langsung.',
-            'Mengunggah berkas lewat kabel data USB ke server Google.',
-            'Membuka aplikasi kalkulator HP terlebih dahulu.',
-            'Mengirim surat fisik ke kantor Google.',
+          "id": "q3-2",
+          "question": "Tim Anda memakai pedoman gaya penulisan yang sama di banyak chat. Cara paling efisien?",
+          "options": [
+            "Simpan pedoman sebagai file di Projects",
+            "Tempel pedoman di setiap chat baru secara manual",
+            "Minta Claude menghafalnya di satu chat lalu berharap chat lain ikut mengingat",
+            "Pakai satu chat panjang untuk semua pekerjaan agar pedoman tetap terbaca"
           ],
-          correctAnswer: 0,
-          explanation: 'Dengan mengetikkan tag seperti @Drive atau @Gmail, Gemini secara aman menghubungkan percakapan ke berkas atau pesan pribadi pengguna di ekosistem Google.',
+          "correctAnswer": 0,
+          "explanation": "Projects menyimpan file dan instruksi sehingga chat baru langsung memakainya. Menempel ulang boros waktu."
         },
         {
-          id: 'q4-3',
-          question: 'Berapa kapasitas Context Window maksimum yang dimiliki oleh model flagship Gemini untuk analisis dokumen tebal dan video panjang?',
-          options: [
-            '4,000 Token',
-            '32,000 Token',
-            '128,000 Token',
-            '2 Juta Token (dapat membaca video 1 jam atau PDF 1.000 halaman)',
+          "id": "q3-3",
+          "question": "Anda menempelkan notulen rapat dan ingin Claude hanya memakai isi notulen. Teknik prompt yang tepat?",
+          "options": [
+            "Tulis notulen di awal prompt tanpa pemisah, lalu tambahkan tugas di baris berikutnya",
+            "Tambahkan di akhir prompt: \"jangan salah dan jangan mengarang\"",
+            "Unggah notulen di Projects lalu tulis tugas tanpa menyebut sumbernya",
+            "Bungkus notulen dengan tag <dokumen> dan tulis aturan memakai hanya isi tag itu"
           ],
-          correctAnswer: 3,
-          explanation: 'Gemini mendukung hingga 2 juta token context window yang memungkinkan pemrosesan utuh file audio, video, dan buku tebal sekaligus.',
+          "correctAnswer": 3,
+          "explanation": "Tag memisahkan data dari instruksi. Huruf kapital atau permintaan umum tidak membatasi sumber."
         },
         {
-          id: 'q4-4',
-          question: 'Fitur apakah yang diaktifkan ketika mengeklik tombol "Double-Check Response" (logo Google) di bawah jawaban Gemini?',
-          options: [
-            'Verifikasi fakta otomatis dengan mencari sumber terkait di mesin pencari Google Search.',
-            'Mencetak jawaban ke printer fisik.',
-            'Menghapus percakapan secara permanen.',
-            'Mengubah font tulisan menjadi bercetak miring.',
+          "id": "q3-4",
+          "question": "Anda mengajukan soal logika berlapis yang sering salah dijawab. Pilihan yang paling masuk akal?",
+          "options": [
+            "Minta jawaban sesingkat mungkin satu kata",
+            "Aktifkan extended thinking bila tersedia, agar Claude bernalar lebih lama sebelum menjawab",
+            "Minta Claude membuat Artifact agar jawabannya otomatis diperiksa dan diberi tanda benar atau salah",
+            "Pindahkan soal ke Projects"
           ],
-          correctAnswer: 0,
-          explanation: 'Fitur Double-check mencocokkan setiap kalimat jawaban Gemini dengan hasil Google Search dan mewarnainya hijau jika dikonfirmasi oleh fakta web.',
+          "correctAnswer": 1,
+          "explanation": "Soal bertahap diuntungkan oleh waktu berpikir tambahan. Jawaban satu kata justru mengurangi ruang penalaran."
         },
         {
-          id: 'q4-5',
-          question: 'Bagaimana cara membuat asisten AI kustom yang dikhususkan untuk peran spesifik (seperti Coding Coach) di Gemini?',
-          options: [
-            'Menggunakan fitur "Gemini Gems"',
-            'Membeli hardware komputer baru',
-            'Mengirim email ke customer service Google',
-            'Menggunakan aplikasi Google Drive',
+          "id": "q3-5",
+          "question": "Manakah deskripsi tingkatan model Claude yang paling tepat?",
+          "options": [
+            "Haiku paling kuat, Opus paling ringan",
+            "Opus cepat dan ringan, Haiku seimbang, Sonnet untuk tugas paling kompleks",
+            "Haiku cepat dan ringan, Sonnet seimbang, Opus untuk tugas paling kompleks",
+            "Haiku khusus kode, Sonnet khusus tulisan, Opus khusus gambar"
           ],
-          correctAnswer: 0,
-          explanation: 'Gemini Gems memungkinkan pengguna membuat asisten terpersonalisasi yang dikonfigurasi dengan instruksi khusus dan berkas pengetahuan.',
-        },
+          "correctAnswer": 2,
+          "explanation": "Anthropic memakai nama Haiku, Sonnet, dan Opus untuk model yang makin besar dan kuat. Nomor versi dan daftar model dapat berubah."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Artifacts",
+          "question": "Anda ingin melihat langsung prototipe halaman web dari Claude, lalu mengubah warna tombolnya lewat chat. Kemampuan mana yang mendukung hal ini?",
+          "options": [
+            "Projects, yang menyimpan dokumen acuan dan menampilkan hasil kode secara langsung",
+            "Artifacts, yang menampilkan hasil seperti HTML atau React di panel samping chat",
+            "Extended thinking, yang memberi waktu berpikir lalu menjalankan halaman web otomatis",
+            "Constitutional AI, yang menyediakan pratinjau agar hasil kode tetap aman dibuka"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Artifacts adalah panel pratinjau untuk HTML, React, SVG, dan dokumen. Projects menyimpan konteks, bukan pratinjau, dan extended thinking hanya memperpanjang penalaran."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Projects",
+          "question": "Sebuah tim ingin setiap chat baru langsung memakai pedoman komunikasi yang sama. Kontrol mana yang tepat dipakai?",
+          "options": [
+            "Sidebar riwayat, karena chat lama otomatis menjadi acuan untuk chat baru",
+            "Pemilih model, karena model yang sama akan mengingat pedoman antar chat",
+            "Panel Artifacts, karena dokumen yang tampil di sana tersimpan otomatis untuk dipakai di chat lain",
+            "Projects, yang menyimpan dokumen acuan dan instruksi untuk semua chat di dalamnya"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Projects menjaga dokumen dan instruksi tetap tersedia di tiap chat dalam ruang kerja itu. Riwayat hanya daftar obrolan, dan pemilih model tidak menyimpan konteks."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Tag XML",
+          "question": "Anda menempel notulen rapat dan meminta daftar keputusan. Mengapa memisahkan notulen dengan tag seperti <dokumen> membantu?",
+          "options": [
+            "Isi notulen tidak tercampur dengan perintah, sehingga Claude tahu mana data dan mana tugas",
+            "Claude otomatis menjalankan semua kalimat di dalam tag sebagai instruksi tambahan yang mengalahkan perintah Anda",
+            "Tag membuat Claude menyimpan notulen itu ke Projects untuk dipakai di chat berikutnya",
+            "Tag mengaktifkan extended thinking sehingga jawaban pasti lebih akurat dan lengkap"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Tag membatasi data agar tidak dianggap perintah. Tag tidak menyimpan file dan tidak mengaktifkan mode berpikir, dan hasilnya tetap perlu Anda periksa."
+        }
+      }
+    }
   },
   {
-    id: 5,
-    slug: 'perplexity',
-    title: 'Pengenalan Perplexity',
-    subtitle: 'Mesin Jawaban AI & Pencarian Berbasis Sitasi Real-Time',
-    icon: 'Search',
-    badge: 'Mesin Riset Web',
-    estimatedMinutes: 10,
-    content: {
-      overview: {
-        tagline: 'Pencarian informasi generasi baru menggantikan mesin pencari konvensional',
-        description: 'Perplexity AI dirancang sebagai "Answer Engine" (mesin pembuat jawaban). Berbeda dengan mesin pencari biasa yang memberi deretan link web, Perplexity membaca berbagai halaman web secara real-time lalu merangkum jawaban lengkap yang disertai nomor sitasi/sumber terpercaya.',
-        developer: 'Perplexity AI',
-        releaseYear: '2022',
-        keyAdvantages: [
+    "id": 4,
+    "slug": "gemini",
+    "title": "Pengenalan Gemini",
+    "subtitle": "Multimodal Asli & Terintegrasi Ekosistem Google",
+    "icon": "Sparkle",
+    "badge": "Multimodal Native",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Asisten AI Google yang terhubung ke Gmail, Drive, YouTube, dan Pencarian Google",
+        "description": "Gemini adalah keluarga model AI dari Google DeepMind sekaligus nama aplikasi asistennya. Modelnya dirancang multimodal sejak awal, jadi satu model bisa membaca teks, gambar, audio, video, dan kode. Nilai tambah utamanya ada di integrasi: Gemini bisa bekerja dengan Gmail, Google Drive, Docs, YouTube, dan Maps, serta memakai Pencarian Google untuk mengecek informasi.",
+        "developer": "Google / Google DeepMind",
+        "releaseYear": "2023",
+        "keyAdvantages": [
           {
-            title: 'Sitasi & Sumber Terbuka Real-Time',
-            description: 'Setiap klaim jawaban selalu dilengkapi angka rujukan [1], [2] yang dapat diklik langsung ke artikel aslinya.',
-            icon: 'Link',
+            "title": "Multimodal sejak dirancang",
+            "description": "Satu model memproses teks, gambar, audio, video, dan kode. Anda bisa mengunggah foto tabel atau rekaman rapat dan langsung bertanya tentang isinya.",
+            "icon": "Layers"
           },
           {
-            title: 'Pro Search & Focus Mode',
-            description: 'Fitur Pro Search melakukan pencarian multi-langkah cerdas dan dapat memfilter pencarian (Web, Academic/ArXiv, Writing, YouTube, Reddit).',
-            icon: 'Filter',
+            "title": "Terhubung ke aplikasi Google",
+            "description": "Dengan izin Anda, Gemini bisa mencari email di Gmail, membaca berkas di Drive, dan merangkum video YouTube dari dalam percakapan.",
+            "icon": "Globe"
           },
           {
-            title: 'Perplexity Collections / Spaces',
-            description: 'Mengorganisir riset ke dalam folder khusus yang dapat dibagikan dan dilengkapi dengan kustomisasi prompt.',
-            icon: 'FolderPlus',
+            "title": "Double-check response",
+            "description": "Tombol ini mencocokkan kalimat jawaban dengan hasil Pencarian Google. Kalimat yang didukung sumber ditandai hijau, yang berbeda dari sumber ditandai oranye.",
+            "icon": "SearchCheck"
           },
           {
-            title: 'Dukungan Multi-Model Selector',
-            description: 'Pengguna Pro dapat memilih mesin AI di balik pencarian (Claude 3.7, GPT-4o, Sonar, atau DeepSeek).',
-            icon: 'SlidersHorizontal',
-          },
+            "title": "Konteks panjang",
+            "description": "Model Gemini menerima masukan yang sangat panjang, sehingga satu laporan tebal atau video panjang bisa dianalisis sekaligus. Batas pastinya berbeda per paket dan model.",
+            "icon": "Image"
+          }
         ],
-        bestFor: [
-          'Riset akademis, jurnal ilmiah, dan analisis berita terkini',
-          'Pencarian fakta cepat tanpa terganggu iklan atau artikel SEO spam',
-          'Eksplorasi topik rumit dengan pertanyaan lanjutan (Follow-up questions)',
+        "bestFor": [
+          "Pengguna harian Gmail, Drive, Docs, dan Sheets yang ingin satu asisten untuk semuanya",
+          "Pelajar dan pekerja yang perlu merangkum video, PDF panjang, atau rekaman kuliah",
+          "Riset cepat yang jawabannya perlu dicek ulang ke Pencarian Google"
         ],
-        uniqueCapabilities: [
-          'Menampilkan kartu sitasi berita/web terverifikasi di atas jawaban',
-          'Focus Selector (Academic, Social, Web, YouTube, Computational)',
-          'Saran pertanyaan lanjutan (Follow-up prompts) yang relevan secara otomatis',
-        ],
+        "uniqueCapabilities": [
+          "Aplikasi terhubung: Gmail, Drive, Docs, YouTube, Maps, dan Kalender lewat izin akun Google",
+          "Gems: asisten buatan sendiri dengan instruksi tetap dan berkas rujukan",
+          "Canvas dan Deep Research: ruang edit berdampingan dan laporan riset multi-sumber"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Perplexity AI',
-        badgeText: 'Pro Search / Live Citations',
-        themeColor: 'from-cyan-600 to-blue-800',
-        initialPrompt: 'Berapa jumlah pengguna AI di dunia saat ini dan apa dampaknya?',
-        simulatedResponse: 'Berdasarkan data riset terbaru tahun 2025-2026 [1][2]:\n\n• **Jumlah Pengguna**: Diperkirakan terdapat lebih dari 1.8 miliar pengguna aktif mingguan alat AI generatif secara global [1].\n• **Dampak Utama**: Meningkatkan efisiensi kerja hingga 40% di sektor penulisan dan pemrograman [3].\n\n**Sumber Sitasi:**\n[1] TechReport 2026 - Global AI Adoption\n[2] Statista Research - Active Generative AI Users\n[3] MIT Technology Review - Productivity Metrics',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Google Gemini",
+        "badgeText": "Aplikasi Gemini / Aplikasi Google terhubung",
+        "themeColor": "from-blue-600 to-indigo-700",
+        "initialPrompt": "@YouTube Rangkum video ini menjadi 5 poin utama beserta menit kemunculannya, lalu simpan ringkasannya ke @Docs.",
+        "simulatedResponse": "Berikut ringkasan video dalam 5 poin, lengkap dengan menit kemunculannya:\n\n1. 00:45 Definisi LLM dan cara kerjanya secara garis besar\n2. 04:10 Struktur prompt RCTF (Role, Context, Task, Format)\n3. 09:30 Contoh prompt sebelum dan sesudah diperbaiki\n4. 14:05 Cara memilih LLM sesuai jenis pekerjaan\n5. 18:20 Kesalahan umum pemula\n\nRingkasan ini sudah disimpan sebagai dokumen baru di **Google Docs** Anda.",
+        "hotspots": [
           {
-            id: 'perplexity-sources-cards',
-            x: 50,
-            y: 20,
-            title: 'Kartu Sumber Sitasi',
-            description: 'Deretan tautan artikel web nyata yang dibaca Perplexity untuk menyusun jawaban ini.',
-            iconName: 'ExternalLink',
-            tag: 'Transparansi',
+            "id": "gemini-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Cari Chat dan Library",
+            "description": "Cari riwayat percakapan dengan kata kunci. Library menyimpan berkas dan hasil karya yang pernah dibuat bersama Gemini.",
+            "tag": "Navigasi"
           },
           {
-            id: 'perplexity-pro-toggle',
-            x: 18,
-            y: 88,
-            title: 'Pro Search Toggle',
-            description: 'Mengaktifkan mode penalaran berulang yang mengajukan pertanyaan klarifikasi sebelum mencari.',
-            iconName: 'Compass',
-            tag: 'Riset Cerdas',
+            "id": "gemini-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Gems dan Notebooks",
+            "description": "Gems adalah asisten buatan sendiri dengan instruksi tetap. Notebooks menyimpan sumber untuk riset yang jawabannya merujuk ke sumber itu.",
+            "tag": "Asisten Khusus"
           },
           {
-            id: 'perplexity-focus-mode',
-            x: 35,
-            y: 88,
-            title: 'Focus Selector',
-            description: 'Membatasi sumber pencarian khusus ke Academic (Jurnal), Reddit (Pengalaman nyata), atau YouTube.',
-            iconName: 'Target',
-            tag: 'Filter Sumber',
+            "id": "gemini-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Alat pembuat gambar dan media",
+            "description": "Pilih alat dari menu di kotak chat untuk membuat gambar atau konten kreatif lain dari deskripsi teks.",
+            "tag": "Kreasi Media"
           },
           {
-            id: 'perplexity-followup',
-            x: 50,
-            y: 92,
-            title: 'Suggested Follow-Up Prompts',
-            description: 'Rekomendasi pertanyaan berikutnya untuk memperdalam topik pembahasan.',
-            iconName: 'HelpCircle',
-            tag: 'Eksplorasi',
+            "id": "gemini-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Canvas dan Deep Research",
+            "description": "Canvas membuka panel edit di samping chat untuk dokumen atau kode. Deep Research menyusun laporan dari banyak sumber web.",
+            "tag": "Produktivitas"
           },
+          {
+            "id": "gemini-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Aplikasi terhubung (Drive, Gmail)",
+            "description": "Izinkan Gemini membaca berkas Drive atau email Gmail agar pertanyaan Anda dijawab dari data Anda sendiri.",
+            "tag": "Integrasi"
+          },
+          {
+            "id": "gemini-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan model dan mode berpikir",
+            "description": "Model cepat cocok untuk tugas ringan. Model yang lebih besar atau mode berpikir lebih cocok untuk penalaran, analisis, dan kode.",
+            "tag": "Model"
+          },
+          {
+            "id": "gemini-guide-7",
+            "x": 0,
+            "y": 0,
+            "title": "Personalisasi dan lokasi",
+            "description": "Atur instruksi dan preferensi pribadi serta izin lokasi. Semuanya bisa dimatikan dari pengaturan.",
+            "tag": "Personalisasi"
+          }
         ],
-        specialControls: {
-          type: 'perplexity-sources',
-          title: 'Perplexity Interactive Citation Viewer',
-          description: 'Klik angka sitasi [1] atau [2] untuk melihat ringkasan rujukan artikel ilmiah!',
-        },
+        "specialControls": {
+          "type": "google-apps",
+          "title": "Google Workspace Extensions Simulator",
+          "description": "Pilih aplikasi Google di bawah dan lihat bagaimana tag @ mengubah isi prompt."
+        }
       },
-      promptingGuide: {
-        llmName: 'Perplexity AI',
-        summary: 'Transformasikan pencarian informasi menjadi riset mendalam dengan Pro Search, Deep Research, Focus Modes (Academic/Writing/Wolfram), dan Sitasi Sumber.',
-        bestPractices: [
-          'Aktifkan Pro Search untuk riset interaktif yang mengajukan pertanyaan klarifikasi.',
-          'Pilih Focus Mode "Academic" saat membutuhkan referensi jurnal ilmiah terindeks ArXiv/PubMed.',
-          'Gunakan Collections untuk mengelompokkan thread riset dan berbagi dengan tim.',
+      "promptingGuide": {
+        "llmName": "Google Gemini",
+        "summary": "Gemini paling berguna bila prompt menyebut sumber data yang jelas (Drive, Gmail, video), tugas yang spesifik, dan format hasil. Cek ulang klaim penting dengan Double-check response.",
+        "bestPractices": [
+          "Sebut sumbernya secara eksplisit, misalnya nama berkas di Drive atau rentang tanggal email, agar Gemini tidak menebak.",
+          "Untuk video atau dokumen panjang, minta stempel waktu atau nomor halaman supaya setiap poin bisa dicek.",
+          "Pakai Double-check response untuk angka, nama, dan tanggal sebelum dikutip di laporan.",
+          "Simpan instruksi yang Anda ulang-ulang sebagai Gem, jangan menempelkannya di setiap chat."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Riset Pasar & Akademik dengan Pro Search & Deep Research',
-            featureName: 'Deep Research Mode',
-            badge: 'Multi-step Web Crawling',
-            promptExample: `[Aktifkan Pro Search & Deep Research]\n\nLakukan analisis komparatif mendalam mengenai adopsi mobil listrik (EV) di Asia Tenggara tahun 2025-2026.\n\nFokus Riset:\n1. Kebijakan insentif pemerintah di Indonesia, Thailand, dan Vietnam.\n2. Volume penjualan dan pangsa pasar merek lokal vs Tiongkok.\n3. Tantangan infrastruktur stasiun pengisian daya (SPKLU).\n\nSajikan analisis komprehensif lengkap dengan sitasi nomor ke setiap laporan resmi.`,
-            explanation: 'Pro Search melakukan belasan pencarian simultan, memfilter sumber terpercaya, dan merangkum analisis dalam bentuk laporan lengkap.',
-            proTip: 'Perplexity akan menanyakan 1-2 pertanyaan klarifikasi sebelum memulai riset untuk memastikan arah analisis sesuai kebutuhan Anda.'
+            "title": "Mengolah data Gmail dan Drive",
+            "featureName": "Aplikasi terhubung",
+            "badge": "Integrasi Google",
+            "promptExample": "@Gmail Cari email dari vendor percetakan dalam 14 hari terakhir yang membahas harga. Buat tabel berisi tanggal, nama pengirim, dan penawaran harga. Lalu @Drive cari berkas \"Anggaran Event Q3\" dan bandingkan penawaran itu dengan pos cetak di sana.",
+            "explanation": "Prompt menyebut sumber, rentang waktu, format tabel, dan pembanding. Gemini tidak perlu menebak data mana yang dimaksud.",
+            "proTip": "Jika hasil kosong, periksa dulu apakah aplikasi terhubung sudah diaktifkan di pengaturan."
           },
           {
-            title: 'Memanfaatkan Focus Modes (Academic, Writing, WolframAlpha)',
-            featureName: 'Focus Selector',
-            badge: 'Filter Sumber',
-            promptExample: `[Pilih Focus Mode: Academic]\n\nCari studi literatur terbaru tentang efek terapi kognitif perilaku (CBT) berbasis aplikasi smartphone terhadap tingkat kecemasan remaja.\n\nKriteria:\n- Hanya publikasi jurnal peer-reviewed tahun 2024-2026\n- Sertakan metrik effect size (Cohen's d) jika ada\n- Tampilkan sitasi DOI resmi untuk setiap artikel.`,
-            explanation: 'Focus Mode membatasi ruang pencarian Perplexity hanya pada database akademik seperti ArXiv, JSTOR, dan PubMed.',
-            proTip: 'Pilih mode "Computational / WolframAlpha" untuk menyelesaikan persamaan matematika rumit dan visualisasi data sains.'
+            "title": "Mengecek jawaban dengan Pencarian Google",
+            "featureName": "Double-check response",
+            "badge": "Verifikasi",
+            "promptExample": "Jelaskan perbedaan BPJS Kesehatan kelas 1, 2, dan 3 untuk peserta mandiri. Sebutkan tahun data yang Anda pakai dan tandai bagian yang mungkin sudah berubah.",
+            "explanation": "Meminta tahun data dan penanda ketidakpastian memudahkan Anda memilih kalimat mana yang perlu dicek dengan tombol Double-check response.",
+            "proTip": "Kalimat tanpa warna berarti tidak ada informasi pembanding yang ditemukan, bukan berarti benar."
+          },
+          {
+            "title": "Menganalisis video atau rekaman panjang",
+            "featureName": "Multimodal",
+            "badge": "Video dan Audio",
+            "promptExample": "[Unggah rekaman kuliah 90 menit]\n\n1. Buat daftar topik beserta menit mulainya.\n2. Jelaskan bagian tentang regresi logistik dengan bahasa untuk pemula.\n3. Buat 5 soal latihan pilihan ganda dari isi rekaman, lengkap dengan kunci jawaban.",
+            "explanation": "Tiga tugas bernomor dengan hasil yang berbeda bentuknya membuat jawaban terstruktur dan mudah diperiksa.",
+            "proTip": "Jika jawaban tampak melenceng, minta Gemini mengutip menit tempat informasi itu muncul."
+          },
+          {
+            "title": "Membuat Gem untuk pekerjaan berulang",
+            "featureName": "Gems",
+            "badge": "Kustomisasi",
+            "promptExample": "Nama Gem: Editor Laporan Mingguan\n\nInstruksi: Anda editor yang merapikan laporan mingguan tim marketing. Pertahankan angka dan nama asli. Ubah kalimat menjadi aktif, maksimal 20 kata per kalimat. Hasilkan tiga bagian: Capaian, Kendala, Rencana. Jika data kurang, tulis pertanyaan di akhir, jangan mengarang.",
+            "explanation": "Instruksi Gem berisi peran, aturan gaya, format, dan perilaku saat data kurang. Hasilnya konsisten tanpa mengetik ulang.",
+            "proTip": "Unggah satu contoh laporan yang bagus sebagai berkas rujukan Gem."
           }
         ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q5-1',
-          question: 'Apa perbedaan utama Perplexity AI dibanding mesin pencari tradisional?',
-          options: [
-            'Perplexity hanya bisa dibuka di malam hari.',
-            'Perplexity langsung merangkum jawaban lengkap berbasis sitasi nomor sumber terpercaya, bukan sekadar daftar tautan iklan.',
-            'Perplexity tidak menggunakan koneksi internet.',
-            'Perplexity khusus untuk membuat gambar.',
+          "id": "q4-1",
+          "question": "Anda ingin Gemini menjawab berdasarkan isi dokumen anggaran di Google Drive, bukan dari pengetahuan umumnya. Langkah mana yang paling tepat?",
+          "options": [
+            "Tempel judul berkas saja tanpa mengaktifkan apa pun",
+            "Minta Gemini mengingat isi berkas dari percakapan di Gmail minggu lalu tanpa membukanya",
+            "Aktifkan aplikasi terhubung Drive, lalu sebut nama berkasnya di prompt",
+            "Tulis \"@Gmail\" di awal prompt agar berkas Drive ikut terbaca"
           ],
-          correctAnswer: 1,
-          explanation: 'Perplexity membaca berbagai sumber terverifikasi dan merangkum satu jawaban utuh beserta rujukan nomor sitasinya.',
+          "correctAnswer": 2,
+          "explanation": "Gemini perlu izin akses ke Drive, dan nama berkas membantunya memilih sumber yang benar. Judul tanpa izin tidak memberi akses ke isi berkas."
         },
         {
-          id: 'q5-2',
-          question: 'Mode pencarian mana di Perplexity yang harus dipilih jika Anda membutuhkan rujukan jurnal ilmiah terindeks ArXiv & PubMed?',
-          options: [
-            'Focus Mode: Social',
-            'Focus Mode: Academic',
-            'Focus Mode: Writing',
-            'Focus Mode: YouTube',
+          "id": "q4-2",
+          "question": "Gemini menjawab pertanyaan tentang aturan pajak dengan yakin. Sebelum angkanya masuk laporan, apa yang sebaiknya dilakukan?",
+          "options": [
+            "Pakai Double-check response lalu buka sumber untuk kalimat berwarna oranye atau tanpa warna",
+            "Percaya karena nada jawabannya meyakinkan",
+            "Tanya ulang dengan kalimat yang sama hingga jawabannya berubah",
+            "Minta Gemini menyebut tingkat keyakinannya, lalu pakai angkanya jika keyakinan di atas 90 persen"
           ],
-          correctAnswer: 1,
-          explanation: 'Focus Mode Academic menyaring sumber pencarian khusus pada jurnal ilmiah peer-reviewed dan makalah akademis.',
+          "correctAnswer": 0,
+          "explanation": "Double-check mencocokkan kalimat dengan hasil pencarian. Nada yakin tidak menjamin akurasi, dan menanyakan hal yang sama berulang tidak menambah bukti."
         },
         {
-          id: 'q5-3',
-          question: 'Apa keunggulan utama dari fitur "Pro Search & Deep Research" di Perplexity?',
-          options: [
-            'Melakukan pencarian multi-langkah independen di puluhan situs dan mengajukan pertanyaan klarifikasi sebelum menjawab.',
-            'Mematikan layar HP secara otomatis.',
-            'Mengubah font tulisan menjadi besar.',
-            'Menghapus semua file di Google Drive.',
+          "id": "q4-3",
+          "question": "Apa arti model \"multimodal\" pada Gemini?",
+          "options": [
+            "Satu aplikasi bisa dipakai bersamaan di ponsel, laptop, dan tablet",
+            "Model bisa menjawab dalam banyak bahasa sekaligus dalam satu kalimat",
+            "Model terdiri dari beberapa model terpisah yang dipilih otomatis untuk tiap pertanyaan Anda",
+            "Satu model bisa memproses beberapa jenis masukan seperti teks, gambar, audio, dan video"
           ],
-          correctAnswer: 0,
-          explanation: 'Pro Search dan Deep Research menggali informasi secara mendalam dan interaktif untuk memberikan jawaban yang akurat dan komprehensif.',
+          "correctAnswer": 3,
+          "explanation": "Multimodal merujuk pada jenis data yang dipahami model, bukan perangkat, bahasa, atau jumlah model."
         },
         {
-          id: 'q5-4',
-          question: 'Fitur apakah yang digunakan untuk mengelompokkan thread riset Perplexity ke dalam folder terstruktur yang dapat dibagikan?',
-          options: [
-            'Perplexity Collections / Spaces',
-            'Google Chrome Bookmarks',
-            'Windows File Explorer',
-            'WhatsApp Group',
+          "id": "q4-4",
+          "question": "Anda setiap minggu meminta Gemini merapikan laporan dengan aturan gaya yang sama dan selalu menempel ulang aturannya. Fitur mana yang menghemat langkah ini?",
+          "options": [
+            "Canvas, karena bisa menyimpan prompt lama",
+            "Gems, dengan aturan gaya disimpan sebagai instruksi tetap",
+            "Double-check response, karena mengingat aturan gaya dari chat sebelumnya",
+            "Deep Research, karena menyusun laporan otomatis"
           ],
-          correctAnswer: 0,
-          explanation: 'Perplexity Collections (Spaces) memungkinkan pengguna menyimpan, menyusun, dan membagikan hasil riset tematik bersama tim.',
+          "correctAnswer": 1,
+          "explanation": "Gem menyimpan instruksi dan berkas rujukan untuk dipakai berulang. Canvas hanya ruang edit, dan Deep Research untuk riset sumber web."
         },
+        {
+          "id": "q4-5",
+          "question": "Anda ingin menyunting draf proposal sambil terus berdiskusi dengan Gemini tentang perubahannya. Fitur apa yang paling cocok?",
+          "options": [
+            "Deep Research, karena menulis ulang seluruh dokumen secara otomatis tanpa perlu diskusi",
+            "Gems, karena menampilkan dokumen di samping chat",
+            "Canvas, karena dokumen tampil di panel samping dan bisa diedit bersama chat",
+            "Double-check response, karena mengedit teks langsung"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Canvas dirancang untuk menyunting dokumen atau kode berdampingan dengan percakapan. Fitur lain punya fungsi yang berbeda."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Aplikasi terhubung",
+          "question": "Anda ingin Gemini mencari penawaran vendor di email lalu membandingkannya dengan berkas anggaran. Kemampuan khas mana yang dipakai?",
+          "options": [
+            "Double-check response, yang membaca isi Gmail dan Drive untuk mencocokkan jawaban",
+            "Pembuat gambar, yang mengubah email dan berkas anggaran menjadi tabel perbandingan",
+            "Mode berpikir, yang otomatis mengakses semua akun Google tanpa perlu izin",
+            "Aplikasi terhubung, yang dengan izin akun Google membuka akses ke Gmail dan Drive"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Aplikasi terhubung memberi Gemini akses ke Gmail, Drive, dan layanan lain setelah Anda mengizinkannya. Double-check hanya memeriksa jawaban terhadap Pencarian Google."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Gems",
+          "question": "Anda mengulang instruksi gaya yang sama di setiap chat untuk merapikan laporan. Kontrol mana yang menghapus kebutuhan itu?",
+          "options": [
+            "Cari Chat, karena pencarian riwayat akan menjalankan ulang instruksi lama di setiap chat baru",
+            "Gems, asisten buatan sendiri dengan instruksi tetap yang bisa dipakai berulang",
+            "Alat pembuat gambar, karena alat ini menyimpan gaya penulisan Anda",
+            "Pilihan model, karena model besar selalu mengingat gaya dari chat sebelumnya"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Gem menyimpan instruksi tetap sehingga tidak perlu diketik ulang. Pencarian hanya menemukan chat lama dan tidak menjalankan instruksinya."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Aplikasi terhubung",
+          "question": "Anda ingin mencari email penawaran harga. Prompt mana yang paling tepat dipakai dengan aplikasi terhubung?",
+          "options": [
+            "Cari email saya yang kira-kira membahas harga lalu simpulkan vendor mana yang terbaik",
+            "@Gmail tampilkan semua email di kotak masuk saya dan pilih sendiri yang penting",
+            "@Gmail cari email dari vendor percetakan dalam 14 hari terakhir tentang harga, lalu buat tabel tanggal dan penawaran",
+            "Ingat-ingat email penawaran yang pernah saya terima dan ringkas tanpa perlu mencarinya"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Menyebut aplikasi, pengirim, rentang waktu, dan format membuat Gemini tidak menebak data mana yang dimaksud. Prompt longgar memaksa Gemini memilih sendiri."
+        }
+      }
+    }
   },
   {
-    id: 6,
-    slug: 'copilot',
-    title: 'Pengenalan Microsoft Copilot',
-    subtitle: 'Asisten AI Terintegrasi Windows, Edge, & Microsoft 365',
-    icon: 'Bot',
-    badge: 'Produktivitas Kantor',
-    estimatedMinutes: 10,
-    content: {
-      overview: {
-        tagline: 'Asisten AI cerdas bawaan Microsoft untuk pekerjaan kantor dan navigasi Windows',
-        description: 'Microsoft Copilot (sebelumnya Bing Chat) dikembangkan hasil kemitraan strategis Microsoft dengan OpenAI. Copilot terintegrasi langsung ke sistem operasi Windows 11, peramban Microsoft Edge, serta aplikasi perkantoran Microsoft 365 (Word, Excel, PowerPoint, Outlook).',
-        developer: 'Microsoft & OpenAI',
-        releaseYear: '2023',
-        keyAdvantages: [
+    "id": 5,
+    "slug": "perplexity",
+    "title": "Pengenalan Perplexity",
+    "subtitle": "Mesin Jawaban AI & Pencarian Berbasis Sitasi Real-Time",
+    "icon": "Search",
+    "badge": "Mesin Riset Web",
+    "estimatedMinutes": 10,
+    "content": {
+      "overview": {
+        "tagline": "Mesin jawaban berbasis pencarian web, dengan sumber di setiap klaim",
+        "description": "Perplexity menggabungkan pencarian web dengan model bahasa. Anda mengajukan pertanyaan, Perplexity mencari halaman yang relevan, lalu menyusun satu jawaban lengkap dengan sitasi bernomor yang bisa diklik ke sumbernya. Karena sumbernya terlihat, Anda bisa memeriksa sendiri apakah klaim itu benar-benar ada di halaman rujukan.",
+        "developer": "Perplexity AI",
+        "releaseYear": "2022",
+        "keyAdvantages": [
           {
-            title: 'Integrasi Microsoft 365 & Windows',
-            description: 'Dapat membuat slide PowerPoint otomatis dari dokumen Word dan merangkum email Outlook dalam seketika.',
-            icon: 'FileCode',
+            "title": "Sitasi di setiap jawaban",
+            "description": "Klaim dalam jawaban diberi nomor rujukan yang mengarah ke halaman asli, sehingga pembaca bisa memeriksa sumbernya.",
+            "icon": "Link"
           },
           {
-            title: 'Pilihan Conversation Style',
-            description: 'Memiliki 3 mode karakter jawaban: Creative (kreatif & DALL-E), Balanced (seimbang), dan Precise (singkat & fakta presisi).',
-            icon: 'Sliders',
+            "title": "Pro Search dan Deep Research",
+            "description": "Pro Search menangani pertanyaan kompleks dengan beberapa langkah pencarian. Deep Research menyusun laporan yang lebih panjang dari banyak sumber.",
+            "icon": "Filter"
           },
           {
-            title: 'Integrasi Web Edge Sidebar',
-            description: 'Mampu membaca dan merangkum halaman web atau PDF yang sedang dibuka di browser Edge secara berdampingan.',
-            icon: 'Sidebar',
+            "title": "Spaces",
+            "description": "Ruang kerja per topik atau proyek untuk mengelompokkan thread dan berkas, dengan instruksi khusus untuk ruang itu.",
+            "icon": "FolderPlus"
           },
           {
-            title: 'Pembuat Gambar Designer (DALL-E 3)',
-            description: 'Dilengkapi pembuatan gambar gratis menggunakan teknologi DALL-E 3 bawaan.',
-            icon: 'Sparkles',
-          },
+            "title": "Pilihan sumber pencarian",
+            "description": "Anda dapat mempersempit pencarian ke jenis sumber tertentu, misalnya akademik, dan pada paket tertentu juga ke berkas sendiri.",
+            "icon": "SlidersHorizontal"
+          }
         ],
-        bestFor: [
-          'Pekerja kantoran yang menggunakan Microsoft Word, Excel, PowerPoint, dan Outlook',
-          'Rangkuman artikel web dan PDF saat menggunakan browser Microsoft Edge',
-          'Pembuatan draf presentasi dan gambar visual cepat',
+        "bestFor": [
+          "Riset awal dan pengecekan fakta yang perlu rujukan sumber",
+          "Menelusuri berita dan topik terbaru yang tidak ada dalam data latihan model",
+          "Mahasiswa dan peneliti yang mengumpulkan literatur sebelum membaca sumber aslinya"
         ],
-        uniqueCapabilities: [
-          'Pengubah gaya percakapan (Creative / Balanced / Precise)',
-          'Tombol Copilot dedicated di keyboard laptop Windows terbaru',
-          'Membaca dokumen PDF di Edge Sidebar tanpa perlu mengunduh file',
-        ],
+        "uniqueCapabilities": [
+          "Sitasi bernomor pada setiap klaim, langsung ke halaman sumber",
+          "Pembatasan jenis sumber, misalnya akademik, agar hasil lebih relevan",
+          "Pertanyaan lanjutan dalam thread yang sama tanpa mengulang konteks"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Microsoft Copilot',
-        badgeText: 'Windows 11 / M365 / Designer',
-        themeColor: 'from-blue-500 to-cyan-600',
-        initialPrompt: 'Buatkan kerangka presentasi PowerPoint tentang Pengenalan AI bagi Pemula.',
-        simulatedResponse: 'Tentu! Berikut adalah kerangka 5 Slide PowerPoint:\n\n• **Slide 1**: Judul - "Selamat Datang di Era AI Navigator"\n• **Slide 2**: Apa itu LLM? (Penjelasan dasar & contoh)\n• **Slide 3**: Teknik Prompting RCTF untuk hasil maksimal\n• **Slide 4**: Perbandingan ChatGPT, Claude, & Gemini\n• **Slide 5**: Kesimpulan & Langkah Pertama Anda\n\n*Anda juga dapat mengklik tombol "Export to PowerPoint" jika membuka di Microsoft 365!*',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Perplexity AI",
+        "badgeText": "Pro Search / Sitasi",
+        "themeColor": "from-cyan-600 to-blue-800",
+        "initialPrompt": "Apa saja kebijakan insentif kendaraan listrik di Indonesia yang berlaku saat ini? Sertakan sumber resmi.",
+        "simulatedResponse": "Berdasarkan sumber yang ditemukan [1][2]:\n\n• **Insentif pajak**: Pemerintah memberi keringanan pajak untuk kendaraan listrik berbasis baterai dengan syarat tertentu [1].\n• **Syarat produksi lokal**: Sebagian insentif dikaitkan dengan tingkat komponen dalam negeri [2].\n\nPeriksa tanggal terbit tiap sumber, karena aturan ini dapat berubah.\n\n**Sumber:**\n[1] Siaran pers kementerian terkait\n[2] Peraturan yang dirujuk dalam berita",
+        "hotspots": [
           {
-            id: 'copilot-style-selector',
-            x: 50,
-            y: 20,
-            title: 'Conversation Style Selector',
-            description: 'Pilih mode jawaban: Creative (imajinatif), Balanced (standar harian), atau Precise (jawaban faktual & singkat).',
-            iconName: 'ToggleLeft',
-            tag: 'Gaya Respon',
+            "id": "perplexity-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Pencarian baru dan Threads",
+            "description": "Mulai pertanyaan baru, atau lanjutkan thread lama agar pertanyaan lanjutan memakai konteks yang sama.",
+            "tag": "Navigasi"
           },
           {
-            id: 'copilot-designer',
-            x: 88,
-            y: 88,
-            title: 'Designer Image Creator',
-            description: 'Membuat ilustrasi dan gambar visual unik dari perintah teks menggunakan DALL-E 3.',
-            iconName: 'Image',
-            tag: 'Generasi Gambar',
+            "id": "perplexity-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Spaces",
+            "description": "Kelompokkan thread dan berkas per proyek, lalu beri instruksi khusus untuk ruang itu.",
+            "tag": "Organisasi"
           },
           {
-            id: 'copilot-edge-sidebar',
-            x: 8,
-            y: 50,
-            title: 'Edge Page Context',
-            description: 'Merangkum isi web atau file PDF yang sedang Anda buka pada tab browser aktif secara langsung.',
-            iconName: 'FileText',
-            tag: 'Navigasi Web',
+            "id": "perplexity-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Konektor dan kustomisasi",
+            "description": "Hubungkan sumber data eksternal dan atur instruksi pribadi untuk gaya jawaban.",
+            "tag": "Integrasi"
           },
+          {
+            "id": "perplexity-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Deep Research dan mode belajar",
+            "description": "Deep Research menelusuri banyak sumber untuk laporan panjang. Mode belajar menjelaskan topik secara bertahap.",
+            "tag": "Mode Pencarian"
+          },
+          {
+            "id": "perplexity-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan model",
+            "description": "Pada paket tertentu Anda bisa memilih model di balik jawaban. Bandingkan hasilnya bila topiknya penting.",
+            "tag": "Multi-Model"
+          },
+          {
+            "id": "perplexity-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Discover dan akun",
+            "description": "Jelajahi topik yang sedang ramai, dan kelola paket langganan di menu akun.",
+            "tag": "Eksplorasi"
+          }
         ],
-        specialControls: {
-          type: 'copilot-styles',
-          title: 'Microsoft Copilot Style Switcher',
-          description: 'Ubah gaya antara Creative, Balanced, dan Precise untuk melihat perbedaan respon!',
-        },
+        "specialControls": {
+          "type": "perplexity-sources",
+          "title": "Perplexity Interactive Citation Viewer",
+          "description": "Klik nomor sitasi untuk melihat sumber yang dirujuk, lalu nilai sendiri apakah sumbernya mendukung klaim."
+        }
       },
-      promptingGuide: {
-        llmName: 'Microsoft Copilot',
-        summary: 'Tingkatkan efisiensi kerja dengan Page Grounding di Edge, integrasi Office 365, Copilot Notebook, dan Pemilihan Style Mode (Creative, Balanced, Precise).',
-        bestPractices: [
-          'Gunakan Style Mode "Precise" untuk analisis dokumen, rumus Excel, dan fakta hukum.',
-          'Gunakan Style Mode "Creative" untuk penulisan puisi, gambar DALL-E, dan ide pemasaran.',
-          'Manfaatkan sidebar Edge untuk memprompt dokumen PDF atau halaman web yang sedang Anda buka.',
+      "promptingGuide": {
+        "llmName": "Perplexity AI",
+        "summary": "Perplexity bekerja terbaik bila pertanyaan spesifik, punya batas waktu atau wilayah, dan Anda memeriksa sumber yang dirujuk. Jangan menyalin jawaban tanpa membuka sitasinya.",
+        "bestPractices": [
+          "Tulis pertanyaan dengan batas yang jelas: topik, wilayah, dan periode waktu.",
+          "Minta jenis sumber tertentu, misalnya laporan resmi atau jurnal, dan pilih sumber pencarian yang sesuai.",
+          "Buka minimal dua sitasi dan cocokkan klaim kuncinya dengan isi halaman.",
+          "Pakai Spaces untuk proyek riset yang berlangsung beberapa hari agar instruksi dan berkas tetap tersimpan."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Page Grounding & Rangkuman Dokumen di Sidebar Edge',
-            featureName: 'Edge Web Grounding',
-            badge: 'Analisis Halaman Aktif',
-            promptExample: `[Buka file PDF laporan keuangan 50 halaman di Microsoft Edge, lalu buka Copilot Sidebar]\n\nBerdasarkan halaman PDF yang sedang saya buka ini:\n1. Berapa pertumbuhan pendapatan bersih (Net Income) YoY tahun ini?\n2. Apa 3 risiko utama bisnis yang disebutkan oleh manajemen di Bagian 3?\n3. Sajikan ringkasan ringkas dalam 3 paragraf.`,
-            explanation: 'Copilot di sidebar Edge membaca konteks halaman web atau PDF aktif secara langsung tanpa perlu copy-paste teks.',
-            proTip: 'Anda bisa mengetikkan "Bandingkan isi PDF ini dengan artikel yang ada di tab sebelah" untuk analisis silang dokumen.'
+            "title": "Riset terarah dengan Pro Search",
+            "featureName": "Pro Search",
+            "badge": "Pertanyaan kompleks",
+            "promptExample": "Bandingkan skema pensiun JHT dan JP BPJS Ketenagakerjaan untuk karyawan swasta di Indonesia. Buat tabel dengan kolom iuran, syarat pencairan, dan manfaat. Gunakan hanya sumber resmi pemerintah atau BPJS, dan sebutkan tanggal terbit tiap sumber.",
+            "explanation": "Prompt membatasi topik, bentuk tabel, jenis sumber, dan meminta tanggal terbit sehingga kelayakan data bisa dinilai.",
+            "proTip": "Jika Perplexity mengajukan pertanyaan klarifikasi, jawab dengan spesifik agar hasilnya tidak melebar."
           },
           {
-            title: 'Memilih Style Mode yang Tepat (Creative vs Balanced vs Precise)',
-            featureName: 'Style Mode Switcher',
-            badge: 'Kontrol Kontrol Kreativitas',
-            promptExample: `[Pilih Mode: Precise]\n\nBuatkan rumus Excel kompleks untuk menghitung komisi bertingkat berdasarkan pencapaian target sales berikut:\n- Penjualan < 50 juta: komisi 2%\n- Penjualan 50 - 100 juta: komisi 5%\n- Penjualan > 100 juta: komisi 8%\n\nBerikan rumus VLOOKUP/IFS yang efisien beserta penjelasan cara kerjanya.`,
-            explanation: 'Mode Precise memprioritaskan jawaban yang faktual, terstruktur, dan akurat secara matematis.',
-            proTip: 'Gunakan mode "Creative" jika Anda ingin membuat materi presentasi PowerPoint yang ekspresif dan visual.'
+            "title": "Mencari literatur dengan sumber akademik",
+            "featureName": "Sumber akademik",
+            "badge": "Jurnal",
+            "promptExample": "Cari studi dalam lima tahun terakhir tentang pengaruh aplikasi terapi perilaku kognitif terhadap kecemasan mahasiswa. Untuk setiap studi tulis penulis, tahun, ukuran sampel, dan temuan utama dalam satu kalimat. Beri tanda bila Anda tidak menemukan ukuran sampelnya.",
+            "explanation": "Permintaan data terstruktur per studi dan penanda data yang hilang mengurangi risiko Perplexity mengisi detail yang tidak ada.",
+            "proTip": "Sumber akademik tidak menjamin semua hasil telah ditinjau sejawat. Buka tiap sumber sebelum dikutip."
+          },
+          {
+            "title": "Laporan panjang dengan Deep Research",
+            "featureName": "Deep Research",
+            "badge": "Laporan",
+            "promptExample": "Susun laporan tentang tren pembayaran digital QRIS di UMKM Indonesia. Struktur: ringkasan 5 kalimat, tren utama, tantangan UMKM, rekomendasi untuk pemilik warung. Tandai setiap angka dengan sumber dan tahunnya.",
+            "explanation": "Deep Research cocok untuk laporan yang butuh banyak sumber. Struktur yang diminta membuat hasilnya bisa langsung dipakai.",
+            "proTip": "Mulai dengan pertanyaan sempit lebih dulu. Laporan panjang untuk pertanyaan yang kabur menghasilkan bagian yang tidak terpakai."
+          },
+          {
+            "title": "Mengorganisir proyek dengan Spaces",
+            "featureName": "Spaces",
+            "badge": "Organisasi",
+            "promptExample": "Instruksi Space \"Skripsi Bab 2\": Jawab dalam bahasa Indonesia formal. Selalu sertakan sitasi. Jika sumber tidak mendukung klaim, tulis \"belum ada sumber\". Fokus pada literatur tentang literasi digital remaja.",
+            "explanation": "Instruksi pada Space berlaku untuk semua thread di dalamnya, jadi Anda tidak perlu mengulang aturan di tiap pertanyaan.",
+            "proTip": "Pisahkan satu Space per proyek supaya sumber antarproyek tidak bercampur."
           }
         ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q6-1',
-          question: 'Apa keunggulan utama membuka Microsoft Copilot di sidebar browser Microsoft Edge?',
-          options: [
-            'Mengunci browser secara otomatis.',
-            'Dapat melakukan "Page Grounding" untuk merangkum atau menganalisis PDF dan halaman web yang sedang dibuka secara langsung.',
-            'Menghapus riwayat pencarian.',
-            'Mematikan suara komputer.',
+          "id": "q5-1",
+          "question": "Apa pembeda utama Perplexity dibanding mesin pencari yang hanya menampilkan daftar tautan?",
+          "options": [
+            "Perplexity menampilkan daftar tautan lebih banyak per halaman daripada mesin pencari",
+            "Perplexity menyusun jawaban dari beberapa halaman dan menandai sumbernya dengan sitasi bernomor",
+            "Perplexity menghasilkan jawaban yang sudah terverifikasi penuh sehingga sumber tidak perlu dibuka",
+            "Perplexity menjawab dari ingatan model, lalu mencari sumber setelah jawaban selesai"
           ],
-          correctAnswer: 1,
-          explanation: 'Sidebar Edge Copilot membaca konteks halaman web atau PDF yang sedang aktif dibuka tanpa harus menyalin file.',
+          "correctAnswer": 1,
+          "explanation": "Perplexity mencari, membaca, lalu merangkum dengan rujukan. Anda tetap perlu membuka sumbernya untuk memastikan."
         },
         {
-          id: 'q6-2',
-          question: 'Manakah dari Conversation Style berikut di Copilot yang paling tepat digunakan untuk menyusun rumus Excel, analisis statistik, dan dokumen hukum?',
-          options: [
-            'Creative Mode',
-            'Balanced Mode',
-            'Precise Mode',
-            'Casual Mode',
+          "id": "q5-2",
+          "question": "Anda menerima jawaban dengan lima sitasi. Apa langkah terbaik sebelum mengutipnya di tugas?",
+          "options": [
+            "Anggap benar karena ada angka sitasi",
+            "Percaya klaim yang memiliki sitasi paling banyak",
+            "Cek bahwa semua sitasi berasal dari situs berbeda, lalu anggap jawaban terverifikasi",
+            "Buka sitasi penting dan cek apakah halaman itu memang memuat klaimnya"
           ],
-          correctAnswer: 2,
-          explanation: 'Precise Mode menghasilkan jawaban yang ringkas, faktual, dan memiliki akurasi teknis/matematis paling tinggi.',
+          "correctAnswer": 3,
+          "explanation": "Adanya sitasi tidak menjamin klaim sesuai dengan sumber. Pengecekan manual mencegah kutipan keliru."
         },
         {
-          id: 'q6-3',
-          question: 'Aplikasi perkantoran apakah yang terintegrasi penuh dengan Microsoft Copilot Enterprise?',
-          options: [
-            'Google Docs, Sheets, dan Slides',
-            'Microsoft 365 (Word, Excel, PowerPoint, Outlook, Teams)',
-            'Adobe Photoshop dan Illustrator',
-            'Canva dan Figma',
+          "id": "q5-3",
+          "question": "Anda butuh rujukan dari jurnal ilmiah tentang literasi digital. Pengaturan mana yang paling sesuai?",
+          "options": [
+            "Pilih sumber akademik sebelum bertanya",
+            "Pilih sumber berita, karena artikel jurnal biasanya dikutip di sana",
+            "Matikan pencarian web",
+            "Pilih Pro Search tanpa memilih sumber, karena otomatis hanya mencari jurnal"
           ],
-          correctAnswer: 1,
-          explanation: 'Microsoft Copilot terintegrasi langsung dengan seluruh ekosistem aplikasi produktivitas Microsoft 365.',
+          "correctAnswer": 0,
+          "explanation": "Sumber akademik mengarahkan pencarian ke publikasi ilmiah. Media sosial dan tanpa sitasi tidak cocok untuk rujukan jurnal."
         },
         {
-          id: 'q6-4',
-          question: 'Fitur pembuat gambar buatan OpenAI apakah yang terintegrasi di dalam Copilot Designer?',
-          options: [
-            'DALL-E 3',
-            'Midjourney v6',
-            'Stable Diffusion XL',
-            'Imagen 3',
+          "id": "q5-4",
+          "question": "Anda mengerjakan skripsi selama sebulan dan ingin semua thread, berkas, serta aturan jawaban tersimpan rapi. Fitur apa yang tepat?",
+          "options": [
+            "Pencarian baru setiap hari dengan menyalin hasil lama secara manual",
+            "Halaman Discover",
+            "Spaces, dengan instruksi khusus dan berkas proyek",
+            "Tombol bagikan pada satu thread"
           ],
-          correctAnswer: 0,
-          explanation: 'Copilot Designer memanfaatkan model DALL-E 3 buatan OpenAI untuk menghasilkan gambar dari petunjuk teks.',
+          "correctAnswer": 2,
+          "explanation": "Spaces dibuat untuk mengelompokkan riset per proyek dan menyimpan instruksi. Pencarian baru tidak menyimpan konteks."
         },
+        {
+          "id": "q5-5",
+          "question": "Pertanyaan mana yang paling cocok untuk Deep Research dibanding pencarian biasa?",
+          "options": [
+            "Ibu kota Prancis apa?",
+            "Berapa 15 dikali 12?",
+            "Terjemahkan kata \"meeting\" ke bahasa Indonesia lalu berikan tiga contoh kalimat sehari-hari",
+            "Susun laporan tentang adopsi pembayaran digital UMKM Indonesia dengan banyak sumber"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Deep Research untuk topik yang butuh banyak sumber dan laporan panjang. Tiga pertanyaan lain cukup dijawab cepat."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Sitasi",
+          "question": "Seorang mahasiswa butuh riset awal yang klaimnya bisa dicek ke halaman asli. Keunggulan Perplexity mana yang paling relevan?",
+          "options": [
+            "Setiap klaim diberi nomor rujukan yang mengarah ke halaman sumber",
+            "Jawabannya sudah diverifikasi sehingga sumbernya tidak perlu dibuka lagi",
+            "Datanya selalu bersumber dari jurnal ilmiah yang sudah ditinjau sejawat",
+            "Jawaban dihasilkan dari data latihan model tanpa mencari di web"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Sitasi bernomor memudahkan pembaca memeriksa sumber, tetapi pengecekan tetap tugas Anda. Sumber yang tampil tidak otomatis jurnal dan Perplexity mencari di web."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Threads",
+          "question": "Setelah mendapat jawaban tentang skema pensiun, Anda ingin bertanya lanjutan tanpa mengulang konteks. Apa yang tepat dilakukan?",
+          "options": [
+            "Buka pencarian baru dan tulis ulang semua latar belakang di pertanyaan pertama secara lengkap",
+            "Buka Discover karena halaman itu menyimpan konteks pertanyaan terakhir Anda",
+            "Lanjutkan di thread yang sama agar pertanyaan lanjutan memakai konteks sebelumnya",
+            "Ganti model di pilihan model karena model baru otomatis mengingat thread lama"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Thread yang sama membawa konteks ke pertanyaan berikutnya. Pencarian baru mulai dari nol, dan Discover hanya menampilkan topik yang sedang ramai."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Sumber akademik",
+          "question": "Anda mencari studi tentang aplikasi terapi bagi kecemasan mahasiswa. Prompt mana yang paling mengurangi risiko data karangan?",
+          "options": [
+            "Minta ringkasan semua studi terkait dalam satu paragraf yang mengalir dan meyakinkan",
+            "Minta penulis, tahun, ukuran sampel, dan temuan tiap studi, lalu beri tanda bila ukuran sampel tidak ditemukan",
+            "Minta ukuran sampel setiap studi dan lengkapi sendiri bila datanya tidak ditemukan",
+            "Minta lima studi paling terkenal tanpa batas tahun dan tanpa format tertentu"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Format terstruktur dengan penanda data hilang membuat celah terlihat, bukan terisi tebakan. Meminta melengkapi sendiri justru mendorong detail yang tidak ada."
+        }
+      }
+    }
   },
   {
-    id: 7,
-    slug: 'meta-ai',
-    title: 'Pengenalan Meta AI',
-    subtitle: 'Keunggulan Model Open-Source Llama & Integrasi Media Sosial',
-    icon: 'Share2',
-    badge: 'Media Sosial & Open Source',
-    estimatedMinutes: 10,
-    content: {
-      overview: {
-        tagline: 'Asisten AI cerdas yang hadir langsung di WhatsApp, Instagram, Messenger, & Llama Open Source',
-        description: 'Meta AI ditenagai oleh seri model Llama (salah satu model open-weights paling populer di dunia). Meta AI diintegrasikan langsung ke aplikasi harian seperti WhatsApp, Instagram, Facebook, dan Messenger, serta kacamata pintar Ray-Ban Meta.',
-        developer: 'Meta (Facebook)',
-        releaseYear: '2023 - 2024',
-        keyAdvantages: [
+    "id": 6,
+    "slug": "copilot",
+    "title": "Pengenalan Microsoft Copilot",
+    "subtitle": "Asisten AI Terintegrasi Windows, Edge, & Microsoft 365",
+    "icon": "Bot",
+    "badge": "Produktivitas Kantor",
+    "estimatedMinutes": 10,
+    "content": {
+      "overview": {
+        "tagline": "Asisten AI Microsoft di aplikasi Copilot, Edge, Windows, dan Microsoft 365",
+        "description": "Copilot adalah rangkaian asisten AI dari Microsoft yang bekerja bersama model dari beberapa penyedia. Ada Copilot untuk individu (aplikasi dan web), Copilot di peramban Edge, dan Microsoft 365 Copilot yang bekerja di Word, Excel, PowerPoint, Outlook, dan Teams untuk akun kerja yang berlisensi. Dua yang terakhir berbeda dalam akses data dan lisensi, jadi pastikan Anda memakai yang sesuai kebutuhan.",
+        "developer": "Microsoft",
+        "releaseYear": "2023",
+        "keyAdvantages": [
           {
-            title: 'Kekuatan Open-Source Llama 3',
-            description: 'Ditenagai oleh pondasi Llama yang fleksibel, cepat, dan transparan bagi komunitas pengembang dunia.',
-            icon: 'Code',
+            "title": "Bekerja di aplikasi Microsoft 365",
+            "description": "Pada akun kerja berlisensi, Copilot membantu menulis di Word, menganalisis data di Excel, membuat slide di PowerPoint, dan merangkum email di Outlook.",
+            "icon": "FileCode"
           },
           {
-            title: 'Integrasi WhatsApp & Instagram',
-            description: 'Dapat diajak mengobrol langsung di grup chat WhatsApp atau DM Instagram tanpa perlu membuka website terpisah.',
-            icon: 'MessageCircle',
+            "title": "Mode percakapan",
+            "description": "Pengguna dapat memilih mode seperti Smart, Think Deeper, Study and Learn, atau Search sesuai kebutuhan: cepat, bernalar, belajar, atau mencari web.",
+            "icon": "Sliders"
           },
           {
-            title: 'Meta Imagine Image Generation',
-            description: 'Fitur pembuatan dan perbaikan gambar real-time yang memperbarui gambar setiap kali Anda menambah kata sifat.',
-            icon: 'Wand2',
+            "title": "Membaca halaman di Edge",
+            "description": "Copilot di Edge dapat merangkum halaman web yang sedang dibuka dan membantu membandingkannya.",
+            "icon": "Sidebar"
           },
           {
-            title: 'Akses Tanpa Biaya Berlangganan',
-            description: 'Tersedia secara gratis untuk miliaran pengguna jejaring sosial Meta di seluruh dunia.',
-            icon: 'Sparkles',
-          },
+            "title": "Input suara dan gambar",
+            "description": "Copilot Voice untuk percakapan lisan, dan Copilot Vision untuk membahas apa yang tampil di layar atau kamera pada perangkat yang mendukung.",
+            "icon": "Sparkles"
+          }
         ],
-        bestFor: [
-          'Pengguna aktif WhatsApp, Instagram, dan Messenger',
-          'Pembuatan gambar cepat saat mengobrol dengan teman (Imagine Mode)',
-          'Pengembang yang ingin mempelajari model AI open-source (Llama)',
+        "bestFor": [
+          "Pekerja kantoran yang sehari-hari memakai Word, Excel, PowerPoint, Outlook, dan Teams",
+          "Pengguna Windows dan Edge yang ingin bertanya tentang halaman atau berkas yang sedang dibuka",
+          "Pelajar yang memakai mode belajar untuk dipandu menuju jawaban"
         ],
-        uniqueCapabilities: [
-          'Mengetik "/imagine" di WhatsApp/IG untuk membuat gambar instan',
-          'Animasi gambar statis menjadi klip GIF pendek secara otomatis',
-          'Integrasi ke kacamata pintar Ray-Ban Meta untuk analisa visual real-time',
-        ],
+        "uniqueCapabilities": [
+          "Microsoft 365 Copilot memakai data kerja Anda sebatas izin akses akun",
+          "Pages dan Projects untuk mengumpulkan catatan dan pekerjaan terkait",
+          "Pilihan mode: Smart, Think Deeper, Study and Learn, Search"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Meta AI (Llama 3.3)',
-        badgeText: 'WhatsApp / Instagram / Imagine',
-        themeColor: 'from-blue-600 via-indigo-600 to-pink-500',
-        initialPrompt: '/imagine pemandangan gunung dengan gaya lukisan cat air',
-        simulatedResponse: '✨ **Meta Imagine** telah membuatkan gambar lukisan cat air untuk Anda! Anda juga dapat memilih tombol "Animate" untuk mengubahnya menjadi animasi GIF gerakan air mengalir.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Microsoft Copilot",
+        "badgeText": "Copilot / Edge / Microsoft 365",
+        "themeColor": "from-blue-500 to-cyan-600",
+        "initialPrompt": "Buat kerangka presentasi 6 slide untuk pelatihan keamanan siber bagi karyawan baru. Tiap slide berisi judul dan tiga poin singkat.",
+        "simulatedResponse": "Berikut kerangka 6 slide:\n\n• **Slide 1**: Mengapa keamanan siber penting di kantor\n• **Slide 2**: Mengenali email phishing\n• **Slide 3**: Kata sandi dan autentikasi dua langkah\n• **Slide 4**: Aman memakai perangkat dan Wi-Fi\n• **Slide 5**: Cara melaporkan insiden\n• **Slide 6**: Ringkasan dan kuis singkat\n\nSetiap slide berisi tiga poin. Beri tahu saya jika ingin versi lebih singkat atau memakai contoh dari perusahaan Anda.",
+        "hotspots": [
           {
-            id: 'meta-social-integration',
-            x: 20,
-            y: 15,
-            title: 'Social App Mode Toggle',
-            description: 'Simulasi tampilan Meta AI saat berada di dalam grup WhatsApp atau DM Instagram.',
-            iconName: 'MessageSquare',
-            tag: 'Media Sosial',
+            "id": "copilot-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Chat sementara dan chat baru",
+            "description": "Chat sementara tidak disimpan di riwayat. Chat baru membuka sesi bersih tanpa konteks lama.",
+            "tag": "Percakapan"
           },
           {
-            id: 'meta-imagine-btn',
-            x: 82,
-            y: 88,
-            title: 'Imagine Real-time Prompting',
-            description: 'Gunakan perintah /imagine untuk menghasilkan dan merender gambar secara instan selagi Anda mengetik.',
-            iconName: 'ImagePlus',
-            tag: 'Generasi Gambar',
+            "id": "copilot-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Library, Tasks, Projects, Discover",
+            "description": "Library menyimpan riwayat dan berkas, Tasks untuk daftar tugas, Projects untuk mengelompokkan pekerjaan, Discover untuk inspirasi.",
+            "tag": "Navigasi"
           },
           {
-            id: 'meta-llama-badge',
-            x: 85,
-            y: 15,
-            title: 'Llama Open Source Engine',
-            description: 'Menandakan bahwa model AI ini ditenagai oleh arsitektur terbuka Llama 3.',
-            iconName: 'Cpu',
-            tag: 'Open Source',
+            "id": "copilot-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Imagine dan Experiments",
+            "description": "Imagine membuat gambar dari deskripsi teks. Experiments memuat fitur yang masih diuji dan bisa berubah.",
+            "tag": "Kreasi"
           },
+          {
+            "id": "copilot-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan mode",
+            "description": "Smart menyesuaikan kedalaman jawaban, Think Deeper untuk penalaran lebih panjang, Study and Learn untuk belajar bertahap, Search untuk jawaban web dengan sitasi.",
+            "tag": "Mode Respons"
+          },
+          {
+            "id": "copilot-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Menu lampiran (+)",
+            "description": "Tambahkan gambar atau berkas, mulai Deep Research, dan gunakan konektor bila tersedia di akun Anda.",
+            "tag": "Input"
+          },
+          {
+            "id": "copilot-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Suara dan pengaturan",
+            "description": "Bicara dengan Copilot Voice, lalu atur bahasa, tema, dan memori dari pengaturan.",
+            "tag": "Akun"
+          }
         ],
-        specialControls: {
-          type: 'meta-imagine',
-          title: 'Meta Imagine Interactive Preview',
-          description: 'Coba simulasi pembuatan gambar dengan perintah /imagine di bawah!',
-        },
+        "specialControls": {
+          "type": "copilot-styles",
+          "title": "Microsoft Copilot Style Switcher",
+          "description": "Pilih gaya jawaban untuk melihat bagaimana pilihan itu mengubah panjang dan nada hasil."
+        }
       },
-      promptingGuide: {
-        llmName: 'Meta AI',
-        summary: 'Kuasai model terbuka Llama 3.3, pembuatan gambar `/imagine` & animasi `/animate`, serta interaksi grup WhatsApp, Instagram, dan Messenger.',
-        bestPractices: [
-          'Gunakan perintah `/imagine` untuk membuat gambar real-time saat Anda mengetik.',
-          'Gunakan perintah `/animate` untuk mengubah gambar statis menjadi animasi GIF pendek.',
-          'Panggil `@Meta AI` di grup chat WhatsApp/Instagram untuk merencanakan liburan bersama teman.',
+      "promptingGuide": {
+        "llmName": "Microsoft Copilot",
+        "summary": "Pilih Copilot yang tepat (aplikasi, Edge, atau Microsoft 365), pilih mode sesuai tugas, dan beri konteks berkas atau halaman yang dimaksud. Jangan memasukkan data rahasia kantor ke Copilot versi individu.",
+        "bestPractices": [
+          "Pakai Microsoft 365 Copilot untuk data kantor, dan aplikasi Copilot untuk individu bila tugasnya umum.",
+          "Pilih Think Deeper untuk masalah bertahap seperti analisis, dan Search bila Anda butuh informasi web dengan sumber.",
+          "Di Edge, sebut halaman atau PDF yang dibuka agar jawaban merujuk pada isinya.",
+          "Periksa hasil rumus Excel dan angka pada draf sebelum dikirim."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Generasi & Animasi Visual Kilo-cepatan dengan `/imagine` & `/animate`',
-            featureName: 'Meta Imagine & Animate',
-            badge: 'Generasi Real-time',
-            promptExample: `/imagine seekor kucing astronot imut mengenakan helm berkilau di permukaan planet Mars dengan latar belakang galaksi Andromeda yang megah.\n\n[Setelah gambar muncul]:\n/animate buat kucing astronot ini melambaikan tangannya dengan lembut ke arah kamera.`,
-            explanation: 'Meta AI menghasilkan gambar secara instan per perubahan kata yang Anda ketik dan bisa langsung dianimasikan menjadi GIF.',
-            proTip: 'Fitur `/imagine` sangat cepat dan gratis digunakan langsung di WhatsApp dan web Meta AI.'
+            "title": "Menyusun rumus di Excel",
+            "featureName": "Copilot di Excel",
+            "badge": "Analisis data",
+            "promptExample": "Pada tabel Penjualan kolom B berisi nilai penjualan. Buat kolom Komisi: 2% untuk penjualan di bawah 50 juta, 5% untuk 50 sampai 100 juta, 8% untuk di atas 100 juta. Jelaskan rumusnya per langkah dan beri contoh perhitungan untuk tiga baris pertama.",
+            "explanation": "Prompt menyebut tabel, kolom, aturan bertingkat, dan meminta contoh sehingga hasilnya bisa diverifikasi.",
+            "proTip": "Uji rumus pada tiga baris dengan nilai batas, misalnya tepat 50 juta dan 100 juta."
           },
           {
-            title: 'Kolaborasi Grup Chat di WhatsApp & Instagram dengan `@Meta AI`',
-            featureName: 'Social Messaging AI',
-            badge: 'Integrasi WhatsApp',
-            promptExample: `[Di dalam Grup Chat WhatsApp Keluarga/Teman]\n\n@Meta AI Tolong bantu kami merencanakan itinerary liburan 3 hari 2 malam di Bali untuk 5 orang dengan budget 3 juta per orang.\n\nSertakan:\n1. Rekomendasi tempat wisata alam dan kuliner lokal halal.\n2. Estimasi alokasi biaya per hari.\n3. Buatkan voting cepat pilihan destinasi utama.`,
-            explanation: 'Meta AI bertindak sebagai anggota grup cerdas yang membantu mengambil keputusan bersama tanpa meninggalkan aplikasi obrolan.',
-            proTip: 'Semua anggota grup bisa membaca respon Meta AI dan langsung melanjutkan pertanyaan perbaikan.'
+            "title": "Merangkum halaman atau PDF di Edge",
+            "featureName": "Copilot di Edge",
+            "badge": "Konteks halaman",
+            "promptExample": "[Buka laporan PDF di Edge, lalu buka Copilot]\n\nRingkas laporan ini dalam 5 poin untuk manajer. Sebutkan nomor halaman tiap poin, dan daftar tiga risiko yang disebut di dalamnya.",
+            "explanation": "Meminta nomor halaman memudahkan pengecekan, dan target pembaca menentukan tingkat detail.",
+            "proTip": "Jika hasil tidak sesuai, tanya \"Bagian mana yang Anda gunakan untuk poin 3?\""
+          },
+          {
+            "title": "Memilih mode sesuai tugas",
+            "featureName": "Mode percakapan",
+            "badge": "Smart, Think Deeper, Study",
+            "promptExample": "[Mode: Study and Learn]\n\nSaya sedang belajar akuntansi dasar. Jelaskan perbedaan beban dan aset dengan contoh warung kopi. Setelah itu beri 3 pertanyaan untuk mengetes pemahaman saya, satu per satu.",
+            "explanation": "Study and Learn memandu Anda menuju jawaban dan dapat menguji pemahaman, bukan hanya memberi jawaban langsung.",
+            "proTip": "Gunakan Think Deeper untuk soal bertahap seperti perhitungan multi-langkah."
+          },
+          {
+            "title": "Membuat draf di Word dan PowerPoint",
+            "featureName": "Microsoft 365 Copilot",
+            "badge": "Akun kerja",
+            "promptExample": "Berdasarkan dokumen \"Proposal Digitalisasi Gudang\" ini, buat presentasi 7 slide untuk direksi. Sertakan satu slide biaya dan satu slide risiko, dan tambahkan catatan pembicara singkat.",
+            "explanation": "Copilot memakai dokumen sumber, jumlah slide, dan audiens sebagai batas sehingga draf cukup dekat dengan kebutuhan.",
+            "proTip": "Periksa semua angka di slide terhadap dokumen asli sebelum dipresentasikan."
           }
         ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q7-1',
-          question: 'Perintah kata kunci apakah yang digunakan di Meta AI untuk menghasilkan gambar secara instan selagi Anda mengetik?',
-          options: ['/draw', '/imagine', '/create', '/photo'],
-          correctAnswer: 1,
-          explanation: 'Perintah "/imagine" memicu mesin Meta Imagine untuk membuat gambar visual secara real-time.',
-        },
-        {
-          id: 'q7-2',
-          question: 'Nama seri arsitektur model terbuka (open-weights) terkuat buatan Meta yang mentenagai Meta AI adalah...',
-          options: ['GPT-4o', 'Claude Sonnet', 'Llama 3.3', 'Gemini Pro'],
-          correctAnswer: 2,
-          explanation: 'Meta AI ditenagai oleh seri model terbuka Llama 3 (termasuk Llama 3.3).',
-        },
-        {
-          id: 'q7-3',
-          question: 'Bagaimana cara mengajak Meta AI berdiskusi dan merencanakan liburan bersama di dalam grup chat WhatsApp atau Instagram?',
-          options: [
-            'Mengetikkan "@Meta AI" di dalam obrolan grup.',
-            'Mengarahkan kamera HP ke layar TV.',
-            'Mengirim pesan suara selama 1 jam.',
-            'Menghapus aplikasi WhatsApp.',
+          "id": "q6-1",
+          "question": "Anda ingin Copilot menjawab berdasarkan PDF yang sedang terbuka di Edge. Langkah paling tepat?",
+          "options": [
+            "Minta Copilot meringkas PDF tanpa membukanya, hanya dari nama berkas",
+            "Buka Copilot di aplikasi terpisah lalu minta ringkasan PDF dengan menyebut judul dan nama pembuatnya saja, tanpa memuat isinya",
+            "Gunakan Study and Learn tanpa membuka berkas PDF di Edge",
+            "Buka Copilot di Edge, lalu minta ringkasan dan sebut bahwa jawaban harus merujuk pada halaman itu"
           ],
-          correctAnswer: 0,
-          explanation: 'Memanggil @Meta AI di dalam percakapan grup akan merespons pertanyaan dan membantu seluruh anggota grup secara langsung.',
+          "correctAnswer": 3,
+          "explanation": "Copilot di Edge dapat membaca halaman yang dibuka. Tanpa konteks itu, jawabannya bersifat umum."
         },
         {
-          id: 'q7-4',
-          question: 'Fitur kelanjutan apakah di Meta AI yang dapat mengubah gambar statis hasil /imagine menjadi gerakan klip GIF?',
-          options: ['/animate', '/video', '/motion', '/gif'],
-          correctAnswer: 0,
-          explanation: 'Perintah "/animate" secara cerdas menambahkan efek animasi gerakan pada gambar statis yang telah dibuat.',
+          "id": "q6-2",
+          "question": "Kapan Think Deeper lebih tepat dibanding Smart?",
+          "options": [
+            "Saat hanya perlu menerjemahkan satu kalimat dengan cepat",
+            "Saat masalah butuh penalaran bertahap, misalnya perhitungan atau analisis multi-langkah",
+            "Saat ingin jawaban berisi sumber dari web terbaru",
+            "Saat ingin membuat gambar dari deskripsi teks"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Think Deeper menghabiskan waktu lebih lama untuk bernalar. Tugas ringan tidak membutuhkannya."
         },
+        {
+          "id": "q6-3",
+          "question": "Karyawan ingin Copilot merangkum email dan dokumen kantor dalam batas izin akses mereka. Pilihan yang sesuai?",
+          "options": [
+            "Copilot individu dengan akun pribadi",
+            "Chatbot publik yang dibuka di peramban kantor",
+            "Microsoft 365 Copilot dengan akun kerja berlisensi",
+            "Mode Search di Copilot individu agar hasilnya mengutip sumber"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Microsoft 365 Copilot bekerja di dalam lingkungan akun kerja. Versi individu tidak mengakses data kantor."
+        },
+        {
+          "id": "q6-4",
+          "question": "Anda sedang belajar dan ingin dipandu, bukan langsung diberi jawaban. Mode yang cocok?",
+          "options": [
+            "Study and Learn",
+            "Search, yang menampilkan jawaban langsung beserta sumber dari web",
+            "Smart, yang memberi jawaban cepat dan langsung tanpa memandu langkahnya",
+            "Imagine"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Study and Learn menjelaskan konsep dan membimbing menuju jawaban serta bisa menguji Anda. Mode lain fokus pada jawaban atau gambar."
+        },
+        {
+          "id": "q6-5",
+          "question": "Apa risiko utama memasukkan dokumen rahasia perusahaan ke Copilot versi individu?",
+          "options": [
+            "Dokumen otomatis terbagikan ke seluruh rekan di kantor",
+            "Data bisa berada di luar kebijakan keamanan perusahaan, jadi gunakan akun kerja yang disetujui",
+            "Ringkasan menjadi kurang akurat karena dokumen yang terlalu formal sulit dipahami model bahasa mana pun",
+            "Copilot hanya bisa membaca dokumen berbahasa Inggris"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Kebijakan data perusahaan biasanya mengatur alat yang disetujui. Versi individu tidak tunduk pada kontrol itu."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Microsoft 365",
+          "question": "Seorang staf ingin merangkum email di Outlook dan membuat slide dari dokumen kantor. Produk Copilot mana yang paling sesuai?",
+          "options": [
+            "Copilot Vision, karena fitur ini membuat slide dari apa yang tampil di kamera",
+            "Microsoft 365 Copilot pada akun kerja berlisensi, yang bekerja di Word, Excel, PowerPoint, dan Outlook",
+            "Copilot Voice, karena percakapan lisan otomatis tersambung ke dokumen kantor",
+            "Mode Search, karena mode ini membaca email dan berkas kantor lewat sitasi web"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Microsoft 365 Copilot memakai data kerja sebatas izin akun. Vision membahas layar atau kamera, Voice untuk percakapan lisan, dan Search mencari informasi di web."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Chat sementara",
+          "question": "Anda ingin bertanya hal sensitif dan tidak ingin obrolannya muncul di riwayat. Kontrol mana yang tepat?",
+          "options": [
+            "Chat sementara, karena obrolan tidak disimpan di riwayat",
+            "Chat baru, karena sesi bersih otomatis menghapus semua riwayat sebelumnya",
+            "Library, karena fitur ini menghapus berkas dan obrolan setelah dibuka",
+            "Discover, karena halaman ini menyembunyikan obrolan dari riwayat akun"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Chat sementara tidak masuk riwayat. Chat baru hanya memulai sesi tanpa konteks lama, sedangkan riwayat sebelumnya tetap tersimpan."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Copilot di Excel",
+          "question": "Anda meminta Copilot membuat kolom komisi bertingkat. Cara memeriksa rumusnya yang paling tepat?",
+          "options": [
+            "Percaya hasilnya karena rumus buatan Copilot sudah pasti sesuai aturan Anda",
+            "Periksa baris terakhir saja karena kesalahan rumus selalu muncul di sana",
+            "Uji pada tiga baris dengan nilai batas, misalnya tepat 50 juta dan 100 juta",
+            "Ganti ke mode Study and Learn lalu anggap rumusnya otomatis sudah terverifikasi"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Nilai batas adalah tempat kesalahan aturan bertingkat paling mudah muncul. Menerima hasil tanpa uji berisiko, dan mengganti mode tidak memverifikasi rumus."
+        }
+      }
+    }
   },
   {
-    id: 8,
-    slug: 'deepseek',
-    title: 'Pengenalan DeepSeek',
-    subtitle: 'Inovasi Efisiensi Biaya & Penalaran Logika V3/R1',
-    icon: 'BrainCircuit',
-    badge: 'Inovasi Biaya & Reasoning',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Model AI berefisiensi tinggi dengan kemampuan penalaran matematika & koding kelas dunia',
-        description: 'DeepSeek menjadi sorotan global karena berhasil menciptakan model AI tingkat lanjut (DeepSeek-V3 dan DeepSeek-R1) dengan biaya pelatihan jauh lebih hemat dibanding kompetitor AS. DeepSeek-R1 memiliki kemampuan "Chain of Thought" terbuka yang memperlihatkan langkah berpikir AI secara transparan.',
-        developer: 'DeepSeek (Hangzhou High-Flyer Quant)',
-        releaseYear: '2024 - 2025',
-        keyAdvantages: [
+    "id": 7,
+    "slug": "meta-ai",
+    "title": "Pengenalan Meta AI",
+    "subtitle": "Keunggulan Model Open-Source Llama & Integrasi Media Sosial",
+    "icon": "Share2",
+    "badge": "Media Sosial & Open Source",
+    "estimatedMinutes": 10,
+    "content": {
+      "overview": {
+        "tagline": "Asisten AI gratis di WhatsApp, Instagram, Messenger, dan aplikasi Meta AI, dibangun di atas model Llama",
+        "description": "Meta AI adalah asisten AI buatan Meta yang tersedia di WhatsApp, Instagram, Facebook, dan Messenger, serta di aplikasi Meta AI tersendiri yang dirilis April 2025 dengan model Llama 4. Anda bisa bertanya, membuat dan mengedit gambar, atau berbicara lewat suara. Meta AI juga dipakai di kacamata Ray-Ban Meta. Modelnya, Llama, dirilis dengan bobot terbuka di bawah lisensi Meta sehingga developer bisa mengunduhnya.",
+        "developer": "Meta",
+        "releaseYear": "2023 - 2025",
+        "keyAdvantages": [
           {
-            title: 'R1 Chain of Thought (Reasoning Transparan)',
-            description: 'Memperlihatkan blok pemikiran serangkaian langkah logika <thought> sebelum memberikan jawaban akhir.',
-            icon: 'Workflow',
+            "title": "Ada di aplikasi yang sudah dipakai",
+            "description": "Cukup ketik pertanyaan di chat WhatsApp, Instagram, atau Messenger. Tidak perlu membuka situs atau membuat akun baru.",
+            "icon": "MessageCircle"
           },
           {
-            title: 'Efisiensi Biaya & Open Weights',
-            description: 'Memangkas biaya komputasi hingga 90% dengan arsitektur Mixture of Experts (MoE) dan Multi-head Latent Attention (MLA).',
-            icon: 'Coins',
+            "title": "Bisa dipanggil di grup chat",
+            "description": "Sebut @Meta AI di grup agar semua anggota melihat jawabannya dan bisa langsung menanggapi, misalnya saat memilih tempat makan.",
+            "icon": "Users"
           },
           {
-            title: 'Performa Koding & Matematika Luar Biasa',
-            description: 'Sangat unggul dalam menyelesaikan soal olimpiade matematika, logika pemrograman, dan pembuatan algoritma.',
-            icon: 'Code2',
+            "title": "Membuat dan mengedit gambar",
+            "description": "Buat gambar dari deskripsi teks, lalu minta perubahan lewat percakapan. Hasilnya bisa dikirim ke teman atau dibagikan ke media sosial.",
+            "icon": "Wand2"
           },
           {
-            title: 'Model Komunitas Terbuka',
-            description: 'Bobot model (open weights) dapat diunduh dan dijalankan secara lokal di komputer pribadi pengguna.',
-            icon: 'Download',
-          },
+            "title": "Model Llama dengan bobot terbuka",
+            "description": "Developer dapat mengunduh Llama dan menjalankannya sendiri sesuai lisensi Meta. Meta AI di aplikasi hanyalah salah satu produk di atasnya.",
+            "icon": "Code"
+          }
         ],
-        bestFor: [
-          'Pengembang perangkat lunak, programmer, dan mahasiswa IT',
-          'Pemecahan masalah matematika, logika, dan analisis ilmiah',
-          'Pengguna yang ingin transparansi proses berpikir AI',
+        "bestFor": [
+          "Pengguna WhatsApp dan Instagram yang butuh jawaban cepat tanpa pindah aplikasi",
+          "Kelompok yang berdiskusi bersama, misalnya merencanakan acara atau perjalanan",
+          "Pembuatan gambar santai untuk stiker, ilustrasi postingan, atau bahan kreatif",
+          "Developer yang ingin mempelajari model Llama secara langsung"
         ],
-        uniqueCapabilities: [
-          'Tombol "DeepThink (R1)" untuk melihat alur pikir logika selangkah demi selangkah',
-          'Arsitektur MoE (Mixture of Experts) yang hemat energi komputasi',
-          'Dapat dijalankan secara offline di komputer lokal via Ollama/LM Studio',
-        ],
+        "uniqueCapabilities": [
+          "Dipanggil dengan @Meta AI di chat pribadi maupun grup",
+          "Membuat dan mengedit gambar lewat percakapan, termasuk perintah /imagine di chat",
+          "Percakapan suara di aplikasi Meta AI",
+          "Feed Discover di aplikasi untuk melihat prompt yang dibagikan pengguna lain secara sukarela"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'DeepSeek AI',
-        badgeText: 'DeepSeek-V3 / DeepSeek-R1 (Reasoning)',
-        themeColor: 'from-blue-700 via-indigo-800 to-slate-900',
-        initialPrompt: 'Selesaikan teka-teki logika ini: Ada 3 kotak berlabel Apel, Jeruk, dan Campuran. Semua label salah. Kotak mana yang harus dibuka pertama?',
-        simulatedResponse: 'Berikut adalah hasil analisis penalaran DeepSeek-R1:\n\n**Jawaban**: Anda harus membuka kotak berlabel **"Campuran"** terlebih dahulu.\n\n**Mengapa?**\nKarena semua label terbukti SALAH, maka kotak berlabel "Campuran" pasti berisi 100% Apel murni ATAU 100% Jeruk murni. Jika Anda mengambil 1 buah dari kotak tersebut (misal Apel), maka kotak itu pasti Kotak Apel. Sisanya dapat ditentukan secara otomatis!',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Meta AI",
+        "badgeText": "WhatsApp / Instagram / Imagine",
+        "themeColor": "from-blue-600 via-indigo-600 to-pink-500",
+        "initialPrompt": "/imagine pemandangan gunung berkabut saat fajar, gaya lukisan cat air, warna lembut",
+        "simulatedResponse": "Meta AI membuat gambar sesuai deskripsi Anda: gunung berkabut saat fajar dengan sapuan cat air dan warna lembut. Jika kurang pas, tulis perubahan untuk satu elemen saja, misalnya \"tambahkan danau di depan\", lalu Meta AI akan menyesuaikan gambarnya.",
+        "hotspots": [
           {
-            id: 'deepseek-think-toggle',
-            x: 22,
-            y: 88,
-            title: 'DeepThink (R1) Reasoning Toggle',
-            description: 'Aktifkan pemikiran mendalam R1 untuk memunculkan blok analisis penalaran langkah-demi-langkah.',
-            iconName: 'Brain',
-            tag: 'Chain of Thought',
+            "id": "meta-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Chat Baru dan Riwayat",
+            "description": "Mulai percakapan baru dengan Meta AI atau buka kembali percakapan sebelumnya.",
+            "tag": "Navigasi"
           },
           {
-            id: 'deepseek-thought-block',
-            x: 50,
-            y: 30,
-            title: 'Blok Pemikiran <thought>',
-            description: 'Klik untuk membuka/menutup proses pertimbangan logika internal AI sebelum merumuskan jawaban.',
-            iconName: 'ChevronRight',
-            tag: 'Transparansi',
+            "id": "meta-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Media dan Hasil Kreasi",
+            "description": "Tempat gambar yang Anda buat dan foto yang pernah diunggah, supaya mudah dipakai lagi.",
+            "tag": "Hasil Kreasi"
           },
           {
-            id: 'deepseek-search-toggle',
-            x: 38,
-            y: 88,
-            title: 'Search Web Toggle',
-            description: 'Menggabungkan daya pikir R1 dengan pencarian informasi web langsung.',
-            iconName: 'Globe',
-            tag: 'Akses Web',
+            "id": "meta-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Discover",
+            "description": "Feed berisi prompt dan hasil yang dibagikan pengguna lain. Konten Anda muncul di sini hanya jika Anda memilih membagikannya.",
+            "tag": "Inspirasi"
           },
+          {
+            "id": "meta-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan Mode Respons",
+            "description": "Pilih jawaban cepat untuk pertanyaan singkat atau jawaban lebih mendalam untuk analisis. Opsi yang tampil bergantung pada versi aplikasi.",
+            "tag": "Model"
+          },
+          {
+            "id": "meta-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Tambah Media dan File",
+            "description": "Unggah foto atau dokumen agar Meta AI menjelaskan, merangkum, atau mengeditnya.",
+            "tag": "Input"
+          },
+          {
+            "id": "meta-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Profil dan Pengaturan",
+            "description": "Atur preferensi akun, riwayat, dan privasi, termasuk apa yang dibagikan ke feed Discover.",
+            "tag": "Akun"
+          }
         ],
-        specialControls: {
-          type: 'deepseek-reasoning',
-          title: 'DeepSeek-R1 Thought Chain Viewer',
-          description: 'Coba klik tombol "Lihat Alur Pikir R1" untuk melihat bagaimana DeepSeek merumuskan pertimbangan logisnya!',
-        },
+        "specialControls": {
+          "type": "meta-imagine",
+          "title": "Meta Imagine Interactive Preview",
+          "description": "Coba simulasi pembuatan gambar dengan perintah /imagine di bawah."
+        }
       },
-      promptingGuide: {
-        llmName: 'DeepSeek AI',
-        summary: 'Eksplorasi transparansi Chain of Thought dengan DeepThink (R1), Search Web Grounding, MoE Architecture, dan Mode Instant/Expert/Vision.',
-        bestPractices: [
-          'Aktifkan tombol "DeepThink" untuk tugas penalaran logika, matematika, dan debugging kode kompleks.',
-          'Buka blok `<thought>` untuk mempelajari alur pemikiran step-by-step sebelum jawaban akhir dibentuk.',
-          'Gunakan gabungan "DeepThink + Search" untuk analisis teknologi yang membutuhkan data berita terkini.',
+      "promptingGuide": {
+        "llmName": "Meta AI",
+        "summary": "Memakai Meta AI untuk pertanyaan cepat di chat, diskusi grup dengan @Meta AI, serta membuat dan memperbaiki gambar secara bertahap.",
+        "bestPractices": [
+          "Sebut subjek, gaya, suasana, dan warna dalam satu prompt gambar, lalu ubah satu elemen per iterasi.",
+          "Di grup, sebut @Meta AI dan tulis konteks lengkap di pesan yang sama, karena Meta AI hanya merespons pesan yang ditujukan kepadanya.",
+          "Jangan kirim data sensitif seperti nomor KTP, kata sandi, atau data pelanggan ke Meta AI.",
+          "Cek ulang fakta penting seperti harga, jadwal, dan berita terbaru di sumber resmi."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Memaksimalkan DeepThink (R1) untuk Math & Algoritma Kode',
-            featureName: 'DeepThink R1 Reasoning',
-            badge: 'Open Chain-of-Thought',
-            promptExample: `[Aktifkan Tombol DeepThink]\n\nSaya memiliki fungsi perulangan rekursif Python yang mengalami RuntimeError: maximum recursion depth exceeded saat memproses list dengan 100.000 elemen.\n\n[Sertakan Kode Python]\n\nTolong:\n1. Lakukan analisis pemikiran mendalam mengapa rekursi ini kehabisan stack memory.\n2. Ubah fungsi menjadi pendekatan Iteratif dengan Dynamic Programming (Memoization).\n3. Analisis kompleksitas waktu Big-O sebelum dan sesudah optimasi.`,
-            explanation: 'DeepThink (R1) akan menampilkan seluruh draf pemikiran internalnya di dalam kotak `<thought>` sebelum mengeluarkan kode final.',
-            proTip: 'Membaca kotak `<thought>` sangat berguna untuk memahami bagaimana AI memecahkan masalah langkah demi langkah.'
+            "title": "Membuat gambar dengan /imagine lalu menyempurnakannya",
+            "featureName": "Pembuatan Gambar Meta AI",
+            "badge": "Gambar",
+            "promptExample": "/imagine poster kedai kopi kecil di Yogyakarta saat hujan sore, gaya ilustrasi datar, dominan cokelat dan krem, ruang kosong di bagian atas untuk judul\n\nSetelah gambar muncul:\nUbah langit menjadi lebih gelap dan tambahkan lampu kuning di jendela kedai. Pertahankan komposisi lainnya.",
+            "explanation": "Prompt pertama menyebut objek, lokasi, gaya, warna, dan tata letak, sehingga hasil awal lebih dekat dengan kebutuhan. Prompt kedua hanya mengubah dua elemen agar bagian lain tetap sama.",
+            "proTip": "Generator gambar sering salah mengeja teks. Sisakan area judul kosong, lalu tambahkan tulisan di aplikasi desain."
           },
           {
-            title: 'Penggabungan DeepThink R1 + Web Search Grounding',
-            featureName: 'Reasoning + Web Search',
-            badge: 'Akurasi Real-time',
-            promptExample: `[Aktifkan DeepThink & Search Web]\n\nAnalisislah dampaknya terhadap arsitektur pengembangan AI lokal setelah peluncuran model DeepSeek-V3 dan DeepSeek-R1.\n\nBandingkan efisiensi biaya training MoE (Mixture-of-Experts) DeepSeek dibanding Dense Model tradisional berbasis riset dan berita industri terbaru.`,
-            explanation: 'Menggabungkan DeepThink dengan Search memastikan analisis penalaran tingkat tinggi ditopang oleh data faktual terkini dari web.',
-            proTip: 'Mode Expert ideal untuk analisis teknis panjang, sedangkan Instant cocok untuk obrolan ringan dan jawaban cepat.'
+            "title": "Merencanakan acara bersama di grup WhatsApp",
+            "featureName": "Meta AI di Grup Chat",
+            "badge": "Grup Chat",
+            "promptExample": "@Meta AI kami 5 orang berangkat dari Bandung, ingin liburan 3 hari 2 malam di Yogyakarta dengan budget Rp3 juta per orang termasuk transport. Buat itinerary per hari, sebutkan perkiraan biaya makan dan tiket masuk, dan beri dua opsi penginapan dengan kisaran harga.",
+            "explanation": "Jumlah orang, durasi, dan budget ada dalam satu pesan, jadi Meta AI tidak perlu menebak. Anggota lain bisa membalas dengan preferensi mereka.",
+            "proTip": "Harga dan jadwal bisa berubah. Cek ke situs resmi sebelum memesan."
+          },
+          {
+            "title": "Meminta ide caption dengan konteks yang jelas",
+            "featureName": "Meta AI di Instagram",
+            "badge": "Konten",
+            "promptExample": "Saya punya toko roti rumahan di Malang. Buat 5 caption Instagram untuk foto roti sobek cokelat yang baru keluar oven. Nada hangat dan santai, maksimal 2 kalimat, akhiri dengan ajakan pesan lewat DM. Jangan pakai kata \"nikmat\".",
+            "explanation": "Prompt menyebut jenis usaha, produk, jumlah, nada, panjang, ajakan, dan kata terlarang, sehingga hasilnya tidak generik.",
+            "proTip": "Jika satu caption cocok, minta variasinya dengan satu perubahan saja, misalnya nada yang lebih lucu."
           }
         ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q8-1',
-          question: 'Fitur apakah tombol "DeepThink (R1)" pada platform DeepSeek AI?',
-          options: [
-            'Mesin pemutar musik otomatis.',
-            'Mesin penalaran yang memperlihatkan alur pikir murni (Chain of Thought) di dalam blok <thought> secara transparan.',
-            'Penghapus riwayat percakapan.',
-            'Fitur penerjemah bahasa isyarat.',
+          "id": "q7-1",
+          "question": "Anda di grup WhatsApp dan ingin Meta AI membantu memilih tempat makan. Cara yang tepat adalah...",
+          "options": [
+            "Menyimpan Meta AI sebagai kontak lalu bertanya di chat pribadi dan menyalin jawabannya ke grup",
+            "Mengetik pertanyaan di grup tanpa menyebut Meta AI lalu menunggu ia menjawab",
+            "Menyebut @Meta AI di grup disertai kriteria lokasi dan budget",
+            "Menyalin riwayat grup ke chat pribadi Meta AI sebelum bertanya"
           ],
-          correctAnswer: 1,
-          explanation: 'DeepThink R1 menampilkan alur pikir penalaran internal (Chain of Thought) di dalam blok <thought> secara transparan.',
+          "correctAnswer": 2,
+          "explanation": "Meta AI dipanggil dengan menyebutnya di chat. Kriteria yang lengkap membuat jawabannya relevan untuk semua anggota."
         },
         {
-          id: 'q8-2',
-          question: 'Arsitektur efisien apa yang diterapkan DeepSeek untuk menghemat biaya pelatihan dan memori komputasi?',
-          options: [
-            'Mixture of Experts (MoE) & Multi-head Latent Attention (MLA)',
-            'Single Dense Neural Network',
-            'Recurrent Neural Network Lapis Tiga',
-            'Sistem Relasional Database',
+          "id": "q7-2",
+          "question": "Apa hubungan antara Llama dan Meta AI?",
+          "options": [
+            "Llama adalah keluarga model Meta, dan Meta AI adalah asisten yang dibangun di atasnya",
+            "Llama adalah nama lain dari aplikasi Meta AI",
+            "Llama adalah fitur pencarian di dalam aplikasi Meta AI",
+            "Meta AI adalah model dasarnya, dan Llama adalah aplikasi chat yang dibangun di atasnya"
           ],
-          correctAnswer: 0,
-          explanation: 'DeepSeek memelopori penggunaan arsitektur MoE dan MLA yang memangkas beban komputasi dan biaya pelatihan.',
+          "correctAnswer": 0,
+          "explanation": "Llama adalah model dasarnya, sedangkan Meta AI adalah produk yang dipakai pengguna di aplikasi."
         },
         {
-          id: 'q8-3',
-          question: 'Bidang spesialisasi apa yang menjadi keunggulan utama dari model DeepSeek-R1?',
-          options: [
-            'Pemrograman / koding, logika teka-teki, dan matematika olimpiade',
-            'Pembuatan resep masakan fiksi',
-            'Mengedit video musik HD',
-            'Meramal cuaca masa depan',
+          "id": "q7-3",
+          "question": "Mana prompt gambar yang paling mungkin menghasilkan gambar sesuai kebutuhan?",
+          "options": [
+            "/imagine kucing lucu yang sedang duduk",
+            "/imagine gambar kucing yang bagus dan keren sekali",
+            "/imagine sesuatu tentang hewan peliharaan di rumah yang suasananya hangat, lucu, dan menarik untuk dilihat",
+            "/imagine ilustrasi datar kucing oranye tidur di jendela, hujan di luar, warna hangat"
           ],
-          correctAnswer: 0,
-          explanation: 'DeepSeek sangat tangguh dalam pemecahan masalah algoritma, debugging koding, dan soal matematika kompleks.',
+          "correctAnswer": 3,
+          "explanation": "Prompt yang menyebut subjek, aksi, suasana, gaya, dan warna memberi arahan yang cukup. Prompt singkat atau samar menghasilkan gambar acak."
         },
         {
-          id: 'q8-4',
-          question: 'Apa manfaat bagi pengguna ketika mengklik dan membaca isi blok <thought> pada respon DeepSeek-R1?',
-          options: [
-            'Dapat mempelajari dan memverifikasi langkah pertimbangan logika AI sebelum merumuskan jawaban akhir.',
-            'Mendapatkan kuota internet gratis.',
-            'Menghapus akun DeepSeek secara permanen.',
-            'Mengubah warna tampilan tema aplikasi.',
+          "id": "q7-4",
+          "question": "Anda ingin mengubah satu bagian gambar hasil Meta AI tanpa mengubah sisanya. Langkah terbaik?",
+          "options": [
+            "Menghapus percakapan lalu membuat gambar baru dari nol",
+            "Minta perubahan spesifik pada satu elemen dan nyatakan bagian lain harus dipertahankan",
+            "Menulis ulang seluruh prompt dengan kata yang lebih panjang",
+            "Meminta gambar dibuat ulang dengan tambahan kata sama persis tanpa menyebut bagian yang berubah"
           ],
-          correctAnswer: 0,
-          explanation: 'Membuka blok <thought> memberikan transparansi penuh tentang bagaimana AI mempertimbangkan alternatif dan memecahkan masalah.',
+          "correctAnswer": 1,
+          "explanation": "Perubahan satu elemen per iterasi membuat hasil lebih terkendali. Menulis ulang seluruh prompt cenderung mengubah semuanya."
         },
+        {
+          "id": "q7-5",
+          "question": "Teman Anda khawatir prompt yang ia tulis di Meta AI otomatis tampil di feed Discover. Penjelasan yang benar?",
+          "options": [
+            "Semua prompt tampil di Discover kecuali dihapus satu per satu setelahnya oleh pengguna",
+            "Hanya prompt gambar yang tampil, prompt teks tidak pernah",
+            "Prompt hanya tampil di Discover jika pengguna memilih untuk membagikannya",
+            "Prompt tampil otomatis jika pengguna mengaktifkan riwayat percakapan"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Discover berisi konten yang dibagikan secara sukarela. Pengaturan privasi di aplikasi menentukan apa yang boleh tampil."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Meta AI di grup chat",
+          "question": "Empat teman di grup WhatsApp sedang bingung memilih tempat makan dan ingin semua anggota melihat saran dari AI. Cara apa yang paling sesuai dengan kemampuan Meta AI?",
+          "options": [
+            "Menanyakannya di chat pribadi, lalu menyalin jawabannya ke grup",
+            "Membuat akun Meta AI terpisah dan mengundangnya ke grup lewat tautan",
+            "Menyebut @Meta AI di grup supaya jawabannya tampil untuk semua anggota",
+            "Meminta satu anggota menjalankan Llama di komputernya lalu mengirim hasilnya"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Meta AI bisa dipanggil langsung di grup dengan @Meta AI, sehingga jawabannya terlihat semua anggota. Menyalin dari chat pribadi memang bisa, tetapi tidak memakai kemampuan grup tersebut."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Feed Discover",
+          "question": "Anda membuat gambar gunung dengan /imagine di aplikasi Meta AI. Apa yang menentukan apakah gambar itu muncul di feed Discover?",
+          "options": [
+            "Gambar muncul di sana hanya jika Anda memilih membagikannya",
+            "Semua gambar otomatis muncul di sana agar bisa dilihat pengguna lain",
+            "Gambar muncul setelah Anda menyimpannya di bagian Media dan Hasil Kreasi",
+            "Gambar muncul jika prompt-nya memakai gaya yang sedang populer"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Discover menampilkan prompt dan hasil yang dibagikan pengguna secara sukarela. Menyimpan gambar di Media dan Hasil Kreasi hanya membuatnya mudah dipakai lagi oleh Anda."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Mengedit gambar bertahap",
+          "question": "Hasil /imagine poster kedai kopi sudah bagus, tetapi Anda ingin langitnya lebih gelap. Prompt lanjutan mana yang paling tepat?",
+          "options": [
+            "Buat ulang poster kedai kopi dengan prompt baru yang sama sekali berbeda",
+            "Ubah langit, ganti gaya ilustrasi, ubah warna kedai, dan tambahkan orang di depan kedai",
+            "Perbaiki posternya supaya terlihat lebih bagus dan lebih profesional",
+            "Ubah langit menjadi lebih gelap. Pertahankan komposisi dan elemen lainnya."
+          ],
+          "correctAnswer": 3,
+          "explanation": "Mengubah satu elemen sambil meminta sisanya dipertahankan membuat perubahan mudah dikendalikan. Banyak perubahan sekaligus atau permintaan yang samar membuat hasil sulit ditebak."
+        }
+      }
+    }
   },
   {
-    id: 9,
-    slug: 'gemini-notebook',
-    title: 'Gemini Notebook (NotebookLM)',
-    subtitle: 'Platform Asisten Riset, Manajemen Sumber Data, & Studio Konten',
-    icon: 'BookOpen',
-    badge: 'Riset & Sintesis Data',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Sintesis dokumen tebal, PDF, web, dan YouTube menjadi wawasan terpercaya tanpa halusinasi',
-        description: 'Gemini Notebook (NotebookLM) adalah studio riset cerdas berbasis grounded AI. Berbeda dari chat AI biasa, Gemini Notebook bekerja eksklusif berdasarkan kumpulan dokumen (PDF, Google Drive, tautan web, YouTube transcript) yang Anda unggah. Fitur unggulannya meliputi Audio Overview (podcast interaktif 2 narator), Mind Map, Slide Deck, Flashcards, Quiz, dan kustomisasi gaya percakapan.',
-        developer: 'Google Labs & Gemini AI',
-        releaseYear: '2023 - 2025',
-        keyAdvantages: [
+    "id": 8,
+    "slug": "deepseek",
+    "title": "Pengenalan DeepSeek",
+    "subtitle": "Inovasi Efisiensi Biaya & Penalaran Logika V3/R1",
+    "icon": "BrainCircuit",
+    "badge": "Inovasi Biaya & Reasoning",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Model AI dari DeepSeek dengan mode penalaran DeepThink dan bobot terbuka berlisensi MIT",
+        "description": "DeepSeek adalah perusahaan AI asal Hangzhou, Tiongkok. Model penalaran DeepSeek-R1 dirilis Januari 2025 dan bobotnya terbuka dengan lisensi MIT, termasuk versi distilasi berukuran 1,5B sampai 70B parameter yang dibangun di atas Qwen2.5 dan Llama 3. R1 memiliki 671 miliar parameter total dengan 37 miliar aktif per token (arsitektur Mixture of Experts) dan konteks 128K. Di situs dan aplikasi DeepSeek, tombol DeepThink mengaktifkan R1 dan menampilkan proses berpikirnya sebelum jawaban akhir.",
+        "developer": "DeepSeek",
+        "releaseYear": "2024 - 2025",
+        "keyAdvantages": [
           {
-            title: 'Sources Panel (Manajemen 50 Dokumen)',
-            description: 'Unggah berkas PDF, Docs, tautan web, dan video YouTube sebagai acuan utama jawaban AI.',
-            icon: 'FileText',
+            "title": "Penalaran yang terlihat",
+            "description": "Dengan DeepThink, Anda bisa membaca langkah berpikir model sebelum jawaban akhir, lalu memeriksa apakah logikanya masuk akal.",
+            "icon": "Workflow"
           },
           {
-            title: 'Grounded Responses (Bebas Halusinasi)',
-            description: 'AI hanya menjawab berdasarkan isi dokumen yang dicentang dengan sitasi nomor sumber otomatis.',
-            icon: 'CheckCircle2',
+            "title": "Bobot terbuka berlisensi MIT",
+            "description": "Bobot R1 boleh diunduh, dimodifikasi, dan dipakai komersial. Versi distilasi yang kecil bisa dijalankan sendiri di perangkat sendiri.",
+            "icon": "Download"
           },
           {
-            title: 'Audio Overview (Podcast AI 2 Narator)',
-            description: 'Mengubah draf dokumen riset tebal menjadi obrolan podcast audio yang menarik dan dapat didengarkan.',
-            icon: 'Mic',
+            "title": "Arsitektur Mixture of Experts",
+            "description": "Hanya sebagian parameter yang aktif untuk tiap token, sehingga model besar bisa dilayani dengan komputasi lebih hemat.",
+            "icon": "Coins"
           },
           {
-            title: 'Studio Output (Slide Deck & Quiz)',
-            description: 'Generasi otomatis Mind Map, Slide Deck, Flashcards, Infografis, dan Soal Kuis dari materi riset.',
-            icon: 'Sparkles',
-          },
+            "title": "Kuat untuk matematika dan koding",
+            "description": "Model penalaran cocok untuk soal bertahap seperti matematika, logika, dan debugging yang membutuhkan banyak langkah.",
+            "icon": "Code2"
+          }
         ],
-        bestFor: [
-          'Melakukan sintesis dokumen riset, jurnal, dan laporan eksekutif tebal',
-          'Mengubah materi pembelajaran Maxy Academy menjadi podcast suara interaktif',
-          'Membuat bahan presentasi, kuis, dan kartu hafalan dari kumpulan berkas',
+        "bestFor": [
+          "Mahasiswa dan programmer yang butuh bantuan debugging atau algoritma",
+          "Soal matematika dan logika bertahap yang jawabannya perlu diperiksa langkahnya",
+          "Developer yang ingin menjalankan model penalaran sendiri secara lokal",
+          "Peneliti yang ingin mempelajari cara kerja model penalaran terbuka"
         ],
-        uniqueCapabilities: [
-          'Grounded AI dengan sitasi sumber interaktif ke potongan paragraf asli',
-          'Generasi Audio Overview podcast 2 host AI secara instan',
-          'Configure Chat untuk mengatur peran persona AI dan panjang respon',
-        ],
+        "uniqueCapabilities": [
+          "Tombol DeepThink untuk menampilkan proses berpikir sebelum jawaban akhir",
+          "Pencarian web yang dapat dipadukan dengan model di situs dan aplikasi",
+          "Bobot R1 dan versi distilasinya dapat dijalankan lokal lewat alat seperti Ollama atau LM Studio",
+          "Unggah file untuk dibaca dan dianalisis dalam percakapan"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Gemini Notebook',
-        badgeText: 'Interactive Grounded Studio',
-        themeColor: 'from-blue-600 via-indigo-600 to-purple-600',
-        initialPrompt: 'Berdasarkan 13 sumber dokumen ini, apa pilar utama transformasi Human Capital Indonesia 2045 yang dirumuskan oleh Maxy Academy?',
-        simulatedResponse: `Berdasarkan analisis terintegrasi dari 13 dokumen riset Anda, berikut 3 pilar utama transformasi Human Capital Maxy Academy untuk Golden Indonesia 2045:
-
-1. **Recurve Strategy & Adopsi AI**: Menggabungkan kecerdasan buatan (AI) dengan pengembangan karakter kepemimpinan untuk meningkatkan produktivitas tenaga kerja [Sumber 1, 6, 13].
-2. **Standardisasi SKKNI & Sertifikasi Digital**: Penyelarasan silabus pelatihan dengan Standar Kompetensi Kerja Nasional Indonesia (SKKNI) guna menekan mismatch ketenagakerjaan [Sumber 8, 9].
-3. **Data-Driven Decision Making**: Menerapkan analitik SDM berbasis data untuk evaluasi kinerja objektif dan pelatihan berkesinambungan [Sumber 2, 7].`,
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "DeepSeek",
+        "badgeText": "DeepSeek-V3 / DeepSeek-R1 (DeepThink)",
+        "themeColor": "from-blue-700 via-indigo-800 to-slate-900",
+        "initialPrompt": "Ada 3 kotak berlabel Apel, Jeruk, dan Campuran. Semua label salah. Kotak mana yang harus dibuka pertama, dan jelaskan alasannya langkah demi langkah?",
+        "simulatedResponse": "Buka kotak berlabel \"Campuran\" terlebih dahulu.\n\nAlasannya: semua label salah, jadi kotak \"Campuran\" pasti berisi satu jenis buah saja. Jika Anda mengambil satu buah dan hasilnya apel, kotak itu adalah kotak Apel. Kotak berlabel \"Jeruk\" tidak boleh berisi jeruk dan Apel sudah terpakai, jadi isinya campuran. Kotak berlabel \"Apel\" otomatis berisi jeruk.",
+        "hotspots": [
           {
-            id: 'sources-panel-hotspot',
-            x: 15,
-            y: 30,
-            title: 'Sources Panel (Manajemen Berkas)',
-            description: 'Mengelola hingga 50 sumber acuan (PDF, Drive, Web, YouTube) dengan kontrol centang aktif.',
-            iconName: 'FileText',
-            tag: 'Grounded Data',
+            "id": "deepseek-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Chat Baru dan Riwayat",
+            "description": "Mulai obrolan baru atau buka kembali percakapan lama dari daftar riwayat di sidebar.",
+            "tag": "Navigasi"
           },
           {
-            id: 'chat-grounded-hotspot',
-            x: 50,
-            y: 50,
-            title: 'Chat Grounded & Citations',
-            description: 'Area tanya jawab dengan jaminan tanpa halusinasi dan tombol sitasi nomor dokumen.',
-            iconName: 'MessageSquare',
-            tag: 'Zero Hallucination',
+            "id": "deepseek-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "DeepThink (R1)",
+            "description": "Aktifkan model penalaran R1. Jawaban akan didahului proses berpikir yang bisa Anda baca. Cocok untuk matematika, logika, dan debugging.",
+            "tag": "Penalaran"
           },
           {
-            id: 'configure-chat-hotspot',
-            x: 65,
-            y: 15,
-            title: 'Configure Chat (Persona & Style)',
-            description: 'Mengatur peran AI (Default, Learning Guide, Custom) serta panjang respon output.',
-            iconName: 'Sliders',
-            tag: 'Customization',
+            "id": "deepseek-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Blok Proses Berpikir",
+            "description": "Buka atau tutup bagian yang berisi langkah pertimbangan model. Berguna untuk memeriksa apakah asumsi dan langkahnya benar.",
+            "tag": "Transparansi"
           },
           {
-            id: 'audio-overview-hotspot',
-            x: 85,
-            y: 25,
-            title: 'Audio Overview (Podcast AI)',
-            description: 'Generasi diskusi suara 2 host AI dari rangkuman seluruh berkas yang Anda unggah.',
-            iconName: 'Mic',
-            tag: 'Podcast Generator',
+            "id": "deepseek-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Search",
+            "description": "Tambahkan pencarian web agar jawaban bisa memakai informasi terbaru. Tetap cek sumbernya sendiri.",
+            "tag": "Akses Web"
           },
           {
-            id: 'studio-artifacts-hotspot',
-            x: 85,
-            y: 60,
-            title: 'Studio Artifacts & Notes',
-            description: 'Membuat Mind Map, Slide Deck, Quiz, Flashcards, dan catatan kustom secara otomatis.',
-            iconName: 'Sparkles',
-            tag: 'Multi-Format Output',
+            "id": "deepseek-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan Mode Model",
+            "description": "Pilih mode yang tersedia di aplikasi sesuai kebutuhan, dari jawaban cepat sampai analisis lebih dalam. Nama dan jumlah opsi dapat berubah.",
+            "tag": "Mode"
           },
+          {
+            "id": "deepseek-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Unggah, Profil, dan Pengaturan",
+            "description": "Lampirkan berkas untuk dibaca, serta kelola profil dan pengaturan akun.",
+            "tag": "Akun"
+          }
         ],
-        specialControls: {
-          type: 'gemini-notebook-studio',
-          title: 'Gemini Notebook Interactive Studio',
-          description: 'Eksplorasi 3 panel utama: Sources, Chat Grounded, dan Studio Output!',
-        },
+        "specialControls": {
+          "type": "deepseek-reasoning",
+          "title": "DeepSeek-R1 Thought Chain Viewer",
+          "description": "Klik tombol \"Lihat Alur Pikir R1\" untuk melihat bagaimana model menyusun pertimbangannya."
+        }
       },
-      promptingGuide: {
-        llmName: 'Gemini NotebookLM',
-        summary: 'Panduan mengoptimalkan Gemini Notebook untuk riset berbasis data grounded, sintesis multi-dokumen, pembuatan podcast Audio Overview, dan studio materi pembelajaran Maxy Academy.',
-        bestPractices: [
-          'Unggah dokumen yang saling melengkapi (PDF, artikel web, skrip video) untuk sintesis yang lebih kaya.',
-          'Gunakan fitur "Configure Chat" untuk menetapkan peran spesifik (misal: "Learning Guide" atau "Pakar Manajemen Talent").',
-          'Manfaatkan fitur "Studio" untuk menghasilkan Audio Overview (podcast 2 narator) atau Flashcards otomatis.',
+      "promptingGuide": {
+        "llmName": "DeepSeek",
+        "summary": "Memakai DeepThink untuk tugas bertahap, menulis prompt yang langsung ke inti masalah, dan memilih kapan tidak perlu mode penalaran.",
+        "bestPractices": [
+          "Aktifkan DeepThink untuk matematika, logika, dan debugging. Untuk ringkasan atau terjemahan sederhana, mode biasa lebih cepat.",
+          "Jelaskan masalah secara langsung. Dokumentasi R1 menyebut contoh few-shot cenderung menurunkan kualitas jawabannya.",
+          "Untuk soal hitungan, minta penalaran bertahap dan hasil akhir yang ditandai jelas supaya mudah diperiksa.",
+          "Baca proses berpikirnya, tetapi verifikasi hasil akhir sendiri, terutama angka dan kode.",
+          "Jangan unggah data rahasia ke layanan web tanpa membaca kebijakan privasinya. Untuk data sensitif, pertimbangkan menjalankan versi lokal."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Memaksimalkan Grounded Research & Custom Chat Role',
-            featureName: 'Configure Chat & Grounded Citations',
-            badge: 'Grounded Research',
-            promptExample: `[Aktifkan 13 Sumber Dokumen]
-
-[Atur Configure Chat -> Role: Learning Guide]
-
-Berdasarkan kumpulan dokumen Human Capital Development yang diunggah:
-
-1. Buat ringkasan 3 tantangan utama produktivitas tenaga kerja Indonesia.
-2. Berikan sitasi dokumen sumber untuk setiap poin yang Anda sebutkan.
-3. Susun 2 pertanyaan refleksi pembelajaran untuk mahasiswa Maxy Academy.`,
-            explanation: 'Gemini Notebook akan mencocokkan setiap fakta secara ketat dengan isi dokumen sumber dan menyertakan tombol sitasi interaktif.',
-            proTip: 'Gunakan Configure Chat -> Learning Guide untuk mendapatkan penjelasan yang terstruktur secara pedagogis.',
+            "title": "Debugging rekursi dengan DeepThink",
+            "featureName": "DeepThink (R1)",
+            "badge": "Debugging",
+            "promptExample": "[Aktifkan DeepThink]\n\nFungsi Python berikut menghasilkan RecursionError saat diberi list 100.000 elemen.\n\n[tempel kode]\n\n1. Jelaskan penyebab pastinya.\n2. Ubah menjadi versi iteratif.\n3. Tulis 3 tes sederhana untuk membuktikan hasilnya sama dengan versi lama.",
+            "explanation": "Masalah, gejala, dan tiga keluaran yang diminta disebut jelas. DeepThink menelusuri penyebab sebelum menulis kode, jadi Anda bisa memeriksa diagnosisnya.",
+            "proTip": "Jalankan tes yang diminta di komputer Anda. Kode hasil AI tetap perlu dibuktikan."
           },
           {
-            title: 'Generasi Studio Artifacts (Audio Overview & Slide Deck)',
-            featureName: 'Studio Overview & Multi-Format Artifacts',
-            badge: 'Studio Production',
-            promptExample: `[Di Panel Studio -> Klik Audio Overview]
-
-Sintesislah seluruh 13 dokumen menjadi percakapan diskusi Audio Overview berdurasi 15 menit antara dua pakar SDM Maxy Academy yang membahas integrasi Artificial Intelligence dengan kurikulum SKKNI 2025.`,
-            explanation: 'Fitur Studio akan membaca seluruh dokumen aktif dan menghasilkan skrip serta suara podcast AI 2 host yang alami.',
-            proTip: 'Anda juga dapat menghasilkan Slide Deck presentasi dan Flashcards hafalan dari kumpulan berkas yang sama.',
+            "title": "Soal hitungan yang mudah diperiksa",
+            "featureName": "DeepThink untuk matematika",
+            "badge": "Matematika",
+            "promptExample": "[Aktifkan DeepThink]\n\nCicilan motor Rp1,2 juta per bulan selama 36 bulan. Total bayar Rp43,2 juta. Harga tunainya Rp35 juta. Hitung total bunga dan bunga rata-rata per tahun dari harga tunai. Tunjukkan rumus di setiap langkah dan tulis jawaban akhir di baris terakhir dengan label \"Jawaban:\".",
+            "explanation": "Meminta rumus tiap langkah dan jawaban berlabel membuat Anda bisa menelusuri kesalahan dengan cepat.",
+            "proTip": "Cocokkan satu langkah dengan kalkulator sebelum mempercayai angka akhirnya."
           },
-        ],
+          {
+            "title": "Menggabungkan Search dengan pertanyaan yang spesifik",
+            "featureName": "Search + DeepThink",
+            "badge": "Informasi Terbaru",
+            "promptExample": "[Aktifkan Search]\n\nCari informasi terbaru tentang lisensi dan ukuran model DeepSeek-R1 serta versi distilasinya. Susun dalam tabel berisi nama model, ukuran, model dasar, dan lisensi. Tulis sumber tiap baris dan beri tanda jika sumber tidak jelas.",
+            "explanation": "Pertanyaan menyebut keluaran berbentuk tabel dan meminta sumber, sehingga hasil pencarian bisa diperiksa satu per satu.",
+            "proTip": "Buka tautan sumbernya sendiri untuk data penting seperti lisensi dan harga."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q9-1',
-          question: 'Apa perbedaan utama antara Gemini Notebook (NotebookLM) dengan chatbot AI standar?',
-          options: [
-            'Gemini Notebook hanya bisa memutar musik.',
-            'Gemini Notebook bekerja secara grounded (hanya menjawab berdasarkan dokumen yang diunggah pengguna) dengan sitasi sumber yang jelas.',
-            'Gemini Notebook tidak memerlukan koneksi internet.',
-            'Gemini Notebook khusus untuk mengedit video 4K.',
+          "id": "q8-1",
+          "question": "Anda ingin DeepSeek menelusuri penyebab bug yang butuh banyak langkah. Pengaturan yang paling sesuai?",
+          "options": [
+            "Mematikan DeepThink dan meminta jawaban akhir saja tanpa langkah",
+            "Menempelkan pesan error saja tanpa kode lalu menunggu model menebak penyebabnya sendiri",
+            "Mengaktifkan Search lalu menghapus kodenya dari prompt",
+            "Mengaktifkan DeepThink dan menjelaskan gejala serta hasil yang diminta"
           ],
-          correctAnswer: 1,
-          explanation: 'Gemini Notebook bekerja secara grounded pada berkas/dokumen pengguna sehingga jawaban yang dihasilkan akurat dan bebas halusinasi.',
+          "correctAnswer": 3,
+          "explanation": "DeepThink cocok untuk masalah bertahap. Gejala dan target yang jelas membantu model menelusuri penyebabnya."
         },
         {
-          id: 'q9-2',
-          question: 'Apakah nama fitur di Studio Gemini Notebook yang mengubah kumpulan dokumen menjadi diskusi podcast audio 2 host AI?',
-          options: [
-            'Audio Overview',
-            'Voice Notes',
-            'Music Studio',
-            'Sound Wave',
+          "id": "q8-2",
+          "question": "Arsitektur Mixture of Experts pada R1 berarti...",
+          "options": [
+            "Hanya sebagian parameter yang aktif untuk tiap token, sehingga komputasi lebih hemat",
+            "Seluruh parameter aktif untuk tiap token, sehingga komputasi lebih besar tetapi lebih akurat",
+            "Beberapa model berbeda dijalankan bergantian untuk satu jawaban, lalu dipilih yang terbaik",
+            "Model dibagi menjadi beberapa bagian dan tiap bagian hanya melayani satu pengguna"
           ],
-          correctAnswer: 0,
-          explanation: 'Audio Overview adalah fitur populer di NotebookLM yang menyintesis riset dokumen menjadi percakapan podcast dua narator AI.',
+          "correctAnswer": 0,
+          "explanation": "R1 punya 671 miliar parameter total dan sekitar 37 miliar aktif per token. Itulah inti efisiensi MoE."
         },
         {
-          id: 'q9-3',
-          question: 'Bagaimana cara memastikan AI hanya menjawab pertanyaan menggunakan sumber dokumen spesifik tertentu?',
-          options: [
-            'Menghapus semua file dari komputer.',
-            'Mencentang checkbox dokumen yang diinginkan pada Sources Panel.',
-            'Mematikan layar monitor.',
-            'Menulis kata "Tolong" di akhir prompt.',
+          "id": "q8-3",
+          "question": "Apa kegunaan membaca proses berpikir yang ditampilkan DeepThink?",
+          "options": [
+            "Menjamin jawaban akhir pasti benar",
+            "Memeriksa apakah asumsi dan langkah model sudah benar sebelum mempercayai jawabannya",
+            "Mengganti kebutuhan verifikasi hasil akhir",
+            "Mengurangi biaya pemakaian karena model berpikir lebih singkat"
           ],
-          correctAnswer: 1,
-          explanation: 'Anda dapat mencentang atau tidak mencentang dokumen di Sources Panel untuk membatasi acuan data AI.',
+          "correctAnswer": 1,
+          "explanation": "Proses berpikir membantu menemukan langkah yang salah, tetapi tidak menjamin kebenaran. Hasil akhir tetap perlu diverifikasi."
         },
         {
-          id: 'q9-4',
-          question: 'Opsi apa saja yang dapat dikustomisasi pada menu "Configure Chat" di Gemini Notebook?',
-          options: [
-            'Warna casing laptop dan kecepatan kipas CPU.',
-            'Tujuan percakapan/peran (Default, Learning Guide, Custom) dan panjang respon (Default, Longer, Shorter).',
-            'Ukuran kertas printer.',
-            'Jenis font Microsoft Word.',
+          "id": "q8-4",
+          "question": "Anda menjalankan model deepseek-r1:7b lewat Ollama. Pernyataan mana yang benar?",
+          "options": [
+            "Itu R1 penuh yang dikompres tanpa perbedaan kualitas dan bisa jalan di laptop biasa",
+            "Itu model V3 yang diganti namanya",
+            "Itu model distilasi berukuran kecil, bukan R1 penuh yang berukuran 671B",
+            "Itu hanya antarmuka ke server DeepSeek"
           ],
-          correctAnswer: 1,
-          explanation: 'Configure Chat memungkinkan pengaturan persona AI dan tingkat kedalaman/panjang respon sesuai kebutuhan riset.',
+          "correctAnswer": 2,
+          "explanation": "Versi distilasi dilatih dari model lain seperti Qwen atau Llama memakai keluaran R1. Kemampuannya berbeda dari R1 penuh."
         },
+        {
+          "id": "q8-5",
+          "question": "Menurut panduan penggunaan R1, strategi prompt mana yang disarankan?",
+          "options": [
+            "Menambah sebanyak mungkin contoh few-shot di awal prompt",
+            "Menjelaskan masalah langsung tanpa banyak contoh few-shot",
+            "Memakai prompt sangat singkat tanpa menyebut format jawaban",
+            "Menulis prompt dalam bahasa Mandarin agar hasilnya lebih akurat"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Dokumentasi R1 menyebut few-shot cenderung menurunkan performa dan menyarankan deskripsi masalah langsung."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Kegunaan DeepThink",
+          "question": "Mana tugas yang paling cocok memakai tombol DeepThink pada DeepSeek?",
+          "options": [
+            "Menerjemahkan satu paragraf email singkat ke bahasa Inggris untuk dikirim hari ini juga",
+            "Mencari kesalahan logika pada fungsi yang butuh banyak langkah pemeriksaan",
+            "Merangkum artikel berita pendek menjadi tiga kalimat",
+            "Membuat daftar nama untuk grup arisan kantor"
+          ],
+          "correctAnswer": 1,
+          "explanation": "DeepThink menampilkan proses berpikir bertahap, sehingga berguna untuk matematika, logika, dan debugging. Tugas sederhana seperti ringkasan atau terjemahan lebih cepat dengan mode biasa."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Blok proses berpikir",
+          "question": "Setelah DeepThink aktif, jawaban DeepSeek didahului sebuah blok proses berpikir. Apa gunanya bagi Anda sebagai pengguna?",
+          "options": [
+            "Menjamin jawaban akhir pasti benar karena sudah melalui banyak pertimbangan dan pemeriksaan internal",
+            "Mengganti pencarian web sehingga informasi terbaru otomatis terjamin",
+            "Menyimpan percakapan agar bisa dibuka lagi dari daftar riwayat",
+            "Memeriksa apakah asumsi dan langkah model masuk akal sebelum memercayai jawaban akhir"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Blok itu memperlihatkan langkah pertimbangan sehingga bisa diperiksa. Langkah yang terlihat tidak menjamin hasil benar, jadi angka dan kode tetap perlu diverifikasi sendiri."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Prompt untuk model penalaran",
+          "question": "Anda ingin DeepThink menyelesaikan soal logika. Menurut praktik terbaik, pendekatan prompt mana yang paling tepat?",
+          "options": [
+            "Jelaskan soalnya langsung dan lengkap tanpa menyertakan banyak contoh jawaban",
+            "Sertakan lima contoh soal beserta jawabannya agar model meniru pola penyelesaian yang sama",
+            "Tulis soal dalam satu kata kunci supaya model menebak maksudnya",
+            "Minta jawaban singkat saja tanpa langkah agar hasilnya cepat"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Dokumentasi R1 menyebut contoh few-shot cenderung menurunkan kualitas jawaban, jadi masalah sebaiknya dijelaskan langsung. Meminta langkah bertahap justru memudahkan pemeriksaan."
+        }
+      }
+    }
   },
   {
-    id: 10,
-    slug: 'google-flow',
-    title: 'Google Flow: AI Video & Character Studio',
-    subtitle: 'Kuasai Generasi Video, Animasi Karakter Konsisten, & Storyboard AI',
-    icon: 'Video',
-    badge: 'Media Studio',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Platform generasi video dan storyboard berbasis AI dari Google',
-        description: 'Google Flow adalah studio produksi media AI generasi terbaru yang menggabungkan kemampuan model Veo dan Omni Flash. Platform ini memungkinkan kreator di Maxy Academy merancang animasi karakter konsisten (seperti Captain Maxy), transisi gerakan sinematik (whip-pan, zoom, camera pan), serta storyboard video edukasi profesional langsung dari petunjuk teks dan sampel gambar.',
-        developer: 'Google DeepMind & AI Studio Team',
-        releaseYear: '2025 - Sekarang',
-        keyAdvantages: [
+    "id": 9,
+    "slug": "gemini-notebook",
+    "title": "Gemini Notebook (NotebookLM)",
+    "subtitle": "Platform Asisten Riset, Manajemen Sumber Data, & Studio Konten",
+    "icon": "BookOpen",
+    "badge": "Riset & Sintesis Data",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Asisten riset dari Google yang menjawab berdasarkan dokumen Anda sendiri, lengkap dengan sitasi",
+        "description": "NotebookLM (Gemini Notebook) adalah alat riset dan catatan dari Google. Anda mengunggah sumber seperti PDF, Google Docs, tautan situs, video YouTube, atau teks tempelan ke dalam satu notebook, lalu bertanya. Jawaban disusun dari sumber itu dan diberi sitasi yang bisa diklik ke bagian aslinya. Dari sumber yang sama, Studio bisa membuat Audio Overview (diskusi dua pembawa acara AI), Video Overview, Mind Map, laporan, flashcard, dan kuis. Akun gratis mendukung hingga 50 sumber per notebook.",
+        "developer": "Google",
+        "releaseYear": "2023 - 2025",
+        "keyAdvantages": [
           {
-            title: 'Consistent Character Anchoring',
-            description: 'Mempertahankan konsistensi wajah, pakaian, dan gaya karakter (misal Captain Maxy) di seluruh adegan video.',
-            icon: 'User',
+            "title": "Jawaban berbasis sumber Anda",
+            "description": "Pertanyaan dijawab dari dokumen yang Anda pilih, bukan dari pengetahuan umum model. Ini mengurangi, tetapi tidak menghilangkan, risiko jawaban keliru.",
+            "icon": "CheckCircle2"
           },
           {
-            title: 'Seamless Cinematic Transitions',
-            description: 'Menghasilkan gerakan kamera halus (whip-pan, dolly, tracking shot) yang menyambung antar adegan.',
-            icon: 'Film',
+            "title": "Sitasi yang bisa diklik",
+            "description": "Setiap klaim diberi nomor sumber. Klik untuk melihat kutipan aslinya di dokumen sehingga mudah diverifikasi.",
+            "icon": "FileText"
           },
           {
-            title: 'Agentic Control & Settings',
-            description: 'Pengaturan kustom konfirmasi kredit, rasio aspek (16:9, 9:16), batch generasi, serta model Omni Flash.',
-            icon: 'Sliders',
+            "title": "Audio Overview",
+            "description": "Mengubah sumber menjadi diskusi audio dua pembawa acara AI. Cocok untuk mendengarkan ringkasan materi saat bepergian.",
+            "icon": "Mic"
           },
           {
-            title: 'Multi-Asset Organization',
-            description: 'Mengelola All Media, Images, Videos, Characters, Scenes, Uploads, Tools, dan Trash secara rapi.',
-            icon: 'FolderKanban',
-          },
+            "title": "Studio dengan beberapa format",
+            "description": "Dari sumber yang sama, buat mind map, laporan, flashcard, kuis, dan video overview tanpa menyalin materi ke alat lain.",
+            "icon": "Sparkles"
+          }
         ],
-        bestFor: [
-          'Membuat video edukasi, iklan promosi, dan materi pembelajaran Maxy Academy',
-          'Mengembangkan karakter cerita yang konsisten tanpa perubahan wajah acak',
-          'Merancang storyboard animasi dan klip video pendek resolusi tinggi',
+        "bestFor": [
+          "Mahasiswa yang merangkum jurnal, buku teks, atau catatan kuliah",
+          "Pekerja yang menyintesis laporan, notulen, dan dokumen kebijakan",
+          "Tim yang ingin materi pelatihan berubah jadi flashcard, kuis, atau audio",
+          "Peneliti yang perlu menelusuri klaim sampai ke kutipan sumbernya"
         ],
-        uniqueCapabilities: [
-          'Generasi video 10 detik dengan fisika pergerakan alami dari model Omni Flash & Veo',
-          'Pengaturan rasio aspek serbaguna (16:9 landscape dan 9:16 vertical Reels/TikTok)',
-          'Fitur Chat Agent terintegrasi untuk bimbingan perancangan adegan secara real-time',
-        ],
+        "uniqueCapabilities": [
+          "Memilih sumber mana yang aktif dengan mencentang atau mematikannya di panel Sources",
+          "Configure Chat untuk mengatur peran asisten (Default, Learning Guide, Custom) dan panjang jawaban",
+          "Audio Overview yang bisa diarahkan ke topik atau audiens tertentu",
+          "Menyimpan jawaban sebagai catatan untuk disusun kembali"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Google Flow',
-        badgeText: 'AI Media & Character Studio',
-        themeColor: 'from-blue-600 via-indigo-600 to-purple-600',
-        initialPrompt: 'Buatkan video animasi 10 detik Captain Maxy di Briefing Room yang menyambung secara seamless dari gudang logistik dengan gerakan whip-pan!',
-        simulatedResponse: 'Video animasi Captain Maxy sudah dijadwalkan dan menunggu dalam antrean. Saya telah menjadwalkan pembuatan video animasi penuh 10 detik yang memperlihatkan Captain Maxy di Briefing Room. Video ini akan menyambung secara seamless dengan gerakan whip-pan dari gudang logistik!',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Gemini Notebook",
+        "badgeText": "Riset berbasis sumber",
+        "themeColor": "from-blue-600 via-indigo-600 to-purple-600",
+        "initialPrompt": "Berdasarkan sumber yang aktif, apa tiga tantangan utama peningkatan produktivitas tenaga kerja Indonesia? Beri sitasi untuk tiap poin.",
+        "simulatedResponse": "Dari sumber yang aktif, tiga tantangan yang muncul adalah:\n\n1. Ketidaksesuaian keterampilan lulusan dengan kebutuhan industri [Sumber 2, 5].\n2. Pelatihan yang belum berkelanjutan dan sulit diukur dampaknya [Sumber 3].\n3. Adopsi teknologi yang belum merata antar perusahaan [Sumber 6, 8].\n\nKlik nomor sumber untuk membuka kutipan asli. Jika sebuah poin tidak ada di dokumen, NotebookLM akan menyatakan tidak menemukannya.",
+        "hotspots": [
           {
-            id: 'all-media-hotspot',
-            x: 10,
-            y: 20,
-            title: 'Navigation Sidebar',
-            description: 'Navigasi lengkap: All Media, Images, Videos, Characters, Scenes, Uploads, Tools, Trash.',
-            iconName: 'LayoutGrid',
-            tag: 'Aset Library',
+            "id": "sources-panel-hotspot",
+            "x": 15,
+            "y": 30,
+            "title": "Panel Sources",
+            "description": "Unggah PDF, Google Docs, tautan situs, atau video YouTube. Centang atau matikan sumber untuk mengatur acuan jawaban. Akun gratis memuat hingga 50 sumber per notebook.",
+            "iconName": "FileText",
+            "tag": "Sumber"
           },
           {
-            id: 'gallery-grid-hotspot',
-            x: 45,
-            y: 40,
-            title: 'Media Gallery Grid',
-            description: 'Menampilkan klip adegan gudang logistik, karakter Captain Maxy, koleksi Gabungan, dan lanskap kota.',
-            iconName: 'Film',
-            tag: 'Media Rendering',
+            "id": "chat-grounded-hotspot",
+            "x": 50,
+            "y": 50,
+            "title": "Chat dan Sitasi",
+            "description": "Tanya jawab berdasarkan sumber aktif. Klik nomor sitasi untuk melihat kutipan aslinya dan periksa kebenarannya.",
+            "iconName": "MessageSquare",
+            "tag": "Sitasi"
           },
           {
-            id: 'agent-settings-hotspot',
-            x: 80,
-            y: 10,
-            title: 'Agent Settings & Controls',
-            description: 'Pengaturan konfirmasi kredit, rasio aspek (16:9 / 9:16), batch size, dan model Omni Flash.',
-            iconName: 'Settings',
-            tag: 'Studio Config',
+            "id": "configure-chat-hotspot",
+            "x": 65,
+            "y": 15,
+            "title": "Configure Chat",
+            "description": "Atur peran asisten (Default, Learning Guide, Custom) dan panjang jawaban.",
+            "iconName": "Sliders",
+            "tag": "Kustomisasi"
           },
           {
-            id: 'chat-panel-hotspot',
-            x: 85,
-            y: 60,
-            title: 'Chat Agent & Prompt Box',
-            description: 'Asisten AI tempat memberikan instruksi perancangan adegan dan pemutaran pratinjau klip.',
-            iconName: 'MessageSquare',
-            tag: 'AI Director',
+            "id": "audio-overview-hotspot",
+            "x": 85,
+            "y": 25,
+            "title": "Audio Overview",
+            "description": "Buat diskusi audio dua pembawa acara AI dari sumber aktif. Anda bisa mengarahkan topik atau audiensnya.",
+            "iconName": "Mic",
+            "tag": "Audio"
           },
+          {
+            "id": "studio-artifacts-hotspot",
+            "x": 85,
+            "y": 60,
+            "title": "Studio dan Catatan",
+            "description": "Buat mind map, laporan, flashcard, kuis, dan video overview dari sumber, lalu simpan jawaban penting sebagai catatan.",
+            "iconName": "Sparkles",
+            "tag": "Keluaran"
+          }
         ],
-        specialControls: {
-          type: 'google-flow-studio',
-          title: 'Google Flow Interactive Media Studio',
-          description: 'Eksplorasi galeri adegan Captain Maxy, menu +, Agent Settings, serta Chat Prompting!',
-        },
+        "specialControls": {
+          "type": "gemini-notebook-studio",
+          "title": "Gemini Notebook Interactive Studio",
+          "description": "Jelajahi tiga panel utama: Sources, Chat, dan Studio."
+        }
       },
-      promptingGuide: {
-        llmName: 'Google Flow',
-        summary: 'Panduan lengkap merancang prompt video sinematik di Google Flow, menjaga konsistensi karakter Captain Maxy, dan mengatur transisi kamera di Maxy Academy.',
-        bestPractices: [
-          'Sebutkan nama karakter yang sudah terdaftar di tab "Characters" (misal: "Captain Maxy") untuk menjaga konsistensi wajah.',
-          'Gunakan istilah pergerakan kamera profesional (whip-pan, tracking shot, slow dolly-in) untuk mengontrol animasi.',
-          'Atur Agent Settings sesuai kebutuhan rasio platform: 16:9 untuk modul video utama atau 9:16 untuk konten media sosial.',
+      "promptingGuide": {
+        "llmName": "NotebookLM",
+        "summary": "Memakai NotebookLM untuk menyintesis banyak dokumen, meminta sitasi, mengatur peran asisten, dan membuat materi belajar dari sumber yang sama.",
+        "bestPractices": [
+          "Unggah sumber yang relevan saja. Banyak dokumen tidak terkait membuat jawaban kurang fokus.",
+          "Matikan sumber yang tidak dibutuhkan di panel Sources sebelum bertanya tentang topik tertentu.",
+          "Minta sitasi pada setiap klaim, lalu klik beberapa sitasi untuk memastikan kutipannya sesuai.",
+          "Gunakan Configure Chat untuk menetapkan peran dan panjang jawaban sebelum sesi panjang.",
+          "Jika dokumen melebihi batas sumber, bagi ke beberapa notebook berdasarkan topik."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Prompt Transisi Seamless & Konsistensi Karakter',
-            featureName: 'Consistent Character & Whip-Pan Transition',
-            badge: 'Cinematic Prompt',
-            promptExample: `[Character: Captain Maxy]
-
-Buatkan video animasi 10 detik yang memperlihatkan Captain Maxy di Briefing Room Maxy Academy. Video dimulai dengan gerakan whip-pan cepat dari tumpukan kardus di gudang logistik menuju layar monitor resolusi tinggi di ruang komando. Captain Maxy mengenakan kacamata dan rompi taktis, berekspresi fokus dan percaya diri. Lighting sinematik dengan nuansa biru keemasan.`,
-            explanation: 'Google Flow akan mengenali acuan wujud Captain Maxy dari pendaftaran karakter dan menerapkan transisi whip-pan sesuai instruksi kamera.',
-            proTip: 'Manfaatkan fitur "Create Scene" pada menu + untuk mengatur urutan kronologis adegan.',
+            "title": "Merangkum banyak dokumen dengan sitasi",
+            "featureName": "Chat dengan Sitasi",
+            "badge": "Riset",
+            "promptExample": "Dari ketiga laporan tahunan yang aktif, bandingkan strategi pelatihan karyawan tiap perusahaan. Sajikan dalam tabel dengan kolom: perusahaan, fokus pelatihan, anggaran jika disebut, dan sumber. Jika suatu data tidak ada di dokumen, tulis \"tidak disebutkan\".",
+            "explanation": "Meminta tabel, kolom sumber, dan aturan untuk data yang hilang membuat jawaban mudah diperiksa dan mengurangi kemungkinan model mengisi kekosongan sendiri.",
+            "proTip": "Klik tiga sitasi acak untuk memeriksa apakah kutipannya mendukung klaim."
           },
           {
-            title: 'Mengatur Model Omni Flash & Rasio Aspek di Agent Settings',
-            featureName: 'Agent Settings & Aspect Ratio',
-            badge: 'Studio Setup',
-            promptExample: `[Buka Agent Settings (⚙️)]
-1. Set Confirm before generating: Always
-2. Set Video generation default: 16:9, Batch 1x, Model: Omni Flash
-3. Tulis Prompt: "Lanskap kota Jakarta dengan Monas dan bendera Indonesia berkibar di sore hari, latar musik lembut, kualitas sinematik."`,
-            explanation: 'Pengaturan Agent Settings memastikan video yang digenerasi langsung sesuai rasio presentasi tanpa perlu pemotongan ulang.',
-            proTip: 'Gunakan mode "Batch x2" atau "x4" saat membutuhkan pilihan variasi sudut kamera.',
+            "title": "Mengatur peran dengan Configure Chat",
+            "featureName": "Configure Chat",
+            "badge": "Kustomisasi",
+            "promptExample": "[Configure Chat: pilih Custom]\n\nBertindaklah sebagai tutor statistik untuk mahasiswa semester awal. Jelaskan dengan bahasa sederhana, beri satu contoh dari sumber untuk tiap konsep, dan akhiri dengan satu pertanyaan latihan.\n\n[Panjang jawaban: Longer]",
+            "explanation": "Peran, tingkat bahasa, dan format akhir ditetapkan sekali, jadi semua jawaban berikutnya mengikuti pola yang sama.",
+            "proTip": "Ganti ke Default saat Anda butuh jawaban ringkas dan netral."
           },
-        ],
+          {
+            "title": "Mengarahkan Audio Overview ke audiens tertentu",
+            "featureName": "Audio Overview",
+            "badge": "Audio",
+            "promptExample": "[Studio: Audio Overview, bagian Customize]\n\nFokuskan pada bab 3 dan 4 saja. Anggap pendengar adalah manajer baru tanpa latar belakang HR. Jelaskan istilah teknis dengan contoh sehari-hari dan sebutkan tiga hal praktis yang bisa langsung dicoba.",
+            "explanation": "Fokus bab, audiens, dan hasil yang diharapkan membuat diskusi audio tidak hanya mengulang ringkasan umum.",
+            "proTip": "Dengarkan sambil membuka sumber untuk memeriksa bagian yang terdengar terlalu disederhanakan."
+          },
+          {
+            "title": "Membuat bahan belajar dari materi kuliah",
+            "featureName": "Studio: Flashcard dan Kuis",
+            "badge": "Belajar",
+            "promptExample": "[Studio: Flashcards]\n\nBuat 20 flashcard dari Bab 5 saja. Satu kartu satu konsep. Sisi depan berisi istilah, sisi belakang berisi definisi satu kalimat dan satu contoh dari bab.",
+            "explanation": "Membatasi bab dan format kartu menghasilkan kartu yang ringkas dan bisa dipakai tanpa diedit banyak.",
+            "proTip": "Setelah kartu jadi, ubah ke kuis untuk menguji pemahaman, bukan hanya hafalan."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q10-1',
-          question: 'Apa fungsi utama dari fitur "Characters" pada Google Flow?',
-          options: [
-            'Menghapus file video yang sudah kedaluwarsa.',
-            'Mendaftarkan dan menyimpan acuan wujud karakter (seperti Captain Maxy) agar wajah dan gaya pakaiannya tetap konsisten di seluruh adegan.',
-            'Mengubah kecepatan kipas laptop.',
-            'Menerjemahkan teks ke dalam 100 bahasa asing.',
+          "id": "q9-1",
+          "question": "Anda ingin NotebookLM menjawab hanya dari dua dokumen dari lima yang sudah diunggah. Caranya?",
+          "options": [
+            "Menghapus kelima dokumen lalu mengunggah ulang dua",
+            "Mematikan centang tiga dokumen lainnya di panel Sources",
+            "Menulis \"abaikan dokumen lain\" di akhir tiap pertanyaan",
+            "Mengelompokkan dua dokumen itu di folder terpisah di Google Drive"
           ],
-          correctAnswer: 1,
-          explanation: 'Fitur Characters berfungsi mempertahankan konsistensi visual karakter AI di berbagai adegan gambar dan video.',
+          "correctAnswer": 1,
+          "explanation": "Centang di panel Sources menentukan sumber yang dipakai. Cara ini lebih cepat dan bisa dibalik kapan saja."
         },
         {
-          id: 'q10-2',
-          question: 'Pilihan rasio aspek apa saja yang tersedia untuk default generasi video pada Agent Settings Google Flow?',
-          options: [
-            '1:10 dan 10:1',
-            '16:9 (Landscape) dan 9:16 (Vertical Portrait)',
-            'Hanya rasio persegi 1:1',
-            'Rasio lingkaran 360 derajat',
+          "id": "q9-2",
+          "question": "Apa yang paling membedakan NotebookLM dari chatbot umum?",
+          "options": [
+            "Ia menjamin jawabannya tidak pernah salah",
+            "Ia hanya bisa merangkum satu dokumen dalam satu notebook",
+            "Ia mencari jawaban langsung di web dan tidak memakai sumber unggahan",
+            "Jawabannya disusun dari sumber yang Anda unggah dan disertai sitasi"
           ],
-          correctAnswer: 1,
-          explanation: 'Default generasi video di Google Flow menyediakan rasio 16:9 untuk tampilan layar lebar dan 9:16 untuk konten vertical Reels/TikTok.',
+          "correctAnswer": 3,
+          "explanation": "NotebookLM berbasis sumber dan memberi sitasi sehingga mudah diperiksa. Namun tetap ada kemungkinan salah tafsir, jadi sitasi perlu dicek."
         },
         {
-          id: 'q10-3',
-          question: 'Bagaimana cara menambahkan berkas media baru, koleksi, karakter, atau adegan melalui baris navigasi atas Google Flow?',
-          options: [
-            'Mematikan daya komputer.',
-            'Mengklik tombol ikon plus (+)',
-            'Mengetik kata "Tutup" di kolom pencarian.',
-            'Menekan tombol F5 berkali-kali.',
+          "id": "q9-3",
+          "question": "Notebook Anda sudah penuh 50 sumber, padahal Anda perlu menambah materi baru. Langkah paling masuk akal?",
+          "options": [
+            "Membuat notebook terpisah per topik atau menggabungkan beberapa dokumen kecil menjadi satu",
+            "Mengunggah dokumen baru melebihi batas karena sistem akan memilih sendiri sumber yang dipakai",
+            "Mengirim isi dokumen baru lewat chat sebagai teks panjang tanpa menambah sumber",
+            "Menghapus semua sumber lama tanpa menyimpan"
           ],
-          correctAnswer: 1,
-          explanation: 'Tombol plus (+) di baris atas menyediakan dropdown menu untuk Upload Media, Create Collection, Create Character, dan Create Scene.',
+          "correctAnswer": 0,
+          "explanation": "Batas sumber berlaku per notebook. Memisahkan notebook berdasarkan topik juga membuat jawaban lebih fokus."
         },
         {
-          id: 'q10-4',
-          question: 'Apa kegunaan dari model "Omni Flash" di Google Flow?',
-          options: [
-            'Mengirim pesan WhatsApp secara otomatis.',
-            'Merender animasi video berkualitas tinggi dengan pergerakan fisika alami dan transisi sinematik cepat.',
-            'Menghitung pajak penjualan.',
-            'Memutar lagu MP3 secara mandiri.',
+          "id": "q9-4",
+          "question": "Anda ingin Audio Overview untuk pendengar yang baru belajar topik itu. Pilihan terbaik?",
+          "options": [
+            "Membiarkan pengaturan default tanpa arahan",
+            "Mengunggah sumber yang lebih panjang",
+            "Menggunakan opsi kustomisasi untuk menyebut audiens pemula dan bagian yang difokuskan",
+            "Mengatur chat ke peran Learning Guide lalu membuat Audio Overview tanpa arahan khusus untuk audiens"
           ],
-          correctAnswer: 1,
-          explanation: 'Omni Flash adalah model unggulan di Google Flow yang memproses generasi video animasi secara responsif dan sinematik.',
+          "correctAnswer": 2,
+          "explanation": "Arahan audiens dan fokus memengaruhi gaya penjelasan. Tanpa arahan, hasilnya lebih umum."
         },
+        {
+          "id": "q9-5",
+          "question": "Saat memeriksa jawaban, apa yang sebaiknya Anda lakukan dengan sitasi di NotebookLM?",
+          "options": [
+            "Mengklik sitasi dan membaca kutipan aslinya untuk memastikan mendukung klaim",
+            "Mengabaikannya karena otomatis pasti benar",
+            "Mengandalkan jumlah sitasi, karena makin banyak sitasi makin pasti benar",
+            "Menyalinnya ke dokumen tanpa membuka sumber"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Sitasi dibuat agar mudah diverifikasi. Menafsirkan kutipan tetap perlu dicek oleh Anda."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Sitasi NotebookLM",
+          "question": "Seorang mahasiswa ingin memastikan klaim dalam jawaban NotebookLM benar-benar ada di jurnalnya. Fitur apa yang paling membantu?",
+          "options": [
+            "Meminta Audio Overview agar jawabannya dibacakan oleh dua pembawa acara",
+            "Membuat flashcard dari jawaban supaya lebih mudah dihafal",
+            "Menambah jumlah sumber agar model punya pengetahuan lebih luas",
+            "Klik nomor sitasi untuk melihat kutipan asli di dokumen sumber"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Sitasi yang bisa diklik membawa Anda ke kutipan asli untuk diverifikasi. Audio Overview dan flashcard mengubah format materi, tetapi tidak memeriksa kebenaran klaim."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Panel Sources",
+          "question": "Notebook Anda berisi laporan keuangan dan catatan rapat yang tidak berkaitan. Anda ingin bertanya hanya tentang laporan keuangan. Apa yang sebaiknya dilakukan di panel Sources?",
+          "options": [
+            "Menghapus catatan rapat dari akun Google Drive Anda",
+            "Menulis nama laporan di setiap pertanyaan tanpa mengubah panel Sources atau pilihan sumber",
+            "Mematikan centang catatan rapat sehingga hanya laporan keuangan yang menjadi acuan",
+            "Membuka Configure Chat dan memilih peran Learning Guide"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Mencentang atau mematikan sumber mengatur dokumen mana yang dipakai untuk menjawab. Configure Chat mengatur peran dan panjang jawaban, bukan sumbernya."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Data yang tidak ada di sumber",
+          "question": "Anda meminta tabel perbandingan dari tiga laporan tahunan, tetapi satu laporan mungkin tidak memuat angka anggaran. Instruksi tambahan mana yang paling tepat?",
+          "options": [
+            "Jika data tidak ada, perkirakan angkanya dari perusahaan sejenis",
+            "Jika suatu data tidak ada di dokumen, tulis \"tidak disebutkan\"",
+            "Lengkapi semua kolom agar tabel terlihat rapi dan utuh",
+            "Abaikan laporan yang tidak memuat angka anggaran"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Aturan untuk data yang hilang mencegah model mengisi kekosongan sendiri. Perkiraan atau tabel yang dipaksa penuh bisa menyisipkan angka yang tidak ada di sumber."
+        }
+      }
+    }
   },
   {
-    id: 11,
-    slug: 'leonardo-ai',
-    title: 'Pengenalan Leonardo.Ai',
-    subtitle: 'Suite Generatif Visual, Video, Audio & 3D Pro',
-    icon: 'Feather',
-    badge: 'Visual & Media Suite',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Platform AI generatif profesional untuk reka aset visual, motion video, efek audio, dan model 3D',
-        description: 'Leonardo.Ai adalah suite pembuatan media AI terkemuka yang dirancang untuk desainer, studio kreatif, dan tim pengembang Maxy Academy. Dengan model generasi unggulan seperti Lucid Origin dan Phoenix Pro, pengguna memiliki kontrol penuh atas dimensi gambar, preset style, hingga penyempurnaan detail Universal Upscaler.',
-        developer: 'Leonardo Interactive / Canva',
-        releaseYear: '2023 - 2026',
-        keyAdvantages: [
+    "id": 10,
+    "slug": "google-flow",
+    "title": "Google Flow: AI Video & Character Studio",
+    "subtitle": "Kuasai Generasi Video, Animasi Karakter Konsisten, & Storyboard AI",
+    "icon": "Video",
+    "badge": "Media Studio",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Studio pembuat video AI dari Google Labs dengan model Veo",
+        "description": "Google Flow adalah alat pembuat film berbasis AI dari Google Labs. Flow memakai model video Veo, model gambar, dan Gemini dalam satu ruang kerja. Anda bisa membuat klip dari teks, dari gambar awal dan akhir, atau dari gambar referensi karakter dan objek, lalu menyusun klip menjadi satu alur cerita. Di modul ini Flow dipakai untuk membuat video pendek dengan maskot Captain Maxy yang tampil konsisten.",
+        "developer": "Google Labs / Google DeepMind",
+        "releaseYear": "2025",
+        "keyAdvantages": [
           {
-            title: 'Model Lucid Origin & Phoenix',
-            description: 'Model AI visual dengan pemahaman prompt yang presisi, menghasilkan detail tekstur pencahayaan dan wajah yang sangat realistis.',
-            icon: 'Sparkles',
+            "title": "Ingredients to Video",
+            "description": "Anda mengunggah gambar referensi karakter, objek, atau gaya, lalu Veo memakainya sebagai acuan agar tampilan tetap sama di klip yang berbeda.",
+            "icon": "User"
           },
           {
-            title: 'Suite Media Serbaguna',
-            description: 'Mendukung reka Gambar (Image), Motion Video, Efek Suara Audio (New), Model 3D, dan Flow State node editor.',
-            icon: 'Layers',
+            "title": "Frames to Video",
+            "description": "Anda menentukan gambar awal dan gambar akhir, lalu Flow membuat gerakan di antara keduanya. Cocok untuk transisi antaradegan.",
+            "icon": "Film"
           },
           {
-            title: 'Featured Blueprints & Style Presets',
-            description: 'Koleksi rancangan gaya visual siap pakai seperti Anime Portrait, 3D Reference View, dan Motion Product Showcase.',
-            icon: 'LayoutGrid',
+            "title": "Scenebuilder",
+            "description": "Klip disusun berurutan seperti storyboard, dan klip berikutnya bisa dibuat dari klip sebelumnya agar adegan menyambung.",
+            "icon": "Sliders"
           },
           {
-            title: 'Prompt Sparks & Universal Upscaler',
-            description: 'Bantuan AI untuk memperbaiki prompt secara otomatis serta penajaman gambar resolusi ultra-HD.',
-            icon: 'Maximize2',
-          },
+            "title": "Pustaka Aset Proyek",
+            "description": "Gambar, video, dan karakter yang dibuat atau diunggah tersimpan dalam proyek, sehingga mudah dipakai ulang.",
+            "icon": "FolderKanban"
+          }
         ],
-        bestFor: [
-          'Desainer grafis, profesional pemasaran, dan seniman konseptual Maxy Academy',
-          'Reka gambar aset resolusi tinggi, animasi video, dan materi promosi',
-          'Pengguna yang membutuhkan fleksibilitas rasio aspek (1:1, 16:9, 2:3, Custom)',
+        "bestFor": [
+          "Pembuat konten dan tim pemasaran yang butuh klip pendek untuk media sosial atau materi kelas",
+          "Proyek dengan tokoh atau produk yang harus terlihat sama di setiap klip",
+          "Pemula yang ingin membuat storyboard video tanpa software editing yang rumit"
         ],
-        uniqueCapabilities: [
-          'Navigasi khusus fitur Image yang mengarahkan pengguna langsung ke halaman AI Creation Studio',
-          'Modal penjelasan interaktif untuk setiap fitur utama (Library, Video, Audio, 3D, Blueprints, Upscaler, dll)',
-          'Fitur Prompt Sparks untuk perbaikan otomatis, ide acak, dan deskripsi gambar',
-        ],
+        "uniqueCapabilities": [
+          "Veo versi terbaru menghasilkan audio bersama video, termasuk suara latar dan dialog",
+          "Pilihan rasio aspek landscape 16:9 dan vertikal 9:16 untuk format Reels atau Shorts",
+          "Akses melalui paket berlangganan Google AI, dengan pemakaian dihitung memakai kredit"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Leonardo.Ai',
-        badgeText: 'Visual, Video, Audio & 3D Suite',
-        themeColor: 'from-amber-500 via-orange-600 to-rose-600',
-        initialPrompt: 'A dynamically innovative CTO of Maxy Academy, surrounded by the majestic snowy peaks of a mountain range...',
-        simulatedResponse: 'Proses generasi gambar CTO Maxy Academy di pegunungan salju berhasil dibuat dengan model Lucid Origin!',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Google Flow",
+        "badgeText": "AI Media & Character Studio",
+        "themeColor": "from-blue-600 via-indigo-600 to-purple-600",
+        "initialPrompt": "Buat klip pendek: Captain Maxy berdiri di gudang logistik, kamera whip-pan ke Briefing Room tempat ia menatap layar monitor. Cahaya hangat, suara langkah kaki dan dengung ruangan.",
+        "simulatedResponse": "Klip sedang diproses. Setelah selesai, hasilnya muncul di galeri proyek. Anda bisa memutar pratinjau, membuat variasi, atau menambahkannya ke Scenebuilder sebagai adegan berikutnya.",
+        "hotspots": [
           {
-            id: 'leo-image-hotspot',
-            x: 10,
-            y: 20,
-            title: 'Image Creation Studio',
-            description: 'Klik tombol Image untuk berpindah ke halaman AI Creation Studio tempat menginput prompt dan mengatur rasio aspek.',
-            iconName: 'Image',
-            tag: 'Akses Utama',
+            "id": "all-media-hotspot",
+            "x": 10,
+            "y": 20,
+            "title": "Menu Navigasi Aset",
+            "description": "Daftar kategori aset proyek, misalnya gambar, video, karakter, dan adegan, supaya Anda cepat menemukan bahan yang sudah dibuat.",
+            "iconName": "LayoutGrid",
+            "tag": "Pustaka Aset"
           },
           {
-            id: 'leo-tools-hotspot',
-            x: 50,
-            y: 40,
-            title: 'AI Tools Suite',
-            description: 'Akses cepat ke Video Motion, Audio Generator (New), 3D Texture Studio, Flow State, Blueprints, dan Upscaler.',
-            iconName: 'LayoutGrid',
-            tag: 'Media Suite',
+            "id": "gallery-grid-hotspot",
+            "x": 45,
+            "y": 40,
+            "title": "Galeri Klip",
+            "description": "Hasil generasi tampil sebagai kotak pratinjau. Pilih satu klip untuk memutar, membuat variasi, atau memakainya sebagai dasar adegan berikutnya.",
+            "iconName": "Film",
+            "tag": "Hasil Generasi"
           },
           {
-            id: 'leo-sparks-hotspot',
-            x: 80,
-            y: 30,
-            title: 'Prompt Sparks (AI Sparkles)',
-            description: 'Menu bantuan AI untuk membuat prompt acak, mempercantik prompt (Improve), atau mendeskripsikan gambar.',
-            iconName: 'Sparkles',
-            tag: 'Prompting Helper',
+            "id": "agent-settings-hotspot",
+            "x": 80,
+            "y": 10,
+            "title": "Pengaturan Generasi",
+            "description": "Atur rasio aspek, jumlah variasi per prompt, dan model sebelum menekan generate. Jumlah variasi memengaruhi pemakaian kredit.",
+            "iconName": "Settings",
+            "tag": "Konfigurasi"
           },
+          {
+            "id": "chat-panel-hotspot",
+            "x": 85,
+            "y": 60,
+            "title": "Kolom Prompt",
+            "description": "Tempat menulis deskripsi adegan, gerakan kamera, dan suara. Semakin spesifik subjek dan gerakannya, semakin sedikit generasi yang terbuang.",
+            "iconName": "MessageSquare",
+            "tag": "Input Prompt"
+          }
         ],
-        specialControls: {
-          type: 'leonardo-ai-studio',
-          title: 'Leonardo.Ai Interactive Replica Studio',
-          description: 'Eksplorasi tampilan Desktop & Mobile, uji coba pembuatan gambar CTO Maxy Academy di AI Creation, dan telusuri modal penjelasan fitur!',
-        },
+        "specialControls": {
+          "type": "google-flow-studio",
+          "title": "Google Flow Interactive Media Studio",
+          "description": "Eksplorasi galeri adegan Captain Maxy, menu +, Agent Settings, serta Chat Prompting!"
+        }
       },
-      promptingGuide: {
-        llmName: 'Leonardo.Ai',
-        summary: 'Panduan merancang prompt visual profesional di Leonardo.Ai untuk Maxy Academy, memilih model Lucid Origin, dan memanfaatkan Prompt Sparks.',
-        bestPractices: [
-          'Jabarkan subjek utama (misal: "CTO of Maxy Academy"), atmosfer lingkungan (misal: "snowy peaks of a mountain range"), dan pencahayaan secara mendetail.',
-          'Manfaatkan fitur "Improve Prompt" (Sparkles) untuk menambahkan istilah kualitas seperti "vivid colors, crisp details, digitally enhanced photograph".',
-          'Pilih rasio aspek yang tepat di panel kiri AI Creation (1:1 untuk profil/feed, 16:9 untuk banner, 2:3 untuk portrait).',
+      "promptingGuide": {
+        "llmName": "Google Flow",
+        "summary": "Prompt video yang efektif di Flow menyebut subjek, aksi, gerakan kamera, gaya visual, dan suara. Panduan ini menunjukkan cara menulisnya serta cara memakai gambar referensi agar Captain Maxy konsisten.",
+        "bestPractices": [
+          "Tulis prompt dengan urutan subjek, aksi, lokasi, gerakan kamera, gaya cahaya, lalu suara. Satu adegan per prompt.",
+          "Untuk karakter yang harus konsisten, unggah gambar referensi dan pakai Ingredients to Video, jangan hanya mengandalkan deskripsi teks.",
+          "Pakai istilah kamera yang jelas seperti whip-pan, tracking shot, atau slow dolly-in, dan pilih rasio aspek sebelum generate."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Prompt Reka Gambar CTO Maxy Academy di Pegunungan Salju',
-            featureName: 'AI Creation Studio & Lucid Origin Model',
-            badge: 'Visual Prompting',
-            promptExample: `A dynamically innovative CTO of Maxy Academy, surrounded by the majestic snowy peaks of a mountain range. The scene captures the CTO in action, brainstorming and planning against the backdrop of the pristine, snow-covered mountains. The image could be a digitally enhanced photograph. The CTO's focused expression is framed by the vast, serene landscape, emphasizing the power and determination in their eyes. The colors are vivid and crisp, showcasing the intricate details of the snow-capped mountains. Overall, the image conveys a sense of awe-inspiring beauty and professional prowess.`,
-            explanation: 'Prompt yang kaya akan nuansa karakter dan deskripsi suasana lingkungan membantu model Lucid Origin memproses gambar secara tajam dan memukau.',
-            proTip: 'Gunakan tombol Back Arrow (←) di pojok kiri atas AI Creation Studio untuk kembali ke menu utama kapan saja.',
+            "title": "Karakter konsisten dengan gambar referensi",
+            "featureName": "Ingredients to Video",
+            "badge": "Konsistensi Karakter",
+            "promptExample": "[Unggah gambar referensi Captain Maxy]\n\nCaptain Maxy berjalan di lorong Maxy Academy sambil membawa tablet. Kamera tracking shot dari belakang, lalu berputar ke wajahnya yang tersenyum. Cahaya pagi dari jendela, gaya animasi 3D yang bersih. Suara: langkah kaki dan obrolan pelan dari kejauhan.",
+            "explanation": "Gambar referensi memberi Veo acuan tampilan tokoh, sedangkan prompt teks mengatur aksi, kamera, dan suara.",
+            "proTip": "Pakai gambar referensi dengan wajah terlihat jelas dan latar polos agar acuannya mudah dibaca."
           },
           {
-            title: 'Menggunakan Prompt Sparks untuk Perbaikan Otomatis',
-            featureName: 'Prompt Sparks & Improve Prompt',
-            badge: 'AI Helper',
-            promptExample: `[Langkah 1]: Ketik prompt dasar "Maxy Academy campus in 2030"
-[Langkah 2]: Klik ikon ✨ Sparkles di dalam kolom prompt
-[Langkah 3]: Pilih "Improve Prompt"
-[Hasil]: AI menambahkan detail otomatis: "...futuristic eco-friendly architecture, glass domes, holographic displays, lush green rooftop gardens, cinematic sunlight, 8k resolution"`,
-            explanation: 'Fitur Improve Prompt secara cerdas memperkaya deskripsi teks Anda agar hasil render gambar tampak jauh lebih mendetail dan profesional.',
-            proTip: 'Anda juga dapat memilih "New Random Prompt" jika membutuhkan inspirasi konsep visual baru.',
-          },
-        ],
+            "title": "Transisi antaradegan dari gambar awal dan akhir",
+            "featureName": "Frames to Video",
+            "badge": "Transisi",
+            "promptExample": "[Gambar awal: gudang logistik dengan tumpukan kardus]\n[Gambar akhir: Briefing Room dengan layar monitor menyala]\n\nKamera whip-pan cepat dari tumpukan kardus ke ruang briefing, lalu melambat dan berhenti di layar monitor. Gerakan halus.",
+            "explanation": "Dengan dua bingkai sebagai titik awal dan akhir, Flow hanya perlu mengisi gerakan di antaranya, sehingga hasilnya lebih terkontrol daripada prompt teks saja.",
+            "proTip": "Buat kedua gambar dengan sudut dan pencahayaan yang mirip supaya transisinya tidak terasa melompat."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q11-1',
-          question: 'Ketika mengklik ikon atau menu "Image" pada antarmuka Leonardo.Ai, pengguna akan diarahkan ke halaman apakah?',
-          options: [
-            'Halaman pengaturan kata sandi akun.',
-            'Halaman AI Creation Studio tempat menginput prompt, memilih model (Lucid Origin), dan mengatur dimensi gambar.',
-            'Halaman pemutar musik eksternal.',
-            'Halaman kalkulator belanja.',
+          "id": "q10-1",
+          "question": "Anda ingin Captain Maxy terlihat sama di lima klip berbeda. Langkah mana yang paling andal?",
+          "options": [
+            "Menulis deskripsi wajah yang sama panjang lebar di setiap prompt tanpa gambar",
+            "Membuat klip pertama lalu berharap model mengingat tampilan tokoh di klip-klip berikutnya sendiri",
+            "Mengunggah gambar referensi karakter dan memakai Ingredients to Video di setiap klip",
+            "Mengaktifkan jumlah variasi maksimal lalu memilih hasil yang paling mirip"
           ],
-          correctAnswer: 1,
-          explanation: 'Mengklik ikon "Image" mengarahkan pengguna secara langsung ke halaman AI Creation Studio untuk memulai reka gambar.',
+          "correctAnswer": 2,
+          "explanation": "Gambar referensi memberi acuan visual yang sama untuk setiap klip. Deskripsi teks saja bisa ditafsirkan berbeda tiap generasi."
         },
         {
-          id: 'q11-2',
-          question: 'Bagaimana cara pengguna kembali ke menu utama (Home) ketika sedang berada di halaman AI Creation Studio Leonardo.Ai?',
-          options: [
-            'Mematikan koneksi internet.',
-            'Mengklik tombol tanda panah kembali (Back Arrow ←) di pojok kiri atas halaman.',
-            'Mengetik kata "Stop" di kolom prompt.',
-            'Mengunggah file PDF baru.',
+          "id": "q10-2",
+          "question": "Fitur mana yang cocok untuk membuat transisi dari foto gudang ke foto ruang briefing?",
+          "options": [
+            "Frames to Video dengan gambar awal dan akhir",
+            "Ingredients to Video dengan satu gambar gaya",
+            "Membuat dua klip dari tiap foto lalu menyambungkannya di Scenebuilder",
+            "Menulis kedua lokasi dalam satu prompt teks tanpa gambar"
           ],
-          correctAnswer: 1,
-          explanation: 'Tombol Back Arrow (←) di baris header AI Creation dirancang khusus untuk membawa pengguna kembali ke menu utama.',
+          "correctAnswer": 0,
+          "explanation": "Frames to Video membuat gerakan dari bingkai awal ke bingkai akhir. Ingredients to Video lebih cocok untuk menjaga konsistensi tokoh atau objek."
         },
         {
-          id: 'q11-3',
-          question: 'Fitur apakah yang membantu pengguna menambah kata kunci penjelas secara otomatis atau membuat prompt acak melalui ikon Sparkles (✨) di kolom prompt?',
-          options: [
-            'Prompt Sparks (Improve Prompt, New Random Prompt, Describe With AI)',
-            'Google Translate',
-            'Windows Task Manager',
-            'Auto-correct keyboard biasa',
+          "id": "q10-3",
+          "question": "Prompt mana yang paling mungkin menghasilkan klip sesuai keinginan?",
+          "options": [
+            "Pria berjalan di kota, bagus, sinematik, dan keren sekali",
+            "Video tentang pendidikan dengan banyak adegan sekaligus dalam satu klip, lengkap dengan musik, teks, dan narasi",
+            "Video yang menarik dan viral untuk semua kalangan",
+            "Seorang instruktur masuk kelas membawa laptop, kamera tracking shot dari samping, cahaya pagi, suara langkah"
           ],
-          correctAnswer: 0,
-          explanation: 'Fitur Prompt Sparks menyediakan opsi cerdas seperti Improve Prompt dan New Random Prompt untuk mengoptimalkan perintah teks.',
+          "correctAnswer": 3,
+          "explanation": "Prompt yang menyebut subjek, aksi, kamera, cahaya, dan suara memberi arahan konkret. Kata sifat umum dan permintaan multi-adegan membuat hasil acak."
         },
         {
-          id: 'q11-4',
-          question: 'Manakah dari daftar berikut yang merupakan opsi preset gaya visual siap pakai pada fitur Blueprints Leonardo.Ai?',
-          options: [
-            'Anime Portrait, 3D Reference View Creator, dan Motion Product Showcase',
-            'Word Document, Excel Spreadsheet, dan PowerPoint Slide',
-            'Mp3 Audio Player, Wav Recorder, dan Equalizer',
-            'Bluetooth Pairing, Wi-Fi Setup, dan VPN Server',
+          "id": "q10-4",
+          "question": "Apa fungsi Scenebuilder di Flow?",
+          "options": [
+            "Mengatur rasio aspek tiap klip secara otomatis agar sesuai dengan platform tujuan unggahan Anda",
+            "Menyusun klip berurutan seperti storyboard dan membuat klip lanjutan dari klip sebelumnya",
+            "Menyimpan gambar referensi tokoh agar dipakai ulang",
+            "Menaikkan resolusi klip yang sudah jadi"
           ],
-          correctAnswer: 0,
-          explanation: 'Blueprints di Leonardo.Ai menyediakan template gaya visual seperti Anime Portrait, 3D Reference View, dan Motion Product Showcase.',
+          "correctAnswer": 1,
+          "explanation": "Scenebuilder dipakai untuk merangkai adegan menjadi alur cerita. Fungsinya tidak berkaitan dengan terjemahan atau konversi dokumen."
         },
+        {
+          "id": "q10-5",
+          "question": "Anda membuat konten untuk Reels. Pengaturan mana yang perlu diperiksa sebelum generate?",
+          "options": [
+            "Rasio aspek 16:9 karena itu standar video",
+            "Rasio aspek bebas, nanti dipotong di aplikasi editing",
+            "Rasio aspek vertikal 9:16",
+            "Tidak perlu, Flow menentukan sendiri"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Reels memakai format vertikal 9:16. Memilih rasio sejak awal mencegah komposisi terpotong saat diubah belakangan."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Konsistensi karakter",
+          "question": "Sebuah tim ingin tokoh maskot yang sama muncul di lima klip berbeda dengan tampilan yang tetap. Fitur Flow mana yang paling tepat?",
+          "options": [
+            "Ingredients to Video dengan gambar referensi tokoh",
+            "Frames to Video dengan gambar awal dan akhir yang berbeda",
+            "Memilih rasio aspek vertikal 9:16 untuk semua klip",
+            "Menulis deskripsi tokoh yang sangat panjang di setiap prompt"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Ingredients to Video memakai gambar referensi sebagai acuan agar tampilan tetap sama. Deskripsi teks saja kurang andal, dan Frames to Video dipakai untuk transisi, bukan konsistensi tokoh."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Pengaturan Generasi",
+          "question": "Anda mengatur jumlah variasi per prompt menjadi maksimal di panel Pengaturan Generasi. Apa dampak yang paling langsung?",
+          "options": [
+            "Kualitas setiap klip otomatis naik dan durasinya bertambah",
+            "Pemakaian kredit meningkat karena lebih banyak klip dibuat setiap generate",
+            "Prompt dibaca lebih dari sekali sehingga gerakan kamera dan pencahayaan lebih akurat",
+            "Klip tersimpan ke kategori karakter di menu navigasi aset"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Jumlah variasi memengaruhi pemakaian kredit karena setiap variasi adalah satu generasi. Variasi tidak menaikkan kualitas atau durasi klip."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Menyusun prompt adegan",
+          "question": "Anda ingin klip tokoh berjalan di lorong dengan kamera mengikuti dari belakang. Prompt mana yang paling sesuai praktik terbaik?",
+          "options": [
+            "Beberapa adegan sekaligus dari lorong sampai ruang rapat dalam satu prompt",
+            "Tokoh berjalan dengan gaya keren dan sinematik, hasil sebagus mungkin",
+            "Satu adegan: subjek, aksi, lokasi, tracking shot dari belakang, cahaya pagi, lalu suara langkah",
+            "Gerakan kamera dan suara saja, tanpa menyebut siapa tokohnya"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Prompt sebaiknya satu adegan dengan urutan subjek, aksi, lokasi, kamera, cahaya, dan suara. Kata umum seperti keren atau sinematik tidak memberi arahan yang bisa diikuti model."
+        }
+      }
+    }
   },
   {
-    id: 12,
-    slug: 'google-stitch',
-    title: 'Pengenalan Google Stitch',
-    subtitle: 'Canvas Generatif UI/UX & AI Web App Builder Pro',
-    icon: 'LayoutGrid',
-    badge: 'AI Canvas & UI Builder',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Platform AI generatif kanvas visual interaktif untuk merancang UI/UX, prototipe aplikasi web, dan alur kerja aplikasi secara real-time',
-        description: 'Google Stitch adalah environment pengembangan AI UI/UX berbantuan agen tercanggih dari Google Labs. Menggunakan kanvas tak terbatas (infinite canvas), pengguna dapat menyusun wireframe, layar aplikasi seluler, hingga papan sistem desain secara visual dan langsung memberikan instruksi berbasis teks (seperti "Maxy Warriors Attendance Dashboard"). Dengan integrasi model Gemini 3 Flash, agen AI Stitch langsung mengeksekusi pembuatan komponen, tata letak responsif, palette warna, dan simulasi alur pengguna secara presisi.',
-        developer: 'Google Labs / DeepMind',
-        releaseYear: '2025 - 2026',
-        keyAdvantages: [
+    "id": 11,
+    "slug": "leonardo-ai",
+    "title": "Pengenalan Leonardo.Ai",
+    "subtitle": "Suite Generatif Visual, Video, Audio & 3D Pro",
+    "icon": "Feather",
+    "badge": "Visual & Media Suite",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Platform AI untuk membuat gambar, video, dan aset visual, kini bagian dari Canva",
+        "description": "Leonardo.Ai adalah platform generatif untuk gambar dan video yang awalnya populer untuk aset game dan konsep seni. Anda memilih model gambar seperti Lucid Origin, menulis prompt, mengatur rasio aspek, lalu menyempurnakan hasil dengan Upscaler. Ada juga Motion untuk mengubah gambar menjadi klip pendek, Flow State untuk menjelajahi banyak arah visual dari satu prompt, dan Blueprints sebagai templat alur yang bisa dipakai berulang. Pemakaian dihitung dengan kredit dan fitur bergantung pada paket.",
+        "developer": "Leonardo.Ai (bagian dari Canva)",
+        "releaseYear": "2022",
+        "keyAdvantages": [
           {
-            title: 'Infinite Design Canvas',
-            description: 'Merancang banyak layar aplikasi (misal: Attendance, Profile, Login) secara bersamaan dalam satu kanvas visual yang dapat di-zoom dan dipan.',
-            icon: 'LayoutGrid',
+            "title": "Pilihan Model Gambar",
+            "description": "Tersedia beberapa model, termasuk Lucid Origin yang ditujukan untuk kesetiaan pada prompt dan kontrol warna. Tiap model punya gaya hasil sendiri.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Prompting Agent Log & Direct Action',
-            description: 'Agen AI mencatat setiap iterasi perubahan pada panel Agent Log dan dapat menambahkan log riwayat atau tampilan baru secara instan.',
-            icon: 'MessageSquare',
+            "title": "Dari Gambar ke Video",
+            "description": "Motion mengubah gambar diam menjadi klip pendek, sehingga satu aset bisa dipakai untuk poster dan konten bergerak.",
+            "icon": "Layers"
           },
           {
-            title: 'Slash Command (/) & Plus Menu (+)',
-            description: 'Pintasan cepat untuk menambahkan Image, Logo, Diagram, Animate, App Store Assets, Marketing Kit, Audit Aksesibilitas, atau mengunggah file & URL web.',
-            icon: 'Sparkles',
+            "title": "Blueprints",
+            "description": "Templat alur kerja siap pakai untuk tugas berulang, misalnya potret bergaya atau gambar produk, sehingga hasil lebih konsisten.",
+            "icon": "LayoutGrid"
           },
           {
-            title: 'Floating Canvas Toolbar & Theme Palette',
-            description: 'Peralatan kanvas pintar seperti Pointer, Frame, Pen Edit, Hand Pan, Media, Style Palette, dan Model Selector (3 Flash).',
-            icon: 'Compass',
-          },
+            "title": "Upscaler dan Flow State",
+            "description": "Upscaler menaikkan resolusi gambar untuk web atau cetak. Flow State menampilkan aliran pilihan visual untuk membantu menemukan arah.",
+            "icon": "Maximize2"
+          }
         ],
-        bestFor: [
-          'Perancang UI/UX, pengembang front-end, dan tim produk Maxy Academy',
-          'Membuat prototipe aplikasi seluler (seperti Maxy Warriors Attendance) dan dashboard responsif',
-          'Uji coba ide alur pengguna dengan saran cepat (Quick Suggestion Pills)',
+        "bestFor": [
+          "Desainer dan pemasar yang butuh aset visual cepat untuk poster, banner, dan media sosial",
+          "Kreator yang ingin menjelajahi banyak arah visual sebelum memilih satu konsep",
+          "Tim yang perlu gambar dalam rasio berbeda seperti 1:1, 16:9, dan 2:3"
         ],
-        uniqueCapabilities: [
-          'Simulasi kanvas interaktif Google Stitch dengan mode tampilan Desktop & Mobile',
-          'Penjelasan modal interaktif untuk SETIAP tombol header, toolbar kanan, menu slash (/), menu plus (+), dan item kontrol kanvas',
-          'Agen AI interaktif dengan riwayat log fiksi Maxy Warriors Attendance Dashboard',
-        ],
+        "uniqueCapabilities": [
+          "Beberapa model gambar dalam satu antarmuka, sehingga gaya bisa dibandingkan dengan prompt yang sama",
+          "Motion untuk menganimasikan gambar hasil generasi menjadi klip pendek",
+          "Penggunaan berbasis kredit, dengan fitur dan batas yang berbeda per paket"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Google Stitch',
-        badgeText: 'AI UI/UX & Canvas Builder',
-        themeColor: 'from-cyan-500 via-blue-600 to-indigo-600',
-        initialPrompt: 'Build a full Maxy Warriors Attendance Dashboard app prototype with mobile check-in screens, profile, login, and Kinetic Academy design tokens...',
-        simulatedResponse: 'I\'ve updated the main Dashboard to reflect the new color scheme and navigation structure for Maxy Academy. How do these new views look to you?',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Leonardo.Ai",
+        "badgeText": "Visual, Video, Audio & 3D Suite",
+        "themeColor": "from-amber-500 via-orange-600 to-rose-600",
+        "initialPrompt": "Foto editorial seorang CTO muda di puncak gunung bersalju saat fajar, memegang laptop, ekspresi fokus, cahaya keemasan dari samping, detail tajam, warna alami",
+        "simulatedResponse": "Empat gambar sudah dibuat dengan model Lucid Origin. Pilih satu untuk diperbesar dengan Upscaler, dijadikan referensi untuk variasi, atau dianimasikan dengan Motion.",
+        "hotspots": [
           {
-            id: 'stitch-canvas',
-            x: 50,
-            y: 30,
-            title: 'Infinite UI Canvas',
-            description: 'Kanvas interaktif tempat layar aplikasi (Kinetic Academy, Maxy Warriors Attendance, Warrior Profile, Login) dirender secara visual.',
-            iconName: 'LayoutGrid',
-            tag: 'Visual Canvas',
+            "id": "leo-image-hotspot",
+            "x": 10,
+            "y": 20,
+            "title": "Image Creation",
+            "description": "Halaman utama pembuatan gambar. Di sini Anda menulis prompt, memilih model, menentukan rasio aspek, dan menetapkan jumlah gambar per generasi.",
+            "iconName": "Image",
+            "tag": "Pembuatan Gambar"
           },
           {
-            id: 'stitch-agent-log',
-            x: 15,
-            y: 40,
-            title: 'Agent Log Sidebar',
-            description: 'Panel catatan AI agen yang menjelaskan perubahan komponen, skema warna (#ffb034), dan pembaruan antarmuka.',
-            iconName: 'MessageSquare',
-            tag: 'AI Assistant',
+            "id": "leo-tools-hotspot",
+            "x": 50,
+            "y": 40,
+            "title": "Suite Alat Kreatif",
+            "description": "Akses ke alat lain seperti Motion untuk video, Flow State untuk eksplorasi, Blueprints, dan Upscaler. Ketersediaan bergantung pada paket Anda.",
+            "iconName": "LayoutGrid",
+            "tag": "Alat Pendukung"
           },
           {
-            id: 'stitch-prompt-bar',
-            x: 50,
-            y: 88,
-            title: 'Prompt & Slash Action Bar',
-            description: 'Kolom input utama dengan tombol Plus (+), Slash (/), Theme Selector, dan Model Selector (3 Flash) untuk memicu perintah baru.',
-            iconName: 'Sparkles',
-            tag: 'Prompt Input',
-          },
-          {
-            id: 'stitch-toolbar',
-            x: 92,
-            y: 50,
-            title: 'Right Floating Canvas Toolbar',
-            description: 'Peralatan kanvas: Pointer, Frame, Edit, Hand, Media, Palette Style, dan Star.',
-            iconName: 'Compass',
-            tag: 'Canvas Tools',
-          },
+            "id": "leo-sparks-hotspot",
+            "x": 80,
+            "y": 30,
+            "title": "Bantuan Prompt",
+            "description": "Ikon bantuan di kolom prompt untuk memperbaiki prompt singkat, membuat ide acak, atau mendeskripsikan gambar yang Anda unggah.",
+            "iconName": "Sparkles",
+            "tag": "Asisten Prompt"
+          }
         ],
-        specialControls: {
-          type: 'google-stitch-studio',
-          title: 'Google Stitch Interactive Canvas Studio',
-          description: 'Jelajahi kanvas visual Maxy Warriors Attendance Dashboard, buka menu Slash (/) dan Plus (+), serta klik tombol untuk melihat fungsi detailnya!',
-        },
+        "specialControls": {
+          "type": "leonardo-ai-studio",
+          "title": "Leonardo.Ai Interactive Replica Studio",
+          "description": "Eksplorasi tampilan Desktop & Mobile, uji coba pembuatan gambar CTO Maxy Academy di AI Creation, dan telusuri modal penjelasan fitur!"
+        }
       },
-      promptingGuide: {
-        llmName: 'Google Stitch',
-        summary: 'Panduan merancang prototipe UI/UX profesional di Google Stitch untuk Maxy Academy, menginstruksikan pembuatan layar baru, serta memanfaatkan menu Slash (/) dan Plus (+).',
-        bestPractices: [
-          'Sebutkan nama aplikasi, peran pengguna, dan fungsi utama (misal: "Maxy Warriors Attendance Dashboard with map view & check-in buttons").',
-          'Manfaatkan menu Slash (/) untuk menambahkan aset visual pendukung seperti Logo, Diagram, Marketing Kit, atau Audit Aksesibilitas.',
-          'Gunakan saran cepat (Suggestion Pills) di atas kolom prompt untuk mengeksekusi fitur lanjutan dengan satu klik.',
+      "promptingGuide": {
+        "llmName": "Leonardo.Ai",
+        "summary": "Prompt gambar yang baik menyebut subjek, latar, gaya, pencahayaan, dan komposisi. Panduan ini menunjukkan cara menulisnya, memilih rasio aspek, dan memakai fitur bantuan prompt tanpa kehilangan arah desain.",
+        "bestPractices": [
+          "Susun prompt dalam urutan subjek, aksi, latar, gaya, pencahayaan, lalu detail kamera. Hindari menumpuk kata kualitas yang tidak berarti.",
+          "Pilih rasio aspek sesuai tujuan sebelum generate, misalnya 1:1 untuk feed, 16:9 untuk banner, 2:3 untuk poster potret.",
+          "Pakai fitur perbaikan prompt sebagai draf, lalu sunting hasilnya agar tetap sesuai konsep Anda."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Prompt Pembuatan App UI Dashboard Maxy Warriors Attendance',
-            featureName: 'Google Stitch Canvas Generator & 3 Flash Model',
-            badge: 'UI/UX Generation',
-            promptExample: `Create a modern, sleek mobile app interface for "Maxy Warriors Attendance Dashboard". Include:
-1. Primary color palette card with Aa typography for Kinetic Academy theme using #ffb034 accent color.
-2. Main Mobile Screen with "Welcome back, Warrior Alex Mercer", Offline status, Check In Now CTA, and bottom tabs (Dashboard, Attendance, Profile).
-3. Attendance Map screen with geo-fencing indicator for Home Office.
-4. Warrior Profile screen with staff details and employee ID.
-5. Branded Login screen for mentors and staff.`,
-            explanation: 'Prompt yang terstruktur menghasilkan set layar aplikasi yang saling terhubung dalam satu kanvas visual Google Stitch.',
-            proTip: 'Gunakan tombol Play (▷) di bar atas untuk menguji coba prototipe dalam mode interaktif.',
+            "title": "Prompt gambar editorial yang spesifik",
+            "featureName": "Image Creation dengan Lucid Origin",
+            "badge": "Prompt Gambar",
+            "promptExample": "Foto editorial seorang instruktur AI berusia 30-an di ruang kelas modern, duduk di meja kayu dengan laptop terbuka, jendela besar di sisi kiri, cahaya pagi lembut, kedalaman medan dangkal, warna hangat natural, komposisi rule of thirds. Rasio 16:9.",
+            "explanation": "Prompt menyebut subjek, latar, cahaya, kamera, dan komposisi sekaligus, sehingga model punya sedikit ruang untuk menebak.",
+            "proTip": "Ubah satu elemen per percobaan, misalnya hanya cahayanya, supaya Anda tahu elemen mana yang memengaruhi hasil."
           },
           {
-            title: 'Menggunakan Slash Menu (/) untuk Menambah Aset Visual',
-            featureName: 'Slash Commands & Plus Menu',
-            badge: 'Design Assets',
-            promptExample: `[Langkah 1]: Ketik / di kolom prompt bawah kanvas
-[Langkah 2]: Pilih opsi "App Store Assets" atau "Accessibility Audit"
-[Langkah 3]: Agen AI Stitch akan otomatis memproses pengujian kontras warna dan membuat materi promosi toko aplikasi untuk Maxy Academy.`,
-            explanation: 'Menu Slash (/) mempercepat penyisipan elemen desain tanpa perlu menulis instruksi yang panjang.',
-            proTip: 'Gunakan menu Plus (+) jika ingin mengunggah dokumen desain awal atau menyertakan URL referensi situs web.',
-          },
-        ],
+            "title": "Memperbaiki prompt singkat",
+            "featureName": "Bantuan Prompt",
+            "badge": "Asisten Prompt",
+            "promptExample": "[Prompt awal]: kampus Maxy Academy tahun 2030\n[Setelah diperbaiki]: Kampus teknologi modern dengan atap taman hijau dan kubah kaca, mahasiswa berjalan di plaza terbuka, cahaya sore, gaya fotografi arsitektur, sudut lebar.\n[Langkah akhir]: Hapus kata yang tidak sesuai, tambahkan rasio 16:9, lalu generate.",
+            "explanation": "Fitur perbaikan prompt menambah detail pada ide singkat. Anda tetap perlu memeriksa hasilnya agar tidak keluar dari konsep.",
+            "proTip": "Simpan versi prompt yang berhasil, lalu pakai sebagai templat untuk gambar berikutnya."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q12-1',
-          question: 'Apakah fungsi utama dari menu Slash (/) pada baris perintah Google Stitch?',
-          options: [
-            'Menghapus seluruh proyek tanpa konfirmasi.',
-            'Membuka popup pintasan untuk memasukkan Image, Logo, Diagram, Animate, App Store Assets, Web Assets, Marketing Kit, dan Accessibility Audit.',
-            'Mematikan daya perangkat komputer.',
-            'Membuat lagu mp3 instan.',
+          "id": "q11-1",
+          "question": "Anda butuh banner situs web berformat lebar. Pengaturan mana yang paling tepat sebelum generate?",
+          "options": [
+            "Rasio aspek 16:9, diatur sebelum generate",
+            "Rasio aspek 2:3, diatur sebelum generate",
+            "Rasio aspek 1:1, lalu dilebarkan di aplikasi desain",
+            "Rasio aspek bebas, lalu dipotong ke 16:9 setelahnya"
           ],
-          correctAnswer: 1,
-          explanation: 'Menu Slash (/) pada Google Stitch menyediakan opsi cepat untuk menyisipkan berbagai elemen visual dan alat audit desain.',
+          "correctAnswer": 0,
+          "explanation": "Banner lebar cocok dengan 16:9. Memotong dari rasio lain berisiko membuang bagian penting gambar."
         },
         {
-          id: 'q12-2',
-          question: 'Opsi apa saja yang muncul ketika pengguna mengklik tombol Plus (+) pada kolom prompt Google Stitch?',
-          options: [
-            'Upload Files, Website URL, dan Variations.',
-            'Facebook, Instagram, dan TikTok.',
-            'Cut, Copy, dan Paste.',
-            'Zoom In, Zoom Out, dan Reset View.',
+          "id": "q11-2",
+          "question": "Gambar sudah bagus tetapi resolusinya kecil untuk dicetak. Fitur mana yang dipakai?",
+          "options": [
+            "Upscaler",
+            "Motion",
+            "Flow State",
+            "Blueprints"
           ],
-          correctAnswer: 0,
-          explanation: 'Tombol Plus (+) membuka menu kontekstual untuk Upload Files (unggah berkas), Website URL (masukkan tautan situs), dan Variations (generasi variasi UI).',
+          "correctAnswer": 0,
+          "explanation": "Upscaler menaikkan resolusi dan detail gambar. Motion membuat video, Flow State menjelajah ide, dan Blueprints adalah templat alur."
         },
         {
-          id: 'q12-3',
-          question: 'Di manakah catatan aksi dan penjelasan perubahan tata letak (seperti pembaruan warna #ffb034 dan pembuatan layar baru) disimpan dalam antarmuka Google Stitch?',
-          options: [
-            'Di dalam file Excel lokal.',
-            'Pada panel Agent Log di sebelah kiri kanvas.',
-            'Di folder Spam email.',
-            'Tidak disimpan sama sekali.',
+          "id": "q11-3",
+          "question": "Anda masih mencari arah visual untuk kampanye dan ingin melihat banyak opsi dari satu ide. Fitur yang cocok?",
+          "options": [
+            "Upscaler",
+            "Motion",
+            "Penyesuaian rasio aspek",
+            "Flow State"
           ],
-          correctAnswer: 1,
-          explanation: 'Panel Agent Log di sisi kiri secara otomatis mencatat dan menjelaskan setiap tindakan yang dikerjakan oleh agen AI Stitch.',
+          "correctAnswer": 3,
+          "explanation": "Flow State menampilkan aliran pilihan visual untuk membantu eksplorasi. Fitur lain dipakai setelah arah dipilih."
         },
         {
-          id: 'q12-4',
-          question: 'Bagaimana cara Google Stitch membantu pengembang menguji responsivitas atau melihat tampilan aplikasi dari sudut pandang pengguna seluler?',
-          options: [
-            'Harus mencetak layar di atas kertas.',
-            'Menyediakan kanvas visual tempat layar mobile dirender secara langsung dan dapat diakses dengan mode Switch Desktop & Mobile.',
-            'Mengirim faks ke kantor Google.',
-            'Menutup semua aplikasi lain.',
+          "id": "q11-4",
+          "question": "Prompt mana yang paling jelas bagi model gambar?",
+          "options": [
+            "Botol minum yang keren dan bagus sekali, tampil menarik dan profesional",
+            "Foto produk botol minum stainless di atas meja marmer putih, cahaya jendela lembut, latar blur, tampak depan",
+            "Gambar iklan botol minum yang bisa dipakai untuk platform apa saja",
+            "Buatkan sesuatu yang menarik tentang minuman untuk kampanye saya"
           ],
-          correctAnswer: 1,
-          explanation: 'Google Stitch merender artboard/layar UI seluler secara berdampingan di kanvas dan mendukung transisi tampilan responsif Desktop/Mobile.',
+          "correctAnswer": 1,
+          "explanation": "Prompt yang menyebut objek, bahan, latar, cahaya, dan sudut memberi arahan yang bisa dieksekusi. Prompt lain terlalu umum."
         },
+        {
+          "id": "q11-5",
+          "question": "Anda punya satu gambar poster dan ingin versi bergerak untuk Story. Apa langkah yang tepat?",
+          "options": [
+            "Menaikkan resolusi dengan Upscaler saja",
+            "Mengganti model gambar lalu generate ulang",
+            "Memakai Motion pada gambar tersebut dan memilih rasio vertikal",
+            "Menulis ulang prompt dengan kata bergerak"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Motion dibuat untuk menganimasikan gambar menjadi klip pendek. Upscaler hanya menaikkan resolusi, bukan menambah gerakan."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Blueprints",
+          "question": "Seorang pemasar harus membuat gambar produk dengan gaya yang seragam setiap minggu. Fitur Leonardo mana yang paling membantu?",
+          "options": [
+            "Upscaler, yang menaikkan resolusi tetapi tidak menetapkan gaya",
+            "Flow State, yang menampilkan aliran pilihan untuk mencari arah",
+            "Blueprints, yaitu templat alur kerja untuk tugas berulang",
+            "Motion, yang mengubah gambar diam menjadi klip pendek"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Blueprints adalah templat alur kerja untuk tugas berulang sehingga hasil lebih konsisten. Upscaler, Flow State, dan Motion punya fungsi lain."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Bantuan Prompt",
+          "question": "Prompt Anda hanya \"kampus tahun 2030\". Apa fungsi ikon Bantuan Prompt di kolom prompt?",
+          "options": [
+            "Menjalankan prompt tanpa mengurangi kredit pada paket Anda dan langsung menyimpan hasilnya ke galeri",
+            "Mengunci hasil pertama sehingga tidak bisa diubah lagi",
+            "Menaikkan resolusi gambar yang sudah dibuat",
+            "Memperbaiki prompt singkat menjadi lebih rinci sebagai draf yang masih bisa Anda sunting"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Ikon itu memperbaiki prompt singkat, membuat ide acak, atau mendeskripsikan gambar yang diunggah. Hasilnya tetap draf yang perlu Anda sesuaikan dengan konsep."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Rasio aspek",
+          "question": "Anda membuat gambar untuk poster potret yang akan dicetak. Kapan rasio aspek sebaiknya ditentukan?",
+          "options": [
+            "Setelah hasil jadi, dengan memotong gambar seperlunya",
+            "Sebelum menekan generate, misalnya 2:3 untuk poster potret",
+            "Tidak perlu diatur karena model memilih rasio terbaik sendiri",
+            "Sesudah Upscaler, supaya resolusinya tidak berubah"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Rasio aspek dipilih sebelum generate sesuai tujuan, karena komposisi dibuat mengikuti rasio itu. Memotong belakangan bisa memenggal subjek."
+        }
+      }
+    }
   },
   {
-    id: 13,
-    slug: 'stable-diffusion',
-    title: 'Pengenalan Stable Diffusion',
-    subtitle: 'AI Image Generator, Photorealism Studio & Yeri AI Creative Canvas',
-    icon: 'Palette',
-    badge: 'AI Image & Video Generator',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Platform AI generatif pembuatan gambar fotorealistik, karya seni kreatif, dan penyuntingan visual berbasis kecerdasan buatan terdepan',
-        description: 'Stable Diffusion (yang diintegrasikan dalam Yeri AI Studio) adalah model AI generatif open-weights dan arsitektur pengolah gambar tercanggih untuk mengubah teks instruksi (prompt) menjadi visual definisi tinggi. Dengan dukungan arsitektur Seedream 5.0, Seedream 3.5, OpenAI GPT Image 2, dan Nano Banana Pro, pengguna di Maxy Academy dapat menghasilkan ilustrasi digital, foto realistis, materi pemasaran, hingga sketsa cerita 4K secara cepat dan efisien.',
-        developer: 'Stability AI / Yeri AI Labs',
-        releaseYear: '2024 - 2026',
-        keyAdvantages: [
+    "id": 12,
+    "slug": "google-stitch",
+    "title": "Pengenalan Google Stitch",
+    "subtitle": "Canvas Generatif UI/UX & AI Web App Builder Pro",
+    "icon": "LayoutGrid",
+    "badge": "AI Canvas & UI Builder",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Eksperimen Google Labs yang mengubah prompt atau sketsa menjadi desain UI dan kode front-end",
+        "description": "Google Stitch adalah alat dari Google Labs yang membuat desain antarmuka aplikasi dan situs web dari deskripsi teks, gambar, atau sketsa. Hasilnya berupa layar yang bisa Anda ubah lewat prompt lanjutan, lalu dibawa ke Figma atau diambil kode front-end-nya. Stitch memakai model Gemini. Alat ini cocok untuk membuat draf awal tampilan dengan cepat, yang kemudian disempurnakan oleh desainer atau developer. Fitur dan batas pemakaian dapat berubah karena Stitch masih berstatus eksperimen.",
+        "developer": "Google Labs",
+        "releaseYear": "2025",
+        "keyAdvantages": [
           {
-            title: 'Multi-Model Generator Engine',
-            description: 'Dukungan model AI kelas dunia seperti Seedream 5.0, Seedream 3.5, OpenAI GPT Image 2, dan Nano Banana 2 Pro.',
-            icon: 'Layers',
+            "title": "Dari Prompt ke Layar",
+            "description": "Deskripsi seperti dashboard absensi dengan tombol check-in langsung menjadi tata letak, komponen, dan skema warna.",
+            "icon": "LayoutGrid"
           },
           {
-            title: 'Katalog Gaya Visual Lengkap (All Styles Gallery)',
-            description: 'Pilihan puluhan preset gaya populer: Auto, Design, Photograph, Cinematic, Realista, Animation, Comic Book, Cyberpunk, hingga Pixel Art.',
-            icon: 'Palette',
+            "title": "Input Gambar dan Sketsa",
+            "description": "Foto sketsa tangan, wireframe, atau tangkapan layar bisa dipakai sebagai acuan agar hasil mengikuti struktur yang Anda gambar.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Kontrol Parameter Lengkap & Aspek Rasio Flexible',
-            description: 'Dukungan pengaturan aspek rasio (1:1, 16:9, 9:16, 4:3, 3:4), mode kecepatan (Fast, Standard, HQ), jumlah output, dan watermark toggle.',
-            icon: 'Sliders',
+            "title": "Revisi Lewat Percakapan",
+            "description": "Anda mengubah warna, tipografi, atau susunan komponen dengan prompt lanjutan, tanpa membuat ulang dari awal.",
+            "icon": "MessageSquare"
           },
           {
-            title: 'Edit Image & Reference Upload Dropzone',
-            description: 'Fitur Image-to-Image untuk mengunggah gambar referensi (PNG, JPG, WEBP hingga 10MB) guna panduan perbaikan karya visual.',
-            icon: 'Upload',
-          },
+            "title": "Ekspor ke Figma dan Kode",
+            "description": "Desain bisa ditempel ke Figma untuk dirapikan, atau kode front-end diambil sebagai titik awal pengembangan.",
+            "icon": "Compass"
+          }
         ],
-        bestFor: [
-          'Desainer grafis, pembuat konten, dan tim pemasaran Maxy Academy',
-          'Pembuatan konsep seni (concept art), foto produk realistis, dan ilustrasi promosi',
-          'Eksperimen prompting gaya fotografi cinematic dan animasi digital',
+        "bestFor": [
+          "Desainer UI/UX yang butuh banyak variasi tata letak dalam waktu singkat",
+          "Developer front-end yang ingin kerangka tampilan sebelum menulis kode sendiri",
+          "Tim produk yang perlu menunjukkan ide aplikasi ke pemangku kepentingan sebelum desain final"
         ],
-        uniqueCapabilities: [
-          'Simulasi antarmuka studio Yeri AI / Stable Diffusion dengan mode tampilan Desktop & Mobile',
-          'Modal interaktif pemilih Model AI (Seedream 5.0, Seedream 3.5, GPT Image 2, Nano Banana)',
-          'Modal galeri All Styles dengan pencarian gaya visual interaktif',
-          'Penjelasan rinci untuk SETIAP tombol menu, opsi rasio, mode kecepatan, kredit, dan toggle watermark',
-        ],
+        "uniqueCapabilities": [
+          "Mengubah sketsa atau wireframe menjadi tampilan digital",
+          "Menghasilkan beberapa layar yang saling berkaitan dari satu deskripsi",
+          "Ekspor ke Figma dan kode front-end, sehingga hasil tidak berhenti sebagai gambar"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Yeri AI / Stable Diffusion',
-        badgeText: 'AI Image Generator Studio',
-        themeColor: 'from-blue-600 via-sky-600 to-indigo-600',
-        initialPrompt: 'A futuristic cybernetic learning hub at Maxy Academy with student warriors, glowing blue holograms, cinematic lighting, ultra-detailed 8k render...',
-        simulatedResponse: 'Gambar berhasil dirender menggunakan model Seedream 3.5 dengan gaya Cinematic (Rasio 1:1). 2 kredit telah dikurangi.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Google Stitch",
+        "badgeText": "AI UI/UX & Canvas Builder",
+        "themeColor": "from-cyan-500 via-blue-600 to-indigo-600",
+        "initialPrompt": "Rancang aplikasi seluler Maxy Warriors Attendance untuk peserta bootcamp: layar login, dashboard dengan tombol check-in, peta lokasi absensi, dan profil peserta. Gaya modern, aksen oranye #ffb034, font sans-serif bersih.",
+        "simulatedResponse": "Layar login, dashboard, peta absensi, dan profil sudah dibuat dengan aksen #ffb034. Anda bisa meminta perubahan, misalnya menukar urutan tab bawah atau memperbesar tombol check-in.",
+        "hotspots": [
           {
-            id: 'prompt-card-hotspot',
-            x: 50,
-            y: 25,
-            title: 'Main Prompt Card & Reference Upload',
-            description: 'Kotak input deskripsi teks dan area unggah gambar referensi hingga 10MB.',
-            iconName: 'Sparkles',
-            tag: 'Prompt Input',
+            "id": "stitch-canvas",
+            "x": 50,
+            "y": 30,
+            "title": "Kanvas Desain",
+            "description": "Tempat layar hasil generasi ditampilkan berdampingan, misalnya login, dashboard, dan profil, sehingga alurnya mudah dibandingkan.",
+            "iconName": "LayoutGrid",
+            "tag": "Kanvas"
           },
           {
-            id: 'model-selector-hotspot',
-            x: 30,
-            y: 40,
-            title: 'Model Selector Modal',
-            description: 'Membuka pilihan model AI: Seedream 5.0 (47s), Seedream 3.5 (10s), OpenAI GPT Image 2, dan Nano Banana.',
-            iconName: 'BarChart2',
-            tag: 'AI Model Choice',
+            "id": "stitch-agent-log",
+            "x": 15,
+            "y": 40,
+            "title": "Riwayat Perubahan",
+            "description": "Catatan yang menjelaskan apa yang diubah, misalnya warna aksen atau susunan komponen, supaya Anda bisa menelusuri revisi.",
+            "iconName": "MessageSquare",
+            "tag": "Riwayat"
           },
           {
-            id: 'styles-gallery-hotspot',
-            x: 45,
-            y: 40,
-            title: 'All Styles Gallery',
-            description: 'Galeri preset gaya visual: Auto, Design, Photograph, Cinematic, Realista, Cyberpunk, Comic Book, dll.',
-            iconName: 'Palette',
-            tag: 'Style Presets',
+            "id": "stitch-prompt-bar",
+            "x": 50,
+            "y": 88,
+            "title": "Kolom Prompt",
+            "description": "Tempat menulis deskripsi layar atau instruksi revisi. Pilihan di dekatnya dipakai untuk menambah gambar acuan dan memilih mode.",
+            "iconName": "Sparkles",
+            "tag": "Input Prompt"
           },
           {
-            id: 'popular-models-hotspot',
-            x: 50,
-            y: 80,
-            title: 'Popular Models Grid',
-            description: 'Kartu model populer dengan informasi fitur unggulan seperti 4K Product Ready dan Sketch to Story.',
-            iconName: 'Grid',
-            tag: 'Featured Engines',
-          },
+            "id": "stitch-toolbar",
+            "x": 92,
+            "y": 50,
+            "title": "Perangkat Kanvas",
+            "description": "Alat untuk memilih, menggeser, dan menyunting elemen pada layar yang sudah dibuat.",
+            "iconName": "Compass",
+            "tag": "Alat Kanvas"
+          }
         ],
-        specialControls: {
-          type: 'stable-diffusion-studio',
-          title: 'Stable Diffusion / Yeri AI Interactive Studio',
-          description: 'Coba klik tombol Model, Style, mode Desktop/Mobile, dan opsi kontrol untuk melihat penjelasan lengkapnya!',
-        },
+        "specialControls": {
+          "type": "google-stitch-studio",
+          "title": "Google Stitch Interactive Canvas Studio",
+          "description": "Jelajahi kanvas visual Maxy Warriors Attendance Dashboard, buka menu Slash (/) dan Plus (+), serta klik tombol untuk melihat fungsi detailnya!"
+        }
       },
-      promptingGuide: {
-        llmName: 'Stable Diffusion / Yeri AI',
-        summary: 'Panduan menyusun prompt efektif untuk Stable Diffusion dan Yeri AI Generator di Maxy Academy, memilih gaya visual yang tepat, dan mengoptimalkan penggunaan kredit.',
-        bestPractices: [
-          'Gunakan kata kunci deskriptif yang jelas (subjek, pencahayaan, sudut kamera, gaya visual, detail warna).',
-          'Pisahkan frasa penting dengan tanda koma (misal: "Maxy Academy student, futuristic neon visor, cinematic lighting, highly detailed, 8k").',
-          'Manfaatkan opsi "Edit Image" jika ingin memodifikasi atau memperbaiki komposisi dari gambar acuan yang sudah ada.',
+      "promptingGuide": {
+        "llmName": "Google Stitch",
+        "summary": "Prompt untuk Stitch sebaiknya menyebut jenis aplikasi, pengguna, layar yang dibutuhkan, dan gaya visual. Panduan ini menunjukkan cara menulis prompt awal, merevisi per langkah, dan memakai gambar sketsa sebagai acuan.",
+        "bestPractices": [
+          "Sebutkan jenis aplikasi, siapa penggunanya, layar yang dibutuhkan, dan gaya visual (warna, font, kesan) dalam prompt pertama.",
+          "Revisi satu hal per prompt, misalnya hanya navigasi bawah atau hanya warna tombol, supaya perubahan mudah dilacak.",
+          "Jika sudah punya sketsa atau wireframe, unggah sebagai acuan agar struktur layar mengikuti rancangan Anda."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Prompt Fotografi Realistis dengan Model Seedream 5.0',
-            featureName: 'Seedream 5.0 & Style Photograph',
-            badge: 'Photorealism',
-            promptExample: `[Pilih Model: Seedream 5.0]
-[Pilih Style: Photograph]
-[Pilih Aspect Ratio: 16:9]
-
-A high-resolution professional portrait of a Indonesian female tech mentor at Maxy Academy, holding a glowing tablet in a modern glass office, natural soft window lighting, shallow depth of field, 85mm lens, ultra-realistic texture.`,
-            explanation: 'Gaya Photograph dipadukan dengan detail lensa (85mm) dan deskripsi pencahayaan alami akan menghasilkan foto yang tidak tampak seperti rekayasa komputer.',
-            proTip: 'Gunakan mode High Quality untuk hasil akhir materi cetak atau baliho pemasaran.',
+            "title": "Prompt awal untuk aplikasi beberapa layar",
+            "featureName": "Generasi layar dari teks",
+            "badge": "Desain UI",
+            "promptExample": "Rancang aplikasi seluler absensi untuk peserta bootcamp Maxy Academy. Layar yang dibutuhkan: 1) login dengan email dan kata sandi, 2) dashboard dengan sapaan, status kehadiran hari ini, dan tombol Check In Now yang besar, 3) peta lokasi absensi dengan indikator radius kantor, 4) profil peserta. Gaya modern, aksen oranye #ffb034, font sans-serif, tab bawah: Dashboard, Absensi, Profil.",
+            "explanation": "Prompt menyebut layar, isi tiap layar, warna, dan navigasi, sehingga Stitch menghasilkan set layar yang konsisten.",
+            "proTip": "Tulis kode warna heksadesimal supaya aksen sesuai merek, bukan hanya nama warna."
           },
           {
-            title: 'Prompt Gaya Cyberpunk Cinematic untuk Banner Maxy Academy',
-            featureName: 'Seedream 3.5 & Style Cyberpunk',
-            badge: 'Digital Art',
-            promptExample: `[Pilih Model: Seedream 3.5]
-[Pilih Style: Cyberpunk]
-[Pilih Aspect Ratio: 1:1]
-
-A futuristic cybernetic learning classroom at Maxy Academy, student warriors studying AI programming on transparent holographic floating screens, vivid blue and magenta neon lights, octane render 8k.`,
-            explanation: 'Model Seedream 3.5 memproses prompt gaya digital art secara cepat (hanya ~10 detik) dengan kebutuhan kredit minimal.',
-            proTip: 'Matikan opsi Watermark jika Anda sudah meng-upgrade ke paket Pro Maxy Academy.',
-          },
-        ],
+            "title": "Revisi bertahap dengan instruksi spesifik",
+            "featureName": "Revisi lewat prompt",
+            "badge": "Iterasi",
+            "promptExample": "Pada layar dashboard: pindahkan tombol Check In Now ke bagian bawah dan buat lebar penuh, ubah kartu status menjadi hijau saat sudah check-in, dan tambahkan ringkasan kehadiran 7 hari terakhir. Jangan ubah layar lain.",
+            "explanation": "Instruksi menyebut layar target, elemen, dan batasan. Kalimat Jangan ubah layar lain mencegah perubahan yang tidak diminta.",
+            "proTip": "Setelah hasil bagus, ekspor ke Figma atau ambil kode sebelum eksperimen berikutnya, agar versi terbaik tersimpan."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q13-1',
-          question: 'Apakah keunggulan utama dari model Seedream 5.0 pada antarmuka Yeri AI / Stable Diffusion?',
-          options: [
-            'Hanya bisa memutar musik mp3.',
-            'Menyediakan fitur pencarian web real-time (real-time web retrieval) dan kontrol pengeditan mikro yang sangat presisi.',
-            'Menghapus koneksi internet secara otomatis.',
-            'Mengubah file teks menjadi tabel Excel.',
+          "id": "q12-1",
+          "question": "Anda punya foto sketsa wireframe di kertas dan ingin menjadikannya tampilan digital. Langkah yang tepat?",
+          "options": [
+            "Mengunggah foto sketsa sebagai acuan dan menjelaskan fungsinya di prompt",
+            "Mengubah foto sketsa menjadi berkas PDF dahulu lalu mengunggahnya",
+            "Mengunggah foto sketsa saja dan membiarkan Stitch menebak fungsi tiap bagian",
+            "Menggambar ulang di Figma dulu baru ke Stitch"
           ],
-          correctAnswer: 1,
-          explanation: 'Seedream 5.0 dilengkapi dengan pencarian web real-time untuk referensi visual mutakhir serta kontrol penyuntingan presisi.',
+          "correctAnswer": 0,
+          "explanation": "Stitch dapat memakai gambar atau sketsa sebagai input. Deskripsi singkat di prompt membantu menjelaskan maksud tiap bagian."
         },
         {
-          id: 'q13-2',
-          question: 'Berapakah waktu rata-rata yang dibutuhkan oleh model Seedream 3.5 untuk merender sebuah gambar?',
-          options: [
-            'Sekitar 10 detik',
-            '5 jam',
-            '2 hari',
-            '10 menit',
+          "id": "q12-2",
+          "question": "Hasil dashboard sudah bagus, tetapi Anda hanya ingin mengganti warna tombol. Pendekatan terbaik?",
+          "options": [
+            "Menghapus semua layar dan mengulang prompt pertama",
+            "Memberi revisi spesifik: ubah warna tombol utama menjadi #ffb034, layar lain tidak berubah",
+            "Meminta Stitch membuat ulang seluruh dashboard dengan warna tombol berbeda tanpa batasan apa pun",
+            "Memberi prompt revisi umum: perbarui tampilan dashboard agar lebih segar"
           ],
-          correctAnswer: 0,
-          explanation: 'Seedream 3.5 dirancang untuk kecepatan tinggi dan biaya kredit rendah dengan durasi render sekitar 10 detik.',
+          "correctAnswer": 1,
+          "explanation": "Revisi spesifik dengan batasan menjaga layar lain tetap utuh. Mengulang dari awal membuang hasil yang sudah baik."
         },
         {
-          id: 'q13-3',
-          question: 'Manakah dari opsi berikut yang BUKAN merupakan gaya visual (Style) yang tersedia pada galeri All Styles Yeri AI?',
-          options: [
-            'Cinematic',
-            'Realista',
-            'Cyberpunk',
-            'Microsoft Word Document Format',
+          "id": "q12-3",
+          "question": "Anda ingin developer melanjutkan desain Stitch ke tahap implementasi. Opsi yang masuk akal?",
+          "options": [
+            "Mengirim tangkapan layar tanpa penjelasan",
+            "Menyerahkan palet warna dan font saja tanpa layar",
+            "Mengambil kode front-end atau menempelkan desain ke Figma sebagai titik awal",
+            "Meminta developer membangun ulang dari nol berdasarkan tangkapan layar tanpa file desain apa pun"
           ],
-          correctAnswer: 3,
-          explanation: 'Microsoft Word Document Format bukanlah gaya visual gambar. Opsi gaya yang ada mencakup Cinematic, Realista, Cyberpunk, Photograph, Animation, dll.',
+          "correctAnswer": 2,
+          "explanation": "Stitch menyediakan kode front-end dan jalur ke Figma sebagai titik awal. Hasilnya tetap perlu ditinjau dan dirapikan."
         },
         {
-          id: 'q13-4',
-          question: 'Bagaimana cara pengguna memasukkan foto referensi awal untuk memandu pembuatan gambar baru di Yeri AI Studio?',
-          options: [
-            'Mengirim surat lewat pos.',
-            'Mengklik area "Edit Image" (upload dropzone) untuk mengunggah berkas PNG, JPG, WEBP hingga 10MB.',
-            'Mencetak foto di atas kertas.',
-            'Mematikan layar monitor.',
+          "id": "q12-4",
+          "question": "Prompt mana yang paling mungkin menghasilkan desain yang berguna?",
+          "options": [
+            "Aplikasi klinik untuk pasien lansia: beranda, pilih dokter, konfirmasi jadwal. Font besar, kontras tinggi",
+            "Buatkan aplikasi yang bagus, rapi, dan nyaman dipakai pengguna dari berbagai kalangan dan usia",
+            "Aplikasi apa saja yang bisa dipakai semua orang di semua perangkat, lengkap dengan fitur populer saat ini dan banyak pilihan tema",
+            "Desain keren dan modern dengan banyak layar dan fitur menarik"
           ],
-          correctAnswer: 1,
-          explanation: 'Pengguna dapat mengunggah gambar referensi hingga 10MB pada kotak Edit Image di bagian atas prompt card.',
+          "correctAnswer": 0,
+          "explanation": "Prompt yang menyebut pengguna, layar, dan gaya visual memberi arah jelas. Prompt umum menyerahkan semua keputusan kepada model."
         },
+        {
+          "id": "q12-5",
+          "question": "Mengapa hasil Stitch sebaiknya ditinjau manusia sebelum dipakai di produk?",
+          "options": [
+            "Karena Stitch belum mampu menghasilkan layar yang bisa dipakai tim",
+            "Karena hasilnya draf awal yang bisa melewatkan aksesibilitas, kebutuhan bisnis, dan standar tim",
+            "Karena kode dari Stitch perlu ditulis ulang total sebelum bisa dijalankan di lingkungan mana pun",
+            "Karena hasil Stitch hanya bisa dilihat di Stitch dan tidak bisa dipindahkan"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Stitch mempercepat draf awal, tetapi keputusan aksesibilitas dan logika produk tetap memerlukan penilaian manusia."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Input sketsa",
+          "question": "Seorang desainer punya foto wireframe tulisan tangan untuk layar login dan ingin hasil digital yang mengikuti susunannya. Fitur Stitch mana yang relevan?",
+          "options": [
+            "Tulis ulang wireframe sebagai prompt teks yang sangat panjang tanpa mengunggah gambar apa pun",
+            "Unggah foto wireframe sebagai acuan agar struktur layar mengikuti gambar",
+            "Ekspor kode front-end lebih dulu lalu cocokkan dengan sketsa",
+            "Minta beberapa layar acak lalu pilih yang paling mirip"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Input gambar dan sketsa memungkinkan hasil mengikuti struktur yang Anda gambar. Prompt teks saja bisa menyimpang dari susunan yang sudah Anda rancang."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Riwayat Perubahan",
+          "question": "Anda sudah merevisi dashboard tiga kali dan lupa apa yang berubah pada revisi kedua. Bagian mana yang membantu?",
+          "options": [
+            "Riwayat Perubahan, yang mencatat apa yang diubah pada tiap revisi",
+            "Kanvas Desain, karena menampilkan layar secara berdampingan dengan catatan perubahan warna",
+            "Perangkat Kanvas, karena dipakai untuk menggeser elemen",
+            "Kolom Prompt, karena menyimpan semua instruksi lama"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Riwayat Perubahan menjelaskan perubahan seperti warna aksen atau susunan komponen sehingga revisi bisa ditelusuri. Kanvas menampilkan hasilnya, tetapi tidak merinci apa yang berubah."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Revisi bertahap",
+          "question": "Tombol Check In Now di dashboard perlu dipindah ke bawah, sementara warna kartu juga ingin diubah. Cara revisi yang paling tepat?",
+          "options": [
+            "Satu prompt berisi semua perubahan beserta ubahan gaya seluruh aplikasi",
+            "Hapus semua layar lalu buat ulang dari prompt awal dengan tambahan",
+            "Minta Stitch memperbaiki tampilan secara umum agar lebih bagus",
+            "Satu prompt hanya untuk tombol, lalu prompt terpisah untuk warna kartu"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Satu perubahan per prompt membuat dampaknya mudah dilacak, dan jika keliru Anda tahu penyebabnya. Banyak perubahan sekaligus atau permintaan umum membuat hasil sulit dikendalikan."
+        }
+      }
+    }
   },
   {
-    id: 14,
-    slug: 'openart',
-    title: 'Pengenalan OpenArt',
-    subtitle: 'Platform Generatif AI Art & Creative Studio Simulator',
-    icon: 'Sparkles',
-    badge: 'AI Art & Multi-Model Studio',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Platform penciptaan karya seni AI, pemodelan visual, dan eksperimen gaya artistik berbasis multi-model terdepan',
-        description: 'OpenArt adalah platform eksplorasi AI art generatif canggih yang menggabungkan berbagai arsitektur model AI kelas dunia seperti SDXL, Flux.1, dan OpenArt Anime. Dilengkapi dengan simulator bergaya percakapan interaktif, ControlNet, Inpainting, Magic Canvas, serta fitur AI Prompt Enhancer, OpenArt memfasilitasi tim Maxy Academy dalam merancang visual berkualitas profesional tanpa batasan kreativitas.',
-        developer: 'OpenArt AI Labs',
-        releaseYear: '2024 - 2026',
-        keyAdvantages: [
+    "id": 13,
+    "slug": "stable-diffusion",
+    "title": "Pengenalan Stable Diffusion",
+    "subtitle": "AI Image Generator, Photorealism Studio & Yeri AI Creative Canvas",
+    "icon": "Palette",
+    "badge": "AI Image & Video Generator",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Model difusi teks-ke-gambar berbobot terbuka dari Stability AI, dipakai lewat berbagai antarmuka generator gambar",
+        "description": "Stable Diffusion adalah model AI yang membuat gambar dari deskripsi teks. Bobot modelnya dirilis terbuka oleh Stability AI pada 2022, sehingga banyak studio dan aplikasi membangun antarmuka di atasnya. Di modul ini Anda berlatih dengan simulator studio yang meniru alur kerja umum: menulis prompt, memilih model dan gaya, mengatur rasio dan kecepatan, lalu merender. Nama model dan jumlah kredit di simulator mengikuti studio contoh dan bisa berbeda di layanan lain.",
+        "developer": "Stability AI",
+        "releaseYear": "2022",
+        "keyAdvantages": [
           {
-            title: 'Multi-Model Generator Engine',
-            description: 'Dukungan arsitektur AI unggulan seperti OpenArt SDXL 1.0, Flux.1 Schnell, dan OpenArt Anime v3.',
-            icon: 'Layers',
+            "title": "Bobot model terbuka",
+            "description": "Model bisa dijalankan sendiri atau lewat layanan pihak ketiga, sehingga pilihan antarmuka dan model turunannya banyak.",
+            "icon": "Layers"
           },
           {
-            title: 'ControlNet & Pose Guide Consistency',
-            description: 'Mengunci pose karakter tubuh dan garis sketsa produk agar hasil gambar tetap konsisten di setiap generasi.',
-            icon: 'Scissors',
+            "title": "Preset gaya visual",
+            "description": "Gaya seperti Photograph, Cinematic, Animation, Comic Book, atau Pixel Art mengarahkan tampilan tanpa Anda menulis semua detail gaya.",
+            "icon": "Palette"
           },
           {
-            title: 'Inpainting & Magic Canvas Editor',
-            description: 'Alat penyuntingan bagian gambar tertentu (smart masking) dan kanvas sketsa interaktif real-time.',
-            icon: 'Wand2',
+            "title": "Kontrol rasio, kecepatan, dan jumlah output",
+            "description": "Rasio 1:1, 16:9, 9:16, 4:3, dan 3:4 disesuaikan dengan media. Mode cepat cocok untuk eksplorasi, mode kualitas tinggi untuk hasil akhir.",
+            "icon": "Sliders"
           },
           {
-            title: 'AI Prompt Enhancer (Magic Wand ✨)',
-            description: 'Mengubah kata kunci dasar menjadi deskripsi artistik profesional secara otomatis dengan satu klik.',
-            icon: 'Sparkles',
-          },
+            "title": "Negative prompt dan gambar referensi",
+            "description": "Negative prompt menyingkirkan cacat seperti jari berlebih. Gambar referensi memandu komposisi saat prompt teks tidak cukup.",
+            "icon": "Upload"
+          }
         ],
-        bestFor: [
-          'Desainer visual, pembuat konten, dan seluruh civitas Maxy Academy',
-          'Pembuatan konsep karakter maskot, ilustrasi edukasi, dan banner promosi',
-          'Eksperimen prompting gaya anime, fotorealistik, dan seni digital 8K',
+        "bestFor": [
+          "Desainer dan pembuat konten yang butuh draf visual cepat",
+          "Tim pemasaran yang menyusun konsep banner, poster, dan foto produk",
+          "Pelajar yang belajar menulis prompt gambar yang terukur"
         ],
-        uniqueCapabilities: [
-          'Simulator interaktif OpenArt dengan mode tampilan Desktop & Mobile View',
-          'Modal penjelasan rinci untuk SETIAP tombol menu, opsi rasio, negative prompt, dan kontrol kanvas',
-          'Branding Maxy Academy & riwayat karya fiksi tanpa nama Andy Febrico Bintoro',
-        ],
+        "uniqueCapabilities": [
+          "Simulator studio dengan tampilan Desktop dan Mobile",
+          "Pemilih model dan galeri gaya yang bisa dijelajahi",
+          "Penjelasan tiap kontrol: rasio, kecepatan, jumlah output, watermark",
+          "Latihan menyusun prompt foto, ilustrasi, dan banner"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'OpenArt Studio',
-        badgeText: 'AI Art & Multi-Model Engine',
-        themeColor: 'from-purple-600 via-pink-600 to-indigo-600',
-        initialPrompt: 'Maxy Academy Cyberpunk Warrior Mascot, 8k render, glowing neon logo...',
-        simulatedResponse: 'Karya visual berhasil dirender dengan OpenArt SDXL. Maskot Maxy Academy tampil gagah dengan armor neon cybernetic.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Stable Diffusion Studio",
+        "badgeText": "Generator Gambar AI",
+        "themeColor": "from-blue-600 via-sky-600 to-indigo-600",
+        "initialPrompt": "Ruang kelas modern dengan layar hologram biru, siswa berdiskusi, cahaya sinematik, detail tinggi",
+        "simulatedResponse": "Gambar selesai dirender dengan gaya Cinematic, rasio 1:1. Kredit berkurang sesuai model dan jumlah output yang dipilih.",
+        "hotspots": [
           {
-            id: 'openart-model-picker',
-            x: 25,
-            y: 12,
-            title: 'Model Selector',
-            description: 'Pilih arsitektur AI: OpenArt SDXL 1.0, Flux.1 Schnell, atau OpenArt Anime v3.',
-            iconName: 'Cpu',
-            tag: 'Engine Switcher',
+            "id": "prompt-card-hotspot",
+            "x": 50,
+            "y": 25,
+            "title": "Kotak prompt dan gambar referensi",
+            "description": "Tempat menulis deskripsi gambar dan mengunggah gambar referensi (PNG, JPG, atau WEBP) sebagai acuan komposisi.",
+            "iconName": "Sparkles",
+            "tag": "Input Prompt"
           },
           {
-            id: 'openart-canvas',
-            x: 10,
-            y: 20,
-            title: 'New Art Canvas',
-            description: 'Memulai sesi generasi baru dengan memori parameter bersih.',
-            iconName: 'SquarePen',
-            tag: 'Navigasi Studio',
+            "id": "model-selector-hotspot",
+            "x": 30,
+            "y": 40,
+            "title": "Pemilih model",
+            "description": "Membuka daftar model. Model berbeda punya kecepatan, biaya kredit, dan karakter hasil yang berbeda.",
+            "iconName": "BarChart2",
+            "tag": "Pilihan Model"
           },
           {
-            id: 'openart-prompt-enhancer',
-            x: 75,
-            y: 88,
-            title: 'AI Prompt Enhancer (Magic Wand ✨)',
-            description: 'Fitur otomatisasi untuk memperkaya kata kunci prompt menjadi deskripsi artistik profesional.',
-            iconName: 'Sparkles',
-            tag: 'AI Helper',
+            "id": "styles-gallery-hotspot",
+            "x": 45,
+            "y": 40,
+            "title": "Galeri gaya",
+            "description": "Preset gaya visual seperti Photograph, Cinematic, Animation, Comic Book, dan Cyberpunk untuk mengarahkan tampilan.",
+            "iconName": "Palette",
+            "tag": "Preset Gaya"
           },
           {
-            id: 'openart-controlnet',
-            x: 10,
-            y: 40,
-            title: 'ControlNet & Pose Guide',
-            description: 'Mengunci pose tubuh karakter agar bentuk fisik tetap konsisten di setiap render.',
-            iconName: 'Scissors',
-            tag: 'Advanced AI',
-          },
+            "id": "popular-models-hotspot",
+            "x": 50,
+            "y": 80,
+            "title": "Kartu model populer",
+            "description": "Ringkasan kemampuan tiap model, misalnya cocok untuk foto produk atau ilustrasi cerita.",
+            "iconName": "Grid",
+            "tag": "Model Unggulan"
+          }
         ],
-        specialControls: {
-          type: 'openart-studio',
-          title: 'OpenArt Interactive Studio Simulator',
-          description: 'Coba klik tombol Model, Menu (+), Enhance, mode Desktop/Mobile, dan opsi kontrol untuk melihat penjelasan lengkapnya!',
-        },
+        "specialControls": {
+          "type": "stable-diffusion-studio",
+          "title": "Simulator Studio Stable Diffusion",
+          "description": "Klik tombol model, gaya, mode Desktop atau Mobile, dan opsi kontrol untuk melihat penjelasan tiap bagian."
+        }
       },
-      promptingGuide: {
-        llmName: 'OpenArt Studio',
-        summary: 'Panduan menyusun prompt efektif untuk OpenArt Studio di Maxy Academy, mengoptimalkan kata kunci gaya, memicu AI Prompt Enhancer, dan memanfaatkan ControlNet.',
-        bestPractices: [
-          'Sebutkan subjek utama, gaya seni (anime/photorealistic), pencahayaan, dan detail warna secara spesifik.',
-          'Gunakan fitur AI Prompt Enhancer (Magic Wand ✨) untuk menambahkan rincian kata kunci artistik secara otomatis.',
-          'Atur Negative Prompt untuk membuang cacat anatomi, tekstur buram, dan teks yang terdistorsi.',
+      "promptingGuide": {
+        "llmName": "Stable Diffusion",
+        "summary": "Prompt gambar yang baik menyebut subjek, latar, pencahayaan, sudut kamera, dan gaya. Negative prompt dan pengaturan rasio melengkapinya.",
+        "bestPractices": [
+          "Susun prompt dari subjek ke detail: subjek, tindakan, latar, cahaya, lensa atau gaya.",
+          "Ubah satu variabel per percobaan agar Anda tahu pengaturan mana yang mengubah hasil.",
+          "Pakai negative prompt untuk cacat berulang seperti blurry, extra fingers, dan watermark.",
+          "Eksplorasi di mode cepat, lalu render ulang konsep terpilih dengan kualitas tinggi."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Prompting Karakter Maskot Cyberpunk Maxy Academy',
-            featureName: 'OpenArt SDXL 1.0 Engine',
-            badge: 'Character Concept',
-            promptExample: `[Model: OpenArt SDXL 1.0]
-[Aspect Ratio: 1:1]
-[Negative Prompt: blurry, low quality, distorted, bad anatomy]
-
-A heroic cybernetic student warrior mascot for Maxy Academy, wearing futuristic glowing purple and neon visor armor, standing proudly inside a glass tech campus, cinematic volumetric lighting, Octane render 8k, highly detailed.`,
-            explanation: 'Prompt yang terstruktur dengan detail pencahayaan dan gaya armor menghasilkan karakter maskot Maxy Academy yang konsisten dan tampak profesional.',
-            proTip: 'Gunakan tombol Enhance (✨) jika Anda ingin OpenArt menambahkan kata kunci kualitas gambar secara otomatis.',
+            "title": "Foto potret realistis",
+            "featureName": "Preset Photograph",
+            "badge": "Fotorealistik",
+            "promptExample": "[Gaya: Photograph] [Rasio: 16:9]\n\nPotret seorang mentor teknologi perempuan di kantor berdinding kaca, memegang tablet, cahaya jendela alami yang lembut, lensa 85mm, kedalaman bidang dangkal, tekstur kulit natural.\n\nNegative prompt: blurry, extra fingers, watermark, text",
+            "explanation": "Lensa dan cahaya alami mengarahkan hasil ke tampilan foto. Negative prompt menekan cacat umum.",
+            "proTip": "Render awal di mode cepat dan naikkan ke kualitas tinggi hanya untuk versi yang dipilih."
           },
           {
-            title: 'Menggunakan ControlNet Pose Guide untuk Konsistensi Karakter',
-            featureName: 'ControlNet & OpenPose',
-            badge: 'Pose Locking',
-            promptExample: `[Langkah 1]: Unggah foto pose acuan di menu (+) ControlNet
-[Langkah 2]: Pilih prapemrosesan "OpenPose"
-[Langkah 3]: Ketik prompt: "A friendly female AI mentor at Maxy Academy presenting a digital tablet, modern tech office background"
-[Hasil]: AI akan merender mentor Maxy Academy baru yang persis mengikuti pose acuan.`,
-            explanation: 'ControlNet memastikan gestur tubuh dan posisi tangan tetap identik dengan gambar referensi awal.',
-            proTip: 'Sangat berguna ketika membuat seri komik atau materi promosi bertahap untuk Maxy Academy.',
+            "title": "Banner ilustrasi bertema teknologi",
+            "featureName": "Preset Cyberpunk dan rasio",
+            "badge": "Seni Digital",
+            "promptExample": "[Gaya: Cyberpunk] [Rasio: 16:9]\n\nRuang belajar futuristik, siswa menulis kode di layar hologram transparan, lampu neon biru dan magenta, komposisi lebar dengan ruang kosong di sisi kiri untuk judul.\n\nNegative prompt: text, logo, distorted faces",
+            "explanation": "Rasio lebar dan ruang kosong disiapkan agar judul bisa ditambahkan di aplikasi desain.",
+            "proTip": "Tambahkan teks judul di aplikasi desain, karena teks hasil AI sering salah eja."
           },
-        ],
+          {
+            "title": "Menyempurnakan sketsa dengan gambar referensi",
+            "featureName": "Edit Image",
+            "badge": "Image-to-Image",
+            "promptExample": "[Unggah sketsa denah booth pameran]\n\nUbah sketsa ini menjadi render 3D booth pameran bertema ramah lingkungan, material kayu dan tanaman, tata letak sama seperti sketsa, pencahayaan studio.",
+            "explanation": "Gambar referensi mempertahankan tata letak, sedangkan prompt menentukan material dan suasana.",
+            "proTip": "Jika hasil menyimpang jauh dari sketsa, perjelas bagian yang wajib dipertahankan di prompt."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q14-1',
-          question: 'Apakah fungsi utama dari fitur AI Prompt Enhancer (Magic Wand ✨) pada antarmuka OpenArt Studio?',
-          options: [
-            'Menghapus seluruh postingan di media sosial.',
-            'Mengubah deskripsi kata kunci singkat pengguna menjadi prompt artistik yang kaya akan detail pencahayaan, gaya visual, dan resolusi secara otomatis.',
-            'Menghentikan koneksi listrik komputer.',
-            'Menerjemahkan teks ke dalam bentuk lagu mp3.',
+          "id": "q13-1",
+          "question": "Apa yang pada dasarnya dilakukan Stable Diffusion?",
+          "options": [
+            "Mengubah gambar menjadi deskripsi teks lewat model bahasa",
+            "Mengedit video dengan memotong adegan secara otomatis",
+            "Membuat gambar dari deskripsi teks lewat model difusi",
+            "Menyusun musik dari deskripsi teks"
           ],
-          correctAnswer: 1,
-          explanation: 'Fitur AI Prompt Enhancer (Magic Wand ✨) memperkaya prompt sederhana dengan frasa deskriptif artistik profesional secara otomatis.',
+          "correctAnswer": 2,
+          "explanation": "Stable Diffusion adalah model difusi teks-ke-gambar. Fungsi lain di pilihan adalah tugas model yang berbeda."
         },
         {
-          id: 'q14-2',
-          question: 'Teknologi apakah yang digunakan di OpenArt untuk mengunci pose tubuh karakter dari gambar acuan agar konsisten pada generasi baru?',
-          options: [
-            'ControlNet & OpenPose',
-            'Windows Notepad',
-            'Google Translate',
-            'Kalkulator HP',
+          "id": "q13-2",
+          "question": "Anda ingin gambar tampak seperti foto kamera profesional. Prompt yang paling membantu?",
+          "options": [
+            "Potret pelanggan kafe, cahaya jendela lembut, lensa 85mm, bidang dangkal",
+            "Potret pelanggan kafe yang sangat bagus, indah, dan profesional",
+            "Potret pelanggan kafe, kafe ramai, pelanggan kafe, suasana kafe, pelanggan kafe",
+            "Foto kamera profesional terbaik di dunia dengan kualitas tertinggi"
           ],
-          correctAnswer: 0,
-          explanation: 'ControlNet dengan modul OpenPose memungkinkan penguncian struktur fisik dan gestur karakter acuan secara presisi.',
+          "correctAnswer": 0,
+          "explanation": "Detail pencahayaan dan lensa memberi arahan konkret. Pujian dan pengulangan tidak menambah informasi."
         },
         {
-          id: 'q14-3',
-          question: 'Fitur manakah di OpenArt yang digunakan untuk membuang elemen tidak diinginkan seperti "blurry, low quality, duplicate fingers, bad anatomy"?',
-          options: [
-            'Negative Prompt Filter',
-            'Aspect Ratio 16:9',
-            'Upscale 4K',
-            'Export to PDF',
+          "id": "q13-3",
+          "question": "Hasil gambar sering menampilkan teks buram dan watermark. Tindakan yang tepat?",
+          "options": [
+            "Perbesar rasio menjadi 16:9",
+            "Tulis blurry, text, watermark di prompt utama",
+            "Ganti ke preset Pixel Art",
+            "Masukkan blurry, text, watermark ke negative prompt"
           ],
-          correctAnswer: 0,
-          explanation: 'Negative Prompt berfungsi sebagai filter terlarang untuk mencegah munculnya cacat visual atau kualitas rendah pada hasil render.',
+          "correctAnswer": 3,
+          "explanation": "Negative prompt dirancang untuk menekan elemen yang tidak diinginkan. Rasio dan preset tidak mengatasi teks."
         },
         {
-          id: 'q14-4',
-          question: 'Manakah dari daftar berikut yang merupakan opsi rasio aspek standar di OpenArt beserta peruntukan medianya?',
-          options: [
-            '1:1 Square untuk Instagram Feed, 16:9 Landscape untuk Web Banner, dan 9:16 Portrait untuk Story/Reels',
-            '20:100 untuk dokumen Word',
-            '1:1 untuk file lagu WAV',
-            'Semua rasio berukuran persis sama tanpa perbedaan',
+          "id": "q13-4",
+          "question": "Kapan unggah gambar referensi lebih tepat daripada hanya menulis prompt?",
+          "options": [
+            "Saat Anda ingin model bebas memilih komposisi",
+            "Saat tata letak atau pose tertentu harus dipertahankan",
+            "Saat deskripsi teks sudah cukup menjelaskan semua detailnya",
+            "Saat ingin hasil acak yang tidak terkait gambar mana pun"
           ],
-          correctAnswer: 0,
-          explanation: 'OpenArt menyediakan rasio 1:1 (Square), 16:9 (Landscape), dan 9:16 (Portrait) untuk kebutuhan berbagai platform media sosial.',
+          "correctAnswer": 1,
+          "explanation": "Gambar referensi memberi acuan komposisi yang sulit dijelaskan hanya dengan kata."
         },
+        {
+          "id": "q13-5",
+          "question": "Tim Anda perlu memilih satu konsep dari banyak ide. Urutan kerja yang efisien?",
+          "options": [
+            "Render semua ide di kualitas tertinggi sejak awal",
+            "Pilih konsep dari diskusi tim tanpa uji coba gambar, lalu render hanya satu kali",
+            "Eksplorasi di mode cepat, lalu render ulang konsep terbaik berkualitas tinggi",
+            "Render satu ide dengan kualitas tinggi lalu pilih variasinya"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Eksplorasi murah lebih dulu, hasil akhir mahal belakangan, menghemat kredit dan waktu."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Bobot terbuka",
+          "question": "Stability AI merilis bobot Stable Diffusion secara terbuka. Apa dampak praktisnya bagi pengguna?",
+          "options": [
+            "Hasil gambarnya otomatis lebih baik daripada semua model tertutup berbayar",
+            "Semua antarmuka memakai model, gaya, dan jumlah kredit yang persis sama",
+            "Model bisa dijalankan sendiri atau lewat layanan pihak ketiga, sehingga pilihan antarmukanya banyak",
+            "Gambar yang dihasilkan otomatis bebas cacat tanpa perlu negative prompt"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Bobot terbuka membuat banyak studio dan aplikasi membangun antarmuka di atas model yang sama. Itu tidak menjamin kualitas lebih tinggi, dan nama model serta kredit tetap berbeda antar layanan."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Galeri gaya",
+          "question": "Anda ingin gambar bernuansa sinematik tanpa menulis detail pencahayaan dan warna satu per satu. Kontrol mana yang paling tepat?",
+          "options": [
+            "Galeri gaya, dengan memilih preset seperti Cinematic",
+            "Pemilih model, dengan memilih model yang paling hemat kredit",
+            "Kartu model populer, dengan membaca ringkasan kemampuan model",
+            "Unggahan gambar referensi, dengan memberi acuan komposisi saja"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Galeri gaya berisi preset visual yang mengarahkan tampilan hasil. Pemilih model mengubah kecepatan dan biaya kredit, sedangkan gambar referensi hanya memandu komposisi, bukan gaya."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Satu variabel per percobaan",
+          "question": "Hasil render kurang pas. Anda mengubah rasio, preset gaya, dan separuh isi prompt sekaligus, lalu hasilnya membaik. Apa kelemahan cara ini?",
+          "options": [
+            "Preset gaya tidak bisa dipakai bersamaan dengan pengaturan rasio",
+            "Perubahan lebih dari satu langkah otomatis memakai kredit dua kali lipat",
+            "Prompt yang diedit berkali-kali membuat model menolak merender gambar",
+            "Anda tidak tahu pengaturan mana yang benar-benar mengubah hasil"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Mengubah satu variabel per percobaan membuat sebab dan akibat terlihat. Kombinasi pengaturan tidak dilarang, tetapi Anda kehilangan pelajaran dari percobaan itu."
+        }
+      }
+    }
   },
   {
-    id: 15,
-    slug: 'craiyon',
-    title: 'Craiyon: Free AI Image Generator',
-    subtitle: 'Generator gambar AI gratis dari teks, pencipta logo, seni anime, desain rumah, dan poster dengan teknologi VQGAN+CLIP',
-    icon: 'Pencil',
-    badge: 'Generative AI',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Platform Generasi Seni & Ilustrasi AI Gratis Tanpa Batas Tanpa Registrasi Rumit',
-        description: 'Craiyon (dahulu dikenal sebagai DALL-E Mini) yang diciptakan oleh Boris Dayma adalah salah satu alat generator gambar berbasis AI paling populer di dunia. Craiyon memungkinkan siapa saja untuk mengubah imajinasi teks menjadi 9 variasi gambar visual unik sekaligus secara instan dalam hitungan detik.',
-        developer: 'Craiyon LLC (Boris Dayma & Team)',
-        releaseYear: '2022',
-        keyAdvantages: [
+    "id": 14,
+    "slug": "openart",
+    "title": "Pengenalan OpenArt",
+    "subtitle": "Platform Generatif AI Art & Creative Studio Simulator",
+    "icon": "Sparkles",
+    "badge": "AI Art & Multi-Model Studio",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Platform kreatif multi-model untuk membuat gambar, karakter konsisten, dan video dari satu tempat",
+        "description": "OpenArt adalah platform AI kreatif yang mengumpulkan banyak model gambar dan video dalam satu antarmuka berbasis kredit. Selain membuat gambar dari teks, OpenArt menyediakan penyuntingan area gambar (inpainting), penyimpanan karakter agar wajah tetap konsisten, dan alat produksi video. Di modul ini Anda berlatih dengan simulator yang meniru alur kerja umum: memilih model, menulis prompt, memakai penyempurna prompt, lalu merangkai aset kreatif. Daftar model dan harga kredit berubah dari waktu ke waktu, jadi periksa halaman resmi OpenArt untuk angka terbaru.",
+        "developer": "OpenArt",
+        "releaseYear": "2022",
+        "keyAdvantages": [
           {
-            title: 'Generasi 9 Variasi Gambar Sekaligus',
-            description: 'Dalam setiap eksekusi prompt, Craiyon secara otomatis merender 9 pilihan variasi gambar sekaligus untuk memberikan alternatif visual melimpah.',
-            icon: 'LayoutGrid',
+            "title": "Banyak model dalam satu antarmuka",
+            "description": "Anda bisa beralih antar model gambar dan video tanpa pindah layanan, lalu membandingkan hasilnya.",
+            "icon": "Layers"
           },
           {
-            title: 'Image Suite & Mode Spesialis',
-            description: 'Menyediakan modul khusus untuk Logo, Anime, Tattoo, Home Design, Poster, dan Background Remover untuk kemudahan kreasi.',
-            icon: 'Palette',
+            "title": "Karakter konsisten",
+            "description": "Karakter disimpan dari prompt atau gambar referensi agar wajah dan ciri visualnya tetap sama di banyak karya.",
+            "icon": "Scissors"
           },
           {
-            title: 'Fitur Excluded Words (Negative Prompt)',
-            description: 'Memungkinkan pengguna membuang elemen yang tidak diinginkan seperti teks berantakan, distorsi, atau kualitas buram.',
-            icon: 'Shield',
+            "title": "Inpainting dan penyuntingan area",
+            "description": "Tandai bagian gambar yang ingin diubah, misalnya latar atau satu objek, tanpa merender ulang seluruh gambar.",
+            "icon": "Wand2"
           },
           {
-            title: 'Referensi Gambar & Pilihan Gaya Filter',
-            description: 'Mendukung pengunggahan gambar acuan dan penyaringan gaya visual bawaan (Auto, Art, Drawing, Photo).',
-            icon: 'Sparkles',
-          },
+            "title": "Penyempurna prompt",
+            "description": "Auto Polish menambahkan detail pencahayaan, lensa, dan tekstur pada prompt singkat. Hasilnya tetap perlu Anda tinjau.",
+            "icon": "Sparkles"
+          }
         ],
-        bestFor: [
-          'Membuat ide konsep visual cepat untuk presentasi dan materi belajar Maxy Academy.',
-          'Penciptaan sketsa logo usaha, ide tato, desain interior rumah, dan poster acara.',
-          'Generasi gambar anime, ilustrasi buku, dan latar belakang estetis secara gratis.',
-          'Eksperimen awal AI Art generator bagi mahasiswa dan pemula.',
+        "bestFor": [
+          "Desainer dan pembuat konten yang butuh aset visual konsisten",
+          "Tim pemasaran yang membuat banner, maskot, dan video pendek",
+          "Pengajar yang membuat ilustrasi materi pelajaran"
         ],
-        uniqueCapabilities: [
-          'Rendering 9-grid sekaligus secara paralel dalam satu instruksi prompt.',
-          'Preset Image Suite terintegrasi (Logo, Anime, Tattoo, Home Design, Poster, Background Remover).',
-          'Penghapusan kata terlarang (Excluded Words) untuk meningkatkan kebersihan gambar.',
-          'Dukungan kanvas interaktif di Craiyon Studio dan pencarian prompt di galeri komunitas.',
-        ],
+        "uniqueCapabilities": [
+          "Simulator dengan tampilan Desktop dan Mobile",
+          "Penjelasan tiap tombol: model, kredit, Auto Polish, Director Suite",
+          "Latihan memakai negative prompt dan panduan pose",
+          "Latihan merancang karakter dan Brand Kit"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Craiyon Free AI Image Generator',
-        badgeText: 'Free AI Art Studio',
-        themeColor: '#f97316',
-        initialPrompt: 'make an image about CTO Maxy Academy coding in the cafe with snow background',
-        simulatedResponse: 'Berhasil memproses instruksi prompt di Craiyon! Mesin VQGAN+CLIP telah merender 9 variasi gambar unik yang menggambarkan CTO Maxy Academy sedang melakukan coding di kafe dengan pemandangan salju di luar jendela.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "OpenArt Studio",
+        "badgeText": "AI Art & Multi-Model Engine",
+        "themeColor": "from-purple-600 via-pink-600 to-indigo-600",
+        "initialPrompt": "Maskot burung hantu kartun memakai toga, garis tegas, warna datar, latar putih polos",
+        "simulatedResponse": "Gambar selesai dirender. Maskot tampil dengan garis tegas dan warna datar sesuai prompt, dan kredit berkurang sesuai model yang dipilih.",
+        "hotspots": [
           {
-            id: 'craiyon-image-suite',
-            x: 15,
-            y: 20,
-            title: 'Image Suite Menu',
-            description: 'Rangkaian alat spesialisasi seperti Logo, Anime, Tattoo, Home Design, Poster, dan Background Remover.',
-            iconName: 'ImageIcon',
-            tag: 'Suite Navigation',
+            "id": "openart-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Saldo kredit",
+            "description": "Menampilkan sisa kredit. Setiap pembuatan gambar, video, atau audio memakai sejumlah kredit.",
+            "tag": "Kredit"
           },
           {
-            id: 'craiyon-prompt-box',
-            x: 50,
-            y: 30,
-            title: 'Central Prompt Input',
-            description: 'Kotak instruksi teks dengan fitur unggah gambar referensi dan tombol kontrol cepat.',
-            iconName: 'Pencil',
-            tag: 'Prompt Bar',
+            "id": "openart-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Pemilih model",
+            "description": "Beralih antar model untuk gambar, video, dan audio sesuai jenis karya yang dibuat.",
+            "tag": "Pilihan Model"
           },
           {
-            id: 'craiyon-excluded-words',
-            x: 65,
-            y: 42,
-            title: 'Excluded Words (Negative Prompt)',
-            description: 'Mendaftarkan kata terlarang yang harus dibuang dari hasil render gambar.',
-            iconName: 'X',
-            tag: 'Filter Control',
+            "id": "openart-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Auto Polish",
+            "description": "Sakelar yang memperkaya prompt singkat dengan detail pencahayaan, lensa, dan tekstur.",
+            "tag": "Penyempurna Prompt"
           },
           {
-            id: 'craiyon-generate-btn',
-            x: 75,
-            y: 42,
-            title: 'Orange Generate Button',
-            description: 'Tombol eksekusi utama untuk memulai pemrosesan rendering 9 variasi gambar AI.',
-            iconName: 'ArrowUp',
-            tag: 'Execute Engine',
+            "id": "openart-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Director Suite",
+            "description": "Merangkai adegan storyboard, karakter, lokasi, dan dialog menjadi satu video.",
+            "tag": "Produksi Video"
           },
+          {
+            "id": "openart-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Karakter, dunia, dan Brand Kit",
+            "description": "Simpan karakter konsisten, lokasi, serta logo dan palet warna merek untuk dipakai berulang.",
+            "tag": "Aset Kreatif"
+          },
+          {
+            "id": "openart-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Motion sync dan lip-sync",
+            "description": "Menyalin gerakan dari video acuan dan menyelaraskan bibir karakter dengan audio.",
+            "tag": "Alat Lanjutan"
+          }
         ],
-        specialControls: {
-          type: 'openart-studio',
-          title: 'Craiyon Interactive Simulator',
-          description: 'Cobalah beralih antara tampilan Desktop dan Mobile, serta klik semua tombol dan menu untuk mempelajari fungsinya secara rinci!',
-        },
+        "specialControls": {
+          "type": "openart-studio",
+          "title": "Simulator Studio OpenArt",
+          "description": "Klik tombol model, menu tambah, Auto Polish, dan mode Desktop atau Mobile untuk melihat penjelasan tiap bagian."
+        }
       },
-      promptingGuide: {
-        llmName: 'Craiyon AI Generator',
-        summary: 'Panduan menyusun instruksi prompt yang tajam untuk Craiyon AI, menggunakan teknik Excluded Words, memilih mode Image Suite yang tepat, dan menghasilkan gambar berkualitas tinggi untuk Maxy Academy.',
-        bestPractices: [
-          'Gunakan frasa deskriptif yang jelas mengenai subjek, latar tempat, pencahayaan, dan gaya fotografi/seni.',
-          'Manfaatkan opsi Excluded Words untuk memasukkan filter terlarang seperti "blurry, text, watermark, bad anatomy, distorted".',
-          'Pilih preset gaya (Art, Photo, Drawing) atau gunakan Image Suite spesifik (Logo, Anime, Poster) untuk memandu AI.',
+      "promptingGuide": {
+        "llmName": "OpenArt",
+        "summary": "Prompt di OpenArt bekerja paling baik bila menyebut subjek, gaya, cahaya, dan hal yang dihindari. Gabungkan dengan penyimpanan karakter, panduan pose, dan inpainting untuk hasil konsisten.",
+        "bestPractices": [
+          "Sebutkan subjek, gaya (anime, fotorealistik, ilustrasi datar), cahaya, dan warna secara spesifik.",
+          "Aktifkan Auto Polish untuk prompt singkat, lalu baca hasil prompt barunya sebelum merender.",
+          "Isi negative prompt dengan cacat berulang seperti blurry, bad anatomy, dan distorted text.",
+          "Simpan karakter atau gunakan gambar referensi bila tokoh yang sama muncul di banyak karya."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Prompting Foto CTO Maxy Academy di Kafe Bersalju',
-            featureName: 'Photo Preset & Excluded Words',
-            badge: 'Photorealism',
-            promptExample: 'make an image about CTO Maxy Academy coding in the cafe with snow background, modern laptop, warm coffee cup, cozy ambient lighting, cinematic photography',
-            explanation: 'Menggabungkan subjek tokoh utama (CTO Maxy Academy), aktivitas (coding), tempat (cafe with snow background), dan atribut suasana (warm coffee, cozy lighting).',
-            proTip: 'Tambahkan "blurry, distorted face, lowres" pada Excluded Words untuk hasil foto wajah yang jernih.',
+            "title": "Karakter maskot untuk materi kursus",
+            "featureName": "Prompt dengan negative prompt",
+            "badge": "Konsep Karakter",
+            "promptExample": "Maskot burung hantu kartun memakai toga dan kacamata bulat, ekspresi ramah, garis tegas, warna datar biru dan kuning, latar putih polos, tampak depan.\n\nNegative prompt: blurry, bad anatomy, extra limbs, text",
+            "explanation": "Atribut, gaya, dan latar yang jelas membuat karakter mudah diulang. Negative prompt menekan cacat anatomi.",
+            "proTip": "Simpan hasil terbaik sebagai karakter agar tampilannya konsisten di poster berikutnya."
           },
           {
-            title: 'Membuat Logo Minimalis untuk Maxy Academy AI Lab',
-            featureName: 'Logo Suite Engine',
-            badge: 'Branding Art',
-            promptExample: 'minimalist vector logo for Maxy Academy AI Lab, geometric brain and graduation cap hybrid, clean white background, vibrant gradient colors',
-            explanation: 'Menggunakan kata kunci "minimalist vector logo" dan "clean white background" untuk memudahkan pemisahan elemen logo.',
-            proTip: 'Gunakan mode "Logo" di Image Suite agar AI memfokuskan simetri dan garis tegas.',
+            "title": "Mengunci pose dari foto acuan",
+            "featureName": "ControlNet dan OpenPose",
+            "badge": "Pose Terkunci",
+            "promptExample": "[Unggah foto pose seorang pembicara berdiri sambil menunjuk layar]\n[Pilih: OpenPose]\n\nMentor perempuan berkemeja biru presentasi di ruang kelas modern, tangan kanan menunjuk papan tulis digital.",
+            "explanation": "OpenPose membaca kerangka tubuh dari foto sehingga gestur ikut terkunci, sementara prompt menentukan tokoh dan latar.",
+            "proTip": "Cocok untuk seri ilustrasi bertahap yang butuh pose serupa di setiap panel."
           },
           {
-            title: 'Mengatur Desain Ruang Belajar AI di Maxy Academy',
-            featureName: 'Home Design Suite',
-            badge: 'Interior Art',
-            promptExample: 'modern futuristic AI study lab interior for Maxy Academy, wooden ergonomic desks, ambient RGB strip lighting, large glass windows with city view',
-            explanation: 'Mengatur pencahayaan interior dan susunan perabot ruangan untuk hasil sketsa desain yang menginspirasi.',
-            proTip: 'Cocok digunakan untuk merencanakan ruang kelas fisik atau studio rekaman materi di Maxy Academy.',
-          },
-        ],
+            "title": "Mengganti latar foto produk",
+            "featureName": "Inpainting",
+            "badge": "Edit Area",
+            "promptExample": "[Tandai latar belakang foto tas kulit]\n\nGanti latar menjadi studio putih bersih dengan bayangan lembut di bawah produk, cahaya merata, tanpa objek lain.",
+            "explanation": "Hanya area yang ditandai berubah, jadi bentuk dan warna produk tetap sama.",
+            "proTip": "Tandai area sedikit melebihi tepi objek agar sambungan tidak terlihat kasar."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q15-1',
-          question: 'Berapa jumlah variasi gambar yang dihasilkan oleh Craiyon AI secara otomatis dalam sekali eksekusi prompt?',
-          options: [
-            '1 gambar saja',
-            '3 gambar',
-            '9 variasi gambar sekaligus dalam format grid',
-            '100 gambar sekaligus',
+          "id": "q14-1",
+          "question": "Apa fungsi prompt enhancer atau Auto Polish di OpenArt?",
+          "options": [
+            "Merapikan galeri dengan menghapus gambar duplikat",
+            "Mengganti model AI sesuai isi prompt secara otomatis",
+            "Memperkaya prompt singkat dengan detail seperti pencahayaan dan tekstur",
+            "Menerjemahkan prompt dari bahasa Indonesia ke bahasa Inggris saja"
           ],
-          correctAnswer: 2,
-          explanation: 'Craiyon secara unik merender 9 variasi pilihan gambar sekaligus dalam satu siklus pembuatan prompt untuk memberikan opsi visual melimpah.',
+          "correctAnswer": 2,
+          "explanation": "Prompt enhancer menambah detail pada prompt Anda. Fitur lain tidak berkaitan dengan pengayaan prompt."
         },
         {
-          id: 'q15-2',
-          question: 'Apakah fungsi dari fitur "Excluded Words" pada kotak masukan prompt Craiyon?',
-          options: [
-            'Menghapus seluruh file dari komputer pengguna.',
-            'Memasukkan kata-kata terlarang (Negative Prompt) agar elemen seperti buram, teks berantakan, atau distorsi dibuang dari hasil gambar.',
-            'Menerjemahkan teks dari bahasa Indonesia ke bahasa Inggris.',
-            'Mengunci tombol keyboard.',
+          "id": "q14-2",
+          "question": "Anda ingin pose tokoh sama dengan foto acuan. Teknik yang dipakai?",
+          "options": [
+            "ControlNet dengan OpenPose",
+            "Menaikkan resolusi gambar acuan dengan Upscaler",
+            "Menambah kata pose di negative prompt",
+            "Memakai preset gaya yang sama dengan foto acuan"
           ],
-          correctAnswer: 1,
-          explanation: 'Fitur Excluded Words berfungsi sebagai Negative Prompt untuk mencegah munculnya cacat visual atau objek yang tidak diinginkan.',
+          "correctAnswer": 0,
+          "explanation": "OpenPose membaca kerangka tubuh dari gambar acuan dan mengunci gestur. Pilihan lain tidak mengunci pose."
         },
         {
-          id: 'q15-3',
-          question: 'Fitur apakah di Craiyon yang khusus digunakan untuk menghasilkan konsep logo bisnis, simbol, dan identitas merek secara bersih?',
-          options: [
-            'Image Suite - Logo',
-            'Background Remover',
-            'Tattoo Suite',
-            'Sign Out Button',
+          "id": "q14-3",
+          "question": "Hasil render bagus kecuali satu bagian kecil rusak. Tindakan paling efisien?",
+          "options": [
+            "Render ulang seluruh gambar sampai bagian itu kebetulan benar",
+            "Menghapus prompt lalu menulis ulang dari awal",
+            "Menaikkan resolusi dengan Upscaler agar bagian kecil terlihat jelas",
+            "Inpainting pada area yang rusak"
           ],
-          correctAnswer: 0,
-          explanation: 'Menu "Image Suite - Logo" dirancang khusus dengan algoritma yang memfokuskan komposisi bersih dan garis tegas simbol merek.',
+          "correctAnswer": 3,
+          "explanation": "Inpainting hanya memperbaiki bagian yang dipilih sehingga hasil lain tetap utuh."
         },
         {
-          id: 'q15-4',
-          question: 'Bagaimana cara mengubah gaya tampilan antarmuka simulator Craiyon di modul Maxy Academy untuk melihat tata letak desktop dan mobile?',
-          options: [
-            'Menggunakan tombol sakelar "Desktop" / "Mobile" di bagian atas simulator.',
-            'Memejamkan mata.',
-            'Menghapus browser.',
-            'Membeli HP baru.',
+          "id": "q14-4",
+          "question": "Mana fungsi negative prompt yang benar?",
+          "options": [
+            "Menambahkan teks judul ke dalam gambar",
+            "Menyingkirkan elemen tidak diinginkan seperti blurry atau bad anatomy",
+            "Menentukan gaya utama gambar yang akan dibuat",
+            "Memilih model AI"
           ],
-          correctAnswer: 0,
-          explanation: 'Simulator Craiyon di Maxy Academy dilengkapi tombol sakelar mode "Desktop" dan "Mobile" di baris navigasi atas untuk memfasilitasi pembelajaran dua tampilan.',
+          "correctAnswer": 1,
+          "explanation": "Negative prompt mengarahkan model menjauhi cacat atau elemen tertentu."
         },
+        {
+          "id": "q14-5",
+          "question": "Rasio mana yang paling pas untuk poster Story atau Reels?",
+          "options": [
+            "16:9",
+            "1:1",
+            "9:16",
+            "3:2 lanskap"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Story dan Reels vertikal penuh layar, sehingga 9:16 paling sesuai."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Karakter konsisten",
+          "question": "Anda membuat seri poster dengan maskot yang sama, dan wajahnya harus tetap serupa di tiap poster. Fitur OpenArt mana yang paling sesuai?",
+          "options": [
+            "Auto Polish, untuk memperkaya prompt singkat setiap kali merender gambar baru",
+            "Menyimpan karakter dari prompt atau gambar referensi untuk dipakai ulang",
+            "Inpainting, untuk mengganti latar di setiap poster secara terpisah",
+            "Beralih ke model lain pada tiap poster agar tampilannya bervariasi"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Karakter yang disimpan dipakai ulang sehingga wajah dan ciri visualnya tetap sama. Auto Polish dan inpainting menangani hal lain, yaitu detail prompt dan penyuntingan area."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Auto Polish",
+          "question": "Anda mengetik prompt singkat lalu menyalakan sakelar Auto Polish. Apa yang terjadi dan apa yang sebaiknya Anda lakukan?",
+          "options": [
+            "Gerakan dari video acuan disalin ke karakter, lalu Anda langsung merender dan mengunduh hasilnya",
+            "Adegan storyboard dirangkai menjadi video, lalu Anda langsung mengunduh",
+            "Gambar disimpan sebagai karakter baru, sehingga prompt tidak perlu dibaca",
+            "Prompt diperkaya detail cahaya, lensa, dan tekstur, lalu hasilnya Anda baca dulu"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Auto Polish hanya menambah detail pada prompt Anda, dan hasilnya tetap perlu ditinjau. Menyalin gerakan adalah fungsi motion sync, sedangkan merangkai adegan adalah fungsi Director Suite."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Inpainting latar",
+          "question": "Foto tas kulit sudah bagus, tetapi latarnya berantakan, dan bentuk serta warna tas harus tetap sama. Langkah mana yang paling tepat?",
+          "options": [
+            "Tandai area latar dengan inpainting, lalu tulis latar baru yang diinginkan",
+            "Render ulang seluruh gambar dengan prompt yang menyebut latar baru dan bentuk tas",
+            "Nyalakan Auto Polish dan biarkan model memilih latar yang lebih rapi",
+            "Unggah foto sebagai acuan OpenPose agar bentuk tas ikut terkunci"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Inpainting hanya mengubah area yang ditandai, jadi produk tetap utuh. Render ulang seluruh gambar bisa mengubah bentuk dan warna tas, sedangkan OpenPose dipakai untuk mengunci pose tubuh."
+        }
+      }
+    }
   },
   {
-    id: 16,
-    slug: 'elevenlabs',
-    title: 'ElevenLabs: Text to Speech & AI Voice Generator',
-    subtitle: 'Sintesis Audio Vokal Alami, Pengaturan Intonasi, & Kloning Suara',
-    icon: 'Volume2',
-    badge: 'AI Audio & Speech',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Platform Generatif AI Audio Terdepan untuk Text-to-Speech, Dubbing, & Voice Cloning',
-        description: 'ElevenLabs adalah platform AI generasi audio berbasis deep learning yang mampu merender naskah teks menjadi suara vokal manusia yang sangat natural, ekspresif, dan kaya emosi dalam 29+ bahasa. Berbeda dengan mesin TTS konvensional yang kaku, ElevenLabs memanfaatkan jaringan saraf kontekstual untuk memahami nuansa emosi, tekanan kata, dan alur pernapasan secara otomatis.',
-        developer: 'ElevenLabs Inc.',
-        releaseYear: '2022 - Sekarang',
-        keyAdvantages: [
+    "id": 15,
+    "slug": "craiyon",
+    "title": "Craiyon: Free AI Image Generator",
+    "subtitle": "Generator gambar AI gratis dari teks, pencipta logo, seni anime, desain rumah, dan poster dengan teknologi VQGAN+CLIP",
+    "icon": "Pencil",
+    "badge": "Generative AI",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Generator gambar AI gratis yang membuat sembilan variasi dari satu prompt",
+        "description": "Craiyon, sebelumnya bernama DALL-E Mini, berawal dari proyek Boris Dayma. Pengguna menulis prompt, lalu Craiyon menghasilkan sembilan gambar sekaligus untuk dipilih. Layanan ini bisa dicoba gratis, sehingga cocok untuk eksplorasi ide awal. Kualitas wajah dan teks dalam gambar biasanya masih di bawah layanan berbayar, jadi hasilnya lebih tepat dipakai sebagai draf. Fitur dan batas pemakaian dapat berubah, periksa situs resmi untuk ketentuan terbaru.",
+        "developer": "Craiyon (Boris Dayma)",
+        "releaseYear": "2021",
+        "keyAdvantages": [
           {
-            title: 'Emosi & Intonasi Alami',
-            description: 'Model neural canggih yang memahami konteks kalimat untuk mengatur tinggi-rendah nada suara dan dinamika emosi secara otomatis.',
-            icon: 'Volume2',
+            "title": "Sembilan variasi per prompt",
+            "description": "Satu render menghasilkan sembilan gambar sehingga Anda bisa membandingkan tafsir model atas prompt yang sama.",
+            "icon": "LayoutGrid"
           },
           {
-            title: 'Dukungan Multibahasa v2',
-            description: 'Mendukung 29+ bahasa dunia termasuk Bahasa Indonesia dengan aksen lokal yang fasih dan artikulasi jernih.',
-            icon: 'Globe',
+            "title": "Image Suite",
+            "description": "Mode khusus seperti Logo, Anime, Tattoo, Home Design, Poster, dan Background Remover untuk kebutuhan yang lebih spesifik.",
+            "icon": "Palette"
           },
           {
-            title: 'Voice Design & Kloning',
-            description: 'Memungkinkan pembuatan karakter suara AI unik baru atau mengkloning vokal manusia asli dengan sampel rekaman singkat.',
-            icon: 'Mic',
+            "title": "Excluded Words",
+            "description": "Kolom untuk elemen yang ingin dihindari, misalnya text, blurry, atau distorted face.",
+            "icon": "Shield"
           },
           {
-            title: 'Fine-Tuning Parameter',
-            description: 'Kendali penuh atas Stability (stabilitas), Clarity (kejelasan), Style Exaggeration, dan Speaker Boost untuk hasil vokal sempurna.',
-            icon: 'Sliders',
-          },
+            "title": "Gambar referensi dan pilihan gaya",
+            "description": "Unggah gambar acuan dan pilih gaya seperti Art, Drawing, atau Photo untuk mengarahkan tampilan.",
+            "icon": "Sparkles"
+          }
         ],
-        bestFor: [
-          'Voiceover video edukasi dan materi kursus interaktif Maxy Academy',
-          'Narasi audiobook, podcast, dan konten cerita audio digital',
-          'Dubbing otomatis video ke berbagai bahasa internasional',
-          'Pembuatan agen audio interaktif dan efek suara (SFX) berkualitas studio',
+        "bestFor": [
+          "Pemula yang ingin mencoba generator gambar tanpa biaya",
+          "Pelajar dan pengajar yang butuh ilustrasi draf untuk slide",
+          "Pemilik usaha kecil yang mencari ide awal logo atau poster"
         ],
-        uniqueCapabilities: [
-          'Model Eleven Multilingual v2 dengan pemahaman ekspresi Bahasa Indonesia yang mendalam',
-          'Sistem kendali jeda napas dan tempo baca berbasis tanda baca (punctuation pacing)',
-          'Fitur Voice Isolator untuk membersihkan bising latar belakang pada sampel rekaman',
-        ],
+        "uniqueCapabilities": [
+          "Sembilan variasi dalam satu render",
+          "Mode Image Suite untuk logo, anime, tato, desain rumah, dan poster",
+          "Excluded Words untuk menyingkirkan elemen tidak diinginkan",
+          "Penghapus latar belakang untuk gambar yang sudah ada"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'ElevenLabs Studio',
-        badgeText: 'AI Audio Generator',
-        themeColor: 'from-purple-600 to-indigo-600',
-        initialPrompt: 'Selamat datang di Maxy Academy. Di modul ini, kita akan mempelajari teknik membuat suara AI yang alami dan ekspresif...',
-        simulatedResponse: 'Suara AI berhasil dirender dalam durasi 18 detik berformat MP3 192kbps.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Craiyon Free AI Image Generator",
+        "badgeText": "Free AI Art Studio",
+        "themeColor": "#f97316",
+        "initialPrompt": "Seorang programmer bekerja dengan laptop di kafe, hujan salju di luar jendela, cahaya hangat, gaya foto",
+        "simulatedResponse": "Craiyon selesai memproses prompt. Sembilan variasi gambar muncul dalam grid: programmer di kafe dengan salju di luar jendela. Pilih yang paling dekat lalu perbaiki prompt.",
+        "hotspots": [
           {
-            id: 'sidebar-navigation',
-            x: 10,
-            y: 30,
-            title: 'Sidebar Navigation & Workspace',
-            description: 'Akses cepat ke alat utama (Home, Voices, Studio, Flows, Templates, Assets) dan section Pinned Tools.',
-            iconName: 'Layout',
-            tag: 'Sidebar',
+            "id": "craiyon-image-suite",
+            "x": 15,
+            "y": 20,
+            "title": "Menu Image Suite",
+            "description": "Alat khusus seperti Logo, Anime, Tattoo, Home Design, Poster, dan Background Remover.",
+            "iconName": "ImageIcon",
+            "tag": "Navigasi Suite"
           },
           {
-            id: 'tool-tabs',
-            x: 50,
-            y: 15,
-            title: 'Tool Navigation Tabs',
-            description: 'Bilah tab alat untuk beralih antara Speech (TTS), Image, Video, Sound Effects, Music, dan Voice Isolator.',
-            iconName: 'Volume2',
-            tag: 'Header Tabs',
+            "id": "craiyon-prompt-box",
+            "x": 50,
+            "y": 30,
+            "title": "Kotak prompt",
+            "description": "Tempat menulis deskripsi gambar dan mengunggah gambar referensi.",
+            "iconName": "Pencil",
+            "tag": "Input Prompt"
           },
           {
-            id: 'script-input',
-            x: 50,
-            y: 40,
-            title: 'Kolom Input Skrip & Quick Prompts',
-            description: 'Area penulisan naskah teks dilengkapi tombol pemicu cepat (Narrate a story, Tell a joke, Record an ad, Guide a meditation).',
-            iconName: 'FileText',
-            tag: 'Input Area',
+            "id": "craiyon-excluded-words",
+            "x": 65,
+            "y": 42,
+            "title": "Excluded Words",
+            "description": "Daftar kata atau elemen yang ingin dibuang dari hasil, misalnya text atau blurry.",
+            "iconName": "X",
+            "tag": "Filter"
           },
           {
-            id: 'voice-controls',
-            x: 50,
-            y: 70,
-            title: 'Selector Voice, Model, & Fine-Tuning',
-            description: 'Pengaturan karakter suara (misal: Aria - Maxy Educator), model (Eleven Multilingual v2), serta parameter Stability/Clarity.',
-            iconName: 'Sliders',
-            tag: 'Engine Settings',
-          },
-          {
-            id: 'audio-player',
-            x: 50,
-            y: 88,
-            title: 'Player Audio & Tombol Ekspor',
-            description: 'Pemutar gelombang suara (waveform) dengan kontrol play/pause, rewind/forward, serta tombol Share & Download (MP3/WAV).',
-            iconName: 'Play',
-            tag: 'Output Player',
-          },
+            "id": "craiyon-generate-btn",
+            "x": 75,
+            "y": 42,
+            "title": "Tombol Generate",
+            "description": "Menjalankan render dan menampilkan sembilan variasi gambar.",
+            "iconName": "ArrowUp",
+            "tag": "Eksekusi"
+          }
         ],
-        specialControls: {
-          type: 'elevenlabs-studio',
-          title: 'ElevenLabs Home Dashboard Simulator',
-          description: 'Uji coba antarmuka ElevenLabs Desktop & Mobile secara interaktif untuk memahami fungsi setiap tombol dan menu!',
-        },
+        "specialControls": {
+          "type": "openart-studio",
+          "title": "Simulator Craiyon",
+          "description": "Alihkan tampilan Desktop dan Mobile, lalu klik tombol dan menu untuk melihat fungsinya."
+        }
       },
-      promptingGuide: {
-        llmName: 'ElevenLabs Speech Studio',
-        summary: 'Berbeda dari AI Generatif Visual, prompting pada ElevenLabs berfokus pada teknik penyusunan naskah teks (TTS Scriptwriting). Pemilihan kata, tanda baca, serta pengaturan jeda menentukan emosi, ritme, dan kejernihan suara AI yang dihasilkan.',
-        bestPractices: [
-          'Manfaatkan Tanda Baca untuk Pacing: Gunakan koma (,), titik tiga (...), dan em-dash (—) untuk mengatur alur pernapasan serta jeda emosional.',
-          'Atur Aksentuasi & Vokal Stress: Gunakan huruf kapital penuh pada KATA TERTENTU untuk menginstruksikan AI memberikan penekanan vokal lebih kuat.',
-          'Gunakan Ejaan Fonetis untuk Istilah Asing: Tulis "Maksi Akademi" atau "E-leven-Labs" agar AI mengucapkan kata asing dan nama merek dengan sempurna dalam Bahasa Indonesia.',
+      "promptingGuide": {
+        "llmName": "Craiyon",
+        "summary": "Craiyon memberi sembilan variasi per prompt, jadi strategi terbaik adalah menulis prompt konkret, memilih variasi terdekat, lalu memperbaikinya sedikit demi sedikit.",
+        "bestPractices": [
+          "Sebutkan subjek, latar, pencahayaan, dan gaya (Photo, Art, atau Drawing).",
+          "Isi Excluded Words dengan cacat yang sering muncul, seperti text, blurry, dan distorted face.",
+          "Pilih mode Image Suite yang sesuai tujuan sebelum menulis prompt.",
+          "Ubah satu atau dua detail per percobaan agar dampak perubahan terlihat."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Punctuation Pacing (Jeda Napas & Emosi)',
-            featureName: 'Text to Speech Engine',
-            badge: 'Script Pacing',
-            promptExample: 'Selamat datang di MAXY ACADEMY... Mari kita pelajari teknik voice synthesis — langkah demi langkah, untuk hasil vokal yang sempurna!',
-            explanation: 'Titik tiga (...) memberikan jeda reflektif panjang, sedangkan em-dash (—) memberikan jeda aksentuasi mendadak sebelum frasa kunci.',
-            proTip: 'Gunakan tanda seru (!) untuk meningkatkan pitch dan antusiasme suara vokal.',
+            "title": "Foto suasana kafe",
+            "featureName": "Gaya Photo dan Excluded Words",
+            "badge": "Fotorealistik",
+            "promptExample": "Seorang programmer bekerja dengan laptop di kafe, cangkir kopi hangat, hujan salju di luar jendela besar, cahaya lampu kuning lembut, gaya foto.\n\nExcluded Words: text, blurry, distorted face",
+            "explanation": "Aktivitas, tempat, dan suasana disebut terpisah sehingga model punya petunjuk yang jelas.",
+            "proTip": "Wajah sering kurang tajam di Craiyon, jadi minta pose dari kejauhan atau dari samping bila wajah tidak penting."
           },
           {
-            title: 'Phonetic Spelling (Mencegah Salah Pengucapan)',
-            featureName: 'Multilingual Dictionary',
-            badge: 'Pronunciation Fix',
-            promptExample: 'Selamat datang di Maksi Akademi. Di modul ini, kita belajar E-leven-Labs untuk menghasilkan A.I. voice berkualitas tinggi.',
-            explanation: 'Menuliskan "Maksi Akademi", "E-leven-Labs", dan "A.I." menjamin AI melafalkan nama merek dan akronim dengan akurat.',
-            proTip: 'Untuk angka tahun seperti 2026, eja menjadi "dua ribu dua puluh enam" agar AI tidak membaca secara kaku.',
+            "title": "Konsep logo usaha kecil",
+            "featureName": "Image Suite - Logo",
+            "badge": "Branding",
+            "promptExample": "Logo vektor minimalis untuk kedai kopi, cangkir dan biji kopi dalam bentuk geometris, warna cokelat dan krem, latar putih polos.\n\nExcluded Words: text, shadow, photo",
+            "explanation": "Bentuk sederhana dan latar putih membuat logo mudah dipisahkan dan dikembangkan di aplikasi desain.",
+            "proTip": "Gunakan hasil sebagai inspirasi bentuk, lalu gambar ulang logo final agar rapi dan jelas hak penggunaannya."
           },
           {
-            title: 'Voice Matching & Fine-Tuning Settings',
-            featureName: 'Voice Settings (Stability & Clarity)',
-            badge: 'Voice Tuning',
-            promptExample: 'Skenario Edukasi: Voice "Aria - Maxy Educator", Stability 50%, Clarity 75%. Skenario Meditasi: Voice "Serena", Stability 20%, Tempo Lambat.',
-            explanation: 'Memilih karakter suara dan menyelaraskan nilai Stability serta Clarity menentukan kecocokan suara dengan jenis konten Anda.',
-            proTip: 'Nilai Stability rendah (20-30%) memberikan variasi intonasi emosional lebih tinggi untuk konten narasi cerita.',
-          },
-          {
-            title: 'Rekam Iklan Berenergi Tinggi (Commercial Voiceover)',
-            featureName: 'Style Exaggeration',
-            badge: 'Advertising',
-            promptExample: 'Dapatkan diskon 50% untuk SELURUH kelas AI di Maxy Academy! Daftar SEKARANG juga sebelum kuota habis!',
-            explanation: 'Kombinasi huruf kapital pada KATA TERTENTU dan tanda seru (!) menghasilkan vokal promosi berenergi tinggi.',
-            proTip: 'Naikkan slider Style Exaggeration hingga 30% untuk memberikan gaya baca yang lebih dramatis.',
-          },
-        ],
+            "title": "Ide desain ruang belajar",
+            "featureName": "Image Suite - Home Design",
+            "badge": "Desain Interior",
+            "promptExample": "Ruang belajar kecil bergaya minimalis, meja kayu menghadap jendela, rak buku putih, tanaman, cahaya pagi, tampak dari sudut ruangan.",
+            "explanation": "Elemen furnitur, material, dan cahaya membuat hasil lebih terarah untuk inspirasi tata ruang.",
+            "proTip": "Hasilnya inspirasi, bukan gambar teknis berskala, jadi ukur ruangan asli sebelum membeli furnitur."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q16-1',
-          question: 'Bagaimana fungsi tanda titik tiga (...) dalam naskah skrip Text-to-Speech pada ElevenLabs?',
-          options: [
-            'Menghapus seluruh kalimat dari rekaman.',
-            'Menghasilkan jeda reflektif panjang (0.8 - 1.2 detik) untuk membangun nuansa santai, berbisik, atau dramatis.',
-            'Membuat suara AI berteriak keras.',
-            'Menerjemahkan kalimat ke bahasa Mandarin.',
+          "id": "q15-1",
+          "question": "Berapa gambar yang dihasilkan Craiyon dalam satu kali render?",
+          "options": [
+            "Satu gambar",
+            "Empat gambar",
+            "Sembilan variasi",
+            "Enam belas gambar"
           ],
-          correctAnswer: 1,
-          explanation: 'Tanda titik tiga (...) direspon oleh AI neural ElevenLabs sebagai instruksi jeda reflektif panjang yang memberikan alur pernapasan santai dan emosional.',
+          "correctAnswer": 2,
+          "explanation": "Craiyon menghasilkan sembilan gambar per prompt untuk dipilih."
         },
         {
-          id: 'q16-2',
-          question: 'Teknik apakah yang paling efektif untuk mencegah AI salah mengucapkan kata asing atau nama merek seperti "Maxy Academy" atau "ElevenLabs"?',
-          options: [
-            'Menulis kalimat dengan huruf kecil semua.',
-            'Menggunakan ejaan fonetis (Phonetic Spelling) seperti "Maksi Akademi" atau "E-leven-Labs".',
-            'Menghapus nama merek dari skrip.',
-            'Menekan tombol Generate 100 kali.',
+          "id": "q15-2",
+          "question": "Apa fungsi Excluded Words di Craiyon?",
+          "options": [
+            "Menyingkirkan elemen tertentu dari hasil, seperti text atau blurry",
+            "Menentukan kata yang wajib muncul di gambar",
+            "Membatasi hasil hanya pada gaya tertentu",
+            "Memilih bahasa yang dipakai untuk prompt"
           ],
-          correctAnswer: 1,
-          explanation: 'Ejaan fonetis (Phonetic Spelling) memandu jaringan saraf AI membunyikan artikulasi kata asing secara akurat sesuai tata bunyi Bahasa Indonesia.',
+          "correctAnswer": 0,
+          "explanation": "Excluded Words bekerja seperti negative prompt. Fitur lain tidak berkaitan."
         },
         {
-          id: 'q16-3',
-          question: 'Apakah dampak dari menurunkan parameter "Stability" (misalnya dari 80% menjadi 20%) pada pengaturan vokal ElevenLabs?',
-          options: [
-            'Suara AI menjadi lebih robotik dan konstan.',
-            'Suara AI menjadi lebih bervariasi, dinamis, dan kaya emosi, namun dapat sedikit kurang konsisten antar generasi.',
-            'Ukuran file audio menjadi 10 GB.',
-            'Semua teks otomatis terhapus.',
+          "id": "q15-3",
+          "question": "Anda perlu membuang latar dari foto produk yang sudah ada. Alat yang tepat?",
+          "options": [
+            "Mode Tattoo",
+            "Excluded Words",
+            "Mode Anime",
+            "Background Remover"
           ],
-          correctAnswer: 1,
-          explanation: 'Nilai Stability yang lebih rendah memberikan kebebasan bagi AI untuk mengeksplorasi variasi intonasi dan emosi yang lebih alami dan manusiawi.',
+          "correctAnswer": 3,
+          "explanation": "Background Remover khusus memisahkan objek dari latar."
         },
         {
-          id: 'q16-4',
-          question: 'Bagaimanakah cara terbaik untuk menuliskan singkatan seperti "AI" atau "PT" agar dibaca per huruf oleh suara ElevenLabs?',
-          options: [
-            'Menulis tanpa spasi.',
-            'Memberikan tanda titik di antara huruf seperti "A.I." atau "P.T.".',
-            'Menulisnya dengan bahasa Latin.',
-            'Menggunakan simbol bintang.',
+          "id": "q15-4",
+          "question": "Craiyon sebelumnya bernama apa?",
+          "options": [
+            "Stable Diffusion",
+            "DALL-E Mini",
+            "OpenArt Studio",
+            "Imagen Lite"
           ],
-          correctAnswer: 1,
-          explanation: 'Penulisan akronim dengan titik (seperti "A.I.") memberi petunjuk tegas pada AI untuk melafalkan huruf demi huruf secara terpisah.',
+          "correctAnswer": 1,
+          "explanation": "Craiyon adalah nama baru DALL-E Mini buatan Boris Dayma."
         },
+        {
+          "id": "q15-5",
+          "question": "Mana prompt yang paling jelas untuk logo kedai kopi?",
+          "options": [
+            "Logo kedai kopi yang bagus dan menarik",
+            "Kedai kopi indah dengan suasana hangat dan nyaman, banyak orang menikmati kopi sore hari",
+            "Logo vektor minimalis kedai kopi, cangkir dan biji kopi, cokelat, latar putih polos",
+            "Logo keren sekali untuk kedai kopi modern"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Prompt yang benar menyebut objek, gaya, warna, dan latar yang bisa diikuti model."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Sembilan variasi",
+          "question": "Anda menekan Generate satu kali di Craiyon dengan satu prompt. Apa yang Anda dapatkan?",
+          "options": [
+            "Satu gambar akhir yang sudah bebas cacat dan siap langsung dipakai",
+            "Sembilan gambar dengan sembilan gaya berbeda yang dipilih otomatis oleh sistem",
+            "Satu gambar utama ditambah delapan gambar referensi pendukung",
+            "Sembilan gambar yang merupakan tafsir berbeda dari prompt yang sama"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Satu render menghasilkan sembilan variasi dari prompt yang sama, sehingga Anda bisa membandingkan tafsir model. Gaya tidak dipilih otomatis, dan tidak ada jaminan satu pun bebas cacat."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Excluded Words",
+          "question": "Hasil render foto kafe Anda terus memunculkan tulisan acak di dalam gambar. Kontrol mana yang paling tepat untuk mengatasinya?",
+          "options": [
+            "Menu Image Suite, dengan memilih mode Poster lalu menulis ulang prompt",
+            "Kotak prompt, dengan mengunggah gambar referensi yang tanpa tulisan",
+            "Excluded Words, dengan mengisi elemen yang dihindari seperti text",
+            "Tombol Generate, dengan menekannya berulang sampai tulisan hilang"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Excluded Words dibuat untuk elemen yang ingin dihindari, misalnya text atau blurry. Menekan Generate berulang hanya mengulang masalah yang sama, dan mode Poster justru berfokus pada desain poster."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Memperbaiki bertahap",
+          "question": "Dari sembilan variasi, ada satu gambar yang komposisinya sudah sesuai tetapi terlalu gelap. Langkah berikutnya yang paling tepat?",
+          "options": [
+            "Tulis ulang seluruh prompt dari nol dengan susunan kalimat yang berbeda",
+            "Pertahankan prompt, ubah satu atau dua detail seperti pencahayaan, lalu render lagi",
+            "Pindah ke mode Image Suite lain setiap kali hasil belum sesuai harapan, lalu ulangi prompt yang sama",
+            "Tambahkan banyak detail baru sekaligus supaya model punya arahan lebih banyak"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Mengubah satu atau dua detail membuat dampaknya terlihat, sehingga Anda bisa menyempurnakan variasi terdekat. Menulis ulang dari nol atau menambah banyak detail sekaligus menghilangkan komposisi yang sudah cocok."
+        }
+      }
+    }
   },
   {
-    id: 17,
-    slug: 'suno',
-    title: 'Suno AI Music Generator',
-    subtitle: 'Gubah Musik & Songwriting Kualitas Studio dengan Prompting AI',
-    icon: 'Music',
-    badge: 'Audio AI & Music',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Platform Sintesis Musik AI Terkemuka untuk Mengubah Deskripsi Teks Menjadi Lagu Lengkap Bertaraf Profesional',
-        description: 'Suno AI memungkinkan siapa saja menghasilkan lagu berkualitas studio secara instant hanya dari petunjuk teks (text-to-music). Mengombinasikan susunan lirik, genre, instrumen, mood, hingga vokal alami, Suno menjadi alat revolusioner bagi kreator konten, musisi, dan profesional di Maxy Academy.',
-        developer: 'Suno Inc.',
-        releaseYear: '2023 - Sekarang (v4.5)',
-        keyAdvantages: [
+    "id": 16,
+    "slug": "elevenlabs",
+    "title": "ElevenLabs: Text to Speech & AI Voice Generator",
+    "subtitle": "Sintesis Audio Vokal Alami, Pengaturan Intonasi, & Kloning Suara",
+    "icon": "Volume2",
+    "badge": "AI Audio & Speech",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Platform audio AI untuk text-to-speech, dubbing, dan kloning suara",
+        "description": "ElevenLabs mengubah naskah tertulis menjadi suara manusia yang nada, tempo, dan emosinya bisa diatur. Satu platform mencakup text-to-speech, speech-to-speech, kloning suara, dubbing video lintas bahasa, efek suara, dan Voice Isolator untuk membersihkan rekaman. Bahasa Indonesia didukung, sehingga cocok untuk voiceover video kursus, podcast, dan materi presentasi.",
+        "developer": "ElevenLabs Inc.",
+        "releaseYear": "2022 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Text-to-Music Synthesis Engine',
-            description: 'Menghasilkan vokal alami, melodi, aransemen instrumen, dan ritme utuh secara otomatis dari deskripsi teks.',
-            icon: 'Music',
+            "title": "Intonasi mengikuti konteks",
+            "description": "Model membaca kalimat secara utuh, jadi tekanan dan nada menyesuaikan isi naskah tanpa penandaan manual.",
+            "icon": "Volume2"
           },
           {
-            title: 'Dual Mode Generation (Simple vs Custom)',
-            description: 'Pilih antara mode deskripsi cepat atau pengaturan custom dengan lirik terpisah, tag genre, dan judul lagu.',
-            icon: 'Sliders',
+            "title": "Banyak bahasa, termasuk Indonesia",
+            "description": "Satu suara bisa membaca naskah dalam beberapa bahasa, berguna untuk membuat versi Indonesia dan Inggris dari video yang sama.",
+            "icon": "Globe"
           },
           {
-            title: 'Auto-Lyrics & Song Structure Tags',
-            description: 'Gunakan lirik buatan AI atau lirik buatan sendiri lengkap dengan struktur [Verse], [Chorus], dan [Bridge].',
-            icon: 'Sparkles',
+            "title": "Voice Library dan kloning suara",
+            "description": "Pilih suara siap pakai dari Voice Library, atau buat klon dari rekaman suara yang Anda punya haknya.",
+            "icon": "Mic"
           },
           {
-            title: 'Studio Quality Audio (v4.5 Engine)',
-            description: 'Kualitas vokal jernih, dinamika audio seimbang, serta opsi ekspor dan buat variasi musik tanpa batas.',
-            icon: 'Volume2',
-          },
+            "title": "Pengaturan suara yang bisa dikontrol",
+            "description": "Slider Stability, Similarity, dan Style Exaggeration mengatur seberapa stabil, mirip, dan dramatis hasil bacaan.",
+            "icon": "Sliders"
+          }
         ],
-        bestFor: [
-          'Membuat musik latar (background music) unik untuk video, podcast, dan presentasi',
-          'Menyusun jingle promosi produk dan soundtrack pembelajaran Maxy Academy',
-          'Eksperimentasi melodi, genre fusion, serta komposisi lirik lagu interaktif',
+        "bestFor": [
+          "Voiceover video edukasi, tutorial, dan materi kursus",
+          "Narasi audiobook, podcast, dan konten cerita",
+          "Dubbing video ke bahasa lain dengan suara yang konsisten",
+          "Membersihkan rekaman wawancara atau webinar yang berisik dengan Voice Isolator"
         ],
-        uniqueCapabilities: [
-          'Mendukung sintesis lirik & vokal dalam Bahasa Indonesia dan Bahasa Inggris secara alami',
-          'Generasi lirik pintar berbasis konteks cerita dan kebutuhan skenario',
-          'Fitur pemisahan instrumen (instrumental toggle), variasi lagu, dan perpanjangan lagu (extend track)',
-        ],
+        "uniqueCapabilities": [
+          "Dubbing: video diterjemahkan dan disuarakan ulang ke bahasa lain",
+          "Speech-to-speech: Anda merekam intonasi sendiri, lalu suaranya diganti dengan suara pilihan",
+          "Pronunciation dictionary untuk memaksa pelafalan nama merek dan istilah asing"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Suno AI Studio',
-        badgeText: 'v4.5 Music Engine',
-        themeColor: 'from-pink-500 to-orange-500',
-        initialPrompt: 'Pop upbeat energik dengan vokal pria Bahasa Indonesia tentang semangat belajar AI di Maxy Academy',
-        simulatedResponse: 'Lagu "Langkah AI Maxy Academy" berhasil disintesis!\n\n🎵 Genre: Indonesian Upbeat Pop / Synthwave (128 BPM)\n🎤 Voice: Male Vocalist (Crisp & Energetic)\n📜 Lirik Preview:\n[Verse 1]\nLangkah awal di Maxy Academy, buka laptop tatap masa depan\nKoding dan prompt AI bersatu, raih impian tanpa keraguan!\n\n[Chorus]\nKita pembelajar masa depan, Maxy AI membimbing langkah kita\nInovasi karya cipta nyata, wujudkan mimpi jadi cerita!',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "ElevenLabs Studio",
+        "badgeText": "Text to Speech",
+        "themeColor": "from-purple-600 to-indigo-600",
+        "initialPrompt": "Halo, selamat datang di kelas Dasar AI. Hari ini kita belajar membuat voiceover untuk video presentasi.",
+        "simulatedResponse": "Audio selesai dibuat: durasi 18 detik, format MP3. Putar hasilnya, lalu ubah Stability atau pilih suara lain jika nadanya belum sesuai.",
+        "hotspots": [
           {
-            id: 'landing-chat-input',
-            x: 50,
-            y: 35,
-            title: 'Tahap 1: Column Chat Input',
-            description: 'Kolom tempat memasukkan ide deskripsi musik pada Landing Page Suno AI.',
-            iconName: 'MessageSquare',
-            tag: 'Tahap 1',
+            "id": "sidebar-navigation",
+            "x": 10,
+            "y": 30,
+            "title": "Sidebar navigasi",
+            "description": "Menu ke Home, Voices, Studio, Templates, dan Assets. Voices berisi Voice Library dan suara klon Anda.",
+            "iconName": "Layout",
+            "tag": "Sidebar"
           },
           {
-            id: 'btn-add-ref',
-            x: 20,
-            y: 60,
-            title: 'Tombol (+)',
-            description: 'Fungsi untuk mengunggah atau menambahkan sampel audio/referensi melodi acuan.',
-            iconName: 'Plus',
-            tag: 'Tahap 1',
+            "id": "tool-tabs",
+            "x": 50,
+            "y": 15,
+            "title": "Tab jenis alat",
+            "description": "Pindah antara Speech, Sound Effects, Music, dan Voice Isolator. Tiap tab punya input dan pengaturan sendiri.",
+            "iconName": "Volume2",
+            "tag": "Tab Alat"
           },
           {
-            id: 'btn-advanced',
-            x: 40,
-            y: 60,
-            title: 'Tombol Lanjutan',
-            description: 'Membuka mode editor Custom dengan opsi lirik, tag gaya musik, dan judul lagu.',
-            iconName: 'Sliders',
-            tag: 'Tahap 1',
+            "id": "script-input",
+            "x": 50,
+            "y": 40,
+            "title": "Kolom naskah",
+            "description": "Tempat menempel atau mengetik teks yang akan dibacakan. Tanda baca dan cara penulisan angka di sini memengaruhi hasil suara.",
+            "iconName": "FileText",
+            "tag": "Input"
           },
           {
-            id: 'btn-dice',
-            x: 60,
-            y: 60,
-            title: 'Tombol Dice (Inspirasi Random)',
-            description: 'Mengacak prompt gaya musik dan ide lirik secara otomatis untuk memicu kreativitas.',
-            iconName: 'Dices',
-            tag: 'Tahap 1',
+            "id": "voice-controls",
+            "x": 50,
+            "y": 70,
+            "title": "Pilihan suara, model, dan slider",
+            "description": "Pilih suara dan model, lalu atur Stability, Similarity, dan Style Exaggeration sebelum menekan Generate.",
+            "iconName": "Sliders",
+            "tag": "Pengaturan"
           },
           {
-            id: 'btn-buat-landing',
-            x: 80,
-            y: 60,
-            title: 'Tombol Buat (Pink-Orange)',
-            description: 'Memicu generasi lagu langsung dan mengalihkan pengguna ke Dashboard Create.',
-            iconName: 'Music',
-            tag: 'Tahap 1',
-          },
-          {
-            id: 'mode-toggle',
-            x: 20,
-            y: 20,
-            title: 'Tahap 2: Mode Toggle (Simple vs Custom)',
-            description: 'Beralih antara mode Simple (1 kolom deskripsi cepat) dan Custom (lirik & genre terpisah).',
-            iconName: 'Sliders',
-            tag: 'Tahap 2',
-          },
-          {
-            id: 'toggle-instrumental',
-            x: 20,
-            y: 40,
-            title: 'Toggle Instrumental',
-            description: 'Saat diaktifkan, AI hanya akan menghasilkan aransemen musik tanpa vokal/lirik.',
-            iconName: 'Volume2',
-            tag: 'Tahap 2',
-          },
-          {
-            id: 'custom-lyrics',
-            x: 50,
-            y: 40,
-            title: 'Kolom Lyrics / Auto Generate',
-            description: 'Menulis lirik sendiri dengan struktur [Verse]/[Chorus] atau memicu pembuatan lirik AI otomatis.',
-            iconName: 'Sparkles',
-            tag: 'Tahap 2',
-          },
-          {
-            id: 'custom-style',
-            x: 50,
-            y: 70,
-            title: 'Kolom Style / Genre Tags',
-            description: 'Mendeskripsikan gaya musik, tempo, instrumen, dan mood (mis. "Indie Pop, 120 bpm, acoustic guitar").',
-            iconName: 'Radio',
-            tag: 'Tahap 2',
-          },
-          {
-            id: 'audio-player-result',
-            x: 80,
-            y: 50,
-            title: 'Interactive Song Player',
-            description: 'Mendengarkan hasil generasi dengan animasi waveform, toggle play/pause, download MP3, share, dan buat variasi.',
-            iconName: 'Play',
-            tag: 'Tahap 2',
-          },
+            "id": "audio-player",
+            "x": 50,
+            "y": 88,
+            "title": "Pemutar dan unduhan",
+            "description": "Dengarkan hasilnya, generate ulang bila perlu, lalu unduh file audio. Setiap generate memakai kuota karakter.",
+            "iconName": "Play",
+            "tag": "Output"
+          }
         ],
-        specialControls: {
-          type: 'suno-studio',
-          title: 'Suno AI Interactive 2-Stage Simulator',
-          description: 'Jelajahi alur 2 Tahap Suno AI (Landing Page & Dashboard Create) secara interaktif untuk membuat lagu AI buatan Anda sendiri!',
-        },
+        "specialControls": {
+          "type": "elevenlabs-studio",
+          "title": "Simulator ElevenLabs",
+          "description": "Klik tiap bagian antarmuka untuk melihat fungsinya sebelum memakai akun sungguhan."
+        }
       },
-      promptingGuide: {
-        llmName: 'Suno AI Prompting & Songwriting',
-        summary: 'Prompting di Suno AI berfokus pada dua aspek utama: penyusunan deskripsi gaya musik (Style & Genre Tags) serta penulisan lirik terstruktur (Song Structure Tags). Penggunaan tag seperti [Verse], [Chorus], dan [Bridge] menginstruksikan AI untuk membangun dinamika lagu yang dramatis.',
-        bestPractices: [
-          'Gunakan Genre & Mood Tags Spesifik: Sebutkan kombinasi genre, tempo, instrumen utama, dan karakter vokal (mis: "Indie Pop, 120 bpm, acoustic guitar, warm male vocals, uplifting").',
-          'Manfaatkan Song Structure Tags: Gunakan tag penanda dalam lirik seperti [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Bridge], dan [Outro] agar lagu memiliki alur musik profesional.',
-          'Hindari Lirik Generik & Klise: Berikan instruksi objek konkret, cerita spesifik, dan kata bermakna dibanding frasa umum agar vokal AI terasa bernyawa.',
-          'Sebutkan Referensi Era & Instrumen (Secara Deskriptif): Daripada menyebutkan nama artis langsung, deskripsikan ciri khasnya (mis: "80s synthpop dengan drum linndrum dan vokal falsetto khas retro").',
+      "promptingGuide": {
+        "llmName": "ElevenLabs Text to Speech",
+        "summary": "Di ElevenLabs, naskah adalah prompt. Cara Anda menulis tanda baca, angka, singkatan, dan nama asing menentukan hasil bacaan, sedangkan slider suara menentukan karakternya.",
+        "bestPractices": [
+          "Tulis seperti orang berbicara: kalimat pendek, koma di tempat Anda ingin bernapas, titik di tempat Anda ingin berhenti.",
+          "Eja angka, mata uang, dan singkatan sesuai bunyinya, misalnya \"lima puluh ribu rupiah\" untuk Rp 50.000.",
+          "Untuk nama merek atau istilah asing yang salah dibaca, tulis ulang secara fonetis atau tambahkan ke pronunciation dictionary.",
+          "Ubah satu pengaturan per percobaan, lalu bandingkan dengan generate sebelumnya.",
+          "Pecah naskah panjang per paragraf supaya revisi tidak perlu mengulang seluruh audio."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Struktur Lagu Profesional dengan Tag Metadatas',
-            featureName: 'Custom Mode - Lyrics Editor',
-            badge: 'Songwriting',
-            promptExample: '[Intro - Acoustic Guitar]\n[Verse 1]\nPagi di Maxy Academy, layar laptop bersinar terang\n[Chorus - Dynamic & Explosive]\nMaxy AI, bawa langkah kita melintasi batas masa depan!\n[Outro - Fade Out]',
-            explanation: 'Tag dalam tanda kurung siku [] memberi instruksi eksplisit kepada AI Suno tentang kapan instrumen masuk, kapan vokal mencapai klimaks (Chorus), dan kapan lagu berakhir.',
-            proTip: 'Tambahkan deskripsi dinamika di dalam tag seperti [Chorus - Heavy Brass & Energy] untuk menaikkan klimaks lagu.',
+            "title": "Mengatur jeda dengan tanda baca",
+            "featureName": "Text to Speech",
+            "badge": "Pacing",
+            "promptExample": "Selamat pagi. Hari ini kita bahas tiga hal, pertama anggaran, kedua jadwal, ketiga risiko. Mari mulai dari anggaran.",
+            "explanation": "Titik membuat jeda lebih panjang daripada koma. Daftar yang dipisah koma terdengar mengalir, sedangkan kalimat terpisah terdengar seperti poin tersendiri.",
+            "proTip": "Untuk jeda yang pasti, sebagian model mendukung tag seperti <break time=\"1.0s\" />. Cek dokumentasi model yang Anda pilih."
           },
           {
-            title: 'Formula Penulisan Style & Genre Tags',
-            featureName: 'Custom Mode - Style Box',
-            badge: 'Genre Engineering',
-            promptExample: 'Indie Folk Pop, 110 BPM, warm acoustic guitar, cello background, crisp female vocals, nostalgic, hopeful',
-            explanation: 'Memisahkan kata kunci gaya dengan koma membantu model Suno memadukan elemen ritme, instrumen, dan mood tanpa kebingungan.',
-            proTip: 'Kombinasikan dua genre bertolak belakang (mis: "Cyberpunk Gamelan Synthwave") untuk menghasilkan eksperimen musik yang sangat unik.',
+            "title": "Menulis angka dan tanggal agar terbaca benar",
+            "featureName": "Text to Speech",
+            "badge": "Normalisasi",
+            "promptExample": "Paket kelas ini harganya lima puluh ribu rupiah per bulan, dan dimulai pada tanggal dua belas Januari.",
+            "explanation": "Teks seperti \"Rp 50.000\" atau \"12/01\" bisa dibaca dengan cara yang tidak Anda duga. Menuliskannya sebagai kata menghilangkan ketidakpastian itu.",
+            "proTip": "Dengarkan ulang bagian yang berisi angka. Di sanalah salah baca paling sering terjadi."
           },
           {
-            title: 'Mencegah Lirik Generik & AI Hallucination',
-            featureName: 'Auto-Lyrics & Custom Writing',
-            badge: 'Anti-Generic Copywriting',
-            promptExample: 'Tulis lirik tentang programmer Maxy Academy yang sedang mengatasi bug jam 2 pagi dengan cangkir kopi hitam dingin dan alunan lo-fi.',
-            explanation: 'Memberikan rincian sensorik konkret (kopi hitam dingin, jam 2 pagi) mencegah AI menghasilkan lirik puitis klise yang membosankan.',
-            proTip: 'Gunakan rima akhir berirama teratur (A-B-A-B atau A-A-B-B) agar aliran vokal AI lebih stabil.',
+            "title": "Memperbaiki pelafalan istilah asing",
+            "featureName": "Pronunciation dictionary",
+            "badge": "Pelafalan",
+            "promptExample": "Naskah awal: \"Kami memakai Kubernetes untuk deployment.\" Jika salah dibaca, ubah menjadi \"Kuber-netis\" dan generate ulang kalimat itu saja.",
+            "explanation": "Mengganti ejaan di naskah paling cepat untuk sekali pakai. Pronunciation dictionary lebih praktis bila kata yang sama muncul di banyak naskah.",
+            "proTip": "Tag fonem tidak didukung semua model, jadi ejaan fonetis dengan huruf biasa lebih aman dicoba lebih dulu."
           },
           {
-            title: 'Pilihan Mode Instrumental (Backing Track & BGM)',
-            featureName: 'Instrumental Toggle',
-            badge: 'BGM & Audio Production',
-            promptExample: 'Style: Chill Lofi Hip Hop, 85 BPM, rhodes piano, vinyl crackle, relaxing study vibe for Maxy Academy lectures',
-            explanation: 'Mengaktifkan toggle Instrumental mematikan vokal sehingga Suno mencurahkan seluruh kapasitas generatifnya untuk menciptakan aransemen instrumen yang kaya.',
-            proTip: 'Cocok untuk membuat latar suara presentasi, modul video, dan latar fokus belajar.',
-          },
-        ],
+            "title": "Memilih Stability untuk narasi dan materi kursus",
+            "featureName": "Voice Settings",
+            "badge": "Pengaturan Suara",
+            "promptExample": "Narasi cerita: Stability rendah. Materi kursus yang harus konsisten antar video: Stability lebih tinggi. Generate naskah yang sama dua kali dengan tiap pengaturan, lalu bandingkan.",
+            "explanation": "Stability rendah membuat intonasi lebih bervariasi dan emosional, tetapi hasil antar generate bisa berbeda. Stability tinggi lebih rata dan konsisten.",
+            "proTip": "Mulai dari pengaturan bawaan suara tersebut, lalu geser sedikit demi sedikit."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q17-1',
-          question: 'Apakah fungsi utama dari penggunaan penanda terstruktur seperti [Verse], [Chorus], dan [Bridge] dalam lirik Suno AI?',
-          options: [
-            'Menghapus musik secara otomatis.',
-            'Memberikan petunjuk eksplisit kepada AI tentang struktur lagu, perubahan aransemen instrumen, dan dinamika klimaks vokal.',
-            'Menerjemahkan lagu ke bahasa Jepang.',
-            'Membuat lagu berdurasi 10 jam.',
+          "id": "q16-1",
+          "question": "Anda membuat voiceover untuk 10 video kursus dan ingin nada suara konsisten di semuanya. Apa yang paling tepat dilakukan?",
+          "options": [
+            "Memakai suara dan model yang sama, Stability lebih tinggi, dan mencatat pengaturannya",
+            "Memilih suara berbeda per video supaya penonton tidak bosan",
+            "Menurunkan Stability serendah mungkin agar hasil lebih ekspresif dan tidak monoton di tiap video",
+            "Mengganti model setiap kali hasilnya terdengar sedikit berbeda"
           ],
-          correctAnswer: 1,
-          explanation: 'Tag struktur [Verse], [Chorus], dan [Bridge] memandu aransemen kecerdasan buatan Suno untuk membangun dinamika musik yang tertata layaknya lagu buatan komposer profesional.',
+          "correctAnswer": 0,
+          "explanation": "Konsistensi datang dari suara, model, dan pengaturan yang sama. Stability rendah justru menambah variasi antar generate."
         },
         {
-          id: 'q17-2',
-          question: 'Bagaimanakah perbedaan mendasar antara Mode Simple (Sederhana) dan Mode Custom (Lanjutan) pada Dashboard Suno AI?',
-          options: [
-            'Mode Simple hanya untuk lagu anak-anak, sedangkan Custom untuk lagu rock.',
-            'Mode Simple menggunakan 1 kolom deskripsi teks cepat, sedangkan Custom memungkinkan kontrol lirik terpisah, tag gaya/genre, dan judul lagu buatan sendiri.',
-            'Mode Custom membutuhkan koneksi satelit.',
-            'Tidak ada perbedaan sama sekali.',
+          "id": "q16-2",
+          "question": "Naskah berisi \"Rp 250.000\" terbaca janggal. Perbaikan yang paling efektif adalah...",
+          "options": [
+            "memperbesar Style Exaggeration sampai maksimal",
+            "menghapus titik ribuan menjadi \"Rp 250000\" tanpa mengubah hal lain",
+            "menulis \"dua ratus lima puluh ribu rupiah\" langsung di naskah",
+            "menurunkan Stability agar model lebih leluasa membaca angka"
           ],
-          correctAnswer: 1,
-          explanation: 'Mode Simple sangat efisien untuk generasi cepat 1 baris prompt, sedangkan Custom Mode memberikan kendali penuh atas komposisi lirik, genre, dan judul lagu.',
+          "correctAnswer": 2,
+          "explanation": "Menulis angka sebagai kata menghapus ambiguitas cara baca. Style Exaggeration, Stability, dan penghapusan titik ribuan tidak menjamin angka dilafalkan dengan benar."
         },
         {
-          id: 'q17-3',
-          question: 'Apakah yang terjadi ketika sakelar "Instrumental Toggle" diaktifkan sebelum menekan tombol "Buat" pada Suno AI?',
-          options: [
-            'Suno AI akan mematikan seluruh vokal/lirik dan fokus menghasilkan aransemen instrumen/backing track utuh.',
-            'Suno AI akan menghapus semua file dari komputer.',
-            'Lagu akan dipercepat 10x lipat.',
-            'Vokal AI akan menjadi suara bebek.',
+          "id": "q16-3",
+          "question": "Apa kegunaan Voice Isolator?",
+          "options": [
+            "Mengubah suara pria menjadi suara wanita",
+            "Menerjemahkan rekaman ke bahasa lain",
+            "Menggabungkan beberapa rekaman suara berbeda menjadi satu klon baru",
+            "Memisahkan suara bicara dari bising latar pada rekaman"
           ],
-          correctAnswer: 0,
-          explanation: 'Toggle Instrumental menginstruksikan Suno AI untuk mengabaikan jalur vokal dan mendedikasikan aransemen audio sepenuhnya untuk instrumen (BGM).',
+          "correctAnswer": 3,
+          "explanation": "Voice Isolator membersihkan rekaman dengan mempertahankan suara bicara. Penggantian suara dilakukan fitur lain, yaitu speech-to-speech."
         },
         {
-          id: 'q17-4',
-          question: 'Teknik penulisan Style & Genre Tags manakah yang paling efektif untuk menghasilkan warna musik yang spesifik di Suno AI?',
-          options: [
-            'Menulis kalimat panjang berbentuk novel.',
-            'Menggunakan kata kunci terpisah koma yang mencakup genre, tempo BPM, instrumen utama, dan karakter vokal (mis: "Indie Pop, 120 BPM, synthwave, male vocals").',
-            'Menulis nama penyanyi terkenal berulang-ulang.',
-            'Meninggalkan kolom gaya kosong.',
+          "id": "q16-4",
+          "question": "Anda menyiapkan narasi cerita anak dan ingin intonasi lebih hidup. Pengaturan mana yang dicoba lebih dulu?",
+          "options": [
+            "Menaikkan Stability ke nilai maksimal",
+            "Menurunkan Stability sedikit lalu membandingkan hasilnya",
+            "Menaikkan Similarity dan Speaker Boost ke nilai maksimal",
+            "Mengganti ke suara yang lebih berat tanpa mengubah pengaturan lain"
           ],
-          correctAnswer: 1,
-          explanation: 'Daftar kata kunci yang dipisahkan koma mempermudah model sintesis musik Suno dalam mengisolasi parameter genre, ritme, instrumen, dan timbre vokal.',
+          "correctAnswer": 1,
+          "explanation": "Stability lebih rendah memberi ruang variasi intonasi. Stability maksimal membuat bacaan datar, sedangkan Similarity dan Speaker Boost mengatur kemiripan suara, bukan ekspresi."
         },
+        {
+          "id": "q16-5",
+          "question": "Mengapa Anda sebaiknya tidak mengkloning suara rekan kerja tanpa izin?",
+          "options": [
+            "Karena klon suara otomatis menurunkan kualitas suara asli milik rekan Anda di platform",
+            "Karena kloning baru sah bila rekamannya dibuat di studio profesional",
+            "Karena suara adalah data pribadi dan Anda perlu hak serta persetujuan pemiliknya",
+            "Karena hasil klon dari rekaman kantor terlalu rendah kualitasnya"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Masalahnya izin dan hak atas suara seseorang, bukan batasan teknis. Kualitas dan tempat rekaman bukan alasan larangannya."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Speech-to-speech",
+          "question": "Anda ingin merekam intonasi bacaan sendiri, tetapi suara akhirnya memakai suara pilihan dari Voice Library. Kemampuan ElevenLabs mana yang cocok?",
+          "options": [
+            "Speech-to-speech, yaitu rekaman Anda diganti dengan suara pilihan",
+            "Dubbing, yaitu video diterjemahkan dan disuarakan ulang ke bahasa lain",
+            "Voice Isolator, yaitu suara dipisahkan dari kebisingan pada rekaman",
+            "Pronunciation dictionary, yaitu pelafalan istilah dipaksa sesuai daftar"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Speech-to-speech mempertahankan intonasi rekaman Anda sambil mengganti suaranya. Dubbing mengubah bahasa, sedangkan Voice Isolator hanya membersihkan rekaman yang berisik."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Pemutar dan kuota",
+          "question": "Anda mendengar hasil bacaan, merasa kurang pas, lalu menekan generate ulang berkali-kali. Apa yang perlu Anda sadari?",
+          "options": [
+            "Setiap generate ulang otomatis menghapus suara klon dari menu Voices",
+            "Setiap generate memakai kuota karakter, jadi ubah satu pengaturan lalu bandingkan",
+            "Generate ulang hanya mengubah slider Stability tanpa memakai kuota karakter apa pun dari paket Anda",
+            "Hanya hasil generate terakhir yang bisa diunduh sebagai file audio"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Pemutar menyediakan generate ulang dan unduhan, tetapi tiap generate mengurangi kuota karakter. Karena itu perubahan sebaiknya terarah, bukan percobaan acak."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Menulis angka",
+          "question": "Naskah Anda berbunyi: Paket ini Rp 50.000 per bulan, mulai 12/01. Setelah digenerate, angka dan tanggalnya terbaca janggal. Perbaikan mana yang paling tepat?",
+          "options": [
+            "Naikkan Style Exaggeration agar bacaan terdengar lebih ekspresif",
+            "Pindah ke tab Sound Effects untuk mengatur ulang pengucapan angka",
+            "Tulis angka dan tanggal sebagai kata, misalnya lima puluh ribu rupiah",
+            "Beri banyak tanda baca di sekitar angka supaya dibaca lebih perlahan dan jelas"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Teks seperti Rp 50.000 atau 12/01 bisa dibaca tidak sesuai harapan, dan menuliskannya sebagai kata menghilangkan ketidakpastian itu. Slider karakter suara tidak memperbaiki cara angka dibaca."
+        }
+      }
+    }
   },
   {
-    id: 18,
-    slug: 'google-ai-studio',
-    title: 'Google AI Studio',
-    subtitle: 'Pengembangan Aplikasi Web & Agentic AI dengan Gemini 3 Engine',
-    icon: 'Terminal',
-    badge: 'AI Builder & Developer',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Lingkungan Pengembang AI Terdepan Google untuk Membangun, Menguji, dan Mempublikasikan Aplikasi Berbasis Gemini 3 Engine',
-        description: 'Google AI Studio adalah ruang kerja pengembang (developer playground) resmi dari Google untuk mengeksplorasi kemampuan model multimodal Gemini, mengatur parameter pembuatan (Temperature, Thinking Level), memanfaatkan Grounding Search/Maps, hingga membangun aplikasi web utuh secara interaktif.',
-        developer: 'Google DeepMind & Google AI',
-        releaseYear: '2023 - Sekarang (Gemini 3 Engine)',
-        keyAdvantages: [
+    "id": 17,
+    "slug": "suno",
+    "title": "Suno AI Music Generator",
+    "subtitle": "Gubah Musik & Songwriting Kualitas Studio dengan Prompting AI",
+    "icon": "Music",
+    "badge": "Audio AI & Music",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Generator musik AI yang membuat lagu lengkap dengan vokal dari deskripsi atau lirik",
+        "description": "Suno membuat lagu utuh, termasuk vokal dan aransemen, dari satu deskripsi singkat atau dari lirik yang Anda tulis sendiri. Mode Simple cocok untuk percobaan cepat, sedangkan mode Custom memisahkan kolom lirik, gaya musik, dan judul sehingga hasilnya lebih terkendali. Cocok untuk musik latar video, jingle, dan lagu untuk pembelajaran.",
+        "developer": "Suno Inc.",
+        "releaseYear": "2023 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Multi-Mode Playground & Agentic Build Workspace',
-            description: 'Transisi seamless dari eksplorasi prompt di Playground hingga pembuatan aplikasi langsung di Build Workspace.',
-            icon: 'Terminal',
+            "title": "Lagu lengkap dari satu kolom teks",
+            "description": "Deskripsi seperti genre, suasana, dan tema cukup untuk menghasilkan lagu dengan vokal dan instrumen.",
+            "icon": "Music"
           },
           {
-            title: 'Advanced Run Settings Control',
-            description: 'Kontrol penuh atas variabel Temperature, Thinking Level (High/Medium/Low), System Instructions, serta eksekusi kode otomatis.',
-            icon: 'Sliders',
+            "title": "Mode Simple dan Custom",
+            "description": "Simple untuk satu kolom deskripsi cepat. Custom untuk lirik, gaya musik, dan judul yang diisi terpisah.",
+            "icon": "Sliders"
           },
           {
-            title: 'Grounding Search & Maps Integration',
-            description: 'Menghubungkan respon AI secara langsung dengan fakta Google Search & data peta spasial Google Maps secara real-time.',
-            icon: 'Search',
+            "title": "Lirik dengan tag struktur",
+            "description": "Tag seperti [Verse] dan [Chorus] di kolom lirik membantu Suno menyusun bagian-bagian lagu.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Structured Outputs & API Keys Management',
-            description: 'Menjamin output berupa format terstruktur (JSON Schema) dan kemudahan pengelolaan kunci API per project.',
-            icon: 'Key',
-          },
+            "title": "Opsi instrumental",
+            "description": "Aktifkan Instrumental bila Anda hanya butuh musik tanpa vokal, misalnya untuk latar video.",
+            "icon": "Volume2"
+          }
         ],
-        bestFor: [
-          'Membangun aplikasi web interaktif, chatbot cerdas, dan agen otomatisasi berbasis Gemini 3',
-          'Menguji prompt eksperimental dengan variabel Temperature & Thinking level presisi',
-          'Mengintegrasikan Grounding Search & API Keys untuk aplikasi tingkat produksi Maxy Academy',
+        "bestFor": [
+          "Musik latar untuk video, podcast, dan presentasi",
+          "Jingle produk dan lagu tema kegiatan",
+          "Menguji ide melodi, genre, atau lirik sebelum dikerjakan musisi"
         ],
-        uniqueCapabilities: [
-          'Dukungan penuh antarmuka 2 Tahap (Playground & Build Workspace)',
-          'Dukungan mode Real-time Live API, Image Generation (Nano Banana), dan Video Generation (Veo)',
-          'Pengelolaan API Keys gratis dan berbayar dengan pemantauan billing tier per proyek',
-        ],
+        "uniqueCapabilities": [
+          "Menghasilkan vokal dalam bahasa Indonesia dan Inggris, dengan kualitas pelafalan yang berbeda-beda sehingga perlu didengarkan ulang",
+          "Kolom Style of Music untuk genre, tempo, instrumen, dan karakter vokal",
+          "Opsi Exclude Styles di Custom mode (pada paket tertentu) untuk menyingkirkan unsur yang tidak diinginkan"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Google AI Studio',
-        badgeText: 'Gemini 3 Flash Preview',
-        themeColor: 'from-blue-600 to-indigo-600',
-        initialPrompt: 'Buat aplikasi web interaktif Maxy AI Navigator dengan dashboard modul pembelajaran LLM',
-        simulatedResponse: 'Aplikasi Maxy AI Navigator siap! Mengombinasikan 18 modul pembelajaran LLM, simulator interaktif, dan grounding search real-time.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Suno AI Studio",
+        "badgeText": "Music Generator",
+        "themeColor": "from-pink-500 to-orange-500",
+        "initialPrompt": "Pop akustik hangat, vokal pria bahasa Indonesia, tentang semangat belajar membuat prompt AI setelah jam kerja",
+        "simulatedResponse": "Lagu \"Setelah Jam Kerja\" selesai dibuat.\n\nGaya: pop akustik, tempo sedang\nVokal: pria\n\nCuplikan lirik:\n[Verse 1]\nLaptop terbuka di meja makan, kopi hangat menemani\nSatu prompt kutulis ulang, hasilnya makin berarti\n\n[Chorus]\nPelan-pelan aku paham, tiap hari sedikit maju\nDari layar kecil ini, kubangun hal yang baru",
+        "hotspots": [
           {
-            id: 'nav-explore',
-            x: 10,
-            y: 20,
-            title: 'Tahap 1: Sidebar Navigasi',
-            description: 'Akses menu Explore (Playground, History), Build (New app, My apps, Gallery), dan Manage (Dashboard API Keys, Documentation).',
-            iconName: 'Terminal',
-            tag: 'Tahap 1',
+            "id": "landing-chat-input",
+            "x": 50,
+            "y": 35,
+            "title": "Kolom ide lagu",
+            "description": "Tempat mengetik deskripsi lagu di halaman awal, misalnya genre, suasana, dan tema.",
+            "iconName": "MessageSquare",
+            "tag": "Tahap 1"
           },
           {
-            id: 'mode-featured',
-            x: 50,
-            y: 35,
-            title: 'Grid Pilihan Mode Generasi',
-            description: 'Pilih antara mode Featured, Code and Chat, Image Generation, Video Generation, Speech and Music, atau Real-time dengan toggle Models/Agents.',
-            iconName: 'Sparkles',
-            tag: 'Tahap 1',
+            "id": "btn-add-ref",
+            "x": 20,
+            "y": 60,
+            "title": "Tombol tambah (+)",
+            "description": "Menambahkan file pendukung sebagai acuan, bila fitur ini tersedia di paket Anda.",
+            "iconName": "Plus",
+            "tag": "Tahap 1"
           },
           {
-            id: 'prompt-bar',
-            x: 50,
-            y: 85,
-            title: 'Kolom Input Prompt & Toolbar',
-            description: 'Kolom pengetikan prompt dengan toolbar Tools, chip Grounding with Google Search (dapat dihapus), mic, lampiran, dan tombol Run.',
-            iconName: 'Send',
-            tag: 'Tahap 1',
+            "id": "btn-advanced",
+            "x": 40,
+            "y": 60,
+            "title": "Tombol lanjutan",
+            "description": "Membuka mode Custom dengan kolom lirik, gaya musik, dan judul terpisah.",
+            "iconName": "Sliders",
+            "tag": "Tahap 1"
           },
           {
-            id: 'run-settings',
-            x: 88,
-            y: 30,
-            title: 'Panel Run Settings',
-            description: 'Konfigurasi model aktif (Gemini 3 Flash Preview), System instructions, slider Temperature interaktif, dan dropdown Thinking level (High/Medium/Low).',
-            iconName: 'Sliders',
-            tag: 'Tahap 1',
+            "id": "btn-dice",
+            "x": 60,
+            "y": 60,
+            "title": "Tombol dadu",
+            "description": "Mengisi ide secara acak. Berguna bila Anda belum punya tema, tetapi hasilnya perlu Anda sunting.",
+            "iconName": "Dices",
+            "tag": "Tahap 1"
           },
           {
-            id: 'tools-toggles',
-            x: 88,
-            y: 75,
-            title: 'Tools Toggles',
-            description: 'Aktifkan toggle Structured outputs, Code execution, Function calling, Grounding Google Search, dan Grounding Google Maps.',
-            iconName: 'Check',
-            tag: 'Tahap 1',
+            "id": "btn-buat-landing",
+            "x": 80,
+            "y": 60,
+            "title": "Tombol Buat",
+            "description": "Memulai pembuatan lagu dan membawa Anda ke halaman Create.",
+            "iconName": "Music",
+            "tag": "Tahap 1"
           },
           {
-            id: 'btn-start-building',
-            x: 20,
-            y: 10,
-            title: 'Tahap 2: Tombol Start Building / Back to Start',
-            description: 'Beralih dari Playground ke Build Workspace untuk iterasi pembuatan aplikasi live.',
-            iconName: 'Plus',
-            tag: 'Tahap 2',
+            "id": "mode-toggle",
+            "x": 20,
+            "y": 20,
+            "title": "Pilihan Simple atau Custom",
+            "description": "Simple memakai satu kolom deskripsi. Custom memisahkan lirik, gaya, dan judul.",
+            "iconName": "Sliders",
+            "tag": "Tahap 2"
           },
           {
-            id: 'workspace-chat',
-            x: 25,
-            y: 50,
-            title: 'Workspace Chat & Iteration',
-            description: 'Riwayat percakapan dengan AI, ringkasan fitur bullet list, quick-chip saran, dan kolom "Make changes, add new features".',
-            iconName: 'MessageSquare',
-            tag: 'Tahap 2',
+            "id": "toggle-instrumental",
+            "x": 20,
+            "y": 40,
+            "title": "Toggle Instrumental",
+            "description": "Bila aktif, lagu dibuat tanpa vokal. Cocok untuk musik latar.",
+            "iconName": "Volume2",
+            "tag": "Tahap 2"
           },
           {
-            id: 'workspace-preview-code',
-            x: 70,
-            y: 50,
-            title: 'Tab Switch Preview vs Code & Live Workspace',
-            description: 'Beralih antara tampilan Live Interactive App Preview dan tampilan Kode TypeScript berserta toggle device Desktop/Mobile.',
-            iconName: 'Monitor',
-            tag: 'Tahap 2',
+            "id": "custom-lyrics",
+            "x": 50,
+            "y": 40,
+            "title": "Kolom lirik",
+            "description": "Tulis lirik sendiri dengan tag seperti [Verse] dan [Chorus], atau minta Suno menuliskannya.",
+            "iconName": "Sparkles",
+            "tag": "Tahap 2"
           },
+          {
+            "id": "custom-style",
+            "x": 50,
+            "y": 70,
+            "title": "Kolom Style of Music",
+            "description": "Isi genre, tempo, instrumen, dan karakter vokal, misalnya \"indie pop, 120 bpm, gitar akustik\".",
+            "iconName": "Radio",
+            "tag": "Tahap 2"
+          },
+          {
+            "id": "audio-player-result",
+            "x": 80,
+            "y": 50,
+            "title": "Pemutar hasil",
+            "description": "Dengarkan hasil, unduh, bagikan, atau buat variasi. Biasanya Anda perlu beberapa kali percobaan.",
+            "iconName": "Play",
+            "tag": "Tahap 2"
+          }
         ],
-        specialControls: {
-          type: 'google-ai-studio',
-          title: 'Google AI Studio Interactive 2-Stage Simulator',
-          description: 'Eksplorasi alur 2 Tahap (Playground & Build Workspace), geser Temperature, atur Thinking level, dan ganti tab Preview/Code secara interaktif!',
-        },
+        "specialControls": {
+          "type": "suno-studio",
+          "title": "Simulator Suno",
+          "description": "Coba alur dua tahap: menulis ide di halaman awal, lalu mengatur lirik dan gaya di halaman Create."
+        }
       },
-      promptingGuide: {
-        llmName: 'Google AI Studio Prompting & Configuration Guide',
-        summary: 'Prompting di Google AI Studio mencakup dua elemen kunci: (1) Penulisan instruksi prompt yang efektif di kolom input chat/prompt, serta (2) Optimalisasi parameter Run Settings (Temperature, Thinking Level, System Instructions, dan Grounding Tools) untuk mengontrol perilaku Gemini 3.',
-        bestPractices: [
-          'Penulisan Prompt Efektif: Tentukan peran spesifik, berikan konteks tugas dengan rinci, serta cantumkan contoh output yang diharapkan.',
-          'Manfaatkan System Instructions: Tuliskan peran dasar (mis: "Anda adalah Senior Developer Maxy Academy") di panel System Instructions agar AI selalu mematuhi pedoman utama tanpa perlu diulang di setiap chat.',
-          'Pengaturan Temperature yang Tepat: Gunakan Temperature rendah (0.0 - 0.3) untuk tugas analisis kode, matematika, dan JSON. Gunakan Temperature tinggi (1.0 - 2.0) untuk penulisan kreatif, brainstorming, dan ide cerita.',
-          'Pilih Thinking Level Sesuai Kompleksitas: Aktifkan Thinking Level "High" untuk logika pemrograman multi-langkah dan arsitektur sistem, atau "Low" untuk respon cepat yang sederhana.',
-          'Aktifkan Grounding Tools saat Membutuhkan Data Terbaru: Aktifkan "Grounding with Google Search" agar Gemini 3 memverifikasi fakta terkini dan menyertakan sumber tautan resmi.',
+      "promptingGuide": {
+        "llmName": "Suno",
+        "summary": "Prompt di Suno terdiri dari dua bagian: kolom Style of Music yang menjelaskan bunyi lagu, dan kolom lirik yang berisi kata-kata beserta tag struktur. Gaya yang spesifik dan lirik yang konkret memberi hasil lebih terarah.",
+        "bestPractices": [
+          "Isi gaya musik dengan genre, tempo, instrumen utama, dan karakter vokal, dipisah koma.",
+          "Pakai tag struktur seperti [Intro], [Verse], [Chorus], [Bridge], dan [Outro] di kolom lirik.",
+          "Tulis lirik dengan benda dan situasi yang konkret, bukan frasa umum seperti \"mengejar mimpi\".",
+          "Deskripsikan ciri musik yang Anda mau, misalnya era dan instrumennya, daripada menyebut nama artis.",
+          "Buat beberapa versi, dengarkan, lalu ubah satu hal saja pada setiap percobaan."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Formula Prompting Aplikasi Web di Build Workspace',
-            featureName: 'Prompt Bar & Chat Input',
-            badge: 'App Builder',
-            promptExample: 'Buat aplikasi dashboard kalkulator ROI AI untuk Maxy Academy. Sertakan input slider biaya investasi, grafik Recharts, dan ringkasan eksekutif.',
-            explanation: 'Menyebutkan komponen visual (slider, grafik Recharts) dan tujuan fungsional membantu Gemini 3 menyusun struktur kode React yang modular.',
-            proTip: 'Gunakan tombol quick-chip untuk menambahkan modul atau fitur tambahan secara bertahap.',
+            "title": "Struktur lagu dengan tag",
+            "featureName": "Custom mode, kolom lirik",
+            "badge": "Struktur",
+            "promptExample": "[Verse 1]\nPagi di stasiun, kereta penuh sesak\nKubaca catatan kuliah sambil berdiri\n\n[Chorus]\nPelan tapi pasti, kita sampai juga\nPelan tapi pasti, sampai juga",
+            "explanation": "Tag di dalam kurung siku menandai bagian lagu, sehingga Suno tahu kapan bait selesai dan reff dimulai. Reff yang pendek dan berulang lebih mudah diingat.",
+            "proTip": "Jika lirik terlalu panjang, hasil sering terpotong atau terburu-buru. Mulai dari dua bait dan satu reff."
           },
           {
-            title: 'Kapan Pakai Temperature Rendah vs Tinggi',
-            featureName: 'Run Settings - Temperature Slider',
-            badge: 'Parameter Tuning',
-            promptExample: 'Suhu 0.2: Refactor fungsi autentikasi OAuth. Suhu 1.5: Buat 10 ide judul skenario game pembelajaran AI.',
-            explanation: 'Suhu rendah mencegah model melakukan imajinasi liar yang bisa memicu bug pada koding, sedangkan suhu tinggi menghasilkan variasi ide yang kaya.',
-            proTip: 'Perhatikan angka slider pada Run settings saat digeser untuk penyesuaian yang presisi.',
+            "title": "Menulis Style of Music",
+            "featureName": "Custom mode, kolom Style",
+            "badge": "Gaya",
+            "promptExample": "indie folk pop, 110 bpm, gitar akustik, cello tipis, vokal wanita lembut, hangat, penuh harapan",
+            "explanation": "Daftar pendek yang dipisah koma menjaga tiap unsur tetap terbaca: genre, tempo, instrumen, vokal, suasana. Kolom ini punya batas karakter yang berbeda antar versi.",
+            "proTip": "Taruh unsur terpenting di depan, karena bagian yang melewati batas karakter bisa diabaikan."
           },
           {
-            title: 'Pentingnya Thinking Level pada Komputasi Rumit',
-            featureName: 'Run Settings - Thinking Level Dropdown',
-            badge: 'Deep Reasoning',
-            promptExample: 'Set Thinking Level: High -> Analisis algoritma enkripsi data dan temukan potensi kebocoran memori.',
-            explanation: 'Thinking Level High memberi ruang penalaran ekstra bagi Gemini 3 untuk memikirkan skenario edge-case sebelum memberikan jawaban akhir.',
-            proTip: 'Gunakan level Medium untuk instruksi umum agar respon tetap cepat.',
+            "title": "Lirik konkret, bukan klise",
+            "featureName": "Lirik buatan sendiri atau Suno",
+            "badge": "Lirik",
+            "promptExample": "Tulis lirik tentang admin gudang yang memeriksa stok jam dua pagi dengan teh dingin dan radio kecil. Hindari kata \"mimpi\" dan \"bintang\".",
+            "explanation": "Detail waktu, benda, dan suasana mencegah lirik berisi ungkapan umum. Melarang beberapa kata klise juga membantu.",
+            "proTip": "Baca liriknya keras-keras sebelum generate. Baris yang canggung dibaca akan canggung dinyanyikan."
           },
           {
-            title: 'Pencegahan Halusinasi dengan Grounding Search',
-            featureName: 'Tools - Grounding with Google Search',
-            badge: 'Fact Verification',
-            promptExample: 'Aktifkan toggle Grounding Search -> Rangkum perkembangan berita dan pengumuman terbaru model Gemini versi minggu ini.',
-            explanation: 'Grounding Search menarik informasi real-time langsung dari indeks Google Search dan menautkan rujukan faktual.',
-            proTip: 'Chip Grounding di prompt bar dapat dihapus jika Anda tidak memerlukan pencarian web.',
-          },
-        ],
+            "title": "Musik latar tanpa vokal",
+            "featureName": "Toggle Instrumental",
+            "badge": "Instrumental",
+            "promptExample": "Style: lofi hip hop, 85 bpm, piano elektrik, derak vinyl, tenang untuk belajar. Instrumental aktif.",
+            "explanation": "Dengan Instrumental aktif, Suno tidak membuat vokal, jadi kolom Style menjadi satu-satunya arahan. Itu cocok untuk latar video atau presentasi.",
+            "proTip": "Pakai Exclude Styles (bila tersedia di paket Anda) untuk menyingkirkan unsur seperti drum keras dari latar belajar."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q18-1',
-          question: 'Apakah perbedaan utama antara Tahap 1 (Playground) dan Tahap 2 (Build Workspace) pada Google AI Studio?',
-          options: [
-            'Playground hanya untuk bermain game, sedangkan Build Workspace untuk mendengarkan musik.',
-            'Playground adalah area utama untuk eksplorasi prompt dan pengaturan parameter, sedangkan Build Workspace adalah lingkungan pengembangan di mana pengguna dapat membangun, menguji preview live, dan mengiterasi aplikasi via chat.',
-            'Tidak ada perbedaan sama sekali.',
-            'Build Workspace hanya bisa diakses via HP.',
+          "id": "q17-1",
+          "question": "Anda ingin musik latar video tutorial tanpa suara penyanyi. Apa yang paling tepat dilakukan?",
+          "options": [
+            "Mengaktifkan Instrumental dan mengisi gaya, tempo, serta instrumen yang diinginkan",
+            "Mengosongkan kolom lirik dan berharap vokal tidak muncul",
+            "Menulis \"tanpa suara\" di judul lagu agar Suno membaca instruksinya",
+            "Memakai mode Simple dengan deskripsi \"musik tenang\" tanpa mengatur gaya, tempo, atau instrumen"
           ],
-          correctAnswer: 1,
-          explanation: 'Playground berfokus pada eksperimen prompt dan konfigurasi Run settings, sedangkan Build Workspace memungkinkan iterasi langsung pembuatan aplikasi dengan Live Preview dan kode TypeScript.',
+          "correctAnswer": 0,
+          "explanation": "Instrumental memerintahkan Suno membuat musik tanpa vokal. Judul dan kolom kosong tidak menjamin itu."
         },
         {
-          id: 'q18-2',
-          question: 'Pengaturan Temperature manakah yang paling ideal untuk tugas refactoring kode pemrograman dan validasi JSON Schema?',
-          options: [
-            'Temperature sangat tinggi (1.8 - 2.0)',
-            'Temperature rendah (0.0 - 0.3) agar hasil deterministik, logis, dan presisi.',
-            'Temperature tidak mempengaruhi hasil koding sama sekali.',
-            'Temperature acak.',
+          "id": "q17-2",
+          "question": "Manakah isi kolom Style of Music yang paling jelas?",
+          "options": [
+            "pop santai, enak didengar, cocok untuk banyak orang dan segala suasana",
+            "indie pop, 120 bpm, gitar akustik, vokal pria hangat, optimis",
+            "mirip lagu hits terbaru, nuansa modern, kekinian",
+            "musik ceria dan menarik, tidak terlalu panjang"
           ],
-          correctAnswer: 1,
-          explanation: 'Temperature rendah meminimalkan variasi acak (imajinasi) sehingga model memberikan output logis, konsisten, dan presisi tinggi.',
+          "correctAnswer": 1,
+          "explanation": "Genre, tempo, instrumen, dan karakter vokal memberi arah yang bisa diterjemahkan jadi bunyi. Deskripsi samar dan referensi artis lebih sulit diterapkan."
         },
         {
-          id: 'q18-3',
-          question: 'Apakah fungsi utama dari fitur "Grounding with Google Search" pada Google AI Studio?',
-          options: [
-            'Menghapus file dari Google Drive.',
-            'Menghubungkan respon Gemini dengan data dan fakta terkini dari pencarian Google secara real-time untuk mencegah halusinasi.',
-            'Membuat lagu MP3 otomatis.',
-            'Mengubah warna latar belakang aplikasi.',
+          "id": "q17-3",
+          "question": "Tag [Chorus] di kolom lirik berfungsi untuk...",
+          "options": [
+            "mengatur seluruh lagu dinyanyikan oleh banyak penyanyi secara bergantian",
+            "menandai bagian pembuka sebelum bait pertama",
+            "menandai bagian reff sehingga struktur lagu lebih teratur",
+            "mengaktifkan mode Instrumental"
           ],
-          correctAnswer: 1,
-          explanation: 'Grounding Search memverifikasi fakta melalui indeks pencarian Google real-time, memberikan jawaban berbasis data aktual beserta sumber rujukan.',
+          "correctAnswer": 2,
+          "explanation": "Tag struktur memberi tahu Suno bagian mana yang sedang ditulis. Tag tidak menandai pembuka, mengatur jumlah penyanyi, atau mengubah mode."
         },
         {
-          id: 'q18-4',
-          question: 'Manakah fungsi dari fitur "System Instructions" pada panel Run Settings?',
-          options: [
-            'Menentukan harga langganan bulanan.',
-            'Menetapkan peran dasar, nada bicara, dan pedoman utama yang wajib dipatuhi model selama percakapan berlangsung.',
-            'Mematikan koneksi internet.',
-            'Mengunci layar komputer.',
+          "id": "q17-4",
+          "question": "Anda ingin mengontrol lirik, gaya, dan judul secara terpisah. Mode yang tepat adalah...",
+          "options": [
+            "Simple, karena satu kolom sudah cukup untuk mengatur semuanya sekaligus",
+            "Simple, karena judul dibuat otomatis dari lirik",
+            "Instrumental, karena hanya menyediakan kolom gaya dan judul",
+            "Custom, karena menyediakan kolom lirik, gaya, dan judul sendiri"
           ],
-          correctAnswer: 1,
-          explanation: 'System Instructions memberikan instruksi tingkat tinggi yang memandu perilaku, persona, dan aturan format yang harus dipatuhi model.',
+          "correctAnswer": 3,
+          "explanation": "Custom memisahkan tiga kolom itu. Simple memakai satu deskripsi dan sisanya diputuskan Suno."
         },
+        {
+          "id": "q17-5",
+          "question": "Hasil lagu Anda terdengar generik. Perubahan lirik yang paling membantu adalah...",
+          "options": [
+            "menambahkan lebih banyak frasa motivasi umum",
+            "mengganti frasa umum dengan detail konkret seperti tempat, waktu, dan benda",
+            "memperpanjang tiap bait dengan kalimat penjelas tambahan agar maknanya lebih jelas",
+            "menghapus semua tag struktur"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Detail spesifik membuat lirik terasa hidup. Frasa umum dan kalimat tambahan yang berlebihan justru menambah kesan generik."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Vokal bahasa Indonesia",
+          "question": "Anda membuat lagu berlirik bahasa Indonesia di Suno. Sikap mana yang paling tepat setelah lagunya jadi?",
+          "options": [
+            "Langsung dipakai karena pelafalan Suno selalu sempurna di bahasa apa pun",
+            "Ganti liriknya ke bahasa Inggris karena Suno tidak bisa membuat vokal Indonesia",
+            "Rekam vokal sendiri karena Suno hanya menghasilkan musik tanpa suara",
+            "Dengarkan ulang karena kualitas pelafalan bisa berbeda-beda antar hasil"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Suno bisa menghasilkan vokal Indonesia, tetapi kualitas pelafalannya bervariasi sehingga perlu didengarkan ulang. Anggapan bahwa hasilnya selalu sempurna atau tidak ada vokal Indonesia sama-sama keliru."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Tombol dadu",
+          "question": "Anda belum punya tema lagu, lalu menekan tombol dadu di halaman awal. Apa yang terjadi dan apa langkah wajar berikutnya?",
+          "options": [
+            "Ide lagu terisi acak, lalu Anda menyuntingnya agar sesuai kebutuhan",
+            "Lagu final langsung dibuat dan disimpan tanpa bisa diubah lagi",
+            "Mode Custom terbuka dengan kolom lirik yang sudah terisi lengkap dan siap dibuat",
+            "Toggle Instrumental menyala sehingga lagu otomatis tanpa vokal"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Tombol dadu hanya mengisi ide secara acak, jadi hasilnya perlu disunting. Membuka mode Custom adalah fungsi tombol lanjutan, bukan dadu."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Kolom Style of Music",
+          "question": "Anda ingin lagu bernuansa indie folk yang hangat. Isi kolom Style of Music mana yang paling sesuai dengan praktik terbaik?",
+          "options": [
+            "lagu bagus yang enak didengar dan bikin semangat semua orang",
+            "musik seperti artis terkenal yang sedang populer di radio sekarang",
+            "indie folk, pop, rock, jazz, EDM, dangdut, klasik, hip hop, metal, reggae",
+            "indie folk pop, 110 bpm, gitar akustik, vokal wanita lembut, hangat"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Genre, tempo, instrumen, dan karakter vokal yang dipisah koma memberi arahan jelas. Menyebut nama artis atau mencampur banyak genre membuat hasil tidak terarah."
+        }
+      }
+    }
   },
   {
-    id: 19,
-    slug: 'sonauto',
-    title: 'Sonauto / Treblo (AI Music Generator)',
-    subtitle: 'Generasi Musik & Lirik AI Utuh dengan Treblo Engine v3',
-    icon: 'Music',
-    badge: 'AI Music Generator',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Generator Musik AI Cerdas untuk Mengubah Ide Cerita dan Deskripsi Natural Menjadi Komposisi Musik Utuh Beserta Lirik',
-        description: 'Sonauto / Treblo adalah platform pembuatan musik berbasis AI terdepan yang memungkinkan siapa saja menciptakan lagu utuh berdurasi penuh hanya dari prompt deskriptif. Mengombinasikan model v3 terbaru, pengguna dapat memilih antara generasi otomatis dua langkah (Landing Page ke Create Workspace) atau kontrol presisi lewat mode Advanced (lirik per verse, style tags, toggle Instrumental, serta player interaktif).',
-        developer: 'Treblo & Sonauto Labs',
-        releaseYear: '2024 - Sekarang (Treblo v3 Engine)',
-        keyAdvantages: [
+    "id": 18,
+    "slug": "google-ai-studio",
+    "title": "Google AI Studio",
+    "subtitle": "Pengembangan Aplikasi Web & Agentic AI dengan Gemini 3 Engine",
+    "icon": "Terminal",
+    "badge": "AI Builder & Developer",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Ruang kerja Google untuk menguji prompt Gemini dan membangun aplikasi berbasis Gemini API",
+        "description": "Google AI Studio adalah antarmuka web dari Google untuk mencoba model Gemini, mengatur parameter seperti temperature dan thinking level, mengaktifkan tool seperti grounding dan structured outputs, lalu mengambil kunci API untuk dipakai di aplikasi sendiri. Mode Build memungkinkan Anda mendeskripsikan aplikasi lewat chat, melihat pratinjaunya, dan memperbaikinya bertahap.",
+        "developer": "Google",
+        "releaseYear": "2023 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Natural Entry Point & 2-Stage Workflow',
-            description: 'Memulai dari penulisan ide cerita santai di Landing Page lalu mentransfernya secara instan ke Create Workspace.',
-            icon: 'Music',
+            "title": "Playground untuk menguji prompt",
+            "description": "Coba prompt dan lihat bagaimana model merespons sebelum menulis kode apa pun.",
+            "icon": "Terminal"
           },
           {
-            title: 'Mode Simple vs Advanced Generation',
-            description: 'Fleksibilitas memilih antara prompt teks serba otomatis atau penyusunan lirik kustom per bait ([Verse], [Chorus]) dan spesifikasi style tags.',
-            icon: 'Sliders',
+            "title": "Run settings yang bisa diatur",
+            "description": "Atur system instructions, temperature, dan thinking level untuk model yang mendukungnya.",
+            "icon": "Sliders"
           },
           {
-            title: 'Toggle Instrumental & Model Versioning',
-            description: 'Dukungan pembuatan lagu tanpa vokal (BGM) hanya dengan satu sentuhan toggle, serta pilihan model Treblo v3.',
-            icon: 'Headphones',
+            "title": "Tool bawaan",
+            "description": "Aktifkan grounding dengan Google Search, structured outputs, code execution, atau function calling sesuai kebutuhan.",
+            "icon": "Search"
           },
           {
-            title: 'Full Workspace & Library Management',
-            description: 'Pengelolaan daftar lagu hasil generate, penyuntingan judul, sistem Liked Songs, Radio streaming komunitas, serta player persisten dengan waveform visual.',
-            icon: 'Disc',
-          },
+            "title": "Dari prompt ke kunci API",
+            "description": "Setelah prompt bekerja, buat kunci API dan salin kode contoh untuk dipakai di proyek Anda.",
+            "icon": "Key"
+          }
         ],
-        bestFor: [
-          'Menciptakan lagu promosi, jingle, soundtrack video, dan materi musik untuk Maxy Academy',
-          'Mengembangkan lirik kustom dengan aransemen genre fleksibel (Country Pop, Synthwave, Lofi, Rock, EDM)',
-          'Membuat musik latar belakang (BGM) tanpa vokal untuk podcast dan presentasi pembelajaran',
+        "bestFor": [
+          "Menguji dan membandingkan prompt sebelum dipasang di aplikasi",
+          "Membuat prototipe aplikasi web lewat chat di mode Build",
+          "Membuat keluaran JSON yang rapi dengan structured outputs untuk diproses program"
         ],
-        uniqueCapabilities: [
-          'Alur kerja 2 Tahap (Landing Page promosi ke Create Workspace lengkap)',
-          'Sistem pemutar audio persisten di bagian bawah dengan simulasi progress bar dan kontrol volume',
-          'Navigasi pustaka (Radio streaming 26 pendengar, Liked Songs, +Playlist, dan penyuntingan judul lagu live)',
-        ],
+        "uniqueCapabilities": [
+          "Mode Build: aplikasi dibuat dan diperbaiki lewat chat, dengan pratinjau dan tampilan kode",
+          "Grounding dengan Google Search agar jawaban bisa bersandar pada informasi terbaru",
+          "Tersedia model untuk teks, gambar, video, dan suara, bergantung pada akun dan wilayah Anda"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Sonauto / Treblo AI Music Generator',
-        badgeText: 'Treblo Engine v3',
-        themeColor: 'from-rose-600 to-pink-600',
-        initialPrompt: 'A country song about my WiFi going out mid-meeting at Maxy Academy...',
-        simulatedResponse: 'Lagu "WiFi Putus Saat Coding" berhasil di-generate! Lirik dan komposisi musik country pop siap didengarkan.',
-        hotspots: [
+      "interactiveReplica": {
+        "llmName": "Google AI Studio",
+        "badgeText": "Gemini",
+        "themeColor": "from-blue-600 to-indigo-600",
+        "initialPrompt": "Buat aplikasi web sederhana untuk menghitung pengeluaran bulanan, dengan form input, tabel, dan grafik batang per kategori",
+        "simulatedResponse": "Aplikasi pelacak pengeluaran sudah dibuat: form input, tabel transaksi, dan grafik per kategori. Buka tab Preview untuk mencoba, atau minta perubahan lewat chat.",
+        "hotspots": [
           {
-            id: 'landing-hero',
-            x: 50,
-            y: 25,
-            title: 'Tahap 1: Headline Promosi & Navbar',
-            description: 'Layar awal promosi dengan logo Treblo, menu navigasi, dan headline utama "TURN ANY IDEA INTO A FULL SONG."',
-            iconName: 'Music',
-            tag: 'Tahap 1',
+            "id": "nav-explore",
+            "x": 10,
+            "y": 20,
+            "title": "Sidebar navigasi",
+            "description": "Menu untuk Playground dan riwayat, area Build untuk aplikasi, serta pengelolaan kunci API dan dokumentasi.",
+            "iconName": "Terminal",
+            "tag": "Tahap 1"
           },
           {
-            id: 'landing-prompt-entry',
-            x: 50,
-            y: 50,
-            title: 'Kolom Input Prompt (Entry Point)',
-            description: 'Entry point di mana pengguna dapat mengedit ide lagu dalam bahasa alami, menekan tombol ADVANCED atau tombol utama "Make my song".',
-            iconName: 'Send',
-            tag: 'Tahap 1',
+            "id": "mode-featured",
+            "x": 50,
+            "y": 35,
+            "title": "Pilihan jenis tugas",
+            "description": "Pilih kategori seperti chat dan kode, gambar, video, atau suara. Daftar model yang tersedia mengikuti pilihan Anda.",
+            "iconName": "Sparkles",
+            "tag": "Tahap 1"
           },
           {
-            id: 'workspace-sidebar',
-            x: 10,
-            y: 35,
-            title: 'Tahap 2: Sidebar Workspace & Library',
-            description: 'Navigasi lengkap (Home, Search, Feedback, Radio dengan badge 26 pendengar, Create) serta Your Library (+Playlist, My Music, Liked Songs).',
-            iconName: 'FolderKanban',
-            tag: 'Tahap 2',
+            "id": "prompt-bar",
+            "x": 50,
+            "y": 85,
+            "title": "Kolom prompt dan toolbar",
+            "description": "Ketik prompt, lampirkan file, lalu tekan Run. Chip tool aktif, seperti grounding, tampil di sini dan bisa dihapus.",
+            "iconName": "Send",
+            "tag": "Tahap 1"
           },
           {
-            id: 'workspace-[#0f0d0e]-generate-panel',
-            x: 30,
-            y: 45,
-            title: 'Panel Generate (Simple / Advanced)',
-            description: 'Notice box v3 Preview, tab Simple/Advanced, dropdown model v3, textarea prompt, toggle Instrumental, dan tombol besar Generate.',
-            iconName: 'Sliders',
-            tag: 'Tahap 2',
+            "id": "run-settings",
+            "x": 88,
+            "y": 30,
+            "title": "Panel Run settings",
+            "description": "Pilih model, tulis system instructions, atur temperature, dan pilih thinking level bila model mendukungnya.",
+            "iconName": "Sliders",
+            "tag": "Tahap 1"
           },
           {
-            id: 'workspace-songs-list',
-            x: 55,
-            y: 45,
-            title: 'Daftar Hasil Lagu & Filters',
-            description: 'Bar Filter, tab Liked, pencarian lagu, serta list lagu dengan tombol play, judul editable (ikon pensil), badge New, dan durasi.',
-            iconName: 'List',
-            tag: 'Tahap 2',
+            "id": "tools-toggles",
+            "x": 88,
+            "y": 75,
+            "title": "Toggle tool",
+            "description": "Aktifkan structured outputs, code execution, function calling, atau grounding sesuai tugas. Tool yang tidak perlu sebaiknya dimatikan.",
+            "iconName": "Check",
+            "tag": "Tahap 1"
           },
           {
-            id: 'workspace-song-detail',
-            x: 80,
-            y: 45,
-            title: 'Panel Detail Kanan (Waveform & Lirik)',
-            description: 'Visual waveform audio, tombol Play/Share/Edit, section Prompt asli, serta lirik terstruktur dengan tombol Copy.',
-            iconName: 'FileText',
-            tag: 'Tahap 2',
+            "id": "btn-start-building",
+            "x": 20,
+            "y": 10,
+            "title": "Tombol mulai membangun",
+            "description": "Berpindah dari Playground ke Build untuk membuat aplikasi lewat chat.",
+            "iconName": "Plus",
+            "tag": "Tahap 2"
           },
           {
-            id: 'workspace-bottom-player',
-            x: 50,
-            y: 92,
-            title: 'Persistent Bottom Audio Player',
-            description: 'Pemutar audio persisten di bagian bawah layar dengan thumbnail cover art, judul + nama pengguna Maxy Academy, tombol play/pause, dan progress bar.',
-            iconName: 'Headphones',
-            tag: 'Tahap 2',
+            "id": "workspace-chat",
+            "x": 25,
+            "y": 50,
+            "title": "Chat di Build",
+            "description": "Tempat menjelaskan aplikasi dan meminta perubahan. Satu permintaan per perubahan biasanya lebih mudah diperiksa.",
+            "iconName": "MessageSquare",
+            "tag": "Tahap 2"
           },
+          {
+            "id": "workspace-preview-code",
+            "x": 70,
+            "y": 50,
+            "title": "Tab Preview dan Code",
+            "description": "Preview menjalankan aplikasi, Code menampilkan kodenya. Periksa keduanya sebelum dipakai.",
+            "iconName": "Monitor",
+            "tag": "Tahap 2"
+          }
         ],
-        specialControls: {
-          type: 'treblo-studio',
-          title: 'Treblo / Sonauto AI Music Interactive 2-Stage Simulator',
-          description: 'Nikmati alur pembuatan lagu dari Landing Page hingga Create Workspace, uji ketik prompt, ganti tab Simple/Advanced, aktifkan toggle Instrumental, dan putar lagu!',
-        },
+        "specialControls": {
+          "type": "google-ai-studio",
+          "title": "Simulator Google AI Studio",
+          "description": "Coba alur dua tahap: menguji prompt dan Run settings di Playground, lalu membangun aplikasi di Build."
+        }
       },
-      promptingGuide: {
-        llmName: 'Sonauto / Treblo Prompting & Advanced Configuration Guide',
-        summary: 'Prompting di Sonauto / Treblo menggabungkan imajinasi naratif dengan kontrol teknis aransemen. Anda dapat memulai dengan kalimat cerita sederhana di Landing page, lalu menyempurnakannya di Create workspace dengan menyusun lirik kustom [Verse]/[Chorus] serta menyesuaikan style tags.',
-        bestPractices: [
-          'Tuliskan Situasi Cerita yang Spesifik: Ceritakan situasi unik daripada sekadar genre umum (misal: "Lagu country pop tentang jaringan WiFi terputus saat presentasi koding AI di Maxy Academy").',
-          'Kombinasikan Style Tags secara Rinci: Sebutkan genre utama, tempo/BPM, jenis instrumen, dan karakter vokal (misal: "country pop, 120 bpm, acoustic guitar, energetic male vocal").',
-          'Strukturkan Lirik di Mode Advanced: Gunakan penanda bait seperti [Verse 1], [Chorus], [Verse 2], dan [Bridge] untuk memandu Treblo menyusun irama dan perubahan melodi.',
-          'Manfaatkan Toggle Instrumental untuk BGM: Aktifkan mode Instrumental jika Anda membutuhkan musik latar tanpa vokal untuk kebutuhan presentasi atau video tutorial.',
-          'Gunakan Fitur Navigasi Library: Kelompokkan hasil lagu ke dalam Playlist, simpan lagu favorit di Liked Songs, dan dengarkan inspirasi di menu Radio streaming.',
+      "promptingGuide": {
+        "llmName": "Google AI Studio",
+        "summary": "Hasil di AI Studio ditentukan dua hal: kualitas prompt dan Run settings. System instructions menjaga peran dan aturan tetap konsisten, temperature memengaruhi variasi jawaban, thinking level memengaruhi kedalaman penalaran, dan tool menentukan sumber informasi.",
+        "bestPractices": [
+          "Taruh peran dan aturan tetap di system instructions, dan tugas spesifik di prompt.",
+          "Minta format keluaran yang jelas, dan gunakan structured outputs bila hasilnya akan dibaca program.",
+          "Ubah satu setelan per percobaan agar Anda tahu mana yang berpengaruh.",
+          "Aktifkan grounding bila jawaban butuh informasi terbaru, dan periksa sumber yang ditampilkan.",
+          "Di Build, minta satu perubahan per pesan, lalu uji di Preview sebelum meminta perubahan berikutnya."
         ],
-        tips: [
+        "tips": [
           {
-            title: 'Formula Prompting Ide Cerita (Landing Page / Simple Mode)',
-            featureName: 'Prompt Input Entry Point',
-            badge: 'Story Prompt',
-            promptExample: 'Lagu synthwave energik tentang perjuangan mahasiswa Maxy Academy memecahkan tantangan koding AI hingga berhasil deploy aplikasi.',
-            explanation: 'Mengombinasikan suasana emosi, latar belakang cerita, dan genre menghasilkan lagu dengan narasi yang menggugah.',
-            proTip: 'Cukup ketik ide dasar di Landing Page lalu klik "Make my song" untuk mentransfernya ke Workspace.',
+            "title": "System instructions untuk peran tetap",
+            "featureName": "Run settings, System instructions",
+            "badge": "System Instructions",
+            "promptExample": "System instructions: Kamu asisten dukungan pelanggan toko online. Jawab dalam bahasa Indonesia yang sopan, maksimal tiga kalimat. Jika data pesanan tidak ada, minta nomor pesanan.\nPrompt: Pesanan saya belum sampai, bagaimana?",
+            "explanation": "Aturan di system instructions berlaku di setiap giliran, jadi Anda tidak perlu mengulangnya di tiap pesan.",
+            "proTip": "Uji dengan pertanyaan yang sengaja di luar topik untuk melihat apakah aturan Anda dipatuhi."
           },
           {
-            title: 'Penyusunan Lirik Kustom di Mode Advanced',
-            featureName: 'Create Workspace - Advanced Tab',
-            badge: 'Custom Lyrics',
-            promptExample: '[Verse 1]\nBuka laptop di Maxy Academy...\n[Chorus]\nGenerasi AI raih mimpi bersama!',
-            explanation: 'Menulis lirik sendiri memastikan pesan spesifik dan nama merek (seperti Maxy Academy) dinyanyikan secara tepat.',
-            proTip: 'Isi juga kolom Genre & Style Tags agar instrumen musik selaras dengan ritme lirik.',
+            "title": "Keluaran JSON dengan structured outputs",
+            "featureName": "Tools, Structured outputs",
+            "badge": "Structured Output",
+            "promptExample": "Ekstrak dari ulasan berikut: nama produk, sentimen (positif, netral, negatif), dan satu keluhan utama. Ulasan: \"Headset-nya nyaman tapi baterai cuma bertahan dua jam.\"",
+            "explanation": "Dengan schema, model diarahkan mengembalikan JSON dengan field yang Anda tentukan, sehingga lebih mudah diproses kode.",
+            "proTip": "Tetap periksa isi field-nya. Struktur yang benar tidak menjamin isinya akurat."
           },
           {
-            title: 'Generasi Musik Latar Tanpa Vokal (Instrumental)',
-            featureName: 'Toggle Instrumental',
-            badge: 'Background Music',
-            promptExample: 'Lofi chill beats, rhodes piano, 88 bpm, relaxing study music for coding',
-            explanation: 'Toggle Instrumental mematikan modul vokal AI dan memfokuskan instrumen untuk menghasilkan latar musik yang padu.',
-            proTip: 'Sangat pas digunakan untuk latar belakang video pembelajaran atau jingle iklan.',
+            "title": "Informasi terbaru dengan grounding",
+            "featureName": "Tools, Grounding with Google Search",
+            "badge": "Grounding",
+            "promptExample": "Jelaskan perubahan terbaru pada aturan pajak UMKM di Indonesia dan cantumkan sumbernya. Bedakan fakta dari interpretasi.",
+            "explanation": "Grounding membuat model mencari informasi dan menampilkan sumber, sehingga Anda bisa memeriksa klaimnya.",
+            "proTip": "Buka sumber yang ditampilkan untuk topik penting seperti pajak, hukum, atau kesehatan."
           },
           {
-            title: 'Manfaat Fitur Tambahan (Radio, Liked Songs, Playlist)',
-            featureName: 'Workspace Navigation & Library',
-            badge: 'Organization',
-            promptExample: 'Gunakan Radio untuk streaming lagu komunitas, simpan favorit di Liked Songs, dan susun album di Playlist.',
-            explanation: 'Memudahkan manajemen karya musik yang telah dibuat agar dapat diputar atau di-edit kapan saja.',
-            proTip: 'Ikon hati pada player bawah atau list lagu akan otomatis memasukkan lagu ke kategori Liked Songs.',
-          },
-        ],
+            "title": "Membangun aplikasi bertahap di Build",
+            "featureName": "Build mode",
+            "badge": "Build",
+            "promptExample": "Buat aplikasi to-do list dengan form tambah tugas dan daftar tugas. Belum perlu login atau database.\nSetelah itu: Tambahkan tombol hapus di setiap tugas.",
+            "explanation": "Permintaan kecil dan bertahap lebih mudah diuji daripada satu permintaan besar. Jika ada yang salah, Anda tahu perubahan mana penyebabnya.",
+            "proTip": "Jangan menempel kunci API di chat. Build menyimpan kunci sebagai secret di sisi server."
+          }
+        ]
       },
-      quiz: [
+      "quiz": [
         {
-          id: 'q19-1',
-          question: 'Apakah alur kerja utama pembuatan lagu pada antarmuka Sonauto / Treblo?',
-          options: [
-            'Pengguna harus membeli alat musik fisik terlebih dahulu sebelum membuka aplikasi.',
-            'Menuliskan ide lagu di Landing page (entry point) → Klik "Make my song" ke Create workspace → Generate lagu (Simple/Advanced) → Muncul di list hasil → Buka detail di panel kanan untuk play/edit/share.',
-            'Lagu langsung terunduh otomatis tanpa perlu diketik.',
-            'Hanya bisa digunakan untuk mendengarkan podcast berita.',
+          "id": "q18-1",
+          "question": "Anda ingin menguji dua versi prompt tanpa menulis kode. Di mana tempat yang paling tepat?",
+          "options": [
+            "Playground, dengan membandingkan hasil tiap prompt",
+            "Build, karena Build menjalankan prompt di dalam aplikasi",
+            "Halaman kunci API, dengan mencoba prompt lewat kunci berbeda",
+            "Halaman dokumentasi, dengan menempelkan prompt ke contoh kode"
           ],
-          correctAnswer: 1,
-          explanation: 'Treblo dirancang dengan alur 2 tahap yang intuitif, mentransfer ide awal di Landing page ke Create workspace untuk penyuntingan dan pemutaran audio.',
+          "correctAnswer": 0,
+          "explanation": "Playground dibuat untuk mencoba prompt dan setelan. Build dipakai untuk membuat aplikasi."
         },
         {
-          id: 'q19-2',
-          question: 'Apakah perbedaan utama antara tab Simple dan Advanced pada area generate Create workspace?',
-          options: [
-            'Tab Simple berwarna merah sedangkan Advanced berwarna hijau tanpa fitur lain.',
-            'Tab Simple berfokus pada prompt teks singkat serba otomatis, sedangkan tab Advanced memungkinkan pengguna memasukkan lirik kustom per bait ([Verse]/[Chorus]) dan menentukan style tags spesifik.',
-            'Tab Advanced mematikan koneksi internet.',
-            'Tidak ada perbedaan sama sekali.',
+          "id": "q18-2",
+          "question": "Keluaran model akan dibaca langsung oleh program Anda sebagai JSON. Fitur yang paling relevan adalah...",
+          "options": [
+            "grounding dengan Google Search",
+            "structured outputs dengan schema",
+            "thinking level yang paling rendah",
+            "menaikkan temperature setinggi mungkin"
           ],
-          correctAnswer: 1,
-          explanation: 'Tab Advanced memberikan kontrol penuh atas penulisan lirik dan parameter gaya musik.',
+          "correctAnswer": 1,
+          "explanation": "Structured outputs mengarahkan model ke format dengan field yang Anda tentukan. Grounding mengatur sumber informasi, bukan bentuk keluaran."
         },
         {
-          id: 'q19-3',
-          question: 'Kapan waktu yang paling tepat untuk mengaktifkan toggle "Instrumental"?',
-          options: [
-            'Saat Anda ingin lagu memiliki penyanyi opera bernada tinggi.',
-            'Saat Anda membutuhkan musik latar belakang (BGM) tanpa vokal untuk video presentasi, podcast, atau latar belajar.',
-            'Saat ingin menghapus file lagu dari komputer.',
-            'Saat ingin mengubah bahasa aplikasi.',
+          "id": "q18-3",
+          "question": "Aturan 'selalu jawab dalam tiga kalimat dan bahasa Indonesia' paling tepat ditaruh di...",
+          "options": [
+            "setiap prompt, ditulis ulang tiap kali",
+            "kolom deskripsi proyek, karena tersimpan bersama aplikasi dan terbaca model",
+            "system instructions, karena berlaku di seluruh percakapan",
+            "tab Tools, dengan mengaktifkan code execution"
           ],
-          correctAnswer: 1,
-          explanation: 'Toggle Instrumental menginstruksikan model AI untuk menghasilkan instrumen murni tanpa menambahkan vokal.',
+          "correctAnswer": 2,
+          "explanation": "System instructions menyimpan aturan yang berlaku terus. Menulis ulang di tiap prompt memakan waktu dan mudah terlewat."
         },
         {
-          id: 'q19-4',
-          question: 'Manakah dari navigasi berikut yang berfungsi untuk mendengarkan lagu-lagu rekomendasi komunitas secara streaming?',
-          options: [
-            'Trash Box',
-            'Radio (dengan indikator badge jumlah pendengar aktif)',
-            'Setting IP Address',
-            'Log Out',
+          "id": "q18-4",
+          "question": "Di Build, satu fitur berhenti bekerja setelah Anda meminta lima perubahan sekaligus. Langkah terbaik berikutnya adalah...",
+          "options": [
+            "meminta lima perubahan lagi dengan kalimat lebih panjang",
+            "meminta Build membangun ulang seluruh aplikasi dari awal dalam satu pesan panjang",
+            "mengganti model ke yang lebih besar tanpa mengubah permintaan",
+            "meminta satu perubahan per pesan dan menguji tiap hasilnya di Preview"
           ],
-          correctAnswer: 1,
-          explanation: 'Fitur Radio pada Treblo menyajikan streaming lagu-lagu buatan komunitas yang dapat didengarkan secara langsung.',
+          "correctAnswer": 3,
+          "explanation": "Perubahan bertahap memudahkan menemukan sumber masalah. Mengganti model atau mengulang permintaan besar tidak menunjukkan penyebabnya."
         },
+        {
+          "id": "q18-5",
+          "question": "Anda bertanya tentang peraturan yang baru berubah bulan ini. Setelan apa yang membantu jawaban lebih mutakhir dan bisa dicek?",
+          "options": [
+            "Menurunkan temperature ke nol",
+            "Menulis 'jawab dengan benar' di akhir prompt",
+            "Mengaktifkan grounding dengan Google Search dan membuka sumbernya",
+            "Menaikkan thinking level ke tertinggi tanpa tool tambahan atau sumber luar"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Grounding memungkinkan model memakai hasil pencarian dan menampilkan sumber. Temperature atau kalimat penegas tidak menambah pengetahuan terbaru."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Grounding",
+          "question": "Anda perlu jawaban tentang perubahan aturan pajak terbaru dengan sumber yang bisa diperiksa. Kemampuan AI Studio mana yang paling relevan?",
+          "options": [
+            "Structured outputs, agar jawaban dikembalikan sebagai JSON yang rapi dan konsisten",
+            "Grounding dengan Google Search, lalu membuka sumber yang ditampilkan",
+            "Mode Build, agar aplikasi pencari informasi pajak dibuat lewat chat",
+            "Thinking level, agar model menalar lebih dalam tanpa sumber luar"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Grounding membuat jawaban bersandar pada pencarian dan menampilkan sumber untuk diperiksa. Structured outputs hanya mengatur bentuk keluaran, bukan kesegaran informasinya."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Toggle tool",
+          "question": "Anda hanya menguji prompt ringkasan teks biasa yang tidak butuh data terbaru. Bagaimana sebaiknya Anda memperlakukan toggle tool?",
+          "options": [
+            "Matikan tool yang tidak diperlukan dan aktifkan hanya yang sesuai tugas",
+            "Aktifkan semua tool agar jawaban selalu lebih lengkap dan akurat di setiap prompt",
+            "Aktifkan function calling karena itu wajib untuk setiap prompt",
+            "Biarkan semua tool menyala lalu hapus chip-nya setelah Run"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Toggle tool sebaiknya sesuai tugas, dan tool yang tidak perlu dimatikan. Menyalakan semuanya tidak membuat jawaban otomatis lebih akurat."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: System instructions",
+          "question": "Bot dukungan pelanggan Anda harus selalu menjawab sopan dalam maksimal tiga kalimat. Di mana aturan itu paling tepat diletakkan?",
+          "options": [
+            "Diulang di setiap pesan pengguna agar tidak dilupakan model",
+            "Di kolom temperature, dengan menaikkan nilainya sampai jawaban singkat",
+            "Di tab Preview, karena tab itu menentukan gaya jawaban Playground",
+            "Di system instructions, sedangkan tugas spesifik ditulis di prompt"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Aturan tetap seperti peran dan batas panjang cocok di system instructions karena berlaku di setiap giliran. Temperature mengatur variasi jawaban, bukan aturan format."
+        }
+      }
+    }
   },
   {
-    id: 20,
-    slug: 'fathom',
-    title: 'Fathom (AI Meeting Notetaker)',
-    subtitle: 'Transkripsi Otomatis, Ringkasan Cerdas, dan Ekstraksi Action Items Rapat',
-    icon: 'Video',
-    badge: 'AI Notetaker & Assistant',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Asisten Notetaker & Rekaman Rapat Cerdas berbasis AI',
-        description: 'Fathom adalah platform AI Meeting Notetaker terkemuka yang secara otomatis merekam, mentranskrip, menyimpulkan, dan mengekstrak Action Items dari rapat online (Google Meet, Zoom, MS Teams). Dengan fitur Ask Fathom, pengguna dapat mengajukan pertanyaan lintas-rapat atau khusus pada satu rekaman untuk mendapatkan wawasan instan.',
-        developer: 'Fathom Video Inc.',
-        releaseYear: '2024 - Sekarang',
-        keyAdvantages: [
+    "id": 19,
+    "slug": "sonauto",
+    "title": "Sonauto / Treblo (AI Music Generator)",
+    "subtitle": "Generasi Musik & Lirik AI Utuh dengan Treblo Engine v3",
+    "icon": "Music",
+    "badge": "AI Music Generator",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Ubah ide cerita atau lirik buatan sendiri menjadi lagu lengkap dengan vokal atau instrumental",
+        "description": "Sonauto adalah generator musik AI yang membuat lagu utuh dari deskripsi teks, daftar style tags, dan lirik yang Anda tulis sendiri. Pada simulasi modul ini, antarmukanya disebut Treblo dan dibagi dua tahap: halaman awal untuk menuliskan ide, lalu workspace untuk memilih mode Simple atau Advanced, mengisi lirik dan tags, menyalakan opsi Instrumental, dan memutar hasilnya.",
+        "developer": "Sonauto",
+        "releaseYear": "2024 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Automatic AI Transcription & Summary',
-            description: 'Mentranskrip percakapan pembicara secara tepat dan menyusun ringkasan terstruktur (Tujuan Rapat, Pokok Penting).',
-            icon: 'FileText',
+            "title": "Dari ide singkat ke lagu utuh",
+            "description": "Satu kalimat cerita sudah cukup sebagai titik awal. Anda tidak perlu bisa membaca not atau memainkan alat musik.",
+            "icon": "Music"
           },
           {
-            title: 'Cross-Meeting Ask Fathom',
-            description: 'Dapatkan jawaban instan dari seluruh riwayat rapat Anda dengan bertanya pada AI Asisten.',
-            icon: 'Sparkles',
+            "title": "Kontrol lewat lirik dan style tags",
+            "description": "Di mode Advanced Anda menulis lirik sendiri dan menambahkan tags untuk genre, suasana, dan instrumen, sehingga kata-kata penting seperti nama program tetap dinyanyikan sesuai tulisan.",
+            "icon": "Sliders"
           },
           {
-            title: 'AI Action Items & One-Click Copy',
-            description: 'Mengekstrak tugas secara otomatis lengkap dengan timestamp dan nama penanggung jawab, serta siap disalin ke email follow-up.',
-            icon: 'CheckSquare',
+            "title": "Opsi instrumental",
+            "description": "Matikan vokal untuk membuat musik latar video, podcast, atau presentasi.",
+            "icon": "Headphones"
           },
           {
-            title: 'Comprehensive Meeting Hub',
-            description: 'Kelola My Calls, Team Calls, Playlists, Alerts kata kunci, dan integrasi Deals CRM dalam satu dasbor rapi.',
-            icon: 'Video',
-          },
+            "title": "Pustaka lagu di satu tempat",
+            "description": "Hasil generate muncul sebagai daftar yang bisa diputar ulang, diberi judul, ditandai favorit, dan dikelompokkan ke playlist.",
+            "icon": "Disc"
+          }
         ],
-        bestFor: [
-          'Tim proyek dan pengembang Maxy Academy yang sering mengadakan sesi sync online',
-          'Manajer dan pimpinan yang membutuhkan rekap keputusan dan tugas tanpa mencatat manual',
-          'Profesional yang ingin merangkum rapat lintas-minggu secara cepat lewat Ask Fathom',
+        "bestFor": [
+          "Membuat jingle, lagu pembuka, atau lagu tema untuk acara dan kampanye internal",
+          "Membuat musik latar tanpa vokal untuk video tutorial, podcast, dan slide presentasi",
+          "Mencoba beberapa versi aransemen dari satu lirik sebelum memilih yang paling cocok"
         ],
-        uniqueCapabilities: [
-          'Alur kerja 2 Tahap Utama: Halaman My Calls (list rekaman) & Call Detail (video player, summary, transcript, ask fathom, action items)',
-          'Asisten Cerdas Ask Fathom (Account-level & Call-level) dengan dukungan prompt interaktif dan quick-chips',
-          'Ekstraksi Action Items cerdas berbasis AI dengan timestamp, nama penanggung jawab, checklist, dan fitur salin email follow-up',
-        ],
+        "uniqueCapabilities": [
+          "Dua cara memulai: ide singkat berbahasa biasa, atau lirik lengkap dengan penanda bagian lagu",
+          "Style tags yang menggabungkan genre, suasana, tempo, instrumen, dan karakter vokal dalam satu isian",
+          "Pemutar tetap di bagian bawah layar dan panel detail yang menampilkan prompt asli serta lirik hasil"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Fathom Studio',
-        badgeText: 'AI Meeting Notetaker & Assistant',
-        themeColor: 'cyan',
-        initialPrompt: 'Summarize my meetings from this week',
-        simulatedResponse: 'Fathom AI menganalisis seluruh rekaman rapat minggu ini...',
-        hotspots: [],
-        specialControls: {
-          type: 'fathom-studio',
-          title: 'Fathom Interactive Studio',
-          description: 'Eksplorasi dua tahap utama: My Calls (daftar rekaman & Ask Fathom) dan Call Detail (Video player, Summary, Transcript, Ask Fathom, dan Action Items checklist).',
-        },
-      },
-      promptingGuide: {
-        llmName: 'Fathom AI Prompting & Feature Guide',
-        summary: 'Prompting di Fathom melibatkan dua aspek utama: (1) Cara bertanya efektif ke Ask Fathom (spesifik tentang keputusan, tugas, atau topik), dan (2) Cara memanfaatkan fitur pendukung (mode ringkasan Enhanced, transkrip langsung untuk kutipan, dan Action Items untuk follow-up email).',
-        bestPractices: [
-          'Gunakan Pertanyaan Spesifik di Ask Fathom: Ajukan pertanyaan terfokus seperti "Apa saja 3 keputusan utama rapat ini?" atau "Siapa yang bertanggung jawab menyiapkan Google Form?".',
-          'Manfaatkan Mode Ringkasan Enhanced & Bahasa ID: Gunakan mode Enhanced untuk hasil berstruktur poin penting dan pilih bahasa Indonesia untuk kenyamanan tim.',
-          'Verifikasi Kutipan Langsung via Transkrip: Gunakan fitur Search Transcript untuk menemukan momen spesifik percakapan dan stempel waktu.',
-          'Kelola Checklist Action Items: Centang tugas yang telah selesai dan manfaatkan tombol Copy Follow-up Email untuk komunikasi tim cepat.',
-          'Gunakan Ask Fathom Lintas-Rapat (My Calls Panel): Tanya ringkasan rapat seminggu terakhir atau janji tugas yang pernah diucapkan.',
+      "interactiveReplica": {
+        "llmName": "Sonauto / Treblo AI Music Generator",
+        "badgeText": "Generator Musik AI",
+        "themeColor": "from-rose-600 to-pink-600",
+        "initialPrompt": "Lagu country pop tentang WiFi mati tepat saat presentasi, vokal pria, gitar akustik, tempo sedang",
+        "simulatedResponse": "Lagu \"WiFi Putus Saat Presentasi\" selesai dibuat. Lirik dan aransemen country pop sudah muncul di daftar lagu dan siap diputar.",
+        "hotspots": [
+          {
+            "id": "landing-hero",
+            "x": 50,
+            "y": 25,
+            "title": "Halaman awal",
+            "description": "Menampilkan menu navigasi dan headline yang mengajak Anda mengubah ide menjadi lagu penuh.",
+            "iconName": "Music",
+            "tag": "Tahap 1"
+          },
+          {
+            "id": "landing-prompt-entry",
+            "x": 50,
+            "y": 50,
+            "title": "Kolom ide lagu",
+            "description": "Tulis ide dengan bahasa sehari-hari, lalu klik \"Make my song\" untuk berpindah ke workspace, atau buka mode Advanced.",
+            "iconName": "Send",
+            "tag": "Tahap 1"
+          },
+          {
+            "id": "workspace-sidebar",
+            "x": 10,
+            "y": 35,
+            "title": "Sidebar workspace dan library",
+            "description": "Berisi menu Home, Search, Radio, dan Create, serta pustaka pribadi: playlist, My Music, dan Liked Songs.",
+            "iconName": "FolderKanban",
+            "tag": "Tahap 2"
+          },
+          {
+            "id": "workspace-[#0f0d0e]-generate-panel",
+            "x": 30,
+            "y": 45,
+            "title": "Panel generate",
+            "description": "Pilih tab Simple atau Advanced, isi prompt atau lirik, atur toggle Instrumental, lalu klik Generate.",
+            "iconName": "Sliders",
+            "tag": "Tahap 2"
+          },
+          {
+            "id": "workspace-songs-list",
+            "x": 55,
+            "y": 45,
+            "title": "Daftar lagu",
+            "description": "Setiap hasil generate muncul sebagai baris dengan tombol play, judul yang bisa diedit, dan durasi. Gunakan filter atau pencarian untuk menemukan lagu lama.",
+            "iconName": "List",
+            "tag": "Tahap 2"
+          },
+          {
+            "id": "workspace-song-detail",
+            "x": 80,
+            "y": 45,
+            "title": "Panel detail lagu",
+            "description": "Menampilkan waveform, prompt asli, dan lirik hasil yang bisa disalin untuk direvisi pada generate berikutnya.",
+            "iconName": "FileText",
+            "tag": "Tahap 2"
+          },
+          {
+            "id": "workspace-bottom-player",
+            "x": 50,
+            "y": 92,
+            "title": "Pemutar di bawah layar",
+            "description": "Tetap terlihat saat Anda berpindah halaman, lengkap dengan tombol putar, jeda, dan progress bar.",
+            "iconName": "Headphones",
+            "tag": "Tahap 2"
+          }
         ],
-        tips: [
-          {
-            title: 'Bertanya Efektif ke Ask Fathom (Meeting-Level)',
-            featureName: 'Tab Ask Fathom di Detail Rapat',
-            badge: 'Specific Prompting',
-            promptExample: 'Why was this meeting scheduled and what are the top 2 blockers?',
-            explanation: 'Memberikan pertanyaan berfokus membantu Fathom mengekstrak konteks esensial dari transkrip tanpa menyajikan teks terlalu panjang.',
-            proTip: 'Gunakan quick-chips "Why was this meeting scheduled?" untuk wawasan awal instan.',
-          },
-          {
-            title: 'Pemanfaatan Ask Fathom Lintas-Rapat (Account-Level)',
-            featureName: 'Panel Ask Fathom di My Calls',
-            badge: 'Cross-Meeting AI',
-            promptExample: 'Summarize my meetings from this week and list urgent promises I made',
-            explanation: 'Mengakses seluruh memori rapat Anda untuk memunculkan janji tugas dan isu mendesak lintas tim.',
-            proTip: 'Atur filter scope ke "My Calls" atau "Team Calls" sesuai kebutuhan pencarian.',
-          },
-          {
-            title: 'Penyusunan Ringkasan & Salin Follow-Up Email',
-            featureName: 'Tab Summary & Action Items',
-            badge: 'Workflow & Export',
-            promptExample: 'Klik Enhanced Summary → ID Bahasa → Copy Summary / Copy Follow-up Email',
-            explanation: 'Menghasilkan draf ringkasan siap pakai dan email follow-up profesional untuk langsung dikirimkan ke grup tim.',
-            proTip: 'Semua Action Items dilengkapi stempel waktu timestamp (@ 6:59) sehingga mudah diklik.',
-          },
-          {
-            title: 'Pemanfaatan Fitur Pendukung (Team Calls, Playlists, Alerts, Deals)',
-            featureName: 'Navigasi Tambahan Dashboard',
-            badge: 'Advanced Navigation',
-            promptExample: 'Gunakan Team Calls untuk akses rapat bersama, Playlists untuk klip terbaik, Alerts untuk notifikasi kata kunci.',
-            explanation: 'Mempermudah kolaborasi tim skala besar dan pemantauan prospek bisnis pada CRM.',
-            proTip: 'Fitur Alerts membantu mengetahui kapan nama proyek seperti "Maxy AI" disebut dalam rapat.',
-          },
-        ],
+        "specialControls": {
+          "type": "treblo-studio",
+          "title": "Treblo / Sonauto AI Music Interactive 2-Stage Simulator",
+          "description": "Coba alur dari halaman awal ke workspace: ketik ide, pindah antara tab Simple dan Advanced, nyalakan Instrumental, lalu putar hasilnya."
+        }
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Sonauto / Treblo Prompting Guide",
+        "summary": "Hasil lagu paling dipengaruhi oleh tiga hal: cerita atau suasana yang jelas, style tags yang konkret, dan lirik yang Anda tulis sendiri bila kata-katanya tidak boleh berubah. Mulailah dengan ide singkat, dengarkan, lalu ubah satu elemen per percobaan agar Anda tahu perubahan mana yang berpengaruh.",
+        "bestPractices": [
+          "Ceritakan situasi yang spesifik, misalnya \"WiFi mati saat presentasi\", bukan hanya \"lagu lucu\".",
+          "Sebutkan genre, tempo, instrumen, dan karakter vokal dalam style tags, misalnya \"country pop, 120 bpm, gitar akustik, vokal pria\".",
+          "Tulis lirik sendiri di mode Advanced bila nama merek atau pesan tertentu harus dinyanyikan persis, dan tandai tiap bagian dengan [Verse] atau [Chorus].",
+          "Nyalakan Instrumental untuk musik latar, dan jangan menambahkan lirik panjang pada percobaan itu.",
+          "Hindari tags yang saling bertentangan, seperti \"balada pelan\" bersama \"170 bpm\" dan \"metal agresif\".",
+          "Dengarkan seluruh lagu sebelum dipakai, lalu cek syarat lisensi layanan bila lagu akan dipublikasikan atau dipakai untuk iklan."
+        ],
+        "tips": [
+          {
+            "title": "Mulai dari ide cerita",
+            "featureName": "Kolom ide di halaman awal",
+            "badge": "Mode Simple",
+            "promptExample": "Lagu synthwave bertempo cepat tentang mahasiswa yang begadang memperbaiki bug sampai aplikasinya akhirnya berjalan, vokal wanita, suasana optimis.",
+            "explanation": "Prompt ini memuat situasi, emosi, genre, tempo, dan vokal, sehingga model punya cukup bahan untuk menulis lirik dan aransemen sendiri.",
+            "proTip": "Jika hasil pertama terlalu jauh, ubah satu hal saja, misalnya genre, lalu bandingkan."
+          },
+          {
+            "title": "Lirik sendiri dengan struktur",
+            "featureName": "Tab Advanced",
+            "badge": "Lirik Kustom",
+            "promptExample": "[Verse 1]\nLaptop terbuka, kopi mulai dingin\nBaris kode pertama belum juga jalan\n[Chorus]\nPelan-pelan, pasti sampai\nTiap error jadi pelajaran",
+            "explanation": "Penanda bagian membantu lagu punya bentuk yang jelas, dan lirik tertulis membuat kata kunci Anda tidak diganti model.",
+            "proTip": "Pisahkan lirik dan style tags: lirik berisi kata yang dinyanyikan, tags berisi gaya musiknya."
+          },
+          {
+            "title": "Style tags yang konkret",
+            "featureName": "Isian style tags",
+            "badge": "Style Tags",
+            "promptExample": "indie folk, 95 bpm, gitar akustik, cello, vokal wanita lembut, hangat, nuansa sore hari",
+            "explanation": "Tags yang menyebut instrumen dan tempo memberi arah lebih tegas daripada kata sifat umum seperti \"enak didengar\".",
+            "proTip": "Pakai 4 sampai 6 tags yang sejalan. Terlalu banyak tags membuat arah gaya kabur."
+          },
+          {
+            "title": "Musik latar tanpa vokal",
+            "featureName": "Toggle Instrumental",
+            "badge": "Instrumental",
+            "promptExample": "lofi hip hop, 85 bpm, piano elektrik, drum lembut, suasana tenang untuk video tutorial berdurasi 3 menit",
+            "explanation": "Dengan Instrumental menyala, deskripsi difokuskan pada suasana dan instrumen, bukan pada cerita atau lirik.",
+            "proTip": "Sebut penggunaannya (tutorial, podcast, intro) agar suasananya sesuai fungsi."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q20-1',
-          question: 'Apakah dua tahap utama dalam tampilan interaktif Fathom?',
-          options: [
-            'Tahap 1: Edit Video dan Tahap 2: Export MP4.',
-            'Tahap 1: My Calls (daftar rekaman & Ask Fathom account-level) dan Tahap 2: Call Detail (Video player, Summary, Transcript, Ask Fathom, & Action Items).',
-            'Tahap 1: Beli Lisensi dan Tahap 2: Log Out.',
-            'Tahap 1: Kirim Email dan Tahap 2: Print Kertas.',
+          "id": "q19-1",
+          "question": "Anda membutuhkan musik latar 2 menit untuk video tutorial dan tidak ingin ada suara penyanyi. Langkah mana yang tepat?",
+          "options": [
+            "Tulis lirik panjang di mode Advanced lalu minta vokal dibuat sangat pelan di prompt",
+            "Pakai mode Simple tanpa prompt supaya hasilnya netral",
+            "Nyalakan toggle Instrumental dan deskripsikan genre, tempo, serta suasananya",
+            "Generate lagu bervokal lalu hapus suaranya secara manual"
           ],
-          correctAnswer: 1,
-          explanation: 'Fathom membagi antarmuka menjadi halaman My Calls (list rekaman) dan Call Detail saat satu rekaman dipilih.',
+          "correctAnswer": 2,
+          "explanation": "Toggle Instrumental membuat model menghasilkan musik tanpa vokal. Lirik pada percobaan ini hanya akan membingungkan arah hasil."
         },
         {
-          id: 'q20-2',
-          question: 'Bagaimana cara bertanya paling efektif pada fitur Ask Fathom?',
-          options: [
-            'Menanyakan hal acak yang tidak berhubungan dengan rapat.',
-            'Mengajukan pertanyaan spesifik seputar keputusan, action items, atau topik tertentu ketimbang pertanyaan umum.',
-            'Mengosongkan kolom input pertanyaan.',
-            'Mengetik dalam bahasa yang tidak dipahami.',
+          "id": "q19-2",
+          "question": "Anda ingin nama program \"Maxy Academy\" dinyanyikan persis pada bagian chorus. Cara yang paling dapat diandalkan?",
+          "options": [
+            "Tulis lirik sendiri di mode Advanced dan letakkan nama itu di bagian [Chorus]",
+            "Sebut nama program di prompt Simple dan berharap model memakainya persis di chorus",
+            "Isi nama program di style tags",
+            "Nyalakan Instrumental lalu tambahkan nama program sebagai judul"
           ],
-          correctAnswer: 1,
-          explanation: 'Pertanyaan spesifik membantu AI memilah transkrip dan menyajikan jawaban yang presisi.',
+          "correctAnswer": 0,
+          "explanation": "Lirik yang Anda tulis menjadi bahan yang dinyanyikan. Prompt Simple hanya memberi ide, sehingga model bebas menulis lirik sendiri."
         },
         {
-          id: 'q20-3',
-          question: 'Apakah fungsi utama tombol "Copy Follow-up Email" pada panel Action Items?',
-          options: [
-            'Menghapus semua tugas dari daftar.',
-            'Menghasilkan draf email ringkasan tugas dan penanggung jawab yang siap dikirimkan ke anggota tim.',
-            'Mematikan kamera pengguna.',
-            'Mengubah judul rapat menjadi bahasa asing.',
+          "id": "q19-3",
+          "question": "Mana prompt yang paling mungkin menghasilkan lagu sesuai harapan?",
+          "options": [
+            "Buatkan lagu yang bagus dan enak didengar",
+            "Lagu tentang kuliah",
+            "Lagu apa saja yang cocok untuk anak muda",
+            "Lagu pop punk 160 bpm tentang tugas kuliah menumpuk di akhir semester, gitar distorsi, vokal pria penuh semangat"
           ],
-          correctAnswer: 1,
-          explanation: 'Tombol Copy Follow-up Email menyusun daftar tugas terstruktur yang siap ditempelkan pada email komunikasi tim.',
+          "correctAnswer": 3,
+          "explanation": "Prompt yang baik memuat situasi, genre, tempo, instrumen, dan vokal. Tiga pilihan lain terlalu umum sehingga model menebak."
         },
         {
-          id: 'q20-4',
-          question: 'Manakah dari fitur navigasi tambahan Fathom yang berfungsi memberi notifikasi otomatis saat kata kunci tertentu diucapkan dalam rapat?',
-          options: [
-            'Playlists',
-            'Alerts',
-            'Deals',
-            'Trash Box',
+          "id": "q19-4",
+          "question": "Setelah dua kali generate, hasilnya terdengar kurang pas. Strategi revisi mana yang paling efisien?",
+          "options": [
+            "Ganti seluruh prompt dengan topik baru setiap kali hasilnya terasa kurang pas, tanpa catatan",
+            "Ubah satu elemen, misalnya genre atau tempo, lalu bandingkan dengan versi sebelumnya",
+            "Tambahkan sebanyak mungkin tags baru sekaligus",
+            "Hapus semua lirik dan mulai dari nol tanpa catatan"
           ],
-          correctAnswer: 1,
-          explanation: 'Fitur Alerts mengirimkan notifikasi saat kata kunci penting yang telah Anda pantau disebutkan selama rapat.',
+          "correctAnswer": 1,
+          "explanation": "Mengubah satu elemen membuat Anda tahu penyebab perbedaan hasil. Mengganti semuanya sekaligus menghilangkan petunjuk itu."
         },
+        {
+          "id": "q19-5",
+          "question": "Apa fungsi penanda seperti [Verse] dan [Chorus] pada lirik di tab Advanced?",
+          "options": [
+            "Menandai bagian lagu agar lirik punya struktur yang jelas",
+            "Menentukan bahasa nyanyian",
+            "Mengatur volume tiap bagian lagu",
+            "Memisahkan lagu menjadi beberapa file terpisah saat diunduh per bagian"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Penanda bagian umum dipakai untuk memberi bentuk pada lirik. Bahasa dan volume tidak diatur dengan penanda tersebut."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Lagu dengan lirik tetap",
+          "question": "Tim pelatihan ingin jingle yang menyanyikan nama program \"Fullstack Web\" persis seperti tertulis. Cara mana yang paling dapat diandalkan?",
+          "options": [
+            "Menulis ide singkat di mode Simple dan berharap nama program ikut dinyanyikan persis sama",
+            "Mengulang nama program berkali-kali di dalam isian style tags",
+            "Menulis lirik sendiri di mode Advanced, lalu mengisi style tags untuk gaya musiknya",
+            "Menyalakan Instrumental agar nama program tidak salah dinyanyikan"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Di mode Advanced kata-kata dalam lirik tertulis dipakai apa adanya. Mode Simple membiarkan model menulis liriknya sendiri, dan style tags hanya mengatur gaya musik, bukan isi nyanyian."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Panel detail lagu",
+          "question": "Setelah lagu jadi, Anda ingin menyalin lirik hasil dan melihat prompt aslinya untuk bahan revisi. Bagian simulator mana yang menampilkannya?",
+          "options": [
+            "Panel detail lagu",
+            "Pemutar di bawah layar",
+            "Sidebar workspace dan library",
+            "Kolom ide lagu di halaman awal"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Panel detail menampilkan waveform, prompt asli, dan lirik hasil yang bisa disalin. Pemutar bawah hanya mengatur pemutaran, dan sidebar berisi playlist serta pustaka pribadi."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Style tags yang konkret",
+          "question": "Anda ingin lagu bernuansa sore yang hangat. Isian style tags mana yang paling sesuai dengan praktik terbaik?",
+          "options": [
+            "enak didengar, bagus, keren, populer, modern, menarik",
+            "balada pelan, 170 bpm, metal agresif, lembut, EDM, akustik, vokal pria serak",
+            "lagu sore, lagu santai, lagu yang enak untuk dinikmati sendiri",
+            "indie folk, 95 bpm, gitar akustik, cello, vokal wanita lembut, hangat"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Genre, tempo, instrumen, dan karakter vokal yang sejalan memberi arah tegas. Kata sifat umum terlalu samar, dan tags yang saling bertentangan membuat arah gaya kabur."
+        }
+      }
+    }
   },
   {
-    id: 21,
-    slug: 'gemini-gems',
-    title: 'Gemini Custom Gems',
-    subtitle: 'Asisten AI Kustom dengan System Instructions Tetap dan Alur Kerja Terstruktur',
-    icon: 'Gem',
-    badge: 'AI Assistant & Gems Manager',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Personalisasi Asisten AI Terdedikasi untuk Alur Kerja Spesifik',
-        description: 'Gemini Custom Gems memungkinkan Anda membuat versi khusus Gemini yang memiliki peran, batasan, dan instruksi sistem (system instructions) tetap. Dengan Gem, Anda tidak perlu lagi mengetik ulang latar belakang atau format output di setiap percakapan baru. Modul ini membahas pembuatan, pengelolaan, serta tips pemicuan Gem untuk hasil kerja yang konsisten.',
-        developer: 'Google DeepMind / Google AI',
-        releaseYear: '2024 - Sekarang',
-        keyAdvantages: [
+    "id": 20,
+    "slug": "fathom",
+    "title": "Fathom (AI Meeting Notetaker)",
+    "subtitle": "Transkripsi Otomatis, Ringkasan Cerdas, dan Ekstraksi Action Items Rapat",
+    "icon": "Video",
+    "badge": "AI Notetaker & Assistant",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Rekam, transkrip, dan ringkas rapat online otomatis, lalu tanyakan isinya kapan saja",
+        "description": "Fathom adalah AI notetaker untuk rapat video di Zoom, Google Meet, dan Microsoft Teams. Setelah rapat selesai, Fathom menyiapkan rekaman, transkrip, ringkasan, dan daftar tugas. Lewat Ask Fathom, Anda bisa bertanya tentang satu rapat atau beberapa rapat sekaligus, misalnya \"apa keputusan yang disepakati?\". Ketersediaan sebagian fitur bergantung pada paket, jadi cek halaman paket Fathom sebelum mengandalkannya.",
+        "developer": "Fathom",
+        "releaseYear": "2020 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'System Instructions Tetap',
-            description: 'Gem mengingat peran, aturan, dan batasan tanpa perlu instruksi berulang pada setiap percakapan baru.',
-            icon: 'Sparkles',
+            "title": "Catatan rapat tanpa mengetik",
+            "description": "Transkrip dan ringkasan tersedia setelah rapat, sehingga Anda bisa fokus berdiskusi.",
+            "icon": "FileText"
           },
           {
-            title: 'Gems Manager Hub',
-            description: 'Kelola Gems made by Labs, Gem bawaan Google, dan Gem Saya dalam satu antarmuka terorganisir.',
-            icon: 'Gem',
+            "title": "Tanya jawab atas isi rapat",
+            "description": "Ask Fathom menjawab pertanyaan tentang satu rapat, atau beberapa rapat sekaligus, berdasarkan rekaman Anda.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Pratinjau Real-Time',
-            description: 'Uji coba instruksi dan perilaku Gem secara langsung saat mengetik Nama dan Petunjuk.',
-            icon: 'Eye',
+            "title": "Action items dan draf follow-up",
+            "description": "Tugas yang disebut dalam rapat dikumpulkan sebagai daftar, lalu bisa disalin sebagai draf email tindak lanjut.",
+            "icon": "CheckSquare"
           },
           {
-            title: 'Integrasi Google Workspace',
-            description: 'Gunakan Gem kustom Anda di seluruh ekosistem Gemini untuk Workspace secara mulus.',
-            icon: 'LayoutGrid',
-          },
+            "title": "Rujukan ke momen rekaman",
+            "description": "Setiap tugas dan kutipan dapat ditelusuri ke bagian rekaman, sehingga mudah dicek ulang.",
+            "icon": "Video"
+          }
         ],
-        bestFor: [
-          'Tim dan staf Maxy Academy yang membutuhkan asisten AI dengan instruksi baku (mis. screening CV, review kode, pemetaan materi)',
-          'Pengembang dan manajer proyek yang ingin menghemat waktu dari pembuatan prompt berulang',
-          'Pengguna yang ingin membagikan alur kerja AI terstruktur kepada rekan kerja',
+        "bestFor": [
+          "Tim yang sering rapat sinkronisasi mingguan dan butuh catatan keputusan yang seragam",
+          "Manajer yang ingin rekap tugas dan penanggung jawab tanpa menyalin dari ingatan",
+          "Peserta rapat yang ingin mencari kembali kalimat tertentu lewat transkrip, bukan menonton ulang seluruh rekaman"
         ],
-        uniqueCapabilities: [
-          'Alur kerja 2 Tahap Utama: TAHAP 1 - Beranda Chat & Gem Manager (Labs, Google, Gem Saya) & TAHAP 2 - Pembuatan Gem Baru (Nama, Deskripsi, Petunjuk, Alat) & Chat Gem Kustom',
-          'Simulasi real-time update panel Pratinjau saat mengetik nama Gem dan tombol Sempurnakan Petunjuk berbasis AI Magic',
-          'Penyesuaian penuh data fiktif relevan Maxy Academy tanpa data pribadi',
-        ],
+        "uniqueCapabilities": [
+          "Dua tingkat Ask Fathom: pada satu rapat, dan pada kumpulan rapat di halaman My Calls",
+          "Pilihan gaya ringkasan dan bahasa keluaran untuk menyesuaikan pembaca",
+          "Tab Action Items dengan daftar centang dan tombol salin email tindak lanjut"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Gemini Gems Studio',
-        badgeText: 'Google Custom Gems',
-        themeColor: 'blue',
-        initialPrompt: 'Buat Gem kustom untuk Maxy Academy',
-        simulatedResponse: 'Gemini Custom Gems Studio siap digunakan...',
-        hotspots: [],
-        specialControls: {
-          type: 'gemini-gems-studio',
-          title: 'Gemini Custom Gems Interactive Studio',
-          description: 'Eksplorasi dua tahap utama: TAHAP 1 (Beranda Chat & Gem Manager) dan TAHAP 2 (Form Pembuatan Gem Baru dengan Live Preview & Chat Kustom).',
-        },
-      },
-      promptingGuide: {
-        llmName: 'Gemini Custom Gems Prompting & Instructions Guide',
-        summary: 'Panduan prompting pada Custom Gems mencakup DUA aspek penting: (1) Cara menulis Petunjuk (System Instructions) yang efektif saat membuat Gem baru (menentukan peran spesifik, batasan tugas, dan format output baku), dan (2) Cara berinteraksi dengan Gem yang sudah jadi (memberikan konteks tambahan di prompt interaktif, serta kapan sebaiknya membuat Gem baru vs memakai chat biasa).',
-        bestPractices: [
-          'Tentukan Peran dan Spesialisasi Spesifik di Field "Petunjuk": Mulai dengan kalimat "Kamu adalah [Nama Peran] di Maxy Academy..." untuk mengunci identitas AI.',
-          'Tetapkan Batasan Tugas dan Format Output: Tuliskan dengan jelas apa yang BOLEH dan TIDAK BOLEH dilakukan, serta minta format terstruktur seperti tabel atau bullet points.',
-          'Gunakan Fitur "Sempurnakan Petunjuk" (Magic Improve): Manfaatkan AI bawaan untuk melengkapi instruksi yang kurang mendalam.',
-          'Beri Konteks Spesifik saat Berinteraksi di Chat: Karena Gem sudah tahu perannya, Anda tinggal memasukkan data spesifik (mis. teks CV atau draf modul).',
-          'Evaluasi Kapan Membuat Gem Baru vs Chat Biasa: Buat Gem Baru untuk alur kerja yang diulang lebih dari 3 kali. Pakai Chat Biasa untuk pertanyaan acak sekali pakai.',
+      "interactiveReplica": {
+        "llmName": "Fathom Studio",
+        "badgeText": "AI Meeting Notetaker",
+        "themeColor": "cyan",
+        "initialPrompt": "Apa saja keputusan dan tugas dari rapat sinkronisasi minggu ini?",
+        "simulatedResponse": "Dari rapat minggu ini ada dua keputusan: jadwal uji coba dimajukan ke Kamis, dan materi pelatihan dibagi per divisi. Tiga tugas tercatat, masing-masing dengan penanggung jawab.",
+        "hotspots": [
+          {
+            "id": "fathom-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "My Calls, Team Calls, dan Playlists",
+            "description": "My Calls berisi rapat Anda, Team Calls berisi rapat yang dibagikan ke tim, dan Playlists mengumpulkan klip pilihan.",
+            "tag": "Navigasi"
+          },
+          {
+            "id": "fathom-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Ask Fathom",
+            "description": "Ajukan pertanyaan spesifik, misalnya \"apa janji yang saya ucapkan minggu ini?\" atau \"siapa menyiapkan formulir pendaftaran?\".",
+            "tag": "Asisten AI"
+          },
+          {
+            "id": "fathom-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Detail rapat: Summary dan Transcript",
+            "description": "Summary menampilkan tujuan dan poin utama. Transcript memuat percakapan lengkap yang bisa dicari berdasarkan kata.",
+            "tag": "Rincian Rapat"
+          },
+          {
+            "id": "fathom-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Gaya ringkasan dan bahasa",
+            "description": "Ubah format ringkasan dan bahasa keluaran sesuai pembaca, misalnya ringkas untuk atasan atau lengkap untuk tim.",
+            "tag": "Pengaturan"
+          },
+          {
+            "id": "fathom-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Action Items",
+            "description": "Daftar tugas hasil rapat dengan penanggung jawab dan rujukan waktu rekaman. Centang yang sudah selesai atau salin sebagai email tindak lanjut.",
+            "tag": "Tindak Lanjut"
+          }
         ],
-        tips: [
-          {
-            title: 'Cara Menulis Field "Petunjuk" (System Instruction) Efektif',
-            featureName: 'Form Pembuatan Gem > Field Petunjuk',
-            badge: 'System Prompting',
-            promptExample: 'Kamu adalah Recruitment Screener AI di Maxy Academy. Tugas: (1) Ekstrak data CV, (2) Hitung skor relevansi dengan Job Description (0-100%), (3) Susun tabel komparasi kandidat, (4) Tuliskan 3 pertanyaan wawancara.',
-            explanation: 'Menyusun instruksi terstruktur memastikan Gem selalu menghasilkan format jawaban yang seragam setiap kali dipanggil.',
-            proTip: 'Gunakan kata kunci tegas seperti "Batasan: Jangan berasumsi jika data tidak lengkap".',
-          },
-          {
-            title: 'Cara Berinteraksi dengan Gem yang Sudah Jadi',
-            featureName: 'Tampilan Chat Gem Kustom',
-            badge: 'Active Chat',
-            promptExample: 'Berikut adalah teks CV pelamar atas nama Budi dan Job Description HR Specialist Maxy Academy. Lakukan screening sesuai alur Anda.',
-            explanation: 'Anda tidak perlu menyebutkan kembali aturan screening karena Gem sudah mengingat instruksinya secara otomatis.',
-            proTip: 'Anda bisa tetap mengubah mode model (mis. Pro Mendalam) di kolom input chat Gem.',
-          },
-          {
-            title: 'Kapan Buat Gem Baru vs Pakai Chat Biasa',
-            featureName: 'Navigasi Sidebar & Gem Manager',
-            badge: 'Workflow Strategy',
-            promptExample: 'Gunakan Chat Biasa untuk kuis sekali pakai; Buat Gem Baru untuk evaluasi mingguan tugas siswa Maxy Academy.',
-            explanation: 'Memisahkan tugas rutin ke Gem Kustom membuat riwayat percakapan lebih rapi dan efisien.',
-            proTip: 'Gunakan tombol Share/Edit untuk membagikan atau memperbarui instruksi Gem ke rekan tim.',
-          },
-          {
-            title: 'Navigasi Tambahan (Search, Saved, Share/Edit)',
-            featureName: 'Sidebar & Item Gem',
-            badge: 'Navigation Features',
-            promptExample: 'Search (cari chat/Gem), Saved (simpan pesan penting), Share/Edit (bagikan atau perbarui instruksi Gem).',
-            explanation: 'Fitur-fitur ini mempermudah pencarian aset percakapan dan pembaruan aturan kerja tim.',
-            proTip: 'Ikon tiga titik pada tiap item Gem memungkinkan penghapusan atau duplikasi Gem secara cepat.',
-          },
-        ],
+        "specialControls": {
+          "type": "fathom-studio",
+          "title": "Fathom Interactive Studio",
+          "description": "Jelajahi dua tahap: daftar rapat di My Calls dengan Ask Fathom, lalu halaman detail rapat berisi ringkasan, transkrip, dan Action Items."
+        }
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Fathom Prompting Guide",
+        "summary": "Kualitas jawaban Ask Fathom bergantung pada seberapa spesifik pertanyaannya dan seberapa jelas rapat itu berlangsung. Pakai ringkasan untuk gambaran cepat, Ask Fathom untuk pertanyaan tertentu, dan transkrip untuk memeriksa kata-kata persisnya sebelum Anda mengutip atau mengirim tugas ke orang lain.",
+        "bestPractices": [
+          "Sebutkan hal yang ingin diketahui: keputusan, tugas, hambatan, atau angka, bukan \"ceritakan rapat ini\".",
+          "Tentukan cakupan: satu rapat dari tab detailnya, atau beberapa rapat dari panel Ask Fathom di My Calls.",
+          "Cek kutipan, angka, dan nama di transkrip sebelum dipakai di dokumen resmi.",
+          "Tinjau draf email tindak lanjut dan penanggung jawab tugas sebelum dikirim.",
+          "Beri tahu peserta bahwa rapat direkam, dan pertimbangkan siapa yang boleh melihat rapat sensitif.",
+          "Sebut bahasa dan format yang Anda butuhkan, misalnya \"ringkas dalam tiga poin, bahasa Indonesia\"."
+        ],
+        "tips": [
+          {
+            "title": "Pertanyaan pada satu rapat",
+            "featureName": "Ask Fathom di halaman detail rapat",
+            "badge": "Satu Rapat",
+            "promptExample": "Sebutkan tiga keputusan yang disepakati di rapat ini, siapa yang menyetujui masing-masing, dan apa tenggat yang disebut.",
+            "explanation": "Pertanyaan yang meminta keputusan, orang, dan tenggat memaksa jawaban berisi fakta yang bisa dicek, bukan rangkuman umum.",
+            "proTip": "Jika jawabannya tampak ganjil, cari kata kuncinya di Transcript."
+          },
+          {
+            "title": "Pertanyaan lintas rapat",
+            "featureName": "Ask Fathom di My Calls",
+            "badge": "Lintas Rapat",
+            "promptExample": "Dari rapat tim produk dalam dua minggu terakhir, apa saja komitmen yang saya ucapkan dan belum ada tindak lanjutnya?",
+            "explanation": "Pertanyaan ini menentukan orang, rentang waktu, dan jenis informasi, sehingga hasilnya berupa daftar yang bisa langsung dikerjakan.",
+            "proTip": "Pilih cakupan rapat yang sesuai sebelum bertanya, supaya rapat yang tidak relevan tidak ikut terhitung."
+          },
+          {
+            "title": "Ringkasan untuk pembaca berbeda",
+            "featureName": "Pengaturan gaya ringkasan dan bahasa",
+            "badge": "Ringkasan",
+            "promptExample": "Ringkas rapat ini untuk direktur dalam lima poin: keputusan, risiko, tugas, tenggat, dan hal yang perlu disetujui.",
+            "explanation": "Menyebut pembaca dan jumlah poin membuat hasil lebih pendek dan relevan daripada ringkasan standar.",
+            "proTip": "Untuk rapat panjang, minta ringkasan per topik agar mudah dipindai."
+          },
+          {
+            "title": "Tugas dan email tindak lanjut",
+            "featureName": "Tab Action Items",
+            "badge": "Tindak Lanjut",
+            "promptExample": "Dari daftar tugas ini, susun email tindak lanjut singkat yang menyebut tiap penanggung jawab dan tenggatnya. Nada profesional, maksimal 120 kata.",
+            "explanation": "Permintaan yang menyebut isi, nada, dan panjang memberi draf yang siap dirapikan, bukan teks yang harus ditulis ulang.",
+            "proTip": "Klik rujukan waktu pada tiap tugas untuk memastikan konteks aslinya sebelum menugaskan orang."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q21-1',
-          question: 'Apakah perbedaan utama antara percakapan Chat Biasa dan percakapan menggunakan Custom Gem pada Gemini?',
-          options: [
-            'Chat Biasa berbayar sedangkan Custom Gem gratis.',
-            'Custom Gem memiliki Petunjuk (system instruction) tetap yang selalu diingat AI di setiap sesi baru, sedangkan Chat Biasa memerlukan penjelasan peran berulang.',
-            'Custom Gem tidak dapat memproses bahasa Indonesia.',
-            'Chat Biasa hanya bekerja pada malam hari.',
+          "id": "q20-1",
+          "question": "Anda tidak hadir di rapat kemarin dan ingin tahu keputusannya. Langkah paling cepat?",
+          "options": [
+            "Buka detail rapat, baca Summary, lalu tanyakan hal spesifik lewat Ask Fathom",
+            "Minta seluruh rekaman diputar ulang dengan kecepatan normal sampai keputusannya muncul",
+            "Tanyakan ke Ask Fathom \"ceritakan semuanya\"",
+            "Tunggu notulen manual dari peserta lain"
           ],
-          correctAnswer: 1,
-          explanation: 'Custom Gem mengunci peran, batasan, dan instruksi sistem sehingga pengguna tidak perlu mengetik latar belakang di setiap prompt baru.',
+          "correctAnswer": 0,
+          "explanation": "Summary memberi gambaran cepat dan Ask Fathom menjawab detail. Menonton ulang atau pertanyaan terlalu luas lebih lambat dan kurang terarah."
         },
         {
-          id: 'q21-2',
-          question: 'Pada Halaman Gems (Gem Manager), apakah perbedaan antara section "Gems made by Labs", "Dibuat oleh Google", dan "Gem Saya"?',
-          options: [
-            'Tidak ada perbedaan sama sekali.',
-            'Gems made by Labs berisi eksperimen mini, Dibuat oleh Google berisi Gem bawaan standar, dan Gem Saya berisi Gem kustom buatan pengguna sendiri.',
-            'Gem Saya hanya berisi berita teknologi dari Google.',
-            'Dibuat oleh Google hanya untuk pengguna luar negeri.',
+          "id": "q20-2",
+          "question": "Anda perlu daftar janji yang Anda ucapkan di banyak rapat minggu ini. Di mana bertanya?",
+          "options": [
+            "Panel Ask Fathom di My Calls, dengan cakupan rapat yang sesuai",
+            "Tab Transcript pada satu rapat saja",
+            "Tab Action Items pada rapat pertama dan rapat kedua saja, tanpa rapat lainnya",
+            "Playlists, dengan mengumpulkan klip dari semua rapat"
           ],
-          correctAnswer: 1,
-          explanation: 'Gem Manager membagi katalog menjadi Gem eksperimental Labs, Gem standar Google (seperti Partner coding/Konsultan karier), dan Gem kustom milik pengguna.',
+          "correctAnswer": 0,
+          "explanation": "Pertanyaan lintas rapat diajukan dari panel di My Calls. Tab detail rapat hanya mencakup satu rapat."
         },
         {
-          id: 'q21-3',
-          question: 'Langkah apa yang terjadi pada panel Pratinjau saat Anda mulai mengisi field "Nama" pada form pembuatan Gem Baru?',
-          options: [
-            'Panel Pratinjau langsung tertutup dan terkunci.',
-            'Teks di panel Pratinjau langsung terupdate secara real-time dari kondisi kosong menjadi preview aktif dengan nama Gem.',
-            'Aplikasi akan mengunduh file PDF secara otomatis.',
-            'Gemini akan menghapus semua pesan di riwayat chat.',
+          "id": "q20-3",
+          "question": "Mana pertanyaan Ask Fathom yang lebih baik?",
+          "options": [
+            "Apa isi rapat ini?",
+            "Apa tiga hambatan utama proyek dalam rapat ini, dan siapa yang menyebutnya?",
+            "Bagaimana pendapat Anda tentang rapat ini dan apakah pembicaranya terdengar yakin?",
+            "Rapat ini bagus atau tidak?"
           ],
-          correctAnswer: 1,
-          explanation: 'Panel Pratinjau memperbarui tampilannya secara real-time begitu nama Gem diisikan oleh pengguna.',
+          "correctAnswer": 1,
+          "explanation": "Pertanyaan yang benar jelas jenis informasi dan orangnya. Tiga lainnya terlalu umum atau meminta opini."
         },
         {
-          id: 'q21-4',
-          question: 'Kapan kondisi terbaik untuk membuat Gem Baru dibandingkan hanya menggunakan Chat Biasa?',
-          options: [
-            'Saat hanya ingin bertanya satu definisi kata acak sekali pakai.',
-            'Saat memiliki alur kerja atau tugas spesifik yang diulang lebih dari 3 kali dengan format/peran baku (mis. screening CV Maxy Academy).',
-            'Saat tidak terhubung ke jaringan internet.',
-            'Saat ingin menghapus akun Google.',
+          "id": "q20-4",
+          "question": "Ringkasan menyebut \"anggaran disetujui Rp50 juta\". Sebelum menulis angka itu di laporan resmi, apa yang sebaiknya dilakukan?",
+          "options": [
+            "Menyalinnya setelah membaca ulang Summary sekali lagi",
+            "Menanyakan ulang ke Ask Fathom dengan kalimat yang sama",
+            "Mencari bagian itu di Transcript untuk memastikan angka dan konteksnya",
+            "Meminta rekan memeriksa ringkasan yang sama di akun mereka masing-masing"
           ],
-          correctAnswer: 1,
-          explanation: 'Membuat Gem Baru sangat ideal untuk alur kerja rutin berulang agar tidak perlu menulis ulang instruksi dan format di setiap percakapan.',
+          "correctAnswer": 2,
+          "explanation": "Ringkasan bisa meleset pada angka atau nama. Transkrip memberi bukti kata-kata aslinya."
         },
+        {
+          "id": "q20-5",
+          "question": "Anda akan merekam rapat dengan klien eksternal. Hal mana yang paling tepat dilakukan?",
+          "options": [
+            "Tidak perlu memberi tahu selama rekaman hanya dipakai internal",
+            "Menonaktifkan transkrip agar tidak perlu izin",
+            "Merekam dulu, lalu menanyakan izin saat mengirim ringkasan",
+            "Memberi tahu peserta bahwa rapat direkam dan dicatat oleh AI"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Transparansi tentang rekaman adalah praktik yang wajar dan sering diwajibkan. Mengecilkan fitur tidak menggantikan pemberitahuan."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Pertanyaan lintas rapat",
+          "question": "Seorang manajer ingin tahu semua komitmen yang ia ucapkan di beberapa rapat minggu ini. Cara mana yang paling tepat?",
+          "options": [
+            "Membuka tab Summary tiap rapat lalu menyalin poinnya satu per satu ke dokumen",
+            "Memakai Ask Fathom dari halaman My Calls dengan cakupan beberapa rapat",
+            "Memakai Ask Fathom dari halaman detail satu rapat saja",
+            "Membuka tab Action Items pada rapat yang paling terakhir"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Ask Fathom di My Calls menjawab dari kumpulan rapat. Ask Fathom di halaman detail hanya mencakup satu rapat, sehingga komitmen di rapat lain tidak ikut terhitung."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Rujukan waktu pada Action Items",
+          "question": "Anda ingin memeriksa konteks asli sebuah tugas di daftar sebelum menugaskannya ke rekan. Apa yang dipakai?",
+          "options": [
+            "Pengaturan gaya ringkasan pada menu profil",
+            "Menu Team Calls",
+            "Koleksi klip pilihan di Playlists tim Anda",
+            "Rujukan waktu rekaman pada tugas itu"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Tiap tugas di tab Action Items punya rujukan ke momen rekaman, jadi Anda bisa melihat kalimat aslinya. Gaya ringkasan hanya mengubah format rangkuman, bukan menunjukkan sumber tugas."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Pertanyaan pada satu rapat",
+          "question": "Anda membuka halaman detail satu rapat dan ingin jawaban yang bisa langsung dicek. Pertanyaan mana yang paling tepat?",
+          "options": [
+            "Sebutkan tiga keputusan di rapat ini, siapa yang menyetujui, dan tenggat yang disebut",
+            "Ceritakan isi rapat ini secara lengkap dari awal sampai akhir beserta semua percakapan sampingan",
+            "Apa saja yang dibahas di rapat ini dan bagaimana suasananya",
+            "Tolong rangkum semua hal penting dari rapat ini untuk saya"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Pertanyaan yang meminta keputusan, orang, dan tenggat menghasilkan fakta yang bisa dicocokkan dengan transkrip. Permintaan umum seperti \"ceritakan\" hanya menghasilkan rangkuman luas."
+        }
+      }
+    }
   },
   {
-    id: 22,
-    slug: 'mistral-vibe',
-    title: 'Mistral Vibe – Agent',
-    subtitle: 'AI Agent untuk Long-Horizon Tasks, Integrasi Tools, dan Otomasi Multi-Langkah',
-    icon: 'Bot',
-    badge: 'AI Agent & Long-Horizon Tasks',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Solusi AI Agent Mandiri untuk Eksekusi Tugas Kompleks Berdurasi Panjang',
-        description: 'Mistral Vibe (rebranding dari Le Chat) adalah AI Agent generasi baru yang mengombinasikan kemampuan penalaran mandiri, penulisan kode, dan integrasi basis pengetahuan perusahaan. Vibe memisahkan diri dari sekadar chatbot biasa dengan mengeksekusi long-horizon tasks, menghubungkan aplikasi Google Workspace/Slack/GitHub, serta menyediakan tiga mode kerja utama: Chat, Work, dan Code.',
-        developer: 'Mistral AI',
-        releaseYear: '2024 - Sekarang',
-        keyAdvantages: [
+    "id": 21,
+    "slug": "gemini-gems",
+    "title": "Gemini Custom Gems",
+    "subtitle": "Asisten AI Kustom dengan System Instructions Tetap dan Alur Kerja Terstruktur",
+    "icon": "Gem",
+    "badge": "AI Assistant & Gems Manager",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Simpan peran, aturan, dan format jawaban sekali, lalu pakai ulang di setiap percakapan",
+        "description": "Gems adalah fitur Gemini untuk membuat versi Gemini sendiri yang selalu mengikuti instruksi tertentu, misalnya sebagai asisten penyaring CV, pelatih presentasi, atau penyusun notulen. Anda mengisi nama dan instruksi, bisa menambahkan file sebagai referensi, mencobanya di panel pratinjau, lalu memakainya kapan saja tanpa mengetik ulang latar belakang tugas. Ketersediaan fitur dan batas file bergantung pada akun dan paket, jadi cek halaman bantuan Google bila perlu.",
+        "developer": "Google",
+        "releaseYear": "2024 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Eksekusi Long-Horizon Tasks',
-            description: 'Agen mandiri yang memecah proyek rumit menjadi urutan langkah logis hingga selesai tanpa intervensi konstan.',
-            icon: 'Sparkles',
+            "title": "Instruksi tersimpan",
+            "description": "Peran, aturan, dan format jawaban ditulis sekali di Gem dan dipakai di setiap percakapan baru dengan Gem itu.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Pemusatan Alat & Basis Data (Context)',
-            description: 'Terhubung langsung ke aplikasi Google Workspace, Slack, dan GitHub untuk konteks organisasi yang mendalam.',
-            icon: 'Layers',
+            "title": "File referensi",
+            "description": "Anda bisa menambahkan file, misalnya pedoman internal, agar jawaban mengacu pada dokumen tersebut.",
+            "icon": "Gem"
           },
           {
-            title: '3 Mode Khusus (Chat, Work, Code)',
-            description: 'Perpindahan ruang kerja adaptif sesuai fokus tugas: percakapan biasa, eksekusi alur kerja, atau sintesis kode.',
-            icon: 'Sliders',
+            "title": "Pratinjau sebelum disimpan",
+            "description": "Coba Gem di panel pratinjau saat masih menyusun instruksi, lalu perbaiki sebelum dipakai tim.",
+            "icon": "Eye"
           },
           {
-            title: 'Jadwal Otomatis (Scheduled Tasks)',
-            description: 'Fitur jadwalkan eksekusi otomatis berulang untuk riset harian atau ringkasan rutin.',
-            icon: 'Clock',
-          },
+            "title": "Bantuan menulis instruksi",
+            "description": "Gemini dapat menulis ulang draf instruksi Anda menjadi lebih lengkap, dan hasilnya tetap perlu Anda periksa.",
+            "icon": "LayoutGrid"
+          }
         ],
-        bestFor: [
-          'Tim dan pengembang Maxy Academy yang membutuhkan agen mandiri untuk riset pasar mendalam, penyusunan draf QBR, dan refactoring kode',
-          'Profesional yang ingin mengombinasikan data antar-aplikasi Workspace tanpa menyalin teks secara manual',
-          'Pengelola proyek yang memerlukan otomasi tugas berulang terjadwal',
+        "bestFor": [
+          "Tugas rutin dengan format tetap, seperti merangkum CV, menyusun notulen, atau memeriksa draf modul",
+          "Tim yang ingin semua anggota memakai aturan dan gaya jawaban yang sama",
+          "Pelajar yang ingin pendamping belajar khusus satu mata kuliah dengan gaya penjelasan tertentu"
         ],
-        uniqueCapabilities: [
-          'Alur kerja 3 Tahap Utama: TAHAP 1 - Landing Page Produk (Work Vibe hero, 4 prompt cepat), TAHAP 2 - Onboarding Modal (Meet Vibe carousel), TAHAP 3 - Workspace Utama (Chat/Work/Code, Context, Scheduled, Connect Apps)',
-          'Mode Work interaktif dengan indikator Connected status, toggle kecepatan model (Fast/Reasoning/Pro Agent), dan simulasi langkah eksekusi agen',
-          'Integrasi data fiktif relevan Maxy Academy dan penyesuaian visual oranye khas Mistral AI',
-        ],
+        "uniqueCapabilities": [
+          "Kombinasi nama, deskripsi, instruksi, dan file referensi dalam satu Gem",
+          "Gem bawaan Google untuk kebutuhan umum, dan Gem buatan sendiri untuk aturan yang khusus",
+          "Panel pratinjau yang memungkinkan uji instruksi sebelum Gem disimpan"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Mistral Vibe Studio',
-        badgeText: 'Mistral AI Agent',
-        themeColor: 'orange',
-        initialPrompt: 'Draft a framework for running QBRs Maxy Academy',
-        simulatedResponse: 'Mistral Vibe Agent siap mengeksekusi long-horizon tasks...',
-        hotspots: [],
-        specialControls: {
-          type: 'mistral-vibe-studio',
-          title: 'Mistral Vibe Interactive Agent Studio',
-          description: 'Simulasi 3 Tahap Utama: Landing Page Produk, Onboarding Modal Meet Vibe, dan Workspace Utama (Chat/Work/Code dengan Connect Apps & Speed Toggle).',
-        },
-      },
-      promptingGuide: {
-        llmName: 'Mistral Vibe Agent Prompting & Workspace Guide',
-        summary: 'Panduan prompting dan penggunaan Mistral Vibe Agent mencakup DUA aspek utama: (1) Cara menulis instruksi efektif untuk AI Agent (menentukan tujuan akhir, sumber data, format output, dan batasan ruang lingkup), dan (2) Cara memanfaatkan fitur workspace (kapan connect apps, fungsi Context untuk menyimpan preferensi, kapan menggunakan Scheduled, serta perbedaan mode Chat vs Work vs Code).',
-        bestPractices: [
-          'Jelaskan Tujuan Akhir & Sumber Data Utama: Berikan instruksi berbasis hasil akhir (outcome-based) dan sebutkan aplikasi terhubung yang menjadi referensi data.',
-          'Tentukan Batasan Ruang Lingkup & Format Output: Minta agen menyusun langkah eksekusi (execution steps) secara bertahap dan menyajikan hasil dalam format terstruktur.',
-          'Manfaatkan Fitur "Connect Apps" di Mode Work: Sambungkan Google Drive atau GitHub agar agen dapat mengambil konteks dokumen Maxy Academy secara otomatis.',
-          'Simpan Preferensi & Aturan di Fitur "Context": Gunakan panel Context untuk menyimpan pedoman gaya penulisan atau kriteria penilaian rutin.',
-          'Gunakan Mode yang Sesuai (Chat vs Work vs Code): Pilih mode Work untuk alur kerja terotomasi, Code untuk pengujian/refactoring, dan Chat untuk tanya-jawab cepat.',
+      "interactiveReplica": {
+        "llmName": "Gemini Gems Studio",
+        "badgeText": "Custom Gems",
+        "themeColor": "blue",
+        "initialPrompt": "Buat Gem asisten screening CV untuk tim rekrutmen",
+        "simulatedResponse": "Gem \"Asisten Screening CV\" siap diuji. Instruksi memuat peran, langkah kerja, format tabel, dan batasan. Coba di pratinjau sebelum disimpan.",
+        "hotspots": [
+          {
+            "id": "gems-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Percakapan baru dan pencarian",
+            "description": "Mulai chat baru atau cari riwayat percakapan dari sidebar.",
+            "tag": "Navigasi"
+          },
+          {
+            "id": "gems-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Gems Manager",
+            "description": "Daftar Gem bawaan Google dan Gem milik Anda, dengan aksi edit, bagikan, dan hapus.",
+            "tag": "Pengelola Gem"
+          },
+          {
+            "id": "gems-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Editor Gem",
+            "description": "Isi nama, deskripsi, dan instruksi, lalu tambahkan file referensi bila perlu.",
+            "tag": "Pembuatan"
+          },
+          {
+            "id": "gems-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Pratinjau Gem",
+            "description": "Kirim pesan uji ke Gem yang sedang disusun untuk melihat apakah instruksinya dijalankan dengan benar.",
+            "tag": "Uji Coba"
+          },
+          {
+            "id": "gems-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Apps dan Disimpan",
+            "description": "Hubungkan layanan Google yang Anda izinkan, dan lihat percakapan yang disimpan.",
+            "tag": "Integrasi"
+          },
+          {
+            "id": "gems-guide-6",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan model",
+            "description": "Beralih antara mode yang lebih mendalam dan mode yang lebih cepat sesuai kebutuhan tugas.",
+            "tag": "Model"
+          }
         ],
-        tips: [
-          {
-            title: 'Cara Menulis Instruksi Efektif untuk AI Agent',
-            featureName: 'Workspace Input Box > Prompts',
-            badge: 'Agent Prompting',
-            promptExample: 'Tujuan: Buat ringkasan QBR Q2 Maxy Academy. Sumber data: Google Docs terhubung. Output: Tabel pencapaian KPI dan 3 inisiatif strategis Q3. Batasan: Jangan memuat data keuangan internal.',
-            explanation: 'Instruksi agentic berbeda dari prompt chatbot biasa karena harus memuat batasan, sumber data, dan format output yang jelas.',
-            proTip: 'Sebutkan kata kunci "Lakukan riset bertahap" agar Vibe mengeksekusi penalaran multi-langkah.',
-          },
-          {
-            title: 'Cara Memanfaatkan Fitur Workspace (Connect Apps & Context)',
-            featureName: 'Mode Work > Banner Connect & Panel Context',
-            badge: 'Workspace Knowledge',
-            promptExample: 'Klik "Connect" pada banner Work Mode untuk menghubungkan Google Workspace, lalu simpan template QBR di panel Context.',
-            explanation: 'Menghubungkan aplikasi memungkinkan Vibe mengambil data riil tanpa perlu mengunggah file satu per satu.',
-            proTip: 'Gunakan panel Context agar Vibe selalu mengikuti aturan penulisan Maxy Academy.',
-          },
-          {
-            title: 'Kapan Pakai Scheduled Tasks (Preview)',
-            featureName: 'Sidebar > Scheduled',
-            badge: 'Automation',
-            promptExample: 'Jadwalkan riset harian perkembangan AI berita pukul 08:00 WIB dan kirim ringkasannya ke proyek Maxy Academy.',
-            explanation: 'Scheduled tasks mengeksekusi prompt secara otomatis pada interval waktu tertentu tanpa perlu dipemicu manual.',
-            proTip: 'Sangat cocok untuk pemantauan berita industri atau laporan rutin mingguan.',
-          },
-          {
-            title: 'Navigasi Tambahan (Search, Sidebar Toggle, Upgrade to Pro)',
-            featureName: 'Sidebar Header & Bottom Panel',
-            badge: 'Navigation Features',
-            promptExample: 'Gunakan ikon Search untuk mencari percakapan lalu, toggle sidebar untuk memperluas area kerja, dan Upgrade to Pro untuk limit tinggi.',
-            explanation: 'Fitur-fitur navigasi ini memaksimalkan efisiensi ruang kerja dan memberikan akses ke model penalaran Pro Agent.',
-            proTip: 'Toggle kecepatan model (Fast vs Reasoning vs Pro Agent) di dekat tombol submit untuk mengatur kedalaman analisa.',
-          },
-        ],
+        "specialControls": {
+          "type": "gemini-gems-studio",
+          "title": "Gemini Custom Gems Interactive Studio",
+          "description": "Jelajahi dua tahap: beranda chat dengan Gems Manager, lalu form pembuatan Gem dengan pratinjau dan chat Gem."
+        }
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Gemini Gems Instruction Guide",
+        "summary": "Instruksi Gem yang baik menyebut peran, tugas, format keluaran, dan batasan secara spesifik. Setelah Gem jadi, pesan di chat cukup berisi data yang diolah. Selalu uji di pratinjau dengan contoh nyata dan perbaiki instruksi bila hasilnya menyimpang.",
+        "bestPractices": [
+          "Mulai dengan peran dan tujuan: \"Kamu adalah asisten screening CV untuk tim rekrutmen perusahaan jasa\".",
+          "Tulis langkah kerja berurutan dan format keluaran, misalnya tabel dengan kolom tertentu.",
+          "Tambahkan batasan, seperti \"jika data tidak ada di CV, tulis tidak disebutkan, jangan menebak\".",
+          "Beri satu contoh keluaran yang diinginkan agar format konsisten.",
+          "Buat satu Gem untuk satu tugas yang diulang. Untuk pertanyaan sekali pakai, chat biasa sudah cukup.",
+          "Jangan memasukkan data pribadi atau rahasia ke instruksi atau file referensi, terutama jika Gem akan dibagikan."
+        ],
+        "tips": [
+          {
+            "title": "Instruksi dengan peran, langkah, dan batasan",
+            "featureName": "Field Instruksi pada editor Gem",
+            "badge": "Instruksi",
+            "promptExample": "Kamu adalah asisten screening CV untuk tim rekrutmen. Setiap kali menerima CV dan deskripsi pekerjaan: (1) ringkas pengalaman relevan, (2) beri skor kecocokan 0-100 dengan alasan satu kalimat, (3) tulis tiga pertanyaan wawancara. Jika informasi tidak ada di CV, tulis \"tidak disebutkan\". Jangan menilai berdasarkan usia, jenis kelamin, atau agama.",
+            "explanation": "Instruksi ini punya peran, langkah, format, dan batasan, sehingga hasilnya konsisten antar pelamar.",
+            "proTip": "Setiap kali hasil menyimpang, tambahkan satu aturan yang mencegahnya, bukan menulis ulang semuanya."
+          },
+          {
+            "title": "Format keluaran dengan contoh",
+            "featureName": "Field Instruksi dan pratinjau",
+            "badge": "Format",
+            "promptExample": "Format jawaban selalu: Nama kandidat | Skor | Kekuatan utama | Hal yang perlu dikonfirmasi. Contoh: Sari | 78 | 3 tahun di customer service | Belum menyebut tools CRM.",
+            "explanation": "Contoh membuat model meniru bentuk yang Anda inginkan, lebih andal daripada deskripsi format yang abstrak.",
+            "proTip": "Uji dengan dua atau tiga data berbeda untuk memastikan formatnya stabil."
+          },
+          {
+            "title": "Berbicara dengan Gem yang sudah jadi",
+            "featureName": "Chat Gem",
+            "badge": "Chat",
+            "promptExample": "Berikut CV pelamar dan deskripsi pekerjaan staf administrasi. Lakukan screening sesuai aturanmu.\n\n[tempel CV]\n\n[tempel deskripsi pekerjaan]",
+            "explanation": "Aturan sudah ada di Gem, jadi pesan cukup berisi data dan permintaan.",
+            "proTip": "Jika perlu pengecualian, sebutkan di pesan itu, bukan mengubah instruksi permanen."
+          },
+          {
+            "title": "Merapikan instruksi dengan bantuan Gemini",
+            "featureName": "Tombol bantuan penulisan instruksi",
+            "badge": "Perbaikan",
+            "promptExample": "Draf awal: \"Bantu HR menyaring CV.\" Minta Gemini menulis ulang, lalu periksa apakah peran, langkah, format, dan batasan sudah ada.",
+            "explanation": "Fitur tulis ulang berguna untuk draf kasar, tetapi hasilnya bisa menambahkan asumsi yang tidak Anda inginkan.",
+            "proTip": "Baca hasil rewrite baris demi baris dan hapus aturan yang tidak sesuai."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q22-1',
-          question: 'Apakah perbedaan mendasar antara AI Chatbot biasa dan AI Agent seperti Mistral Vibe?',
-          options: [
-            'Chatbot biasa berbayar sedangkan AI Agent selalu gratis.',
-            'AI Agent mampu memecah dan mengeksekusi tugas jangka panjang (long-horizon tasks) secara mandiri serta terhubung ke alat/basis data perusahaan.',
-            'AI Agent hanya bisa bekerja pada perangkat seluler.',
-            'Chatbot biasa tidak bisa memproses teks.',
+          "id": "q21-1",
+          "question": "Seorang HR menyaring CV setiap minggu dengan format dan kriteria yang sama. Pendekatan mana yang paling tepat?",
+          "options": [
+            "Gunakan chat biasa dan ketik ulang semua aturan serta format tiap kali sebelum mengirim CV",
+            "Buat Gem tanpa instruksi dan tulis aturan di tiap pesan",
+            "Buat Gem berisi peran, kriteria, dan format keluaran, lalu pakai ulang tiap minggu",
+            "Simpan hasil screening minggu lalu, lalu minta AI meniru polanya di chat baru"
           ],
-          correctAnswer: 1,
-          explanation: 'AI Agent seperti Vibe memiliki kemampuan otonom untuk merencanakan dan mengeksekusi tugas kompleks bernavigasi multi-langkah.',
+          "correctAnswer": 2,
+          "explanation": "Tugas berulang dengan aturan tetap cocok dibuat Gem. Mengetik ulang aturan atau meminta AI meniru hasil lama memboroskan waktu dan hasilnya tidak konsisten."
         },
         {
-          id: 'q22-2',
-          question: 'Apa fungsi utama dari banner "Work mode is better with your apps connected" pada Workspace Vibe?',
-          options: [
-            'Untuk mengunduh game komputer terbaru.',
-            'Menghubungkan basis data dan aplikasi pengguna (seperti Google Workspace/Slack/GitHub) agar Vibe memiliki konteks riil saat menjawab.',
-            'Menghapus semua file di komputer pengguna.',
-            'Mengubah warna latar belakang aplikasi menjadi oranye.',
+          "id": "q21-2",
+          "question": "Instruksi Gem mana yang paling baik?",
+          "options": [
+            "Kamu adalah penyusun notulen. Dari transkrip, tulis keputusan, tugas beserta penanggung jawab, dan tenggat dalam tabel. Jika tidak ada, tulis \"tidak disebutkan\".",
+            "Kamu adalah asisten rapat. Bantu saya merapikan hasil rapat dengan baik dan lengkap setiap kali dipakai.",
+            "Jadilah asisten yang pintar dan ramah, selalu sopan, dan jawab dengan bahasa yang mudah dipahami semua orang.",
+            "Buat notulen yang bagus dan panjang, mencakup semua yang dibicarakan di rapat, dengan gaya penulisan yang profesional serta kalimat yang rapi dan enak dibaca."
           ],
-          correctAnswer: 1,
-          explanation: 'Menghubungkan aplikasi memberikan Vibe akses langsung ke dokumen dan konteks kerja organisasi.',
+          "correctAnswer": 0,
+          "explanation": "Instruksi yang benar punya peran, tugas, format, dan batasan. Pengecoh terdengar wajar tetapi tidak menetapkan format atau batasan, sehingga hasil tidak konsisten."
         },
         {
-          id: 'q22-3',
-          question: 'Pada Workspace Mistral Vibe, apakah kegunaan dari tiga tab switcher utama: Chat, Work, dan Code?',
-          options: [
-            'Hanya hiasan tanpa perbedaan fungsi.',
-            'Menyesuaikan ruang kerja dan perilaku agen sesuai fokus tugas: Chat untuk tanya jawab umum, Work untuk eksekusi alur kerja & integrasi apps, dan Code untuk sintesis program.',
-            'Untuk memilih bahasa pemrograman Indonesia vs Inggris.',
-            'Untuk menutup aplikasi secara paksa.',
+          "id": "q21-3",
+          "question": "Setelah menyimpan Gem, Anda sadar jawabannya sering menebak data yang tidak ada. Perbaikan terbaik?",
+          "options": [
+            "Tambahkan permintaan di tiap pesan agar Gem menjawab dengan lebih teliti",
+            "Ganti nama Gem menjadi nama yang menekankan ketelitian, misalnya \"Gem Akurat\"",
+            "Tambahkan lebih banyak file referensi tanpa mengubah instruksi apa pun",
+            "Tambahkan batasan di instruksi: jika data tidak ada, tulis \"tidak disebutkan\""
           ],
-          correctAnswer: 1,
-          explanation: 'Tiga mode tersebut menyesuaikan prompt saran, antarmuka, dan sistem penalaran agen untuk konteks yang relevan.',
+          "correctAnswer": 3,
+          "explanation": "Batasan eksplisit mengurangi tebakan. Permintaan di chat tidak tersimpan, nama Gem tidak memengaruhi perilaku, dan file tambahan tidak melarang Gem menebak."
         },
         {
-          id: 'q22-4',
-          question: 'Manakah di bawah ini yang merupakan komponen penting saat menulis instruksi efektif untuk AI Agent?',
-          options: [
-            'Hanya menuliskan satu kata perintah tanpa rincian.',
-            'Menentukan tujuan akhir, sumber data referensi, format output yang diinginkan, dan batasan ruang lingkup.',
-            'Mengetik prompt dalam huruf kapital semua tanpa tanda baca.',
-            'Mengunggah gambar acak tanpa penjelasan.',
+          "id": "q21-4",
+          "question": "Anda ingin Gem menjawab berdasarkan pedoman cuti perusahaan. Apa yang sebaiknya dilakukan?",
+          "options": [
+            "Salin seluruh pedoman ke setiap pesan chat tanpa menambahkan file apa pun di Gem",
+            "Tambahkan dokumen pedoman sebagai file referensi dan minta Gem mengacu padanya",
+            "Tulis nama perusahaan di instruksi agar Gem mengenali dan menerapkan aturan cuti perusahaan itu",
+            "Tulis di instruksi agar Gem menjawab sesuai aturan cuti umum di Indonesia"
           ],
-          correctAnswer: 1,
-          explanation: 'Instruksi agentic yang efektif harus memuat tujuan akhir, sumber data, format keluaran, dan batasan operasional.',
+          "correctAnswer": 1,
+          "explanation": "File referensi memberi sumber yang konsisten. Nama perusahaan atau aturan umum tidak memuat ketentuan internal Anda."
         },
+        {
+          "id": "q21-5",
+          "question": "Apa fungsi panel pratinjau saat membuat Gem?",
+          "options": [
+            "Mengubah model yang dipakai Gem selama proses pembuatan",
+            "Menguji Gem dengan pesan contoh sebelum disimpan dan dibagikan",
+            "Menambahkan file referensi baru ke Gem dari hasil uji coba",
+            "Menentukan siapa yang boleh melihat Gem"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Pratinjau dipakai untuk uji coba. Berbagi dan penghapusan diatur di tempat lain."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Tugas yang cocok untuk Gem",
+          "question": "Tugas mana yang paling cocok dibuatkan Gem sendiri?",
+          "options": [
+            "Menanyakan arti satu istilah teknis yang baru Anda dengar dalam percakapan dengan rekan kerja",
+            "Mencari satu ide nama untuk acara kantor bulan ini",
+            "Menerjemahkan satu paragraf email untuk sekali pakai",
+            "Menyaring CV pelamar tiap minggu dengan aturan dan format tabel yang selalu sama"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Gem berguna untuk tugas berulang yang butuh aturan dan format tetap. Pertanyaan sekali pakai cukup lewat chat biasa tanpa menyusun instruksi."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Pratinjau Gem",
+          "question": "Anda baru menulis instruksi Gem dan belum yakin aturannya dijalankan benar. Bagian simulator mana yang dipakai untuk mengujinya sebelum disimpan?",
+          "options": [
+            "Gems Manager",
+            "Pratinjau Gem",
+            "Apps dan Disimpan",
+            "Pilihan model"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Pratinjau menerima pesan uji untuk Gem yang sedang disusun, sehingga penyimpangan terlihat sebelum Gem dipakai tim. Gems Manager hanya mengelola daftar Gem yang sudah ada."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Chat dengan Gem yang sudah jadi",
+          "question": "Gem screening CV sudah disimpan dengan aturan lengkap. Pesan mana yang paling tepat saat memakainya?",
+          "options": [
+            "Menempel ulang seluruh aturan screening di tiap pesan sebelum datanya",
+            "Mengirim pesan \"mulai\" tanpa data dan berharap Gem meminta sendiri",
+            "Berikut CV dan deskripsi pekerjaan staf administrasi, tolong diproses sesuai aturanmu, lalu data ditempel",
+            "Mengubah instruksi permanen di editor setiap kali ada pelamar baru"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Aturan sudah tersimpan di Gem, jadi pesan cukup berisi data dan permintaan. Mengulang aturan atau mengubah instruksi permanen menghilangkan manfaat menyimpan Gem."
+        }
+      }
+    }
   },
   {
-    id: 23,
-    slug: 'claude-features',
-    title: 'Claude – Fungsi-Fungsi Lain (Artifacts, Projects, Cowork, Excel, PowerPoint)',
-    subtitle: 'Artefak Interaktif, Ruang Kerja Otonom Cowork, dan Ekstensi Produktivitas Office',
-    icon: 'Sparkles',
-    badge: 'Claude Ecosystem & Productivity Tools',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Memaksimalkan Ekosistem Claude untuk Alur Kerja Kompleks dan Integrasi Dokumen',
-        description: 'Selain obrolan standar, Claude menghadirkan deretan fitur canggih untuk meningkatkan efisiensi kerja: Artifacts untuk merender kode dan UI terpisah, Projects untuk mengunci dokumen referensi tim, Cowork sebagai ruang kerja agentic mandiri berbasis folder lokal, serta ekstensi khusus Claude for Excel & PowerPoint.',
-        developer: 'Anthropic',
-        releaseYear: '2024 - Sekarang',
-        keyAdvantages: [
+    "id": 22,
+    "slug": "mistral-vibe",
+    "title": "Mistral Vibe – Agent",
+    "subtitle": "AI Agent untuk Long-Horizon Tasks, Integrasi Tools, dan Otomasi Multi-Langkah",
+    "icon": "Bot",
+    "badge": "AI Agent & Long-Horizon Tasks",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Agen kerja dari Mistral AI untuk tugas multi-langkah lintas aplikasi",
+        "description": "Mistral Vibe adalah nama baru Le Chat. Produk ini punya mode Work untuk tugas multi-langkah yang melibatkan banyak aplikasi, dan mode Code untuk pekerjaan pemrograman. Di mode Work, Vibe menyusun rencana dan meminta persetujuan Anda sebelum mulai bekerja, lalu menjalankan langkahnya lewat konektor seperti Google Workspace, Outlook, SharePoint, Slack, dan GitHub.",
+        "developer": "Mistral AI",
+        "releaseYear": "2024 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Render Terpisah (Artifacts)',
-            description: 'Menampilkan dokumen, halaman web, dan kode secara terpisah di sebelah panel chat yang dapat diedit dan diunduh.',
-            icon: 'Layers',
+            "title": "Rencana dulu, eksekusi kemudian",
+            "description": "Work memetakan langkah tugas dan menunggu persetujuan Anda sebelum bertindak, sehingga arahnya bisa dikoreksi lebih awal.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Agentic Workspace (Cowork)',
-            description: 'Eksekusi tugas multi-langkah secara otonom dengan akses konteks folder lokal dan kartu Progress transparan.',
-            icon: 'Sparkles',
+            "title": "Konektor ke aplikasi kerja",
+            "description": "Vibe membaca dan memakai data dari Google Workspace, Outlook, SharePoint, Slack, dan GitHub tanpa salin-tempel manual.",
+            "icon": "Layers"
           },
           {
-            title: 'Konteks Tim (Projects)',
-            description: 'Menggabungkan percakapan dan dokumen referensi Maxy Academy dalam satu wadah proyek terisolasi.',
-            icon: 'Folder',
+            "title": "Mode Work dan Code",
+            "description": "Work menangani tugas lintas aplikasi seperti riset dan laporan. Code menangani pekerjaan di basis kode.",
+            "icon": "Sliders"
           },
           {
-            title: 'Add-ins Excel & PowerPoint',
-            description: 'Panel asisten terintegrasi untuk analisis spreadsheet, pembuatan formula, dan generasi slide presentasi.',
-            icon: 'FileSpreadsheet',
-          },
+            "title": "Tugas terjadwal (pratinjau)",
+            "description": "Prompt dapat dijalankan pada waktu tertentu atau berulang. Fitur ini hanya ada di mode Work dan masih berstatus pratinjau publik.",
+            "icon": "Clock"
+          }
         ],
-        bestFor: [
-          'Tim Maxy Academy yang membutuhkan pembuatan prototipe UI/kode cepat via Artifacts',
-          'Profesional yang ingin menyerahkan analisis dokumen multi-file lokal secara otonom lewat Cowork',
-          'Pengguna yang ingin mempercepat pembuatan laporan data di Excel dan presentasi di PowerPoint',
+        "bestFor": [
+          "Pekerja kantoran yang menyusun laporan dari data yang tersebar di email, dokumen, dan chat tim",
+          "Pengembang yang ingin agen membantu pekerjaan kode dan repositori GitHub",
+          "Pengelola proyek yang butuh ringkasan rutin, misalnya rekap mingguan, tanpa memicunya manual"
         ],
-        uniqueCapabilities: [
-          'Alur kerja 4 Tahap Utama: TAHAP 1 - Sidebar Utama Claude & Peta Navigasi, TAHAP 2 - Artifacts (Empty state & Pratinjau Interaktif), TAHAP 3 - Cowork (Ruang kerja agentic & File Picker modal), TAHAP 4 - Excel & PowerPoint Add-ins',
-          'Simulasi File Picker modal gaya Mac/Explorer untuk fitur Work in a folder dan kartu checklist Progress interaktif',
-          'Penyesuaian penuh data fiktif relevan Maxy Academy tanpa data pribadi',
-        ],
+        "uniqueCapabilities": [
+          "Rencana kerja yang bisa disetujui atau diubah sebelum agen menjalankan langkah",
+          "Tugas terjadwal berbasis waktu yang berjalan di mode Work dan dapat memakai konektor serta pencarian web",
+          "Konektor kustom selain integrasi bawaan, sehingga sumber data internal bisa ikut dipakai"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Claude Features Studio',
-        badgeText: 'Anthropic Claude Ecosystem',
-        themeColor: 'amber',
-        initialPrompt: 'Buat artefak interaktif dan uji coba Cowork folder',
-        simulatedResponse: 'Claude Features Studio siap digunakan...',
-        hotspots: [],
-        specialControls: {
-          type: 'claude-features-studio',
-          title: 'Claude Ecosystem & Add-ins Studio',
-          description: 'Eksplorasi 4 Tahap: Navigasi Sidebar, Artifacts Preview, Cowork Agentic Workspace (File Picker & Progress Checklist), serta Simulasi Excel & PPT Add-ins.',
-        },
-      },
-      promptingGuide: {
-        llmName: 'Claude Ecosystem Prompting & Usage Guide',
-        summary: 'Panduan penggunaan ekosistem Claude mencakup: (1) Kapan memakai Artifacts vs Cowork vs Chat biasa, (2) Tips menyusun instruksi task untuk Cowork agar checklist progress akurat, dan (3) Tips memakai Claude for Excel & PowerPoint secara efektif.',
-        bestPractices: [
-          'Evaluasi Kapan Memakai Fitur yang Tepat: Gunakan Chat biasa untuk pertanyaan cepat (one-shot), Artifacts untuk hasil yang butuh visualisasi/kode terpisah, dan Cowork untuk proyek berkelanjutan berbasis file lokal.',
-          'Susun Instruksi Cowork Berbasis Rincian Langkah: Minta Cowork untuk (1) membaca file, (2) mengekstraksi poin utama, (3) mencari action items, dan (4) menyusun ringkasan agar checklist Progress terbentuk rapi.',
-          'Format Data Excel yang Jelas sebelum Analisis: Pada Claude for Excel, sebutkan koordinat sel (mis. A2:E100) dan tujuan analisis (mis. formula vs pembersihan data).',
-          'Gunakan Draf Teks Terstruktur untuk PowerPoint: Pada Claude for PowerPoint, berikan poin-poin utama terlebih dahulu sebelum meminta agen menghasilkan struktur slide.',
-          'Kunci Dokumen Tim di Fitur "Proyek": Simpan panduan kurikulum Maxy Academy di menu Proyek agar semua percakapan di dalamnya konsisten.',
+      "interactiveReplica": {
+        "llmName": "Mistral Vibe Studio",
+        "badgeText": "Mistral AI Agent",
+        "themeColor": "orange",
+        "initialPrompt": "Susun kerangka QBR kuartal ini untuk tim pelatihan: ringkasan KPI, kendala utama, dan tiga prioritas kuartal depan.",
+        "simulatedResponse": "Rencana kerja: (1) kumpulkan data KPI dari dokumen terhubung, (2) rangkum kendala dari thread Slack tim, (3) susun kerangka QBR dalam tabel. Setujui rencana ini untuk mulai.",
+        "hotspots": [
+          {
+            "id": "mistral-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan mode: Work dan Code",
+            "description": "Work untuk tugas lintas aplikasi, Code untuk pekerjaan di basis kode.",
+            "tag": "Mode kerja"
+          },
+          {
+            "id": "mistral-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Sidebar: chat baru, Context, Scheduled",
+            "description": "Mulai percakapan baru, buka konteks yang tersimpan, dan lihat tugas terjadwal.",
+            "tag": "Navigasi"
+          },
+          {
+            "id": "mistral-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Panel pratinjau dan proyek",
+            "description": "Hasil kerja agen tampil di sini. Proyek mengelompokkan percakapan dan berkas yang saling terkait.",
+            "tag": "Hasil kerja"
+          },
+          {
+            "id": "mistral-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Rencana dan eksekusi tugas",
+            "description": "Vibe menyusun langkah, menunggu persetujuan, lalu menjalankannya satu per satu.",
+            "tag": "Agen"
+          },
+          {
+            "id": "mistral-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Saran tugas",
+            "description": "Daftar contoh tugas untuk dicoba sebagai titik awal.",
+            "tag": "Inspirasi"
+          }
         ],
-        tips: [
-          {
-            title: 'Kapan Pakai Artifacts vs Cowork vs Chat Biasa',
-            featureName: 'Navigasi Claude & Stage Switcher',
-            badge: 'Feature Strategy',
-            promptExample: 'Chat Biasa: "Apa definisi AI Agent?"; Artifacts: "Buat dashboard React interaktif untuk Maxy Academy"; Cowork: "Rangkum seluruh file PDF di folder Dokumen".',
-            explanation: 'Memilih fitur yang tepat menghemat waktu dan menghasilkan format keluaran yang paling ideal.',
-            proTip: 'Artifacts dapat langsung diunduh sebagai file `.tsx` atau `.html`.',
-          },
-          {
-            title: 'Tips Menyusun Instruksi Task untuk Cowork',
-            featureName: 'Cowork Workspace > Input Box',
-            badge: 'Agentic Prompting',
-            promptExample: 'Tugas: Buka folder "Course Curriculum", baca semua file .docx, ekstrak 5 topik utama, dan susun tabel action items untuk minggu depan.',
-            explanation: 'Instruksi dengan tahapan yang spesifik membantu Cowork membuat urutan langkah (Progress steps) yang akurat.',
-            proTip: 'Gunakan tombol "Work in a folder +" untuk memberikan akses langsung ke direktori lokal.',
-          },
-          {
-            title: 'Penggunaan Efektif Claude for Excel & PowerPoint',
-            featureName: 'Excel & PPT Side Panels',
-            badge: 'Office Productivity',
-            promptExample: 'Excel: "Buat formula AVERAGEIF nilai kelas Fullstack Web di kolom C"; PPT: "Ubah draf teks ini menjadi 5 slide presentasi dengan visual bullet points".',
-            explanation: 'Ekstensi Office memungkinkan instruksi langsung dieksekusi di spreadsheet atau kanvas slide tanpa berpindah jendela.',
-            proTip: 'Gunakan quick prompt pada panel samping untuk eksekusi formula instan.',
-          },
-          {
-            title: 'Navigasi Tambahan (Proyek, Kode, Sesuaikan, Search)',
-            featureName: 'Sidebar Utama',
-            badge: 'Navigation Features',
-            promptExample: 'Proyek (kunci dokumen tim), Kode (environment coding khusus), Sesuaikan (personalisasi nada respon), Search (cari riwayat).',
-            explanation: 'Mengetahui fungsi seluruh menu memudahkan akses ke aset dan riwayat kerja yang pernah dibuat.',
-            proTip: 'Menu Sesuaikan sangat bagus untuk menentukan peran default Claude sebagai asisten instruktur Maxy Academy.',
-          },
-        ],
+        "specialControls": {
+          "type": "mistral-vibe-studio",
+          "title": "Mistral Vibe Interactive Agent Studio",
+          "description": "Simulasi 3 Tahap Utama: Landing Page Produk, Onboarding Modal Meet Vibe, dan Workspace Utama (Chat/Work/Code dengan Connect Apps & Speed Toggle)."
+        }
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Mistral Vibe Agent Prompting & Workspace Guide",
+        "summary": "Prompt untuk agen berbeda dari prompt chatbot. Tulis hasil akhir yang diinginkan, sumber data, format keluaran, dan batas yang tidak boleh dilanggar. Lalu baca rencana yang diajukan Vibe sebelum menyetujuinya.",
+        "bestPractices": [
+          "Tulis hasil akhir, bukan hanya topik. Contoh: tabel perbandingan tiga vendor, bukan sekadar riset vendor.",
+          "Sebut sumber data secara eksplisit, misalnya folder Drive tertentu atau channel Slack tertentu.",
+          "Beri batas: data yang tidak boleh dipakai, jumlah halaman, dan bahasa keluaran.",
+          "Baca rencana kerja sebelum menyetujui. Koreksi langkah yang keliru di sini, bukan setelah hasil jadi.",
+          "Pakai tugas terjadwal hanya untuk pekerjaan berulang yang aman dijalankan tanpa pengawasan, dan pikirkan izin konektornya lebih dulu."
+        ],
+        "tips": [
+          {
+            "title": "Prompt tugas dengan sumber dan batas",
+            "featureName": "Mode Work",
+            "badge": "Prompt agen",
+            "promptExample": "Buat ringkasan QBR kuartal ini untuk tim pelatihan. Sumber: folder Drive 'QBR' dan channel Slack #pelatihan. Keluaran: tabel capaian KPI dan tiga prioritas kuartal depan, maksimal dua halaman. Jangan sertakan data gaji.",
+            "explanation": "Prompt memuat sumber, format, panjang, dan batas, sehingga rencana yang diajukan Vibe lebih mudah dinilai.",
+            "proTip": "Jika rencana memuat langkah yang tidak Anda minta, tolak atau ubah sebelum menyetujui."
+          },
+          {
+            "title": "Hubungkan konektor yang relevan saja",
+            "featureName": "Konektor",
+            "badge": "Konteks data",
+            "promptExample": "Gunakan konektor Google Drive saja. Cari proposal yang diubah bulan ini dan buat daftar tiga poin tentang perubahannya.",
+            "explanation": "Membatasi konektor menjaga agen tidak membaca sumber yang tidak perlu dan membuat hasil lebih terarah.",
+            "proTip": "Aktifkan konektor per tugas bila datanya sensitif."
+          },
+          {
+            "title": "Jadwalkan ringkasan rutin",
+            "featureName": "Scheduled tasks",
+            "badge": "Otomasi",
+            "promptExample": "Setiap Senin pukul 08.00 WIB, cari berita terbaru tentang regulasi AI di Indonesia dan buat ringkasan lima poin beserta tautan sumber.",
+            "explanation": "Tugas terjadwal menjalankan prompt yang sama pada waktu yang ditentukan di mode Work. Pemicunya berbasis waktu.",
+            "proTip": "Tes prompt secara manual dulu. Jadwalkan setelah hasilnya konsisten."
+          },
+          {
+            "title": "Pakai mode Code untuk basis kode",
+            "featureName": "Mode Code",
+            "badge": "Pemrograman",
+            "promptExample": "Baca folder src/auth, jelaskan alur login, lalu usulkan perbaikan untuk bug token kedaluwarsa. Jangan ubah berkas sebelum saya setujui.",
+            "explanation": "Mode Code cocok untuk membaca dan mengubah kode. Meminta persetujuan sebelum perubahan menjaga Anda tetap mengendalikan hasil.",
+            "proTip": "Minta penjelasan alur dulu, perubahan kemudian."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q23-1',
-          question: 'Apakah perbedaan utama antara jawaban Chat Biasa dengan fitur Artifacts pada Claude?',
-          options: [
-            'Chat biasa berbayar sedangkan Artifacts gratis.',
-            'Artifacts menampilkan konten (seperti kode, halaman web, atau dokumen) di panel terpisah di sebelah chat yang dapat diedit dan diunduh secara independen.',
-            'Artifacts hanya bisa digunakan di telepon genggam.',
-            'Chat biasa tidak bisa menerima input bahasa Indonesia.',
+          "id": "q22-1",
+          "question": "Mana yang menggambarkan perbedaan agen kerja seperti mode Work dengan chatbot biasa?",
+          "options": [
+            "Agen memberi jawaban lebih panjang dan lebih rinci dari chatbot biasa",
+            "Agen mengingat seluruh percakapan lama tanpa perlu terhubung ke aplikasi",
+            "Agen menyusun rencana langkah dan menjalankannya lewat aplikasi terhubung",
+            "Agen menjalankan satu perintah sekali jalan tanpa menyusun rencana langkah"
           ],
-          correctAnswer: 1,
-          explanation: 'Artifacts merender keluaran kompleks secara terpisah agar mudah dipratinjau dan digunakan ulang tanpa tertimpa teks percakapan.',
+          "correctAnswer": 2,
+          "explanation": "Work merencanakan dan bertindak lintas aplikasi, sementara chatbot umumnya hanya menjawab. Jawaban yang lebih panjang bukan pembedanya."
         },
         {
-          id: 'q23-2',
-          question: 'Bagaimanakah alur kerja utama fitur Cowork sebagai agentic workspace pada Claude?',
-          options: [
-            'Hanya menjawab satu kalimat pendek tanpa membaca file.',
-            'Menerima instruksi proyek, terhubung ke folder lokal via "Work in a folder", lalu mengeksekusi langkah secara otonom dengan transparansi kartu Progress.',
-            'Menghapus seluruh spreadsheet di komputer.',
-            'Mengubah warna tampilan komputer menjadi hijau.',
+          "id": "q22-2",
+          "question": "Rencana kerja Vibe sudah muncul. Apa yang sebaiknya Anda lakukan?",
+          "options": [
+            "Membacanya dan memperbaiki langkah yang keliru sebelum menyetujui",
+            "Menyetujui tanpa membaca agar cepat",
+            "Menghapus tugas lalu mengulang tanpa mengubah prompt",
+            "Menyetujui langkah pertama saja dan membiarkan sisanya berjalan otomatis"
           ],
-          correctAnswer: 1,
-          explanation: 'Cowork dirancang untuk mengeksekusi alur kerja multi-langkah berbasis file lokal dengan indikator checklist progress.',
+          "correctAnswer": 0,
+          "explanation": "Tahap persetujuan ada untuk menangkap langkah yang tidak Anda inginkan."
         },
         {
-          id: 'q23-3',
-          question: 'Apakah kegunaan utama dari menu "Proyek" (Projects) pada sidebar Claude?',
-          options: [
-            'Mengunduh lagu mp3.',
-            'Mengelompokkan percakapan dan dokumen referensi terisolasi agar Claude memiliki konteks pengetahuan yang konsisten untuk tim.',
-            'Menutup akun pengguna secara otomatis.',
-            'Mengubah pengaturan resolusi layar.',
+          "id": "q22-3",
+          "question": "Mana prompt paling baik untuk membuat ringkasan KPI?",
+          "options": [
+            "Buat laporan KPI kuartal ini yang rapi, lengkap, dan mudah dibaca atasan serta siap dikirim ke tim",
+            "Tolong bantu saya menyusun ringkasan KPI dari data yang ada di Drive",
+            "Kerjakan semua laporan kuartal ini dan kirim hasilnya ke seluruh tim",
+            "Ringkas KPI dari folder Drive 'Q3' dalam tabel, maksimal satu halaman, tanpa data gaji"
           ],
-          correctAnswer: 1,
-          explanation: 'Fitur Proyek memfasilitasi penguncian basis pengetahuan dan file referensi agar selalu diingat oleh Claude dalam kelompok percakapan tersebut.',
+          "correctAnswer": 3,
+          "explanation": "Hanya opsi ini memuat sumber, format, panjang, dan batas. Lainnya menyebut tujuan umum tanpa ukuran yang bisa diperiksa."
         },
         {
-          id: 'q23-4',
-          question: 'Bagaimana cara Claude for Excel membantu pengguna dalam mengolah spreadsheet?',
-          options: [
-            'Hanya mencetak dokumen ke kertas printer.',
-            'Menyediakan panel asisten terintegrasi untuk membuat formula Excel, menganalisis tren data, dan mendeteksi kesalahan/duplikat secara langsung.',
-            'Menghapus semua rumus yang sudah ada.',
-            'Mengunci file Excel dengan kata sandi acak.',
+          "id": "q22-4",
+          "question": "Anda ingin rekap berita industri otomatis tiap Senin. Fitur yang paling tepat?",
+          "options": [
+            "Mode Code dengan skrip manual",
+            "Tugas terjadwal di mode Work",
+            "Konektor Slack ke saluran tim",
+            "Chat lama yang diisi ulang tiap Senin"
           ],
-          correctAnswer: 1,
-          explanation: 'Claude for Excel bekerja sebagai ekstensi sampingan untuk menganalisis data dan menghasilkan formula tanpa perlu meninggalkan spreadsheet.',
+          "correctAnswer": 1,
+          "explanation": "Tugas terjadwal menjalankan prompt pada waktu tertentu di mode Work."
         },
+        {
+          "id": "q22-5",
+          "question": "Mengapa prompt tugas terjadwal sebaiknya diuji manual lebih dulu?",
+          "options": [
+            "Agar Vibe mempelajari gaya Anda dan menyesuaikan hasilnya sebelum tugas dijadwalkan",
+            "Agar konektor terhubung otomatis tanpa izin lagi saat dijadwalkan",
+            "Karena tugas berjalan tanpa pengawasan dan kesalahan akan berulang",
+            "Agar hasil uji manual otomatis menjadi hasil terjadwal pertama"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Tugas yang tak diawasi mengulang kesalahan yang sama jika prompt belum teruji."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Rencana sebelum eksekusi",
+          "question": "Anda meminta Vibe mode Work menyusun laporan dari folder Drive dan channel Slack. Apa yang terjadi sebelum agen mengambil tindakan?",
+          "options": [
+            "Vibe menyajikan rencana langkah dan menunggu persetujuan atau perubahan dari Anda",
+            "Vibe langsung mengeksekusi semua langkah lalu melaporkan hasil akhirnya kepada Anda tanpa jeda",
+            "Vibe meminta Anda menulis ulang prompt dalam format baku lebih dulu",
+            "Vibe menjalankan tugas pada salinan data uji sebelum data asli"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Keunggulan Work adalah memetakan langkah dan menunggu persetujuan, sehingga arah bisa dikoreksi sebelum ada tindakan. Agen tidak langsung bekerja dan tidak memakai data uji."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Tugas terjadwal di sidebar",
+          "question": "Anda ingin melihat daftar tugas yang dijadwalkan berjalan berulang. Bagian simulator mana yang menampilkannya?",
+          "options": [
+            "Pilihan mode Work dan Code",
+            "Panel pratinjau dan proyek",
+            "Sidebar, bagian Scheduled",
+            "Daftar saran tugas"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Sidebar memuat chat baru, Context, dan Scheduled untuk tugas terjadwal. Panel pratinjau menampilkan hasil kerja agen, bukan daftar jadwal."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Prompt tugas untuk agen",
+          "question": "Anda memakai mode Work untuk membandingkan vendor pelatihan. Prompt mana yang paling sesuai dengan praktik terbaik agen?",
+          "options": [
+            "Riset vendor pelatihan yang ada lalu buatkan laporannya",
+            "Bandingkan tiga vendor dari folder Drive 'Vendor' dalam tabel harga dan masa kontrak, maksimal satu halaman, tanpa data keuangan internal",
+            "Cari semua informasi relevan di semua aplikasi terhubung dan buat laporan selengkap mungkin",
+            "Kerjakan tugas vendor seperti biasa dan tentukan sendiri formatnya"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Prompt agen perlu hasil akhir, sumber data, format, dan batas. Tanpa itu, rencana yang diajukan Vibe sulit dinilai dan agen bisa membaca sumber yang tidak perlu."
+        }
+      }
+    }
   },
   {
-    id: 24,
-    slug: 'kimi-ai',
-    title: 'Kimi AI – Pengenalan & Fungsi-Fungsi (Kimi Claw, Kimi Work, Kimi Code, Tugas Terjadwal)',
-    subtitle: 'Chat Pintar, Ruang Kerja Otonom Kimi Work, Kimi Code CLI/IDE, dan Deployment Personal Agent Kimi Claw',
-    icon: 'Sparkles',
-    badge: 'Moonshot AI Ecosystem',
-    estimatedMinutes: 20,
-    content: {
-      overview: {
-        tagline: 'Solusi All-in-One dari Moonshot AI untuk Chat, Otomasi Tugas, Coding, dan Personal Agent',
-        description: 'Kimi AI mengembangkan ekosistem kecerdasan buatan serbaguna yang terdiri dari Kimi Chat biasa (dengan konteks panjang hingga jutaan token), Kimi Work untuk alur kerja agentic otonom dengan akses file lokal via WebBridge, Kimi Code untuk lingkungan coding CLI/IDE, serta Kimi Claw/OpenClaw untuk mendisain dan mendeploy agen AI personal 24/7.',
-        developer: 'Moonshot AI',
-        releaseYear: '2024 - Sekarang',
-        keyAdvantages: [
+    "id": 23,
+    "slug": "claude-features",
+    "title": "Claude – Fungsi-Fungsi Lain (Artifacts, Projects, Cowork, Excel, PowerPoint)",
+    "subtitle": "Artefak Interaktif, Ruang Kerja Otonom Cowork, dan Ekstensi Produktivitas Office",
+    "icon": "Sparkles",
+    "badge": "Claude Ecosystem & Productivity Tools",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Artifacts, Projects, Cowork, dan add-in Office: fitur Claude di luar obrolan biasa",
+        "description": "Claude punya beberapa fitur untuk pekerjaan yang lebih besar dari satu tanya-jawab. Artifacts menampilkan hasil seperti kode, halaman web, atau dokumen di panel terpisah di samping chat. Projects menyimpan berkas dan instruksi yang dipakai bersama. Cowork mengerjakan tugas multi-langkah pada folder yang Anda izinkan di aplikasi desktop. Claude for Excel dan Claude for PowerPoint bekerja di dalam aplikasi Office.",
+        "developer": "Anthropic",
+        "releaseYear": "2024 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Konteks Ekstra Panjang & Mode Penalaran',
-            description: 'Mendukung jutaan token dokumen dan mode respon Instan vs Tinggi untuk penanganan pertanyaan cepat hingga penalaran kompleks.',
-            icon: 'Sparkles',
+            "title": "Artifacts: hasil di panel terpisah",
+            "description": "Kode, halaman web, dan dokumen tampil di samping chat sehingga bisa dilihat, direvisi lewat percakapan, dan dipakai ulang.",
+            "icon": "Layers"
           },
           {
-            title: 'Agentic Workspace (Kimi Work)',
-            description: 'Mengeksekusi tugas multi-langkah secara mandiri dengan akses file lokal via WebBridge, mode Agent Swarm, dan Cron job berulang.',
-            icon: 'Bot',
+            "title": "Cowork: tugas pada folder lokal",
+            "description": "Anda memberi akses ke folder tertentu di aplikasi desktop, lalu Claude membuka, membuat, dan merapikan berkas di dalamnya.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Kimi Code CLI & IDE',
-            description: 'Environment terpisah khusus rekayasa perangkat lunak, eksplorasi codebase besar, dan otomasikasi command terminal.',
-            icon: 'Code',
+            "title": "Projects: konteks yang menetap",
+            "description": "Berkas, tautan, dan instruksi disimpan per proyek, jadi percakapan baru di dalamnya tidak perlu mengulang latar belakang.",
+            "icon": "Folder"
           },
           {
-            title: 'Personal Agent Deploy (Kimi Claw)',
-            description: 'Deploy agen AI personal berpengalaman dengan kepribadian & memori ke Cloud 24/7, Komputer Desktop, atau HP Android.',
-            icon: 'Cpu',
-          },
+            "title": "Add-in Excel dan PowerPoint",
+            "description": "Claude bekerja di dalam spreadsheet dan slide untuk menyusun formula, merapikan data, dan membuat atau menyunting slide.",
+            "icon": "FileSpreadsheet"
+          }
         ],
-        bestFor: [
-          'Siswa & Instruktur Maxy Academy yang memproses dokumen kurikulum atau riset berskala besar',
-          'Developer yang ingin mempercepat debugging dan eksplorasi repositori dengan Kimi Code',
-          'Profesional yang membutuhkan agen otonom berulang (Cron job) dan penataan tugas via Kimi Work',
+        "bestFor": [
+          "Pekerja yang perlu prototipe halaman web atau dasbor sederhana tanpa menyiapkan lingkungan pemrograman",
+          "Staf administrasi dan analis yang mengolah banyak berkas di satu folder, misalnya merapikan dan merangkum dokumen",
+          "Siapa pun yang menyusun laporan di Excel dan presentasi di PowerPoint dan ingin bantuan tanpa berpindah jendela"
         ],
-        uniqueCapabilities: [
-          'Navigasi 4 Tahap Utama: TAHAP 1 - Chat Utama Kimi (Shortcut plugin, Mode Instan/Tinggi, Proyek & Inspirasi), TAHAP 2 - Kimi Work (Ruang kerja agentic, Ask vs Agent vs Agent Swarm, Tasks indicator), TAHAP 3 - Kimi Code (Terminal CLI & IDE toggle interaktif), TAHAP 4 - Kimi Claw (Deploy OpenClaw ke Cloud, Desktop, Android)',
-          'Fitur Navigasi Tambahan: Plugin, Klaster (analisis multi-sumber), Slide, Riset Mendalam, Situs Web, Dokumen, Sheets',
-          'Fungsionalitas penuh: simulasi typing komando CLI, pembuatan task instan di Kimi Work, dan konfirmasi deploy Kimi Claw',
-        ],
+        "uniqueCapabilities": [
+          "Cowork hanya bekerja pada folder yang Anda berikan aksesnya, sehingga ruang geraknya bisa dibatasi",
+          "Projects menyimpan berkas dan instruksi per proyek, terpisah dari percakapan lain",
+          "Berkas hasil Cowork berupa spreadsheet atau slide bisa dilanjutkan dengan add-in Excel dan PowerPoint"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Kimi AI Studio',
-        badgeText: 'Moonshot AI Ecosystem',
-        themeColor: 'indigo',
-        initialPrompt: 'Eksplorasi Kimi Work, Kimi Code, dan Kimi Claw',
-        simulatedResponse: 'Kimi AI Studio siap digunakan...',
-        hotspots: [],
-        specialControls: {
-          type: 'kimi-ai-studio',
-          title: 'Kimi AI Studio & Ecosystem Hub',
-          description: 'Eksplorasi 4 Tahap Interaktif: Halaman Utama Chat, Kimi Work Agentic Workspace, Kimi Code Terminal CLI/IDE, dan Kimi Claw Personal Agent Deployment.',
-        },
-      },
-      promptingGuide: {
-        llmName: 'Kimi AI Prompting & Deployment Guide',
-        summary: 'Panduan lengkap penggunaan Kimi AI mencakup: (1) Pemilihan antara Chat biasa vs Kimi Work vs Kimi Code, (2) Tips menyusun instruksi tugas di Kimi Work, (3) Kapan memakai mode Agent vs Agent Swarm, dan (4) Pertimbangan memilih opsi deploy Kimi Claw.',
-        bestPractices: [
-          'Pilih Antara Chat vs Kimi Work vs Kimi Code Sesuai Kebutuhan: Gunakan Chat biasa untuk pertanyaan cepat satu kali jawab; Kimi Work untuk tugas multi-langkah berskala besar dengan pengolahan file lokal; Kimi Code untuk aktivitas coding dan analisis codebase.',
-          'Susun Instruksi Task Kimi Work dengan Detail Output: Berikan lokasi folder penyimpanan spesifik (mis. ~/Documents/MaxyWorkspace) dan format file target (mis. Excel/PDF) agar agen bekerja dengan akurat.',
-          'Pilih Mode Agent vs Agent Swarm dengan Tepat: Gunakan mode Agent tunggal untuk tugas linier terurut; gunakan Agent Swarm saat tugas membutuhkan pencarian paralel dari banyak sumber sekaligus.',
-          'Pertimbangkan Kebutuhan Saat Deploy Kimi Claw: Pilih Cloud untuk akses 24/7 tanpa henti; pilih Desktop untuk privasi data & manipulasi file lokal; pilih Android untuk memanfaatkan HP lama menjadi server AI.',
-          'Gunakan Mode "Tinggi" untuk Dokumen Kompleks: Pilih mode "Tinggi" pada dropdown obrolan utama saat menganalisis laporan kurikulum Maxy Academy yang tebal.',
+      "interactiveReplica": {
+        "llmName": "Claude Features Studio",
+        "badgeText": "Anthropic Claude Ecosystem",
+        "themeColor": "amber",
+        "initialPrompt": "Buat halaman kalkulator cicilan sederhana sebagai artifact, lalu rapikan folder Dokumen Kursus lewat Cowork.",
+        "simulatedResponse": "Artifact kalkulator cicilan sudah dibuat di panel kanan. Untuk Cowork, pilih folder yang boleh saya akses terlebih dulu.",
+        "hotspots": [
+          {
+            "id": "claudef-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Sidebar Claude",
+            "description": "Pintu masuk ke obrolan, proyek, artifact, dan fitur lain. Menu yang tampil bisa berbeda menurut paket dan aplikasi.",
+            "tag": "Navigasi"
+          },
+          {
+            "id": "claudef-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Projects",
+            "description": "Satu tempat untuk berkas referensi dan instruksi yang berlaku di semua percakapan dalam proyek itu.",
+            "tag": "Konteks"
+          },
+          {
+            "id": "claudef-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Artifacts",
+            "description": "Hasil tampil di panel terpisah. Beralih antara pratinjau dan kode, lalu minta revisi lewat chat.",
+            "tag": "Artifact"
+          },
+          {
+            "id": "claudef-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Cowork",
+            "description": "Pilih folder, tulis tugas, dan pantau progresnya. Claude hanya menyentuh folder yang Anda izinkan.",
+            "tag": "Agen kerja"
+          },
+          {
+            "id": "claudef-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Claude for Excel dan PowerPoint",
+            "description": "Panel samping di dalam aplikasi Office untuk formula, pembersihan data, dan penyusunan slide.",
+            "tag": "Add-in"
+          }
         ],
-        tips: [
-          {
-            title: 'Kapan Pakai Chat biasa vs Kimi Work vs Kimi Code',
-            featureName: 'Navigasi Produk Kimi',
-            badge: 'Workflow Selection',
-            promptExample: 'Chat Biasa: "Rangkum poin utama artikel AI ini"; Kimi Work: "Buka browser, cari 5 laporan tren AI, dan ekstrak ke file Excel"; Kimi Code: "Analisis file App.tsx dan perbaiki bug re-render".',
-            explanation: 'Menggunakan produk Kimi yang tepat memaksimalkan efisiensi dan memastikan output dihasilkan dalam format yang paling sesuai.',
-            proTip: 'Gunakan shortcut Ctrl+K untuk dengan cepat memulai obrolan baru di halaman utama.',
-          },
-          {
-            title: 'Tips Menulis Instruksi Task di Kimi Work',
-            featureName: 'Kimi Work > Input Field',
-            badge: 'Agentic Task Design',
-            promptExample: 'Open the browser and help me search for the latest AI industry trend report. Extract the key information from the first 3 pages and organize it into an Excel to ~/Documents/MaxyWorkspace.',
-            explanation: 'Sebutkan langkah spesifik, batasan halaman, dan lokasi folder lokal agar Kimi Work mengeksekusi tugas tanpa keraguan.',
-            proTip: 'Gunakan WebBridge untuk mengizinkan Kimi Work membaca dan menulis file langsung ke direktori komputer Anda.',
-          },
-          {
-            title: 'Kapan Pilih Mode Agent vs Agent Swarm',
-            featureName: 'Kimi Work Toolbar > Mode Toggle',
-            badge: 'Agentic Scaling',
-            promptExample: 'Agent Swarm: "Kumpulkan harga dan silabus dari 10 akademi AI pesaing secara paralel lalu bandingkan dalam satu lembar kerja".',
-            explanation: 'Agent Swarm membagikan tugas ke beberapa sub-agen AI secara bersamaan sehingga proses riset multi-sumber selesai lebih cepat.',
-            proTip: 'Mode Ask cocok jika Anda hanya ingin Kimi Work bertindak sebagai konsultan tanpa melakukan aksi pengolahan file.',
-          },
-          {
-            title: 'Pertimbangan Memilih Opsi Deploy Kimi Claw',
-            featureName: 'Kimi Claw > Deployment Options',
-            badge: 'Personal Agent Deployment',
-            promptExample: 'Cloud 24/7 (Server Cloud) vs Desktop (Akses File Lokal) vs Android (Mobilitas & HP Bekas).',
-            explanation: 'Kimi Claw (OpenClaw) membuat agen AI personal yang memiliki kepribadian & memori panjang untuk terhubung ke kanal pesan seperti WhatsApp/Telegram.',
-            proTip: 'Pilih opsi Cloud jika Anda ingin agent menjawab pesan atau mengeksekusi Cron job secara mandiri sepanjang hari.',
-          },
-        ],
+        "specialControls": {
+          "type": "claude-features-studio",
+          "title": "Claude Ecosystem & Add-ins Studio",
+          "description": "Eksplorasi 4 Tahap: Navigasi Sidebar, Artifacts Preview, Cowork Agentic Workspace (File Picker & Progress Checklist), serta Simulasi Excel & PPT Add-ins."
+        }
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Claude Ecosystem Prompting & Usage Guide",
+        "summary": "Pilih fitur menurut bentuk hasil. Pertanyaan singkat cukup di chat. Hasil yang berdiri sendiri seperti halaman atau dokumen cocok di Artifacts. Pekerjaan pada banyak berkas lokal cocok di Cowork. Konteks yang dipakai berulang disimpan di Projects. Pekerjaan di spreadsheet atau slide dilakukan lewat add-in.",
+        "bestPractices": [
+          "Pakai chat biasa untuk pertanyaan satu kali. Pindah ke Artifacts saat hasilnya perlu dilihat dan direvisi terpisah.",
+          "Beri Cowork akses ke satu folder kerja khusus, bukan seluruh folder pribadi.",
+          "Tulis tugas Cowork dengan langkah, format hasil, dan nama folder yang jelas.",
+          "Simpan panduan, template, dan contoh di Projects agar tidak diunggah ulang di tiap percakapan.",
+          "Di Excel, sebut rentang sel dan tujuan analisis. Di PowerPoint, berikan poin isi lebih dulu sebelum meminta slide."
+        ],
+        "tips": [
+          {
+            "title": "Meminta Artifact yang bisa direvisi",
+            "featureName": "Artifacts",
+            "badge": "Prototipe",
+            "promptExample": "Buat artifact halaman web satu berkas: kalkulator cicilan dengan input harga, uang muka, tenor 12 sampai 60 bulan, dan bunga tahunan. Tampilkan hasil cicilan per bulan. Gunakan warna netral.",
+            "explanation": "Spesifikasi input dan keluaran membuat versi pertama sudah mendekati kebutuhan. Revisi berikutnya bisa lewat chat.",
+            "proTip": "Minta perubahan satu per satu, misalnya 'tambahkan grafik total bunga', agar mudah dilacak."
+          },
+          {
+            "title": "Tugas Cowork pada folder",
+            "featureName": "Cowork",
+            "badge": "Tugas berkas",
+            "promptExample": "Di folder 'Kursus-2026', baca semua berkas .docx, buat satu berkas ringkasan.md berisi topik tiap berkas, dan susun tabel tindak lanjut dengan kolom penanggung jawab. Jangan ubah atau hapus berkas asli.",
+            "explanation": "Instruksi dengan hasil dan larangan yang jelas membuat daftar langkah Claude mudah dicek dan berkas asli aman.",
+            "proTip": "Periksa langkah yang diajukan sebelum tugas berjalan, terutama jika ada perintah memindahkan atau menghapus berkas."
+          },
+          {
+            "title": "Formula dengan konteks sel",
+            "featureName": "Claude for Excel",
+            "badge": "Spreadsheet",
+            "promptExample": "Di sheet Nilai, kolom B berisi nama kelas dan kolom C berisi skor. Buat formula rata-rata skor untuk kelas 'Fullstack Web' di sel F2 dan jelaskan cara kerjanya.",
+            "explanation": "Menyebut kolom, nilai kriteria, dan sel tujuan mengurangi tebakan Claude tentang struktur data.",
+            "proTip": "Minta penjelasan formula supaya Anda bisa memeriksa logikanya sendiri."
+          },
+          {
+            "title": "Dari poin ke slide",
+            "featureName": "Claude for PowerPoint",
+            "badge": "Presentasi",
+            "promptExample": "Dari poin berikut, buat 5 slide untuk rapat evaluasi pelatihan: 1) capaian kehadiran 2) skor kuis rata-rata 3) kendala 4) usulan perbaikan 5) langkah berikutnya. Satu pesan utama per slide.",
+            "explanation": "Struktur poin yang sudah jelas membuat Claude fokus menata slide, bukan menebak isi.",
+            "proTip": "Setelah slide jadi, minta penyuntingan per slide, bukan membuat ulang seluruhnya."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q24-1',
-          question: 'Apakah perbedaan mendasar antara Kimi Chat biasa dengan Kimi Work?',
-          options: [
-            'Kimi Chat berbayar sedangkan Kimi Work tidak bisa dibuka.',
-            'Kimi Chat memberikan respon teks langsung, sedangkan Kimi Work adalah ruang kerja agentic yang mengeksekusi tugas multi-langkah secara otonom dan mengolah file lokal via WebBridge.',
-            'Kimi Work hanya bisa digunakan untuk mendengarkan musik.',
-            'Kimi Chat tidak mendukung bahasa Indonesia.',
+          "id": "q23-1",
+          "question": "Apa keunggulan Artifacts dibanding jawaban teks biasa untuk halaman web?",
+          "options": [
+            "Hasil disimpan sebagai berkas di komputer dan diubah langsung di folder",
+            "Jawaban selalu lebih akurat karena dihasilkan model yang lebih besar",
+            "Hasil tampil di panel terpisah dan bisa direvisi lewat chat",
+            "Hasil tersimpan permanen sehingga tidak perlu direvisi lagi"
           ],
-          correctAnswer: 1,
-          explanation: 'Kimi Work memampukan AI bertindak sebagai agen otonom yang dapat mengakses browser, mengolah file lokal, dan menyelesaikan tugas kompleks secara bertahap.',
+          "correctAnswer": 2,
+          "explanation": "Panel terpisah memudahkan pratinjau dan revisi bertahap. Artifacts tidak mengubah akurasi jawaban."
         },
         {
-          id: 'q24-2',
-          question: 'Kapan sebaiknya Anda memilih mode "Agent Swarm" dibandingkan mode "Agent" biasa di Kimi Work?',
-          options: [
-            'Saat hanya ingin bertanya definisi kata pendek.',
-            'Saat tugas memerlukan pengumpulan dan analisis informasi dari banyak sumber sekaligus secara paralel.',
-            'Saat komputer tidak terhubung ke internet.',
-            'Saat ingin menghapus seluruh folder dokumen.',
+          "id": "q23-2",
+          "question": "Anda memberi Cowork akses ke folder kerja. Apa yang tepat dilakukan?",
+          "options": [
+            "Memberi akses ke satu folder khusus dan menulis tugas dengan larangan jelas",
+            "Memberi akses ke folder induk berisi semua proyek dan menulis tugas rinci",
+            "Memberi akses ke folder kerja dan menulis tugas singkat tanpa menyebut larangan",
+            "Memberi akses ke satu folder dan meminta Claude memutuskan sendiri langkahnya"
           ],
-          correctAnswer: 1,
-          explanation: 'Agent Swarm mengerahkan beberapa agen AI yang bekerja bersama secara paralel untuk mempercepat tugas riset atau pemrosesan skala besar.',
+          "correctAnswer": 0,
+          "explanation": "Akses sempit dan instruksi jelas menjaga berkas tetap aman."
         },
         {
-          id: 'q24-3',
-          question: 'Apakah fungsi utama dari Kimi Code CLI dan IDE?',
-          options: [
-            'Menyusun presentasi lagu.',
-            'Menyediakan lingkungan khusus rekayasa perangkat lunak untuk menulis kode, refactoring, debugging, dan menganalisis codebase proyek.',
-            'Mengedit foto dan video secara otomatis.',
-            'Menjual voucher belanja online.',
+          "id": "q23-3",
+          "question": "Mana yang paling cocok disimpan di Projects?",
+          "options": [
+            "Pertanyaan sekali pakai tentang arti satu istilah",
+            "Draf kasar yang hanya dipakai di satu percakapan lalu dibuang",
+            "Hasil perhitungan satu sel yang cukup dipakai satu kali",
+            "Panduan gaya dan template yang dipakai di banyak percakapan"
           ],
-          correctAnswer: 1,
-          explanation: 'Kimi Code dirancang khusus bagi pengembang software untuk berinteraksi dengan codebase melalui perintah terminal CLI maupun antarmuka IDE.',
+          "correctAnswer": 3,
+          "explanation": "Projects menyimpan konteks yang dipakai berulang."
         },
         {
-          id: 'q24-4',
-          question: 'Mengapa seseorang memilih opsi deploy "Di server cloud" untuk agen Kimi Claw (OpenClaw)?',
-          options: [
-            'Agar agen AI hanya bisa bekerja 5 menit sehari.',
-            'Agar agen AI berjalan secara terisolasi, aman, dan dapat online 24/7 tanpa tergantung pada komputer lokal yang harus terus menyala.',
-            'Agar data komputer lokal terhapus semua.',
-            'Agar aplikasi Android tidak bisa diunduh.',
+          "id": "q23-4",
+          "question": "Anda ingin formula rata-rata skor untuk satu kelas di Excel. Prompt terbaik?",
+          "options": [
+            "Hitung rata-rata skor kelas Fullstack Web di spreadsheet ini dan tulis hasilnya",
+            "Buat formula rata-rata skor di kolom C untuk kelas 'Fullstack Web' di kolom B, hasil di F2",
+            "Buat Excel yang bagus untuk menghitung nilai kelas dan tampilkan hasilnya rapi",
+            "Tolong bantu hitung skor kelas di spreadsheet ini, formulanya terserah kamu"
           ],
-          correctAnswer: 1,
-          explanation: 'Deployment cloud menjamin uptime 24/7 dan isolasi server sehingga agen AI personal dapat melayani pesan dan tugas kapan saja.',
+          "correctAnswer": 1,
+          "explanation": "Prompt itu menyebut kolom, kriteria, dan sel tujuan. Lainnya meninggalkan letak data dan hasil untuk ditebak."
         },
+        {
+          "id": "q23-5",
+          "question": "Untuk merangkum banyak berkas .docx di folder lokal, fitur terbaik adalah?",
+          "options": [
+            "Chat dengan menyalin satu per satu",
+            "Artifacts",
+            "Cowork",
+            "Add-in PowerPoint"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Cowork bekerja pada berkas di folder yang diizinkan."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Memilih fitur menurut tugas",
+          "question": "Seorang staf ingin merapikan dan merangkum puluhan berkas .docx yang tersimpan di satu folder laptopnya. Fitur mana yang paling cocok?",
+          "options": [
+            "Artifacts, dengan hasil ditampilkan di panel samping",
+            "Cowork, dengan akses ke folder itu",
+            "Projects, dengan semua berkas disimpan sebagai konteks",
+            "Claude for Excel, dengan berkas dibuka di spreadsheet"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Cowork dirancang untuk pekerjaan pada banyak berkas lokal dalam folder yang Anda izinkan. Projects menyimpan konteks untuk percakapan, bukan merapikan berkas di komputer."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Batas akses Cowork",
+          "question": "Saat memakai Cowork, apa yang menentukan berkas mana yang bisa dibuka dan diubah Claude?",
+          "options": [
+            "Folder yang Anda pilih dan izinkan sebelum tugas dimulai",
+            "Semua folder di komputer begitu aplikasi desktop terpasang",
+            "Folder yang terakhir dibuka di aplikasi lain",
+            "Berkas yang sudah diunggah ke sebuah Project"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Cowork hanya menyentuh folder yang Anda beri akses, sehingga ruang geraknya bisa dibatasi. Karena itu pilih folder kerja khusus, bukan seluruh folder pribadi."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Prompt untuk Claude di Excel",
+          "question": "Anda ingin rata-rata skor satu kelas di spreadsheet. Prompt mana yang paling sesuai dengan praktik terbaik?",
+          "options": [
+            "Buatkan rata-rata nilai untuk kelas yang saya maksud",
+            "Hitung rata-rata dari data yang ada di sheet ini",
+            "Buat formula rata-rata, kamu pasti tahu struktur datanya",
+            "Di sheet Nilai, kolom B berisi kelas dan kolom C skor. Buat formula rata-rata kelas 'Fullstack Web' di sel F2 dan jelaskan cara kerjanya"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Menyebut kolom, kriteria, dan sel tujuan mengurangi tebakan Claude tentang struktur data. Prompt yang samar memaksa Claude berasumsi, dan permintaan penjelasan membantu Anda memeriksa logikanya."
+        }
+      }
+    }
   },
   {
-    id: 25,
-    slug: 'lumo-ai',
-    title: 'Lumo AI Simulator (Proton)',
-    subtitle: 'Kuasai Asisten AI Berfokus Privasi Zero-Knowledge',
-    icon: 'Shield',
-    badge: 'Privacy-Centric AI',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Asisten AI dengan enkripsi dan perlindungan data tingkat tinggi dari Proton',
-        description: 'Lumo AI buatan Proton dirancang khusus untuk memastikan percakapan, file, dan data pengguna tidak direkam, tidak dilacak, dan tidak pernah digunakan untuk melatih model publik.',
-        developer: 'Proton AG (Swiss)',
-        releaseYear: '2025 - Sekarang',
-        keyAdvantages: [
+    "id": 24,
+    "slug": "kimi-ai",
+    "title": "Kimi AI – Pengenalan & Fungsi-Fungsi (Kimi Claw, Kimi Work, Kimi Code, Tugas Terjadwal)",
+    "subtitle": "Chat Pintar, Ruang Kerja Otonom Kimi Work, Kimi Code CLI/IDE, dan Deployment Personal Agent Kimi Claw",
+    "icon": "Sparkles",
+    "badge": "Moonshot AI Ecosystem",
+    "estimatedMinutes": 20,
+    "content": {
+      "overview": {
+        "tagline": "Ekosistem Moonshot AI: chat, agen desktop Kimi Work, Kimi Code, dan Kimi Claw",
+        "description": "Kimi dikembangkan oleh Moonshot AI. Selain chat, ada Kimi Work, agen desktop untuk macOS dan Windows yang mengerjakan tugas multi-langkah di komputer Anda dan masih berstatus beta. Kimi Code adalah agen coding untuk terminal dan IDE. Kimi Claw menjalankan agen OpenClaw yang selalu aktif di peramban. Kimi Work juga memuat Agent Swarm, yaitu mode di mana beberapa sub-agen bekerja paralel.",
+        "developer": "Moonshot AI",
+        "releaseYear": "2024 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Zero-Knowledge Privacy',
-            description: 'Enkripsi ketat dari ujung ke ujung sehingga tidak ada pihak ketiga yang dapat mengintip percakapan Anda.',
-            icon: 'Lock',
+            "title": "Kimi Work di desktop",
+            "description": "Agen lokal untuk pekerja pengetahuan yang bisa memakai skill dan menjalankan tugas terjadwal. Tersedia untuk macOS dan Windows, berstatus beta.",
+            "icon": "Bot"
           },
           {
-            title: 'Lumo 2.0 Max Model',
-            description: 'Kemampuan penalaran tinggi setara model flagship dengan respons cepat dan beretika.',
-            icon: 'Sparkles',
+            "title": "Agent Swarm",
+            "description": "Satu tugas dipecah ke banyak sub-agen yang bekerja paralel, cocok untuk riset dari banyak sumber. Akses bergantung pada paket langganan.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Incognito Mode & Workspace Projects',
-            description: 'Dukungan mode incognito tanpa histori dan ruang kerja proyek terenkripsi.',
-            icon: 'Glasses',
+            "title": "Kimi Code",
+            "description": "Agen coding untuk terminal dan IDE yang membaca basis kode, memperbaiki bug, dan menjalankan perintah.",
+            "icon": "Code"
           },
           {
-            title: 'Integrasi Tools Privasi',
-            description: 'Akses Web Search terproteksi dan Code Interpreter tanpa jejak server.',
-            icon: 'Sliders',
-          },
+            "title": "Kimi Claw",
+            "description": "Menjalankan agen OpenClaw yang selalu online di cloud lewat peramban, sehingga tidak bergantung pada komputer Anda menyala.",
+            "icon": "Cpu"
+          }
         ],
-        bestFor: [
-          'Analisis dokumen rahasia dan draf hukum privat',
-          'Audit kode sensitif tanpa risiko data leak ke server eksternal',
-          'Pencarian informasi tanpa profil iklan atau penelusuran identitas',
+        "bestFor": [
+          "Analis dan peneliti yang mengumpulkan data dari banyak sumber lalu merapikannya ke spreadsheet",
+          "Developer yang butuh agen coding di terminal untuk menelusuri dan memperbaiki repositori",
+          "Pengguna yang ingin agen personal aktif terus untuk tugas berulang tanpa menyalakan komputer"
         ],
-        uniqueCapabilities: [
-          'Mematuhi standar hukum perlindungan data terketat Swiss (FADP & GDPR)',
-          'Toggle privasi instan untuk mengisolasi sesi percakapan',
-          'Generasi gambar Lumo Vision tanpa hak milik iklan',
-        ],
+        "uniqueCapabilities": [
+          "Kimi Work berjalan di komputer Anda, jadi dapat bekerja pada berkas lokal, tetapi tugas lokal berhenti saat komputer mati atau tidur",
+          "Kimi Claw berjalan di cloud sehingga cocok untuk tugas yang harus aktif terus",
+          "Agent Swarm membagi satu tugas besar ke banyak sub-agen yang bekerja bersamaan"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Lumo AI Simulator',
-        badgeText: 'Zero-Knowledge AI',
-        themeColor: 'from-purple-600 to-indigo-700',
-        initialPrompt: 'Jelaskan bagaimana Lumo AI menjaga kerahasiaan data pengguna.',
-        simulatedResponse: 'Halo! Lumo AI melindungi privasi Anda melalui arsitektur zero-knowledge. Setiap pesan diproses secara aman tanpa rekam jejak server atau pelacakan identitas.',
-        hotspots: [],
-      },
-      promptingGuide: {
-        llmName: 'Lumo AI',
-        summary: 'Panduan memaksimalkan fitur privasi zero-knowledge dan alat kerja terenkripsi di Lumo AI.',
-        bestPractices: [
-          'Gunakan mode Incognito untuk obrolan satu kali tanpa menyimpan riwayat di sidebar.',
-          'Manfaatkan fitur Projects untuk mengelompokkan dokumen rahasia.',
-          'Aktifkan tools Web Search jika membutuhkan data terkini tanpa jejak pelacakan.',
-        ],
-        tips: [
+      "interactiveReplica": {
+        "llmName": "Kimi AI Studio",
+        "badgeText": "Moonshot AI Ecosystem",
+        "themeColor": "indigo",
+        "initialPrompt": "Cari tiga laporan tren AI terbaru, ambil poin utamanya, lalu simpan sebagai tabel Excel di folder Dokumen/Riset.",
+        "simulatedResponse": "Rencana: (1) cari laporan, (2) baca dan ekstrak poin utama, (3) susun tabel, (4) simpan ke Dokumen/Riset. Mulai?",
+        "hotspots": [
           {
-            title: 'Draf Dokumen Privasi',
-            featureName: 'Chat Input',
-            badge: 'Privacy Drafting',
-            promptExample: 'Buatkan draf perjanjian kerahasiaan (NDA) standar perusahaan secara ringkas.',
-            explanation: 'Sebutkan kebutuhan spesifik untuk menghasilkan dokumen terstruktur.',
-            proTip: 'Aktifkan mode Incognito jika tidak ingin draf NDA disimpan ke riwayat sidebar.',
+            "id": "kimi-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Obrolan baru dan riwayat",
+            "description": "Mulai chat baru dari sidebar dan buka riwayat percakapan sebelumnya.",
+            "tag": "Navigasi"
           },
+          {
+            "id": "kimi-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Pilihan mode jawaban",
+            "description": "Mode cepat untuk pertanyaan ringan, mode penalaran untuk soal yang butuh analisis lebih dalam.",
+            "tag": "Mode model"
+          },
+          {
+            "id": "kimi-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Kimi Work",
+            "description": "Agen yang mengerjakan tugas multi-langkah. Pilih mode Agent untuk tugas berurutan atau Agent Swarm untuk tugas paralel.",
+            "tag": "Agen"
+          },
+          {
+            "id": "kimi-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Kimi Code",
+            "description": "Agen coding untuk terminal dan IDE yang bekerja langsung pada basis kode.",
+            "tag": "Pemrograman"
+          },
+          {
+            "id": "kimi-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Kimi Claw",
+            "description": "Menjalankan agen OpenClaw yang aktif terus di cloud.",
+            "tag": "Agen personal"
+          }
         ],
+        "specialControls": {
+          "type": "kimi-ai-studio",
+          "title": "Kimi AI Studio & Ecosystem Hub",
+          "description": "Eksplorasi 4 Tahap Interaktif: Halaman Utama Chat, Kimi Work Agentic Workspace, Kimi Code Terminal CLI/IDE, dan Kimi Claw Personal Agent Deployment."
+        }
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Kimi AI Prompting & Deployment Guide",
+        "summary": "Pilih produk Kimi menurut jenis pekerjaan. Chat untuk tanya jawab, Kimi Work untuk tugas multi-langkah di komputer, Kimi Code untuk basis kode, Kimi Claw untuk agen yang harus aktif terus. Di Kimi Work, tulis folder tujuan, format hasil, dan batas pekerjaan.",
+        "bestPractices": [
+          "Pakai chat untuk pertanyaan sekali jawab. Pakai Kimi Work saat tugas butuh banyak langkah atau berkas lokal.",
+          "Tulis lokasi folder tujuan dan format berkas hasil dalam prompt Kimi Work.",
+          "Pilih Agent untuk tugas yang urutannya linier. Pilih Agent Swarm untuk tugas yang bisa dipecah menjadi bagian independen.",
+          "Pilih Kimi Claw jika agen harus aktif walau komputer mati. Pilih Kimi Work jika perlu mengolah berkas lokal.",
+          "Beri batas yang terukur: jumlah sumber, jumlah halaman, dan apa yang tidak boleh diubah."
+        ],
+        "tips": [
+          {
+            "title": "Tugas Kimi Work dengan folder dan format",
+            "featureName": "Kimi Work",
+            "badge": "Desain tugas",
+            "promptExample": "Cari tiga laporan tren industri AI tahun ini dari sumber resmi. Ambil poin utama dan angka kuncinya, susun dalam tabel Excel dengan kolom sumber, poin utama, dan tautan. Simpan ke Dokumen/Riset. Jangan ubah berkas lain di folder itu.",
+            "explanation": "Prompt memuat jumlah sumber, kolom hasil, lokasi simpan, dan larangan, sehingga langkah agen mudah dicek.",
+            "proTip": "Baca rencana langkah dulu. Koreksi sebelum agen mulai menulis berkas."
+          },
+          {
+            "title": "Riset paralel dengan Agent Swarm",
+            "featureName": "Agent Swarm",
+            "badge": "Skala",
+            "promptExample": "Bandingkan harga dan silabus dari delapan bootcamp AI di Indonesia. Bagi per bootcamp, kumpulkan dari situs resminya, lalu gabungkan dalam satu tabel dengan kolom sumber dan tanggal pengecekan.",
+            "explanation": "Tugas ini terdiri dari bagian independen sehingga cocok dibagi ke beberapa sub-agen. Kolom sumber memudahkan verifikasi.",
+            "proTip": "Verifikasi sampel hasil. Data harga sering berubah."
+          },
+          {
+            "title": "Perbaikan bug dengan Kimi Code",
+            "featureName": "Kimi Code",
+            "badge": "Pemrograman",
+            "promptExample": "Telusuri komponen Dashboard.tsx yang render ulang berlebihan. Jelaskan penyebabnya dulu, usulkan perbaikan, dan tunggu persetujuan saya sebelum mengubah berkas.",
+            "explanation": "Meminta diagnosis dulu mencegah perubahan besar yang tidak Anda pahami.",
+            "proTip": "Minta agen menjalankan tes yang ada setelah perubahan."
+          },
+          {
+            "title": "Memilih tempat agen berjalan",
+            "featureName": "Kimi Claw",
+            "badge": "Deployment",
+            "promptExample": "Saya ingin agen yang menjawab pertanyaan jadwal kelas setiap hari tanpa komputer saya menyala. Pilih opsi cloud dan buat instruksi dasar untuk agen ini.",
+            "explanation": "Kimi Claw berjalan di cloud sehingga tetap aktif. Tugas lokal Kimi Work berhenti saat komputer mati.",
+            "proTip": "Jangan beri agen cloud data sensitif yang tidak perlu."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q25-1',
-          question: 'Apakah keunggulan utama dari Lumo AI buatan Proton?',
-          options: [
-            'Menjual data pengguna ke pengiklan.',
-            'Menerapkan arsitektur zero-knowledge untuk menjamin kerahasiaan dan privasi data pengguna.',
-            'Tidak bisa menjawab pertanyaan Bahasa Indonesia.',
-            'Hanya dapat dibuka melalui televisi.',
+          "id": "q24-1",
+          "question": "Mana yang membedakan Kimi Work dari chat biasa?",
+          "options": [
+            "Kimi Work menjawab lebih singkat dan hanya memakai pengetahuan bawaan model",
+            "Kimi Work berjalan di cloud sehingga tetap aktif walau komputer dimatikan",
+            "Kimi Work mengerjakan tugas multi-langkah di komputer Anda, termasuk berkas lokal",
+            "Kimi Work khusus menulis kode di terminal dan editor IDE"
           ],
-          correctAnswer: 1,
-          explanation: 'Lumo AI fokus pada privasi zero-knowledge sehingga data pengguna tidak dilacak atau dijual.',
+          "correctAnswer": 2,
+          "explanation": "Kimi Work adalah agen desktop, sedangkan chat berfokus pada jawaban."
         },
+        {
+          "id": "q24-2",
+          "question": "Kapan Agent Swarm lebih tepat?",
+          "options": [
+            "Mengumpulkan data dari banyak sumber secara paralel",
+            "Menjawab satu pertanyaan sederhana yang hanya butuh satu sumber",
+            "Mengerjakan tugas yang tiap langkahnya bergantung pada hasil langkah sebelumnya",
+            "Menyunting satu berkas kode kecil lewat beberapa langkah yang berurutan"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Swarm memecah tugas independen ke beberapa sub-agen."
+        },
+        {
+          "id": "q24-3",
+          "question": "Anda butuh agen yang tetap aktif walau komputer mati. Pilihan terbaik?",
+          "options": [
+            "Kimi Work di laptop",
+            "Kimi Code di terminal",
+            "Chat yang dibiarkan terbuka",
+            "Kimi Claw di cloud"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Kimi Claw berjalan di cloud."
+        },
+        {
+          "id": "q24-4",
+          "question": "Mana prompt Kimi Work terbaik?",
+          "options": [
+            "Cari beberapa laporan tren AI lalu buat sesuatu yang rapi untuk presentasi saya",
+            "Cari 3 laporan tren AI, susun tabel Excel (sumber, poin utama), simpan di Dokumen/Riset",
+            "Kerjakan riset tren AI secepatnya dan kirim hasilnya setelah selesai",
+            "Tolong bantu riset tren AI dan susun hasilnya dengan baik dan lengkap"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Prompt itu memuat jumlah, format, dan lokasi. Lainnya tidak menyebut batas yang bisa diperiksa."
+        },
+        {
+          "id": "q24-5",
+          "question": "Untuk memperbaiki bug di repositori, produk yang paling sesuai?",
+          "options": [
+            "Kimi Claw",
+            "Agent Swarm tanpa kode",
+            "Kimi Code",
+            "Chat yang tidak mengakses kode"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Kimi Code bekerja pada basis kode."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Memilih produk Kimi",
+          "question": "Anda ingin agen yang menjawab pertanyaan jadwal kelas setiap hari tanpa komputer Anda menyala. Produk mana yang paling cocok?",
+          "options": [
+            "Kimi Work, karena tugasnya dikerjakan di komputer Anda",
+            "Kimi Code, karena agennya bekerja di terminal",
+            "Kimi Claw, karena agennya berjalan di cloud",
+            "Agent Swarm, karena tugasnya dibagi ke banyak sub-agen"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Kimi Claw menjalankan agen yang aktif terus di cloud. Kimi Work berjalan di komputer sehingga tugas lokalnya berhenti saat komputer mati atau tidur."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Mode jawaban",
+          "question": "Di chat Kimi, Anda menghadapi soal yang butuh analisis lebih dalam. Kontrol mana yang tepat?",
+          "options": [
+            "Mode cepat pada pilihan mode jawaban di chat",
+            "Kimi Claw di bagian agen cloud",
+            "Kimi Code di bagian agen coding",
+            "Mode penalaran pada pilihan mode jawaban"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Mode penalaran dipakai untuk soal yang butuh analisis, sedangkan mode cepat untuk pertanyaan ringan. Kimi Claw dan Kimi Code adalah agen untuk pekerjaan lain."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Agent atau Agent Swarm",
+          "question": "Anda perlu mengumpulkan harga dari situs resmi delapan bootcamp lalu menggabungkannya dalam satu tabel. Mode mana yang paling sesuai?",
+          "options": [
+            "Agent, karena satu agen membaca situs satu per satu dan hasilnya paling aman dan rapi",
+            "Agent Swarm, karena tiap situs adalah bagian independen yang bisa dikerjakan paralel",
+            "Kimi Code, karena tugasnya mengumpulkan data dari banyak situs",
+            "Kimi Claw, karena situs harus dibuka dari cloud"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Agent Swarm cocok untuk tugas yang bisa dipecah menjadi bagian independen. Agent biasa lebih tepat untuk tugas berurutan, dan Kimi Code khusus pekerjaan basis kode."
+        }
+      }
+    }
   },
   {
-    id: 26,
-    slug: 'lovable',
-    title: 'Lovable AI Simulator',
-    subtitle: 'Kuasai Pembuatan Web & Landing Page Instan Berbasis Teks',
-    icon: 'Sparkles',
-    badge: 'AI Web Builder',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Platform AI web builder untuk membangun halaman web dari deskripsi percakapan',
-        description: 'Lovable memungkinkan siapa saja membuat aplikasi web, halaman arahan (landing page), dan komponen antarmuka yang siap pakai hanya dengan memberikan deskripsi teks sederhana.',
-        developer: 'Lovable AI',
-        releaseYear: '2024 - Sekarang',
-        keyAdvantages: [
+    "id": 25,
+    "slug": "lumo-ai",
+    "title": "Lumo AI Simulator (Proton)",
+    "subtitle": "Kuasai Asisten AI Berfokus Privasi Zero-Knowledge",
+    "icon": "Shield",
+    "badge": "Privacy-Centric AI",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Asisten AI dari Proton yang dibuat untuk percakapan sensitif, dengan enkripsi zero-access",
+        "description": "Lumo adalah asisten AI buatan Proton, perusahaan di balik Proton Mail dan Proton VPN. Proton menyatakan Lumo tidak menyimpan log percakapan, tidak membagikan data ke pihak ketiga, dan tidak memakai percakapan pengguna untuk melatih model. Cocok dipakai saat Anda perlu bantuan AI untuk bahan yang tidak ingin Anda serahkan ke layanan AI umum.",
+        "developer": "Proton AG (Swiss)",
+        "releaseYear": "2025 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Full-Stack Code Generation',
-            description: 'Menghasilkan komponen React & Tailwind CSS bersih yang langsung dapat di-deploy.',
-            icon: 'Code',
+            "title": "Enkripsi zero-access",
+            "description": "Riwayat chat tersimpan terenkripsi sehingga hanya perangkat Anda yang bisa membukanya, termasuk bagi Proton.",
+            "icon": "Lock"
           },
           {
-            title: 'Dual Mode: Bangun vs Chat',
-            description: 'Mode Bangun untuk pembuatan kode otomatis, dan Mode Chat untuk pematangan konsep UI/UX.',
-            icon: 'Sliders',
+            "title": "Tanpa pelatihan dari percakapan",
+            "description": "Prompt dan jawaban Anda tidak dipakai untuk melatih model, dan Proton menyatakan tidak menyimpan log percakapan.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Live Interactive Workspace',
-            description: 'Pratinjau langsung responsif di berbagai ukuran perangkat (desktop, tablet, seluler).',
-            icon: 'Eye',
+            "title": "Ghost mode",
+            "description": "Mode obrolan sekali pakai yang tidak menyimpan chat, cocok untuk pertanyaan yang tidak perlu tercatat.",
+            "icon": "Glasses"
           },
           {
-            title: 'Integrasi Ekosistem AI',
-            description: 'Dapat diakses langsung dari alur kerja ChatGPT dan Claude melalui plugin terintegrasi.',
-            icon: 'Sparkles',
-          },
+            "title": "Web search opsional",
+            "description": "Pencarian web mati secara bawaan. Anda menyalakannya hanya saat butuh informasi terbaru, lewat mesin pencari yang menjaga privasi.",
+            "icon": "Sliders"
+          }
         ],
-        bestFor: [
-          'Pembuatan halaman arahan (landing page) produk atau layanan baru',
-          'Prototipe cepat antarmuka aplikasi web untuk pengujian pengguna',
-          'Generasi komponen UI berbasis React dan Tailwind CSS',
+        "bestFor": [
+          "Merangkum atau merapikan dokumen internal, draf kontrak, dan surat yang berisi data pribadi",
+          "Meninjau potongan kode atau konfigurasi yang tidak boleh dikirim ke layanan AI umum",
+          "Bertanya soal topik pribadi seperti kesehatan atau keuangan tanpa meninggalkan riwayat"
         ],
-        uniqueCapabilities: [
-          'Mengonversi ide verbal menjadi kode JSX dan stylesheet secara instan',
-          'Dukungan pratinjau real-time dengan pengaturan rasio perangkat',
-          'Konversi ucapan ke teks untuk input prompt tangan bebas',
-        ],
+        "uniqueCapabilities": [
+          "Ghost mode untuk obrolan yang tidak disimpan di mana pun",
+          "Projects untuk mengelompokkan chat dan dokumen yang berkaitan dengan satu pekerjaan",
+          "Terhubung dengan ekosistem Proton, termasuk analisis dokumen dari Proton Drive"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Lovable Simulator',
-        badgeText: 'AI Web Builder',
-        themeColor: 'from-pink-600 via-purple-600 to-indigo-700',
-        initialPrompt: 'Minta Lovable membuat halaman arahan untuk platform SaaS...',
-        simulatedResponse: 'Halo! Lovable AI siap membantu Anda membangun aplikasi web dan halaman arahan secara instan.',
-        hotspots: [],
-      },
-      promptingGuide: {
-        llmName: 'Lovable AI',
-        summary: 'Panduan menyusun prompt efektif untuk menghasilkan antarmuka web modern dengan Lovable.',
-        bestPractices: [
-          'Sebutkan jenis produk, target audiens, dan skema warna utama dalam prompt.',
-          'Gunakan Mode Bangun jika ingin mendapatkan kode lengkap, atau Mode Chat untuk merancang konsep.',
-          'Gunakan pratinjau responsif untuk menguji tampilan seluler dan tablet.',
-        ],
-        tips: [
+      "interactiveReplica": {
+        "llmName": "Lumo AI Simulator",
+        "badgeText": "Zero-Knowledge AI",
+        "themeColor": "from-purple-600 to-indigo-700",
+        "initialPrompt": "Jelaskan perbedaan Ghost mode dan chat biasa di Lumo, dan kapan sebaiknya saya memakainya.",
+        "simulatedResponse": "Chat biasa disimpan terenkripsi di akun Anda sehingga bisa dibuka lagi dari riwayat. Ghost mode tidak menyimpan percakapan sama sekali. Pakai chat biasa untuk pekerjaan yang akan dilanjutkan, dan Ghost mode untuk pertanyaan sekali jalan yang tidak perlu tercatat.",
+        "hotspots": [
           {
-            title: 'Prompt Landing Page SaaS',
-            featureName: 'Prompt Input',
-            badge: 'Landing Page',
-            promptExample: 'Buatkan halaman arahan untuk aplikasi manajemen tugas tim dengan hero section, 3 kartu fitur utama, dan tombol panggil aksi.',
-            explanation: 'Sebutkan elemen struktural halaman untuk hasil yang lebih lengkap.',
-            proTip: 'Sertakan gaya visual seperti "tema gelap dengan aksen ungu" untuk hasil visual lebih spesifik.',
+            "id": "lumo-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Chat baru dan Tools",
+            "description": "Mulai percakapan baru, lalu pilih tools tambahan seperti pencarian web dari tombol di kotak pesan.",
+            "tag": "Obrolan"
           },
-        ],
+          {
+            "id": "lumo-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Menu samping",
+            "description": "Pindah antara Chat, Images, Projects, dan History dari satu menu.",
+            "tag": "Navigasi"
+          },
+          {
+            "id": "lumo-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Images",
+            "description": "Buat gambar dari deskripsi teks dan pilih gaya seperti Digital Art, Photorealistic, Anime/Manga, atau Cyberpunk.",
+            "tag": "Gambar"
+          },
+          {
+            "id": "lumo-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Projects",
+            "description": "Kelompokkan chat dan dokumen yang terkait satu pekerjaan dalam satu proyek.",
+            "tag": "Ruang kerja"
+          },
+          {
+            "id": "lumo-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Settings dan akun",
+            "description": "Atur preferensi. Akun gratis diperlukan bila Anda ingin riwayat chat tersimpan.",
+            "tag": "Akun"
+          }
+        ]
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Lumo AI",
+        "summary": "Cara memakai fitur privasi Lumo dengan tepat, dan menulis prompt yang spesifik agar hasilnya langsung terpakai.",
+        "bestPractices": [
+          "Pakai Ghost mode untuk pertanyaan sensitif yang tidak perlu dibuka lagi.",
+          "Kelompokkan pekerjaan jangka panjang di Projects agar konteksnya tidak tercecer.",
+          "Nyalakan web search hanya saat butuh info terbaru, dan jangan menaruh data pribadi di kueri pencarian.",
+          "Ganti nama, nomor, dan alamat asli dengan placeholder bila hasil akhirnya akan dibagikan ke orang lain."
+        ],
+        "tips": [
+          {
+            "title": "Draf NDA",
+            "featureName": "Chat",
+            "badge": "Dokumen",
+            "promptExample": "Buat draf perjanjian kerahasiaan (NDA) dua pihak untuk kerja sama freelance desain selama 6 bulan. Pihak A: [PT Contoh], pihak B: [Freelancer]. Sertakan definisi informasi rahasia, masa berlaku 2 tahun setelah kontrak, dan sanksi pelanggaran. Bahasa Indonesia formal, maksimal 2 halaman.",
+            "explanation": "Prompt menyebut pihak, durasi, klausul wajib, bahasa, dan panjang, sehingga draf tidak perlu ditulis ulang dari nol.",
+            "proTip": "Pakai placeholder untuk nama asli, lalu isi sendiri setelah draf selesai. Minta pengacara memeriksa sebelum ditandatangani."
+          },
+          {
+            "title": "Ringkas notulen sensitif",
+            "featureName": "Ghost mode",
+            "badge": "Privasi",
+            "promptExample": "Ringkas notulen rapat berikut menjadi 5 poin keputusan dan daftar tugas dengan penanggung jawab dan tenggat. Tandai bagian yang belum jelas. Notulen: [tempel di sini]",
+            "explanation": "Format keluaran yang diminta (keputusan dan tugas) membuat ringkasan langsung bisa dipakai.",
+            "proTip": "Aktifkan Ghost mode bila isi notulen tidak perlu tersimpan di riwayat."
+          },
+          {
+            "title": "Proyek riset berkelanjutan",
+            "featureName": "Projects",
+            "badge": "Ruang kerja",
+            "promptExample": "Di proyek ini saya menyusun proposal pindah vendor logistik. Bantu buat tabel perbandingan 3 kriteria: biaya, waktu pengiriman, dan risiko kontrak. Isi dengan data yang saya tempel di bawah.",
+            "explanation": "Menyebut tujuan proyek di awal membuat jawaban berikutnya konsisten.",
+            "proTip": "Tempel data dalam bentuk daftar, lalu minta revisi di chat yang sama."
+          },
+          {
+            "title": "Cari info terbaru",
+            "featureName": "Web search",
+            "badge": "Pencarian",
+            "promptExample": "Cari perubahan terbaru aturan pelindungan data pribadi di Indonesia untuk perusahaan kecil. Beri 5 poin ringkas dan sertakan sumbernya.",
+            "explanation": "Topik regulasi sering berubah, jadi pencarian web berguna. Meminta sumber membuat hasil bisa dicek.",
+            "proTip": "Kueri ini tidak memuat data internal. Jangan menaruh nama klien atau angka rahasia di prompt dengan web search aktif."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q26-1',
-          question: 'Apakah fungsi utama dari Mode Bangun di Lovable AI?',
-          options: [
-            'Menghapus semua file di komputer pengguna.',
-            'Menghasilkan kode React + Tailwind CSS yang siap pakai dari deskripsi teks.',
-            'Merekam video layar secara otomatis.',
-            'Hanya dapat mengirim email.',
+          "id": "q25-1",
+          "question": "Anda ingin bertanya soal gejala kesehatan anggota keluarga dan tidak mau percakapannya tersimpan. Pilihan mana yang tepat di Lumo?",
+          "options": [
+            "Memakai chat biasa lalu menghapusnya bulan depan",
+            "Menaruh pertanyaan di Projects agar ikut terenkripsi",
+            "Memakai Ghost mode agar chat tidak disimpan",
+            "Menyalakan web search agar jawabannya lebih akurat"
           ],
-          correctAnswer: 1,
-          explanation: 'Mode Bangun fokus pada generasi kode aplikasi web dan halaman arahan secara instan.',
+          "correctAnswer": 2,
+          "explanation": "Ghost mode memang dibuat agar percakapan tidak disimpan. Chat biasa tetap tersimpan terenkripsi sampai Anda menghapusnya, dan Projects hanya mengelompokkan chat."
         },
+        {
+          "id": "q25-2",
+          "question": "Apa arti enkripsi zero-access pada riwayat chat Lumo?",
+          "options": [
+            "Riwayat terenkripsi dan hanya bisa dibuka dengan kunci di perangkat Anda",
+            "Chat diproses sepenuhnya di perangkat Anda tanpa melewati server mana pun",
+            "Riwayat dienkripsi, tetapi penyedia memegang kunci untuk membukanya bila perlu",
+            "Riwayat otomatis terhapus setelah 30 hari agar tidak ada yang tersisa"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Zero-access berarti data tersimpan dalam bentuk terenkripsi yang tidak bisa dibaca penyedia. Istilah ini tidak berarti chat tidak melewati server, dan tidak berkaitan dengan akurasi jawaban."
+        },
+        {
+          "id": "q25-3",
+          "question": "Mana prompt yang paling siap dipakai untuk membuat surat di Lumo?",
+          "options": [
+            "Buat surat untuk vendor yang bagus, rapi, dan profesional sesuai kebutuhan kami, dengan bahasa yang enak dibaca.",
+            "Tolong bantu saya menulis surat penolakan ke vendor dan buat sesopan mungkin.",
+            "Surat penolakan penawaran vendor, nada sopan, bahasa Indonesia baku.",
+            "Buat surat penolakan penawaran vendor, nada sopan, 3 paragraf, alasan anggaran, tanpa janji baru."
+          ],
+          "correctAnswer": 3,
+          "explanation": "Prompt yang baik menyebut tujuan, nada, panjang, alasan, dan batasan. Tiga pilihan lain tidak menyebut sebagian di antaranya sehingga Lumo menebak sisanya."
+        },
+        {
+          "id": "q25-4",
+          "question": "Kapan web search di Lumo paling masuk akal dinyalakan?",
+          "options": [
+            "Setiap kali memulai chat baru",
+            "Saat Anda butuh informasi terbaru, misalnya perubahan regulasi",
+            "Saat menempel kontrak untuk diringkas",
+            "Saat memakai Ghost mode agar jawabannya ikut tidak tersimpan"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Web search mati secara bawaan dan berguna untuk data yang berubah. Meringkas dokumen yang sudah Anda tempel tidak membutuhkannya."
+        },
+        {
+          "id": "q25-5",
+          "question": "Anda mengerjakan proposal selama dua minggu dengan banyak dokumen dan chat terkait. Fitur mana yang paling pas?",
+          "options": [
+            "Ghost mode, supaya semuanya tetap bersih",
+            "Images, untuk membuat ringkasan visual",
+            "Projects, untuk mengelompokkan chat dan dokumen pekerjaan itu",
+            "Chat baru setiap hari tanpa pengelompokan"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Projects dibuat untuk pekerjaan berkelanjutan. Ghost mode justru tidak menyimpan apa pun sehingga konteks dua minggu hilang."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Keunggulan Lumo",
+          "question": "Staf HR ingin merapikan draf surat peringatan yang memuat nama dan data gaji karyawan. Mengapa Lumo lebih cocok dipakai di sini daripada asisten AI umum?",
+          "options": [
+            "Lumo otomatis mengganti nama dan angka asli dengan placeholder sebelum memprosesnya, jadi data selalu aman",
+            "Lumo selalu mencari aturan ketenagakerjaan terbaru di web agar isi suratnya tetap akurat dan mutakhir",
+            "Proton menyatakan tidak menyimpan log percakapan dan tidak memakainya untuk melatih model",
+            "Lumo menjamin surat bebas kesalahan hukum sehingga tidak perlu lagi ditinjau oleh manusia"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Data sensitif butuh layanan yang tidak menyimpan log dan tidak melatih model dari percakapan. Lumo tidak mengganti data secara otomatis (itu harus Anda lakukan sendiri), pencarian web mati secara bawaan, dan hasilnya tetap perlu ditinjau manusia."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Projects",
+          "question": "Anda menyiapkan proposal selama beberapa minggu dengan banyak chat dan dokumen. Apa fungsi Projects di menu samping Lumo untuk kasus ini?",
+          "options": [
+            "Mengelompokkan chat dan dokumen terkait satu pekerjaan dalam satu proyek",
+            "Membuat obrolan sekali pakai yang hilang otomatis setelah jendela ditutup",
+            "Membuat gambar sampul proposal dari deskripsi teks dan pilihan gaya visual",
+            "Menyalakan pencarian web supaya proposal memakai data terbaru"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Projects menjaga konteks pekerjaan jangka panjang tetap di satu tempat. Obrolan yang tidak disimpan adalah Ghost mode, pembuatan gambar ada di Images, dan pencarian web dinyalakan dari tombol Tools."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Memilih mode",
+          "question": "Anda ingin meringkas notulen berisi keputusan internal yang tidak perlu dibuka lagi nanti. Langkah mana yang paling tepat?",
+          "options": [
+            "Memakai chat biasa, karena riwayat terenkripsi sehingga aman disimpan selamanya",
+            "Menyimpannya di Projects supaya ringkasan bisa dibuka lagi kapan saja",
+            "Menyalakan web search agar ringkasan dilengkapi sumber dari luar",
+            "Memakai Ghost mode dan meminta keluaran jelas, misalnya 5 poin keputusan"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Untuk bahan sensitif yang tidak perlu dibuka lagi, Ghost mode mencegah chat tersimpan, dan format keluaran yang jelas membuat ringkasan langsung terpakai. Chat biasa memang terenkripsi, tetapi tetap tersimpan di riwayat."
+        }
+      }
+    }
   },
   {
-    id: 27,
-    slug: 'gamma',
-    title: 'Pengenalan Gamma AI',
-    subtitle: 'Mitra Desain AI untuk Presentasi, Dokumen, & Halaman Web',
-    icon: 'Presentation',
-    badge: 'AI Design & Presentation',
-    estimatedMinutes: 12,
-    content: {
-      overview: {
-        tagline: 'Ubah ide, catatan, dan dokumen menjadi presentasi & halaman interaktif secara instan',
-        description: 'Gamma adalah platform desain AI terkemuka yang membantu pengguna membuat presentasi, dokumen, dan halaman web dari deskripsi singkat atau catatan rapat.',
-        developer: 'Gamma App',
-        releaseYear: '2023 - Sekarang',
-        keyAdvantages: [
+    "id": 26,
+    "slug": "lovable",
+    "title": "Lovable AI Simulator",
+    "subtitle": "Kuasai Pembuatan Web & Landing Page Instan Berbasis Teks",
+    "icon": "Sparkles",
+    "badge": "AI Web Builder",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Pembuat aplikasi dan situs web dari deskripsi teks, tanpa perlu menulis kode sendiri",
+        "description": "Lovable membuat aplikasi web dari percakapan. Anda menjelaskan apa yang diinginkan, lalu Lovable menghasilkan antarmuka berbasis React dan Tailwind CSS yang bisa dipratinjau langsung, direvisi lewat chat, dan dipublikasikan. Kode bisa disinkronkan ke GitHub dan backend bisa dihubungkan ke Supabase.",
+        "developer": "Lovable",
+        "releaseYear": "2024 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Gamma Agent Multimoduk',
-            description: 'Menganalisis ide, melakukan riset, mengutip sumber, dan membentuk narasi terstruktur.',
-            icon: 'Sparkles',
+            "title": "Kode React dan Tailwind",
+            "description": "Hasilnya berupa kode proyek web biasa, bukan format tertutup, sehingga bisa dilanjutkan developer.",
+            "icon": "Code"
           },
           {
-            title: 'Impor & Konversi Catatan',
-            description: 'Mengubah notula rapat, file PDF, atau draf teks menjadi slide berdesain profesional.',
-            icon: 'FileText',
+            "title": "Revisi lewat chat",
+            "description": "Minta perubahan dengan kalimat biasa, misalnya mengganti warna tombol atau menambah bagian harga.",
+            "icon": "Sliders"
           },
           {
-            title: 'Penyuntingan Berbasis Agent',
-            description: 'Revisi slide, ubah tata letak, atau atur skema warna melalui percakapan alami.',
-            icon: 'Sliders',
+            "title": "Pratinjau langsung",
+            "description": "Lihat hasil di panel sebelah chat dan uji tampilan di ukuran desktop, tablet, dan ponsel.",
+            "icon": "Eye"
           },
           {
-            title: 'Ekspor & Bagikan Instan',
-            description: 'Bagikan sebagai tautan interaktif, dokumen PDF, atau slide PowerPoint.',
-            icon: 'Share2',
-          },
+            "title": "Visual edits dan integrasi",
+            "description": "Ubah elemen tampilan tanpa mengetik kode, sinkron ke GitHub, dan sambungkan Supabase untuk data dan login.",
+            "icon": "Sparkles"
+          }
         ],
-        bestFor: [
-          'Membuat presentasi bisnis, perkuliahan, dan laporan eksekutif',
-          'Mengubah catatan rapat menjadi slide langkah kerja terstruktur',
-          'Pembuatan dokumen dan halaman arahan interaktif cepat',
+        "bestFor": [
+          "Membuat landing page produk atau acara dengan cepat",
+          "Membangun prototipe aplikasi untuk diuji ke calon pengguna",
+          "Founder atau pekerja non-teknis yang ingin mencoba ide sebelum menyewa developer"
         ],
-        uniqueCapabilities: [
-          'Agent cerdas yang dapat meminta bahan sumber jika belum dilampirkan',
-          'Generasi tata letak visual otomatis tanpa membuang waktu mengatur margin',
-          'Revisi kontekstual berbasis percakapan',
-        ],
+        "uniqueCapabilities": [
+          "Mode Chat untuk berdiskusi dan merancang, mode Bangun untuk benar-benar mengubah proyek",
+          "Visual edits untuk mengubah teks, warna, dan tata letak dengan klik",
+          "Sinkronisasi dua arah ke repositori GitHub, sehingga kode tidak terkunci di Lovable"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Gamma AI Simulator',
-        badgeText: 'AI Design Agent',
-        themeColor: 'from-blue-700 via-indigo-600 to-[#0e44b8]',
-        initialPrompt: 'Ubah catatan rapat saya menjadi presentasi ringkas...',
-        simulatedResponse: 'Halo! Gamma Agent siap merancang presentasi, dokumen, dan konten visual untuk Anda.',
-        hotspots: [],
-      },
-      promptingGuide: {
-        llmName: 'Gamma AI',
-        summary: 'Panduan menyusun prompt efektif untuk Gamma Agent.',
-        bestPractices: [
-          'Lampirkan catatan atau pilih opsi use case agar hasil sesuai dengan konteks.',
-          'Gunakan kalimat yang menyebutkan tujuan utama presentasi dan audiens sasaran.',
-          'Manfaatkan fitur revisi berbasis chat untuk menyempurnakan slide.',
-        ],
-        tips: [
+      "interactiveReplica": {
+        "llmName": "Lovable Simulator",
+        "badgeText": "AI Web Builder",
+        "themeColor": "from-pink-600 via-purple-600 to-indigo-700",
+        "initialPrompt": "Buat landing page untuk aplikasi pencatat tugas tim: hero, tiga kartu fitur, bagian harga, dan tombol Coba Gratis. Tema gelap dengan aksen ungu.",
+        "simulatedResponse": "Saya membuat halaman dengan hero, tiga kartu fitur, tiga paket harga, dan tombol Coba Gratis dengan tema gelap beraksen ungu. Pratinjau tampil di panel kanan. Anda bisa meminta perubahan, misalnya mengganti urutan bagian atau menambah testimoni.",
+        "hotspots": [
           {
-            title: 'Prompt Presentasi Rapat',
-            featureName: 'Buat dengan Agent',
-            badge: 'Presentasi',
-            promptExample: 'Ubah catatan rapat saya menjadi presentasi ringkas. Buatlah tim saya menyelaraskan langkah dan pemilik berikutnya.',
-            explanation: 'Sebutkan hasil akhir yang diinginkan agar Agent menyusun narasi aksi yang jelas.',
-            proTip: 'Lampirkan file catatan rapat agar Agent dapat mengutip detail secara akurat.',
+            "id": "lovable-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Kolom prompt",
+            "description": "Tempat menjelaskan aplikasi yang ingin dibuat, dengan pilihan mode Bangun atau Chat.",
+            "tag": "Input"
           },
-        ],
+          {
+            "id": "lovable-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Chip contoh",
+            "description": "Pintasan seperti SaaS, Edu LMS, Portfolio, dan Store yang mengisi contoh prompt.",
+            "tag": "Contoh"
+          },
+          {
+            "id": "lovable-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Ruang kerja",
+            "description": "Chat di sisi kiri dan hasil aplikasi di sisi kanan.",
+            "tag": "Area kerja"
+          },
+          {
+            "id": "lovable-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Pratinjau dan kode",
+            "description": "Beralih antara tampilan aplikasi yang berjalan dan kode komponen, dengan tombol Salin.",
+            "tag": "Hasil"
+          },
+          {
+            "id": "lovable-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Navigasi atas",
+            "description": "Menu Solusi, Sumber daya, Harga, dan Keamanan, serta tombol Masuk dan Mulai.",
+            "tag": "Menu"
+          }
+        ]
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Lovable",
+        "summary": "Cara menulis prompt untuk Lovable: sebut struktur halaman, gaya, dan isi nyata, lalu revisi satu perubahan per pesan.",
+        "bestPractices": [
+          "Sebut jenis produk, audiens, bagian halaman, dan gaya visual dalam prompt pertama.",
+          "Gunakan mode Chat untuk bertanya atau merencanakan, dan mode Bangun saat ingin proyek benar-benar berubah.",
+          "Revisi satu hal per pesan agar mudah ditelusuri bila hasilnya tidak sesuai.",
+          "Cek pratinjau di lebar ponsel sebelum mempublikasikan."
+        ],
+        "tips": [
+          {
+            "title": "Landing page SaaS",
+            "featureName": "Kolom prompt",
+            "badge": "Landing page",
+            "promptExample": "Buat landing page untuk aplikasi pencatat tugas tim bernama Tugasku. Bagian: hero dengan judul dan tombol Coba Gratis, tiga kartu fitur (papan tugas, pengingat, laporan mingguan), tiga paket harga, FAQ, footer. Tema gelap dengan aksen ungu, teks bahasa Indonesia.",
+            "explanation": "Nama produk, daftar bagian, isi kartu, gaya, dan bahasa disebut eksplisit, sehingga pengulangan revisi berkurang.",
+            "proTip": "Gunakan teks nyata sebagai ganti lorem ipsum agar tata letak diuji dengan isi yang sebenarnya."
+          },
+          {
+            "title": "Revisi bertahap",
+            "featureName": "Chat",
+            "badge": "Revisi",
+            "promptExample": "Di bagian harga, ubah paket tengah menjadi yang disorot dengan label Paling Populer. Jangan ubah bagian lain.",
+            "explanation": "Satu perubahan dengan batas jelas mengurangi risiko bagian lain ikut berubah.",
+            "proTip": "Bila hasilnya tidak sesuai, minta kembali ke versi sebelumnya lalu ulangi dengan instruksi lebih sempit."
+          },
+          {
+            "title": "Rencana sebelum membangun",
+            "featureName": "Mode Chat",
+            "badge": "Perencanaan",
+            "promptExample": "Saya ingin membuat situs pendaftaran webinar. Halaman apa saja yang diperlukan, dan data apa yang perlu disimpan dari peserta? Jangan ubah proyek dulu.",
+            "explanation": "Mode Chat dipakai untuk berdiskusi tanpa mengubah kode, jadi cocok untuk menyusun rencana.",
+            "proTip": "Setelah rencana disepakati, tempel poin pentingnya ke mode Bangun sebagai prompt."
+          },
+          {
+            "title": "Tampilan ponsel",
+            "featureName": "Pratinjau",
+            "badge": "Responsif",
+            "promptExample": "Di layar ponsel, buat kartu fitur tersusun satu kolom, perbesar tombol utama, dan pastikan menu tidak menutupi judul.",
+            "explanation": "Menyebut perangkat dan elemen yang bermasalah menghasilkan perbaikan yang terarah.",
+            "proTip": "Periksa pratinjau ukuran ponsel setelah setiap perubahan besar."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q27-1',
-          question: 'Bagaimana perilaku Gamma Agent jika user meminta presentasi dari catatan rapat tetapi belum melampirkan catatan tersebut?',
-          options: [
-            'Menolak dan keluar dari aplikasi secara paksa.',
-            'Secara sopan meminta pengguna menempelkan catatan atau mengunggah file terlebih dahulu.',
-            'Membuat gambar acak tanpa teks.',
-            'Menghapus dokumen lama pengguna.',
+          "id": "q26-1",
+          "question": "Anda ingin berdiskusi tentang struktur situs dulu tanpa mengubah proyek. Mode mana yang tepat?",
+          "options": [
+            "Mode Bangun, karena paling lengkap",
+            "Visual edits, karena bisa menjelaskan",
+            "Mode Chat, karena hanya berdiskusi",
+            "Publikasi, karena memunculkan pratinjau"
           ],
-          correctAnswer: 1,
-          explanation: 'Gamma Agent dilatih untuk mendeteksi konteks dan meminta bahan sumber terlebih dahulu agar narasi presentasi tepat sasaran.',
+          "correctAnswer": 2,
+          "explanation": "Mode Chat dipakai untuk bertanya dan merencanakan tanpa mengubah kode. Mode Bangun langsung memodifikasi proyek."
         },
+        {
+          "id": "q26-2",
+          "question": "Mana prompt pertama yang paling siap menghasilkan landing page berguna?",
+          "options": [
+            "Buat landing page kursus kopi online: hero, 3 manfaat, jadwal kelas, harga, FAQ, tema cokelat hangat.",
+            "Buat website yang bagus.",
+            "Buat landing page.",
+            "Saya butuh situs untuk bisnis saya."
+          ],
+          "correctAnswer": 0,
+          "explanation": "Prompt yang menyebut produk, bagian, dan gaya mengurangi tebakan Lovable. Tiga lainnya terlalu umum."
+        },
+        {
+          "id": "q26-3",
+          "question": "Anda ingin kode proyek tersimpan di repositori sendiri. Fitur apa yang relevan?",
+          "options": [
+            "Visual edits",
+            "Mode Chat",
+            "Pratinjau langsung",
+            "Sinkronisasi GitHub"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Lovable dapat menyinkronkan proyek ke GitHub sehingga kode bisa dikelola di luar Lovable."
+        },
+        {
+          "id": "q26-4",
+          "question": "Tombol di hero ingin Anda ganti warnanya dan tidak mau menghabiskan banyak chat. Cara paling cepat?",
+          "options": [
+            "Menulis ulang seluruh prompt awal",
+            "Visual edits, lalu pilih elemen dan ubah warnanya",
+            "Membuat proyek baru dan menyalin isinya",
+            "Mengganti ke mode Chat dan bertanya tentang warna"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Visual edits memungkinkan perubahan tampilan langsung pada elemen. Menulis ulang prompt awal berisiko mengubah bagian lain."
+        },
+        {
+          "id": "q26-5",
+          "question": "Aplikasi Anda butuh login dan penyimpanan data pengguna. Layanan apa yang bisa dihubungkan?",
+          "options": [
+            "GitHub, karena menyimpan data pengguna di repositori",
+            "Visual edits, karena membuat tabel pengguna secara otomatis",
+            "Supabase, untuk basis data dan autentikasi",
+            "Mode Chat, karena memuat basis data bila diminta"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Lovable dapat terhubung ke Supabase untuk backend. GitHub menyimpan kode, bukan data pengguna, dan visual edits serta mode Chat tidak menyediakan basis data."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Kode hasil Lovable",
+          "question": "Seorang founder non-teknis membuat prototipe di Lovable dan nanti akan menyerahkannya ke developer. Keunggulan Lovable mana yang paling relevan untuk rencana ini?",
+          "options": [
+            "Hasilnya berupa gambar desain statis yang nanti ditulis ulang oleh developer",
+            "Hasilnya berupa kode React dan Tailwind biasa yang bisa disinkronkan ke GitHub",
+            "Proyeknya hanya bisa dijalankan di Lovable, sehingga developer harus ikut memakainya",
+            "Backend dan login langsung jadi tanpa perlu menyambungkan layanan lain apa pun"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Karena hasilnya kode proyek web biasa dengan sinkronisasi GitHub, developer bisa melanjutkannya tanpa terkunci. Untuk data dan login, Lovable perlu disambungkan ke layanan seperti Supabase."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Pratinjau dan kode",
+          "question": "Halaman sudah jadi dan Anda ingin melihat kode komponen di baliknya lalu menyalinnya. Kontrol mana di simulator yang dipakai?",
+          "options": [
+            "Chip contoh seperti SaaS, Edu LMS, atau Portfolio di bawah kolom prompt utama",
+            "Pilihan mode Chat di kolom prompt",
+            "Menu Solusi, Sumber daya, Harga, dan Keamanan di navigasi atas halaman",
+            "Pengalih tampilan aplikasi dan kode di panel hasil, dengan tombol Salin"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Panel hasil bisa beralih antara aplikasi yang berjalan dan kode komponennya, lengkap dengan tombol Salin. Chip contoh hanya mengisi contoh prompt, dan mode Chat dipakai untuk berdiskusi, bukan menampilkan kode."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Revisi bertahap",
+          "question": "Di landing page Anda, paket tengah di bagian harga ingin disorot dan bagian lain tidak boleh berubah. Prompt mana yang paling tepat?",
+          "options": [
+            "Di bagian harga, sorot paket tengah dengan label Paling Populer. Bagian lain jangan diubah.",
+            "Perbaiki halaman ini supaya tampil lebih menarik dan lebih meyakinkan bagi calon pelanggan baru.",
+            "Sorot paket tengah, ganti warna tema, tambah testimoni, dan rapikan footer sekaligus.",
+            "Buat ulang seluruh landing page dari awal dengan bagian harga yang lebih menonjol."
+          ],
+          "correctAnswer": 0,
+          "explanation": "Satu perubahan dengan batas yang jelas membuat hasilnya mudah ditelusuri. Prompt yang samar atau memuat banyak perubahan sekaligus meningkatkan risiko bagian lain ikut berubah."
+        }
+      }
+    }
   },
   {
-    id: 28,
-    slug: 'manus',
-    title: 'Pengenalan Manus AI',
-    subtitle: 'AI Agent Otonom untuk Tugas Kompleks & Eksekusi Bertahap',
-    icon: 'Bot',
-    badge: 'Autonomous AI Agent',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Mengeksekusi tugas kompleks secara otonom melalui perencanaan dan alur kerja bertahap',
-        description: 'Manus adalah AI agent otonom generasi baru yang dikembangkan untuk menyelesaikan tugas-tugas kompleks secara mandiri — mulai dari pembuatan slide, aplikasi web, desain UI/UX, game, hingga analisis data.',
-        developer: 'Manus (bagian dari Meta)',
-        releaseYear: '2025 - Sekarang',
-        keyAdvantages: [
+    "id": 27,
+    "slug": "gamma",
+    "title": "Pengenalan Gamma AI",
+    "subtitle": "Mitra Desain AI untuk Presentasi, Dokumen, & Halaman Web",
+    "icon": "Presentation",
+    "badge": "AI Design & Presentation",
+    "estimatedMinutes": 12,
+    "content": {
+      "overview": {
+        "tagline": "Pembuat presentasi, dokumen, dan halaman web dari prompt, teks, atau file",
+        "description": "Gamma membuat presentasi, dokumen, dan halaman web dengan bantuan AI. Anda bisa menulis prompt, menempel teks, atau mengimpor file dan URL, lalu Gamma menyusun isinya menjadi kartu dengan tata letak dan tema. Hasilnya bisa disunting lewat chat, dibagikan sebagai tautan, atau diekspor ke PDF dan PowerPoint.",
+        "developer": "Gamma",
+        "releaseYear": "2023 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Eksekusi Otonom Bertahap',
-            description: 'Menganalisis, menyusun rencana, dan mengeksekusi langkah demi langkah secara mandiri.',
-            icon: 'Terminal',
+            "title": "Tiga cara memulai",
+            "description": "Tulis prompt, tempel teks yang sudah ada, atau impor file dan URL sebagai bahan.",
+            "icon": "FileText"
           },
           {
-            title: 'Multitask Capabilities',
-            description: 'Mampu membuat slide presentasi, aplikasi web, game, hingga analisis data eksekutif.',
-            icon: 'Layout',
+            "title": "Tata letak otomatis",
+            "description": "Gamma menata teks, gambar, dan tema menjadi kartu, sehingga Anda tidak mengatur margin satu per satu.",
+            "icon": "Sparkles"
           },
           {
-            title: 'Dukungan Lampiran Konteks',
-            description: 'Menerima file dokumen, spreadsheet, dan spesifikasi proyek sebagai konteks tugas.',
-            icon: 'Paperclip',
+            "title": "Revisi lewat chat",
+            "description": "Minta perubahan seperti meringkas satu kartu, mengganti nada, atau menambah slide tanpa mengulang dari awal.",
+            "icon": "Sliders"
           },
           {
-            title: 'Workspace Kolaboratif',
-            description: 'Panel log langkah eksekusi real-time dan kanvas hasil akhir yang dapat langsung dipakai.',
-            icon: 'Code2',
-          },
+            "title": "Bagikan dan ekspor",
+            "description": "Bagikan sebagai tautan web, atau ekspor ke PDF dan PowerPoint. Hasil PowerPoint kadang perlu dirapikan.",
+            "icon": "Share2"
+          }
         ],
-        bestFor: [
-          'Membuat kerangka aplikasi web dan game HTML5 secara cepat',
-          'Penyusunan outline slide presentasi dan materi rapat',
-          'Otomatisasi alur kerja dan penyusunan laporan komprehensif',
+        "bestFor": [
+          "Mengubah notulen rapat atau laporan menjadi presentasi yang ringkas",
+          "Membuat materi kuliah, pitch, atau proposal dari outline dalam waktu singkat",
+          "Menerbitkan dokumen atau halaman web sederhana tanpa tim desain"
         ],
-        uniqueCapabilities: [
-          'Log langkah eksekusi progresif yang transparan saat agent bekerja',
-          'Sistem prompt template cepat untuk berbagai mode tugas',
-          'Umpan balik revisi berulang langsung di area workspace',
-        ],
+        "uniqueCapabilities": [
+          "Gamma Agent yang membantu menyusun konten dan meminta bahan bila belum dilampirkan",
+          "Format berbasis kartu yang bisa digulir, bukan slide 16:9 kaku",
+          "Galeri templat untuk pitch deck, laporan triwulan, dan materi kuliah"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Manus AI Simulator',
-        badgeText: 'Autonomous Agent',
-        themeColor: 'from-slate-900 via-purple-900 to-indigo-950',
-        initialPrompt: 'Assign a task or ask anything',
-        simulatedResponse: 'Halo! Saya Manus, AI agent otonom yang siap menyelesaikan tugas kompleks Anda.',
-        hotspots: [],
-      },
-      promptingGuide: {
-        llmName: 'Manus AI',
-        summary: 'Panduan menugaskan instruksi efektif kepada Manus Agent.',
-        bestPractices: [
-          'Gunakan quick action chip atau tentukan kategori tugas dengan jelas.',
-          'Sertakan file lampiran jika memerlukan analisis data atau materi spesifik.',
-          'Gunakan fitur follow-up prompt di workspace untuk melakukan revisi bertahap.',
-        ],
-        tips: [
+      "interactiveReplica": {
+        "llmName": "Gamma AI Simulator",
+        "badgeText": "AI Design Agent",
+        "themeColor": "from-blue-700 via-indigo-600 to-[#0e44b8]",
+        "initialPrompt": "Ubah catatan rapat saya menjadi presentasi 8 kartu untuk tim: ringkasan, keputusan, tugas dan penanggung jawab, serta langkah berikutnya.",
+        "simulatedResponse": "Saya belum melihat catatan rapatnya. Tempel teks catatan atau unggah filenya, lalu saya susun menjadi 8 kartu: ringkasan, keputusan, tugas dengan penanggung jawab, dan langkah berikutnya.",
+        "hotspots": [
           {
-            title: 'Prompt Pembuatan Website',
-            featureName: 'Build Website',
-            badge: 'Web App',
-            promptExample: 'Buatkan aplikasi web interaktif React + Tailwind CSS untuk platform pembelajaran AI',
-            explanation: 'Sebutkan teknologi dan fungsi utama yang diinginkan agar agent menghasilkan kerangka kode yang tepat.',
-            proTip: 'Manus akan menampilkan kerangka kode siap pakai di panel workspace kanan.',
+            "id": "gamma-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Buat dengan AI",
+            "description": "Pilih cara memulai: tempel teks, buat dari templat, atau impor file atau URL.",
+            "tag": "Mulai"
           },
-        ],
+          {
+            "id": "gamma-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Galeri templat",
+            "description": "Telusuri templat seperti Pitch Deck Startup, Laporan Bisnis Triwulan, dan Materi Kuliah.",
+            "tag": "Templat"
+          },
+          {
+            "id": "gamma-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Gamma Agent",
+            "description": "Buat konten lewat percakapan, termasuk melampirkan catatan rapat atau teks sebagai bahan.",
+            "tag": "Agent"
+          },
+          {
+            "id": "gamma-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Tata letak otomatis",
+            "description": "Gamma menyusun isi menjadi presentasi, dokumen, atau halaman web.",
+            "tag": "Hasil"
+          },
+          {
+            "id": "gamma-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Navigasi atas",
+            "description": "Menu Produk, Solusi, Tentang, dan Harga, serta tombol Masuk dan Mulai gratis.",
+            "tag": "Menu"
+          }
+        ]
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Gamma",
+        "summary": "Cara memberi Gamma bahan dan arahan yang jelas: tujuan, audiens, jumlah kartu, dan format keluaran.",
+        "bestPractices": [
+          "Lampirkan bahan asli seperti catatan, outline, atau file agar isi tidak dikarang.",
+          "Sebut tujuan, audiens, dan jumlah kartu di prompt pertama.",
+          "Revisi per kartu atau per bagian lewat chat, bukan membuat ulang seluruhnya.",
+          "Periksa semua angka dan nama sebelum dibagikan, lalu cek tampilan hasil ekspor PowerPoint."
+        ],
+        "tips": [
+          {
+            "title": "Dari notulen ke presentasi",
+            "featureName": "Gamma Agent",
+            "badge": "Rapat",
+            "promptExample": "Dari notulen rapat terlampir, buat presentasi 8 kartu untuk tim operasional: ringkasan, 3 keputusan, tugas beserta penanggung jawab dan tenggat, risiko, langkah berikutnya. Jangan menambah fakta di luar notulen.",
+            "explanation": "Bahan, jumlah kartu, audiens, dan larangan menambah fakta membuat hasil tetap sesuai catatan.",
+            "proTip": "Bila Agent meminta bahan, tempel teks notulen atau unggah filenya, lalu kirim ulang instruksi yang sama."
+          },
+          {
+            "title": "Pitch deck dari outline",
+            "featureName": "Tempel teks",
+            "badge": "Pitch",
+            "promptExample": "Gunakan outline berikut untuk pitch deck investor 10 kartu: masalah, solusi, pasar, model bisnis, traksi, tim, kebutuhan dana. Nada lugas, satu pesan utama per kartu. Outline: [tempel di sini]",
+            "explanation": "Pilihan Tempel teks mempertahankan struktur Anda, dan instruksi satu pesan per kartu mencegah kartu terlalu padat.",
+            "proTip": "Isi angka traksi sendiri sebelum menyebar, karena Gamma tidak tahu data perusahaan Anda."
+          },
+          {
+            "title": "Revisi lewat chat",
+            "featureName": "Edit dengan AI",
+            "badge": "Revisi",
+            "promptExample": "Pada kartu 4, ringkas jadi tiga poin masing-masing maksimal 12 kata, lalu ganti nadanya menjadi lebih formal. Kartu lain jangan diubah.",
+            "explanation": "Menyebut kartu, batas panjang, dan larangan mengubah bagian lain membuat revisi tepat sasaran.",
+            "proTip": "Revisi satu kartu dulu, lalu terapkan gaya yang sama ke kartu lain bila hasilnya cocok."
+          },
+          {
+            "title": "Materi kuliah",
+            "featureName": "Templat",
+            "badge": "Edukasi",
+            "promptExample": "Buat materi kuliah 12 kartu tentang dasar-dasar analisis laporan keuangan untuk mahasiswa semester 3. Tiap bagian diawali pertanyaan pemantik, diakhiri satu contoh sederhana dengan angka.",
+            "explanation": "Jenjang audiens dan pola tiap bagian membuat materi sesuai kelas.",
+            "proTip": "Pilih templat Materi Kuliah di galeri, lalu sesuaikan tema agar konsisten."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q28-1',
-          question: 'Apa keunggulan utama dari Manus AI sebagai AI Agent otonom?',
-          options: [
-            'Hanya bisa menjawab pertanyaan singkat tanpa hasil.',
-            'Mampu merencanakan dan mengeksekusi tugas kompleks secara bertahap melalui log transparan.',
-            'Menghapus semua file di perangkat pengguna.',
-            'Hanya dapat digunakan untuk mengirim pesan SMS.',
+          "id": "q27-1",
+          "question": "Anda meminta Gamma Agent membuat presentasi dari catatan rapat, tetapi belum melampirkannya. Respons yang wajar?",
+          "options": [
+            "Agent mengarang isi rapat agar presentasi tetap jadi",
+            "Agent menolak tugas dan menutup sesi",
+            "Agent meminta Anda menempel catatan atau mengunggah file dulu",
+            "Agent mengambil catatan dari email Anda otomatis"
           ],
-          correctAnswer: 1,
-          explanation: 'Manus membedakan dirinya dengan kemampuan perencanaan otonom dan eksekusi bertahap untuk tugas-tugas berat seperti coding, presentasi, dan analisis.',
+          "correctAnswer": 2,
+          "explanation": "Tanpa bahan sumber, isi presentasi tidak bisa akurat. Karena itu meminta bahan lebih dulu adalah perilaku yang benar."
         },
+        {
+          "id": "q27-2",
+          "question": "Anda sudah punya outline rapi dan ingin strukturnya dipertahankan. Cara memulai yang paling pas?",
+          "options": [
+            "Tempel teks outline di Gamma",
+            "Mulai dari prompt satu kalimat",
+            "Impor file kosong sebagai bahan lalu minta Gamma menyusunnya",
+            "Pilih templat pitch deck lalu isi manual satu per satu"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Opsi tempel teks memakai struktur yang sudah Anda tulis. Prompt singkat membuat Gamma menyusun ulang sendiri, dan templat atau impor kosong tidak membawa outline Anda."
+        },
+        {
+          "id": "q27-3",
+          "question": "Mana prompt yang paling baik untuk presentasi kepada manajemen?",
+          "options": [
+            "Buat presentasi yang bagus dan meyakinkan untuk bos besar.",
+            "Presentasi hasil kuartal ini, secukupnya saja.",
+            "Tolong rapikan semuanya dan buat terlihat profesional.",
+            "Buat 7 kartu untuk direksi: ringkasan hasil kuartal, 3 temuan utama, risiko, rekomendasi, dan keputusan yang diminta."
+          ],
+          "correctAnswer": 3,
+          "explanation": "Prompt yang baik menyebut audiens, jumlah kartu, dan isi tiap bagian."
+        },
+        {
+          "id": "q27-4",
+          "question": "Kartu 3 terlalu padat. Cara revisi yang tepat?",
+          "options": [
+            "Buat ulang seluruh presentasi dari nol",
+            "Minta lewat chat meringkas kartu 3 menjadi tiga poin tanpa mengubah kartu lain",
+            "Perkecil font di semua kartu",
+            "Hapus kartu 3 tanpa pengganti"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Revisi terarah per kartu menjaga bagian lain tetap utuh."
+        },
+        {
+          "id": "q27-5",
+          "question": "Anda mengekspor ke PowerPoint dan tata letaknya sedikit bergeser. Apa penyebab yang paling masuk akal?",
+          "options": [
+            "Ekspor selalu menurunkan kualitas gambar sehingga tata letak ikut berubah",
+            "Tema Gamma tidak bisa dibawa ke PowerPoint sehingga harus dibuat ulang",
+            "Gamma memakai format kartu yang berbeda dari slide 16:9 biasa, jadi hasil ekspor perlu dirapikan",
+            "Versi PowerPoint di komputer Anda terlalu lama untuk membuka file hasil ekspor"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Perbedaan format kartu dan slide wajar menimbulkan penyesuaian setelah ekspor."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Notulen ke presentasi",
+          "question": "Anda punya notulen rapat panjang dan butuh presentasi ringkas untuk tim. Kemampuan Gamma mana yang paling sesuai?",
+          "options": [
+            "Gamma menulis ulang notulen menjadi slide 16:9 kaku yang tidak bisa direvisi lewat chat",
+            "Gamma sudah mengetahui isi rapat Anda sehingga tidak perlu bahan apa pun",
+            "Hasil presentasi hanya bisa dilihat di Gamma dan tidak bisa diekspor ke format lain",
+            "Anda menempel teks atau impor file, lalu Gamma menatanya menjadi kartu secara otomatis"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Gamma bekerja dari bahan yang Anda berikan lalu menata kartunya sendiri. Hasilnya bisa dibagikan sebagai tautan atau diekspor ke PDF dan PowerPoint, dan formatnya berbasis kartu, bukan slide kaku."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Gamma Agent",
+          "question": "Di Gamma Agent Anda meminta catatan rapat diubah menjadi 8 kartu, tetapi tidak melampirkan apa pun. Apa yang paling mungkin terjadi?",
+          "options": [
+            "Agent mengarang isi rapat yang masuk akal lalu langsung membuat 8 kartu",
+            "Agent meminta Anda menempel teks catatan atau mengunggah file",
+            "Gamma membuka galeri templat dan memilihkan templat laporan triwulan untuk Anda",
+            "Gamma membuat presentasi 8 kartu kosong tanpa isi sama sekali lalu menunggu"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Gamma Agent meminta bahan bila belum dilampirkan, sehingga isi kartu berasal dari catatan Anda, bukan karangan. Setelah bahan masuk, instruksi yang sama bisa dikirim ulang."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Revisi per kartu",
+          "question": "Kartu 4 terlalu padat, sedangkan kartu lain sudah baik. Prompt revisi mana yang paling tepat?",
+          "options": [
+            "Buat ulang seluruh presentasi dengan teks yang lebih singkat di semua kartu.",
+            "Tambahkan kartu baru setelah kartu 4 berisi penjelasan yang lebih lengkap.",
+            "Pada kartu 4, ringkas jadi tiga poin maksimal 12 kata. Kartu lain tetap.",
+            "Kartu ini terlalu padat, tolong perbaiki supaya lebih enak dibaca oleh audiens."
+          ],
+          "correctAnswer": 2,
+          "explanation": "Menyebut kartu, batas panjang, dan larangan mengubah bagian lain membuat revisi tepat sasaran. Membuat ulang seluruhnya berisiko mengubah kartu yang sudah baik."
+        }
+      }
+    }
   },
   {
-    id: 29,
-    slug: 'notion-ai',
-    title: 'Pengenalan Notion AI',
-    subtitle: 'AI Workspace Assistant untuk Database, Penulisan & Analisis Dokumen',
-    icon: 'Sparkles',
-    badge: 'Workspace AI Assistant',
-    estimatedMinutes: 15,
-    content: {
-      overview: {
-        tagline: 'Satu alat serbaguna untuk pencarian, pembuatan, analisis, dan obrolan di dalam Notion',
-        description: 'Notion AI terintegrasi langsung ke dalam ruang kerja Notion untuk membantu Anda membangun database, menyempurnakan tulisan dokumen, dan menjawab pertanyaan langsung dari knowledge base tim.',
-        developer: 'Notion Labs, Inc.',
-        releaseYear: '2023 - Sekarang',
-        keyAdvantages: [
+    "id": 28,
+    "slug": "manus",
+    "title": "Pengenalan Manus AI",
+    "subtitle": "AI Agent Otonom untuk Tugas Kompleks & Eksekusi Bertahap",
+    "icon": "Bot",
+    "badge": "Autonomous AI Agent",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Agent AI yang merencanakan lalu mengerjakan tugas multi-langkah sampai ada hasil jadi",
+        "description": "Manus adalah agent AI umum. Anda memberi tugas, lalu ia menyusun rencana dan mengerjakannya di lingkungan komputer virtual di cloud, termasuk menjelajah web, menulis kode, dan membuat berkas. Hasilnya berupa laporan, slide, situs web, atau analisis data yang bisa Anda periksa dan revisi. Meta mengumumkan akuisisi Manus pada akhir Desember 2025.",
+        "developer": "Manus",
+        "releaseYear": "2025 - Sekarang",
+        "keyAdvantages": [
           {
-            title: 'Modal Workspace Builder',
-            description: 'Membuat halaman, database, dan alur kerja otomatis dari deskripsi sederhana.',
-            icon: 'Layout',
+            "title": "Rencana dan Eksekusi Bertahap",
+            "description": "Memecah tugas menjadi langkah, menjalankannya satu per satu, dan menampilkan progres di log.",
+            "icon": "Terminal"
           },
           {
-            title: 'Inline Text Editor',
-            description: 'Memperbaiki, memanjang, memendekkan, dan menyederhanakan tulisan langsung di editor.',
-            icon: 'Edit3',
+            "title": "Beragam Jenis Hasil",
+            "description": "Menghasilkan laporan riset, slide, situs web, dan analisis data dari satu antarmuka tugas.",
+            "icon": "Layout"
           },
           {
-            title: 'Unified Search & Chat',
-            description: 'Menjawab pertanyaan berdasarkan data Notion, Slack, Google Drive, dan dokumen internal.',
-            icon: 'Search',
+            "title": "Lampiran sebagai Konteks",
+            "description": "Dokumen dan spreadsheet yang Anda unggah dipakai sebagai bahan kerja, bukan sekadar referensi.",
+            "icon": "Paperclip"
           },
           {
-            title: 'Multi-model Intelligence',
-            description: 'Didukung oleh model AI canggih seperti Gemini, GPT-4, dan Claude.',
-            icon: 'Sparkles',
-          },
+            "title": "Revisi di Tugas yang Sama",
+            "description": "Anda bisa memberi instruksi lanjutan setelah hasil muncul tanpa memulai dari nol.",
+            "icon": "Code2"
+          }
         ],
-        bestFor: [
-          'Membuat skema database tim pemasaran, proyek, dan pipeline penjualan',
-          'Penyuntingan dan penyempurnaan dokumen draf dengan Inline AI',
-          'Pencarian pengetahuan terintegrasi dan analisis wawasan dokumen',
+        "bestFor": [
+          "Riset kompetitor atau pasar yang butuh banyak sumber dan hasil berupa laporan",
+          "Draf slide rapat dari bahan mentah seperti catatan dan spreadsheet",
+          "Prototipe situs web atau game sederhana untuk divalidasi sebelum dibangun serius"
         ],
-        uniqueCapabilities: [
-          'Modal "What do you want to build today?" dengan quick action chips',
-          'Menu popup "Ask AI to edit or generate..." dengan opsi Accept/Reject/Try again',
-          'Modul fitur serbaguna Search, Generate, Analyze, dan Chat dalam satu tempat',
-        ],
+        "uniqueCapabilities": [
+          "Log langkah yang memperlihatkan apa yang sedang dikerjakan agent",
+          "Wide Research untuk tugas dengan banyak item serupa yang dikerjakan paralel",
+          "Hasil berupa berkas jadi yang bisa diunduh, bukan hanya teks di obrolan"
+        ]
       },
-      interactiveReplica: {
-        llmName: 'Notion AI Simulator',
-        badgeText: 'Workspace AI',
-        themeColor: 'from-slate-900 via-blue-900 to-indigo-950',
-        initialPrompt: 'What do you want to build today?',
-        simulatedResponse: 'Halo! Saya Notion AI, siap membantu Anda membangun database dan mengedit dokumen.',
-        hotspots: [],
-      },
-      promptingGuide: {
-        llmName: 'Notion AI',
-        summary: 'Panduan memaksimalkan Notion AI untuk membangun halaman dan mengedit teks.',
-        bestPractices: [
-          'Sebutkan kolom dan informasi yang ingin Anda sertakan saat meminta pembuatan database.',
-          'Gunakan Inline Editor menu untuk perbaikan cepat seperti Improve writing atau Simplify language.',
-          'Gunakan fitur Search & Chat untuk mengekstrak ringkasan dari dokumen internal.',
-        ],
-        tips: [
+      "interactiveReplica": {
+        "llmName": "Manus AI Simulator",
+        "badgeText": "Autonomous Agent",
+        "themeColor": "from-slate-900 via-purple-900 to-indigo-950",
+        "initialPrompt": "Beri tugas atau tanyakan apa saja",
+        "simulatedResponse": "Saya akan memecah tugas Anda menjadi beberapa langkah, mengerjakannya satu per satu, lalu menyerahkan hasilnya di panel kanan.",
+        "hotspots": [
           {
-            title: 'Prompt Pembuatan Database Tim',
-            featureName: 'Modal Builder',
-            badge: 'Database',
-            promptExample: 'Create a database for all marketing team members with birthday, office location, and hobbies',
-            explanation: 'Sebutkan entitas dan kolom spesifik agar Notion AI menghasilkan skema tabel yang siap digunakan.',
-            proTip: 'Hasil generate dapat langsung disalin atau diubah tampilannya ke Board/Gallery view.',
+            "id": "manus-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Kolom Tugas dan Lampiran",
+            "description": "Tulis tugas lengkap di sini. Unggah berkas bila agent perlu data atau bahan tertentu.",
+            "tag": "Input"
           },
-        ],
+          {
+            "id": "manus-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Pintasan Jenis Tugas",
+            "description": "Tombol seperti buat slide, bangun situs web, analisis data, dan tulis laporan. Pakai sebagai titik awal, lalu tambahkan detail Anda.",
+            "tag": "Pintasan"
+          },
+          {
+            "id": "manus-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Log Langkah",
+            "description": "Daftar langkah yang sedang atau sudah dikerjakan. Periksa di sini bila hasil menyimpang dari yang Anda maksud.",
+            "tag": "Transparansi"
+          },
+          {
+            "id": "manus-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Hasil Kerja",
+            "description": "Panel hasil berisi judul, temuan utama, dan langkah lanjutan. Periksa angka dan sumber sebelum dipakai.",
+            "tag": "Output"
+          },
+          {
+            "id": "manus-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Tugas Baru dan Navigasi",
+            "description": "Mulai tugas baru untuk topik berbeda agar konteks tidak bercampur, dan buka menu produk dari sini.",
+            "tag": "Menu"
+          }
+        ]
       },
-      quiz: [
+      "promptingGuide": {
+        "llmName": "Manus AI",
+        "summary": "Manus bekerja paling baik bila tugas punya tujuan, bahan, dan bentuk hasil yang jelas.",
+        "bestPractices": [
+          "Tulis tujuan, audiens, dan format hasil yang diinginkan dalam satu prompt.",
+          "Unggah data atau dokumen sumber, dan sebut bagian mana yang harus dipakai.",
+          "Pecah tugas besar menjadi tahap, lalu periksa hasil tiap tahap lewat log dan revisi lanjutan.",
+          "Minta tautan sumber untuk klaim penting, lalu cek sendiri sebelum dipakai."
+        ],
+        "tips": [
+          {
+            "title": "Riset Kompetitor",
+            "featureName": "Riset Mendalam",
+            "badge": "Riset",
+            "promptExample": "Riset 5 kompetitor aplikasi kasir untuk warung dan UMKM di Indonesia. Bandingkan harga, fitur utama, dan ulasan pengguna dalam satu tabel, lalu tulis rekomendasi untuk pemilik warung dalam satu halaman. Cantumkan tautan sumber.",
+            "explanation": "Prompt menyebut jumlah objek, kriteria perbandingan, bentuk hasil, dan pembaca, sehingga agent tidak perlu menebak.",
+            "proTip": "Buka beberapa tautan sumber secara acak untuk memastikan angka di tabel sesuai."
+          },
+          {
+            "title": "Slide dari Bahan Mentah",
+            "featureName": "Buat Slide",
+            "badge": "Presentasi",
+            "promptExample": "Buat 8 slide untuk rapat evaluasi kuartal dengan manajer. Pakai data penjualan di berkas terlampir. Struktur: ringkasan, tiga temuan utama dengan grafik, masalah, dan tiga usulan tindakan. Bahasa Indonesia, gaya singkat.",
+            "explanation": "Lampiran menjadi sumber angka, dan struktur slide yang Anda tentukan mencegah hasil yang melebar.",
+            "proTip": "Minta revisi per slide lewat pesan lanjutan, misalnya 'ganti slide 4 dengan perbandingan bulan ke bulan'."
+          },
+          {
+            "title": "Prototipe Situs Web",
+            "featureName": "Bangun Situs Web",
+            "badge": "Web",
+            "promptExample": "Buat situs satu halaman untuk kursus fotografi ponsel di Bandung. Isi: hero dengan tombol daftar, jadwal tiga kelas, harga, dan tanya jawab. Warna hangat, tampil baik di ponsel. Tanpa form pembayaran.",
+            "explanation": "Menyebut halaman, isi, gaya, dan batasan membuat hasil bisa langsung dinilai.",
+            "proTip": "Buka hasilnya di ponsel dan klik semua tombol sendiri sebelum menganggapnya selesai."
+          },
+          {
+            "title": "Analisis Data Lampiran",
+            "featureName": "Analisis Data",
+            "badge": "Data",
+            "promptExample": "Analisis berkas penjualan terlampir. Cari 3 produk dengan penurunan terbesar dalam 3 bulan terakhir, jelaskan kemungkinan penyebab dari data, dan tandai asumsi yang Anda buat.",
+            "explanation": "Meminta agent menandai asumsi membuat bagian yang perlu Anda verifikasi jadi terlihat.",
+            "proTip": "Cek satu atau dua angka langsung di spreadsheet asli."
+          },
+          {
+            "title": "Riset Banyak Item",
+            "featureName": "Wide Research",
+            "badge": "Riset Luas",
+            "promptExample": "Kumpulkan profil singkat 20 startup edutech Asia Tenggara: tahun berdiri, model bisnis, dan pendanaan terakhir yang dipublikasikan. Satu baris per perusahaan dalam tabel. Tulis 'tidak ditemukan' bila data tidak ada.",
+            "explanation": "Tugas dengan banyak item serupa cocok dikerjakan paralel. Instruksi 'tidak ditemukan' mengurangi risiko data karangan.",
+            "proTip": "Periksa baris yang berisi angka pendanaan, karena bagian ini paling sering salah."
+          }
+        ]
+      },
+      "quiz": [
         {
-          id: 'q29-1',
-          question: 'Fungsi utama dari Inline AI Editor pada Notion AI adalah...',
-          options: [
-            'Menghapus seluruh file dari komputer.',
-            'Memperbaiki, memanjang, memendekkan, dan menyempurnakan teks pilihan secara kontekstual.',
-            'Mematikan koneksi internet.',
-            'Hanya dapat mengubah ukuran font menjadi merah.',
+          "id": "q28-1",
+          "question": "Anda ingin membandingkan harga dan fitur 6 aplikasi akuntansi dari banyak situs resmi, lalu menerima tabel jadi. Mengapa Manus lebih cocok daripada chatbot biasa?",
+          "options": [
+            "Manus dapat merencanakan beberapa langkah, membuka sumber, dan menyusun hasil akhir dalam satu tugas.",
+            "Manus menyimpan data harga semua aplikasi akuntansi sehingga tidak perlu membuka situs lagi.",
+            "Manus menjamin angka di tabel benar karena setiap langkahnya tercatat di log.",
+            "Chatbot biasa hanya menjawab dari ingatan model sehingga tabel harus Anda susun sendiri."
           ],
-          correctAnswer: 1,
-          explanation: 'Inline AI Editor memungkinkan pengguna memperbaiki tulisan langsung di halaman dengan opsi Improve writing, Fix spelling, Change tone, dsb.',
+          "correctAnswer": 0,
+          "explanation": "Nilai Manus ada pada eksekusi multi-langkah. Log langkah membantu pemeriksaan, tetapi tidak menjamin hasilnya bebas salah."
         },
+        {
+          "id": "q28-2",
+          "question": "Manakah prompt yang paling siap dikerjakan agent?",
+          "options": [
+            "Buatkan presentasi penjualan yang bagus dan mudah dipahami oleh seluruh tim.",
+            "Presentasi penjualan, mohon dibuat sesuai pengetahuan Anda dan terserah isinya.",
+            "Buat 6 slide untuk rapat tim, pakai data terlampir, tiga temuan utama dengan grafik, dan tutup dengan usulan tindakan.",
+            "Presentasi penjualan 6 slide, bikin sebaik mungkin dan lengkap."
+          ],
+          "correctAnswer": 2,
+          "explanation": "Prompt yang baik menyebut jumlah slide, sumber data, struktur, dan tujuan. Kata seperti 'bagus' tidak bisa dikerjakan secara terukur."
+        },
+        {
+          "id": "q28-3",
+          "question": "Laporan Manus memuat angka pangsa pasar yang tampak janggal. Langkah paling tepat adalah...",
+          "options": [
+            "Menyalin angka ke laporan resmi karena sudah dibuat agent.",
+            "Menghapus seluruh tugas dan tidak memakai agent lagi.",
+            "Membiarkan angka itu dan menambahkan catatan bahwa agent sudah memeriksanya.",
+            "Meminta sumber angka, membukanya, lalu memperbaiki laporan bila tidak cocok."
+          ],
+          "correctAnswer": 3,
+          "explanation": "Agent bisa salah mengutip atau menyimpulkan. Memeriksa sumber adalah cara yang realistis, bukan menolak atau menerima mentah-mentah."
+        },
+        {
+          "id": "q28-4",
+          "question": "Hasil slide sudah 80 persen sesuai, hanya slide 4 yang perlu diganti. Cara paling efisien?",
+          "options": [
+            "Menghapus tugas dan menulis prompt baru dari awal.",
+            "Mengirim pesan lanjutan di tugas yang sama yang menyebut slide 4 dan isi penggantinya.",
+            "Membuka tugas baru tanpa menyebut slide sebelumnya.",
+            "Mengedit manual semua slide tanpa menyentuh agent."
+          ],
+          "correctAnswer": 1,
+          "explanation": "Konteks tugas masih tersimpan di tugas yang sama, jadi instruksi lanjutan yang spesifik menghemat waktu dibanding mengulang."
+        },
+        {
+          "id": "q28-5",
+          "question": "Untuk apa log langkah di Manus paling berguna?",
+          "options": [
+            "Menghitung biaya per slide yang dihasilkan agent.",
+            "Menyimpan salinan semua berkas yang pernah Anda unggah.",
+            "Melihat apakah agent mengambil jalur yang salah sehingga Anda bisa mengoreksi lebih awal.",
+            "Menggantikan kebutuhan memeriksa hasil akhir."
+          ],
+          "correctAnswer": 2,
+          "explanation": "Log memperlihatkan proses, sehingga kesalahan arah terdeteksi. Ia tidak menggantikan pemeriksaan hasil akhir."
+        }
       ],
-    },
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Agent dan hasil jadi",
+          "question": "Anda butuh perbandingan harga dan fitur 5 kompetitor dalam bentuk laporan siap baca. Mengapa Manus lebih cocok untuk tugas ini daripada chatbot biasa?",
+          "options": [
+            "Ia menyusun rencana, menjelajah web, lalu menyerahkan berkas laporan dengan log langkah",
+            "Ia menjawab dari pengetahuan internal tanpa menjelajah sehingga hasilnya tidak perlu dicek",
+            "Ia hanya menghasilkan teks di obrolan yang harus Anda susun sendiri menjadi laporan",
+            "Ia mengerjakan satu langkah per pesan sehingga Anda yang menentukan langkah berikutnya"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Manus memecah tugas multi-langkah dan menyerahkan hasil berupa berkas, dengan log yang memperlihatkan prosesnya. Hasilnya tetap perlu Anda periksa, terutama angka dan sumber."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Log Langkah",
+          "question": "Hasil riset dari Manus menyimpang dari yang Anda maksud. Bagian simulator mana yang dibuka lebih dulu untuk mencari tahu di langkah mana penyimpangannya?",
+          "options": [
+            "Pintasan jenis tugas seperti buat slide dan tulis laporan di bawah kolom tugas",
+            "Tombol Tugas Baru untuk memulai topik berbeda di bagian navigasi",
+            "Log Langkah yang memuat langkah yang sedang atau sudah dikerjakan",
+            "Judul dan temuan utama pada panel Hasil Kerja di sisi kanan"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Log Langkah memperlihatkan apa yang dikerjakan agent, sehingga penyimpangan bisa ditelusuri ke langkah tertentu. Pintasan hanya titik awal, Tugas Baru memulai konteks lain, dan panel hasil hanya menampilkan keluarannya."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Analisis data",
+          "question": "Anda ingin Manus menganalisis penjualan dari berkas lampiran dan hasilnya perlu bisa diverifikasi. Prompt mana yang paling tepat?",
+          "options": [
+            "Analisis penjualan perusahaan saya dan beri kesimpulan terbaik.",
+            "Analisis berkas terlampir, cari 3 produk yang turun paling besar dalam 3 bulan, dan tandai asumsi Anda.",
+            "Analisis berkas terlampir, lalu pastikan semua kesimpulan benar sehingga saya tidak perlu mengecek lagi.",
+            "Cari tren penjualan di internet dan bandingkan dengan perkiraan Anda tanpa memakai berkas."
+          ],
+          "correctAnswer": 1,
+          "explanation": "Prompt ini menyebut bahan, kriteria, dan meminta asumsi ditandai sehingga bagian yang perlu diverifikasi terlihat. Prompt tanpa berkas atau yang menjanjikan kebenaran mutlak mengundang tebakan."
+        }
+      }
+    }
   },
+  {
+    "id": 29,
+    "slug": "notion-ai",
+    "title": "Pengenalan Notion AI",
+    "subtitle": "AI Workspace Assistant untuk Database, Penulisan & Analisis Dokumen",
+    "icon": "Sparkles",
+    "badge": "Workspace AI Assistant",
+    "estimatedMinutes": 15,
+    "content": {
+      "overview": {
+        "tagline": "Asisten AI di dalam Notion untuk menulis, menyunting, mengisi database, dan mencari informasi workspace",
+        "description": "Notion AI bekerja langsung di halaman dan database Notion Anda. Anda bisa menyusun draf, memperbaiki teks terpilih, merangkum rapat, mengisi properti database otomatis, dan bertanya tentang isi workspace. Fitur seperti Notion Agent, AI Meeting Notes, dan Enterprise Search tersedia di paket Business dan Enterprise, sedangkan paket lain mendapat pemakaian percobaan terbatas.",
+        "developer": "Notion Labs, Inc.",
+        "releaseYear": "2023 - Sekarang",
+        "keyAdvantages": [
+          {
+            "title": "Bekerja di Dalam Halaman",
+            "description": "Draf, ringkasan, dan perbaikan teks muncul di halaman yang sedang Anda edit, tanpa pindah aplikasi.",
+            "icon": "Layout"
+          },
+          {
+            "title": "Penyuntingan Teks Terpilih",
+            "description": "Pilih teks lalu perbaiki tulisan, ubah nada, perpanjang, persingkat, atau sederhanakan bahasanya.",
+            "icon": "Edit3"
+          },
+          {
+            "title": "Pencarian dan Tanya Jawab",
+            "description": "Bertanya tentang isi workspace, dan lewat konektor juga ke aplikasi seperti Slack dan Google Drive.",
+            "icon": "Search"
+          },
+          {
+            "title": "Autofill Database",
+            "description": "Mengisi properti database, misalnya ringkasan atau kategori, berdasarkan isi halaman tiap baris.",
+            "icon": "Sparkles"
+          }
+        ],
+        "bestFor": [
+          "Tim yang sudah menyimpan dokumen, catatan rapat, dan proyek di Notion",
+          "Merapikan dan menyunting draf tulisan tanpa menyalin ke aplikasi lain",
+          "Mencari keputusan atau informasi lama yang tersebar di banyak halaman"
+        ],
+        "uniqueCapabilities": [
+          "Hasil AI ditampilkan dengan pilihan terima, buang, atau coba lagi sebelum masuk ke halaman",
+          "AI Meeting Notes untuk transkrip dan ringkasan rapat",
+          "Enterprise Search lintas workspace dan aplikasi terhubung"
+        ]
+      },
+      "interactiveReplica": {
+        "llmName": "Notion AI Simulator",
+        "badgeText": "Workspace AI",
+        "themeColor": "from-slate-900 via-blue-900 to-indigo-950",
+        "initialPrompt": "What do you want to build today?",
+        "simulatedResponse": "Saya bisa menyusun draf, menyunting teks terpilih, atau membangun database. Sebutkan hasil yang Anda inginkan dan kolom yang dibutuhkan.",
+        "hotspots": [
+          {
+            "id": "notion-guide-1",
+            "x": 0,
+            "y": 0,
+            "title": "Halaman Kerja",
+            "description": "Area dokumen tempat AI menulis dan menyunting langsung di dalam halaman Anda.",
+            "tag": "Area Kerja"
+          },
+          {
+            "id": "notion-guide-2",
+            "x": 0,
+            "y": 0,
+            "title": "Draf Dokumen",
+            "description": "Minta AI menyusun draf. Tinjau hasilnya, lalu terima, buang, atau coba lagi.",
+            "tag": "Menulis"
+          },
+          {
+            "id": "notion-guide-3",
+            "x": 0,
+            "y": 0,
+            "title": "Sunting Teks Terpilih",
+            "description": "Pilih teks lalu pakai opsi seperti perbaiki tulisan, koreksi ejaan dan tata bahasa, perpanjang, persingkat, ubah nada, atau sederhanakan bahasa.",
+            "tag": "Menyunting"
+          },
+          {
+            "id": "notion-guide-4",
+            "x": 0,
+            "y": 0,
+            "title": "Database Baru",
+            "description": "Hasil database bisa ditampilkan sebagai Table, Board, atau Timeline sesuai kebutuhan.",
+            "tag": "Database"
+          },
+          {
+            "id": "notion-guide-5",
+            "x": 0,
+            "y": 0,
+            "title": "Pintasan Tugas",
+            "description": "Tombol seperti rencanakan proyek, kelola tugas, kumpulkan masukan, lacak pipeline, dan jalankan kampanye sebagai titik awal.",
+            "tag": "Pintasan"
+          }
+        ]
+      },
+      "promptingGuide": {
+        "llmName": "Notion AI",
+        "summary": "Notion AI memberi hasil terbaik bila Anda menyebut konteks halaman, kolom, atau nada yang Anda inginkan.",
+        "bestPractices": [
+          "Sebut kolom dan jenis data saat meminta database, bukan hanya topiknya.",
+          "Pilih teks yang ingin diubah dulu, lalu gunakan opsi sunting yang paling spesifik.",
+          "Tinjau hasil sebelum menerima, karena AI bisa salah memahami konteks.",
+          "Saat bertanya ke workspace, sebut proyek dan periode agar jawabannya terarah."
+        ],
+        "tips": [
+          {
+            "title": "Database Tim",
+            "featureName": "Pembuat Database",
+            "badge": "Database",
+            "promptExample": "Buat database tugas kampanye pemasaran dengan kolom: nama tugas, penanggung jawab, status (Belum, Berjalan, Selesai), tenggat, dan prioritas. Tampilkan sebagai Board berdasarkan status.",
+            "explanation": "Menyebut kolom dan nilai status membuat skema langsung bisa dipakai tanpa banyak perbaikan.",
+            "proTip": "Tambahkan 3 baris contoh agar Anda bisa menilai strukturnya sebelum dipakai tim."
+          },
+          {
+            "title": "Ringkas Catatan Rapat",
+            "featureName": "Ringkasan dan Tindakan",
+            "badge": "Rapat",
+            "promptExample": "Ringkas catatan rapat ini menjadi: keputusan, tindakan (siapa, apa, tenggat), dan hal yang belum diputuskan. Maksimal 150 kata.",
+            "explanation": "Struktur yang jelas membuat ringkasan langsung bisa dibagikan ke tim.",
+            "proTip": "Cocokkan nama penanggung jawab dengan catatan asli, karena AI bisa salah mengaitkan tugas."
+          },
+          {
+            "title": "Ubah Nada Teks",
+            "featureName": "Ubah Nada",
+            "badge": "Menyunting",
+            "promptExample": "Pilih paragraf email, lalu ubah nadanya menjadi profesional dan sopan untuk klien, tanpa mengubah angka atau tanggal.",
+            "explanation": "Larangan mengubah angka dan tanggal menjaga isi tetap sama saat gaya berubah.",
+            "proTip": "Bila hasil terlalu kaku, coba lagi dan tambahkan 'tetap ramah'."
+          },
+          {
+            "title": "Isi Properti Otomatis",
+            "featureName": "Autofill",
+            "badge": "Database",
+            "promptExample": "Isi properti Ringkasan dengan satu kalimat dari isi halaman, dan properti Kategori dengan salah satu: Riset, Desain, Operasional.",
+            "explanation": "Opsi kategori yang dibatasi membuat hasil seragam dan mudah difilter.",
+            "proTip": "Periksa beberapa baris dulu sebelum menerapkan ke seluruh database."
+          },
+          {
+            "title": "Tanya Isi Workspace",
+            "featureName": "Pencarian dan Tanya Jawab",
+            "badge": "Pencarian",
+            "promptExample": "Apa keputusan terakhir tim tentang harga paket di proyek Peluncuran Q3? Sebutkan halaman sumbernya.",
+            "explanation": "Menyebut proyek dan meminta halaman sumber membuat jawaban bisa dicek.",
+            "proTip": "Buka halaman sumber yang disebut sebelum menyebarkan jawabannya ke orang lain."
+          }
+        ]
+      },
+      "quiz": [
+        {
+          "id": "q29-1",
+          "question": "Anda memilih satu paragraf email yang terlalu santai lalu ingin ubah nada tanpa mengubah isi. Pilihan paling tepat?",
+          "options": [
+            "Memilih paragraf itu dan memakai opsi ubah nada dengan instruksi menjaga angka dan tanggal.",
+            "Meminta AI menulis ulang seluruh halaman dari nol.",
+            "Memakai opsi persingkat saja.",
+            "Menghapus paragraf dan menulis dari memori."
+          ],
+          "correctAnswer": 0,
+          "explanation": "Opsi ubah nada pada teks terpilih mengubah gaya, sedangkan instruksi tambahan menjaga fakta tetap. Persingkat mengubah panjang, bukan nada."
+        },
+        {
+          "id": "q29-2",
+          "question": "Database tugas Anda punya kolom 'Ringkasan' yang kosong untuk 80 baris. Fitur yang paling efisien?",
+          "options": [
+            "Menyalin judul ke kolom Ringkasan.",
+            "Menulis ringkasan manual untuk setiap baris.",
+            "Memakai Autofill agar properti diisi dari isi halaman tiap baris.",
+            "Menghapus kolom lalu merangkum semuanya di satu halaman terpisah"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Autofill mengisi properti berdasarkan isi halaman, lalu Anda memeriksanya. Menyalin judul tidak menghasilkan ringkasan."
+        },
+        {
+          "id": "q29-3",
+          "question": "Notion AI menghasilkan draf yang kurang pas. Apa langkah yang benar?",
+          "options": [
+            "Mengganti paket Notion agar hasilnya lebih baik",
+            "Memindahkan draf ke halaman lain lalu menimpa halaman asli",
+            "Menerimanya karena sudah ada di halaman.",
+            "Memilih coba lagi atau buang, lalu memperjelas instruksi."
+          ],
+          "correctAnswer": 3,
+          "explanation": "Hasil AI muncul dengan pilihan terima, buang, atau coba lagi. Instruksi yang lebih jelas biasanya memperbaiki hasil."
+        },
+        {
+          "id": "q29-4",
+          "question": "Mana prompt yang paling baik untuk membuat database proyek?",
+          "options": [
+            "Buat database proyek yang bagus, lengkap, dan mudah dipakai tim.",
+            "Buat database proyek dengan kolom nama, PIC, status, tenggat, dan prioritas, tampil sebagai Board per status.",
+            "Buat tabel untuk saya, kolomnya terserah dan tampilannya apa saja.",
+            "Isi database dengan data proyek apa saja yang relevan."
+          ],
+          "correctAnswer": 1,
+          "explanation": "Kolom dan tampilan yang disebut jelas membuat skema bisa langsung dipakai. Prompt lain meminta AI menebak."
+        },
+        {
+          "id": "q29-5",
+          "question": "Anda bertanya ke Notion AI tentang keputusan harga dan jawabannya terdengar meyakinkan. Langkah berikutnya?",
+          "options": [
+            "Langsung menyebarkan jawaban ke seluruh tim.",
+            "Menanyakan pertanyaan sama tiga kali dan memakai jawaban yang paling sering muncul",
+            "Meminta halaman sumber, lalu membukanya untuk memastikan jawabannya sesuai.",
+            "Menambahkan halaman keputusan baru agar jawaban AI menjadi sumber resmi"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Jawaban yang meyakinkan belum tentu tepat. Memeriksa halaman sumber adalah cara cepat untuk memastikannya."
+        }
+      ],
+      "checkpoints": {
+        "overview": {
+          "title": "Cek Pemahaman: Pencarian workspace",
+          "question": "Tim Anda menyimpan keputusan di banyak halaman proyek Notion dan perlu menemukan keputusan lama. Kemampuan Notion AI mana yang relevan?",
+          "options": [
+            "Notion AI hanya bisa mencari di halaman yang sedang Anda buka, bukan di halaman lain milik tim",
+            "Anda bisa bertanya tentang isi workspace, juga ke Slack dan Google Drive lewat konektor",
+            "Notion AI langsung menerapkan jawabannya ke halaman tanpa perlu Anda tinjau terlebih dulu",
+            "Semua fitur AI Notion tersedia penuh tanpa batas pemakaian di setiap paket berlangganan"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Notion AI menjawab pertanyaan tentang isi workspace dan, lewat konektor, aplikasi lain. Fitur seperti Enterprise Search ada di paket Business dan Enterprise, dan hasil AI tetap ditinjau dulu sebelum diterima."
+        },
+        "replica": {
+          "title": "Cek Pemahaman: Draf Dokumen",
+          "question": "Anda meminta AI menyusun draf dokumen dan hasilnya kurang pas. Apa yang bisa Anda lakukan di Notion AI?",
+          "options": [
+            "Memilih buang atau coba lagi sebelum hasilnya masuk ke halaman",
+            "Menghapus draf secara manual karena sudah langsung tersimpan permanen",
+            "Menutup halaman agar AI otomatis membuat versi baru dengan sendirinya",
+            "Menerima draf apa adanya karena tidak ada pilihan lain yang tersedia"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Hasil AI ditampilkan dengan pilihan terima, buang, atau coba lagi, jadi draf yang kurang pas tidak perlu masuk ke halaman. Anda juga bisa memperbaikinya dengan instruksi yang lebih spesifik."
+        },
+        "prompting": {
+          "title": "Cek Pemahaman: Membuat database",
+          "question": "Anda meminta Notion AI membuat database tugas kampanye. Prompt mana yang paling tepat?",
+          "options": [
+            "Buat database untuk kampanye pemasaran yang bagus, lengkap, dan siap dipakai oleh seluruh tim kami.",
+            "Buat database tugas dengan kolom sebanyak mungkin supaya tidak ada informasi yang terlewat.",
+            "Buat halaman berisi daftar tugas kampanye pemasaran dalam bentuk paragraf panjang yang mengalir.",
+            "Buat database tugas dengan kolom nama, penanggung jawab, status (Belum, Berjalan, Selesai), tenggat."
+          ],
+          "correctAnswer": 3,
+          "explanation": "Menyebut kolom dan nilai status membuat skema langsung bisa dipakai. Permintaan yang hanya menyebut topik atau meminta kolom sebanyak mungkin menghasilkan struktur yang harus dirombak."
+        }
+      }
+    }
+  }
 ];
-
-
-
-
-
-
-
-

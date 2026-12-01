@@ -67,11 +67,11 @@ export const GoogleFlowReplica: React.FC = () => {
   const [chatMessages, setChatMessages] = useState<Array<{ id: string; text: string; time?: string }>>([
     {
       id: '1',
-      text: 'Video animasi Captain Maxy sudah dijadwalkan dan menunggu dalam antrean. Saya akan kabari jika Anda menanyakan statusnya nanti!',
+      text: 'Video animasi Captain Maxy sudah dijadwalkan dan menunggu dalam antrean. Tanyakan statusnya kapan saja.',
     },
     {
       id: '2',
-      text: 'Saya telah menjadwalkan pembuatan video animasi penuh 10 detik yang memperlihatkan Captain Maxy di Briefing Room. Video ini akan menyambung secara seamless dengan gerakan whip-pan dari gudang logistik, menampilkan wawasan Captain Maxy saat bersiap menjalankan misi.',
+      text: 'Video animasi Captain Maxy di Briefing Room sudah dijadwalkan. Klip ini menyambung dari adegan gudang logistik dengan gerakan kamera whip-pan.',
     },
     {
       id: '3',
@@ -338,7 +338,7 @@ export const GoogleFlowReplica: React.FC = () => {
         ...prev,
         {
           id: String(Date.now()),
-          text: `Pembuatan video baru berdasarkan instruksi "${newPrompt}" telah dijadwalkan secara otomatis oleh Agent Omni Flash. Klip adegan Captain Maxy sedang dirender dalam antrean!`,
+          text: `Pembuatan video baru berdasarkan instruksi "${newPrompt}" sudah dijadwalkan. Klip adegan Captain Maxy sedang dirender dalam antrean.`,
         }
       ]);
       setIsGenerating(false);
