@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CourseModule, UserProgress } from '../types';
 import { 
   Flame, Sparkles, AlertTriangle, CheckCircle2, RefreshCw, 
-  Target, BarChart3, HelpCircle, ArrowRight, Zap, BookOpen
+  Target, BarChart3, HelpCircle, ArrowRight, Zap, BookOpen, Lock
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -11,6 +11,9 @@ interface KnowledgeHeatmapProps {
   progress: UserProgress;
   onSelectModule: (moduleId: number) => void;
   onIncrementRevisit?: (moduleId: number) => void;
+  searchQuery?: string;
+  canAccessModule?: (moduleId: number) => boolean;
+  onOpenUpgradeModal?: (moduleId: number) => void;
 }
 
 export type HeatmapFilter = 'all' | 'struggling' | 'revisited' | 'mastered';
@@ -33,6 +36,9 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
   progress,
   onSelectModule,
   onIncrementRevisit,
+  searchQuery = '',
+  canAccessModule = () => true,
+  onOpenUpgradeModal,
 }) => {
   const [activeFilter, setActiveFilter] = useState<HeatmapFilter>('all');
   const [selectedHeatmapNode, setSelectedHeatmapNode] = useState<HeatmapNode | null>(null);
@@ -50,19 +56,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
       score = 80;
     }
 
-    const explicitRevisits = progress.moduleRevisits?.[m.id];
-    let revisits = 0;
-    if (explicitRevisits !== undefined) {
-      revisits = explicitRevisits;
-    } else {
-      if (isCompleted) {
-        revisits = (m.id % 3) + 1;
-      } else if (m.id === progress.currentModuleId) {
-        revisits = 2;
-      } else {
-        revisits = 0;
-      }
-    }
+    const revisits = progress.moduleRevisits?.[m.id] ?? 0;
 
     const unmasteredGap = Math.max(0, 100 - score);
     const struggleIndex = Math.min(
@@ -86,9 +80,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
 
   // Derived Summary Metrics
   const completedNodes = heatmapData.filter((d) => d.isCompleted);
-  const strugglingNodes = heatmapData.filter(
-    (d) => (d.isCompleted && d.score < 75) || d.struggleIndex > 45
-  );
+  const strugglingNodes = heatmapData.filter((d) => d.isCompleted && d.struggleIndex > 45);
   const highlyRevisitedNodes = heatmapData.filter((d) => d.revisits >= 2);
   const masteredNodes = heatmapData.filter((d) => d.score >= 80 && d.isCompleted);
 
@@ -98,9 +90,13 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
     : 0;
 
   // Filtered data based on selected activeFilter
-  const filteredData = heatmapData.filter((node) => {
+  const query = searchQuery.trim().toLocaleLowerCase();
+  const searchedData = heatmapData.filter((node) =>
+    !query || `${node.title} ${node.subtitle} ${node.badge}`.toLocaleLowerCase().includes(query)
+  );
+  const filteredData = searchedData.filter((node) => {
     if (activeFilter === 'struggling') {
-      return (node.isCompleted && node.score < 75) || node.struggleIndex > 40;
+      return node.isCompleted && node.struggleIndex > 45;
     }
     if (activeFilter === 'revisited') {
       return node.revisits >= 2;
@@ -113,10 +109,6 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
 
   return (
     <div className="bg-white border-slate-200 text-slate-900 dark:bg-[#0d1322] dark:border-slate-800 dark:text-white border rounded-3xl p-6 shadow-2xl space-y-6 relative overflow-hidden">
-      {/* Background Decorative Glow */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
-
       {/* Header Title Section */}
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div className="space-y-1">
@@ -125,13 +117,13 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             <span>Peta Analisis Matrik Penguasaan Materi</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-            <span>Peta Kalor Penguasaan Materi</span>
+            <span>Kinerja modul</span>
             <span className="text-xs font-mono font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700 px-2.5 py-0.5 rounded-full">
               {filteredData.length} Modul
             </span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed max-w-xl">
-            Memetakan modul yang sering dipelajari ulang atau yang memerlukan latihan ekstra berdasarkan perolehan skor kuis.
+            Gunakan nilai kuis dan riwayat latihan untuk menentukan modul berikutnya.
           </p>
         </div>
 
@@ -141,19 +133,19 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
           <div className="flex items-center gap-2 text-[11px]">
             <div className="flex items-center gap-1">
               <span className="w-3 h-3 rounded bg-rose-500 inline-block" />
-              <span className="text-rose-400 font-bold">&lt;60%</span>
+              <span className="text-rose-700 dark:text-rose-300 font-bold">&lt;60%</span>
             </div>
             <div className="flex items-center gap-1">
               <span className="w-3 h-3 rounded bg-amber-500 inline-block" />
-              <span className="text-amber-400 font-bold">60-75%</span>
+              <span className="text-amber-800 dark:text-amber-300 font-bold">60-75%</span>
             </div>
             <div className="flex items-center gap-1">
               <span className="w-3 h-3 rounded bg-blue-500 inline-block" />
-              <span className="text-blue-400 font-bold">75-85%</span>
+              <span className="text-blue-800 dark:text-blue-300 font-bold">75-85%</span>
             </div>
             <div className="flex items-center gap-1">
               <span className="w-3 h-3 rounded bg-emerald-500 inline-block" />
-              <span className="text-emerald-400 font-bold">85-100%</span>
+              <span className="text-emerald-800 dark:text-emerald-300 font-bold">85-100%</span>
             </div>
           </div>
         </div>
@@ -166,8 +158,8 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             <span>Perlu Fokus Latihan</span>
             <AlertTriangle className="w-4 h-4 text-rose-500" />
           </div>
-          <div className="text-xl font-black text-rose-500">{strugglingNodes.length} Modul</div>
-          <p className="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Skor &lt;75% / butuh latihan</p>
+          <div className="text-xl font-black text-rose-700 dark:text-rose-300">{strugglingNodes.length} Modul</div>
+          <p className="text-[10px] text-slate-600 dark:text-slate-300">Nilai rendah atau perlu penguatan</p>
         </div>
 
         <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-1">
@@ -175,8 +167,8 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             <span>Total Revisit &amp; Latihan</span>
             <RefreshCw className="w-4 h-4 text-amber-500" />
           </div>
-          <div className="text-xl font-black text-amber-500">{totalRevisitsCount} Sesi</div>
-          <p className="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Frekuensi pengulangan materi</p>
+          <div className="text-xl font-black text-amber-800 dark:text-amber-300">{totalRevisitsCount} Sesi</div>
+          <p className="text-[10px] text-slate-600 dark:text-slate-300">Frekuensi pengulangan materi</p>
         </div>
 
         <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-1">
@@ -184,8 +176,8 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             <span>Rata-Rata Skor</span>
             <Target className="w-4 h-4 text-blue-500" />
           </div>
-          <div className="text-xl font-black text-blue-500">{avgScore}%</div>
-          <p className="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Dari {completedNodes.length} modul selesai</p>
+          <div className="text-xl font-black text-blue-800 dark:text-blue-300">{avgScore}%</div>
+          <p className="text-[10px] text-slate-600 dark:text-slate-300">Dari {completedNodes.length} modul selesai</p>
         </div>
 
         <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-1">
@@ -193,8 +185,8 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             <span>Sudah Dikuasai</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
           </div>
-          <div className="text-xl font-black text-emerald-500">{masteredNodes.length} Modul</div>
-          <p className="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Pencapaian skor &ge;80%</p>
+          <div className="text-xl font-black text-emerald-800 dark:text-emerald-300">{masteredNodes.length} Modul</div>
+          <p className="text-[10px] text-slate-600 dark:text-slate-300">Pencapaian skor &ge;80%</p>
         </div>
       </div>
 
@@ -206,17 +198,17 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
               activeFilter === 'all'
                 ? 'bg-indigo-600 text-white shadow'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            Semua Modul ({heatmapData.length})
+            Semua Modul ({searchedData.length})
           </button>
           <button
             onClick={() => setActiveFilter('struggling')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
               activeFilter === 'struggling'
                 ? 'bg-rose-600 text-white shadow'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -227,7 +219,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
               activeFilter === 'revisited'
                 ? 'bg-amber-600 text-slate-900 dark:text-white shadow'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -238,7 +230,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
               activeFilter === 'mastered'
                 ? 'bg-emerald-600 text-white shadow'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -255,42 +247,17 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
       {/* Responsive Clean HTML/CSS Grid of Module Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 relative z-10">
         {filteredData.map((node) => {
-          const isStruggling = node.struggleIndex > 45;
-
-          // Border color based on score/status
-          let borderColor = 'border-slate-200 dark:border-slate-800';
-          if (isStruggling) {
-            borderColor = 'border-rose-500/40 dark:border-rose-500/40';
-          } else if (node.isCompleted && node.score >= 80) {
-            borderColor = 'border-emerald-500/40 dark:border-emerald-500/40';
-          } else if (node.isCompleted) {
-            borderColor = 'border-blue-500/40 dark:border-blue-500/40';
-          }
-
+          const isStruggling = node.isCompleted && node.struggleIndex > 45;
+          const canOpen = canAccessModule(node.id);
           return (
-            <div
+            <button
+              type="button"
               key={node.id}
               onClick={() => setSelectedHeatmapNode(node)}
-              className={`bg-slate-50 dark:bg-slate-950/80 border ${borderColor} rounded-2xl p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer flex flex-col justify-between gap-3 group relative overflow-hidden`}
+              className="w-full min-h-32 text-left bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 transition-colors hover:border-slate-400 dark:hover:border-slate-600 cursor-pointer flex flex-col justify-between gap-3 group"
             >
-              {/* Progress bar accent line at top */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 dark:bg-slate-100 dark:bg-slate-800">
-                <div
-                  className={`h-full transition-all duration-500 ${
-                    node.isCompleted
-                      ? node.score >= 80
-                        ? 'bg-emerald-500'
-                        : node.score >= 60
-                        ? 'bg-amber-500'
-                        : 'bg-rose-500'
-                      : 'bg-indigo-500'
-                  }`}
-                  style={{ width: `${node.isCompleted ? node.score : 10}%` }}
-                />
-              </div>
-
               {/* Card Header Row */}
-              <div className="flex items-start justify-between gap-2 pt-1">
+              <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="px-2 py-0.5 rounded-lg bg-indigo-500/10 dark:bg-indigo-950 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-mono font-bold text-[11px] shrink-0">
                     #{node.id}
@@ -301,8 +268,14 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                 </div>
 
                 {isStruggling && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-400 text-[10px] font-extrabold shrink-0 flex items-center gap-1">
+                  <span className="px-2 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 text-[10px] font-semibold shrink-0 flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3" />
+                    Perlu latihan
+                  </span>
+                )}
+                {!canOpen && (
+                  <span className="px-2 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 text-[10px] font-semibold shrink-0 flex items-center gap-1">
+                    <Lock className="w-3 h-3" /> Terkunci
                   </span>
                 )}
               </div>
@@ -319,16 +292,16 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                     <span
                       className={`text-xs font-extrabold ${
                         node.score >= 80
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-emerald-700 dark:text-emerald-300'
                           : node.score >= 60
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-rose-600 dark:text-rose-400'
+                          ? 'text-amber-800 dark:text-amber-300'
+                          : 'text-rose-700 dark:text-rose-300'
                       }`}
                     >
                       Skor: {node.score}%
                     </span>
                   ) : (
-                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                       Belum Selesai
                     </span>
                   )}
@@ -339,10 +312,15 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                   <span>{node.revisits}x</span>
                 </span>
               </div>
-            </div>
+            </button>
           );
         })}
       </div>
+      {filteredData.length === 0 && (
+        <p className="rounded-xl border border-slate-200 dark:border-slate-800 p-5 text-sm text-slate-600 dark:text-slate-300 text-center">
+          Tidak ada modul pada kategori ini.
+        </p>
+      )}
 
       {/* Detail Modal / Quick Action Popup when cell clicked */}
       <AnimatePresence>
@@ -374,17 +352,17 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
               <div className="bg-slate-100 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500 dark:text-slate-400">Skor Kuis Saat Ini:</span>
-                  <span className={`font-extrabold ${selectedHeatmapNode.score >= 80 ? 'text-emerald-400' : selectedHeatmapNode.score < 60 ? 'text-rose-400' : 'text-amber-400'}`}>
+                  <span className={`font-extrabold ${selectedHeatmapNode.score >= 80 ? 'text-emerald-700 dark:text-emerald-300' : selectedHeatmapNode.score < 60 ? 'text-rose-700 dark:text-rose-300' : 'text-amber-800 dark:text-amber-300'}`}>
                     {selectedHeatmapNode.isCompleted ? `${selectedHeatmapNode.score}%` : 'Belum Pernah Diuji'}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500 dark:text-slate-400">Frekuensi Dilihat Ulang:</span>
-                  <span className="font-extrabold text-amber-400">{selectedHeatmapNode.revisits}x Sesi Latihan</span>
+                  <span className="font-extrabold text-amber-800 dark:text-amber-300">{selectedHeatmapNode.revisits}x Sesi Latihan</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500 dark:text-slate-400">Rekomendasi Tindakan:</span>
-                  <span className="font-bold text-indigo-300">
+                  <span className="font-bold text-indigo-800 dark:text-indigo-300">
                     {selectedHeatmapNode.score < 70 ? 'Ulangi Kuis Modul Ini' : 'Pertahankan Mastery'}
                   </span>
                 </div>
@@ -394,6 +372,11 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
               <div className="flex flex-col sm:flex-row items-center gap-2 pt-2">
                 <button
                   onClick={() => {
+                    if (!canAccessModule(selectedHeatmapNode.id)) {
+                      onOpenUpgradeModal?.(selectedHeatmapNode.id);
+                      setSelectedHeatmapNode(null);
+                      return;
+                    }
                     if (onIncrementRevisit) {
                       onIncrementRevisit(selectedHeatmapNode.id);
                     }
@@ -403,11 +386,11 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                   className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold py-3 px-4 rounded-2xl shadow-xl flex items-center justify-center gap-2 text-xs transition-transform hover:scale-[1.02]"
                 >
                   <Sparkles className="w-4 h-4 text-amber-300" />
-                  <span>Mulai Latihan Ulang Modul Ini</span>
+                  <span>{canAccessModule(selectedHeatmapNode.id) ? 'Mulai Latihan Ulang Modul Ini' : 'Upgrade untuk membuka modul'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
-                {onIncrementRevisit && (
+                {onIncrementRevisit && canAccessModule(selectedHeatmapNode.id) && (
                   <button
                     onClick={() => {
                       onIncrementRevisit(selectedHeatmapNode.id);

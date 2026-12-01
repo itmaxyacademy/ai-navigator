@@ -61,7 +61,7 @@ export const PATH_GROUPS: GroupData[] = [
     moduleRange: [1, 8],
     solidColor: "bg-blue-600",
     borderColor: "border-blue-500/40",
-    badgeBg: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+    badgeBg: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30",
     iconName: "Sparkles",
   },
   {
@@ -72,7 +72,7 @@ export const PATH_GROUPS: GroupData[] = [
     moduleRange: [9, 15],
     solidColor: "bg-purple-600",
     borderColor: "border-purple-500/40",
-    badgeBg: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+    badgeBg: "bg-purple-50 text-purple-800 border-purple-200 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/30",
     iconName: "Video",
   },
   {
@@ -83,7 +83,7 @@ export const PATH_GROUPS: GroupData[] = [
     moduleRange: [16, 19],
     solidColor: "bg-amber-500",
     borderColor: "border-amber-500/40",
-    badgeBg: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+    badgeBg: "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30",
     iconName: "Music",
   },
   {
@@ -94,7 +94,7 @@ export const PATH_GROUPS: GroupData[] = [
     moduleRange: [20, 22],
     solidColor: "bg-emerald-600",
     borderColor: "border-emerald-500/40",
-    badgeBg: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+    badgeBg: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30",
     iconName: "Bot",
   },
   {
@@ -308,33 +308,33 @@ export const CHECKPOINT_MILESTONES: CheckpointMilestone[] = [
 const getModuleIcon = (iconName: string) => {
   switch (iconName) {
     case 'Sparkles':
-      return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-amber-300" />;
+      return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
     case 'MessageSquare':
-      return <MessageSquare className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-300" />;
+      return <MessageSquare className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-700 dark:text-emerald-300" />;
     case 'Feather':
-      return <Feather className="w-6 h-6 sm:w-7 sm:h-7 text-amber-400" />;
+      return <Feather className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
     case 'Sparkle':
-      return <Sparkle className="w-6 h-6 sm:w-7 sm:h-7 text-blue-300" />;
+      return <Sparkle className="w-6 h-6 sm:w-7 sm:h-7 text-blue-700 dark:text-blue-300" />;
     case 'Search':
-      return <Search className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-300" />;
+      return <Search className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-800 dark:text-cyan-300" />;
     case 'Bot':
-      return <Bot className="w-6 h-6 sm:w-7 sm:h-7 text-purple-300" />;
+      return <Bot className="w-6 h-6 sm:w-7 sm:h-7 text-purple-800 dark:text-purple-300" />;
     case 'Share2':
-      return <Share2 className="w-6 h-6 sm:w-7 sm:h-7 text-pink-300" />;
+      return <Share2 className="w-6 h-6 sm:w-7 sm:h-7 text-pink-700 dark:text-pink-300" />;
     case 'BrainCircuit':
-      return <BrainCircuit className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-300" />;
+      return <BrainCircuit className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-700 dark:text-indigo-300" />;
     case 'BookOpen':
-      return <BookOpen className="w-6 h-6 sm:w-7 sm:h-7 text-blue-300" />;
+      return <BookOpen className="w-6 h-6 sm:w-7 sm:h-7 text-blue-700 dark:text-blue-300" />;
     case 'Video':
-      return <Video className="w-6 h-6 sm:w-7 sm:h-7 text-rose-300" />;
+      return <Video className="w-6 h-6 sm:w-7 sm:h-7 text-rose-700 dark:text-rose-300" />;
     case 'Music':
-      return <Music className="w-6 h-6 sm:w-7 sm:h-7 text-pink-400" />;
+      return <Music className="w-6 h-6 sm:w-7 sm:h-7 text-pink-700 dark:text-pink-300" />;
     case 'Terminal':
-      return <Terminal className="w-6 h-6 sm:w-7 sm:h-7 text-blue-400" />;
+      return <Terminal className="w-6 h-6 sm:w-7 sm:h-7 text-blue-700 dark:text-blue-300" />;
     case 'Gem':
-      return <Gem className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-400" />;
+      return <Gem className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-800 dark:text-cyan-300" />;
     default:
-      return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-300" />;
+      return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-700 dark:text-indigo-300" />;
   }
 };
 
@@ -378,7 +378,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   const userTier = progress.userTier || 'free';
   const hasTier2 = Boolean(progress.hasTier2 || progress.paidTiers?.includes('tier2') || userTier === 'tier2');
   const { canAccessModule } = useTierAccess(userTier, progress.maxAllowedModuleId, progress.isExpired);
-  const [viewMode, setViewMode] = useState<'map' | 'heatmap' | 'grid'>('map');
+  const [viewMode, setViewMode] = useState<'map' | 'grid'>('map');
   const [selectedNodeModule, setSelectedNodeModule] = useState<CourseModule | null>(null);
   
   // Chest and Milestone States
@@ -695,17 +695,6 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           >
             <LayoutGrid className="w-4 h-4" />
             <span>Daftar Modul</span>
-          </button>
-          <button
-            onClick={() => setViewMode('heatmap')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              viewMode === 'heatmap'
-                ? 'bg-slate-900 text-white dark:bg-[#ffb034] dark:text-slate-950 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <Compass className="w-4 h-4 text-amber-500" />
-            <span>Peta Kompetensi</span>
           </button>
         </div>
 
@@ -1044,13 +1033,16 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           })()}
 
           {/* D3 KNOWLEDGE HEATMAP VIEW */}
-          {viewMode === 'heatmap' && (
+          {viewMode === 'grid' && (
             <Suspense fallback={<WidgetSkeleton />}>
               <KnowledgeHeatmap
                 modules={modules}
                 progress={progress}
                 onSelectModule={onSelectModule}
                 onIncrementRevisit={onIncrementRevisit}
+                searchQuery={searchQuery}
+                canAccessModule={canAccessModule}
+                onOpenUpgradeModal={onOpenUpgradeModal}
               />
             </Suspense>
           )}
@@ -1159,7 +1151,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                 ? 'bg-white dark:bg-slate-900 border-amber-500/50 text-amber-500 dark:text-amber-400 shadow-sm'
                                 : isCurrent
                                 ? 'bg-amber-500 border-amber-300 text-slate-950 shadow-md ring-4 ring-amber-400/30'
-                                : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-400 dark:text-slate-600 shadow-sm'
+                                : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-300 shadow-sm'
                             }`}
                           >
                             {/* Shimmer top gloss */}
@@ -1173,7 +1165,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                   <span className="text-[7px] font-black text-amber-600 dark:text-amber-300 uppercase tracking-tighter mt-0.5">Free Trial</span>
                                 </div>
                               ) : isLocked ? (
-                                <Lock className="w-7 h-7 text-slate-400 dark:text-slate-600" />
+                                <Lock className="w-7 h-7 text-slate-500 dark:text-slate-400" />
                               ) : isCompleted ? (
                                 <CheckCircle2 className="w-8 h-8 text-white drop-shadow-md" />
                               ) : (
@@ -1205,7 +1197,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                   className={`w-3.5 h-3.5 ${
                                     hasStar
                                       ? 'text-amber-400 fill-amber-400 drop-shadow-[0_0_6px_#f59e0b]'
-                                      : 'text-slate-300 dark:text-slate-700'
+                                      : 'text-slate-400 dark:text-slate-500'
                                   }`}
                                 />
                               );
@@ -1218,7 +1210,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                               ? 'text-amber-500 dark:text-amber-300 font-black drop-shadow-sm'
                               : isCompleted
                               ? 'text-slate-800 dark:text-slate-100 font-extrabold group-hover:text-amber-400'
-                              : 'text-slate-500 dark:text-slate-400 font-medium'
+                              : 'text-slate-600 dark:text-slate-300 font-medium'
                           }`}>
                             {module.title}
                           </span>
@@ -1356,82 +1348,6 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           )}
 
           {/* GRID CARD VIEW */}
-          {viewMode === 'grid' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
-              {modules.map((module) => {
-                const isFreeTrialLocked = !canAccessModule(module.id);
-                const isCompleted = progress.completedModules.includes(module.id);
-                const isCurrent = module.id === currentActiveModuleId;
-                const score = progress.moduleScores[module.id];
-
-                return (
-                  <div
-                    key={module.id}
-                    onClick={() => {
-                      if (isFreeTrialLocked && onOpenUpgradeModal) {
-                        onOpenUpgradeModal(module.id);
-                      } else {
-                        onSelectModule(module.id);
-                      }
-                    }}
-                    className={`p-6 rounded-3xl border transition-all cursor-pointer space-y-4 ${
-                      isCurrent
-                        ? 'bg-white dark:bg-slate-900 border-amber-500/80 shadow-xl shadow-amber-500/10'
-                        : isFreeTrialLocked
-                        ? 'bg-white dark:bg-slate-900/40 border-amber-500/30 hover:border-amber-500/60'
-                        : isCompleted
-                        ? 'bg-white dark:bg-slate-900/80 border-emerald-500/40'
-                        : 'bg-white dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
-                          {isFreeTrialLocked ? <Lock className="w-6 h-6 text-amber-400" /> : getModuleIcon(module.icon)}
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800">
-                              Modul {module.id}
-                            </span>
-                            {isFreeTrialLocked && (
-                              <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                                Free Trial
-                              </span>
-                            )}
-                          </div>
-                          <h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">{module.title}</h3>
-                        </div>
-                      </div>
-
-                      <button className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md transition-colors ${
-                        isFreeTrialLocked
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30'
-                          : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
-                      }`}>
-                        <span>{isFreeTrialLocked ? 'Upgrade' : 'Mulai'}</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    </div>
-
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 font-medium">
-                      {module.subtitle}: {module.content.overview.tagline}
-                    </p>
-
-                    {isCompleted && score !== undefined && (
-                      <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-200 dark:border-slate-800/80 text-emerald-600 dark:text-emerald-400 font-semibold">
-                        <span className="flex items-center gap-1">
-                          <Check className="w-4 h-4" />
-                          Selesai
-                        </span>
-                        <span className="text-amber-600 dark:text-amber-400 font-bold">Skor Kuis: {score}/{module.content.quiz.length}</span>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
 
           </div>
@@ -1459,10 +1375,10 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30">
                       Level Modul {selectedNodeModule.id}
                     </span>
-                    <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                    <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-500/30">
                       {selectedNodeModule.badge}
                     </span>
                   </div>
@@ -1472,8 +1388,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-                <div className="font-bold text-amber-300 flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-amber-400" />
+                <div className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                  <Zap className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                   Fokus Pembelajaran:
                 </div>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
@@ -1544,10 +1460,10 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 </div>
 
                 <div className="space-y-1">
-                  <span className={`text-[10px] font-black uppercase tracking-wider ${isClaimed ? 'text-emerald-400' : 'text-amber-400'}`}>
+                  <span className={`text-[10px] font-black uppercase tracking-wider ${isClaimed ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-800 dark:text-amber-400'}`}>
                     {isClaimed ? '✓ Bonus Telah Diklaim' : 'Bonus Peti Harta Karun'}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-amber-300">{unboxedChest.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-black text-amber-800 dark:text-amber-300">{unboxedChest.title}</h3>
                   <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                     {unboxedChest.description}
                   </p>
@@ -1555,12 +1471,12 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
                 {/* Bonus Mini Tutorial Preview */}
                 <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-left space-y-3 text-xs">
-                  <div className="font-extrabold text-amber-300 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                  <div className="font-extrabold text-amber-800 dark:text-amber-300 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                     <span>Mini Tutorial: {unboxedChest.bonusToolName}</span>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full border ${
                       isClaimed
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40'
+                        : 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40'
                     }`}>
                       {isClaimed ? `✓ Sudah Diklaim (+${unboxedChest.xpReward} XP)` : `+${unboxedChest.xpReward} XP`}
                     </span>
@@ -1572,15 +1488,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
                   <div className="space-y-1 pt-1">
                     <span className="font-bold text-slate-700 dark:text-slate-200 block">Pro Tips:</span>
-                    <ul className="list-disc list-inside space-y-1 text-slate-500 dark:text-slate-400 font-medium">
+                    <ul className="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 font-medium">
                       {unboxedChest.miniTutorial.keyTips.map((tip, idx) => (
                         <li key={idx}>{tip}</li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-amber-200 select-all">
-                    <span className="text-[9px] text-slate-500 font-sans block mb-1">Contoh Prompt:</span>
+                  <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-amber-900 dark:text-amber-200 select-all">
+                    <span className="text-[9px] text-slate-600 dark:text-slate-400 font-sans block mb-1">Contoh Prompt:</span>
                     {unboxedChest.miniTutorial.samplePrompt}
                   </div>
                 </div>
@@ -1631,17 +1547,17 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
               </div>
 
               <div className="space-y-2">
-                <span className="text-xs font-black text-indigo-400 uppercase tracking-widest block">
+                <span className="text-xs font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-widest block">
                   Milestone Reached!
                 </span>
-                <h3 className="text-xl font-black text-amber-300">{activeCheckpoint.title}</h3>
+                <h3 className="text-xl font-black text-amber-800 dark:text-amber-300">{activeCheckpoint.title}</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                   {activeCheckpoint.message}
                 </p>
               </div>
 
-              <div className="p-3 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-emerald-400 flex items-center justify-center gap-2">
-                <Award className="w-4 h-4 text-emerald-400" />
+              <div className="p-3 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-center gap-2">
+                <Award className="w-4 h-4 text-emerald-700 dark:text-emerald-300" />
                 <span>Gelar Lencana: {activeCheckpoint.levelBadge}</span>
               </div>
 

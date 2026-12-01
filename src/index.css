@@ -61,6 +61,23 @@ html.dark {
   input, select, textarea { max-width: 100%; }
 }
 
+@layer utilities {
+  /* Legacy gray utilities are too faint for small copy in the app shell. */
+  .app-shell .text-slate-400:not([class*="dark:text-"]):not(.brand-simulator *),
+  .app-shell .text-gray-400:not([class*="dark:text-"]):not(.brand-simulator *),
+  .app-shell .text-slate-500:not([class*="dark:text-"]):not(.brand-simulator *),
+  .app-shell .text-gray-500:not([class*="dark:text-"]):not(.brand-simulator *),
+  .app-shell .placeholder-slate-400:not(.brand-simulator *),
+  .app-shell .placeholder-gray-400:not(.brand-simulator *) {
+    color: var(--color-text-muted);
+  }
+
+  .dark .app-shell .text-slate-500:not([class*="dark:text-"]):not(.brand-simulator *),
+  .dark .app-shell .text-gray-500:not([class*="dark:text-"]):not(.brand-simulator *) {
+    color: var(--color-text-muted);
+  }
+}
+
 html, body, #root { width: 100%; min-height: 100%; }
 body { overflow-x: clip; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }

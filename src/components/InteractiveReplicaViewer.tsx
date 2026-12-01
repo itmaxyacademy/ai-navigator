@@ -237,7 +237,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   };
 
   return (
- <div className="space-y-6 text-slate-900">
+ <div className="brand-simulator space-y-6 text-slate-900">
       {/* Top Banner Guide (Dark Navy matching Roadmap Group Banner) */}
       <div className="bg-[#0d1322] border border-slate-800 rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xl text-white">
         <div className="space-y-1.5 max-w-2xl">

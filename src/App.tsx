@@ -1437,7 +1437,7 @@ export default function App() {
   }
 
   return (
- <div className="min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] transition-colors duration-200 selection:bg-[#ffb034] selection:text-slate-950">
+ <div className="app-shell min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] transition-colors duration-200 selection:bg-[#ffb034] selection:text-slate-950">
       {/* Header */}
       <Header
         progress={progress}
