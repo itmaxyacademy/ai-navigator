@@ -14,7 +14,6 @@ interface ChatMessage {
 
 interface GammaTemplate {
   id: string;
-  emoji: string;
   title: string;
   category: string;
   gradient: string;
@@ -25,7 +24,6 @@ interface GammaTemplate {
 const GAMMA_TEMPLATES: GammaTemplate[] = [
   {
     id: 't1',
-    emoji: '📊',
     title: 'Laporan Bisnis Triwulan',
     category: 'Bisnis',
     gradient: 'from-blue-600 via-indigo-600 to-purple-600',
@@ -34,7 +32,6 @@ const GAMMA_TEMPLATES: GammaTemplate[] = [
   },
   {
     id: 't2',
-    emoji: '🚀',
     title: 'Pitch Deck Startup',
     category: 'Bisnis',
     gradient: 'from-orange-500 via-rose-500 to-pink-600',
@@ -43,7 +40,6 @@ const GAMMA_TEMPLATES: GammaTemplate[] = [
   },
   {
     id: 't3',
-    emoji: '🎓',
     title: 'Materi Kuliah / Pelajaran',
     category: 'Pendidikan',
     gradient: 'from-emerald-500 via-teal-500 to-cyan-500',
@@ -52,7 +48,6 @@ const GAMMA_TEMPLATES: GammaTemplate[] = [
   },
   {
     id: 't4',
-    emoji: '📣',
     title: 'Strategi Pemasaran Digital',
     category: 'Marketing',
     gradient: 'from-yellow-500 via-amber-500 to-orange-500',
@@ -61,7 +56,6 @@ const GAMMA_TEMPLATES: GammaTemplate[] = [
   },
   {
     id: 't5',
-    emoji: '🏢',
     title: 'Profil Perusahaan',
     category: 'Bisnis',
     gradient: 'from-slate-600 via-slate-700 to-slate-800',
@@ -70,7 +64,6 @@ const GAMMA_TEMPLATES: GammaTemplate[] = [
   },
   {
     id: 't6',
-    emoji: '🤖',
     title: 'Presentasi Teknologi AI',
     category: 'Teknologi',
     gradient: 'from-violet-600 via-purple-600 to-indigo-700',
@@ -79,7 +72,6 @@ const GAMMA_TEMPLATES: GammaTemplate[] = [
   },
   {
     id: 't7',
-    emoji: '🌱',
     title: 'Proposal Proyek Keberlanjutan',
     category: 'Lingkungan',
     gradient: 'from-green-500 via-emerald-600 to-teal-600',
@@ -88,7 +80,6 @@ const GAMMA_TEMPLATES: GammaTemplate[] = [
   },
   {
     id: 't8',
-    emoji: '👥',
     title: 'Rencana Onboarding Karyawan',
     category: 'HR',
     gradient: 'from-cyan-500 via-sky-500 to-blue-600',
@@ -115,7 +106,7 @@ Strategi konkret dengan timeline pelaksanaan dan penanggung jawab masing-masing.
 **Slide 5: Penutup & Call-to-Action**
 Ringkasan keseluruhan, kesimpulan kuat, dan langkah yang perlu diambil audiens.
 
-🎉 Presentasi siap! Gunakan kotak revisi di bawah untuk menyesuaikan tema, warna, atau isi slide.`,
+ Presentasi siap! Gunakan kotak revisi di bawah untuk menyesuaikan tema, warna, atau isi slide.`,
 };
 
 function simulateAgentResponse(prompt: string): string {
@@ -305,13 +296,13 @@ export const GammaReplica: React.FC = () => {
             <div className="lg:col-span-6 space-y-4">
               <div className="rounded-3xl bg-gradient-to-br from-sky-300 via-blue-200 to-indigo-200 p-6 shadow-xl border border-blue-100 relative overflow-hidden min-h-[300px] flex flex-col justify-between">
                 <div className="text-left font-mono font-bold text-blue-900 text-xl">Q1 Growth Report</div>
-                <div className="flex justify-center items-center py-6"><div className="text-6xl animate-bounce">🍄</div></div>
+ <div className="flex justify-center items-center py-6"><div className="text-6xl animate-bounce"> </div></div>
                 <div className="self-start px-3 py-1.5 rounded-lg bg-white/80 backdrop-blur-sm text-xs font-bold text-blue-900 flex items-center gap-1.5 shadow-sm">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Suggest images ✨
+ <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Suggest images
                 </div>
               </div>
               <div className="rounded-3xl bg-gradient-to-tr from-blue-300 via-indigo-200 to-purple-200 p-6 shadow-lg border border-purple-100 flex items-center justify-between">
-                <div className="text-4xl">🌸</div>
+ <div className="text-4xl"> </div>
                 <div className="text-xs font-bold text-slate-700 bg-white/70 px-4 py-2 rounded-xl backdrop-blur-sm">Tata Letak Otomatis AI</div>
               </div>
             </div>
@@ -329,16 +320,18 @@ export const GammaReplica: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {[
-                { label: 'Pribadi', emoji: '🛋️', bg: 'bg-sky-100', desc: '' },
-                { label: 'Pekerjaan', emoji: '🖥️', bg: 'bg-indigo-100', desc: '' },
-                { label: 'Pendidikan', emoji: '📖', bg: 'bg-blue-100', desc: 'Sebagai siswa atau pendidik' },
-              ].map(({ label, emoji, bg, desc }) => (
+ { label: 'Pribadi', bg: 'bg-sky-100', desc: '' },
+ { label: 'Pekerjaan', bg: 'bg-indigo-100', desc: '' },
+ { label: 'Pendidikan', bg: 'bg-blue-100', desc: 'Sebagai siswa atau pendidik' },
+              ].map(({ label, bg, desc }) => (
                 <button
                   key={label}
                   onClick={() => { setUseCase(label as any); setFlowStage('creation_hub'); }}
                   className="group p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-400 hover:shadow-xl transition-all duration-200 flex flex-col items-center text-center space-y-4 cursor-pointer"
                 >
-                  <div className={`w-28 h-28 rounded-2xl ${bg} flex items-center justify-center text-5xl group-hover:scale-105 transition-transform`}>{emoji}</div>
+                  <div className={`w-28 h-28 rounded-2xl ${bg} flex items-center justify-center text-slate-800 group-hover:scale-105 transition-transform`}>
+                    {label === 'Pribadi' ? <User className="w-10 h-10" aria-hidden="true" /> : label === 'Pekerjaan' ? <Briefcase className="w-10 h-10" aria-hidden="true" /> : <BookOpen className="w-10 h-10" aria-hidden="true" />}
+                  </div>
                   <div className="space-y-1">
                     <h3 className="text-sm font-bold text-slate-800">Untuk {label.toLowerCase()}</h3>
                     {desc && <p className="text-[11px] text-slate-500">{desc}</p>}
@@ -355,7 +348,7 @@ export const GammaReplica: React.FC = () => {
         <div className="flex-1 flex flex-col bg-gradient-to-b from-[#e8f1fc] via-[#f4f8fe] to-white p-6 sm:p-10">
           <div className="flex items-center justify-between mb-8">
             <button onClick={() => setFlowStage('landing')} className="px-4 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-sm flex items-center gap-1.5 cursor-pointer">
-              🏠 Beranda
+ Beranda
             </button>
           </div>
           <div className="max-w-4xl mx-auto w-full text-center space-y-3 mb-10">
@@ -368,9 +361,9 @@ export const GammaReplica: React.FC = () => {
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-slate-800 text-[11px] font-bold px-3 py-1 rounded-2xl shadow-lg border border-slate-300 flex items-center gap-1.5 whitespace-nowrap z-20">
                 Tidak yakin? Mulai dari sini!
               </div>
-              <div className="absolute top-3 left-1/2 -translate-x-1/2 text-2xl z-10">🐱</div>
+ <div className="absolute top-3 left-1/2 -translate-x-1/2 text-2xl z-10"> </div>
               <button onClick={() => { setCreateOption('Buat'); setFlowStage('agent_input'); }} className="w-full h-full p-6 rounded-2xl bg-white border-2 border-blue-400 shadow-xl hover:shadow-2xl transition-all flex flex-col items-start text-left space-y-4 cursor-pointer group">
-                <div className="w-full h-28 rounded-xl bg-gradient-to-r from-orange-400 via-rose-400 to-indigo-500 p-4 flex items-center justify-center text-3xl shadow-md">✨</div>
+ <div className="w-full h-28 rounded-xl bg-gradient-to-r from-orange-400 via-rose-400 to-indigo-500 p-4 flex items-center justify-center text-3xl shadow-md"> </div>
                 <div className="space-y-2 flex-1 min-w-0">
                   <h3 className="text-base font-extrabold text-slate-900">Buat</h3>
                   <p className="text-xs text-slate-500 leading-relaxed font-medium">Membuat dari prompt satu baris dalam beberapa detik</p>
@@ -394,7 +387,7 @@ export const GammaReplica: React.FC = () => {
               className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 shadow-md hover:shadow-xl transition-all flex flex-col items-start text-left space-y-4 cursor-pointer mt-6 sm:mt-6 relative overflow-hidden group"
             >
               <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-extrabold tracking-wide">8 TEMPLAT</div>
-              <div className="w-full h-28 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-500 to-blue-500 p-4 flex items-center justify-center text-3xl shadow-md">📚</div>
+ <div className="w-full h-28 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-500 to-blue-500 p-4 flex items-center justify-center text-3xl shadow-md"> </div>
               <div className="space-y-2 flex-1 min-w-0">
                 <h3 className="text-base font-extrabold text-slate-900">Buat dari templat</h3>
                 <p className="text-xs text-slate-500 leading-relaxed font-medium">Pilih template profesional yang siap digunakan</p>
@@ -403,7 +396,7 @@ export const GammaReplica: React.FC = () => {
 
             {/* Card 4: Impor */}
             <button onClick={() => { setCreateOption('Impor file atau URL'); handleFileUploadSimulated(); setFlowStage('agent_input'); }} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 shadow-md hover:shadow-xl transition-all flex flex-col items-start text-left space-y-4 cursor-pointer mt-6 sm:mt-6">
-              <div className="w-full h-28 rounded-xl bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-600 p-4 flex items-center justify-center text-3xl shadow-md">📤</div>
+ <div className="w-full h-28 rounded-xl bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-600 p-4 flex items-center justify-center text-3xl shadow-md"> </div>
               <div className="space-y-2 flex-1 min-w-0">
                 <h3 className="text-base font-extrabold text-slate-900">Impor file atau URL</h3>
                 <p className="text-xs text-slate-500 leading-relaxed font-medium">Menyempurnakan dokumen, presentasi, atau halaman web yang sudah ada</p>
@@ -476,7 +469,7 @@ export const GammaReplica: React.FC = () => {
                   >
                     {/* Preview Thumbnail */}
                     <div className={`h-32 bg-gradient-to-br ${template.gradient} flex items-center justify-center text-4xl relative overflow-hidden`}>
-                      <span className="drop-shadow-lg group-hover:scale-110 transition-transform duration-200">{template.emoji}</span>
+                      <Layout className="w-5 h-5 shrink-0" aria-hidden="true" />
                       {/* Overlay on hover */}
                       <div className={`absolute inset-0 bg-black/20 flex items-center justify-center transition-opacity duration-200 ${hoveredTemplate === template.id ? 'opacity-100' : 'opacity-0'}`}>
                         <span className="px-3 py-1.5 rounded-full bg-white text-slate-900 text-xs font-extrabold shadow">
@@ -517,7 +510,7 @@ export const GammaReplica: React.FC = () => {
             </button>
             {createOption === 'Buat dari templat' && (
               <span className="px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-700/40 text-emerald-300 text-[10px] font-bold flex items-center gap-1.5">
-                📚 Template Aktif
+ Template Aktif
               </span>
             )}
           </div>
@@ -551,7 +544,7 @@ export const GammaReplica: React.FC = () => {
 
               {!promptText && !pastedNotesText && !attachedFileName && (
                 <div className="pt-2 flex flex-wrap gap-2">
-                  {['🚀 Strategi Pemasaran Digital', '📊 Laporan Kinerja', '🏢 Profil Perusahaan'].map((s, i) => (
+ {[' Strategi Pemasaran Digital', ' Laporan Kinerja', ' Profil Perusahaan'].map((s, i) => (
                     <button key={i} onClick={() => setPromptText(s.slice(3))} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors text-left">{s}</button>
                   ))}
                 </div>

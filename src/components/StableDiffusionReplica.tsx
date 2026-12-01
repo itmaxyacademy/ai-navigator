@@ -482,12 +482,12 @@ export const StableDiffusionReplica: React.FC = () => {
 
                   {/* Aspect Ratio Pill */}
                   <div className="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 flex-wrap max-w-full">
-                    <span className="text-[11px] font-bold text-slate-600">🔲 {selectedAspect}</span>
+ <span className="text-[11px] font-bold text-slate-600"> {selectedAspect}</span>
                   </div>
 
                   {/* Speed Pill */}
                   <div className="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 flex-wrap max-w-full">
-                    <span className="text-[11px] font-bold text-slate-600">⚡ {generationMode}</span>
+ <span className="text-[11px] font-bold text-slate-600"> {generationMode}</span>
                   </div>
 
                   {/* Resolution Pill */}
@@ -497,7 +497,7 @@ export const StableDiffusionReplica: React.FC = () => {
 
                   {/* Quantity Pill */}
                   <div className="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 flex-wrap max-w-full">
-                    <span className="text-[11px] font-bold text-slate-600">🖼️ {outputQuantity}</span>
+ <span className="text-[11px] font-bold text-slate-600"> ️ {outputQuantity}</span>
                     <ChevronDown className="w-3 h-3 text-slate-500 dark:text-slate-400" />
                   </div>
 
@@ -551,7 +551,7 @@ export const StableDiffusionReplica: React.FC = () => {
               {/* Image Upload Box */}
               <div className="bg-white rounded-2xl p-3 border border-slate-200 space-y-2">
                 <label className="text-xs font-bold text-slate-800">Image</label>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400">ℹ️ PNG, JPG, GIF, WEBP up to 10MB</p>
+ <p className="text-[10px] text-slate-500 dark:text-slate-400"> ️ PNG, JPG, GIF, WEBP up to 10MB</p>
                 <div 
                   onClick={() => explainFeature('Edit Image Upload', 'Mobile Input', 'Unggah gambar referensi untuk proses pengeditan.')}
                   className="border-2 border-dashed border-blue-300 bg-blue-50/30 rounded-xl p-4 text-center cursor-pointer hover:bg-blue-50 transition-colors flex items-center justify-center gap-2"
@@ -929,8 +929,8 @@ export const StableDiffusionReplica: React.FC = () => {
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1">Real-time web retrieval and precise editing controls.</p>
                     <div className="flex items-center gap-3 mt-2 text-[10px] text-slate-500 dark:text-slate-400 font-medium flex-wrap max-w-full">
-                      <span>⏱️ 47 sec</span>
-                      <span>⚛️ 22+ credits</span>
+ <span> ️ 47 sec</span>
+ <span> ️ 22+ credits</span>
                     </div>
                   </div>
 
@@ -954,8 +954,8 @@ export const StableDiffusionReplica: React.FC = () => {
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1">Stronger subject consistency and text rendering.</p>
                     <div className="flex items-center gap-3 mt-2 text-[10px] text-slate-500 dark:text-slate-400 font-medium flex-wrap max-w-full">
-                      <span>⏱️ 60 sec</span>
-                      <span>⚛️ 22+ credits</span>
+ <span> ️ 60 sec</span>
+ <span> ️ 22+ credits</span>
                     </div>
                   </div>
 
@@ -979,8 +979,8 @@ export const StableDiffusionReplica: React.FC = () => {
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1">Support images with cohesive, consistent styles.</p>
                     <div className="flex items-center gap-3 mt-2 text-[10px] text-slate-500 dark:text-slate-400 font-medium flex-wrap max-w-full">
-                      <span>⏱️ 18 sec</span>
-                      <span>⚛️ 14+ credits</span>
+ <span> ️ 18 sec</span>
+ <span> ️ 14+ credits</span>
                     </div>
                   </div>
 
@@ -1004,8 +1004,8 @@ export const StableDiffusionReplica: React.FC = () => {
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1">All-around image quality, fast results, low cost.</p>
                     <div className="flex items-center gap-3 mt-2 text-[10px] text-slate-500 dark:text-slate-400 font-medium flex-wrap max-w-full">
-                      <span>⏱️ 10 sec</span>
-                      <span>⚛️ 1+ credits</span>
+ <span> ️ 10 sec</span>
+ <span> ️ 1+ credits</span>
                     </div>
                   </div>
 

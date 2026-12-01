@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, HelpCircle, RotateCcw } from 'lucide-react';
+import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, HelpCircle, RotateCcw, ShieldAlert } from 'lucide-react';
 import { CourseModule, BankQuestion } from '../types';
 
 interface QuizComponentProps {
@@ -26,7 +26,9 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   onNextModule,
   quizLength = 10,
 }) => {
+ const quizStorageKey = `ai_navigator_quiz_session_v1_m${module.id}`;
   const [quizQuestions, setQuizQuestions] = useState<BankQuestion[]>([]);
+ const [preparedForModuleId, setPreparedForModuleId] = useState<number | null>(null);
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -34,7 +36,20 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
 
   const loadAndPrepareQuestions = async () => {
     setIsLoading(true);
+ setPreparedForModuleId(null);
     try {
+ const saved = localStorage.getItem(quizStorageKey);
+ if (saved) {
+ const session = JSON.parse(saved);
+ if (session.version === 1 && Array.isArray(session.questions) && session.questions.length > 0) {
+ setQuizQuestions(session.questions);
+ setCurrentQuestionIdx(Math.min(session.currentQuestionIdx || 0, session.questions.length - 1));
+ setSelectedAnswers(session.selectedAnswers || {});
+ setIsSubmitted(Boolean(session.isSubmitted));
+ setPreparedForModuleId(module.id);
+ return;
+ }
+ }
       // Lazy load JSON
       const { default: QUESTION_BANK } = await import('../data/questionBank.json');
       
@@ -64,6 +79,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       setCurrentQuestionIdx(0);
       setSelectedAnswers({});
       setIsSubmitted(false);
+ setPreparedForModuleId(module.id);
     } catch (error) {
       console.error("Failed to load question bank:", error);
     } finally {
@@ -74,6 +90,25 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   useEffect(() => {
     loadAndPrepareQuestions();
   }, [module.id, quizLength]);
+
+ useEffect(() => {
+ if (preparedForModuleId !== module.id || quizQuestions.length === 0) return;
+ try {
+ localStorage.setItem(quizStorageKey, JSON.stringify({ version: 1, questions: quizQuestions, currentQuestionIdx, selectedAnswers, isSubmitted }));
+ } catch (error) {
+ console.warn('Could not save quiz progress:', error);
+ }
+ }, [currentQuestionIdx, isSubmitted, module.id, preparedForModuleId, quizQuestions, quizStorageKey, selectedAnswers]);
+
+ useEffect(() => {
+ if (isSubmitted || preparedForModuleId !== module.id) return;
+ const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+ event.preventDefault();
+ event.returnValue = '';
+ };
+ window.addEventListener('beforeunload', warnBeforeLeaving);
+ return () => window.removeEventListener('beforeunload', warnBeforeLeaving);
+ }, [isSubmitted, module.id, preparedForModuleId]);
 
   // Wait until questions are prepared
   if (isLoading) {
@@ -134,6 +169,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
 
   const handleRestart = () => {
     // Reshuffle on restart for a completely new quiz experience
+ localStorage.removeItem(quizStorageKey);
     loadAndPrepareQuestions();
   };
 
@@ -162,6 +198,10 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       {!isSubmitted ? (
         /* Active Question Card */
         <div className="bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm text-slate-900 dark:text-slate-100">
+ <div role="note" className="rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-xs text-amber-950 dark:text-amber-100 space-y-2">
+ <p><strong>Nilai minimum untuk lanjut adalah 6/10.</strong> Jika nilai di bawah itu, ulangi kuis sampai mencapai nilai minimum.</p>
+ <p className="flex items-start gap-2"><ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" /><span>Progres tersimpan otomatis. Jika meninggalkan halaman, browser akan meminta konfirmasi terlebih dahulu.</span></p>
+ </div>
           {/* Question Title */}
           <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
             <span className="text-xs font-black text-amber-600 dark:text-amber-400 flex items-center gap-1.5 uppercase tracking-wider">

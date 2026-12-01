@@ -126,7 +126,7 @@ export const OpenArtReplica: React.FC = () => {
   // Explanation Modal Dictionary for OpenArt tools
   const modalInfoMap: Record<string, ModalContent> = {
     'upgrade': {
-      title: 'OpenArt Pro & Credit Bank (💎 38 Credits)',
+ title: 'OpenArt Pro & Credit Bank ( 38 Credits)',
       category: 'Billing & Quota',
       badge: 'Pro Tier',
       description: 'Pengelola saldo kredit generasi di OpenArt. Setiap instruksi pembuatan gambar, video, karakter, atau audio memerlukan jumlah kredit tertentu (5 - 400 kredit).',
@@ -369,7 +369,7 @@ export const OpenArtReplica: React.FC = () => {
           onClick={() => openInfo('upgrade')}
           className="flex items-center gap-1.5 px-3 py-1.5 bg-[#10b981] hover:bg-[#059669] text-black font-extrabold text-xs rounded-full shadow-md transition-all whitespace-nowrap"
         >
-          <span className="text-xs">💎 38</span>
+ <span className="text-xs"> 38</span>
           <span className="hidden sm:inline bg-black/20 px-1.5 py-0.5 rounded-full text-[10px]">Upgrade</span>
         </button>
 
@@ -889,9 +889,9 @@ export const OpenArtReplica: React.FC = () => {
           {/* Social Icons Footer */}
           <div className="pt-4 border-t border-[#262936] flex items-center justify-around text-slate-500 dark:text-slate-400">
             <button className="p-2 rounded-lg hover:bg-[#202430] hover:text-slate-900 dark:text-white">X</button>
-            <button className="p-2 rounded-lg hover:bg-[#202430] hover:text-slate-900 dark:text-white">🎮</button>
-            <button className="p-2 rounded-lg hover:bg-[#202430] hover:text-slate-900 dark:text-white">▶</button>
-            <button className="p-2 rounded-lg hover:bg-[#202430] hover:text-slate-900 dark:text-white">📸</button>
+ <button className="p-2 rounded-lg hover:bg-[#202430] hover:text-slate-900 dark:text-white"> </button>
+ <button className="p-2 rounded-lg hover:bg-[#202430] hover:text-slate-900 dark:text-white"> </button>
+ <button className="p-2 rounded-lg hover:bg-[#202430] hover:text-slate-900 dark:text-white"> </button>
           </div>
         </div>
       </div>
@@ -1181,7 +1181,7 @@ export const OpenArtReplica: React.FC = () => {
               ) : (
                 <>
                   <span>Generate</span>
-                  <span className="text-xs bg-black/20 px-2 py-0.5 rounded-full">✨ 80</span>
+ <span className="text-xs bg-black/20 px-2 py-0.5 rounded-full"> 80</span>
                 </>
               )}
             </button>
@@ -1398,7 +1398,7 @@ export const OpenArtReplica: React.FC = () => {
               ) : (
                 <>
                   <span>Generate</span>
-                  <span className="text-xs bg-black/20 px-2 py-0.5 rounded-full">✨ 400</span>
+ <span className="text-xs bg-black/20 px-2 py-0.5 rounded-full"> 400</span>
                 </>
               )}
             </button>
@@ -1517,7 +1517,7 @@ export const OpenArtReplica: React.FC = () => {
 
               <div className="relative h-32 rounded-2xl overflow-hidden border border-[#2b2e3f] group cursor-pointer">
                 <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=400&q=80" alt="Dog Glasses" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                <div className="absolute bottom-1.5 left-1.5 bg-pink-600/90 text-slate-900 dark:text-white px-2 py-0.5 rounded-full text-[9px] font-bold">@fluffy in glasses ✨</div>
+ <div className="absolute bottom-1.5 left-1.5 bg-pink-600/90 text-slate-900 dark:text-white px-2 py-0.5 rounded-full text-[9px] font-bold">@fluffy in glasses </div>
               </div>
             </div>
           </div>
@@ -1599,7 +1599,7 @@ export const OpenArtReplica: React.FC = () => {
             <div className="grid grid-cols-2 gap-2">
               <div className="relative h-32 rounded-2xl overflow-hidden border border-[#2b2e3f] group cursor-pointer">
                 <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Futuristic City" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                <div className="absolute bottom-1.5 left-1.5 bg-black/70 backdrop-blur text-slate-900 dark:text-white px-2 py-0.5 rounded-full text-[9px] font-bold">Futuristic city ✨</div>
+ <div className="absolute bottom-1.5 left-1.5 bg-black/70 backdrop-blur text-slate-900 dark:text-white px-2 py-0.5 rounded-full text-[9px] font-bold">Futuristic city </div>
               </div>
 
               <div className="relative h-32 rounded-2xl overflow-hidden border border-[#2b2e3f] group cursor-pointer">
@@ -1743,7 +1743,7 @@ export const OpenArtReplica: React.FC = () => {
             ) : (
               <>
                 <span>Generate</span>
-                <span className="text-xs bg-black/20 px-2 py-0.5 rounded-full">✨ 5</span>
+ <span className="text-xs bg-black/20 px-2 py-0.5 rounded-full"> 5</span>
               </>
             )}
           </button>
@@ -1765,7 +1765,7 @@ export const OpenArtReplica: React.FC = () => {
           onClick={() => handleGenerate(5)}
           className="px-5 py-2.5 bg-gradient-to-r from-pink-600 to-purple-600 text-slate-900 dark:text-white font-extrabold text-xs rounded-full shadow-lg flex items-center gap-1.5 flex-wrap max-w-full"
         >
-          <span>✨ Go Generate</span>
+ <span> Go Generate</span>
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
@@ -1779,7 +1779,7 @@ export const OpenArtReplica: React.FC = () => {
       <div className="max-w-2xl mx-auto space-y-4 pt-4">
         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           What would you like <br />
-          to create today? <span className="inline-block">🪄</span>
+ to create today? <span className="inline-block"> </span>
         </h1>
 
         {/* Quick Tool Pills */}
@@ -1946,7 +1946,7 @@ export const OpenArtReplica: React.FC = () => {
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{activeModal.description}</p>
 
               <div className="space-y-2 bg-[#1a1d29] p-3 rounded-2xl border border-[#2b2e40]">
-                <span className="text-[11px] font-extrabold text-slate-900 dark:text-white block">✨ Fitur Utama:</span>
+ <span className="text-[11px] font-extrabold text-slate-900 dark:text-white block"> Fitur Utama:</span>
                 <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
                   {activeModal.keyFeatures.map((f, i) => (
                     <li key={i}>{f}</li>
@@ -1955,7 +1955,7 @@ export const OpenArtReplica: React.FC = () => {
               </div>
 
               <div className="p-3 bg-purple-950/40 border border-purple-800/40 rounded-2xl text-xs text-purple-200">
-                <span className="font-bold block mb-1">💡 Cara Menggunakan:</span>
+ <span className="font-bold block mb-1"> Cara Menggunakan:</span>
                 <span>{activeModal.howToUse}</span>
               </div>
 

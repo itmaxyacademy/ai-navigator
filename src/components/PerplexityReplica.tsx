@@ -155,7 +155,7 @@ export const PerplexityReplica: React.FC = () => {
     'deep-research': {
       title: 'Deep Research Mode',
       category: 'Riset Akademik & Ilmiah',
-      badge: 'Pro Locked 🔒',
+ badge: 'Pro Locked ',
       iconName: 'Telescope',
       description: 'Mode pencarian tingkat tinggi yang menjelajahi puluhan situs web, jurnal terindeks, dan dokumen teknis secara otonom untuk menyusun laporan komprehensif.',
       keyFeatures: [
@@ -168,7 +168,7 @@ export const PerplexityReplica: React.FC = () => {
     'model-council': {
       title: 'Model Council (Max)',
       category: 'Multi-LLM Consensus',
-      badge: 'Max Plan 🔒',
+ badge: 'Max Plan ',
       iconName: 'Gavel',
       description: 'Fitur konsensus di mana beberapa model LLM terbaik (GPT-5.6, Claude Opus, Gemini 3.1) menjawab pertanyaan yang sama secara independen dan menyintesis jawaban terbaik.',
       keyFeatures: [
@@ -194,7 +194,7 @@ export const PerplexityReplica: React.FC = () => {
     'models-locked': {
       title: 'Top AI Models Selection',
       category: 'Pengalihan Model AI Flagship',
-      badge: 'Pro Models 🔒',
+ badge: 'Pro Models ',
       iconName: 'Lock',
       description: 'Pilihan model AI tercanggih di industri termasuk Sonar 2, GPT-5.6 Terra, GPT-5.6 Sol, Gemini 3.1 Pro, Claude Sonnet 5, Claude Opus 5, GLM 5.2, Kimi K2.6, dan Grok 4.5.',
       keyFeatures: [
@@ -334,7 +334,7 @@ export const PerplexityReplica: React.FC = () => {
                     <Menu className="w-5 h-5" />
                   </button>
                   <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white tracking-tight flex-wrap max-w-full">
-                    <span className="text-cyan-400 text-lg font-mono">✳</span>
+ <span className="text-cyan-400 text-lg font-mono"> </span>
                     <span className="text-sm font-semibold">perplexity</span>
                   </div>
                 </div>
@@ -364,7 +364,7 @@ export const PerplexityReplica: React.FC = () => {
                       {/* Logo Header */}
                       <div className="flex items-center justify-between px-1">
                         <div className="flex items-center gap-2 flex-wrap max-w-full">
-                          <span className="text-cyan-400 text-xl font-bold font-mono">✳</span>
+ <span className="text-cyan-400 text-xl font-bold font-mono"> </span>
                           <span className="font-bold text-slate-900 dark:text-white text-base">perplexity</span>
                         </div>
                         <button
@@ -970,7 +970,7 @@ export const PerplexityReplica: React.FC = () => {
                   {/* Top Bar Logo & Collapse */}
                   <div className="flex items-center justify-between px-1">
                     <div className="flex items-center gap-2 flex-wrap max-w-full">
-                      <span className="text-cyan-400 text-xl font-bold font-mono">✳</span>
+ <span className="text-cyan-400 text-xl font-bold font-mono"> </span>
                     </div>
                     <button
                       onClick={() => setIsSidebarCollapsed(true)}

@@ -217,7 +217,7 @@ export const SunoReplica: React.FC = () => {
       setSimplePrompt(randomChoice);
     }
     if (errorMessage) setErrorMessage(null);
-    showToast('💡 Prompt acak berhasil dimasukkan!');
+ showToast(' Prompt acak berhasil dimasukkan!');
   };
 
   // Auto Generate Lyrics Handler for Custom Mode
@@ -226,7 +226,7 @@ export const SunoReplica: React.FC = () => {
       `[Intro - Upbeat Synth]\n\n[Verse 1]\nDi kelas Maxy Academy kita belajar bersama\nMenguasai prompt engineering dan logika masa depan\nTak ada kata menyerah dalam setiap tantangan!\n\n[Pre-Chorus]\nKetika algoritma berpadu dengan imajinasi\n\n[Chorus]\nFly high, raih prestasi bersama Maxy AI!\nLagu ini bukti karya tanpa batas!\n\n[Outro - Fade Out]`
     );
     if (errorMessage) setErrorMessage(null);
-    showToast('✨ Lirik otomatis berhasil digenerasi oleh AI!');
+ showToast(' Lirik otomatis berhasil digenerasi oleh AI!');
   };
 
   // Trigger Song Generation Handler
@@ -235,25 +235,25 @@ export const SunoReplica: React.FC = () => {
 
     if (mode === 'simple' && (!promptToUse || !promptToUse.trim())) {
       setErrorMessage('Deskripsi lagu tidak boleh kosong! Silakan ketik naskah atau gunakan tombol Acak.');
-      showToast('❌ Deskripsi lagu kosong!');
+ showToast(' Deskripsi lagu kosong!');
       return;
     }
 
     if (mode === 'custom' && (!customLyrics.trim() && !customStyle.trim() && !customTitle.trim())) {
       setErrorMessage('Mohon isi minimal salah satu bidang (Lirik, Gaya, atau Judul Lagu)!');
-      showToast('❌ Form Lanjutan kosong!');
+ showToast(' Form Lanjutan kosong!');
       return;
     }
 
     if (credits < 2) {
       setErrorMessage('Kredit Anda tidak mencukupi! Anda memerlukan minimal 2 kredit per generasi lagu.');
-      showToast('❌ Kredit tidak mencukupi!');
+ showToast(' Kredit tidak mencukupi!');
       return;
     }
 
     setErrorMessage(null);
     setIsGenerating(true);
-    showToast('🚀 Memproses generasi 2 versi lagu AI Suno v4.5...');
+ showToast(' Memproses generasi 2 versi lagu AI Suno v4.5...');
 
     try {
       await new Promise((resolve) => setTimeout(resolve, 800));
@@ -298,11 +298,11 @@ export const SunoReplica: React.FC = () => {
       setIsPlaying(true);
       setSongProgress(5);
       setCurrentStage('dashboard');
-      showToast(`🎉 2 Versi lagu berhasil dibuat secara luring! Sisa kredit: ${newCredits}`);
+ showToast(` 2 Versi lagu berhasil dibuat secara luring! Sisa kredit: ${newCredits}`);
     } catch (err: any) {
       console.error('Song generation error:', err);
       setErrorMessage('Terjadi kesalahan saat memproses lagu.');
-      showToast('❌ Gagal membuat lagu.');
+ showToast(' Gagal membuat lagu.');
     } finally {
       setIsGenerating(false);
     }
@@ -312,11 +312,11 @@ export const SunoReplica: React.FC = () => {
   const handleTogglePlay = (id: string) => {
     if (activeSongId === id) {
       setIsPlaying(!isPlaying);
-      showToast(!isPlaying ? '▶️ Memutar musik Suno...' : '⏸️ Musik dipause.');
+ showToast(!isPlaying ? ' ️ Memutar musik Suno...' : ' ️ Musik dipause.');
     } else {
       setActiveSongId(id);
       setIsPlaying(true);
-      showToast('▶️ Memutar lagu yang dipilih...');
+ showToast(' ️ Memutar lagu yang dipilih...');
     }
   };
 
@@ -1111,7 +1111,7 @@ export const SunoReplica: React.FC = () => {
             </div>
 
             <div className="bg-[#151a2a] p-3.5 rounded-2xl border border-[#232b45] space-y-1 text-xs">
-              <span className="font-bold text-amber-400 block">💡 Cara Penggunaan:</span>
+ <span className="font-bold text-amber-400 block"> Cara Penggunaan:</span>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{infoDictionary[activeModalKey].howToUse}</p>
             </div>
 

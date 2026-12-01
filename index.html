@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -24,13 +24,15 @@
       (function() {
         try {
           var t = localStorage.getItem('ai_navigator_theme_v3');
-          if (t === 'dark') {
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
             document.documentElement.classList.remove('light');
           } else {
             document.documentElement.classList.add('light');
             document.documentElement.classList.remove('dark');
           }
+          var language = localStorage.getItem('ai_navigator_language_v1');
+          if (language === 'en' || language === 'id') document.documentElement.lang = language;
         } catch (e) {
           document.documentElement.classList.add('light');
         }

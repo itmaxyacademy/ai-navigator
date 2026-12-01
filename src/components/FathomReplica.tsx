@@ -333,7 +333,7 @@ export const FathomReplica: React.FC = () => {
       }
 
       setGlobalAskMessages(prev => [...prev, { sender: 'fathom', text: fallbackAnswer }]);
-      showToastMsg('✨ Jawaban Fathom AI berhasil diterima (Offline Simulation)!');
+ showToastMsg(' Jawaban Fathom AI berhasil diterima (Offline Simulation)!');
     } catch (err: any) {
       console.error('Fathom ask error:', err);
     } finally {
@@ -685,7 +685,7 @@ export const FathomReplica: React.FC = () => {
 
                 {/* Account-level Promo Banner */}
                 <div className="bg-amber-950/40 border border-amber-800/60 rounded-xl p-3 text-xs text-amber-200/90 leading-relaxed">
-                  <span className="font-bold text-amber-300">🎁 Account-level Ask Fathom is here!</span> We're gifting you unlimited use until Aug 1. Limits may apply after.{' '}
+ <span className="font-bold text-amber-300"> Account-level Ask Fathom is here!</span> We're gifting you unlimited use until Aug 1. Limits may apply after.{' '}
                   <a href="#learn" onClick={(e) => { e.preventDefault(); showToastMsg('Informasi kuota Ask Fathom'); }} className="underline font-bold text-amber-400">
                     Learn More
                   </a>
@@ -922,7 +922,7 @@ export const FathomReplica: React.FC = () => {
                   {/* Promo Announcement Banner */}
                   <div className="bg-emerald-950/50 border border-emerald-800/70 rounded-xl p-3 text-xs text-emerald-200 leading-relaxed flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-emerald-300">NEW:</span> Ask Fathom, Advanced AI Summaries and AI Action Items are now FREE for your first 5 calls every month 🎁. Try them out below.{' '}
+ <span className="font-bold text-emerald-300">NEW:</span> Ask Fathom, Advanced AI Summaries and AI Action Items are now FREE for your first 5 calls every month . Try them out below.{' '}
                       <a href="#learn" onClick={(e) => { e.preventDefault(); showToastMsg('Info kuota Fathom gratis'); }} className="underline font-bold text-emerald-400">
                         Learn More
                       </a>
@@ -1207,7 +1207,7 @@ export const FathomReplica: React.FC = () => {
                         </span>
 
                         <span className="bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 font-bold">
-                          👤 {item.assignee}
+ {item.assignee}
                         </span>
                       </div>
                     </div>

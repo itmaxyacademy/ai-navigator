@@ -14,6 +14,7 @@ import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 interface ModuleOverviewProps {
   module: CourseModule;
   onAdvanceToReplica: () => void;
+ canAdvance?: boolean;
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
 }
@@ -102,6 +103,7 @@ const RCTF_EXAMPLES = [
 export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   module,
   onAdvanceToReplica,
+ canAdvance = true,
   completedCheckpoints,
   onCompleteCheckpoint,
 }) => {
@@ -274,12 +276,18 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       <div className="pt-4 flex justify-end">
         <button
           onClick={onAdvanceToReplica}
-          className="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-95"
+ disabled={!canAdvance}
+ className="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-400 disabled:hover:bg-slate-400 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
         >
           <span>Lanjut ke Tampilan Interaktif Simulasi</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
+ {!canAdvance && (
+ <p className="text-xs text-amber-700 dark:text-amber-300 text-right">
+ Jawab checkpoint pengenalan dengan benar untuk membuka simulasi.
+ </p>
+ )}
     </div>
   );
 };

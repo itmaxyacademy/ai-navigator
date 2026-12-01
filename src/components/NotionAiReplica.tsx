@@ -72,13 +72,13 @@ export const NotionAiReplica: React.FC = () => {
     setTimeout(() => {
       const topic = builderPrompt.trim();
       setBuilderResult(
-        `✅ Notion AI berhasil membuat struktur untuk: "${topic}"
+ ` Notion AI berhasil membuat struktur untuk: "${topic}"
 
-📄 **Halaman Baru Dibuat:**
+ **Halaman Baru Dibuat:**
 • Judul: ${topic}
 • Dibuat: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
 
-🗃️ **Properti Database yang Disarankan:**
+ ️ **Properti Database yang Disarankan:**
 | Nama Kolom       | Tipe Data      | Keterangan                        |
 |------------------|----------------|-----------------------------------|
 | Nama / Judul     | Title          | Identifikasi utama setiap entri   |
@@ -88,7 +88,7 @@ export const NotionAiReplica: React.FC = () => {
 | Pemilik          | Person         | Siapa yang bertanggung jawab       |
 | Catatan          | Rich Text      | Detail tambahan dan konteks       |
 
-💡 **Struktur Halaman Disarankan:**
+ **Struktur Halaman Disarankan:**
 ## ${topic}
 
 ### Ringkasan
@@ -102,7 +102,7 @@ export const NotionAiReplica: React.FC = () => {
 ### Referensi & Sumber
 Tambahkan tautan atau file referensi yang relevan di sini.
 
-🎉 Halaman siap digunakan! Klik 'Terima' untuk menyimpan ke workspace Notion Anda.`
+ Halaman siap digunakan! Klik 'Terima' untuk menyimpan ke workspace Notion Anda.`
       );
       setBuilderLoading(false);
     }, 2000);
@@ -204,10 +204,10 @@ Tambahkan tautan atau file referensi yang relevan di sini.
 
     setTimeout(() => {
       const responses: Record<string, string> = {
-        Search: `🔍 **Hasil Pencarian Notion AI untuk "${userMsg}":**\n\nDitemukan 3 halaman yang relevan:\n• 📄 "${userMsg} — Ringkasan" (diperbarui 2 hari lalu)\n• 🗃️ "Database ${userMsg}" (12 entri)\n• 📝 "Catatan Rapat: ${userMsg}" (minggu lalu)\n\nKlik halaman mana yang ingin Anda buka?`,
-        Generate: `✨ **Notion AI menghasilkan konten untuk "${userMsg}":**\n\n## ${userMsg}\n\nBerikut adalah draf awal yang dihasilkan AI berdasarkan topik Anda:\n\n• **Poin Utama #1:** Konteks dan latar belakang yang relevan dengan topik ini sangat penting untuk dipahami terlebih dahulu.\n• **Poin Utama #2:** Implementasi yang tepat memerlukan pendekatan sistematis dan kolaborasi tim.\n• **Poin Utama #3:** Evaluasi berkala memastikan hasil yang optimal dan perbaikan berkelanjutan.\n\n💡 *Apakah Anda ingin memperluas bagian tertentu?*`,
-        Analyze: `📊 **Analisis Notion AI untuk "${userMsg}":**\n\n**Ringkasan Temuan:**\n• Panjang teks: estimasi 250-500 kata\n• Sentimen umum: Netral-Positif\n• Topik utama: ${userMsg.split(' ').slice(0, 3).join(', ')}\n\n**Rekomendasi:**\n1. Tambahkan lebih banyak data kuantitatif untuk memperkuat argumen\n2. Struktur dokumen sudah baik, pertimbangkan menambahkan ringkasan eksekutif\n3. Gunakan heading yang lebih deskriptif untuk navigasi yang lebih mudah`,
-        Chat: `💬 **Notion AI menjawab "${userMsg}":**\n\nBerdasarkan konteks workspace Anda, berikut jawaban saya:\n\n${userMsg.includes('?') ? 'Pertanyaan yang bagus! ' : ''}Topik "${userMsg}" berkaitan erat dengan dokumen-dokumen di workspace Anda. Saya dapat membantu Anda mengorganisir informasi ini ke dalam struktur Notion yang lebih efisien, membuat template, atau mencari koneksi antar halaman yang relevan.\n\nAda hal spesifik lain yang ingin Anda tanyakan?`,
+ Search: ` **Hasil Pencarian Notion AI untuk "${userMsg}":**\n\nDitemukan 3 halaman yang relevan:\n• "${userMsg} — Ringkasan" (diperbarui 2 hari lalu)\n• ️ "Database ${userMsg}" (12 entri)\n• "Catatan Rapat: ${userMsg}" (minggu lalu)\n\nKlik halaman mana yang ingin Anda buka?`,
+ Generate: ` **Notion AI menghasilkan konten untuk "${userMsg}":**\n\n## ${userMsg}\n\nBerikut adalah draf awal yang dihasilkan AI berdasarkan topik Anda:\n\n• **Poin Utama #1:** Konteks dan latar belakang yang relevan dengan topik ini sangat penting untuk dipahami terlebih dahulu.\n• **Poin Utama #2:** Implementasi yang tepat memerlukan pendekatan sistematis dan kolaborasi tim.\n• **Poin Utama #3:** Evaluasi berkala memastikan hasil yang optimal dan perbaikan berkelanjutan.\n\n *Apakah Anda ingin memperluas bagian tertentu?*`,
+ Analyze: ` **Analisis Notion AI untuk "${userMsg}":**\n\n**Ringkasan Temuan:**\n• Panjang teks: estimasi 250-500 kata\n• Sentimen umum: Netral-Positif\n• Topik utama: ${userMsg.split(' ').slice(0, 3).join(', ')}\n\n**Rekomendasi:**\n1. Tambahkan lebih banyak data kuantitatif untuk memperkuat argumen\n2. Struktur dokumen sudah baik, pertimbangkan menambahkan ringkasan eksekutif\n3. Gunakan heading yang lebih deskriptif untuk navigasi yang lebih mudah`,
+ Chat: ` **Notion AI menjawab "${userMsg}":**\n\nBerdasarkan konteks workspace Anda, berikut jawaban saya:\n\n${userMsg.includes('?') ? 'Pertanyaan yang bagus! ' : ''}Topik "${userMsg}" berkaitan erat dengan dokumen-dokumen di workspace Anda. Saya dapat membantu Anda mengorganisir informasi ini ke dalam struktur Notion yang lebih efisien, membuat template, atau mencari koneksi antar halaman yang relevan.\n\nAda hal spesifik lain yang ingin Anda tanyakan?`,
       };
       const reply = responses[activeFeatureDemo] || `Notion AI: Saya memahami permintaan Anda tentang "${userMsg}". Fitur ${activeFeatureDemo} sedang memproses dan akan memberikan hasil terbaik untuk workspace Anda.`;
       setFeatureMessages(prev => [...prev, { sender: 'ai', text: reply }]);
@@ -362,7 +362,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
       {/* ---------------- TOP NAVIGATION BAR & TAB SWITCHER ---------------- */}
       <header className="px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0">
         <div className="flex items-center gap-2.5">
-          <span className="text-xl">🦏</span>
+ <span className="text-xl"> </span>
           <span className="text-base font-extrabold text-slate-900 tracking-tight">Notion AI Simulator</span>
           <span className="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-extrabold uppercase">Maxy Academy</span>
         </div>
@@ -375,7 +375,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
               activeTab === 'landing' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            🌟 Landing Page
+ Landing Page
           </button>
           <button
             onClick={() => setActiveTab('builder')}
@@ -383,7 +383,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
               activeTab === 'builder' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            🏗️ Builder
+ ️ Builder
           </button>
           <button
             onClick={() => setActiveTab('editor')}
@@ -391,7 +391,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
               activeTab === 'editor' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            ✏️ AI Editor
+ ️ AI Editor
           </button>
         </div>
       </header>
@@ -407,7 +407,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
               {/* Page top bar */}
               <div className="bg-slate-50 border-b border-slate-200 px-5 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
-                  <span className="text-base">📄</span>
+ <span className="text-base"> </span>
                   <span>Hasil Notion AI — Database Dibuat</span>
                 </div>
                 <button
@@ -419,7 +419,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
               </div>
               {/* Page content */}
               <div className="p-6 sm:p-10 space-y-4">
-                <div className="text-4xl">📋</div>
+ <div className="text-4xl"> </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-serif">New Database Workspace</h1>
                 <div className="flex items-center gap-4 text-xs text-slate-500 border-b border-slate-100 pb-4">
                   <span className="flex items-center gap-1"><Table className="w-3.5 h-3.5" /> Table</span>
@@ -445,7 +445,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
               {/* Center logo + headline */}
               <div className="text-center space-y-3">
                 <div className="w-14 h-14 mx-auto rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-3xl shadow-inner">
-                  👃
+
                 </div>
                 <h2 className="text-2xl font-black text-slate-900 tracking-tight leading-tight">
                   What do you want to build today?
@@ -672,7 +672,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
               {/* Right: illustration card */}
               <div className="shrink-0">
                 <div className="w-48 h-48 sm:w-52 sm:h-52 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center gap-3 shadow-inner">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border border-slate-200 flex items-center justify-center text-3xl sm:text-4xl shadow-xs">👃</div>
+ <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border border-slate-200 flex items-center justify-center text-3xl sm:text-4xl shadow-xs"> </div>
                   <div className="text-center">
                     <p className="text-sm font-extrabold text-slate-800">Notion AI Engine</p>
                     <p className="text-xs text-slate-400 font-medium">Built in Workspace</p>
@@ -761,7 +761,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
           <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-center">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold">
-              🦏
+
             </div>
             <div className="space-y-2">
               <h3 className="text-base font-extrabold text-slate-900">Simulasi Pembelajaran</h3>

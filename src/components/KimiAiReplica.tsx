@@ -109,7 +109,7 @@ export const KimiAiReplica: React.FC = () => {
 
       const kimiMsg: ChatMessage = {
         sender: 'kimi',
-        text: `[Kimi AI 2M Token Context Engine]\n\nMenjawab: "${textToSend}"\n\n📌 **Ringkasan Analisis Dokumen:**\n- Memuat & mengekstrak konteks hingga 2 juta token secara gratis.\n- Status: Berhasil diproses (100% Offline Simulation).`
+ text: `[Kimi AI 2M Token Context Engine]\n\nMenjawab: "${textToSend}"\n\n **Ringkasan Analisis Dokumen:**\n- Memuat & mengekstrak konteks hingga 2 juta token secara gratis.\n- Status: Berhasil diproses (100% Offline Simulation).`
       };
       setActiveMessages(prev => [...prev, kimiMsg]);
 
@@ -203,7 +203,7 @@ export const KimiAiReplica: React.FC = () => {
   // =========================================================
   const [codeTab, setCodeTab] = useState<'terminal' | 'ide'>('terminal');
   const [cliOutput, setCliOutput] = useState<string[]>([
-    `moonshot@KimiCode 🚀 welcome`,
+ `moonshot@KimiCode welcome`,
     `==================================================`,
     `Kimi Code CLI (Model K2.7 Code) Ready`,
     `Ketik perintah di bawah atau klik tombol perintah contoh.`
@@ -224,7 +224,7 @@ export const KimiAiReplica: React.FC = () => {
 
     setErrorMessage(null);
     setIsTypingCli(true);
-    setCliOutput(prev => [...prev, `moonshot@KimiCode 🚀 ${cmd}`]);
+ setCliOutput(prev => [...prev, `moonshot@KimiCode ${cmd}`]);
     if (!cmdToRun) setCliInput('');
 
     try {
@@ -247,7 +247,7 @@ export const KimiAiReplica: React.FC = () => {
 
     try {
       await new Promise((resolve) => setTimeout(resolve, 800));
-      setIdeExplanation('📌 **Analisis Kimi Code IDE (Offline):**\n- Kode divalidasi oleh engine luring.\n- Tidak ada error sintaks ditemukan.\n- Kompilasi aman.');
+ setIdeExplanation(' **Analisis Kimi Code IDE (Offline):**\n- Kode divalidasi oleh engine luring.\n- Tidak ada error sintaks ditemukan.\n- Kompilasi aman.');
       showToast('Kimi Code IDE: Analisis Kode Selesai!');
     } catch (err: any) {
       console.error("Error Kimi IDE:", err);
@@ -441,7 +441,7 @@ export const KimiAiReplica: React.FC = () => {
                       onClick={() => handleSelectThread(thread)}
                       className={`p-2 rounded-lg cursor-pointer truncate text-[11px] transition-colors ${activeThreadId === thread.id ? 'bg-indigo-950/80 text-indigo-300 font-bold border border-indigo-800/60' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:bg-slate-800/50 hover:text-slate-700 dark:text-slate-200'}`}
                     >
-                      💬 {thread.title}
+ {thread.title}
                     </div>
                   ))}
                 </div>
@@ -542,7 +542,7 @@ export const KimiAiReplica: React.FC = () => {
                   <div key={idx} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                     <div className={`max-w-xl rounded-2xl p-4 text-xs leading-relaxed space-y-1.5 shadow-md ${msg.sender === 'user' ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-[#1b1b22] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none'}`}>
                       <div className="font-bold text-[10px] text-indigo-300">
-                        {msg.sender === 'user' ? 'Maxy Student' : '🤖 Kimi K2.5'}
+ {msg.sender === 'user' ? 'Maxy Student' : ' Kimi K2.5'}
                       </div>
                       <div className="whitespace-pre-wrap font-sans">{msg.text}</div>
                     </div>
@@ -747,13 +747,13 @@ export const KimiAiReplica: React.FC = () => {
                 onClick={() => setWorkTab('Work')}
                 className={`px-4 py-1.5 rounded-lg font-extrabold transition-all ${workTab === 'Work' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 dark:text-slate-400'}`}
               >
-                🖥️ Work (Agentic Execution)
+ ️ Work (Agentic Execution)
               </button>
               <button
                 onClick={() => setWorkTab('Chat')}
                 className={`px-4 py-1.5 rounded-lg font-bold transition-all ${workTab === 'Chat' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:text-white'}`}
               >
-                💬 Chat (Conversational)
+ Chat (Conversational)
               </button>
             </div>
             <span className="text-xs font-mono text-indigo-400 font-bold bg-indigo-950 px-3 py-1 rounded-full border border-indigo-800">
@@ -794,7 +794,7 @@ export const KimiAiReplica: React.FC = () => {
                   <div className="text-[10px] font-bold text-slate-500 uppercase px-1">Project</div>
                   {['Buat program kecil', 'Organisir dokumen Maxy', 'Galeri foto & video'].map((projName, pidx) => (
                     <div key={pidx} className="p-2 rounded-lg hover:bg-slate-100 dark:bg-slate-800/50 cursor-pointer text-slate-600 dark:text-slate-300 truncate font-medium">
-                      📁 {projName}
+ {projName}
                     </div>
                   ))}
                 </div>
@@ -828,7 +828,7 @@ export const KimiAiReplica: React.FC = () => {
               {/* Mascot + Title */}
               <div className="text-center space-y-3">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-indigo-950 border border-indigo-700 text-3xl shadow-xl">
-                  🤖
+
                 </div>
                 <div className="space-y-1">
                   <div className="inline-block bg-indigo-950 text-indigo-400 border border-indigo-800 text-[10px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
@@ -900,7 +900,7 @@ export const KimiAiReplica: React.FC = () => {
                 </div>
 
                 <div className="text-[11px] text-slate-500 font-mono">
-                  📁 Project: {selectedProject}
+ Project: {selectedProject}
                 </div>
               </div>
 
@@ -1004,7 +1004,7 @@ export const KimiAiReplica: React.FC = () => {
                   ))}
 
                   {isTypingCli && (
-                    <div className="text-indigo-400 animate-pulse">⚡ Kimi Code sedang mengeksekusi komando...</div>
+ <div className="text-indigo-400 animate-pulse"> Kimi Code sedang mengeksekusi komando...</div>
                   )}
 
                   {/* CLI Custom Input */}
@@ -1064,7 +1064,7 @@ export const KimiAiReplica: React.FC = () => {
 
                 {ideExplanation && (
                   <div className="p-4 bg-[#14141c] border border-indigo-800 rounded-2xl text-xs text-slate-700 dark:text-slate-200 font-sans space-y-1">
-                    <strong className="text-indigo-400 block font-bold">💡 Analisis Kimi Code IDE:</strong>
+ <strong className="text-indigo-400 block font-bold"> Analisis Kimi Code IDE:</strong>
                     <div className="whitespace-pre-wrap">{ideExplanation}</div>
                   </div>
                 )}
@@ -1102,7 +1102,7 @@ export const KimiAiReplica: React.FC = () => {
 
               {/* Mascot Illustration */}
               <div className="mt-6 sm:mt-0 text-6xl select-none z-10 shrink-0">
-                🦞
+
               </div>
             </div>
 
@@ -1172,7 +1172,7 @@ export const KimiAiReplica: React.FC = () => {
             <div className="bg-[#181822] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-2">
-                  <span className="text-xl">🦞</span>
+ <span className="text-xl"> </span>
                   <h4 className="font-bold text-sm text-slate-900 dark:text-white">Mengobrol dengan OpenClaw Agent</h4>
                 </div>
                 <span className="text-[10px] font-mono text-rose-400 bg-rose-950 border border-rose-800 px-2.5 py-0.5 rounded-full">
@@ -1185,7 +1185,7 @@ export const KimiAiReplica: React.FC = () => {
                   <div key={cidx} className={`flex ${cMsg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                     <div className={`max-w-md rounded-2xl p-3 text-xs leading-relaxed ${cMsg.sender === 'user' ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-[#22222d] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-tl-none'}`}>
                       <div className="font-bold text-[10px] text-indigo-300 mb-1">
-                        {cMsg.sender === 'user' ? 'Maxy Student' : '🦞 OpenClaw'}
+ {cMsg.sender === 'user' ? 'Maxy Student' : ' OpenClaw'}
                       </div>
                       <div>{cMsg.text}</div>
                     </div>

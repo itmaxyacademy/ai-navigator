@@ -188,7 +188,7 @@ export const DeepSeekReplica: React.FC = () => {
         'Analisis isi dokumen secara instan',
         'Integrasi langsung dengan mode DeepThink R1'
       ],
-      howToUse: 'Klik ikon klip kertas (📎) di pojok kanan bawah kotak pesan untuk memilih file dari perangkat Anda.'
+ howToUse: 'Klik ikon klip kertas ( ) di pojok kanan bawah kotak pesan untuk memilih file dari perangkat Anda.'
     },
     'profile-maxy': {
       title: 'Profil Pengguna - Maxy Academy',

@@ -152,7 +152,7 @@ export default function GeneratedApp() {
 
   return (
     <div className="p-6 bg-slate-900 text-white rounded-2xl space-y-4 font-sans">
-      <h2 className="text-xl font-bold text-emerald-400">✨ ${promptToSubmit}</h2>
+ <h2 className="text-xl font-bold text-emerald-400"> ${promptToSubmit}</h2>
       <p className="text-xs text-slate-300">Aplikasi siap pakai (Full-Stack Prototype Generated Offline)</p>
       <button 
         onClick={() => setCount(c => c + 1)}
@@ -224,7 +224,7 @@ export default function GeneratedApp() {
           onClick={() => setViewState('landing')}
           className="flex items-center gap-2 cursor-pointer group flex-wrap max-w-full"
         >
-          <span className="text-xl">❤️</span>
+ <span className="text-xl"> ️</span>
           <span className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight group-hover:text-purple-300 transition-colors">
             Lovable
           </span>
@@ -679,10 +679,10 @@ export default function GeneratedApp() {
                   <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
                     <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">Desain Template:</span>
                     {[
-                      { id: 'saas', label: '⚡ SaaS' },
-                      { id: 'course', label: '🎓 Edu LMS' },
-                      { id: 'portfolio', label: '🎨 Portfolio' },
-                      { id: 'ecommerce', label: '🛒 Store' },
+ { id: 'saas', label: ' SaaS' },
+ { id: 'course', label: ' Edu LMS' },
+ { id: 'portfolio', label: ' Portfolio' },
+ { id: 'ecommerce', label: ' Store' },
                     ].map((t) => (
                       <button
                         key={t.id}
@@ -719,7 +719,7 @@ export default function GeneratedApp() {
                           <header className="px-5 py-3 border-b border-slate-800 bg-[#0d0f17]/90 backdrop-blur flex items-center justify-between sticky top-0 z-20">
                             <div className="flex items-center gap-2">
                               <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center font-bold text-white text-xs">
-                                🎓
+
                               </div>
                               <span className="font-extrabold text-xs text-white">Maxy AI Academy</span>
                             </div>
@@ -777,7 +777,7 @@ export default function GeneratedApp() {
                               </div>
                               {selectedQuizOption === 1 && (
                                 <div className="p-2 rounded-xl bg-emerald-950/80 border border-emerald-700 text-emerald-300 text-xs font-bold text-center animate-fadeIn">
-                                  🎉 Jawaban Tepat! Anda berhak klaim Sertifikat Tier 2.
+ Jawaban Tepat! Anda berhak klaim Sertifikat Tier 2.
                                 </div>
                               )}
                             </div>
@@ -788,10 +788,10 @@ export default function GeneratedApp() {
                         <div className="flex-1 flex flex-col justify-between space-y-4">
                           <header className="px-5 py-3 border-b border-slate-800 bg-[#0d0f17]/90 backdrop-blur flex items-center justify-between sticky top-0 z-20">
                             <span className="font-extrabold text-xs text-indigo-400 flex items-center gap-1.5">
-                              ⚡ alexchen.dev
+ alexchen.dev
                             </span>
                             <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
-                              🟢 Open for Hire
+ Open for Hire
                             </span>
                           </header>
 
@@ -826,11 +826,11 @@ export default function GeneratedApp() {
                                 }}
                                 className="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg cursor-pointer"
                               >
-                                Send Message 🚀
+ Send Message
                               </button>
                               {contactSuccessToast && (
                                 <div className="p-2 rounded-xl bg-indigo-950 border border-indigo-700 text-indigo-200 text-xs font-bold text-center animate-fadeIn">
-                                  ✉️ Pesan Anda berhasil dikirim ke Alex Chen!
+ ️ Pesan Anda berhasil dikirim ke Alex Chen!
                                 </div>
                               )}
                             </div>
@@ -841,13 +841,13 @@ export default function GeneratedApp() {
                         <div className="flex-1 flex flex-col justify-between space-y-4">
                           <header className="px-5 py-3 border-b border-slate-800 bg-[#0d0f17]/90 backdrop-blur flex items-center justify-between sticky top-0 z-20">
                             <span className="font-extrabold text-xs text-amber-400 flex items-center gap-1.5">
-                              🛒 CyberStore AI
+ CyberStore AI
                             </span>
                             <button
                               onClick={() => setCartCount(c => c + 1)}
                               className="px-3 py-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold cursor-pointer"
                             >
-                              🛒 Keranjang ({cartCount})
+ Keranjang ({cartCount})
                             </button>
                           </header>
 
@@ -860,7 +860,7 @@ export default function GeneratedApp() {
                             {/* Product Cards Grid */}
                             <div className="grid grid-cols-2 gap-2.5">
                               <div className="p-3 rounded-xl bg-[#121420] border border-slate-800 space-y-2">
-                                <div className="w-full h-16 rounded-lg bg-slate-800 flex items-center justify-center text-2xl">🎧</div>
+ <div className="w-full h-16 rounded-lg bg-slate-800 flex items-center justify-center text-2xl"> </div>
                                 <div className="text-[11px] font-bold text-white">AI Neural Headphones</div>
                                 <div className="text-[10px] text-amber-400 font-bold">Rp 1.499.000</div>
                                 <button
@@ -872,7 +872,7 @@ export default function GeneratedApp() {
                               </div>
 
                               <div className="p-3 rounded-xl bg-[#121420] border border-slate-800 space-y-2">
-                                <div className="w-full h-16 rounded-lg bg-slate-800 flex items-center justify-center text-2xl">🤖</div>
+ <div className="w-full h-16 rounded-lg bg-slate-800 flex items-center justify-center text-2xl"> </div>
                                 <div className="text-[11px] font-bold text-white">Smart AI Desk Robot</div>
                                 <div className="text-[10px] text-amber-400 font-bold">Rp 2.299.000</div>
                                 <button
@@ -891,7 +891,7 @@ export default function GeneratedApp() {
                           <header className="px-5 py-3 border-b border-slate-800/80 bg-[#0d0f17]/90 backdrop-blur flex items-center justify-between sticky top-0 z-20">
                             <div className="flex items-center gap-2.5">
                               <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-600/30 font-extrabold text-white text-xs">
-                                ⚡
+
                               </div>
                               <span className="font-extrabold text-xs tracking-tight text-white flex items-center gap-1.5">
                                 Lovable Studio <span className="px-2 py-0.5 text-[9px] rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold">Live Pro</span>
@@ -974,7 +974,7 @@ export default function GeneratedApp() {
 
                       {/* Footer */}
                       <footer className="px-5 py-2.5 border-t border-slate-800/80 bg-[#0d0f17] flex items-center justify-between text-[10px] text-slate-400 shrink-0">
-                        <span>© 2026 Lovable AI Navigator • Maxy Academy</span>
+ <span> 2026 Lovable AI Navigator • Maxy Academy</span>
                         <span className="text-purple-400 font-mono">Status: Ready</span>
                       </footer>
 
@@ -992,7 +992,7 @@ export default function GeneratedApp() {
         <div className="absolute inset-0 bg-slate-100 dark:bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
           <div className="bg-[#141224] border border-purple-800/80 rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl text-center">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-[#6149f6] flex items-center justify-center text-2xl shadow-lg">
-              ❤️
+ ️
             </div>
 
             <div className="space-y-2">

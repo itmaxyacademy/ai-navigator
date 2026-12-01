@@ -60,6 +60,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
     setIsSubmitted(false);
     setIsCorrect(false);
   };
+ const explanation = question.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '');
 
   if (isAlreadyCompleted) {
     return (
@@ -182,8 +183,13 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
             )}
           </div>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed pt-1 font-normal">
-            💡 {question.explanation}
+ {explanation}
           </p>
+ {!isCorrect && (
+ <button onClick={handleReset} className="mt-2 text-xs font-bold underline underline-offset-2 cursor-pointer">
+ Coba jawab lagi
+ </button>
+ )}
         </div>
       )}
     </div>

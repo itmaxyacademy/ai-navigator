@@ -122,13 +122,13 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
     if (!promptToUse || !promptToUse.trim()) {
       setErrorMessage('Prompt tidak boleh kosong! Silakan ketik instruksi atau pilih dari Recent Prompts.');
-      showToast('❌ Prompt kosong!');
+ showToast(' Prompt kosong!');
       return;
     }
 
     setErrorMessage(null);
     setIsGenerating(true);
-    showToast(`🚀 Memproses request dengan model ${selectedModel}...`);
+ showToast(` Memproses request dengan model ${selectedModel}...`);
 
     try {
       // Simulasi delay API backend
@@ -185,14 +185,14 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
       if (openWorkspace) {
         setActiveTab('build_workspace');
-        showToast('🎉 Aplikasi berhasil dibangun & dibuka di Build Workspace!');
+ showToast(' Aplikasi berhasil dibangun & dibuka di Build Workspace!');
       } else {
-        showToast('✨ Respons Gemini AI Studio berhasil dihasilkan!');
+ showToast(' Respons Gemini AI Studio berhasil dihasilkan!');
       }
     } catch (err: any) {
       console.error('Playground run error:', err);
       setErrorMessage(err.message || 'Terjadi kesalahan saat memproses request.');
-      showToast('❌ Gagal memproses prompt.');
+ showToast(' Gagal memproses prompt.');
     } finally {
       setIsGenerating(false);
     }
@@ -244,7 +244,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
           text: `Gagal memproses iterasi: ${err.message}`,
         },
       ]);
-      showToast('❌ Gagal memperbarui aplikasi.');
+ showToast(' Gagal memperbarui aplikasi.');
     } finally {
       setIsGenerating(false);
     }
@@ -1045,10 +1045,10 @@ export const GoogleAIStudioReplica: React.FC = () => {
                   />
                   <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-normal">
                     {temperature <= 0.3
-                      ? '🔒 Rendah (0.0 - 0.3): Deterministik, konsisten, presisi koding.'
+ ? ' Rendah (0.0 - 0.3): Deterministik, konsisten, presisi koding.'
                       : temperature <= 1.2
-                      ? '⚖️ Seimbang (0.4 - 1.2): Kreativitas alami dengan logika terjaga.'
-                      : '🎨 Tinggi (1.3 - 2.0): Sangat ekspresif & eksploratif.'}
+ ? ' ️ Seimbang (0.4 - 1.2): Kreativitas alami dengan logika terjaga.'
+ : ' Tinggi (1.3 - 2.0): Sangat ekspresif & eksploratif.'}
                   </p>
                 </div>
 
@@ -1498,7 +1498,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
                         {/* App Footer */}
                         <div className="p-2.5 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-500 text-center">
-                          Build with ❤️ at Maxy Academy
+ Build with ️ at Maxy Academy
                         </div>
                       </div>
                     ) : (

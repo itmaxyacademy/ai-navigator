@@ -2,22 +2,17 @@ import React, { useState, useEffect, useRef, useMemo, Suspense } from 'react';
 import { 
   Sparkles, MessageSquare, Feather, Sparkle, Search, Bot, Share2, BrainCircuit, BookOpen,
   CheckCircle2, Lock, ArrowRight, Play, Trophy, Clock, Star, Award, Compass,
-  Gift, Crown, Map as MapIcon, LayoutGrid, X, Zap, ChevronRight, Check, Video, Music, Terminal, Gem, Flame, Layers, BarChart2,
-  Download, ShieldCheck, ExternalLink, HelpCircle, RefreshCw, CheckCircle, UserCheck, FileText, Target, Info, AlertCircle
+ Gift, Crown, Map as MapIcon, LayoutGrid, X, Zap, ChevronRight, Check, Video, Music, Terminal, Gem,
+  Download, ShieldCheck, ExternalLink, HelpCircle, RefreshCw, CheckCircle, UserCheck, FileText, Info, AlertCircle
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { CourseModule, UserProgress } from '../types';
 import { useTierAccess } from '../hooks/useTierAccess';
 import { calculateRemainingTimeMinutes, getUserLevelInfo } from '../lib/gamification';
-import { LearningTipsWidget } from './LearningTipsWidget';
+import { Language, translate } from '../i18n/translations';
 
-// Lazy-load heavy widgets — only downloaded when the user opens their respective tab
-const DailyChallengeWidget = React.lazy(() => import('./DailyChallengeWidget').then(m => ({ default: m.DailyChallengeWidget })));
-const ConceptFlashcardsWidget = React.lazy(() => import('./ConceptFlashcardsWidget').then(m => ({ default: m.ConceptFlashcardsWidget })));
-const SkillRadarChartWidget = React.lazy(() => import('./SkillRadarChartWidget').then(m => ({ default: m.SkillRadarChartWidget })));
-const ProgressAnalyticsWidget = React.lazy(() => import('./ProgressAnalyticsWidget').then(m => ({ default: m.ProgressAnalyticsWidget })));
-const DailyXpTrendChart = React.lazy(() => import('./DailyXpTrendChart').then(m => ({ default: m.DailyXpTrendChart })));
+// Keep optional practice tools out of the initial bundle until their section renders.
 const KnowledgeHeatmap = React.lazy(() => import('./KnowledgeHeatmap').then(m => ({ default: m.KnowledgeHeatmap })));
 
 // Lightweight skeleton for Suspense fallback
@@ -26,6 +21,7 @@ const WidgetSkeleton = () => (
 );
 
 interface LearningPathRoadmapProps {
+  language: Language;
   modules: CourseModule[];
   progress: UserProgress;
   onSelectModule: (moduleId: number) => void;
@@ -137,39 +133,39 @@ export const TREASURE_CHESTS: TreasureChestData[] = [
   {
     id: 1,
     afterModuleId: 4,
-    title: "Bonus Toolkit 1: Midjourney v6",
-    bonusToolName: "Midjourney v6 Prompting",
+ title: "Bonus Toolkit 1: Midjourney Prompting",
+ bonusToolName: "Midjourney Prompting",
     xpReward: 100,
     badgeReward: "Midjourney Explorer",
     icon: "Gift",
-    description: "Bonus spesial! Menguasai parameter `--ar 16:9`, `--v 6.0`, `--stylize` untuk menghasilkan karya seni visual hyper-realistic.",
+ description: "Bonus spesial! Atur komposisi dan kadar gaya artistik gambar Midjourney dengan parameter seperti `--ar` dan `--stylize`.",
     miniTutorial: {
-      overview: "Midjourney adalah generator gambar AI paling estetis. Rahasianya ada pada struktur parameter aspek rasio dan gaya rendering.",
+ overview: "Midjourney membuat gambar dari prompt teks. Parameter membantu mengatur bentuk kanvas dan seberapa kuat gaya artistik diterapkan; hasil tetap perlu ditinjau dan disesuaikan.",
       keyTips: [
-        "Tambahkan `--ar 16:9` untuk format lanskap cinematic.",
-        "Gunakan `--v 6.0` untuk mendapatkan detail tekstur kulit & pencahayaan fotorealistis.",
-        "Gunakan `--stylize 250` untuk meningkatkan keindahan artistik AI."
+ "Tambahkan `--ar 16:9` untuk komposisi lanskap; rasio aspek mengatur proporsi gambar, bukan menjamin hasil sinematik.",
+ "Pilih versi model di pengaturan atau gunakan parameter versi yang tersedia. Versi baru dan lama dapat menafsirkan prompt secara berbeda.",
+ "Coba nilai `--stylize` yang berbeda: nilai lebih tinggi memberi pengaruh gaya bawaan lebih kuat, tetapi belum tentu lebih sesuai dengan kebutuhan."
       ],
-      samplePrompt: "/imagine prompt: Futuristic cyberpunk neon cityscape, volumetric lighting, photorealistic octane render --ar 16:9 --v 6.0"
+ samplePrompt: "Futuristic city at night, reflective streets after rain, teal and amber lights, wide establishing shot --ar 16:9 --stylize 100"
     }
   },
   {
     id: 2,
     afterModuleId: 8,
-    title: "Bonus Toolkit 2: Runway Gen-2",
-    bonusToolName: "Runway Gen-2 Video Studio",
+ title: "Bonus Toolkit 2: Runway Gen-4.5",
+ bonusToolName: "Runway Gen-4.5 Video",
     xpReward: 150,
     badgeReward: "Video Motion Master",
     icon: "Gift",
-    description: "Bonus spesial! Mengubah gambar statis menjadi video animasi cinematic dengan Motion Brush & Camera Control.",
+ description: "Bonus spesial! Buat klip video dari prompt teks atau animasikan gambar dengan prompt gerakan.",
     miniTutorial: {
-      overview: "Runway Gen-2 memungkinkan penciptaan video gerak dari teks atau gambar input.",
+ overview: "Runway Gen-4.5 mendukung pembuatan video dari teks dan gambar. Prompt gambar-ke-video sebaiknya berfokus pada gerakan yang diinginkan.",
       keyTips: [
-        "Gunakan Motion Brush untuk mengisolasi objek tertentu yang bergerak (misal: asap, air, mata).",
-        "Atur Camera Motion Zoom-In halus untuk efek drama sinematik.",
-        "Kombinasikan dengan gambar output Midjourney/Leonardo untuk hasil terbaik."
+ "Untuk teks-ke-video, jelaskan subjek, lingkungan, dan gerakan yang terjadi.",
+ "Untuk gambar-ke-video, jelaskan perubahan atau gerakan; gambar yang diunggah sudah memberi konteks visual awal.",
+ "Tentukan gerakan kamera secara sederhana dan spesifik, lalu buat beberapa iterasi untuk membandingkan hasil."
       ],
-      samplePrompt: "Slow pan video of a glowing futuristic robot drinking coffee in a rainy cafe, cinematic 4k"
+ samplePrompt: "A small robot lifts a coffee cup and takes a sip. Rain slides down the cafe window; slow camera push-in, steady framing."
     }
   },
   {
@@ -180,34 +176,34 @@ export const TREASURE_CHESTS: TreasureChestData[] = [
     xpReward: 200,
     badgeReward: "Canva Magic Designer",
     icon: "Gift",
-    description: "Bonus spesial! Membuat presentasi, poster, dan materi pemasaran dalam sekali klik dengan Canva Magic Design.",
+ description: "Bonus spesial! Gunakan Canva AI untuk membuat draf desain dan presentasi, lalu sesuaikan hasilnya di editor.",
     miniTutorial: {
-      overview: "Canva Magic Studio mengintegrasikan AI generative langsung ke dalam kanvas desain vektor dan slide.",
+ overview: "Canva AI dapat membuat draf presentasi dari deskripsi atau kerangka. Magic Design juga membantu menata konten menjadi desain yang bisa diedit.",
       keyTips: [
-        "Ketik ide presentasi Anda di 'Magic Design for Presentations' untuk menghasilkan 10 slide utuh.",
-        "Gunakan 'Magic Eraser' untuk menghapus objek yang tidak diinginkan dari foto.",
-        "Manfaatkan 'Magic Switch' untuk mengubah bentuk slide menjadi postingan Instagram."
+ "Jelaskan topik, audiens, tujuan, dan poin utama. Tinjau kerangka yang dihasilkan sebelum membuat draf presentasi.",
+ "Sesuaikan teks, gambar, dan tata letak di editor; hasil AI adalah draf yang perlu diperiksa, bukan materi final otomatis.",
+ "Gunakan Magic Switch bila tersedia untuk mengubah desain ke format atau jenis konten lain, lalu cek ulang tata letak dan teksnya."
       ],
-      samplePrompt: "Buat presentasi 5 slide tentang Strategi Pemasaran Digital dengan tema warna Navy & Emas"
+ samplePrompt: "Buat draf presentasi untuk pemilik UMKM tentang strategi pemasaran digital. Audiens pemula; susun alur dari tujuan, pemilihan kanal, kalender konten, metrik, hingga langkah berikutnya. Gunakan palet navy dan emas."
     }
   },
   {
     id: 4,
     afterModuleId: 15,
-    title: "Bonus Toolkit 4: OpenAI Sora",
-    bonusToolName: "OpenAI Sora Video Generator",
+ title: "Bonus Toolkit 4: AI Video Storytelling",
+ bonusToolName: "AI Video Prompting & Storyboarding",
     xpReward: 200,
-    badgeReward: "Sora Visionary",
+ badgeReward: "Video Storyteller",
     icon: "Gift",
-    description: "Bonus spesial! Pelajari dasar prompting video berdurasi hingga 60 detik dari OpenAI Sora dengan simulasi realistis.",
+ description: "Bonus spesial! Susun prompt dan storyboard untuk video AI tanpa bergantung pada satu layanan tertentu.",
     miniTutorial: {
-      overview: "OpenAI Sora memahami fisika dunia nyata dan menciptakan adegan kompleks dengan banyak karakter.",
+ overview: "Model video AI dapat menghasilkan klip dari deskripsi, tetapi durasi, fitur, dan ketersediaannya berbeda antarproduk. Rencanakan adegan sebagai shot singkat yang mudah ditinjau.",
       keyTips: [
-        "Gambarkan kondisi pencahayaan dan gerakan kamera secara mendetail.",
-        "Tentukan gaya visual (3D animation, 35mm film, anime, atau dokumenter).",
-        "Sebutkan sudut pandang kamera (drone shot, close-up shot, tracking shot)."
+ "Tulis satu aksi utama yang jelas untuk setiap shot; terlalu banyak aksi sekaligus dapat membuat hasil sulit dikendalikan.",
+ "Sebutkan subjek, latar, pencahayaan, dan gaya visual yang diinginkan.",
+ "Tentukan framing atau gerakan kamera bila relevan, lalu sesuaikan prompt dengan batas durasi dan fitur layanan yang dipakai."
       ],
-      samplePrompt: "A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage, 35mm film shot"
+ samplePrompt: "Shot 1: Wide view of a rainy Tokyo side street at dusk, warm neon reflections on the pavement. A woman with a red umbrella walks from left to right. Slow tracking camera, restrained documentary style."
     }
   },
   {
@@ -218,13 +214,13 @@ export const TREASURE_CHESTS: TreasureChestData[] = [
     xpReward: 250,
     badgeReward: "Voice Maestro",
     icon: "Gift",
-    description: "Bonus spesial! Mengkloning suara manusia dan melakukan dubbing otomatis dalam 29+ bahasa dengan ekspresi alami.",
+ description: "Bonus spesial! Buat narasi dengan text-to-speech, voice cloning, atau terjemahkan audio dengan fitur dubbing. Ikuti kebijakan izin dan verifikasi dari layanan yang digunakan.",
     miniTutorial: {
-      overview: "ElevenLabs menghasilkan audio narasi yang tidak terdengar kaku dengan intonasi emosional nyata.",
+ overview: "ElevenLabs menyediakan text-to-speech, voice cloning, dan dubbing. Kualitas serta dukungan bahasa bergantung pada model, suara, paket, dan materi sumber yang dipakai.",
       keyTips: [
-        "Upload sampel rekaman suara jernih tanpa noise berdurasi 1-2 menit untuk instant voice cloning.",
-        "Gunakan tag penjelas emosi seperti [whispering] atau [excited] untuk mengontrol intonasi.",
-        "Aktifkan AI Dubbing untuk menerjemahkan video YouTube Anda ke bahasa Inggris/Jepang."
+ "Untuk voice cloning, gunakan rekaman bersih dari suara yang Anda miliki dan ikuti kebijakan layanan untuk izin serta jenis kloning. ElevenLabs mensyaratkan verifikasi suara sendiri untuk Professional Voice Clone.",
+ "Pada model yang mendukung audio tags, coba arahan seperti [whispers] atau [excited]. Dengarkan hasilnya karena respons tiap suara dapat berbeda.",
+ "Gunakan Dubbing untuk menerjemahkan audio atau video ke bahasa yang didukung. Periksa hasil terjemahan, pelafalan nama, dan sinkronisasi sebelum dipublikasikan."
       ],
       samplePrompt: "Halo teman-teman! Selamat datang di modul pembelajaran AI Navigator. Hari ini kita akan membahas masa depan LLM."
     }
@@ -237,34 +233,34 @@ export const TREASURE_CHESTS: TreasureChestData[] = [
     xpReward: 300,
     badgeReward: "Autonomous Agent Builder",
     icon: "Gift",
-    description: "Bonus spesial! Membuat AI Agent otonom yang bisa menjelajah web, mengeksekusi kode, dan menyelesaikan tugas kompleks tanpa henti.",
+ description: "Bonus spesial! Rancang alur agent yang menggunakan alat secara terbatas, mencatat sumber, dan meminta tinjauan manusia pada langkah penting.",
     miniTutorial: {
-      overview: "Agent Otonom dapat memecah tujuan utama menjadi sub-tugas berulang hingga target tercapai.",
+ overview: "Agent dapat menjalankan beberapa langkah menggunakan model dan alat yang diberikan. Hasilnya perlu dibatasi, diverifikasi, dan diawasi; agent tidak selalu menyelesaikan tugas dengan benar.",
       keyTips: [
-        "Berikan tujuan yang jelas, terukur, dan batasan eksekusi yang tegas.",
-        "Atur memori jangka panjang (Vector DB) agar agent tidak lupa konteks sebelumnya.",
-        "Gunakan API key yang aman dan beri pengawasan pada eksekusi perintah terminal."
+ "Tetapkan tujuan, sumber yang boleh digunakan, batas waktu atau jumlah langkah, dan format hasil.",
+ "Minta agent menyertakan tautan sumber dan tandai hal yang belum terverifikasi; periksa fakta sebelum digunakan.",
+ "Jangan berikan akses rahasia atau izin eksekusi luas. Wajibkan persetujuan manusia sebelum mengirim pesan, mengubah data, atau menjalankan perintah berisiko."
       ],
-      samplePrompt: "Riset 5 kompetitor utama di industri SaaS LMS, kumpulkan fitur utamanya ke dalam tabel CSV, dan kirimkan ringkasannya."
+ samplePrompt: "Cari 5 produk LMS SaaS untuk UKM. Gunakan situs resmi produk sebagai sumber utama; catat nama produk, 3 fitur yang dinyatakan, URL sumber, dan tanggal akses. Sajikan sebagai tabel. Jangan menghubungi siapa pun atau membuat akun. Tandai data yang tidak dapat diverifikasi."
     }
   },
   {
     id: 7,
     afterModuleId: 26,
     title: "Bonus Toolkit 7: Full-Stack AI",
-    bonusToolName: "v0.dev & Bolt.new Full-Stack Generators",
+ bonusToolName: "v0 & Bolt App Builders",
     xpReward: 350,
     badgeReward: "AI Fullstack Pioneer",
     icon: "Gift",
-    description: "Bonus spesial! Membangun aplikasi web React + Tailwind lengkap hanya dari satu kalimat prompt.",
+ description: "Bonus spesial! Gunakan v0 dan Bolt untuk membuat draf antarmuka atau aplikasi web dari prompt, lalu tinjau dan iterasikan hasilnya.",
     miniTutorial: {
-      overview: "v0.dev oleh Vercel & Bolt.new membuat komponen UI dan aplikasi web fungsional dalam hitungan detik.",
+ overview: "v0 dan Bolt dapat membantu menghasilkan UI atau aplikasi web dari instruksi. Fitur dan stack yang tersedia berbeda; kode, keamanan, integrasi, dan perilaku aplikasi tetap perlu ditinjau sebelum dipakai.",
       keyTips: [
-        "Deskripsikan skema layout, palet warna, dan interaksi komponen secara rinci.",
-        "Minta komponen Shadcn UI yang bersih dan responsif.",
-        "Minta ekspor kode React TypeScript yang siap di-deploy."
+ "Jelaskan pengguna, tujuan halaman, bagian yang diperlukan, gaya visual, dan perilaku pada layar kecil.",
+ "Minta satu alur utama terlebih dahulu. Sertakan kondisi kosong, loading, error, dan validasi input bila relevan.",
+ "Tinjau pratinjau dan kode, jalankan pemeriksaan yang sesuai, lalu konfigurasikan integrasi dan deployment sebelum aplikasi dibagikan."
       ],
-      samplePrompt: "Build a modern crypto portfolio dashboard with dark theme, balance chart, recent transactions, and buy/sell modal using Tailwind CSS."
+ samplePrompt: "Build a responsive crypto portfolio dashboard prototype with a dark theme, sample balance chart, and recent transactions. Use clearly labeled mock data; do not connect wallets, execute trades, or collect secrets. Include loading, empty, and error states."
     }
   }
 ];
@@ -343,7 +339,7 @@ const getModuleIcon = (iconName: string) => {
 };
 
 // Indicator badge pointing to current active uncompleted node
-const NavigatorPointer = () => {
+const NavigatorPointer: React.FC<{ label: string }> = ({ label }) => {
   return (
     <motion.div
       initial={{ y: -4, opacity: 0 }}
@@ -355,7 +351,7 @@ const NavigatorPointer = () => {
       className="absolute -top-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none whitespace-nowrap"
     >
       <div className="bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-md flex items-center gap-1 border border-slate-700 dark:border-amber-400">
-        <span>Lanjutkan Di Sini</span>
+        <span>{label}</span>
       </div>
       <div className="w-2 h-2 bg-slate-900 dark:bg-amber-500 rotate-45 -mt-1 border-r border-b border-slate-700 dark:border-amber-400" />
     </motion.div>
@@ -363,6 +359,7 @@ const NavigatorPointer = () => {
 };
 
 export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.memo(({
+  language,
   modules,
   progress,
   onSelectModule,
@@ -377,11 +374,11 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   onOpenCapstoneModal,
   onOpenCertificateModal,
 }) => {
+  const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
   const userTier = progress.userTier || 'free';
   const hasTier2 = Boolean(progress.hasTier2 || progress.paidTiers?.includes('tier2') || userTier === 'tier2');
   const { canAccessModule } = useTierAccess(userTier, progress.maxAllowedModuleId, progress.isExpired);
   const [viewMode, setViewMode] = useState<'map' | 'heatmap' | 'grid'>('map');
-  const [sidebarTab, setSidebarTab] = useState<'challenge' | 'flashcards' | 'skills' | 'analytics' | 'tips'>('challenge');
   const [selectedNodeModule, setSelectedNodeModule] = useState<CourseModule | null>(null);
   
   // Chest and Milestone States
@@ -548,7 +545,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 </span>
               ) : hasTier2 ? (
                 <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
-                  Tier 2: Full Mentoring &amp; CAAI™ (29 Modul)
+ Tier 2: Full Mentoring &amp; CAAI (29 Modul)
                 </span>
               ) : (
                 <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 border border-indigo-500/20">
@@ -571,11 +568,11 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   className="h-8 w-8 sm:h-9 sm:w-9 object-contain shrink-0"
                 />
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  AI Navigator: Platform Pembelajaran Applied AI
+                  {t('roadmap.title')}
                 </h1>
               </div>
               <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl font-normal">
-                Pelajari kurikulum terstruktur 29 modul interaktif mulai dari teknik prompt engineering, implementasi ragam tools generative AI, hingga persiapan ujian sertifikasi resmi Certified Applied AI™ (CAAI™) Level 1.
+                {t('roadmap.description')}
               </p>
             </div>
 
@@ -589,8 +586,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   <BookOpen className="w-4 h-4 stroke-[2.2] shrink-0" />
                   <span className="truncate">
                     {completedCount === 0
-                      ? `Mulai Belajar: Modul ${currentActiveModule.id} — ${currentActiveModule.title}`
-                      : `Lanjutkan: Modul ${currentActiveModule.id} — ${currentActiveModule.title}`}
+                      ? `${t('roadmap.start')}: Modul ${currentActiveModule.id} — ${currentActiveModule.title}`
+                      : `${t('roadmap.continue')}: Modul ${currentActiveModule.id} — ${currentActiveModule.title}`}
                   </span>
                   <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                 </button>
@@ -603,7 +600,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer"
                 >
                   <Award className="w-4 h-4" />
-                  <span>Klaim Sertifikat Kelulusan Resmi ({totalModules} Modul Selesai)</span>
+                  <span>{t('roadmap.claimCertificate')} ({totalModules} Modul Selesai)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}
@@ -614,7 +611,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-500/60 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Buka Semua Modul (Upgrade Paket)</span>
+                  <span>{t('roadmap.upgrade')}</span>
                 </button>
               )}
             </div>
@@ -623,11 +620,11 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
             <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
               <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                <span>Progres: <strong className="text-slate-900 dark:text-slate-100">{completedCount} / {totalModules} Modul</strong> ({progressPercent}%)</span>
+                <span>{t('roadmap.progress')}: <strong className="text-slate-900 dark:text-slate-100">{completedCount} / {totalModules} Modul</strong> ({progressPercent}%)</span>
               </div>
               <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
                 <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span>Estimasi: <strong className="text-slate-900 dark:text-slate-100">{timeCalc.formattedText}</strong></span>
+                <span>{t('roadmap.estimate')}: <strong className="text-slate-900 dark:text-slate-100">{timeCalc.formattedText}</strong></span>
               </div>
               <button
                 onClick={onOpenStreakModal}
@@ -651,7 +648,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           {/* Progress Card */}
           <div className="lg:col-span-4 bg-slate-50 dark:bg-slate-900/90 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 text-left space-y-3">
             <div className="flex justify-between items-center text-xs">
-              <span className="font-bold text-slate-800 dark:text-slate-200">Progres Kelulusan</span>
+              <span className="font-bold text-slate-800 dark:text-slate-200">{t('roadmap.graduationProgress')}</span>
               <span className="font-extrabold text-amber-600 dark:text-amber-400 text-sm">{progressPercent}%</span>
             </div>
             <div className="w-full bg-slate-200 dark:bg-slate-950 rounded-full h-3 overflow-hidden p-0.5 border border-slate-200 dark:border-slate-800">
@@ -666,7 +663,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 : userTier === 'free'
                 ? `Akun Free Trial memiliki akses Modul 1–3. Upgrade untuk membuka seluruh ${totalModules} modul kurikulum dan sertifikat resmi.`
                 : hasTier2
-                ? `Selesaikan ${totalModules - completedCount} modul tersisa & submit capstone project untuk sertifikasi CAAI™ Level 1.`
+ ? `Selesaikan ${totalModules - completedCount} modul tersisa & submit capstone project untuk sertifikasi CAAI Level 1.`
                 : `Selesaikan ${totalModules - completedCount} modul tersisa untuk menerbitkan sertifikat penyelesaian program.`}
             </p>
           </div>
@@ -741,9 +738,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       </AnimatePresence>
 
       {/* Main Container Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+ <div className="grid grid-cols-1 gap-8 items-start">
         {/* Main Column */}
-        <div className="lg:col-span-7 xl:col-span-8 space-y-6">
+ <div className="space-y-6">
           {/* MODULE COMPLETION VERIFICATION CHECKPOINT CARD */}
           {(() => {
             const requiredModulesCount = hasTier2 ? 29 : 22;
@@ -809,7 +806,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                           </div>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-                            {/* Card 1: Sertifikat Resmi CAAI™ */}
+ {/* Card 1: Sertifikat Resmi CAAI */}
                             {(() => {
                               const rawCapStatus = (progress.capstoneStatus || (progress.capstoneSubmission ? 'submitted' : 'not_started')).toLowerCase();
                               const isCapApproved = rawCapStatus === 'approved';
@@ -827,7 +824,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                         </div>
                                         <div>
                                           <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
-                                            Sertifikat Resmi CAAI™
+ Sertifikat Resmi CAAI
                                           </h4>
                                           <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium block mt-0.5">
                                             Certified AI Associate • Capstone Project Track
@@ -875,7 +872,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                         </div>
                                       ) : (
                                         <p className="text-slate-500 dark:text-slate-400 text-[10.5px] leading-relaxed">
-                                          Kumpulkan laporan proyek akhir (Capstone) untuk dievaluasi oleh dewan penguji sebelum menerbitkan Sertifikat Resmi CAAI™.
+ Kumpulkan laporan proyek akhir (Capstone) untuk dievaluasi oleh dewan penguji sebelum menerbitkan Sertifikat Resmi CAAI .
                                         </p>
                                       )}
                                     </div>
@@ -905,7 +902,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                       <Award className="w-3.5 h-3.5 stroke-[1.75]" />
                                       <span>
                                         {isCapApproved
-                                          ? 'Cetak Sertifikat Resmi CAAI™'
+ ? 'Cetak Sertifikat Resmi CAAI '
                                           : isCapRevision
                                           ? 'Perbaiki & Kumpulkan Ulang'
                                           : isCapInReview
@@ -1125,7 +1122,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                         <div className="relative flex flex-col items-center">
                           {/* Pointer badge hovering on current uncompleted node */}
                           {isCurrent && (
-                            <NavigatorPointer />
+                            <NavigatorPointer label={t('roadmap.continueHere')} />
                           )}
 
                           {/* NODE BUTTON */}
@@ -1437,175 +1434,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           )}
         </div>
 
-        {/* Sidebar Column */}
-        <div className="lg:col-span-5 xl:col-span-4 space-y-6 lg:sticky lg:top-24">
-          {/* Sidebar Tab Controls Header */}
-          <div className="grid grid-cols-5 gap-1 p-1 bg-slate-100 dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs">
-            <button
-              onClick={() => setSidebarTab('challenge')}
-              className={`flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap min-w-0 ${
-                sidebarTab === 'challenge'
-                  ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
-              }`}
-            >
-              <Target className={`w-3.5 h-3.5 shrink-0 ${sidebarTab === 'challenge' ? 'text-slate-950' : 'text-amber-500'}`} />
-              <span className="truncate">Harian</span>
-            </button>
-
-            <button
-              onClick={() => setSidebarTab('flashcards')}
-              className={`flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap min-w-0 ${
-                sidebarTab === 'flashcards'
-                  ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
-              }`}
-            >
-              <Layers className={`w-3.5 h-3.5 shrink-0 ${sidebarTab === 'flashcards' ? 'text-slate-950' : 'text-amber-500'}`} />
-              <span className="truncate">Kartu</span>
-            </button>
-
-            <button
-              onClick={() => setSidebarTab('skills')}
-              className={`flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap min-w-0 ${
-                sidebarTab === 'skills'
-                  ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
-              }`}
-            >
-              <Compass className={`w-3.5 h-3.5 shrink-0 ${sidebarTab === 'skills' ? 'text-slate-950' : 'text-amber-500'}`} />
-              <span className="truncate">Radar</span>
-            </button>
-
-            <button
-              onClick={() => setSidebarTab('analytics')}
-              className={`flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap min-w-0 ${
-                sidebarTab === 'analytics'
-                  ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
-              }`}
-            >
-              <BarChart2 className={`w-3.5 h-3.5 shrink-0 ${sidebarTab === 'analytics' ? 'text-slate-950' : 'text-amber-500'}`} />
-              <span className="truncate">Analisis</span>
-            </button>
-
-            <button
-              onClick={() => setSidebarTab('tips')}
-              className={`flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap min-w-0 ${
-                sidebarTab === 'tips'
-                  ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
-              }`}
-            >
-              <BookOpen className={`w-3.5 h-3.5 shrink-0 ${sidebarTab === 'tips' ? 'text-slate-950' : 'text-amber-500'}`} />
-              <span className="truncate">Tips</span>
-            </button>
           </div>
-
-          {/* Active Sidebar Content */}
-          <AnimatePresence mode="wait">
-            {sidebarTab === 'challenge' && (
-              <motion.div
-                key="challenge-tab"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Suspense fallback={<WidgetSkeleton />}>
-                  <DailyChallengeWidget onAwardXp={onAwardXp} />
-                </Suspense>
-              </motion.div>
-            )}
-            {sidebarTab === 'flashcards' && (
-              <motion.div
-                key="flashcards-tab"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Suspense fallback={<WidgetSkeleton />}>
-                  <ConceptFlashcardsWidget onAwardXp={onAwardXp} />
-                </Suspense>
-              </motion.div>
-            )}
-
-            {sidebarTab === 'skills' && (
-              <motion.div
-                key="skills-tab"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Suspense fallback={<WidgetSkeleton />}>
-                  <SkillRadarChartWidget
-                    modules={modules}
-                    progress={progress}
-                    onSelectModule={onSelectModule}
-                  />
-                </Suspense>
-              </motion.div>
-            )}
-
-            {sidebarTab === 'analytics' && (
-              <motion.div
-                key="analytics-tab"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-                className="space-y-4"
-              >
-                <Suspense fallback={<WidgetSkeleton />}>
-                  <DailyXpTrendChart dailyXpHistory={progress.dailyXpHistory} totalXp={progress.xp} />
-                </Suspense>
-                <Suspense fallback={<WidgetSkeleton />}>
-                  <ProgressAnalyticsWidget progress={progress} />
-                </Suspense>
-              </motion.div>
-            )}
-
-            {sidebarTab === 'tips' && (
-              <motion.div
-                key="tips-tab"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <LearningTipsWidget onAwardXp={onAwardXp} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Quick Streak & Goal Summary Card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-xl space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                <Flame className="w-4 h-4 text-amber-500 stroke-[1.75]" />
-                Streak Belajar Harian
-              </span>
-              <span className="text-xs font-bold text-amber-600 dark:text-amber-400">{progress.streakDays} Hari Beruntun</span>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-              Pertahankan konsistensi harian Anda dengan membaca minimal 1 Tip AI &amp; menyelesaikan modul secara teratur.
-            </p>
-            {onOpenStreakModal && (
-              <button
-                onClick={onOpenStreakModal}
-                className="w-full py-2 bg-slate-100 dark:bg-slate-950 hover:bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white transition-all cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                <span>Lihat Target &amp; Riwayat Streak</span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
       {/* NODE CLICK PREVIEW MODAL                                                  */}
       {/* ========================================================================= */}
       <AnimatePresence>

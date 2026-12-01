@@ -163,7 +163,7 @@ export const TrebloReplica: React.FC = () => {
   ) => {
     setIsGenerating(true);
     setErrorMessage(null);
-    showToastMsg('✨ Mengirim prompt ke Treblo Gemini AI Engine...');
+ showToastMsg(' Mengirim prompt ke Treblo Gemini AI Engine...');
 
     try {
       // Simulasi delay API backend
@@ -207,7 +207,7 @@ export const TrebloReplica: React.FC = () => {
         setActivePlayerSongId(generatedBatch[0].id);
         setIsPlaying(true);
         setPlayerProgress(0);
-        showToastMsg(`🎵 Lagu "${generatedBatch[0].title}" berhasil di-generate oleh Gemini AI!`);
+ showToastMsg(` Lagu "${generatedBatch[0].title}" berhasil di-generate oleh Gemini AI!`);
       } else {
         throw new Error('Format data lagu tidak sesuai.');
       }
@@ -244,7 +244,7 @@ export const TrebloReplica: React.FC = () => {
       setActivePlayerSongId(newId);
       setIsPlaying(true);
       setPlayerProgress(0);
-      showToastMsg(`🎵 Lagu "${fallbackTitle}" berhasil di-generate!`);
+ showToastMsg(` Lagu "${fallbackTitle}" berhasil di-generate!`);
     } finally {
       setIsGenerating(false);
     }
@@ -254,14 +254,14 @@ export const TrebloReplica: React.FC = () => {
   const handleMakeMySong = () => {
     if (!landingPrompt.trim()) {
       setErrorMessage('Deskripsi ide lagu di Landing Page tidak boleh kosong!');
-      showToastMsg('❌ Silakan masukkan deskripsi ide lagu terlebih dahulu!');
+ showToastMsg(' Silakan masukkan deskripsi ide lagu terlebih dahulu!');
       return;
     }
     setErrorMessage(null);
     const promptText = landingPrompt.trim();
     setWorkspacePrompt(promptText);
     setStage('workspace');
-    showToastMsg('🚀 Pindah ke Dashboard & langsung membuat lagu...');
+ showToastMsg(' Pindah ke Dashboard & langsung membuat lagu...');
     executeGenerateSong(promptText, activeTab, isInstrumental, customStyle, customLyricsInput, customTitleInput);
   };
 
@@ -269,13 +269,13 @@ export const TrebloReplica: React.FC = () => {
   const handleGenerateSong = () => {
     if (activeTab === 'simple' && !workspacePrompt.trim()) {
       setErrorMessage('Silakan masukkan deskripsi ide lagu terlebih dahulu!');
-      showToastMsg('❌ Deskripsi ide lagu tidak boleh kosong!');
+ showToastMsg(' Deskripsi ide lagu tidak boleh kosong!');
       return;
     }
 
     if (activeTab === 'advanced' && !customTitleInput.trim() && !customStyle.trim() && !customLyricsInput.trim() && !workspacePrompt.trim()) {
       setErrorMessage('Silakan isi setidaknya satu kolom (Judul, Genre/Style, Lirik, atau Prompt)!');
-      showToastMsg('❌ Kolom input di mode Advanced masih kosong!');
+ showToastMsg(' Kolom input di mode Advanced masih kosong!');
       return;
     }
 
@@ -288,7 +288,7 @@ export const TrebloReplica: React.FC = () => {
     setSongs(prev => prev.map(s => s.id === songId ? { ...s, isLiked: !s.isLiked } : s));
     const song = songs.find(s => s.id === songId);
     if (song) {
-      showToastMsg(song.isLiked ? `Dihapus dari Liked Songs` : `❤️ Ditambahkan ke Liked Songs`);
+ showToastMsg(song.isLiked ? `Dihapus dari Liked Songs` : ` ️ Ditambahkan ke Liked Songs`);
     }
   };
 
@@ -297,7 +297,7 @@ export const TrebloReplica: React.FC = () => {
       navigator.clipboard?.writeText(selectedSong.lyrics);
       setCopiedLyrics(true);
       setTimeout(() => setCopiedLyrics(false), 2000);
-      showToastMsg('📋 Lirik berhasil disalin ke clipboard!');
+ showToastMsg(' Lirik berhasil disalin ke clipboard!');
     }
   };
 
@@ -310,7 +310,7 @@ export const TrebloReplica: React.FC = () => {
   const saveRenameSong = (songId: string) => {
     if (editingTitleValue.trim()) {
       setSongs(prev => prev.map(s => s.id === songId ? { ...s, title: editingTitleValue.trim() } : s));
-      showToastMsg('✏️ Judul lagu berhasil diperbarui!');
+ showToastMsg(' ️ Judul lagu berhasil diperbarui!');
     }
     setEditingSongId(null);
   };
@@ -421,7 +421,7 @@ export const TrebloReplica: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 italic">
-              💡 Deskripsikan ide lagu dalam bahasa natural — Treblo akan otomatis menghasilkan lirik & aransemen musik sekaligus!
+ Deskripsikan ide lagu dalam bahasa natural — Treblo akan otomatis menghasilkan lirik & aransemen musik sekaligus!
             </p>
 
             {/* Featured Song Showcase Grid */}

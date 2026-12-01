@@ -141,12 +141,6 @@ export const DailyXpTrendChart: React.FC<DailyXpTrendChartProps> = React.memo(({
         <ResponsiveContainer width="100%" height="100%">
           {chartType === 'area' ? (
             <AreaChart data={daysData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <defs>
-                <linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.5} />
-                  <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
-                </linearGradient>
-              </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.4} />
               <XAxis dataKey="label" stroke="#94a3b8" fontSize={11} tickLine={false} />
               <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} />
@@ -169,10 +163,10 @@ export const DailyXpTrendChart: React.FC<DailyXpTrendChartProps> = React.memo(({
               <Area
                 type="monotone"
                 dataKey="xp"
-                stroke="#818cf8"
+ stroke="#a94f00"
                 strokeWidth={3}
-                fillOpacity={1}
-                fill="url(#xpGradient)"
+ fillOpacity={0.12}
+ fill="#a94f00"
               />
             </AreaChart>
           ) : (

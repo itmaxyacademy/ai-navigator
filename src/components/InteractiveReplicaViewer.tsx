@@ -52,6 +52,7 @@ const ReplicaLoadingFallback = () => (
 interface InteractiveReplicaViewerProps {
   module: CourseModule;
   onAdvanceToQuiz: () => void;
+ canAdvance?: boolean;
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
 }
@@ -59,11 +60,14 @@ interface InteractiveReplicaViewerProps {
 export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> = ({
   module,
   onAdvanceToQuiz,
+ canAdvance = true,
   completedCheckpoints,
   onCompleteCheckpoint,
 }) => {
   const replica = module.content.interactiveReplica;
   const replicaQuestion = getSectionCheckpointQuestion(module, 'replica');
+ const practiceCheckpointId = `m${module.id}-replica-practice`;
+ const isPracticeVerified = completedCheckpoints?.includes(practiceCheckpointId) ?? false;
 
   // Helper to build 4-line RCTF prompt string
   const buildRCTFPromptString = (r: RCTFState) => {
@@ -85,12 +89,9 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Practice Verification State
-  const [isPracticeVerified, setIsPracticeVerified] = useState<boolean>(false);
-
   const triggerPracticeVerified = () => {
-    if (!isPracticeVerified) {
-      setIsPracticeVerified(true);
+ if (!isPracticeVerified && onCompleteCheckpoint) {
+ onCompleteCheckpoint(practiceCheckpointId, 50);
       try {
         confetti({ particleCount: 35, spread: 60, origin: { y: 0.8 } });
       } catch (e) {}
@@ -99,7 +100,6 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
   // Sync prompt on module change or initial load
   useEffect(() => {
-    setIsPracticeVerified(false);
     if (module.id === 1) {
       setUserPrompt(buildRCTFPromptString(rctf));
     } else {
@@ -237,7 +237,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   };
 
   return (
-    <div className="space-y-6 text-slate-900" onClick={triggerPracticeVerified}>
+ <div className="space-y-6 text-slate-900">
       {/* Top Banner Guide (Dark Navy matching Roadmap Group Banner) */}
       <div className="bg-[#0d1322] border border-slate-800 rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xl text-white">
         <div className="space-y-1.5 max-w-2xl">
@@ -257,7 +257,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
         <button
           onClick={onAdvanceToQuiz}
-          className="shrink-0 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-2xl shadow-md flex items-center gap-2 transition-all cursor-pointer active:scale-95"
+ disabled={!canAdvance}
+ className="shrink-0 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-600 disabled:hover:bg-slate-600 text-white font-black text-xs rounded-2xl shadow-md flex items-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
         >
           <span>Lanjut ke Panduan Prompting</span>
           <ChevronRight className="w-4 h-4" />
@@ -294,7 +295,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
       {/* Main Interactive Workspace Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Simulated Interface Replica (8 cols) */}
-        <div className="lg:col-span-8 space-y-4">
+ <div className="lg:col-span-8 space-y-4" onClick={triggerPracticeVerified}>
           <React.Suspense fallback={<ReplicaLoadingFallback />}>
           {module.id === 2 ? (
             <ChatGPTReplica />
@@ -695,11 +696,17 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             {/* Advance Button */}
             <button
               onClick={onAdvanceToQuiz}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
+ disabled={!canAdvance}
+ className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-600 disabled:hover:bg-slate-600 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
             >
               <span>Saya Paham, Siap Uji Kuis Modul</span>
               <ChevronRight className="w-4 h-4" />
             </button>
+ {!canAdvance && (
+ <p className="text-xs text-amber-700 dark:text-amber-300 text-center">
+ Coba simulasi dan jawab checkpoint dengan benar untuk melanjutkan.
+ </p>
+ )}
           </div>
         </div>
       </div>

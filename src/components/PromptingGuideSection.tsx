@@ -10,6 +10,7 @@ import {
 interface PromptingGuideSectionProps {
   module: CourseModule;
   onAdvanceToQuiz: () => void;
+ canAdvance?: boolean;
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
 }
@@ -17,6 +18,7 @@ interface PromptingGuideSectionProps {
 export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
   module,
   onAdvanceToQuiz,
+ canAdvance = true,
   completedCheckpoints,
   onCompleteCheckpoint,
 }) => {
@@ -58,7 +60,8 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
 
           <button
             onClick={onAdvanceToQuiz}
-            className="shrink-0 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs flex items-center gap-2.5 shadow-md transition-all active:scale-95 cursor-pointer"
+ disabled={!canAdvance}
+ className="shrink-0 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-600 disabled:hover:bg-slate-600 text-white font-black text-xs flex items-center gap-2.5 shadow-md transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span>Lanjut ke Kuis Akhir</span>
             <ArrowRight className="w-4 h-4" />
@@ -191,12 +194,18 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
         </div>
         <button
           onClick={onAdvanceToQuiz}
-          className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs sm:text-sm flex items-center gap-2.5 shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
+ disabled={!canAdvance}
+ className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-600 disabled:hover:bg-slate-600 text-white font-black text-xs sm:text-sm flex items-center gap-2.5 shadow-md transition-all active:scale-95 shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span>Mulai Kuis Sekarang</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
+ {!canAdvance && (
+ <p className="text-xs text-amber-700 dark:text-amber-300 text-center">
+ Jawab checkpoint panduan dengan benar untuk membuka kuis akhir.
+ </p>
+ )}
     </div>
   );
 };

@@ -1,14 +1,20 @@
-import React, { useState } from 'react';
-import { Sparkles, Award, Flame, Menu, X, Compass, Trophy, StickyNote, Lock, Crown, ShieldCheck, LogOut, Save, Download, Upload, FileText, RotateCcw, Moon, Sun } from 'lucide-react';
+import React, { useEffect, useRef, useState, Suspense } from 'react';
+import { Sparkles, Award, Flame, Menu, X, Compass, Trophy, StickyNote, Lock, Crown, ShieldCheck, LogOut, Save, Download, Upload, FileText, Moon, Sun, Languages, BookOpenCheck, ChevronDown } from 'lucide-react';
 import { UserProgress } from '../types';
 import { getUserLevelInfo } from '../lib/gamification';
 import { Tooltip } from './Tooltip';
-import { ConfirmModal } from './ConfirmModal';
+import { Language, translate } from '../i18n/translations';
+
+const DailyChallengeWidget = React.lazy(() => import('./DailyChallengeWidget').then(m => ({ default: m.DailyChallengeWidget })));
+const ConceptFlashcardsWidget = React.lazy(() => import('./ConceptFlashcardsWidget').then(m => ({ default: m.ConceptFlashcardsWidget })));
+const LearningTipsWidget = React.lazy(() => import('./LearningTipsWidget').then(m => ({ default: m.LearningTipsWidget })));
 
 interface HeaderProps {
   progress: UserProgress;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+ language: Language;
+ onToggleLanguage: () => void;
   onUpdateGoal: (newGoalMinutes: number) => void;
   onAddMinutes?: (extraMins: number) => void;
   onSelectTab: (tab: 'path') => void;
@@ -19,6 +25,7 @@ interface HeaderProps {
   onOpenCertificate: () => void;
   onOpenStreakModal: () => void;
   onOpenAchievements?: () => void;
+  onAwardXp?: (amount: number, label: string) => void;
   onOpenNotes?: () => void;
   onOpenUpgradeModal?: () => void;
   onOpenCapstoneModal?: () => void;
@@ -34,6 +41,8 @@ const HeaderComponent: React.FC<HeaderProps> = ({
   progress,
   theme,
   onToggleTheme,
+ language,
+ onToggleLanguage,
   onUpdateGoal,
   onAddMinutes,
   onSelectTab,
@@ -42,6 +51,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
   onOpenCertificate,
   onOpenStreakModal,
   onOpenAchievements,
+  onAwardXp,
   onOpenNotes,
   onOpenUpgradeModal,
   onOpenInvoice,
@@ -52,13 +62,31 @@ const HeaderComponent: React.FC<HeaderProps> = ({
   onImportJSON,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [practiceOpen, setPracticeOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const levelInfo = getUserLevelInfo(progress.xp);
   const userTier = progress.userTier || 'free';
+ const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
+
+ useEffect(() => {
+   if (!practiceOpen) return;
+   const closeWhenOutside = (event: PointerEvent) => {
+     if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setPracticeOpen(false);
+   };
+   const closeOnEscape = (event: KeyboardEvent) => {
+     if (event.key === 'Escape') setPracticeOpen(false);
+   };
+   document.addEventListener('pointerdown', closeWhenOutside);
+   window.addEventListener('keydown', closeOnEscape);
+   return () => {
+     document.removeEventListener('pointerdown', closeWhenOutside);
+     window.removeEventListener('keydown', closeOnEscape);
+   };
+ }, [practiceOpen]);
 
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-md border-b bg-white/95 dark:bg-[#070b14]/95 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 shadow-xs transition-colors duration-200">
+    <header ref={headerRef} className="sticky top-0 z-40 backdrop-blur-md border-b bg-white/95 dark:bg-[#070b14]/95 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 shadow-xs transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           
@@ -95,7 +123,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               }`}
             >
               <Compass className="w-3.5 h-3.5" />
-              <span>Peta Belajar</span>
+ <span>{t('nav.learningPath')}</span>
             </button>
 
             {onOpenNotes && (
@@ -104,7 +132,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap"
               >
                 <StickyNote className="w-3.5 h-3.5 text-amber-500" />
-                <span>Catatan</span>
+ <span>{t('nav.notes')}</span>
               </button>
             )}
 
@@ -114,9 +142,21 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap"
               >
                 <Award className="w-3.5 h-3.5 text-purple-600" />
-                <span>Pencapaian</span>
+ <span>{t('nav.achievements')}</span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setPracticeOpen((open) => !open)}
+              aria-expanded={practiceOpen}
+              aria-controls="practice-menu"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${practiceOpen ? 'bg-amber-100 text-amber-950 dark:bg-amber-400/20 dark:text-amber-200' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'}`}
+            >
+              <BookOpenCheck className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <span>{t('nav.selfStudy')}</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${practiceOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
           </nav>
 
           {/* 3. RIGHT SECTION (Grouped User Stats & Utilities) */}
@@ -219,7 +259,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               title="Lihat Bagian Sertifikasi & Kelulusan"
             >
               <Award className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>Sertifikat</span>
+ <span>{t('nav.certificate')}</span>
             </button>
 
             {/* User Profile Pill */}
@@ -256,25 +296,36 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             )}
 
             {/* Dark Theme Toggle Button (Beside Profile) */}
-            <Tooltip content={<div className="font-bold text-xs">{theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}</div>}>
+ <Tooltip content={<div className="font-bold text-xs">{theme === 'dark' ? t('theme.light') : t('theme.dark')}</div>}>
               <button
                 onClick={onToggleTheme}
-                aria-label="Toggle Theme"
+ aria-label={theme === 'dark' ? t('theme.light') : t('theme.dark')}
                 className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all shadow-xs cursor-pointer text-xs font-bold"
               >
                 {theme === 'dark' ? (
                   <>
                     <Sun className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span className="text-[11px] font-bold">Terang</span>
+ <span className="text-[11px] font-bold">{t('theme.light')}</span>
                   </>
                 ) : (
                   <>
                     <Moon className="w-4 h-4 text-slate-700 shrink-0" />
-                    <span className="text-[11px] font-bold">Gelap</span>
+ <span className="text-[11px] font-bold">{t('theme.dark')}</span>
                   </>
                 )}
               </button>
             </Tooltip>
+
+ <Tooltip content={<div className="font-bold text-xs">{t('language.label')}</div>}>
+ <button
+ onClick={onToggleLanguage}
+ aria-label={`${t('language.label')}: ${language === 'id' ? t('language.indonesian') : t('language.english')}`}
+ className="hidden lg:flex min-h-[44px] items-center gap-1.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800"
+ >
+ <Languages className="w-4 h-4" aria-hidden="true" />
+ {language.toUpperCase()}
+ </button>
+ </Tooltip>
 
             {/* Hidden file input for Import JSON */}
             <input
@@ -285,7 +336,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               className="hidden"
             />
 
-            {/* ACTION BUTTONS GROUP (Invoice, Reset, Logout) */}
+ {/* ACTION BUTTONS GROUP (Invoice, Logout) */}
             <div className="flex items-center gap-0.5 p-1 rounded-xl border bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800">
               {/* Invoice Receipt Button */}
               {onOpenInvoice && userTier !== 'free' && (
@@ -299,35 +350,6 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                   </button>
                 </Tooltip>
               )}
-
-              {/* Icon Button: Reset Progress */}
-              <Tooltip
-                content={
-                  <div className="space-y-0.5 text-center">
-                    <div className="font-bold text-xs text-amber-500">Reset Progress</div>
-                    <p className="text-[10px] text-slate-500">Hapus semua data (Dev Only)</p>
-                  </div>
-                }
-              >
-                <button
-                  onClick={() => setIsResetModalOpen(true)}
-                  aria-label="Reset Progress"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-white transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
-                <ConfirmModal
-                  isOpen={isResetModalOpen}
-                  title="Reset Progress"
-                  message="Yakin ingin mereset seluruh progress simulasi?"
-                  onConfirm={() => {
-                    localStorage.clear();
-                    window.location.reload();
-                    setIsResetModalOpen(false);
-                  }}
-                  onCancel={() => setIsResetModalOpen(false)}
-                />
-              </Tooltip>
 
               {/* Icon Button: Logout */}
               <Tooltip
@@ -352,8 +374,19 @@ const HeaderComponent: React.FC<HeaderProps> = ({
 
           {/* MOBILE MENU BUTTON (Min 44x44px touch target) */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
+            type="button"
+            onClick={() => setPracticeOpen((open) => !open)}
+            aria-label={t('nav.selfStudy')}
+            aria-expanded={practiceOpen}
+            aria-controls="practice-menu"
+            className={`md:hidden p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center gap-1 rounded-xl border shrink-0 cursor-pointer transition-colors text-xs font-bold ${practiceOpen ? 'bg-amber-100 text-amber-950 border-amber-300 dark:bg-amber-400/20 dark:text-amber-200 dark:border-amber-700' : theme === 'light' ? 'bg-white border-slate-200 text-slate-700' : 'bg-slate-900 border-slate-800 text-slate-200'}`}
+          >
+            <BookOpenCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <span>{t('nav.selfStudyShort')}</span>
+          </button>
+          <button
+            onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setPracticeOpen(false); }}
+ aria-label={t('nav.menu')}
             className={`lg:hidden p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border shrink-0 cursor-pointer transition-colors ${
               theme === 'light'
                 ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-800'
@@ -393,7 +426,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-2">
+ <div className="grid grid-cols-3 gap-2">
             <button
               onClick={() => {
                 onSelectTab('path');
@@ -402,7 +435,18 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               className="p-2.5 min-h-[44px] rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-slate-900 text-white dark:bg-[#ffb034] dark:text-slate-950 shadow-xs cursor-pointer active:scale-95 transition-all"
             >
               <Compass className="w-4 h-4 shrink-0" />
-              Peta Belajar
+ {t('nav.learningPath')}
+ </button>
+
+ <button
+ onClick={onToggleLanguage}
+ aria-label={`${t('language.label')}: ${language === 'id' ? t('language.indonesian') : t('language.english')}`}
+ className={`p-2.5 min-h-[44px] rounded-xl text-[10px] font-bold flex flex-col items-center justify-center gap-1 border cursor-pointer active:scale-95 transition-all ${
+ theme === 'light' ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-800' : 'bg-slate-950 hover:bg-slate-900 border-slate-800 text-slate-200'
+ }`}
+ >
+ <Languages className="w-4 h-4" aria-hidden="true" />
+ {language.toUpperCase()}
             </button>
 
             <button
@@ -415,7 +459,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               }`}
             >
               <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              Sertifikat
+ {t('nav.certificate')}
             </button>
 
             {onOpenNotes && (
@@ -429,7 +473,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 }`}
               >
                 <StickyNote className="w-4 h-4 text-amber-500 shrink-0" />
-                Catatan Saya
+ {t('nav.myNotes')}
               </button>
             )}
 
@@ -444,7 +488,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 }`}
               >
                 <Award className="w-4 h-4 text-purple-500 shrink-0" />
-                Pencapaian
+ {t('nav.achievements')}
               </button>
             )}
           </div>
@@ -470,7 +514,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+ <div className="grid grid-cols-2 gap-2">
             <button
               onClick={onToggleTheme}
               className={`p-2.5 min-h-[44px] rounded-xl text-[10px] font-bold flex flex-col items-center justify-center gap-1 border cursor-pointer active:scale-95 transition-all ${
@@ -478,17 +522,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               }`}
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
-              {theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-            </button>
-
-            <button
-              onClick={() => setIsResetModalOpen(true)}
-              className={`p-2.5 min-h-[44px] rounded-xl text-[10px] font-bold flex flex-col items-center justify-center gap-1 border cursor-pointer active:scale-95 transition-all ${
-                theme === 'light' ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-800' : 'bg-slate-950 hover:bg-slate-900 border-slate-800 text-slate-200'
-              }`}
-            >
-              <RotateCcw className="w-4 h-4 text-amber-500" />
-              Reset
+ {theme === 'dark' ? t('theme.light') : t('theme.dark')}
             </button>
 
             <button
@@ -501,7 +535,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               }`}
             >
               <LogOut className="w-4 h-4 text-rose-500" />
-              Logout
+ {t('nav.logout')}
             </button>
           </div>
 
@@ -539,6 +573,33 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               Tier 2 VIP
             </button>
           )}
+        </div>
+      )}
+
+      {practiceOpen && (
+        <div id="practice-menu" className="absolute inset-x-3 top-full z-50 mt-2 mx-auto max-w-7xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-[#111722]">
+          <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto p-4 sm:p-5">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">{t('nav.selfStudy')}</h2>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{t('nav.selfStudyDescription')}</p>
+              </div>
+              <button type="button" onClick={() => setPracticeOpen(false)} aria-label={t('nav.closeSelfStudy')} className="min-h-[44px] min-w-[44px] rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 flex items-center justify-center">
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
+              <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>
+                <DailyChallengeWidget onAwardXp={onAwardXp} />
+              </Suspense>
+              <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>
+                <ConceptFlashcardsWidget onAwardXp={onAwardXp} />
+              </Suspense>
+              <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>
+                <LearningTipsWidget onAwardXp={onAwardXp} className="xl:col-span-1" />
+              </Suspense>
+            </div>
+          </div>
         </div>
       )}
     </header>

@@ -342,7 +342,7 @@ export const LumoReplica: React.FC = () => {
               {/* Cat mascot icon in rounded container */}
               <div className="w-7 h-7 rounded-lg bg-[#6149f6] flex items-center justify-center shrink-0 shadow-md">
                 <div className="w-5 h-5 relative flex items-center justify-center">
-                  <span className="text-sm">🐱</span>
+ <span className="text-sm"> </span>
                 </div>
               </div>
               <span className="font-extrabold text-slate-900 dark:text-white text-base tracking-tight">Lumo AI</span>
@@ -497,7 +497,7 @@ export const LumoReplica: React.FC = () => {
                   <div className="h-full flex flex-col items-center justify-center text-center space-y-6 max-w-lg mx-auto my-auto py-12">
                     {/* Cute Lumo Cat Mascot */}
                     <div className="w-16 h-16 rounded-2xl bg-[#6149f6] flex items-center justify-center text-3xl shadow-xl shadow-purple-600/30">
-                      🐱
+
                     </div>
 
                     <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -622,7 +622,7 @@ export const LumoReplica: React.FC = () => {
                       >
                         {msg.sender === 'lumo' && (
                           <div className="w-8 h-8 rounded-xl bg-[#6149f6] flex items-center justify-center text-slate-900 dark:text-white shrink-0 shadow-md">
-                            🐱
+
                           </div>
                         )}
 
@@ -688,7 +688,7 @@ export const LumoReplica: React.FC = () => {
                     {isLoading && (
                       <div className="flex gap-3 justify-start">
                         <div className="w-8 h-8 rounded-xl bg-[#6149f6] flex items-center justify-center text-slate-900 dark:text-white shrink-0 animate-pulse">
-                          🐱
+
                         </div>
                         <div className="p-4 rounded-2xl bg-[#141222] border border-slate-200 dark:border-slate-800 text-xs text-purple-300 flex items-center gap-2 flex-wrap max-w-full">
                           <RefreshCw className="w-4 h-4 animate-spin text-purple-400" />
@@ -1015,7 +1015,7 @@ export const LumoReplica: React.FC = () => {
         <div className="absolute inset-0 bg-slate-100 dark:bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
           <div className="bg-[#131220] border border-purple-800/80 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-center">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-[#6149f6] flex items-center justify-center text-2xl shadow-lg">
-              🐱
+
             </div>
 
             <div className="space-y-2">
@@ -1028,7 +1028,7 @@ export const LumoReplica: React.FC = () => {
             </div>
 
             <div className="bg-[#0b0a12] border border-slate-200 dark:border-slate-800 p-3 rounded-xl text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
-              <p className="font-bold text-purple-300">💡 Fakta Lumo AI Proton:</p>
+ <p className="font-bold text-purple-300"> Fakta Lumo AI Proton:</p>
               <p>Lumo dikembangkan oleh Proton di Swiss dengan standar perlindungan data zero-knowledge terketat di dunia.</p>
             </div>
 

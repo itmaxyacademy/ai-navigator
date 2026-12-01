@@ -109,14 +109,14 @@ export const MistralVibeReplica: React.FC = () => {
       clearInterval(stepInterval);
 
       const finalSteps = initialSteps;
-      const finalContent = `⚡ [Mistral Vibe Offline Engine]\n\nPermintaan "${textToSend}" berhasil dieksekusi secara mandiri dalam mode **${workspaceTab}**.\n\n📌 **Ringkasan Aktivitas Agent:**\n- Mengurai struktur instruksi & konteks repositori.\n- Menghasilkan respon kode/teks dengan latensi rendah (${speedMode}).\n- Status: OK (100% Lulus Verifikasi).`;
+ const finalContent = ` [Mistral Vibe Offline Engine]\n\nPermintaan "${textToSend}" berhasil dieksekusi secara mandiri dalam mode **${workspaceTab}**.\n\n **Ringkasan Aktivitas Agent:**\n- Mengurai struktur instruksi & konteks repositori.\n- Menghasilkan respon kode/teks dengan latensi rendah (${speedMode}).\n- Status: OK (100% Lulus Verifikasi).`;
 
       setChatHistory(prev => [
         ...prev,
         { role: 'agent', content: finalContent, steps: finalSteps }
       ]);
 
-      showToast(`⚡ Eksekusi selesai secara luring dalam mode ${workspaceTab}`);
+ showToast(` Eksekusi selesai secara luring dalam mode ${workspaceTab}`);
     } catch (err: any) {
       clearInterval(stepInterval);
       console.error("Vibe Agent Error:", err);
@@ -255,7 +255,7 @@ export const MistralVibeReplica: React.FC = () => {
               <div className="lg:col-span-7 bg-[#f95c16] rounded-3xl p-6 sm:p-8 text-slate-900 dark:text-white shadow-2xl relative flex flex-col justify-between space-y-6 overflow-hidden">
                 {/* Pixel Cat Icon */}
                 <div className="absolute top-4 right-8 opacity-90 font-mono text-xs bg-black/20 px-2 py-0.5 rounded text-slate-900 dark:text-white flex items-center space-x-1">
-                  <span>🐱</span>
+ <span> </span>
                   <span className="text-[10px]">vibe-agent</span>
                 </div>
 
@@ -308,7 +308,7 @@ export const MistralVibeReplica: React.FC = () => {
 
             {/* Explanatory Banner for Educational Context */}
             <div className="bg-slate-100 border border-slate-300 rounded-2xl p-5 text-xs text-slate-700 space-y-2">
-              <strong className="text-slate-900 text-sm block">💡 Positioning Product: Mistral Vibe (Agent vs Chatbot Biasa)</strong>
+ <strong className="text-slate-900 text-sm block"> Positioning Product: Mistral Vibe (Agent vs Chatbot Biasa)</strong>
               <p>
                 Mistral Vibe bukan sekadar chatbot biasa yang menjawab pertanyaan sepotong-sepotong. Vibe dirancang sebagai <strong className="text-slate-900">AI Agent mandiri untuk tugas jangka panjang (long-horizon tasks)</strong> yang mampu menghubungkan data perusahaan, menulis kode kompleks, serta mengeksekusi rencana secara bertahap.
               </p>
@@ -751,7 +751,7 @@ export const MistralVibeReplica: React.FC = () => {
                       <div className={`inline-block p-4 rounded-2xl text-xs sm:text-sm leading-relaxed ${item.role === 'user' ? 'bg-orange-600 text-slate-900 dark:text-white font-bold max-w-[85%]' : item.error ? 'bg-red-950/60 border border-red-800 text-red-200 w-full' : 'bg-[#141620] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 w-full'}`}>
                         {item.steps && item.steps.length > 0 && (
                           <div className="mb-3 p-2.5 bg-black/40 rounded-xl space-y-1.5 text-[11px] text-orange-300 font-mono border border-slate-200 dark:border-slate-800">
-                            <span className="font-bold block text-slate-500 dark:text-slate-400">⚡ Execution Steps:</span>
+ <span className="font-bold block text-slate-500 dark:text-slate-400"> Execution Steps:</span>
                             {item.steps.map((st, sidx) => (
                               <div key={sidx} className="flex items-center space-x-1.5">
                                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />

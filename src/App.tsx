@@ -23,6 +23,7 @@ import { FloatingXpNotification, FloatingXpItem } from './components/FloatingXpN
 import { getLocalDateString, getDaysDifference, isCertificateEligible } from './lib/gamification';
 import { Compass, Sparkles, Clock, Lock, Award, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { Language } from './i18n/translations';
 
 import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
 
@@ -198,7 +199,8 @@ export default function App() {
     // 1. Process Auth Tokens immediately into storage
     if (tokenFromUrl) {
       const oldToken = localStorage.getItem('maxy_access_token');
-      if (oldToken && oldToken !== tokenFromUrl) {
+ const isUpgradeReturn = upgradeParam === 'true' || paymentParam === 'success';
+ if (oldToken && oldToken !== tokenFromUrl && !isUpgradeReturn) {
         localStorage.removeItem('maxy_user_name');
         localStorage.removeItem('maxy_user_email');
         localStorage.removeItem('maxy_user_tier');
@@ -342,9 +344,16 @@ export default function App() {
     try {
       const saved = localStorage.getItem('ai_navigator_theme_v3');
       if (saved === 'dark' || saved === 'light') return saved;
-      return 'light'; // Default to clean, warm Maxy light theme matching landing
+ return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     } catch {
-      return 'light';
+ return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+ }
+ });
+ const [language, setLanguage] = useState<Language>(() => {
+ try {
+ return localStorage.getItem('ai_navigator_language_v1') === 'en' ? 'en' : 'id';
+ } catch {
+ return 'id';
     }
   });
 
@@ -366,6 +375,17 @@ export default function App() {
   const handleToggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
+
+ const handleToggleLanguage = useCallback(() => {
+ setLanguage((prev) => (prev === 'id' ? 'en' : 'id'));
+ }, []);
+
+ useEffect(() => {
+ document.documentElement.lang = language;
+ try {
+ localStorage.setItem('ai_navigator_language_v1', language);
+ } catch { /* language preference is optional */ }
+ }, [language]);
 
   // Auth Guard: Sync user profile & active tier subscription from API Gateway api.maxy.academy
   useEffect(() => {
@@ -391,6 +411,12 @@ export default function App() {
       if (!isLocalDevEnv) {
         localStorage.removeItem('maxy_access_token');
         localStorage.removeItem('maxy_refresh_token');
+ let isUpgradeFlow = new URLSearchParams(window.location.search).get('upgrade') === 'true'
+ || new URLSearchParams(window.location.search).get('payment') === 'success';
+ try {
+ isUpgradeFlow = isUpgradeFlow || Boolean(sessionStorage.getItem('ai_navigator_pending_upgrade'));
+ } catch (_) { /* session storage may be unavailable */ }
+ if (!isUpgradeFlow) {
         localStorage.removeItem('maxy_user_name');
         localStorage.removeItem('maxy_user_email');
         localStorage.removeItem('maxy_user_tier');
@@ -400,6 +426,7 @@ export default function App() {
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(BACKUP_KEY);
         localStorage.removeItem('ai_navigator_opened_chests');
+ }
         setIsAuthValidating(false);
         window.location.href = getLandingUrl();
       } else {
@@ -841,33 +868,6 @@ export default function App() {
     }
   }, []);
 
-  // Handle Focus Timer XP awards & daily minutes update
-  const handleAwardFocusXp = (minutesCompleted: number, xpReward: number) => {
-    const todayStr = getLocalDateString();
-    setProgress((prev) => {
-      const currentMinutes = prev.dailyMinutesHistory?.[todayStr] || 0;
-      return {
-        ...prev,
-        xp: prev.xp + xpReward,
-        dailyMinutesHistory: {
-          ...(prev.dailyMinutesHistory || {}),
-          [todayStr]: currentMinutes + minutesCompleted,
-        },
-      };
-    });
-    addFloatingXp(xpReward, `Sesi Focus ${minutesCompleted} Min!`, 'xp_new');
-    try {
-      confetti({
-        particleCount: 75,
-        spread: 80,
-        origin: { y: 0.5 },
-        colors: ['#a855f7', '#f59e0b', '#10b981', '#3b82f6'],
-      });
-    } catch (e) {
-      // Ignore
-    }
-  };
-
   // Handle section switching inside a module (overview, replica, prompting, quiz)
   const handleSectionChange = (section: 'overview' | 'replica' | 'prompting' | 'quiz') => {
     setProgress((prev) => ({
@@ -1180,30 +1180,40 @@ export default function App() {
   const handleNextModule = () => {
     if (!selectedModuleId) return;
     const userTier = progress.userTier || 'free';
-    const maxModuleForTier = userTier === 'tier2' ? 29 : 22;
-
-    if (selectedModuleId < MODULES_DATA.length) {
-      const nextId = selectedModuleId + 1;
-      setSelectedModuleId(nextId);
-      setProgress((prev) => ({
-        ...prev,
-        currentModuleId: nextId,
-        activeSection: 'overview',
-      }));
-    }
-
-    // Check if user just completed all modules for their tier
+ const maxModuleForTier = progress.maxAllowedModuleId || (userTier === 'tier2' ? 29 : userTier === 'tier1' ? 22 : 3);
     const completedCount = progress.completedModules.length;
     if (completedCount >= maxModuleForTier) {
       setActiveTab('path');
       if (userTier === 'tier2' && !progress.capstoneSubmission) {
         // Tier 2: Must submit capstone first
         setCapstoneModalOpen(true);
-      } else {
-        // Tier 1 or Tier 2 with capstone already submitted
+ } else if (userTier !== 'free') {
+ // Paid tiers can claim a certificate after completing their module allowance.
         setCertificateOpen(true);
+ } else {
+ setTargetUpgradeModuleId(maxModuleForTier + 1);
+ setUpgradeModalOpen(true);
+ }
+ return;
+ }
+
+ const nextId = selectedModuleId + 1;
+ if (nextId > MODULES_DATA.length || !canAccessModule(nextId)) {
+ if (progress.isExpired && userTier !== 'free') {
+ setExpiredModalOpen(true);
+ } else {
+ setTargetUpgradeModuleId(nextId);
+ setUpgradeModalOpen(true);
       }
+ return;
     }
+
+ setSelectedModuleId(nextId);
+ setProgress((prev) => ({
+ ...prev,
+ currentModuleId: nextId,
+ activeSection: 'overview',
+ }));
   };
 
   // Data Management
@@ -1427,14 +1437,14 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans transition-colors duration-200 ${
-      theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-[#0b0f19] text-slate-100'
-    } selection:bg-[#ffb034] selection:text-slate-950`}>
+ <div className="min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] transition-colors duration-200 selection:bg-[#ffb034] selection:text-slate-950">
       {/* Header */}
       <Header
         progress={progress}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+ language={language}
+ onToggleLanguage={handleToggleLanguage}
         onUpdateGoal={handleUpdateGoal}
         onAddMinutes={handleAddMinutes}
         activeTab={activeTab === 'module' ? 'path' : activeTab}
@@ -1445,6 +1455,7 @@ export default function App() {
         onOpenCertificate={handleOpenCertificateSection}
         onOpenStreakModal={handleOpenStreakModal}
         onOpenAchievements={handleOpenAchievements}
+        onAwardXp={handleAwardXp}
         onOpenNotes={handleOpenNotes}
         onOpenUpgradeModal={handleOpenUpgradeModal}
         onOpenCapstoneModal={handleOpenCapstoneModal}
@@ -1460,6 +1471,7 @@ export default function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
         {activeTab === 'path' && (
           <LearningPathRoadmap
+            language={language}
             modules={MODULES_DATA}
             progress={progress}
             onSelectModule={handleSelectModule}
@@ -1485,7 +1497,6 @@ export default function App() {
             onQuizComplete={handleQuizComplete}
             onNextModule={handleNextModule}
             onCompleteCheckpoint={handleCompleteCheckpoint}
-            onAwardFocusXp={handleAwardFocusXp}
           />
         )}
       </main>

@@ -102,7 +102,7 @@ export const ClaudeFeaturesReplica: React.FC = () => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      const responseText = `[Claude AI Offline Engine]\n\nMenjawab instruksi Anda: "${textToSend}"\n\n📌 **Ringkasan Analisis:**\n1. Pemrosesan konteks dilakukan secara instan tanpa hambatan koneksi.\n2. Seluruh fitur Claude (Projects, Artifacts, dan Computer Use) siap digunakan di tab navigasi.`;
+ const responseText = `[Claude AI Offline Engine]\n\nMenjawab instruksi Anda: "${textToSend}"\n\n **Ringkasan Analisis:**\n1. Pemrosesan konteks dilakukan secara instan tanpa hambatan koneksi.\n2. Seluruh fitur Claude (Projects, Artifacts, dan Computer Use) siap digunakan di tab navigasi.`;
 
       const aiMsg = { sender: 'claude' as const, text: responseText };
       setActiveMessages(prev => [...prev, aiMsg]);
@@ -146,7 +146,7 @@ export const ClaudeFeaturesReplica: React.FC = () => {
   return (
     <div className="p-6 bg-[#18181b] text-slate-900 dark:text-white rounded-2xl border border-amber-500/30 font-sans">
       <div className="flex justify-between items-center border-b border-neutral-800 pb-3 mb-4">
-        <h2 className="text-base font-bold text-amber-400">✨ Maxy Student Portal</h2>
+ <h2 className="text-base font-bold text-amber-400"> Maxy Student Portal</h2>
         <span className="bg-emerald-950 text-emerald-400 text-xs px-2.5 py-0.5 rounded-full border border-emerald-800">Status: Aktif</span>
       </div>
       <div className="grid grid-cols-2 gap-3 text-xs">
@@ -184,7 +184,7 @@ import React from 'react';
 export default function InteractiveApp() {
   return (
     <div className="p-6 bg-slate-950 text-emerald-400 rounded-xl font-mono text-sm space-y-4">
-      <h3 className="font-bold text-lg text-white">🚀 Component Preview</h3>
+ <h3 className="font-bold text-lg text-white"> Component Preview</h3>
       <p>Prompt: "${promptToSubmit}"</p>
       <div className="p-3 bg-slate-900 rounded border border-emerald-500/30">
         Status: Loaded Successfully (100% Offline Simulation)
@@ -227,12 +227,12 @@ export default function InteractiveApp() {
   const [coworkFinalResult, setCoworkFinalResult] = useState<string | null>(null);
 
   const quickActions = [
-    { title: 'Create a file', icon: '📄', prompt: 'Create a project roadmap document for Maxy Academy Q3 course rollout.' },
-    { title: 'Crunch data', icon: '📊', prompt: 'Summarize my meetings from this week and find action items. Where do you think I can be more efficient?' },
-    { title: 'Make a prototype', icon: '🎨', prompt: 'Build an interactive React prototype for student course registration.' },
-    { title: 'Prep for the day', icon: '☀️', prompt: 'Review my unread messages and calendar events to draft my daily priority list.' },
-    { title: 'Organize files', icon: '📁', prompt: 'Scan my downloads folder and organize student assignment submissions by course.' },
-    { title: 'Send a message', icon: '💬', prompt: 'Draft a progress update message to the Maxy Academy lead instructor team.' },
+ { title: 'Create a file', icon: ' ', prompt: 'Create a project roadmap document for Maxy Academy Q3 course rollout.' },
+ { title: 'Crunch data', icon: ' ', prompt: 'Summarize my meetings from this week and find action items. Where do you think I can be more efficient?' },
+ { title: 'Make a prototype', icon: ' ', prompt: 'Build an interactive React prototype for student course registration.' },
+ { title: 'Prep for the day', icon: ' ️', prompt: 'Review my unread messages and calendar events to draft my daily priority list.' },
+ { title: 'Organize files', icon: ' ', prompt: 'Scan my downloads folder and organize student assignment submissions by course.' },
+ { title: 'Send a message', icon: ' ', prompt: 'Draft a progress update message to the Maxy Academy lead instructor team.' },
   ];
 
   // Handle Cowork Execution with Gemini API
@@ -252,7 +252,7 @@ export default function InteractiveApp() {
       setTimeout(() => setCoworkProgressStep(3), 1000);
       setTimeout(() => {
         setCoworkProgressStep(4);
-        setCoworkFinalResult(`[Cowork Agent Result]\n\nTugas "${coworkPrompt}" berhasil dieksekusi secara otonom!\n\n📌 Action Items:\n- Ringkasan rapat telah diperbarui\n- Alur kerja dioptimalkan`);
+ setCoworkFinalResult(`[Cowork Agent Result]\n\nTugas "${coworkPrompt}" berhasil dieksekusi secara otonom!\n\n Action Items:\n- Ringkasan rapat telah diperbarui\n- Alur kerja dioptimalkan`);
         setCoworkRunning(false);
         showToast('Eksekusi Agen Cowork Selesai Secara Luring!');
       }, 1500);
@@ -322,7 +322,7 @@ export default function InteractiveApp() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      const responseText = `[Claude for Office (${officeApp})]\n\nMenjawab instruksi: "${promptToSend}"\n\n📌 **Hasil Analisis Dokumen:**\n- Data berhasil diolah dan diintegrasikan secara instan.`;
+ const responseText = `[Claude for Office (${officeApp})]\n\nMenjawab instruksi: "${promptToSend}"\n\n **Hasil Analisis Dokumen:**\n- Data berhasil diolah dan diintegrasikan secara instan.`;
       setOfficeChat(prev => [...prev, { role: 'claude', text: responseText }]);
 
       // If PPT mode, update slide deck sample based on prompt
@@ -356,7 +356,7 @@ export default function InteractiveApp() {
       <div className="bg-[#1c1c20] border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-30">
         <div className="flex items-center space-x-2">
           <div className="w-6 h-6 rounded bg-gradient-to-tr from-amber-600 to-orange-600 flex items-center justify-center font-bold text-slate-900 dark:text-white text-xs shadow-md">
-            ✳
+
           </div>
           <span className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">Claude Features Studio</span>
           <span className="text-slate-500 text-xs hidden sm:inline">| Artifacts, Cowork & Office Extensions</span>
@@ -423,7 +423,7 @@ export default function InteractiveApp() {
               {/* Header Logo */}
               <div className="flex items-center justify-between px-1">
                 <span className="font-serif text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5 flex-wrap max-w-full">
-                  <span className="text-amber-500 font-sans">✳</span> Claude
+ <span className="text-amber-500 font-sans"> </span> Claude
                 </span>
                 <div className="flex items-center space-x-1 text-slate-500 dark:text-slate-400">
                   <button onClick={() => showToast('Pencarian riwayat obrolan aktif')} className="p-1 hover:text-slate-900 dark:text-white">
@@ -520,7 +520,7 @@ export default function InteractiveApp() {
                   {activeMessages.length === 0 ? (
                     <div className="text-center py-16 space-y-3">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 to-orange-500 text-slate-900 dark:text-white font-bold flex items-center justify-center text-xl mx-auto shadow-lg">
-                        ✳
+
                       </div>
                       <h2 className="text-xl sm:text-2xl font-serif text-slate-900 dark:text-white font-medium">
                         Halo, Maxy Student
@@ -537,7 +537,7 @@ export default function InteractiveApp() {
                       >
                         <div className={`max-w-xl rounded-2xl p-3.5 text-xs leading-relaxed space-y-1.5 shadow-md ${msg.sender === 'user' ? 'bg-amber-600 text-slate-900 dark:text-white rounded-tr-none' : 'bg-[#222226] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none'}`}>
                           <div className="font-bold text-[10px] text-amber-300">
-                            {msg.sender === 'user' ? 'Maxy Student' : '✳ Claude 3.7 Sonnet'}
+ {msg.sender === 'user' ? 'Maxy Student' : ' Claude 3.7 Sonnet'}
                           </div>
                           <div className="whitespace-pre-wrap font-sans">{msg.text}</div>
                         </div>
@@ -695,7 +695,7 @@ export default function InteractiveApp() {
 
               {/* Summary Description Box */}
               <div className="p-3 bg-amber-950/30 border border-amber-800/40 rounded-xl text-xs text-amber-200">
-                <strong className="block font-bold text-amber-300 mb-1">📌 Ringkasan Artefak:</strong>
+ <strong className="block font-bold text-amber-300 mb-1"> Ringkasan Artefak:</strong>
                 <p>{currentArtifact.summary}</p>
               </div>
 
@@ -715,7 +715,7 @@ export default function InteractiveApp() {
 
               {/* Revision Box (Re-edit Option) */}
               <div className="pt-3 border-t border-slate-300 dark:border-slate-700 space-y-2">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">💡 Minta Revisi / Edit Ulang Artefak Ini:</span>
+ <span className="text-xs font-bold text-slate-600 dark:text-slate-300"> Minta Revisi / Edit Ulang Artefak Ini:</span>
                 <div className="flex items-center space-x-2">
                   <input
                     type="text"

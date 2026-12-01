@@ -217,7 +217,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const isCapstoneRevision = progress.capstoneStatus === 'revision' || progress.capstoneStatus === 'rejected';
   const isCapstoneInReview = progress.capstoneStatus === 'in_review' || progress.capstoneStatus === 'submitted';
 
-  // Capstone requirement ONLY applies when student wants to open/print the CAAI™ Capstone Certificate
+ // Capstone requirement ONLY applies when student wants to open/print the CAAI Capstone Certificate
   if (certType === 'capstone' && !isCapstoneApproved) {
     return (
       <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
@@ -244,7 +244,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 : 'bg-amber-500/20 text-amber-400 border-amber-500/40'
             }`}>
               <Award className="w-3.5 h-3.5" />
-              <span>{isCapstoneRevision ? 'Capstone Perlu Revisi' : 'Sertifikat Resmi CAAI™ — Review Capstone'}</span>
+ <span>{isCapstoneRevision ? 'Capstone Perlu Revisi' : 'Sertifikat Resmi CAAI — Review Capstone'}</span>
             </div>
             <h3 className="font-black text-xl text-slate-900 dark:text-white">
               {!hasCapstone
@@ -255,10 +255,10 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               {!hasCapstone
-                ? 'Sertifikat resmi CAAI™ Level 1 mewajibkan pengumpulan Capstone Project (Judul & Link Proyek).'
+ ? 'Sertifikat resmi CAAI Level 1 mewajibkan pengumpulan Capstone Project (Judul & Link Proyek).'
                 : isCapstoneRevision
                 ? 'Mentor telah meninjau tugas Capstone Anda dan meminta perbaikan. Silakan cek catatan feedback mentor di bawah ini dan kumpulkan ulang tugas Anda.'
-                : 'Pengajuan Capstone Project Anda telah tersimpan dan sedang direview oleh Mentor. Sertifikat resmi CAAI™ dapat dicetak setelah disetujui (Approved).'}
+ : 'Pengajuan Capstone Project Anda telah tersimpan dan sedang direview oleh Mentor. Sertifikat resmi CAAI dapat dicetak setelah disetujui (Approved).'}
             </p>
           </div>
 
@@ -404,7 +404,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
     // Validation for CAAI Capstone Certificate: requires Capstone Project & Mentor Approval
     if (hasTier2 && certType === 'capstone') {
       if (!hasCapstone) {
-        alert('Penerbitan Sertifikat Resmi CAAI™ memerlukan pengumpulan Capstone Project (Judul & Link Project). Silakan isi formulir Capstone terlebih dahulu.');
+ alert('Penerbitan Sertifikat Resmi CAAI memerlukan pengumpulan Capstone Project (Judul & Link Project). Silakan isi formulir Capstone terlebih dahulu.');
         if (onOpenCapstone) {
           onClose();
           onOpenCapstone();
@@ -417,7 +417,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
           : progress.capstoneStatus === 'in_review'
           ? 'Sedang Direview Mentor'
           : 'Menunggu Approval Mentor';
-        alert('Penerbitan Sertifikat Resmi CAAI™ memerlukan persetujuan (Approval) Capstone Project oleh Mentor Pembimbing. Status saat ini: ' + statusMsg + '. Silakan tunggu hingga Mentor menyetujui hasil proyek Anda di CMS atau cek catatan revisi.');
+ alert('Penerbitan Sertifikat Resmi CAAI memerlukan persetujuan (Approval) Capstone Project oleh Mentor Pembimbing. Status saat ini: ' + statusMsg + '. Silakan tunggu hingga Mentor menyetujui hasil proyek Anda di CMS atau cek catatan revisi.');
         return;
       }
     }
@@ -787,7 +787,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           <span>Capstone Project Belum Dikumpulkan</span>
                         </div>
                         <p className="text-[10.5px] text-amber-800/90 dark:text-amber-200/90 leading-relaxed font-medium">
-                          Silakan lengkapi Judul &amp; Link Capstone Project Anda sebagai syarat sertifikasi CAAI™ Level 1.
+ Silakan lengkapi Judul &amp; Link Capstone Project Anda sebagai syarat sertifikasi CAAI Level 1.
                         </p>
                         {onOpenCapstone && (
                           <button
@@ -822,7 +822,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             ? 'text-rose-700 dark:text-rose-400'
                             : 'text-amber-700 dark:text-amber-400'
                         }`}>
-                          Status Approval Sertifikasi CAAI™:
+ Status Approval Sertifikasi CAAI :
                         </span>
                         <span className="font-black text-slate-900 dark:text-white text-xs block">
                           {progress.capstoneStatus === 'approved'
@@ -835,7 +835,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           <p className="text-[10.5px] text-amber-800/90 dark:text-amber-200/90 mt-0.5 font-medium leading-relaxed">
                             {progress.capstoneStatus === 'revision'
                               ? `Catatan Revisi: "${progress.capstoneNotes || 'Perbaiki link proyek'}". Silakan perbaiki melalui form Capstone.`
-                              : 'Menunggu konfirmasi approval dari mentor agar Sertifikat Resmi CAAI™ dapat diterbitkan.'}
+ : 'Menunggu konfirmasi approval dari mentor agar Sertifikat Resmi CAAI dapat diterbitkan.'}
                           </p>
                         )}
                       </div>
@@ -1116,8 +1116,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                       </h2>
                       <p className="text-sm text-amber-600 font-black italic">
                         {certType === 'capstone'
-                          ? 'Of Capstone Project & AI Mastery (CAAI™)'
-                          : 'Of Completion (CAAI™ Practitioner)'}
+ ? 'Of Capstone Project & AI Mastery (CAAI )'
+ : 'Of Completion (CAAI Practitioner)'}
                       </p>
                     </div>
 

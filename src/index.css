@@ -1,79 +1,94 @@
 @import "tailwindcss";
 
-/* Force dark mode to follow .dark class on <html>, NOT the OS/browser preference */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    letter-spacing: -0.011em;
-  }
-}
-
 :root {
-  color-scheme: light dark;
-}
-
-html, html.light, html:not(.dark) {
-  background-color: #f8fafc;
-  color: #0f172a;
   color-scheme: light;
+  --color-canvas: #f5f6f7;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8fafc;
+  --color-border: #d7dee7;
+  --color-text: #17212f;
+  --color-text-muted: #475569;
+  --color-brand: #a94f00;
+  --color-brand-action: #ffb034;
+  --color-success: #13734d;
+  --color-warning: #8a4b00;
+  --color-error: #b42335;
 }
 
 html.dark {
-  background-color: #0b0f19;
-  color: #f1f5f9;
   color-scheme: dark;
+  --color-canvas: #111722;
+  --color-surface: #1a2230;
+  --color-surface-raised: #222d3d;
+  --color-border: #344154;
+  --color-text: #f1f5f9;
+  --color-text-muted: #c0cad8;
+  --color-brand: #ffc15c;
+  --color-success: #64d6a1;
+  --color-warning: #ffc15c;
+  --color-error: #fda4af;
 }
 
-body {
-  background-color: inherit;
-  color: inherit;
-  min-height: 100vh;
-  touch-action: manipulation;
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-app-canvas: var(--color-canvas);
+  --color-app-surface: var(--color-surface);
+  --color-app-surface-raised: var(--color-surface-raised);
+  --color-app-brand: var(--color-brand);
+  --color-app-brand-action: var(--color-brand-action);
+  --color-app-border: var(--color-border);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+@layer base {
+  html { min-width: 320px; background: var(--color-canvas); color: var(--color-text); }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.011em;
+    touch-action: manipulation;
+  }
+  button, [role='button'], summary { cursor: pointer; }
+  button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #a94f00; outline-offset: 2px; }
+  .dark :focus-visible { outline-color: #ffc15c; }
+  img, video, canvas { max-width: 100%; }
+  p, li, label { overflow-wrap: anywhere; }
+  input, select, textarea { max-width: 100%; }
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+html, body, #root { width: 100%; min-height: 100%; }
+body { overflow-x: clip; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #94a3b866; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b899; }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
-}
-
-/* Animations */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn { animation: fadeIn 180ms ease-out both; }
+
+@media (max-width: 639px) {
+  main { padding-inline: 1rem; }
+  p.text-xs, p.text-sm, li.text-xs, li.text-sm { font-size: 1rem; line-height: 1.6; }
+  button, [role='button'], a { min-height: 44px; }
+  .animate-fadeIn { animation-duration: 150ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Utility to hide scrollbar */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

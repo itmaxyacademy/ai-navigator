@@ -763,7 +763,7 @@ export const ChatGPTReplica: React.FC = () => {
                                 onClick={() => handleOpenModal('plus-menu')}
                                 className="w-full text-center py-1.5 text-[10px] font-bold text-neutral-400 hover:text-slate-900 dark:text-white"
                               >
-                                ℹ️ Penjelasan Lengkap Fitur (+)
+ ️ Penjelasan Lengkap Fitur (+)
                               </button>
                             </div>
                           </div>
@@ -945,7 +945,7 @@ export const ChatGPTReplica: React.FC = () => {
                                 onClick={() => handleOpenModal('plus-menu')}
                                 className="w-full text-center py-1.5 text-[10px] font-bold text-neutral-400 hover:text-slate-900 dark:text-white"
                               >
-                                ℹ️ Penjelasan Lengkap Fitur (+)
+ ️ Penjelasan Lengkap Fitur (+)
                               </button>
                             </div>
                           </div>
@@ -1428,7 +1428,7 @@ export const ChatGPTReplica: React.FC = () => {
               {/* Key Features List */}
               <div className="bg-[#121212] p-4 rounded-2xl border border-neutral-800 space-y-2">
                 <span className="font-bold text-emerald-400 block text-xs">
-                  ✨ Kemampuan Kunci & Manfaat Utama:
+ Kemampuan Kunci & Manfaat Utama:
                 </span>
                 <ul className="space-y-1.5 list-disc list-inside text-neutral-300">
                   {activeModal.keyFeatures.map((feat, i) => (

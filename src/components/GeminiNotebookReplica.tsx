@@ -207,7 +207,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Dapat didengarkan secara streaming atau diunduh untuk belajar saat bepergian'
       ],
       howToUse: 'Klik kartu "Audio Overview" di Studio untuk mendengarkan diskusi podcast yang digenerasi dari dokumen Anda.',
-      actionButtonText: '▶️ Putar Podcast Audio AI',
+ actionButtonText: ' ️ Putar Podcast Audio AI',
       actionKey: 'play-audio'
     },
     'slide-deck': {
@@ -221,7 +221,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Siap diimpor ke Google Slides atau Microsoft PowerPoint'
       ],
       howToUse: 'Klik "Slide Deck" di Studio untuk menghasilkan draf presentasi otomatis berdasarkan dokumen aktif.',
-      actionButtonText: '📊 Generasi Slide Deck Presentasi',
+ actionButtonText: ' Generasi Slide Deck Presentasi',
       actionKey: 'generate-slide-deck'
     },
     'video-overview': {
@@ -235,7 +235,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Ideal untuk materi penjelasan cepat dan video pembelajaran singkat'
       ],
       howToUse: 'Klik "Video Overview" di Studio untuk membuat skrip dan ringkasan visual video.',
-      actionButtonText: '🎬 Buat Skrip & Video Overview',
+ actionButtonText: ' Buat Skrip & Video Overview',
       actionKey: 'generate-video'
     },
     'mind-map': {
@@ -249,7 +249,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Format interaktif yang dapat diperluas sesuai fokus analisis'
       ],
       howToUse: 'Klik "Mind Map" di Studio untuk menyusun diagram cabang keterkaitan konsep secara visual.',
-      actionButtonText: '🧠 Tampilkan Mind Map Konsep',
+ actionButtonText: ' Tampilkan Mind Map Konsep',
       actionKey: 'generate-mindmap'
     },
     'reports': {
@@ -263,7 +263,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Sitasi lengkap yang terhubung langsung ke berkas sumber'
       ],
       howToUse: 'Klik "Reports" di Studio untuk menyusun draft laporan eksekutif komprehensif.',
-      actionButtonText: '📑 Susun Laporan Eksekutif',
+ actionButtonText: ' Susun Laporan Eksekutif',
       actionKey: 'generate-reports'
     },
     'flashcards': {
@@ -277,7 +277,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Metode pengulangan berjeda (spaced repetition) untuk memantapkan pemahaman'
       ],
       howToUse: 'Klik "Flashcards" di Studio untuk membuka modul latihan kartu hafalan interaktif.',
-      actionButtonText: '🎴 Buka Flashcards Interaktif',
+ actionButtonText: ' Buka Flashcards Interaktif',
       actionKey: 'generate-flashcards'
     },
     'quiz': {
@@ -291,7 +291,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Sangat berguna untuk evaluasi peserta pelatihan di Maxy Academy'
       ],
       howToUse: 'Klik "Quiz" di Studio untuk menyusun soal uji pemahaman secara otomatis.',
-      actionButtonText: '❓ Mulai Kuis Pilihan Ganda',
+ actionButtonText: ' Mulai Kuis Pilihan Ganda',
       actionKey: 'generate-quiz'
     },
     'infographic': {
@@ -305,7 +305,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Sangat efisien untuk presentasi laporan visual cepat'
       ],
       howToUse: 'Klik "Infographic" di Studio untuk membuat ringkasan infografis visual.',
-      actionButtonText: '📈 Tampilkan Infografis',
+ actionButtonText: ' Tampilkan Infografis',
       actionKey: 'generate-infographic'
     },
     'data-table': {
@@ -319,7 +319,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Sangat efisien untuk analisis komparatif antar beberapa laporan'
       ],
       howToUse: 'Klik "Data Table" di Studio untuk mengekstrak dan menyusun tabel data terstruktur.',
-      actionButtonText: '📋 Ekstrak Tabel Data Terstruktur',
+ actionButtonText: ' Ekstrak Tabel Data Terstruktur',
       actionKey: 'generate-datatable'
     },
     'copy': {
@@ -333,7 +333,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Mempermudah penyebaran bahan riset di grup komunikasi Maxy Academy'
       ],
       howToUse: 'Klik tombol "Copy" di bar navigasi atas untuk menyalin link notebook.',
-      actionButtonText: '📋 Salin Tautan Sekarang',
+ actionButtonText: ' Salin Tautan Sekarang',
       actionKey: 'do-copy'
     },
     'share': {
@@ -347,7 +347,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Kolaborasi interaktif pada berkas dokumen dan chat grounded'
       ],
       howToUse: 'Klik tombol "Share" di bar navigasi atas untuk mengelola hak akses dan mengundang kolaborator.',
-      actionButtonText: '👥 Bagikan Akses Notebook',
+ actionButtonText: ' Bagikan Akses Notebook',
       actionKey: 'do-share'
     },
     'analytics': {
@@ -361,7 +361,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Laporan efisiensi riset tim Maxy Academy'
       ],
       howToUse: 'Klik tombol "Analytics" di bar navigasi atas untuk membuka statistik penggunaan notebook.',
-      actionButtonText: '📊 Lihat Analitik Riset',
+ actionButtonText: ' Lihat Analitik Riset',
       actionKey: 'do-analytics'
     },
     'settings': {
@@ -375,7 +375,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         'Pengaturan privasi dan manajemen hapus/ekspor notebook'
       ],
       howToUse: 'Klik tombol "Settings" di bar navigasi atas untuk membuka modal kustomisasi notebook.',
-      actionButtonText: '⚙️ Buka Pengaturan Notebook',
+ actionButtonText: ' ️ Buka Pengaturan Notebook',
       actionKey: 'do-settings'
     },
     'studio-tools': {
@@ -487,7 +487,7 @@ export const GeminiNotebookReplica: React.FC = () => {
       let aiText = `Berdasarkan ${activeCount} sumber dokumen yang Anda aktifkan:\n\n Mengenai "${userText}", analisis dokumen Maxy Academy menunjukkan bahwa penerapan strategi ini membutuhkan koordinasi lintas divisi, evaluasi berbasis matriks KPI digital, serta peningkatan kompetensi hardskill & softskill secara terukur.`;
       
       if (chatGoal === 'Learning Guide') {
-        aiText += `\n\n💡 **Panduan Belajar**: Coba pertimbangkan kuis interaktif atau modul simulasi untuk menguji pemahaman tim mengenai topik ini.`;
+ aiText += `\n\n **Panduan Belajar**: Coba pertimbangkan kuis interaktif atau modul simulasi untuk menguji pemahaman tim mengenai topik ini.`;
       }
 
       const aiMsg = {
@@ -580,7 +580,7 @@ export const GeminiNotebookReplica: React.FC = () => {
               onClick={() => setIsShared(!isShared)}
               className="hidden sm:flex shrink-0 items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700/60 transition-colors"
             >
-              <span>{isShared ? '👥 Shared' : '🔒 Private'}</span>
+ <span>{isShared ? ' Shared' : ' Private'}</span>
             </button>
           </div>
 
@@ -753,10 +753,10 @@ export const GeminiNotebookReplica: React.FC = () => {
                     <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-800/60">
                       <div className="flex items-center gap-1 flex-wrap max-w-full">
                         <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                          🌐 Web ▾
+ Web ▾
                         </span>
                         <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                          ⚡ Fast Research ▾
+ Fast Research ▾
                         </span>
                       </div>
                       <Search className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
@@ -873,7 +873,7 @@ export const GeminiNotebookReplica: React.FC = () => {
               <div className="bg-[#181c27] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 space-y-3 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 flex-wrap max-w-full">
-                    <span className="text-xl">🇮🇩</span>
+ <span className="text-xl"> </span>
                     <button
                       onClick={() => setActiveModal('customize-exp')}
                       className="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-700 text-slate-900 dark:text-white font-bold text-xs border border-slate-300 dark:border-slate-700/80 flex items-center gap-1.5 flex-wrap max-w-full"
@@ -921,7 +921,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                       <div className="flex items-center justify-between border-b border-white/10 pb-1 text-[10px] font-bold opacity-80">
                         <span>{msg.sender === 'user' ? 'Maxy Academy' : 'Gemini NotebookLM'}</span>
                         {msg.sourcesCount && (
-                          <span className="text-blue-300 font-mono">📄 Grounded on {msg.sourcesCount} sources</span>
+ <span className="text-blue-300 font-mono"> Grounded on {msg.sourcesCount} sources</span>
                         )}
                       </div>
 
@@ -1479,10 +1479,10 @@ export const GeminiNotebookReplica: React.FC = () => {
                 <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-2 flex-wrap max-w-full">
                     <span className="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
-                      🌐 Web ▾
+ Web ▾
                     </span>
                     <span className="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
-                      ⚡ Fast Research ▾
+ Fast Research ▾
                     </span>
                   </div>
                   <Search className="w-4 h-4 text-blue-400" />
@@ -1622,7 +1622,7 @@ export const GeminiNotebookReplica: React.FC = () => {
               </div>
 
               <div className="p-3 bg-blue-950/40 border border-blue-800/60 rounded-2xl text-xs space-y-1">
-                <span className="font-bold text-blue-300">💡 Cara Mengaplikasikan:</span>
+ <span className="font-bold text-blue-300"> Cara Mengaplikasikan:</span>
                 <p className="text-slate-600 dark:text-slate-300">{explanationModal.howToUse}</p>
               </div>
 

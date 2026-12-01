@@ -111,7 +111,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Recipe Genie by Google Labs. Provide creative, delicious, easy-to-follow recipes using the input ingredients.',
       defaultTool: 'None',
       iconBg: 'bg-amber-900',
-      initial: '🍳',
+ initial: ' ',
       category: 'labs'
     },
     {
@@ -121,7 +121,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Marketing Maven by Google Labs. Generate actionable marketing strategies, engaging social headlines, and growth hacks.',
       defaultTool: 'None',
       iconBg: 'bg-blue-900',
-      initial: '📈',
+ initial: ' ',
       category: 'labs'
     },
     {
@@ -131,7 +131,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Claymation Explainer by Google Labs. Break down complex tech topics into fun, visual claymation storyboard concepts.',
       defaultTool: 'None',
       iconBg: 'bg-teal-900',
-      initial: '🎨',
+ initial: ' ',
       category: 'labs'
     },
     {
@@ -141,7 +141,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Learning Assistant. Generate interactive quizzes, key takeaways, and study notes.',
       defaultTool: 'Google Search',
       iconBg: 'bg-red-900',
-      initial: '▶️',
+ initial: ' ️',
       category: 'labs'
     }
   ];
@@ -155,7 +155,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Storybook Creator by Google. Craft engaging, imaginative story chapters with visual image prompts.',
       defaultTool: 'None',
       iconBg: 'bg-cyan-900',
-      initial: '📖',
+ initial: ' ',
       category: 'google',
       tag: 'Eksperimen'
     },
@@ -166,7 +166,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Idea Generator. Provide out-of-the-box creative ideas for events, business projects, and strategies.',
       defaultTool: 'None',
       iconBg: 'bg-amber-800',
-      initial: '💡',
+ initial: ' ',
       category: 'google'
     },
     {
@@ -176,7 +176,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Career Coach by Google. Provide career path recommendations, resume tips, and interview guidance.',
       defaultTool: 'None',
       iconBg: 'bg-purple-800',
-      initial: '💼',
+ initial: ' ',
       category: 'google'
     },
     {
@@ -186,7 +186,7 @@ Selalu jawab dengan struktur bullet points yang rapi dan profesional.`,
       instructions: 'You are Coding Partner. Help debug code, explain algorithms, and write efficient TypeScript and Python scripts.',
       defaultTool: 'Python Code Interpreter',
       iconBg: 'bg-blue-800',
-      initial: '💻',
+ initial: ' ',
       category: 'google'
     }
   ];
@@ -203,7 +203,7 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
     } else {
       setFormInstructions(prev => `${prev}\n\n[Sistem Peningkat Instruksi]: Selalu sertakan ringkasan eksekutif dan langkah konkret di setiap akhir jawaban.`);
     }
-    showToastMsg('✨ Petunjuk diperbaiki secara otomatis oleh AI Magic!');
+ showToastMsg(' Petunjuk diperbaiki secara otomatis oleh AI Magic!');
   };
 
   // Open Create Form for New Gem
@@ -227,7 +227,7 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
     setFormInstructions(gem.instructions);
     setFormTool(gem.defaultTool || 'Tidak ada alat default');
     setCurrentView('create-gem');
-    showToastMsg(`✏️ Mengedit Gem "${gem.name}"`);
+ showToastMsg(` ️ Mengedit Gem "${gem.name}"`);
   };
 
   // Delete Gem
@@ -239,7 +239,7 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
       setActiveGem(null);
       setCurrentView('gems-manager');
     }
-    showToastMsg(`🗑️ Gem "${gemName}" berhasil dihapus.`);
+ showToastMsg(` ️ Gem "${gemName}" berhasil dihapus.`);
   };
 
   // Share / Copy Gem ID or Link
@@ -248,13 +248,13 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
     setActiveDropdownGemId(null);
     const gemLink = `https://ai.studio/gems/${gem.id}`;
     navigator.clipboard?.writeText(gemLink);
-    showToastMsg(`📋 Link Gem "${gem.name}" berhasil disalin ke clipboard!`);
+ showToastMsg(` Link Gem "${gem.name}" berhasil disalin ke clipboard!`);
   };
 
   // Handle Save Gem (Create or Update)
   const handleSaveGem = () => {
     if (!formName.trim()) {
-      showToastMsg('❌ Nama Gem wajib diisi!');
+ showToastMsg(' Nama Gem wajib diisi!');
       return;
     }
 
@@ -292,7 +292,7 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
         }
 
         setIsSaving(false);
-        showToastMsg(`✅ Gem "${formName}" berhasil diperbarui!`);
+ showToastMsg(` Gem "${formName}" berhasil diperbarui!`);
         setCurrentView('gems-manager');
       } else {
         // Create new Gem
@@ -309,7 +309,7 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
 
         setMyGems(prev => [newGem, ...prev]);
         setIsSaving(false);
-        showToastMsg(`✨ Gem "${formName}" berhasil dibuat!`);
+ showToastMsg(` Gem "${formName}" berhasil dibuat!`);
 
         // Initialize Chat & Auto Open Chat with New Gem
         const initialWelcome = [
@@ -354,7 +354,7 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
     }
 
     setCurrentView('gem-chat');
-    showToastMsg(`💬 Membuka ruang chat dengan ${gem.name}`);
+ showToastMsg(` Membuka ruang chat dengan ${gem.name}`);
   };
 
   // Handle Send Chat Prompt with Gemini API Call
@@ -679,10 +679,10 @@ Batasan: Jangan memberikan asumsi tanpa data yang jelas.`);
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 {[
-                  { name: 'Google Docs', desc: 'Sintesis draf & ringkasan dokumen otomatis', icon: '📄', active: true },
-                  { name: 'Google Sheets', desc: 'Analisis tabel & rumus komputasi data', icon: '📊', active: true },
-                  { name: 'Google Drive', desc: 'Pencarian berkas & basis pengetahuan', icon: '📁', active: true },
-                  { name: 'Google Calendar', desc: 'Jadwal otomatis & pengingat tenggat', icon: '📅', active: false }
+ { name: 'Google Docs', desc: 'Sintesis draf & ringkasan dokumen otomatis', icon: ' ', active: true },
+ { name: 'Google Sheets', desc: 'Analisis tabel & rumus komputasi data', icon: ' ', active: true },
+ { name: 'Google Drive', desc: 'Pencarian berkas & basis pengetahuan', icon: ' ', active: true },
+ { name: 'Google Calendar', desc: 'Jadwal otomatis & pengingat tenggat', icon: ' ', active: false }
                 ].map((app, idx) => (
                   <div key={idx} className="bg-[#14161f] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex items-center justify-between shadow-md">
                     <div className="flex items-center space-x-3">

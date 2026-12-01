@@ -279,7 +279,7 @@ export const MetaAIReplica: React.FC = () => {
       } else if (textToSend.toLowerCase().includes('recipe') || textToSend.toLowerCase().includes('resep')) {
         botResponse += `Resep **Smoothie High-Protein Muscle Recover**:\n- 1 Pisang Matang\n- 1 Scoop Protein Powder Vanila\n- 250ml Susu Almond / Kedelai\n- 1 Sdm Selai Kacang Alami\n- Es Batu secukupnya\n\n*Blender selama 45 detik hingga lembut dan nikmati setelah latihan!*`;
       } else if (textToSend.toLowerCase().includes('komik') || textToSend.toLowerCase().includes('storyboard')) {
-        botResponse += `🎨 **Storyboard Komik Maxy Academy (Panel 1-3)**:\n\n**Panel 1**: Karakter Utama (Siswa Maxy) sedang menatap laptop di Co-Working Space Maxy AI Hub.\n**Panel 2**: Meta AI memberikan saran kode Llama 3.3 secara visual di layar.\n**Panel 3**: Siswa tersenyum gembira karena program berhasil dikompilasi!`;
+ botResponse += ` **Storyboard Komik Maxy Academy (Panel 1-3)**:\n\n**Panel 1**: Karakter Utama (Siswa Maxy) sedang menatap laptop di Co-Working Space Maxy AI Hub.\n**Panel 2**: Meta AI memberikan saran kode Llama 3.3 secara visual di layar.\n**Panel 3**: Siswa tersenyum gembira karena program berhasil dikompilasi!`;
       } else {
         botResponse += `Terima kasih atas instruksi Anda: *"${textToSend}"*.\n\nSebagai asisten AI cerdas berbasis **Llama 3.3 Open Source**, saya dapat membantu Anda menganalisis data, membuat draf konten media sosial untuk WhatsApp/Instagram, merancang naskah komik, hingga membuat ilustrasi instan melalui Meta Imagine. Ada yang ingin kita eksplorasi lebih jauh?`;
       }
@@ -604,7 +604,7 @@ export const MetaAIReplica: React.FC = () => {
 
                   {/* Footer Copyright */}
                   <div className="pt-2 text-[10px] text-slate-500 text-center space-y-1">
-                    <p>Meta © 2026</p>
+ <p>Meta 2026</p>
                     <p className="text-[9px] text-slate-600">
                       Privacy • Terms • AI Terms • Cookies
                     </p>

@@ -1,5 +1,6 @@
 import React, { StrictMode, ErrorInfo, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { RotateCcw } from 'lucide-react';
 import App from './App.tsx';
 import './index.css';
 
@@ -55,7 +56,7 @@ class ErrorBoundary extends React.Component<Props, State> {
             padding: '32px 24px',
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)'
           }}>
-            <div style={{ fontSize: '40px', marginBottom: '12px' }}>⚡</div>
+            <RotateCcw aria-hidden="true" size={36} style={{ marginBottom: '12px', color: '#fbbf24' }} />
             <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '8px', color: '#fbbf24' }}>
               Memuat Ulang AI Navigator
             </h2>
@@ -78,7 +79,7 @@ class ErrorBoundary extends React.Component<Props, State> {
                   cursor: 'pointer'
                 }}
               >
-                🔄 Muat Ulang Halaman
+                Muat Ulang Halaman
               </button>
               <button
                 onClick={() => {
@@ -104,7 +105,7 @@ class ErrorBoundary extends React.Component<Props, State> {
                   cursor: 'pointer'
                 }}
               >
-                🧹 Segarkan Sesi &amp; Lanjutkan
+                Segarkan Sesi &amp; Lanjutkan
               </button>
             </div>
           </div>

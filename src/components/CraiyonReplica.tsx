@@ -542,7 +542,7 @@ export const CraiyonReplica: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex items-center gap-1 px-2 py-1 bg-[#1a1d2e] rounded-md border border-[#2a2f47] text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex-wrap max-w-full">
-                  <span>🇺🇸</span>
+ <span> </span>
                   <span>EN</span>
                 </div>
               </div>
@@ -967,24 +967,24 @@ export const CraiyonReplica: React.FC = () => {
 
                 {/* Quick Inspiration Badges */}
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-[11px]">
-                  <span className="text-slate-500 font-medium">💡 Coba prompt cepat:</span>
+ <span className="text-slate-500 font-medium"> Coba prompt cepat:</span>
                   <button
                     onClick={() => handleSelectInspiration('A cute fox with a red hat in a fairytale autumn forest')}
                     className="px-3 py-1 bg-[#1a1e30] hover:bg-[#252b45] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white rounded-full border border-[#2a304b] transition-colors cursor-pointer"
                   >
-                    🦊 Cutest Fox in Hat
+ Cutest Fox in Hat
                   </button>
                   <button
                     onClick={() => handleSelectInspiration('Futuristic cyberpunk neon city with flying vehicles')}
                     className="px-3 py-1 bg-[#1a1e30] hover:bg-[#252b45] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white rounded-full border border-[#2a304b] transition-colors cursor-pointer"
                   >
-                    🌃 Cyberpunk City
+ Cyberpunk City
                   </button>
                   <button
                     onClick={() => handleSelectInspiration('CTO Maxy Academy coding in cafe with snow background')}
                     className="px-3 py-1 bg-[#1a1e30] hover:bg-[#252b45] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white rounded-full border border-[#2a304b] transition-colors cursor-pointer"
                   >
-                    💻 Maxy Academy CTO
+ Maxy Academy CTO
                   </button>
                 </div>
               </div>
@@ -1131,7 +1131,7 @@ export const CraiyonReplica: React.FC = () => {
 
             <div className="flex items-center gap-3 flex-wrap max-w-full">
               <div className="flex items-center gap-1 px-2 py-0.5 bg-[#181b29] rounded-md border border-[#272d42] text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex-wrap max-w-full">
-                <span>🇺🇸</span>
+ <span> </span>
               </div>
               <button
                 onClick={() => {

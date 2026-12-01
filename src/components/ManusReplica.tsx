@@ -9,7 +9,6 @@ import {
 interface SimSlide {
   title: string;
   body: string;
-  emoji: string;
   gradient: string;
 }
 
@@ -17,11 +16,11 @@ function buildSimResult(prompt: string, taskType: string): { text: string; slide
   const topic = prompt.length > 60 ? prompt.slice(0, 57) + '...' : prompt;
   const isSlide = taskType === 'Create slides';
   const slides: SimSlide[] = isSlide ? [
-    { title: 'Judul & Gambaran Umum', body: `Presentasi profesional tentang: "${topic}"`, emoji: '🎯', gradient: 'from-blue-600 to-indigo-700' },
-    { title: 'Latar Belakang & Konteks', body: 'Situasi saat ini, data tren, dan mengapa topik ini penting untuk dipahami lebih dalam.', emoji: '📊', gradient: 'from-purple-600 to-violet-700' },
-    { title: 'Temuan & Analisis Utama', body: 'Tiga insight kunci yang didukung data visual, grafik, dan perbandingan kompetitif.', emoji: '🔍', gradient: 'from-emerald-600 to-teal-700' },
-    { title: 'Strategi & Solusi', body: 'Rencana tindakan konkret dengan timeline eksekusi, penanggung jawab, dan metrik keberhasilan.', emoji: '🚀', gradient: 'from-orange-500 to-rose-600' },
-    { title: 'Penutup & Next Steps', body: 'Kesimpulan kuat, call-to-action audiens, dan langkah implementasi minggu pertama.', emoji: '✅', gradient: 'from-slate-700 to-slate-900' },
+ { title: 'Judul & Gambaran Umum', body: `Presentasi profesional tentang: "${topic}"`, gradient: 'from-blue-600 to-indigo-700' },
+ { title: 'Latar Belakang & Konteks', body: 'Situasi saat ini, data tren, dan mengapa topik ini penting untuk dipahami lebih dalam.', gradient: 'from-purple-600 to-violet-700' },
+ { title: 'Temuan & Analisis Utama', body: 'Tiga insight kunci yang didukung data visual, grafik, dan perbandingan kompetitif.', gradient: 'from-emerald-600 to-teal-700' },
+ { title: 'Strategi & Solusi', body: 'Rencana tindakan konkret dengan timeline eksekusi, penanggung jawab, dan metrik keberhasilan.', gradient: 'from-orange-500 to-rose-600' },
+ { title: 'Penutup & Next Steps', body: 'Kesimpulan kuat, call-to-action audiens, dan langkah implementasi minggu pertama.', gradient: 'from-slate-700 to-slate-900' },
   ] : [];
   const text = isSlide
     ? `Berikut adalah struktur slide presentasi yang profesional dan siap digunakan mengenai "${topic}".
@@ -74,7 +73,7 @@ Tugas berhasil dianalisis dan diselesaikan secara otonom dalam 4 langkah eksekus
 • Dokumentasi hasil yang terstruktur dan siap digunakan
 • Verifikasi kelengkapan format sudah dilakukan
 
-**Status:** ✅ Selesai — Siap untuk ditinjau dan diimplementasikan.`;
+**Status:** Selesai — Siap untuk ditinjau dan diimplementasikan.`;
   return { text, slides };
 }
 
@@ -178,11 +177,11 @@ export const ManusReplica: React.FC = () => {
     setIsLoading(true);
 
     const initialSteps: ExecutionStep[] = [
-      { id: 1, text: '🔍 Menganalisis permintaan & mengidentifikasi konteks...', status: 'in_progress', timestamp: '00:01' },
-      { id: 2, text: '🧠 Menyusun rencana eksekusi otonom bertahap...', status: 'pending' },
-      { id: 3, text: `⚡ Mengeksekusi modul [${taskType === 'default' ? 'Otonom' : taskType}]...`, status: 'pending' },
-      { id: 4, text: '✨ Memverifikasi kelengkapan dan format hasil...', status: 'pending' },
-      { id: 5, text: '✅ Task selesai dieksekusi oleh Manus Agent.', status: 'pending' },
+ { id: 1, text: ' Menganalisis permintaan & mengidentifikasi konteks...', status: 'in_progress', timestamp: '00:01' },
+ { id: 2, text: ' Menyusun rencana eksekusi otonom bertahap...', status: 'pending' },
+ { id: 3, text: ` Mengeksekusi modul [${taskType === 'default' ? 'Otonom' : taskType}]...`, status: 'pending' },
+ { id: 4, text: ' Memverifikasi kelengkapan dan format hasil...', status: 'pending' },
+ { id: 5, text: ' Task selesai dieksekusi oleh Manus Agent.', status: 'pending' },
     ];
 
     setExecutionLogs(initialSteps);
@@ -265,7 +264,7 @@ export const ManusReplica: React.FC = () => {
         {/* Logo */}
         <div onClick={handleResetToLanding} className="flex items-center gap-2 cursor-pointer group flex-wrap max-w-full">
           <div className="w-6 h-6 rounded-lg bg-white dark:bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-            ✋
+
           </div>
           <span className="text-xl font-bold tracking-tight text-slate-900 font-sans">
             manus
@@ -576,14 +575,14 @@ export const ManusReplica: React.FC = () => {
                       onClick={() => setResultTab('text')}
                       className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${ resultTab === 'text' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                     >
-                      📝 Teks
+ Teks
                     </button>
                     {activeSlides.length > 0 && (
                       <button
                         onClick={() => setResultTab('slides')}
                         className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${ resultTab === 'slides' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                       >
-                        🖼️ Visual Slide
+ ️ Visual Slide
                       </button>
                     )}
                   </div>
@@ -602,7 +601,7 @@ export const ManusReplica: React.FC = () => {
               <div className="flex-1 bg-white border-x border-b border-slate-200 rounded-b-2xl overflow-y-auto shadow-sm min-w-0">
                 {isLoading ? (
                   <div className="h-full flex flex-col items-center justify-center space-y-4 text-center py-16">
-                    <div className="w-12 h-12 rounded-2xl bg-purple-100 border border-purple-200 text-purple-600 flex items-center justify-center font-bold text-xl animate-bounce">✋</div>
+ <div className="w-12 h-12 rounded-2xl bg-purple-100 border border-purple-200 text-purple-600 flex items-center justify-center font-bold text-xl animate-bounce"> </div>
                     <div className="space-y-1">
                       <h4 className="text-sm font-extrabold text-slate-800">Manus Agent Sedang Bekerja...</h4>
                       <p className="text-xs text-slate-500 max-w-sm font-medium">Mengeksekusi rencana secara otonom, melakukan verifikasi, dan menyiapkan hasil akhir.</p>
@@ -640,7 +639,7 @@ export const ManusReplica: React.FC = () => {
                           {/* slide number */}
                           <div className="absolute top-3 right-3 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-black">{i + 1}</div>
                           {/* icon */}
-                          <div className="text-3xl mb-3">{slide.emoji}</div>
+                          <Layout className="w-7 h-7 mb-3" aria-hidden="true" />
                           {/* content */}
                           <h3 className="text-sm font-extrabold leading-tight mb-2">{slide.title}</h3>
                           <p className="text-xs text-white/80 leading-relaxed">{slide.body}</p>
@@ -736,7 +735,7 @@ export const ManusReplica: React.FC = () => {
         <div className="absolute inset-0 bg-slate-100 dark:bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
           <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-center">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl font-bold">
-              ✋
+
             </div>
             <div className="space-y-2">
               <h3 className="text-base font-extrabold text-slate-900">Simulasi Pembelajaran</h3>

@@ -162,7 +162,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
             <Award className="w-4 h-4 text-amber-400" />
-            <span>Sertifikasi CAAI™ &amp; Capstone Project: Tier 2 VIP Master</span>
+ <span>Sertifikasi CAAI &amp; Capstone Project: Tier 2 VIP Master</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -170,7 +170,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
           </h2>
 
           <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-lg mx-auto">
-            Kumpulkan tugas Capstone Project Anda untuk mendapatkan gelar dan <strong>Sertifikat Resmi CAAI™</strong> setelah ditinjau dan disetujui oleh Mentor.
+ Kumpulkan tugas Capstone Project Anda untuk mendapatkan gelar dan <strong>Sertifikat Resmi CAAI </strong> setelah ditinjau dan disetujui oleh Mentor.
           </p>
         </div>
 
@@ -213,7 +213,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
 
           <p className="text-[11px] leading-relaxed opacity-90">
             {isApproved
-              ? 'Selamat! Proyek Capstone Anda telah dinilai dan disetujui resmi oleh Mentor. Judul dan URL pengumpulan telah dikunci untuk penerbitan Sertifikat Resmi CAAI™ Anda.'
+ ? 'Selamat! Proyek Capstone Anda telah dinilai dan disetujui resmi oleh Mentor. Judul dan URL pengumpulan telah dikunci untuk penerbitan Sertifikat Resmi CAAI Anda.'
               : isRevision
               ? 'Mentor meminta perbaikan pada proyek Anda. Silakan pelajari catatan revisi di bawah, perbaiki proyek Anda, dan kirimkan kembali pembaruan link proyek.'
               : isInReview

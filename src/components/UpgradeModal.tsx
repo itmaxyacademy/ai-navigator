@@ -329,7 +329,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
 
           {/* CARD 2: TIER 1: BELAJAR BASIC */}
           <div className={`p-6 sm:p-7 rounded-[2rem] bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 ${
-            currentTier === 'tier1'
+ currentTier === 'tier1' || currentTier === 'tier2'
               ? 'ring-2 ring-amber-500/40 border-amber-500'
               : ''
           }`}>
@@ -399,9 +399,9 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
 
             <button
               onClick={() => handleSelect('tier1')}
-              disabled={currentTier === 'tier1' || isLoading}
+ disabled={currentTier === 'tier1' || currentTier === 'tier2' || isLoading}
               className={`w-full py-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                currentTier === 'tier1' || isLoading
+ currentTier === 'tier1' || currentTier === 'tier2' || isLoading
                   ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                   : finalTier1PriceNum === 0
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-500/20 hover:scale-[1.02]'
@@ -411,12 +411,12 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               {loadingTier === 'tier1' ? (
                 <span>{finalTier1PriceNum === 0 ? 'Mengaktifkan Akses Gratis...' : 'Memproses Pembayaran Xendit...'}</span>
               ) : (
-                <span>{currentTier === 'tier1' ? 'Tier 1 Aktif' : finalTier1PriceNum === 0 ? 'Klaim Gratis dengan Voucher (Rp 0)' : `Pilih Tier 1 (${tier1Price})`}</span>
+ <span>{currentTier === 'tier2' ? 'Termasuk dalam Tier 2' : currentTier === 'tier1' ? 'Tier 1 Aktif' : finalTier1PriceNum === 0 ? 'Klaim Gratis dengan Voucher (Rp 0)' : `Pilih Tier 1 (${tier1Price})`}</span>
               )}
             </button>
           </div>
 
-          {/* CARD 3: TIER 2: FULL MENTORING & CAAI™ CERTIFICATION (DARK SLEEK GOLD) */}
+ {/* CARD 3: TIER 2: FULL MENTORING & CAAI CERTIFICATION (DARK SLEEK GOLD) */}
           <div className={`p-6 sm:p-7 rounded-[2rem] bg-slate-900 text-white border-2 border-[#ffb034] shadow-2xl shadow-[#ffb034]/15 relative flex flex-col justify-between space-y-6 transition-all ${
             currentTier === 'tier2'
               ? 'ring-2 ring-[#ffb034]/70'
@@ -430,10 +430,10 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-mono text-[#ffb034] font-extrabold uppercase tracking-wider">
-                    PRO CAAI™ TIER
+ PRO CAAI TIER
                   </span>
                   <h3 className="text-xl sm:text-2xl font-black text-white mt-0.5 leading-tight">
-                    Tier 2: Full Mentoring &amp; CAAI™ Certification
+ Tier 2: Full Mentoring &amp; CAAI Certification
                   </h3>
                 </div>
                 <span className="px-3.5 py-1 rounded-full bg-[#ffb034] text-slate-900 text-xs font-mono font-black shrink-0 shadow-md">
@@ -455,7 +455,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   </span>
                 </div>
                 <div className="text-3xl font-black text-[#ffb034] tracking-tight">{tier2Price}</div>
-                <div className="text-xs text-slate-300 font-medium mt-1">Sekali bayar • Mentoring + Sertifikasi CAAI™</div>
+ <div className="text-xs text-slate-300 font-medium mt-1">Sekali bayar • Mentoring + Sertifikasi CAAI </div>
                 {activeVoucher && isTier2VoucherEligible && tier2Discount > 0 && (
                   <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-lg border border-emerald-500/40 self-start">
                     <span>Diskon Voucher: -Rp {tier2Discount.toLocaleString('id-ID')}</span>
@@ -483,7 +483,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Sertifikat Resmi Certified Applied AI™ Level 1 (28 JP)</span>
+ <span>Sertifikat Resmi Certified Applied AI Level 1 (28 JP)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />

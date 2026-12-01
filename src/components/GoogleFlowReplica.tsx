@@ -93,7 +93,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Akses cepat ke detail prompt dan benih (seed) konsistensi karakter'
       ],
       howToUse: 'Klik "All Media" di sidebar kiri untuk meninjau seluruh koleksi visual proyek Captain Maxy Maxy Academy.',
-      actionButtonText: '📂 Buka Koleksi All Media'
+ actionButtonText: ' Buka Koleksi All Media'
     },
     'Images': {
       title: 'Images (Galeri Gambar Generasi)',
@@ -106,7 +106,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Ekspor instan dan konversi langsung dari gambar ke animasi video'
       ],
       howToUse: 'Pilih "Images" untuk melihat hasil gambar diam karakter Captain Maxy dan latar belakang logistik.',
-      actionButtonText: '🖼️ Lihat Galeri Gambar'
+ actionButtonText: ' ️ Lihat Galeri Gambar'
     },
     'Videos': {
       title: 'Videos (Galeri Video & Animasi)',
@@ -119,7 +119,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Siap diunduh untuk kebutuhan pembuatan iklan, Reels, dan modul Maxy Academy'
       ],
       howToUse: 'Klik "Videos" untuk meninjau klip video animasi Captain Maxy yang telah digenerasi.',
-      actionButtonText: '🎬 Putar Koleksi Video'
+ actionButtonText: ' Putar Koleksi Video'
     },
     'Characters': {
       title: 'Characters (Karakter Konsisten AI)',
@@ -132,7 +132,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Pengaturan ekspresi emosi dan sudut kamera per adegan'
       ],
       howToUse: 'Gunakan tab "Characters" untuk mendaftarkan dan mengelola karakter utama riset Maxy Academy.',
-      actionButtonText: '👤 Kelola Karakter AI'
+ actionButtonText: ' Kelola Karakter AI'
     },
     'Scenes': {
       title: 'Scenes (Penyusun Adegan & Storyboard)',
@@ -145,7 +145,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Penyelarasan suasana pencahayaan dan gaya visual antar klip'
       ],
       howToUse: 'Klik "Scenes" untuk menyusun alur cerita video animasi Captain Maxy.',
-      actionButtonText: '🎞️ Buka Director Scenes'
+ actionButtonText: ' ️ Buka Director Scenes'
     },
     'Uploads': {
       title: 'Uploads (Unggah Berkas Referensi)',
@@ -158,7 +158,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Penyimpanan aman di cloud Google Flow'
       ],
       howToUse: 'Klik "Uploads" untuk menambahkan logo Maxy Academy atau referensi visual kustom.',
-      actionButtonText: '📤 Unggah Berkas Baru'
+ actionButtonText: ' Unggah Berkas Baru'
     },
     'Tools': {
       title: 'Tools (Alat Pengeditan Lanjutan)',
@@ -171,7 +171,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Sintesis suara narator untuk klip video animation'
       ],
       howToUse: 'Pilih "Tools" untuk memproses efek visual lanjutan pada adegan yang sudah dibuat.',
-      actionButtonText: '🛠️ Buka Tools AI'
+ actionButtonText: ' ️ Buka Tools AI'
     },
     'Trash': {
       title: 'Trash (Keranjang Sampah)',
@@ -184,7 +184,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Manajemen kapasitas penyimpanan proyek'
       ],
       howToUse: 'Buka "Trash" jika Anda tidak sengaja menghapus klip adegan Captain Maxy.',
-      actionButtonText: '🗑️ Buka Trash'
+ actionButtonText: ' ️ Buka Trash'
     },
 
     // Create dropdown items
@@ -199,7 +199,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Proses impor cepat dengan dukungan cloud storage'
       ],
       howToUse: 'Pilih opsi ini dari menu "+" untuk mengunggah bahan visual baru.',
-      actionButtonText: '⬆️ Unggah Berkas'
+ actionButtonText: ' ️ Unggah Berkas'
     },
     'Create Collection': {
       title: 'Create Collection (Buat Bundel Koleksi)',
@@ -212,7 +212,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Kemudahan berbagi dengan tim kerja Maxy Academy'
       ],
       howToUse: 'Gunakan opsi ini untuk membuat grup koleksi adegan baru.',
-      actionButtonText: '📁 Buat Koleksi Baru'
+ actionButtonText: ' Buat Koleksi Baru'
     },
     'Create Character': {
       title: 'Create Character (Daftarkan Karakter Baru)',
@@ -225,7 +225,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Memudahkan pembuatan seri animasi edukasi Maxy Academy'
       ],
       howToUse: 'Klik opsi ini untuk mendaftarkan karakter seperti "Captain Maxy" atau instruktur baru.',
-      actionButtonText: '👤 Buat Karakter'
+ actionButtonText: ' Buat Karakter'
     },
     'Create Scene': {
       title: 'Create Scene (Rancang Adegan Video)',
@@ -238,7 +238,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Pengeset durasi animasi (5s - 10s)'
       ],
       howToUse: 'Pilih "Create Scene" untuk mulai menyusun skrip visual baru.',
-      actionButtonText: '🎬 Buat Adegan Video'
+ actionButtonText: ' Buat Adegan Video'
     },
 
     // Agent Settings Items
@@ -253,7 +253,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Mencegah pemborosan kuota pada pembuatan video berdurasi panjang'
       ],
       howToUse: 'Atur ke "Always" jika Anda ingin memeriksa estimasi waktu sebelum video dibuat.',
-      actionButtonText: '⚙️ Atur Konfirmasi'
+ actionButtonText: ' ️ Atur Konfirmasi'
     },
     'Image generation default': {
       title: 'Image Generation Default (Pengaturan Default Gambar)',
@@ -261,12 +261,12 @@ export const GoogleFlowReplica: React.FC = () => {
       badge: 'Visual Model',
       description: 'Menentukan rasio aspek (16:9, 4:3, 1:1, 3:4, 9:16), jumlah variasi hasil sekaligus (1x, x2, x3, x4), dan jenis model image generator.',
       keyFeatures: [
-        'Pilihan model unggulan: 🍌 Nano Banana 2 & Imagen 3',
+ 'Pilihan model unggulan: Nano Banana 2 & Imagen 3',
         'Variasi rasio sesuai platform target (16:9 Youtube, 9:16 TikTok/Reels)',
         'Mode generasi simultan hingga 4 variasi gambar per prompt'
       ],
       howToUse: 'Sesuaikan rasio aspek ke 16:9 untuk presentasi atau 9:16 untuk konten ponsel.',
-      actionButtonText: '⚙️ Simpan Setting Gambar'
+ actionButtonText: ' ️ Simpan Setting Gambar'
     },
     'Video generation default': {
       title: 'Video Generation Default (Pengaturan Default Video)',
@@ -279,7 +279,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Pilihan output landscape (16:9) atau portrait (9:16)'
       ],
       howToUse: 'Pilih Omni Flash dan rasio 16:9 untuk kualitas sinematik terbaik.',
-      actionButtonText: '⚙️ Simpan Setting Video'
+ actionButtonText: ' ️ Simpan Setting Video'
     },
 
     // View Mode & Filter
@@ -294,7 +294,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Pengaturan "Clear prompt on submit" untuk kemudahan pembaruan prompt'
       ],
       howToUse: 'Klik ikon filter di samping kolom pencarian atas untuk mengatur kenyamanan tampilan galeri.',
-      actionButtonText: '🎛️ Terapkan Pengaturan Tampilan'
+ actionButtonText: ' ️ Terapkan Pengaturan Tampilan'
     },
 
     // More Options Menu Items
@@ -309,7 +309,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Sangat efisien untuk pengarsipan tim Maxy Academy'
       ],
       howToUse: 'Pilih dari menu "⋮" di pojok kanan atas untuk mengunduh proyek.',
-      actionButtonText: '💾 Unduh Proyek ZIP'
+ actionButtonText: ' Unduh Proyek ZIP'
     },
     'Flow Help Center': {
       title: 'Flow Help Center & TV (Pusat Bantuan & Tutorial)',
@@ -322,7 +322,7 @@ export const GoogleFlowReplica: React.FC = () => {
         'Saluran umpan balik langsung ke pengembang Google Flow'
       ],
       howToUse: 'Klik untuk membaca tips dan panduan resmi pembuatan animasi AI.',
-      actionButtonText: '📚 Buka Help Center'
+ actionButtonText: ' Buka Help Center'
     }
   };
 
@@ -376,7 +376,7 @@ export const GoogleFlowReplica: React.FC = () => {
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white'
             }`}
           >
-            💻 Desktop View
+ Desktop View
           </button>
           <button
             onClick={() => setDeviceMode('mobile')}
@@ -386,7 +386,7 @@ export const GoogleFlowReplica: React.FC = () => {
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white'
             }`}
           >
-            📱 Mobile View
+ Mobile View
           </button>
         </div>
       </div>
@@ -1079,8 +1079,8 @@ export const GoogleFlowReplica: React.FC = () => {
                     onChange={(e) => setImageModel(e.target.value)}
                     className="w-full bg-[#12151e] border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 font-semibold"
                   >
-                    <option value="Nano Banana 2">🍌 Nano Banana 2</option>
-                    <option value="Imagen 3 High-Res">✨ Imagen 3 High-Res</option>
+ <option value="Nano Banana 2"> Nano Banana 2</option>
+ <option value="Imagen 3 High-Res"> Imagen 3 High-Res</option>
                   </select>
                 </div>
 
@@ -1333,7 +1333,7 @@ export const GoogleFlowReplica: React.FC = () => {
               </div>
 
               <div className="p-3 bg-indigo-950/40 border border-indigo-800/40 rounded-2xl space-y-1 text-xs">
-                <span className="font-bold text-indigo-300 block">💡 Panduan Penggunaan Maxy Academy:</span>
+ <span className="font-bold text-indigo-300 block"> Panduan Penggunaan Maxy Academy:</span>
                 <p className="text-slate-600 dark:text-slate-300">{explanationModal.howToUse}</p>
               </div>
 

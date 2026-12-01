@@ -98,7 +98,7 @@ export const CopilotReplica: React.FC = () => {
         'Data tidak digunakan untuk pelatihan model kecerdasan buatan',
         'Perlindungan privasi ekstra untuk data sensitif perusahaan atau pribadi'
       ],
-      howToUse: 'Klik tombol [💬 Temporary] di sudut kanan atas header untuk mengaktifkan atau mematikan mode sementara.'
+ howToUse: 'Klik tombol [ Temporary] di sudut kanan atas header untuk mengaktifkan atau mematikan mode sementara.'
     },
     'new-chat': {
       title: 'New Chat (Mulai Sesi Percakapan Baru)',
@@ -700,7 +700,7 @@ export const CopilotReplica: React.FC = () => {
               }`}
             >
               <div className="w-3.5 h-3.5 rounded-full border border-dashed border-cyan-400 flex items-center justify-center text-[8px]">
-                💬
+
               </div>
               <span>Temporary</span>
             </button>

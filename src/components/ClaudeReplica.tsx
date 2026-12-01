@@ -260,7 +260,7 @@ export const ClaudeReplica: React.FC = () => {
       let hasArtifact = false;
       if (textToSend.toLowerCase().includes('code') || textToSend.toLowerCase().includes('buatkan') || textToSend.toLowerCase().includes('ui') || textToSend.toLowerCase().includes('gambar')) {
         hasArtifact = true;
-        aiText += `\n\n✨ **Artifacts Diperbarui**: Jendela pratinjau komponen React interaktif telah dirender secara live di panel samping!`;
+ aiText += `\n\n **Artifacts Diperbarui**: Jendela pratinjau komponen React interaktif telah dirender secara live di panel samping!`;
       }
 
       setMessages(prev => [...prev, { sender: 'ai', text: aiText, hasArtifact }]);
@@ -712,7 +712,7 @@ export const ClaudeReplica: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center text-slate-900 dark:text-white text-lg font-bold shadow-lg shadow-orange-500/20">
-                      ✳
+
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif text-neutral-100 font-medium tracking-tight">
                       Good afternoon, Maxy Academy
@@ -941,13 +941,13 @@ export const ClaudeReplica: React.FC = () => {
                     onClick={() => handleSendPrompt('Buatkan draf penulisan email profesional untuk mitra bisnis.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
-                    <span>✏️</span> Write
+ <span> ️</span> Write
                   </button>
                   <button
                     onClick={() => handleSendPrompt('Jelaskan konsep dasar Machine Learning dengan analogi sederhana.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
-                    <span>🎓</span> Learn
+ <span> </span> Learn
                   </button>
                   <button
                     onClick={() => handleSendPrompt('Buatkan komponen button React dengan Tailwind CSS.')}
@@ -959,13 +959,13 @@ export const ClaudeReplica: React.FC = () => {
                     onClick={() => handleSendPrompt('Berikan tips manajemen waktu kerja harian.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
-                    <span>☕</span> Life stuff
+ <span> </span> Life stuff
                   </button>
                   <button
                     onClick={() => handleSendPrompt('Rekomendasikan ide proyek AI inovatif untuk portofolio.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
-                    <span>💡</span> Claude&apos;s choice
+ <span> </span> Claude&apos;s choice
                   </button>
                 </div>
 
@@ -991,7 +991,7 @@ export const ClaudeReplica: React.FC = () => {
                             'Maxy Academy'
                           ) : (
                             <>
-                              <span className="text-amber-400">✳ Claude ({selectedModel})</span>
+ <span className="text-amber-400"> Claude ({selectedModel})</span>
                             </>
                           )}
                         </span>
@@ -1024,7 +1024,7 @@ export const ClaudeReplica: React.FC = () => {
                           </div>
                           <div className="p-4 bg-[#222222] rounded-lg text-center flex items-center justify-center">
                             <button className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-neutral-950 font-bold rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all text-xs">
-                              ✨ Live Interaktif Component Claude
+ Live Interaktif Component Claude
                             </button>
                           </div>
                         </div>
@@ -1081,7 +1081,7 @@ export const ClaudeReplica: React.FC = () => {
             <div className="flex items-start justify-between border-b border-neutral-700 pb-4">
               <div className="flex items-center gap-3 flex-wrap max-w-full">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold">
-                  ✳
+
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap max-w-full">
@@ -1129,7 +1129,7 @@ export const ClaudeReplica: React.FC = () => {
 
               {/* How To Use Section */}
               <div className="p-3 bg-amber-950/30 border border-amber-800/40 rounded-xl text-amber-200">
-                <div className="font-bold text-[11px] mb-1">💡 Cara Menggunakan:</div>
+ <div className="font-bold text-[11px] mb-1"> Cara Menggunakan:</div>
                 <p>{activeModal.howToUse}</p>
               </div>
             </div>
