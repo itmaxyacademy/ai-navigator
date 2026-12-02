@@ -788,195 +788,92 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   <div className="w-full pt-1">
                     {isFullyCompleted ? (
                       hasTier2 ? (
-                        <div className="space-y-3">
-                          <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5 pt-1">
-                            <ShieldCheck className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300" />
-                            <span>Dokumen Sertifikat yang Tersedia (Dapat Diklaim Keduanya):</span>
-                          </div>
+                        (() => {
+                          const rawCapStatus = (progress.capstoneStatus || (progress.capstoneSubmission ? 'submitted' : 'not_started')).toLowerCase();
+                          const isCapApproved = rawCapStatus === 'approved';
+                          const isCapRevision = rawCapStatus === 'revision' || rawCapStatus === 'rejected';
+                          const isCapInReview = rawCapStatus === 'in_review' || rawCapStatus === 'submitted';
+                          const capTitle = progress.capstoneTitle || progress.capstoneSubmission?.title;
+                          const capLink = isCapRevision
+                            ? 'Perbaiki & kumpulkan ulang Capstone'
+                            : isCapInReview
+                            ? 'Lihat status review Capstone'
+                            : 'Kumpulkan Capstone untuk Sertifikat CAAI';
 
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
- {/* Card 1: Sertifikat Resmi CAAI */}
-                            {(() => {
-                              const rawCapStatus = (progress.capstoneStatus || (progress.capstoneSubmission ? 'submitted' : 'not_started')).toLowerCase();
-                              const isCapApproved = rawCapStatus === 'approved';
-                              const isCapRevision = rawCapStatus === 'revision' || rawCapStatus === 'rejected';
-                              const isCapInReview = rawCapStatus === 'in_review' || rawCapStatus === 'submitted';
-                              const capTitle = progress.capstoneTitle || progress.capstoneSubmission?.title;
-
-                              return (
-                                <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 flex flex-col justify-between transition-all relative overflow-hidden shadow-2xs hover:border-slate-300 dark:hover:border-slate-700">
-                                  <div className="space-y-3">
-                                    <div className="flex items-start justify-between gap-3">
-                                      <div className="flex items-center gap-2.5">
-                                        <div className="w-8 h-8 rounded-lg bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-amber-400 shrink-0">
-                                          <Award className="w-4 h-4 stroke-[1.75]" />
-                                        </div>
-                                        <div>
-                                          <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
- Sertifikat Resmi CAAI
-                                          </h4>
-                                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium block mt-0.5">
-                                            Certified AI Associate • Capstone Project Track
-                                          </span>
-                                        </div>
-                                      </div>
-
-                                      {isCapApproved ? (
-                                        <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold shrink-0">
-                                          Disetujui Mentor
-                                        </span>
-                                      ) : isCapRevision ? (
-                                        <span className="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20 text-[10px] font-bold shrink-0">
-                                          Perlu Revisi
-                                        </span>
-                                      ) : isCapInReview ? (
-                                        <span className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 text-[10px] font-bold shrink-0">
-                                          Sedang Direview
-                                        </span>
-                                      ) : (
-                                        <span className="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300/60 dark:border-slate-700 text-[10px] font-bold shrink-0">
-                                          Belum Dikumpulkan
-                                        </span>
-                                      )}
-                                    </div>
-
-                                    {/* Capstone Details Box */}
-                                    <div className="p-3 rounded-xl bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs space-y-1.5">
-                                      {capTitle ? (
-                                        <div className="space-y-1">
-                                          <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 text-[11px] font-medium">
-                                            <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                                            <span className="truncate">Proyek: <strong className="text-slate-900 dark:text-white font-semibold">"{capTitle}"</strong></span>
-                                          </div>
-                                          {progress.capstoneScore !== undefined && progress.capstoneScore !== null && (
-                                            <div className="text-[10.5px] text-emerald-600 dark:text-emerald-400 font-bold pl-5">
-                                              Nilai Evaluasi: {progress.capstoneScore}/100 • Lulus
-                                            </div>
-                                          )}
-                                          {isCapRevision && progress.capstoneNotes && (
-                                            <div className="text-[10px] text-rose-600 dark:text-rose-400 font-medium pl-5 pt-0.5 italic">
-                                              Catatan: "{progress.capstoneNotes}"
-                                            </div>
-                                          )}
-                                        </div>
-                                      ) : (
-                                        <p className="text-slate-500 dark:text-slate-400 text-[10.5px] leading-relaxed">
- Kumpulkan laporan proyek akhir (Capstone) untuk dievaluasi oleh dewan penguji sebelum menerbitkan Sertifikat Resmi CAAI .
-                                        </p>
-                                      )}
-                                    </div>
+                          return (
+                            <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-3">
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="flex items-center gap-2.5">
+                                  <div className="w-8 h-8 rounded-lg bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-amber-400 shrink-0">
+                                    <Award className="w-4 h-4 stroke-[1.75]" />
                                   </div>
-
-                                  <div className="pt-3.5 space-y-1.5">
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        if (isCapApproved && onOpenCertificateModal) {
-                                          onOpenCertificateModal('capstone');
-                                        } else if (onOpenCapstoneModal) {
-                                          onOpenCapstoneModal();
-                                        }
-                                      }}
-                                      className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs active:scale-[0.99] ${
-                                        isCapApproved
-                                          ? 'bg-slate-900 hover:bg-slate-800 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950'
-                                          : isCapRevision
-                                          ? 'bg-rose-700 hover:bg-rose-600 text-white'
-                                          : isCapInReview
-                                          ? 'bg-slate-800 hover:bg-slate-700 text-white dark:bg-slate-800 dark:hover:bg-slate-700'
-                                          : 'bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700'
-                                      }`}
-                                    >
-                                      <Award className="w-3.5 h-3.5 stroke-[1.75]" />
-                                      <span>
-                                        {isCapApproved
- ? 'Cetak Sertifikat Resmi CAAI '
-                                          : isCapRevision
-                                          ? 'Perbaiki & Kumpulkan Ulang'
-                                          : isCapInReview
-                                          ? 'Lihat Status Review Capstone'
-                                          : 'Kumpulkan Capstone Project'}
-                                      </span>
-                                    </button>
-
-                                    {/* Action link for log/details */}
-                                    {isCapApproved ? (
-                                      <div className="text-center text-[10px] text-slate-500 dark:text-slate-400 font-medium py-0.5">
-                                        Data proyek terkunci &amp; diverifikasi
-                                      </div>
-                                    ) : (capTitle || isCapRevision) && !isCapInReview && onOpenCapstoneModal ? (
-                                      <button
-                                        type="button"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          onOpenCapstoneModal();
-                                        }}
-                                        className="w-full text-center text-[10.5px] text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white font-medium transition-colors cursor-pointer py-0.5"
-                                      >
-                                        {isCapRevision ? 'Lihat Feedback & Detail Pengumpulan' : 'Lihat Detail Pengumpulan'}
-                                      </button>
-                                    ) : null}
+                                  <div>
+                                    <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+                                      {isCapApproved ? 'Sertifikat Resmi CAAI' : 'Sertifikat Completion'}
+                                    </h4>
+                                    <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium block mt-0.5">
+                                      {isCapApproved ? 'Certified AI Associate • Capstone Project Track' : 'Kurikulum Lengkap 29 Modul (29 JP)'}
+                                    </span>
                                   </div>
                                 </div>
-                              );
-                            })()}
+                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold shrink-0">
+                                  {isCapApproved ? 'Disetujui Mentor' : 'Siap Diunduh'}
+                                </span>
+                              </div>
 
-                            {/* Card 2: Sertifikat Completion (29 JP) */}
-                            <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 flex flex-col justify-between shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all">
-                              <div className="space-y-3">
-                                <div className="flex items-start justify-between gap-3">
-                                  <div className="flex items-center gap-2.5">
-                                    <div className="w-8 h-8 rounded-lg bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-200 shrink-0">
-                                      <FileText className="w-4 h-4 stroke-[1.75]" />
+                              <div className="p-3 rounded-xl bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+                                {isCapApproved && capTitle ? (
+                                  <>
+                                    <div className="flex items-center gap-1.5 font-medium">
+                                      <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                      <span className="truncate">Proyek: <strong className="text-slate-900 dark:text-white font-semibold">"{capTitle}"</strong></span>
                                     </div>
-                                    <div>
-                                      <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
-                                        Sertifikat Completion
-                                      </h4>
-                                      <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium block mt-0.5">
-                                        Kurikulum Lengkap 29 Modul (29 JP)
-                                      </span>
-                                    </div>
-                                  </div>
-
-                                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold shrink-0">
-                                    Siap Diunduh
-                                  </span>
-                                </div>
-
-                                <div className="p-3 rounded-xl bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs space-y-1">
-                                  <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold text-[10.5px]">
+                                    {progress.capstoneScore != null && (
+                                      <div className="text-[10.5px] text-emerald-600 dark:text-emerald-400 font-bold pl-5">
+                                        Nilai Evaluasi: {progress.capstoneScore}/100 • Lulus
+                                      </div>
+                                    )}
+                                  </>
+                                ) : (
+                                  <div className="flex items-center gap-1.5 font-semibold">
                                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                     <span>29 Modul Selesai (29 Jam Pelajaran Terstruktur)</span>
                                   </div>
-                                  <p className="text-slate-500 dark:text-slate-400 text-[10.5px] leading-relaxed">
-                                    Diterbitkan langsung beserta lampiran transkrip kurikulum akademik dan nomor verifikasi resmi.
-                                  </p>
-                                </div>
+                                )}
+                                {isCapRevision && progress.capstoneNotes && (
+                                  <div className="text-[10px] text-rose-600 dark:text-rose-400 font-medium italic">
+                                    Catatan Capstone: "{progress.capstoneNotes}"
+                                  </div>
+                                )}
                               </div>
 
-                              <div className="pt-3.5 space-y-1.5">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onOpenCertificateModal?.(isCapApproved ? 'capstone' : 'completion');
+                                }}
+                                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs active:scale-[0.99]"
+                              >
+                                <Award className="w-3.5 h-3.5 stroke-[1.75]" />
+                                <span>{isCapApproved ? 'Cetak Sertifikat Resmi CAAI' : 'Download Sertifikat Completion (29 JP)'}</span>
+                              </button>
+
+                              {!isCapApproved && onOpenCapstoneModal && (
                                 <button
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    if (onOpenCertificateModal) {
-                                      onOpenCertificateModal('completion');
-                                    }
+                                    onOpenCapstoneModal();
                                   }}
-                                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white border border-transparent dark:border-slate-700/80 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs active:scale-[0.99]"
+                                  className="w-full text-center text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white font-semibold underline underline-offset-2 transition-colors cursor-pointer py-0.5"
                                 >
-                                  <FileText className="w-3.5 h-3.5 stroke-[1.75]" />
-                                  <span>Download Sertifikat Completion (29 JP)</span>
+                                  {capLink}
                                 </button>
-                                <div className="text-center text-[10px] text-slate-500 dark:text-slate-400 font-medium py-0.5">
-                                  Tersedia &amp; dapat diunduh kapan saja
-                                </div>
-                              </div>
+                              )}
                             </div>
-                          </div>
-                        </div>
+                          );
+                        })()
                       ) : (
                         /* Tier 1 Completed Action Card */
                         <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
