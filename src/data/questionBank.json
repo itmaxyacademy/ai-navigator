@@ -7810,7 +7810,7 @@
           "options": [
             {
               "id": "a",
-              "text": "lagu santai yang enak didengar saat akhir pekan, tidak terlalu keras dan menyenangkan"
+              "text": "Lagu santai yang enak didengar saat akhir pekan, tidak terlalu keras dan menyenangkan"
             },
             {
               "id": "b",
@@ -8170,11 +8170,11 @@
           "options": [
             {
               "id": "a",
-              "text": "lagu Indonesia yang terdengar tradisional dan modern"
+              "text": "Lagu Indonesia yang terdengar tradisional dan modern"
             },
             {
               "id": "b",
-              "text": "musik daerah dengan sentuhan kekinian, suasana nusantara, dan nuansa yang megah"
+              "text": "Musik daerah dengan sentuhan kekinian, suasana nusantara, dan nuansa yang megah"
             },
             {
               "id": "c",
@@ -8182,7 +8182,7 @@
             },
             {
               "id": "d",
-              "text": "gamelan, gamelan tradisional, musik gamelan khas"
+              "text": "Gamelan, gamelan tradisional, musik gamelan khas"
             }
           ],
           "correctOptionId": "c",
@@ -8440,19 +8440,19 @@
           "options": [
             {
               "id": "a",
-              "text": "langsung menjalankannya dengan data pelanggan karena AI sudah menguji sendiri semua fitur"
+              "text": "Langsung menjalankannya dengan data pelanggan karena AI sudah menguji sendiri semua fitur"
             },
             {
               "id": "b",
-              "text": "menyebarkannya ke semua pelanggan lebih dulu"
+              "text": "Menyebarkannya ke semua pelanggan lebih dulu"
             },
             {
               "id": "c",
-              "text": "memeriksa kode, alur data, dan penanganan kunci, lalu mengujinya dengan data contoh"
+              "text": "Memeriksa kode, alur data, dan penanganan kunci, lalu mengujinya dengan data contoh"
             },
             {
               "id": "d",
-              "text": "menaikkan thinking level agar kode lebih aman"
+              "text": "Menaikkan thinking level agar kode lebih aman"
             }
           ],
           "correctOptionId": "c",
@@ -8584,19 +8584,19 @@
           "options": [
             {
               "id": "a",
-              "text": "sumber bisa karangan atau tidak sesuai, sehingga perlu dibuka dan dicek"
+              "text": "Sumber bisa karangan atau tidak sesuai, sehingga perlu dibuka dan dicek"
             },
             {
               "id": "b",
-              "text": "sumber akan otomatis ditandai model sebagai tidak terverifikasi bila meragukan"
+              "text": "Sumber akan otomatis ditandai model sebagai tidak terverifikasi bila meragukan"
             },
             {
               "id": "c",
-              "text": "sumber hanya dapat dibuka dengan akun berbayar"
+              "text": "Sumber hanya dapat dibuka dengan akun berbayar"
             },
             {
               "id": "d",
-              "text": "kutipan model sudah diverifikasi saat dibuat sehingga aman dipakai"
+              "text": "Kutipan model sudah diverifikasi saat dibuat sehingga aman dipakai"
             }
           ],
           "correctOptionId": "a",
@@ -8608,19 +8608,19 @@
           "options": [
             {
               "id": "a",
-              "text": "apakah model yang dipakai mendukung thinking level tinggi untuk semua jenis prompt"
+              "text": "Apakah model yang dipakai mendukung thinking level tinggi untuk semua jenis prompt"
             },
             {
               "id": "b",
-              "text": "ketentuan Gemini API tentang penggunaan data pada tier tersebut"
+              "text": "Ketentuan Gemini API tentang penggunaan data pada tier tersebut"
             },
             {
               "id": "c",
-              "text": "apakah prompt sudah memakai system instructions"
+              "text": "Apakah prompt sudah memakai system instructions"
             },
             {
               "id": "d",
-              "text": "apakah token masukan masih di bawah batas konteks"
+              "text": "Apakah token masukan masih di bawah batas konteks"
             }
           ],
           "correctOptionId": "b",
@@ -8680,19 +8680,19 @@
           "options": [
             {
               "id": "a",
-              "text": "menambahkan kata \"singkat\" sepuluh kali"
+              "text": "Menambahkan kata \"singkat\" sepuluh kali"
             },
             {
               "id": "b",
-              "text": "menaikkan temperature"
+              "text": "Menaikkan temperature"
             },
             {
               "id": "c",
-              "text": "menurunkan thinking level ke paling rendah agar model berhenti menulis terlalu panjang"
+              "text": "Menurunkan thinking level ke paling rendah agar model berhenti menulis terlalu panjang"
             },
             {
               "id": "d",
-              "text": "menambahkan batas yang jelas, misalnya \"maksimal lima poin, tiap poin satu kalimat\""
+              "text": "Menambahkan batas yang jelas, misalnya \"maksimal lima poin, tiap poin satu kalimat\""
             }
           ],
           "correctOptionId": "d",
@@ -9440,7 +9440,7 @@
             },
             {
               "id": "b",
-              "text": "menambahkan ringkasan rapat lengkap di bawah draf"
+              "text": "Menambahkan ringkasan rapat lengkap di bawah draf"
             },
             {
               "id": "c",
@@ -9448,7 +9448,7 @@
             },
             {
               "id": "d",
-              "text": "mengganti seluruh draf dengan versi dari Ask Fathom tanpa membaca ulang isinya"
+              "text": "Mengganti seluruh draf dengan versi dari Ask Fathom tanpa membaca ulang isinya"
             }
           ],
           "correctOptionId": "c",
