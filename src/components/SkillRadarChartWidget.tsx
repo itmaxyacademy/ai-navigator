@@ -189,7 +189,7 @@ export const SkillRadarChartWidget: React.FC<SkillRadarChartWidgetProps> = React
               className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                 isSelected
                   ? 'bg-indigo-600 border-indigo-500 text-white shadow-md'
-                  : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white'
+                  : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span className="text-[10px] font-bold block truncate">{ds.shortDomain}</span>

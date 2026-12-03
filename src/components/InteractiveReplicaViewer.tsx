@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { generateWithGemini } from '../services/gemini';
 import { 
-  Sparkles, Info, Send, Copy, Check, ChevronRight, RefreshCw,
+  Sparkles, Info, Send, Copy, Check, ChevronLeft, ChevronRight, RefreshCw,
   Code2, Brain, Terminal, Eye, ExternalLink, Target
 } from 'lucide-react';
 import { CourseModule, RCTFState } from '../types';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
+import { FormattedOutput } from './FormattedOutput';
 
 // Lazy loaded AI Tool Replicas for optimal initial page load speed
 const ChatGPTReplica = React.lazy(() => import('./ChatGPTReplica').then(m => ({ default: m.ChatGPTReplica })));
@@ -88,6 +89,10 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   const [currentResponse, setCurrentResponse] = useState<string>(replica.simulatedResponse);
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [rightTab, setRightTab] = useState<'features' | 'checkpoint'>('features');
+  const [hotspotPage, setHotspotPage] = useState(0);
+  const HOTSPOTS_PER_PAGE = 3;
+  const isCheckpointDone = completedCheckpoints?.includes(replicaQuestion.id) ?? false;
 
   const triggerPracticeVerified = () => {
  if (!isPracticeVerified && onCompleteCheckpoint) {
@@ -106,6 +111,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
       setUserPrompt(replica.initialPrompt);
     }
     setCurrentResponse(replica.simulatedResponse);
+    setHotspotPage(0);
+    setRightTab('features');
   }, [module.id]);
 
   // Handler for RCTF input updates with real-time prompt sync
@@ -237,7 +244,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   };
 
   return (
- <div className="brand-simulator space-y-6 text-slate-900">
+ <div className="brand-simulator space-y-6 text-slate-900 dark:text-slate-100">
       {/* Top Banner Guide (Dark Navy matching Roadmap Group Banner) */}
       <div className="bg-[#0d1322] border border-slate-800 rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xl text-white">
         <div className="space-y-1.5 max-w-2xl">
@@ -293,7 +300,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
       </div>
 
       {/* Main Interactive Workspace Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Simulated Interface Replica (8 cols) */}
  <div className="lg:col-span-8 space-y-4" onClick={triggerPracticeVerified}>
           <React.Suspense fallback={<ReplicaLoadingFallback />}>
@@ -354,76 +361,76 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           ) : module.id === 29 || module.slug === 'notion' || module.slug === 'notion-ai' || (replica?.llmName && replica.llmName.toLowerCase().includes('notion')) ? (
             <NotionAiReplica />
           ) : (
-            <div className="relative rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+            <div className="relative rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1322] overflow-hidden shadow-sm">
               {/* Top Bar Replica Header */}
-              <div className="bg-slate-100 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+              <div className="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-5 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5">
                     <div className="w-3 h-3 rounded-full bg-rose-500/80" />
                     <div className="w-3 h-3 rounded-full bg-amber-500/80" />
                     <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
                   </div>
-                  <span className="text-xs font-black text-slate-800 flex items-center gap-2 ml-2">
-                    <Terminal className="w-4 h-4 text-indigo-600" />
+                  <span className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-2 ml-2">
+                    <Terminal className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     {replica.llmName} Simulator
                   </span>
                 </div>
 
-                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-white text-indigo-700 border border-slate-200">
+                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-700">
                   {replica.badgeText}
                 </span>
               </div>
 
             {/* Special Interactive Controls Section per Module */}
             {module.id === 1 && (
-              <div className="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 space-y-4">
+              <div className="p-5 sm:p-6 bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs sm:text-sm font-black text-amber-700 flex items-center gap-2">
+                  <span className="text-xs sm:text-sm font-black text-amber-700 dark:text-amber-400 flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-500" /> Formula RCTF Interactive Builder
                   </span>
-                  <span className="text-[10px] text-slate-500 font-mono">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                     Edit parameter untuk memperbarui prompt box
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="space-y-1">
-                    <label className="text-[11px] text-amber-800 font-bold block">[R] ROLE (Peran AI):</label>
+                    <label className="text-[11px] text-amber-800 dark:text-amber-300 font-bold block">[R] ROLE (Peran AI):</label>
                     <input
                       type="text"
                       value={rctf.role}
                       onChange={(e) => handleRctfChange('role', e.target.value)}
-                      className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:outline-none transition-colors shadow-xs"
+                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:border-amber-500 focus:outline-none transition-colors shadow-xs"
                       placeholder="Peran AI..."
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[11px] text-sky-800 font-bold block">[C] CONTEXT (Konteks Situasi):</label>
+                    <label className="text-[11px] text-sky-800 dark:text-sky-300 font-bold block">[C] CONTEXT (Konteks Situasi):</label>
                     <input
                       type="text"
                       value={rctf.context}
                       onChange={(e) => handleRctfChange('context', e.target.value)}
-                      className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none transition-colors shadow-xs"
+                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:border-sky-500 focus:outline-none transition-colors shadow-xs"
                       placeholder="Konteks situasi..."
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[11px] text-emerald-800 font-bold block">[T] TASK (Tugas Utama):</label>
+                    <label className="text-[11px] text-emerald-800 dark:text-emerald-300 font-bold block">[T] TASK (Tugas Utama):</label>
                     <input
                       type="text"
                       value={rctf.task}
                       onChange={(e) => handleRctfChange('task', e.target.value)}
-                      className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none transition-colors shadow-xs"
+                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none transition-colors shadow-xs"
                       placeholder="Tugas utama..."
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[11px] text-purple-800 font-bold block">[F] FORMAT (Format Output):</label>
+                    <label className="text-[11px] text-purple-800 dark:text-purple-300 font-bold block">[F] FORMAT (Format Output):</label>
                     <input
                       type="text"
                       value={rctf.format}
                       onChange={(e) => handleRctfChange('format', e.target.value)}
-                      className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:outline-none transition-colors shadow-xs"
+                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:border-purple-500 focus:outline-none transition-colors shadow-xs"
                       placeholder="Format output..."
                     />
                   </div>
@@ -489,7 +496,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             )}
 
             {/* Main Interactive Chat Area */}
-            <div className="p-6 space-y-4 min-h-[360px] max-h-[480px] overflow-y-auto relative bg-slate-50/60">
+            <div className="p-6 space-y-4 min-h-[360px] max-h-[480px] overflow-y-auto relative bg-slate-50/60 dark:bg-slate-950/60">
               {/* User Prompt Bubble */}
               <div className="flex justify-end">
                 <div className="bg-indigo-600 text-white rounded-3xl rounded-tr-none px-5 py-3.5 max-w-lg text-xs leading-relaxed shadow-md">
@@ -504,14 +511,14 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
               {/* AI Thought Accordion for DeepSeek (Module 8) */}
               {module.id === 8 && showThoughtAccordion && (
-                <div className="bg-white border border-blue-200 rounded-2xl p-4 text-xs space-y-2 shadow-xs">
-                  <div className="flex items-center justify-between text-blue-700 font-mono text-[11px] font-bold">
+                <div className="bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 rounded-2xl p-4 text-xs space-y-2 shadow-xs">
+                  <div className="flex items-center justify-between text-blue-700 dark:text-blue-300 font-mono text-[11px] font-bold">
                     <span className="flex items-center gap-1.5">
                       <Brain className="w-4 h-4" /> &lt;thought&gt; (Proses Berpikir R1 - 4.2 Detik)
                     </span>
-                    <span className="text-[10px] text-slate-500">MoE Activated</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">MoE Activated</span>
                   </div>
-                  <p className="text-slate-700 font-mono text-[11px] leading-relaxed italic bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <p className="text-slate-700 dark:text-slate-300 font-mono text-[11px] leading-relaxed italic bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                     1. Menganalisis batasan teka-teki: Kotak Apel, Jeruk, dan Campuran. All labels are wrong.<br />
                     2. Menguji pilihan kotak pertama: Jika membuka &apos;Campuran&apos;, isinya tidak mungkin campuran (karena label salah). Maka isinya 100% murni.<br />
                     3. Menarik deduksi logis secara berantai untuk sisa 2 kotak lainnya...
@@ -521,24 +528,25 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
               {/* AI Response Bubble */}
               <div className="flex justify-start">
-                <div className="bg-white border border-slate-200 text-slate-800 rounded-3xl rounded-tl-none p-5 sm:p-6 max-w-xl text-xs leading-relaxed space-y-3 shadow-md">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                    <span className="font-black text-amber-700 flex items-center gap-1.5">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-3xl rounded-tl-none p-5 sm:p-6 max-w-xl text-xs leading-relaxed space-y-3 shadow-md">
+                  <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                    <span className="font-black text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4 text-amber-500" />
                       Respon {replica.llmName}
                     </span>
                     <button
                       onClick={handleCopyPrompt}
-                      className="text-slate-500 hover:text-slate-900 flex items-center gap-1 text-[11px] font-bold cursor-pointer"
+                      className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 text-[11px] font-bold cursor-pointer"
                     >
-                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                       {copied ? 'Tersalin' : 'Salin Respon'}
                     </button>
                   </div>
 
-                  <div className="whitespace-pre-line text-slate-700 font-normal leading-relaxed text-xs sm:text-sm">
-                    {currentResponse}
-                  </div>
+                  <FormattedOutput
+                    text={currentResponse}
+                    className="text-slate-700 dark:text-slate-200 font-normal leading-relaxed text-xs sm:text-sm"
+                  />
 
                   {/* Claude Artifacts Window Panel Mockup inside */}
                   {module.id === 3 && showArtifactPanel && (
@@ -580,15 +588,15 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             </div>
 
             {/* Bottom Interactive Prompt Input Box */}
-            <div className="bg-white border-t border-slate-200 p-4 sm:p-5 space-y-3">
+            <div className="bg-white dark:bg-[#0d1322] border-t border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3">
               {module.id === 1 ? (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-black text-slate-800 flex items-center gap-1.5">
+                    <label className="text-[11px] font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4 text-amber-500" />
                       Hasil Prompt Box (Terupdate Otomatis 4 Baris):
                     </label>
-                    <span className="text-[10px] text-slate-500 font-mono">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                       Format Baris Terpisah [R, C, T, F]
                     </span>
                   </div>
@@ -597,14 +605,14 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                     value={userPrompt}
                     onChange={(e) => setUserPrompt(e.target.value)}
                     placeholder="Hasil prompt terstruktur..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs font-mono text-slate-900 leading-relaxed focus:outline-none focus:border-indigo-500 resize-none shadow-inner"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 text-xs font-mono text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:border-indigo-500 resize-none shadow-inner"
                   />
                   <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
                     <button
                       onClick={handleCopyPrompt}
-                      className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-2 border border-slate-200 transition-colors cursor-pointer"
+                      className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl flex items-center gap-2 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
                     >
-                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-indigo-600" />}
+                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
                       {copied ? 'Tersalin!' : 'Salin Prompt Box'}
                     </button>
                     <button
@@ -624,7 +632,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                     value={userPrompt}
                     onChange={(e) => setUserPrompt(e.target.value)}
                     placeholder={`Tulis atau ubah instruksi untuk ${replica.llmName}...`}
-                    className="flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white"
+                    className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900"
                   />
                   <button
                     onClick={handleExecutePrompt}
@@ -642,47 +650,126 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           </React.Suspense>
         </div>
 
-        {/* Right Column: Feature Breakdown Cards (4 cols) */}
+        {/* Right Column: Feature Breakdown & Checkpoint (4 cols, Tabbed + Paginated) */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm text-slate-900">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2">
-                <Info className="w-4 h-4 text-amber-500" />
-                Panduan Fitur Platform
-              </h3>
-              <span className="text-[10px] text-slate-500 font-mono font-bold">
-                {replica.hotspots.length} Fitur Utama
-              </span>
-            </div>
-
-            {/* Feature Cards List */}
-            <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
-              {replica.hotspots.map((hotspot) => (
-                <div
-                  key={hotspot.id}
-                  className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 transition-all hover:border-slate-300"
+          <div className="bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4 shadow-sm text-slate-900 dark:text-slate-100">
+            {/* Compact Tab Switcher */}
+            {onCompleteCheckpoint ? (
+              <div className="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <button
+                  onClick={() => setRightTab('features')}
+                  className={`py-2 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                    rightTab === 'features'
+                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                      {hotspot.title}
-                    </h4>
-                    {hotspot.tag && (
-                      <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                        {hotspot.tag}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed font-normal">
-                    {hotspot.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+                  <Info className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <span>Fitur ({replica.hotspots.length})</span>
+                </button>
+                <button
+                  onClick={() => setRightTab('checkpoint')}
+                  className={`py-2 px-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                    rightTab === 'checkpoint'
+                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Sparkles className={`w-3.5 h-3.5 shrink-0 ${isCheckpointDone ? 'text-emerald-500' : 'text-purple-500'}`} />
+                  <span>Checkpoint</span>
+                  {isCheckpointDone && <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />}
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 className="font-black text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
+                  <Info className="w-4 h-4 text-amber-500" />
+                  Panduan Fitur Platform
+                </h3>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-bold">
+                  {replica.hotspots.length} Fitur Utama
+                </span>
+              </div>
+            )}
 
-            {/* Mid-Module Checkpoint */}
-            {onCompleteCheckpoint && (
-              <div className="pt-2">
+            {/* Tab 1: Paginated Feature Cards List */}
+            {(rightTab === 'features' || !onCompleteCheckpoint) && (() => {
+              const totalPages = Math.max(1, Math.ceil(replica.hotspots.length / HOTSPOTS_PER_PAGE));
+              const safePage = Math.min(hotspotPage, totalPages - 1);
+              const pagedHotspots = replica.hotspots.slice(
+                safePage * HOTSPOTS_PER_PAGE,
+                (safePage + 1) * HOTSPOTS_PER_PAGE
+              );
+
+              return (
+                <div className="space-y-3">
+                  <div className="space-y-2.5">
+                    {pagedHotspots.map((hotspot) => (
+                      <div
+                        key={hotspot.id}
+                        className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-1.5 transition-all hover:border-slate-300 dark:hover:border-slate-700"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5 min-w-0">
+                            <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                            <span className="truncate">{hotspot.title}</span>
+                          </h4>
+                          {hotspot.tag && (
+                            <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 shrink-0">
+                              {hotspot.tag}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                          {hotspot.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Pagination Controls */}
+                  {totalPages > 1 && (
+                    <div className="flex items-center justify-between pt-1">
+                      <button
+                        onClick={() => setHotspotPage((p) => Math.max(0, p - 1))}
+                        disabled={safePage === 0}
+                        className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                        <span>Sebelumnya</span>
+                      </button>
+
+                      <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">
+                        Hal {safePage + 1} / {totalPages}
+                      </span>
+
+                      <button
+                        onClick={() => setHotspotPage((p) => Math.min(totalPages - 1, p + 1))}
+                        disabled={safePage >= totalPages - 1}
+                        className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                      >
+                        <span>Berikutnya</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+
+                  {onCompleteCheckpoint && (
+                    <button
+                      onClick={() => setRightTab('checkpoint')}
+                      className="w-full py-2 px-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <span>Buka Mid-Module Checkpoint</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* Tab 2: Mid-Module Checkpoint */}
+            {onCompleteCheckpoint && rightTab === 'checkpoint' && (
+              <div className="pt-1">
                 <MiniQuizCheckpoint
                   checkpointId={replicaQuestion.id}
                   title={replicaQuestion.title}
@@ -696,17 +783,17 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             {/* Advance Button */}
             <button
               onClick={onAdvanceToQuiz}
- disabled={!canAdvance}
- className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-600 disabled:hover:bg-slate-600 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
+              disabled={!canAdvance}
+              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-600 disabled:hover:bg-slate-600 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
             >
               <span>Saya Paham, Siap Uji Kuis Modul</span>
               <ChevronRight className="w-4 h-4" />
             </button>
- {!canAdvance && (
- <p className="text-xs text-amber-700 dark:text-amber-300 text-center">
- Coba simulasi dan jawab checkpoint dengan benar untuk melanjutkan.
- </p>
- )}
+            {!canAdvance && (
+              <p className="text-xs text-amber-700 dark:text-amber-300 text-center">
+                Coba simulasi dan jawab checkpoint dengan benar untuk melanjutkan.
+              </p>
+            )}
           </div>
         </div>
       </div>

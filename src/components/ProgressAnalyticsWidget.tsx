@@ -115,7 +115,7 @@ export const ProgressAnalyticsWidget: React.FC<ProgressAnalyticsWidgetProps> = R
             className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
               timeRangeDays === 14
                 ? 'bg-indigo-600 border-indigo-500 text-white'
-                : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
+                : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             14 Hari
@@ -125,7 +125,7 @@ export const ProgressAnalyticsWidget: React.FC<ProgressAnalyticsWidgetProps> = R
             className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
               timeRangeDays === 30
                 ? 'bg-indigo-600 border-indigo-500 text-white'
-                : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
+                : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             30 Hari

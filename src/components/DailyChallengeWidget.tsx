@@ -290,7 +290,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
               </span>
               <button
                 onClick={() => setShowReviewMode(false)}
-                className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-slate-900 dark:text-white underline cursor-pointer"
+                className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-slate-900 dark:hover:text-white underline cursor-pointer"
               >
                 Kembali
               </button>
@@ -411,14 +411,14 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
                 <button
                   disabled={currentQuestionIdx === 0}
                   onClick={() => setCurrentQuestionIdx((p) => p - 1)}
-                  className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white disabled:opacity-40 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 cursor-pointer"
                 >
                   Sebelumnya
                 </button>
                 <button
                   disabled={currentQuestionIdx === challengeSet.questions.length - 1}
                   onClick={() => setCurrentQuestionIdx((p) => p + 1)}
-                  className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white disabled:opacity-40 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 cursor-pointer"
                 >
                   Selanjutnya
                 </button>

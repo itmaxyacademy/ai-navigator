@@ -7,6 +7,7 @@ import {
   Wand2, Zap, Layers, MessageSquare, Mic, Paperclip, Dices, Globe, Eye,
   Settings, Folder, Box, ChevronRight, ChevronLeft, HelpCircle, User, Sparkle, Menu
 } from 'lucide-react';
+import { FormattedOutput } from './FormattedOutput';
 
 interface AppItem {
   id: string;
@@ -363,8 +364,8 @@ export const GoogleAIStudioReplica: React.FC = () => {
               {/* Logo / Header */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => setActiveTab('playground')}>
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center text-slate-900 dark:text-white font-bold shadow-md shrink-0">
-                    <Sparkles className="w-4 h-4 text-slate-900 dark:text-white" />
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold shadow-md shrink-0">
+                    <Sparkles className="w-4 h-4 text-white" />
                   </div>
                   {!isSidebarCollapsed && (
                     <div className="truncate">
@@ -400,7 +401,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition-all ${
                         activeTab === 'playground'
                           ? 'bg-blue-600/20 text-blue-400 font-semibold border border-blue-500/30'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-slate-800/50'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                       } ${isSidebarCollapsed ? 'justify-center' : ''}`}
                       title="Playground"
                     >
@@ -414,7 +415,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         setActiveTab('playground');
                         setIsMobileMenuOpen(false);
                       }}
-                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-slate-800/50 transition-all ${isSidebarCollapsed ? 'justify-center' : ''}`}
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all ${isSidebarCollapsed ? 'justify-center' : ''}`}
                       title="History"
                     >
                       <Clock className="w-4 h-4 shrink-0" />
@@ -445,7 +446,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition-all ${
                         activeTab === 'my_apps'
                           ? 'bg-blue-600/20 text-blue-400 font-semibold border border-blue-500/30'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-slate-800/50'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                       } ${isSidebarCollapsed ? 'justify-center' : ''}`}
                       title="My apps"
                     >
@@ -458,7 +459,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition-all ${
                         activeTab === 'gallery'
                           ? 'bg-blue-600/20 text-blue-400 font-semibold border border-blue-500/30'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-slate-800/50'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                       } ${isSidebarCollapsed ? 'justify-center' : ''}`}
                       title="Gallery"
                     >
@@ -481,7 +482,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-all ${
                         activeTab === 'dashboard'
                           ? 'bg-blue-600/20 text-blue-400 font-semibold border border-blue-500/30'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-slate-800/50'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                       } ${isSidebarCollapsed ? 'justify-center' : ''}`}
                       title="Dashboard & API Keys"
                     >
@@ -494,7 +495,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
                     <button
                       onClick={() => { showToast('Membuka dokumentasi resmi Google AI Studio'); setIsMobileMenuOpen(false); }}
-                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-slate-800/50 transition-all ${isSidebarCollapsed ? 'justify-center' : ''}`}
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all ${isSidebarCollapsed ? 'justify-center' : ''}`}
                       title="Documentation"
                     >
                       <BookOpen className="w-4 h-4 shrink-0" />
@@ -524,7 +525,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
                 {!isSidebarCollapsed && (
                   <div className="flex items-center gap-1 text-slate-500 shrink-0">
-                    <Settings className="w-3.5 h-3.5 hover:text-slate-600 dark:text-slate-300 cursor-pointer" onClick={() => showToast('Pengaturan Akun Maxy Academy')} />
+                    <Settings className="w-3.5 h-3.5 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer" onClick={() => showToast('Pengaturan Akun Maxy Academy')} />
                   </div>
                 )}
               </div>
@@ -581,7 +582,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                         showSettingsPanel
                           ? 'bg-blue-600/30 text-blue-300 border-blue-500/50 shadow-md'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white'
+                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                       title="Tampilkan / Sembunyikan Panel Run Settings"
                     >
@@ -590,19 +591,19 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     </button>
                     <button
                       onClick={() => showToast('Link Playground disalin ke clipboard!')}
-                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-slate-800 transition-all text-xs flex items-center gap-1.5 flex-wrap max-w-full"
+                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-xs flex items-center gap-1.5 flex-wrap max-w-full"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">Share</span>
                     </button>
                     <button
                       onClick={() => showToast('Mode Bandingkan (Compare) Diaktifkan')}
-                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-slate-800 transition-all text-xs flex items-center gap-1.5 flex-wrap max-w-full"
+                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-xs flex items-center gap-1.5 flex-wrap max-w-full"
                     >
                       <Columns className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">Compare</span>
                     </button>
-                    <button className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-slate-800 transition-all">
+                    <button className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
                       <MoreVertical className="w-4 h-4" />
                     </button>
                   </div>
@@ -622,7 +623,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                           if (errorMessage) setErrorMessage(null);
                           showToast(`Prompt "${item}" dimuat!`);
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs flex items-center gap-2 transition-all group cursor-pointer flex-wrap max-w-full"
+                        className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs flex items-center gap-2 transition-all group cursor-pointer flex-wrap max-w-full"
                       >
                         <Clock className="w-3 h-3 text-slate-500 group-hover:text-blue-400" />
                         <span>{item}</span>
@@ -640,7 +641,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     </div>
                     <button
                       onClick={() => setErrorMessage(null)}
-                      className="text-rose-400 hover:text-slate-900 dark:text-white shrink-0 cursor-pointer"
+                      className="text-rose-400 hover:text-slate-900 dark:hover:text-white shrink-0 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -664,7 +665,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         className={`px-3 py-1 rounded-lg transition-all ${
                           gridFilterMode === 'models'
                             ? 'bg-blue-600 text-white font-semibold shadow-md'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                         }`}
                       >
                         Models
@@ -674,7 +675,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         className={`px-3 py-1 rounded-lg transition-all ${
                           gridFilterMode === 'agents'
                             ? 'bg-blue-600 text-white font-semibold shadow-md'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                         }`}
                       >
                         Agents
@@ -741,7 +742,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                           className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                             isSelected
                               ? 'bg-blue-950/40 border-blue-500/80 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/50'
-                              : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:border-slate-700 hover:bg-white dark:bg-slate-900'
+                              : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:bg-slate-900'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-2">
@@ -766,7 +767,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     </p>
                     <button
                       onClick={() => handleStartBuilding()}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-slate-900 dark:text-white font-bold text-xs shadow-lg shadow-blue-500/20 border border-blue-400/30 flex items-center gap-2 transition-all cursor-pointer flex-wrap max-w-full"
+                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-xs shadow-lg shadow-blue-500/20 border border-blue-400/30 flex items-center gap-2 transition-all cursor-pointer flex-wrap max-w-full"
                     >
                       <Sparkles className="w-4 h-4 text-amber-300" />
                       <span>Start building</span>
@@ -818,7 +819,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         {/* Tools Button */}
                         <button
                           onClick={() => showToast('Tools dropdown: pilih Grounding Search, Maps, atau Custom Functions')}
-                          className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs flex items-center gap-1.5 transition-all cursor-pointer flex-wrap max-w-full"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-300 text-xs flex items-center gap-1.5 transition-all cursor-pointer flex-wrap max-w-full"
                         >
                           <Sliders className="w-3.5 h-3.5 text-blue-400" />
                           <span>Tools</span>
@@ -835,7 +836,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                                 setToolsState((prev) => ({ ...prev, groundingSearch: false }));
                                 showToast('Chip Grounding Search dihapus');
                               }}
-                              className="p-0.5 hover:bg-blue-900/80 rounded transition-all text-blue-400 hover:text-slate-900 dark:text-white cursor-pointer"
+                              className="p-0.5 hover:bg-blue-900/80 rounded transition-all text-blue-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                             >
                               <X className="w-3 h-3" />
                             </button>
@@ -844,14 +845,14 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
                         <button
                           onClick={() => showToast('Gunakan perintah suara untuk merekam prompt')}
-                          className="p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white transition-all cursor-pointer"
+                          className="p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
                         >
                           <Mic className="w-3.5 h-3.5" />
                         </button>
 
                         <button
                           onClick={() => showToast('Tambahkan file sampel/referensi ke prompt')}
-                          className="p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white transition-all cursor-pointer"
+                          className="p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
                         >
                           <Paperclip className="w-3.5 h-3.5" />
                         </button>
@@ -898,7 +899,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     </div>
 
                     {isGenerating ? (
-                      <div className="p-6 rounded-2xl bg-white dark:bg-emerald-50/50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 flex items-center justify-center gap-3 text-slate-500 dark:text-slate-400 text-xs animate-pulse">
+                      <div className="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 flex items-center justify-center gap-3 text-slate-500 dark:text-slate-400 text-xs animate-pulse">
                         <RefreshCw className="w-5 h-5 text-blue-400 animate-spin" />
                         <span>Gemini AI Studio sedang mengolah request Anda...</span>
                       </div>
@@ -915,8 +916,8 @@ export const GoogleAIStudioReplica: React.FC = () => {
                           </div>
                         )}
 
-                        <div className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-sans whitespace-pre-wrap bg-slate-100 dark:bg-slate-950/80 p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 font-mono overflow-x-auto max-h-[350px]">
-                          {playgroundOutput.text}
+                        <div className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-sans bg-slate-100 dark:bg-slate-950/80 p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 overflow-x-auto max-h-[350px]">
+                          <FormattedOutput text={playgroundOutput.text} />
                         </div>
 
                         {playgroundOutput.groundingSources && playgroundOutput.groundingSources.length > 0 && (
@@ -948,7 +949,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                               navigator.clipboard.writeText(playgroundOutput.text);
                               showToast('Respons disalin ke clipboard!');
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 hover:bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs flex items-center gap-1.5 transition-all cursor-pointer flex-wrap max-w-full"
+                            className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs flex items-center gap-1.5 transition-all cursor-pointer flex-wrap max-w-full"
                           >
                             <Copy className="w-3.5 h-3.5 text-blue-400" />
                             <span>Copy Output</span>
@@ -1057,7 +1058,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-200 block">Thinking level</label>
                   <div
                     onClick={() => setIsThinkingOpen(!isThinkingOpen)}
-                    className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 flex items-center justify-between cursor-pointer hover:border-slate-300 dark:border-slate-700"
+                    className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 flex items-center justify-between cursor-pointer hover:border-slate-300 dark:hover:border-slate-700"
                   >
                     <span className="font-semibold text-blue-300">{thinkingLevel}</span>
                     <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
@@ -1076,7 +1077,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                           className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-all ${
                             thinkingLevel === level
                               ? 'bg-blue-600 text-white font-semibold'
-                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:bg-slate-800'
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           <span>{level}</span>
@@ -1224,7 +1225,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 <div className="flex items-center gap-3 flex-wrap max-w-full">
                   <button
                     onClick={() => setActiveTab('playground')}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-all flex-wrap max-w-full"
+                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-all flex-wrap max-w-full"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 text-blue-400" />
                     <span>Back to start</span>
@@ -1248,14 +1249,14 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 <div className="flex items-center gap-2 flex-wrap max-w-full">
                   <button
                     onClick={() => showToast('Aplikasi di-Remix!')}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium flex items-center gap-1.5 flex-wrap max-w-full"
+                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium flex items-center gap-1.5 flex-wrap max-w-full"
                   >
                     <Wand2 className="w-3.5 h-3.5 text-purple-400" />
                     <span>Remix</span>
                   </button>
                   <button
                     onClick={() => showToast('Link pembagian disalin ke clipboard!')}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium flex items-center gap-1.5 flex-wrap max-w-full"
+                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium flex items-center gap-1.5 flex-wrap max-w-full"
                   >
                     <Share2 className="w-3.5 h-3.5 text-blue-400" />
                     <span>Share</span>
@@ -1332,7 +1333,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                           onClick={() => {
                             setWorkspaceInput(`Tambahkan ${chip.replace('+', '')} ke dalam aplikasi`);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950 hover:bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium transition-all"
+                          className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium transition-all"
                         >
                           {chip}
                         </button>
@@ -1347,10 +1348,10 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         placeholder="Make changes, add new features, ask for anything..."
                         className="flex-1 bg-transparent text-xs text-slate-800 dark:text-slate-100 placeholder-slate-500 focus:outline-none min-w-0"
                       />
-                      <button className="p-1.5 text-slate-500 hover:text-slate-600 dark:text-slate-300">
+                      <button className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200">
                         <Mic className="w-3.5 h-3.5" />
                       </button>
-                      <button className="p-1.5 text-slate-500 hover:text-slate-600 dark:text-slate-300">
+                      <button className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200">
                         <Paperclip className="w-3.5 h-3.5" />
                       </button>
                       <button
@@ -1374,7 +1375,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
                           workspaceTab === 'preview'
                             ? 'bg-blue-600 text-white font-bold shadow-md'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                         }`}
                       >
                         <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -1385,7 +1386,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
                           workspaceTab === 'code'
                             ? 'bg-blue-600 text-white font-bold shadow-md'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                         }`}
                       >
                         <Code2 className="w-3.5 h-3.5" />
@@ -1417,13 +1418,13 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
                       <button
                         onClick={() => showToast('Memuat ulang Live Preview')}
-                        className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white"
+                        className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       >
                         <RotateCw className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => showToast('Mode Layar Penuh')}
-                        className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white"
+                        className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
                       </button>
@@ -1469,11 +1470,11 @@ export const GoogleAIStudioReplica: React.FC = () => {
                           </div>
 
                           <div className="grid grid-cols-2 gap-3 text-xs">
-                            <div className="p-3 rounded-xl bg-white dark:bg-emerald-50/50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-1">
+                            <div className="p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-1">
                               <p className="text-slate-500 dark:text-slate-400 text-[10px]">Total Modul</p>
                               <p className="text-lg font-bold text-amber-400">18 Modul AI</p>
                             </div>
-                            <div className="p-3 rounded-xl bg-white dark:bg-emerald-50/50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-1">
+                            <div className="p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-1">
                               <p className="text-slate-500 dark:text-slate-400 text-[10px]">Status Engine</p>
                               <p className="text-lg font-bold text-emerald-400">Active v3.6</p>
                             </div>
@@ -1599,7 +1600,7 @@ export const MaxyAINavigator = () => {
                         setActiveTab('build_workspace');
                         showToast(`Membuka workspace "${app.name}"`);
                       }}
-                      className="p-4 hover:bg-slate-100 dark:bg-slate-800/50 cursor-pointer transition-all flex items-center justify-between"
+                      className="p-4 hover:bg-slate-100 dark:hover:bg-slate-800/50 cursor-pointer transition-all flex items-center justify-between"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap max-w-full">
@@ -1743,7 +1744,7 @@ export const MaxyAINavigator = () => {
                     <span>...g90g</span>
                     <button
                       onClick={() => showToast('API Key disalin!')}
-                      className="text-slate-500 hover:text-slate-900 dark:text-white"
+                      className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>

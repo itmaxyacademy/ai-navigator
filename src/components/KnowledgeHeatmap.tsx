@@ -325,7 +325,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
       {/* Detail Modal / Quick Action Popup when cell clicked */}
       <AnimatePresence>
         {selectedHeatmapNode && (
-          <div className="fixed inset-0 z-50 bg-slate-100 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -342,7 +342,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                 </div>
                 <button
                   onClick={() => setSelectedHeatmapNode(null)}
-                  className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white font-bold p-1 rounded-lg hover:bg-slate-100 dark:bg-slate-800"
+                  className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   ✕
                 </button>

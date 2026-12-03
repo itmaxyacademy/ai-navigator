@@ -25,6 +25,7 @@ import {
   ChevronRight,
   Send
 } from 'lucide-react';
+import { ReplicaModalShell } from './ReplicaModalShell';
 
 export const NotionAiReplica: React.FC = () => {
   // Global View Selector
@@ -358,7 +359,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-[#fbfbfb] text-slate-800 overflow-hidden shadow-xl flex flex-col min-h-[720px] font-sans select-none">
+    <div className="relative rounded-2xl border border-slate-200 bg-[#fbfbfb] text-slate-800 overflow-hidden shadow-xl flex flex-col min-h-[720px] font-sans select-none">
       {/* ---------------- TOP NAVIGATION BAR & TAB SWITCHER ---------------- */}
       <header className="px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0">
         <div className="flex items-center gap-2.5">
@@ -758,10 +759,13 @@ Tambahkan tautan atau file referensi yang relevan di sini.
 
       {/* ---------------- MODAL SIMULASI MAXY ACADEMY ---------------- */}
       {showSimulatedAuthModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-center">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold">
-
+        <ReplicaModalShell
+          onClose={() => setShowSimulatedAuthModal(false)}
+          maxWidthClass="max-w-sm"
+          cardClassName="bg-white border border-slate-200 rounded-3xl p-6 space-y-4 text-center text-slate-900"
+        >
+            <div className="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+              <Sparkles className="w-6 h-6" />
             </div>
             <div className="space-y-2">
               <h3 className="text-base font-extrabold text-slate-900">Simulasi Pembelajaran</h3>
@@ -775,8 +779,7 @@ Tambahkan tautan atau file referensi yang relevan di sini.
             >
               Mengerti & Lanjutkan
             </button>
-          </div>
-        </div>
+        </ReplicaModalShell>
       )}
     </div>
   );

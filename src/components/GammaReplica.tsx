@@ -4,6 +4,7 @@ import {
   FileText, Play, CheckCircle2, AlertCircle, RefreshCw, Layers, Layout,
   X, Monitor, BookOpen, Briefcase, User, Upload, Grid, Search
 } from 'lucide-react';
+import { FormattedOutput } from './FormattedOutput';
 
 interface ChatMessage {
   id: string;
@@ -374,7 +375,7 @@ export const GammaReplica: React.FC = () => {
 
             {/* Card 2: Tempel teks */}
             <button onClick={() => { setCreateOption('Menempelkan dalam teks'); setShowNotesModal(true); setFlowStage('agent_input'); }} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 shadow-md hover:shadow-xl transition-all flex flex-col items-start text-left space-y-4 cursor-pointer mt-6 sm:mt-6">
-              <div className="w-full h-28 rounded-xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-4 flex items-center justify-center text-slate-900 dark:text-white font-black text-3xl shadow-md">Aa</div>
+              <div className="w-full h-28 rounded-xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-4 flex items-center justify-center text-white font-black text-3xl shadow-md">Aa</div>
               <div className="space-y-2 flex-1 min-w-0">
                 <h3 className="text-base font-extrabold text-slate-900">Menempelkan dalam teks</h3>
                 <p className="text-xs text-slate-500 leading-relaxed font-medium">Membuat dari catatan, garis besar, atau konten yang sudah ada</p>
@@ -597,7 +598,7 @@ export const GammaReplica: React.FC = () => {
                 <div className={`p-4 rounded-2xl text-xs sm:text-sm leading-relaxed ${msg.sender === 'user' ? 'bg-slate-100 text-slate-800 font-medium' : 'bg-white border border-slate-200 text-slate-800 shadow-sm space-y-3'}`}>
                   {msg.sender === 'agent' && msg.text.includes('**Slide') ? (
                     <div className="space-y-4">
-                      <p className="whitespace-pre-wrap text-slate-600 font-medium">{msg.text.split('**Slide')[0]}</p>
+                      <FormattedOutput text={msg.text.split('**Slide')[0]} className="text-slate-600 font-medium" />
                       <div className="flex overflow-x-auto gap-4 pb-4 snap-x hide-scrollbar">
                         {msg.text.split('**Slide').slice(1).map((slideText, idx) => (
                           <div key={idx} className="shrink-0 w-[280px] sm:w-[320px] h-[180px] sm:h-[200px] rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 p-5 shadow-2xl snap-center flex flex-col relative overflow-hidden group">
@@ -613,7 +614,7 @@ export const GammaReplica: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <p className="whitespace-pre-wrap">{msg.text}</p>
+                    <FormattedOutput text={msg.text} />
                   )}
                 </div>
               </div>

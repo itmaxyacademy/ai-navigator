@@ -129,21 +129,21 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
         <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={handlePrev}
-            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:border-amber-400 transition-all cursor-pointer"
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400 transition-all cursor-pointer"
             title="Tip Sebelumnya"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={handleRandom}
-            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-amber-500 hover:text-slate-900 dark:text-white hover:border-amber-400 transition-all cursor-pointer"
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-amber-500 hover:text-slate-900 dark:hover:text-white hover:border-amber-400 transition-all cursor-pointer"
             title="Tip Acak"
           >
             <Shuffle className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleNext}
-            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:border-amber-400 transition-all cursor-pointer"
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400 transition-all cursor-pointer"
             title="Tip Selanjutnya"
           >
             <ChevronRight className="w-4 h-4" />
@@ -169,7 +169,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
             className={`p-2 rounded-xl border transition-all cursor-pointer shrink-0 ${
               isBookmarked
                 ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-600 dark:text-amber-400'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-600 dark:text-slate-300'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
             }`}
             title={isBookmarked ? 'Simpan di Bookmark' : 'Tandai Bookmark'}
           >
@@ -189,7 +189,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
               <span className="font-mono font-bold text-slate-800 dark:text-amber-300">Contoh Implementasi Prompt:</span>
               <button
                 onClick={() => handleCopyPrompt(currentTip.promptExample)}
-                className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
               >
                 {copiedPrompt ? (
                   <>

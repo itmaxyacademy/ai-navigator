@@ -140,7 +140,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               filterTab === 'all'
                 ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Semua ({totalCount})
@@ -150,7 +150,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               filterTab === 'unlocked'
                 ? 'bg-emerald-600 text-white shadow-md'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Terbuka ({unlockedCount})
@@ -160,7 +160,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               filterTab === 'locked'
                 ? 'bg-purple-600 text-white shadow-md'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Terkunci ({totalCount - unlockedCount})
@@ -179,7 +179,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
               className={`relative rounded-2xl border p-4 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col justify-between group hover:scale-[1.02] ${
                 isUnlocked
                   ? `bg-white dark:bg-slate-900 ${badge.borderColor} shadow-md`
-                  : 'bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:border-slate-700 opacity-80 hover:opacity-100'
+                  : 'bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100'
               }`}
             >
               {/* Card Header: Icon & XP Badge */}
@@ -187,8 +187,8 @@ export const Achievements: React.FC<AchievementsProps> = ({
                 <div
                   className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 transition-all ${
                     isUnlocked
-                      ? `bg-white dark:bg-emerald-50/50 dark:bg-slate-900/80 ${badge.borderColor} shadow-md animate-pulse`
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600'
+                      ? `bg-slate-50 dark:bg-slate-900/80 ${badge.borderColor} shadow-md animate-pulse`
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                   }`}
                   style={{ animationDuration: '4s' }}
                 >
@@ -200,7 +200,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/10 border border-amber-400/30 text-amber-300 flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 flex items-center gap-1">
                     <Sparkles className="w-2.5 h-2.5" /> +{badge.xpReward} XP
                   </span>
 
@@ -270,14 +270,14 @@ export const Achievements: React.FC<AchievementsProps> = ({
 
       {/* Badge Detail Modal */}
       {selectedBadge && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-100 dark:bg-slate-950/80 backdrop-blur-md animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md animate-fadeIn">
           <div
             className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-5 text-slate-800 dark:text-slate-100 relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedBadge(null)}
-              className="absolute top-4 right-4 p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -302,7 +302,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
               </div>
 
               <div>
-                <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
                   Lencana Kelompok Modul
                 </span>
                 <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">{selectedBadge.title}</h3>
@@ -351,7 +351,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
 
             <button
               onClick={() => setSelectedBadge(null)}
-              className="w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-xl transition-colors cursor-pointer"
+              className="w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition-colors cursor-pointer"
             >
               Tutup
             </button>
@@ -363,7 +363,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
 
   if (isModal) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-100 dark:bg-slate-950/80 backdrop-blur-md animate-fadeIn">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md animate-fadeIn">
         <div
           className="relative w-full max-w-4xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 max-h-[90vh] overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
@@ -371,7 +371,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-30 p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white rounded-full bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-700 transition-colors cursor-pointer border border-slate-300 dark:border-slate-700/80 shadow-md"
+              className="absolute top-4 right-4 z-30 p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-full bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer border border-slate-300 dark:border-slate-700/80 shadow-md"
             >
               <X className="w-5 h-5" />
             </button>

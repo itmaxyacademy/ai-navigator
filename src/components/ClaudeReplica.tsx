@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, Search, PanelLeft, Folder, Code, MoreHorizontal, Plus, Mic, 
-  ChevronDown, FileText, Globe, X, Copy, Check, Send, 
+  ChevronDown, ChevronLeft, ChevronRight, FileText, Globe, X, Copy, Check, Send, 
   HelpCircle, Monitor, Smartphone, MessageSquare, ExternalLink,
   Layers, Settings, Sliders, Palette, LogOut, ArrowUpRight,
   ShieldAlert, BookOpen, Terminal, Eye, Radio, Wand2, Paperclip,
-  Github, Cpu, Sparkle
+  Github, Cpu, Sparkle, Lightbulb
 } from 'lucide-react';
+import { FormattedOutput } from './FormattedOutput';
+import { ReplicaModalShell } from './ReplicaModalShell';
 
 interface ModalContent {
   title: string;
@@ -61,6 +63,25 @@ export const ClaudeReplica: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [showArtifactPanel, setShowArtifactPanel] = useState(true);
+  const [recentsPage, setRecentsPage] = useState(0);
+  const RECENTS_PER_PAGE = 3;
+
+  const renderModalIcon = (iconName: string) => {
+    const iconProps = { className: 'w-5 h-5' };
+    switch (iconName) {
+      case 'Plus': return <Plus {...iconProps} />;
+      case 'MessageSquare': return <MessageSquare {...iconProps} />;
+      case 'Folder': return <Folder {...iconProps} />;
+      case 'Layers': return <Layers {...iconProps} />;
+      case 'Code': return <Code {...iconProps} />;
+      case 'Sliders': return <Sliders {...iconProps} />;
+      case 'Palette': return <Palette {...iconProps} />;
+      case 'Settings': return <Settings {...iconProps} />;
+      case 'Cpu': return <Cpu {...iconProps} />;
+      case 'Globe': return <Globe {...iconProps} />;
+      default: return <Sparkles {...iconProps} />;
+    }
+  };
 
   // Modal explanation dictionary for Claude features
   const modalData: Record<string, ModalContent> = {
@@ -331,7 +352,7 @@ export const ClaudeReplica: React.FC = () => {
           <button
             onClick={() => { setViewMode('desktop'); setIsMobileSidebarOpen(false); }}
             className={`px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all ${
-              viewMode === 'desktop' ? 'bg-amber-600 text-slate-900 dark:text-white shadow' : 'text-neutral-400 hover:text-slate-900 dark:text-white'
+              viewMode === 'desktop' ? 'bg-amber-600 text-white shadow' : 'text-neutral-400 hover:text-white'
             }`}
           >
             <Monitor className="w-3.5 h-3.5" />
@@ -340,7 +361,7 @@ export const ClaudeReplica: React.FC = () => {
           <button
             onClick={() => setViewMode('mobile')}
             className={`px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all ${
-              viewMode === 'mobile' ? 'bg-amber-600 text-slate-900 dark:text-white shadow' : 'text-neutral-400 hover:text-slate-900 dark:text-white'
+              viewMode === 'mobile' ? 'bg-amber-600 text-white shadow' : 'text-neutral-400 hover:text-white'
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" />
@@ -350,20 +371,20 @@ export const ClaudeReplica: React.FC = () => {
       </div>
 
       {/* Workspace Outer Container */}
-      <div className={`relative flex ${viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 border-x border-neutral-800 rounded-3xl overflow-hidden shadow-2xl min-h-[680px]' : 'w-full min-h-[640px]'}`}>
+      <div className={`relative flex ${viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 border-x border-neutral-800 rounded-3xl overflow-hidden shadow-2xl min-h-[560px]' : 'w-full min-h-[540px] lg:h-[580px] overflow-hidden'}`}>
         
         {/* ========================================================= */}
         {/* DESKTOP / MOBILE SIDEBAR */}
         {/* ========================================================= */}
         <aside className={`
           ${viewMode === 'mobile' 
-            ? `absolute inset-y-0 left-0 z-40 w-72 bg-[#171717] border-r border-neutral-800 transform transition-transform duration-300 ease-in-out ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`
+            ? `absolute inset-y-0 left-0 z-40 w-72 bg-[#171717] border-r border-neutral-800 transform transition-transform duration-300 ease-in-out flex flex-col justify-between ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`
             : isSidebarCollapsed
             ? 'w-0 overflow-hidden border-none opacity-0 transition-all duration-300'
             : 'w-64 bg-[#171717] border-r border-neutral-800/80 flex-shrink-0 flex flex-col justify-between transition-all duration-300'
           }
         `}>
-          <div className="p-3 space-y-4 overflow-y-auto max-h-[calc(100vh-120px)] flex-1 min-w-0">
+          <div className="p-3 space-y-3 overflow-y-auto flex-1 min-w-0">
             
             {/* Sidebar Top Title Header & Close / Toggle */}
             <div className="flex items-center justify-between px-2 pt-1">
@@ -371,7 +392,7 @@ export const ClaudeReplica: React.FC = () => {
                 <span className="text-xl font-serif tracking-tight font-bold text-neutral-100">Claude</span>
                 <button
                   onClick={() => handleOpenModal('new-chat')}
-                  className="p-1 text-neutral-400 hover:text-slate-900 dark:text-white hover:bg-neutral-800 rounded-lg transition-colors"
+                  className="p-1 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors"
                   title="Penjelasan Claude Sidebar"
                 >
                   <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
@@ -381,7 +402,7 @@ export const ClaudeReplica: React.FC = () => {
               <div className="flex items-center gap-1 text-neutral-400 flex-wrap max-w-full">
                 <button 
                   onClick={() => handleOpenModal('chats')} 
-                  className="p-1.5 hover:bg-neutral-800 hover:text-slate-900 dark:text-white rounded-lg transition-colors"
+                  className="p-1.5 hover:bg-neutral-800 hover:text-white rounded-lg transition-colors"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -395,7 +416,7 @@ export const ClaudeReplica: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => setIsSidebarCollapsed(true)}
-                    className="p-1.5 hover:bg-neutral-800 hover:text-slate-900 dark:text-white text-neutral-400 rounded-lg transition-colors"
+                    className="p-1.5 hover:bg-neutral-800 hover:text-white text-neutral-400 rounded-lg transition-colors"
                     title="Collapse Sidebar"
                   >
                     <PanelLeft className="w-4 h-4" />
@@ -522,30 +543,61 @@ export const ClaudeReplica: React.FC = () => {
               </div>
             </div>
 
-            {/* Recents Sub-section (Clean Fictional Conversations in Indonesian) */}
-            <div className="pt-2 border-t border-neutral-800/60">
-              <div className="flex items-center justify-between px-3 mb-1 text-[11px] font-medium text-neutral-500">
-                <span className="uppercase tracking-wider">Recents</span>
-                <button onClick={() => handleOpenModal('recents')} className="hover:text-neutral-300">
-                  <Sliders className="w-3 h-3" />
-                </button>
-              </div>
+            {/* Recents Sub-section (Clean Fictional Conversations in Indonesian with Pagination) */}
+            {(() => {
+              const totalRecentsPages = Math.ceil(fictionalRecents.length / RECENTS_PER_PAGE);
+              const pagedRecents = fictionalRecents.slice(
+                recentsPage * RECENTS_PER_PAGE,
+                (recentsPage + 1) * RECENTS_PER_PAGE
+              );
+              return (
+                <div className="pt-2 border-t border-neutral-800/60">
+                  <div className="flex items-center justify-between px-3 mb-1.5 text-[11px] font-medium text-neutral-500">
+                    <span className="uppercase tracking-wider">Recents</span>
+                    <div className="flex items-center gap-1">
+                      <button
+                        onClick={() => setRecentsPage((p) => Math.max(0, p - 1))}
+                        disabled={recentsPage === 0}
+                        className="p-0.5 rounded hover:bg-neutral-800 hover:text-neutral-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                        title="Halaman sebelumnya"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="text-[10px] font-mono text-neutral-400">
+                        {recentsPage + 1}/{totalRecentsPages}
+                      </span>
+                      <button
+                        onClick={() => setRecentsPage((p) => Math.min(totalRecentsPages - 1, p + 1))}
+                        disabled={recentsPage >= totalRecentsPages - 1}
+                        className="p-0.5 rounded hover:bg-neutral-800 hover:text-neutral-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                        title="Halaman berikutnya"
+                      >
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                      <button onClick={() => handleOpenModal('recents')} className="p-0.5 hover:text-neutral-300 ml-0.5">
+                        <Sliders className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
 
-              <div className="space-y-0.5 text-xs text-neutral-300">
-                {fictionalRecents.map((item, index) => (
-                  <button
-                    key={index}
-                    onClick={() => {
-                      setMessages(item.messages);
-                      if (viewMode === 'mobile') setIsMobileSidebarOpen(false);
-                    }}
-                    className="w-full text-left px-3 py-1.5 rounded-lg text-xs text-neutral-300 hover:bg-neutral-800/80 truncate block hover:text-slate-900 dark:text-white transition-colors group relative"
-                  >
-                    <span className="break-words whitespace-normal leading-snug block pr-4">{item.title}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+                  <div className="space-y-0.5 text-xs text-neutral-300">
+                    {pagedRecents.map((item, index) => (
+                      <button
+                        key={`${recentsPage}-${index}`}
+                        title={item.title}
+                        onClick={() => {
+                          setMessages(item.messages);
+                          if (viewMode === 'mobile') setIsMobileSidebarOpen(false);
+                        }}
+                        className="w-full text-left px-3 py-1.5 rounded-lg text-xs text-neutral-300 hover:bg-neutral-800/80 hover:text-white transition-colors group relative cursor-pointer"
+                      >
+                        <span className="truncate block">{item.title}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
           </div>
 
@@ -629,11 +681,11 @@ export const ClaudeReplica: React.FC = () => {
               className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-neutral-800 rounded-xl transition-colors"
             >
               <div className="flex items-center gap-2.5 min-w-0 flex-wrap max-w-full">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-600 to-orange-700 text-slate-900 dark:text-white font-bold flex items-center justify-center text-xs shrink-0 shadow">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-600 to-orange-700 text-white font-bold flex items-center justify-center text-xs shrink-0 shadow">
                   MA
                 </div>
                 <div className="min-w-0 text-left">
-                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">Maxy Academy</div>
+                  <div className="text-xs font-bold text-white truncate">Maxy Academy</div>
                   <div className="text-[10px] text-neutral-400">Free plan</div>
                 </div>
               </div>
@@ -641,7 +693,7 @@ export const ClaudeReplica: React.FC = () => {
               <div className="flex items-center gap-1 text-neutral-400 flex-wrap max-w-full">
                 <button 
                   onClick={(e) => { e.stopPropagation(); handleOpenModal('user-profile'); }} 
-                  className="p-1 hover:text-slate-900 dark:text-white"
+                  className="p-1 hover:text-white"
                 >
                   <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
                 </button>
@@ -671,7 +723,7 @@ export const ClaudeReplica: React.FC = () => {
               {/* Sidebar Toggle Icon for Mobile or Collapsed */}
               <button
                 onClick={() => viewMode === 'mobile' ? setIsMobileSidebarOpen(!isMobileSidebarOpen) : setIsSidebarCollapsed(!isSidebarCollapsed)}
-                className="p-1.5 text-neutral-400 hover:text-slate-900 dark:text-white hover:bg-neutral-800 rounded-xl transition-colors"
+                className="p-1.5 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-xl transition-colors"
                 title="Toggle Sidebar"
               >
                 <PanelLeft className="w-4 h-4" />
@@ -695,7 +747,7 @@ export const ClaudeReplica: React.FC = () => {
             <div className="flex items-center gap-2 text-neutral-400 flex-wrap max-w-full">
               <button
                 onClick={() => handleOpenModal('artifacts')}
-                className="p-1.5 hover:text-slate-900 dark:text-white hover:bg-neutral-800 rounded-lg text-xs flex items-center gap-1 text-amber-400 flex-wrap max-w-full"
+                className="p-1.5 hover:text-white hover:bg-neutral-800 rounded-lg text-xs flex items-center gap-1 text-amber-400 flex-wrap max-w-full"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Artifacts</span>
@@ -711,8 +763,8 @@ export const ClaudeReplica: React.FC = () => {
                 {/* Greeting Heading with Anthropic Orange Starburst */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center text-slate-900 dark:text-white text-lg font-bold shadow-lg shadow-orange-500/20">
-
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20">
+                      <Sparkle className="w-4 h-4" />
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif text-neutral-100 font-medium tracking-tight">
                       Good afternoon, Maxy Academy
@@ -941,13 +993,13 @@ export const ClaudeReplica: React.FC = () => {
                     onClick={() => handleSendPrompt('Buatkan draf penulisan email profesional untuk mitra bisnis.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
- <span> ️</span> Write
+                    <FileText className="w-3.5 h-3.5 text-amber-400" /> Write
                   </button>
                   <button
                     onClick={() => handleSendPrompt('Jelaskan konsep dasar Machine Learning dengan analogi sederhana.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
- <span> </span> Learn
+                    <BookOpen className="w-3.5 h-3.5 text-sky-400" /> Learn
                   </button>
                   <button
                     onClick={() => handleSendPrompt('Buatkan komponen button React dengan Tailwind CSS.')}
@@ -959,13 +1011,13 @@ export const ClaudeReplica: React.FC = () => {
                     onClick={() => handleSendPrompt('Berikan tips manajemen waktu kerja harian.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
- <span> </span> Life stuff
+                    <Lightbulb className="w-3.5 h-3.5 text-emerald-400" /> Life stuff
                   </button>
                   <button
                     onClick={() => handleSendPrompt('Rekomendasikan ide proyek AI inovatif untuk portofolio.')}
                     className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
                   >
- <span> </span> Claude&apos;s choice
+                    <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Claude&apos;s choice
                   </button>
                 </div>
 
@@ -981,7 +1033,7 @@ export const ClaudeReplica: React.FC = () => {
                     <div
                       className={`max-w-xl rounded-2xl p-4 text-xs leading-relaxed space-y-2 shadow-md ${
                         msg.sender === 'user'
-                          ? 'bg-amber-600/90 text-slate-900 dark:text-white rounded-tr-none'
+                          ? 'bg-amber-600/90 text-white rounded-tr-none'
                           : 'bg-[#262626] border border-neutral-700/80 text-neutral-100 rounded-tl-none'
                       }`}
                     >
@@ -999,7 +1051,7 @@ export const ClaudeReplica: React.FC = () => {
                         {msg.sender === 'ai' && (
                           <button
                             onClick={() => handleCopyMessage(idx, msg.text)}
-                            className="text-neutral-400 hover:text-slate-900 dark:text-white flex items-center gap-1 text-[10px] flex-wrap max-w-full"
+                            className="text-neutral-400 hover:text-white flex items-center gap-1 text-[10px] flex-wrap max-w-full"
                           >
                             {copiedIndex === idx ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                             {copiedIndex === idx ? 'Tersalin' : 'Salin'}
@@ -1007,9 +1059,7 @@ export const ClaudeReplica: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="whitespace-pre-wrap font-sans text-xs">
-                        {msg.text}
-                      </div>
+                      <FormattedOutput text={msg.text} className="font-sans text-xs" />
 
                       {/* Claude Artifacts Window Panel Mockup */}
                       {msg.hasArtifact && showArtifactPanel && (
@@ -1071,17 +1121,18 @@ export const ClaudeReplica: React.FC = () => {
       </div>
 
       {/* ========================================================= */}
-      {/* FEATURE EXPLANATION MODAL (JUST LIKE CHATGPT SIMULATOR) */}
+      {/* FEATURE EXPLANATION MODAL (CONTAINED & DRAGGABLE) */}
       {/* ========================================================= */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#242424] border border-neutral-700 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
-            
+        <ReplicaModalShell
+          onClose={() => setActiveModal(null)}
+          cardClassName="bg-[#242424] border border-neutral-700 rounded-2xl p-6 space-y-5 text-neutral-100"
+        >
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-neutral-700 pb-4">
               <div className="flex items-center gap-3 flex-wrap max-w-full">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold">
-
+                <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold shrink-0">
+                  {renderModalIcon(activeModal.iconName)}
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap max-w-full">
@@ -1094,7 +1145,7 @@ export const ClaudeReplica: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">
+                  <h3 className="text-lg font-bold text-white mt-1">
                     {activeModal.title}
                   </h3>
                 </div>
@@ -1102,7 +1153,7 @@ export const ClaudeReplica: React.FC = () => {
 
               <button
                 onClick={() => setActiveModal(null)}
-                className="p-1 text-neutral-400 hover:text-slate-900 dark:text-white hover:bg-neutral-700 rounded-lg transition-colors"
+                className="p-1 text-neutral-400 hover:text-white hover:bg-neutral-700 rounded-lg transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1129,7 +1180,7 @@ export const ClaudeReplica: React.FC = () => {
 
               {/* How To Use Section */}
               <div className="p-3 bg-amber-950/30 border border-amber-800/40 rounded-xl text-amber-200">
- <div className="font-bold text-[11px] mb-1"> Cara Menggunakan:</div>
+                <div className="font-bold text-[11px] mb-1">Cara Menggunakan:</div>
                 <p>{activeModal.howToUse}</p>
               </div>
             </div>
@@ -1138,14 +1189,12 @@ export const ClaudeReplica: React.FC = () => {
             <div className="flex justify-end pt-2 border-t border-neutral-700">
               <button
                 onClick={() => setActiveModal(null)}
-                className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow transition-all"
+                className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow transition-all cursor-pointer"
               >
                 Paham & Tutup
               </button>
             </div>
-
-          </div>
-        </div>
+        </ReplicaModalShell>
       )}
 
     </div>

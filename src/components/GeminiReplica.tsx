@@ -49,6 +49,8 @@ import {
   MessageSquare,
   Upload
 } from 'lucide-react';
+import { FormattedOutput } from './FormattedOutput';
+import { ReplicaModalShell } from './ReplicaModalShell';
 
 interface GeminiFeatureModalInfo {
   title: string;
@@ -345,7 +347,7 @@ export const GeminiReplica: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-[#131314] text-neutral-200 rounded-2xl border border-neutral-800 overflow-hidden shadow-2xl flex flex-col font-sans select-none">
+    <div className="relative w-full bg-[#131314] text-neutral-200 rounded-2xl border border-neutral-800 overflow-hidden shadow-2xl flex flex-col font-sans select-none">
       {/* ========================================================= */}
       {/* TOP CONTROL BAR (View Mode Toggle & App Header) */}
       {/* ========================================================= */}
@@ -368,7 +370,7 @@ export const GeminiReplica: React.FC = () => {
               setIsMobileSidebarOpen(false);
             }}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
-              viewMode === 'desktop' ? 'bg-neutral-700 text-slate-900 dark:text-white shadow-sm' : 'text-neutral-400 hover:text-neutral-200'
+              viewMode === 'desktop' ? 'bg-neutral-700 text-white shadow-sm' : 'text-neutral-400 hover:text-neutral-200'
             }`}
           >
             <Monitor className="w-3.5 h-3.5" />
@@ -377,7 +379,7 @@ export const GeminiReplica: React.FC = () => {
           <button
             onClick={() => setViewMode('mobile')}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
-              viewMode === 'mobile' ? 'bg-neutral-700 text-slate-900 dark:text-white shadow-sm' : 'text-neutral-400 hover:text-neutral-200'
+              viewMode === 'mobile' ? 'bg-neutral-700 text-white shadow-sm' : 'text-neutral-400 hover:text-neutral-200'
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" />
@@ -431,7 +433,7 @@ export const GeminiReplica: React.FC = () => {
               {/* Avatar Profile */}
               <button
                 onClick={() => setIsSettingsMenuOpen(true)}
-                className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-slate-900 dark:text-white text-[11px] font-bold border border-amber-400/40"
+                className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white text-[11px] font-bold border border-amber-400/40"
               >
                 MA
               </button>
@@ -468,7 +470,7 @@ export const GeminiReplica: React.FC = () => {
               {viewMode === 'mobile' ? (
                 <button
                   onClick={() => setIsMobileSidebarOpen(false)}
-                  className="p-1 text-neutral-400 hover:text-slate-900 dark:text-white rounded-lg"
+                  className="p-1 text-neutral-400 hover:text-white rounded-lg"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -589,7 +591,7 @@ export const GeminiReplica: React.FC = () => {
               className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-neutral-800 transition-colors text-left"
             >
               <div className="flex items-center gap-2.5 overflow-hidden flex-wrap max-w-full">
-                <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-slate-900 dark:text-white text-[11px] font-bold border border-amber-400/40 flex-shrink-0">
+                <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white text-[11px] font-bold border border-amber-400/40 flex-shrink-0">
                   MA
                 </div>
                 <div className="truncate">
@@ -619,7 +621,7 @@ export const GeminiReplica: React.FC = () => {
             <div className="absolute top-4 left-4 z-10">
               <button
                 onClick={() => setIsSidebarCollapsed(false)}
-                className="p-2 text-neutral-400 hover:text-slate-900 dark:text-white rounded-xl bg-[#1e1f20] hover:bg-neutral-800 border border-neutral-800 shadow-md transition-colors"
+                className="p-2 text-neutral-400 hover:text-white rounded-xl bg-[#1e1f20] hover:bg-neutral-800 border border-neutral-800 shadow-md transition-colors"
                 title="Expand Sidebar"
               >
                 <PanelLeft className="w-4 h-4" />
@@ -632,14 +634,14 @@ export const GeminiReplica: React.FC = () => {
             <div className="absolute top-4 right-4 z-10 flex items-center gap-3 flex-wrap max-w-full">
               <button
                 onClick={() => handleOpenModal('import-memory')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-slate-900 dark:text-white text-xs font-medium shadow-md hover:opacity-90 transition-opacity flex-wrap max-w-full"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-medium shadow-md hover:opacity-90 transition-opacity flex-wrap max-w-full"
               >
                 <Sparkles className="w-3.5 h-3.5 fill-current" />
                 <span>Upgrade</span>
               </button>
               <button
                 onClick={() => setIsSettingsMenuOpen(!isSettingsMenuOpen)}
-                className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-slate-900 dark:text-white text-xs font-bold shadow-md hover:ring-2 hover:ring-amber-400/50 transition-all"
+                className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white text-xs font-bold shadow-md hover:ring-2 hover:ring-amber-400/50 transition-all"
               >
                 MA
               </button>
@@ -706,7 +708,7 @@ export const GeminiReplica: React.FC = () => {
                   >
                     {msg.sender === 'gemini' && (
                       <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center text-black flex-shrink-0 mt-1">
-                        <Sparkles className="w-4 h-4 text-slate-900 dark:text-white" />
+                        <Sparkles className="w-4 h-4 text-white" />
                       </div>
                     )}
                     <div
@@ -722,7 +724,7 @@ export const GeminiReplica: React.FC = () => {
                           <span>Gemini {msg.modelUsed}</span>
                         </div>
                       )}
-                      <p className="whitespace-pre-wrap">{msg.text}</p>
+                      <FormattedOutput text={msg.text} />
                     </div>
                   </div>
                 ))}
@@ -1180,8 +1182,11 @@ export const GeminiReplica: React.FC = () => {
       {/* EXPLANATORY FEATURE MODAL (Matching ChatGPT/Claude Modals) */}
       {/* ========================================================= */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-[#1e1f20] border border-neutral-700 rounded-3xl shadow-2xl p-6 text-neutral-100 space-y-4">
+        <ReplicaModalShell
+          onClose={() => setActiveModal(null)}
+          maxWidthClass="max-w-md"
+          cardClassName="bg-[#1e1f20] border border-neutral-700 rounded-3xl p-6 text-neutral-100 space-y-4"
+        >
             {/* Header */}
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3 flex-wrap max-w-full">
@@ -1197,7 +1202,7 @@ export const GeminiReplica: React.FC = () => {
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="p-1 text-neutral-400 hover:text-slate-900 dark:text-white rounded-lg"
+                className="p-1 text-neutral-400 hover:text-white rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1234,12 +1239,11 @@ export const GeminiReplica: React.FC = () => {
             {/* Close / Try Button */}
             <button
               onClick={() => setActiveModal(null)}
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-slate-900 dark:text-white font-medium text-xs hover:opacity-90 transition-opacity shadow-lg"
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium text-xs hover:opacity-90 transition-opacity shadow-lg cursor-pointer"
             >
               Paham, Lanjutkan Eksplorasi
             </button>
-          </div>
-        </div>
+        </ReplicaModalShell>
       )}
     </div>
   );

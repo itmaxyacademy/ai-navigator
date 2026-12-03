@@ -521,7 +521,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
           </span>
           <button
             onClick={onClose}
-            className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white underline text-xs font-semibold cursor-pointer"
+            className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline text-xs font-semibold cursor-pointer"
           >
             Lanjutkan dengan Free Trial (Modul 1 – 3)
           </button>

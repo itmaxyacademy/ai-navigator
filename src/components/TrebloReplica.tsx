@@ -324,7 +324,7 @@ export const TrebloReplica: React.FC = () => {
   });
 
   return (
-    <div className="w-full min-h-[750px] bg-[#0c0a09] text-slate-800 dark:text-slate-100 font-sans rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col relative shadow-2xl">
+    <div className="w-full min-h-[750px] bg-[#0c0a09] text-slate-100 font-sans rounded-2xl overflow-hidden border border-slate-800 flex flex-col relative shadow-2xl">
       {/* Toast Banner Notification */}
       {toast && (
         <div className="fixed bottom-20 right-6 z-50 bg-rose-600 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-2xl border border-rose-400 flex items-center space-x-2 animate-bounce">
@@ -335,18 +335,18 @@ export const TrebloReplica: React.FC = () => {
 
       {/* TAHAP 1: LANDING PAGE */}
       {stage === 'landing' && (
-        <div className="w-full flex-1 flex flex-col bg-[#0d090a] text-slate-800 dark:text-slate-100 relative overflow-y-auto">
+        <div className="w-full flex-1 flex flex-col bg-[#0d090a] text-slate-100 relative overflow-y-auto">
           {/* Top Navbar */}
-          <nav className="w-full px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 bg-[#0d090a]/90 backdrop-blur-md sticky top-0 z-30">
+          <nav className="w-full px-6 py-4 flex items-center justify-between border-b border-slate-800/80 bg-[#0d090a]/90 backdrop-blur-md sticky top-0 z-30">
             <div className="flex items-center space-x-8">
               <div className="flex items-center space-x-2.5 cursor-pointer">
                 <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-rose-600 to-pink-500 flex items-center justify-center shadow-lg shadow-rose-900/40">
-                  <Music className="w-5 h-5 text-slate-900 dark:text-white" />
+                  <Music className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-xl font-black tracking-wider text-slate-900 dark:text-white">Treblo</span>
+                <span className="text-xl font-black tracking-wider text-white">Treblo</span>
               </div>
 
-              <div className="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+              <div className="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
                 <a href="#explore" onClick={(e) => { e.preventDefault(); showToastMsg('Menu Explore diklik'); }} className="hover:text-rose-400 transition-colors">Explore</a>
                 <a href="#styles" onClick={(e) => { e.preventDefault(); showToastMsg('Menu Styles diklik'); }} className="hover:text-rose-400 transition-colors">Styles</a>
                 <a href="#developers" onClick={(e) => { e.preventDefault(); showToastMsg('Menu Developers API diklik'); }} className="hover:text-rose-400 transition-colors">Developers</a>
@@ -358,7 +358,7 @@ export const TrebloReplica: React.FC = () => {
             <div className="flex items-center space-x-3">
               <button 
                 onClick={() => handleMakeMySong()}
-                className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white px-3.5 py-2 rounded-lg font-medium transition-colors"
+                className="text-xs sm:text-sm text-slate-300 hover:text-white px-3.5 py-2 rounded-lg font-medium transition-colors"
               >
                 Log in
               </button>
@@ -378,33 +378,33 @@ export const TrebloReplica: React.FC = () => {
               <span>Ditenagai Treblo AI Engine v3 — Modul #19 Maxy Academy</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-900 dark:text-white uppercase mb-4 leading-none drop-shadow-xl">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white uppercase mb-4 leading-none drop-shadow-xl">
               TURN ANY IDEA <br />
               INTO A <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-pink-400 to-amber-300">FULL SONG.</span>
             </h1>
 
-            <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mb-10 font-medium">
+            <p className="text-sm sm:text-lg text-slate-300 max-w-xl mb-10 font-medium">
               Hit songs by you, in any style. And it's actually free.
             </p>
 
             {/* Prompt Entry Point Box */}
-            <div className="w-full max-w-2xl bg-white dark:bg-[#0d1322] border border-slate-300 dark:border-slate-700/80 rounded-2xl p-4 shadow-2xl backdrop-blur-xl relative group hover:border-rose-500/50 transition-all">
+            <div className="w-full max-w-2xl bg-[#0d1322] border border-slate-700/80 rounded-2xl p-4 shadow-2xl backdrop-blur-xl relative group hover:border-rose-500/50 transition-all">
               <textarea
                 value={landingPrompt}
                 onChange={(e) => setLandingPrompt(e.target.value)}
                 placeholder="A country song about my WiFi going out mid-meeting..."
                 rows={3}
-                className="w-full bg-transparent text-slate-800 dark:text-slate-100 text-sm sm:text-base placeholder-slate-500 resize-none focus:outline-none pr-2"
+                className="w-full bg-transparent text-slate-100 text-sm sm:text-base placeholder-slate-500 resize-none focus:outline-none pr-2"
               />
 
-              <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800/80 mt-2">
+              <div className="flex items-center justify-between pt-3 border-t border-slate-800/80 mt-2">
                 <button
                   onClick={() => {
                     setStage('workspace');
                     setActiveTab('advanced');
                     showToastMsg('Membuka mode ADVANCED di Workspace...');
                   }}
-                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-100 dark:bg-slate-800 transition-colors uppercase tracking-wider"
+                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors uppercase tracking-wider"
                 >
                   <Sliders className="w-3.5 h-3.5 text-rose-400" />
                   <span>ADVANCED</span>
@@ -412,7 +412,7 @@ export const TrebloReplica: React.FC = () => {
 
                 <button
                   onClick={handleMakeMySong}
-                  className="inline-flex items-center space-x-2 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-slate-900 dark:text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-rose-950/80 transition-all transform hover:scale-[1.02] active:scale-95"
+                  className="inline-flex items-center space-x-2 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-rose-950/80 transition-all transform hover:scale-[1.02] active:scale-95"
                 >
                   <span>Make my song</span>
                   <ArrowRight className="w-4 h-4" />
@@ -420,13 +420,13 @@ export const TrebloReplica: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 italic">
+            <p className="text-xs text-slate-400 mt-3 italic">
  Deskripsikan ide lagu dalam bahasa natural — Treblo akan otomatis menghasilkan lirik & aransemen musik sekaligus!
             </p>
 
             {/* Featured Song Showcase Grid */}
             <div className="w-full mt-16 text-left">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4 flex items-center space-x-2">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 flex items-center space-x-2">
                 <Headphones className="w-4 h-4 text-rose-400" />
                 <span>Contoh Hasil Lagu Komunitas Maxy Academy</span>
               </h3>
@@ -439,14 +439,14 @@ export const TrebloReplica: React.FC = () => {
                     setActivePlayerSongId('song-1');
                     setIsPlaying(true);
                   }}
-                  className="bg-white dark:bg-emerald-50/50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer group transition-all"
+                  className="bg-slate-900/80 border border-slate-800 hover:border-rose-500/50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer group transition-all"
                 >
                   <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-800 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                    <Music className="w-6 h-6 text-slate-900 dark:text-white" />
+                    <Music className="w-6 h-6 text-white" />
                   </div>
                   <div className="overflow-hidden">
-                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-rose-400 break-words whitespace-normal leading-snug">WiFi Putus Saat Coding</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 break-words whitespace-normal leading-snug">Country Pop • Maxy Academy</p>
+                    <h4 className="text-sm font-semibold text-white group-hover:text-rose-400 break-words whitespace-normal leading-snug">WiFi Putus Saat Coding</h4>
+                    <p className="text-xs text-slate-400 break-words whitespace-normal leading-snug">Country Pop • Maxy Academy</p>
                     <span className="inline-block mt-1 text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded font-medium">Click to Play</span>
                   </div>
                 </div>
@@ -458,14 +458,14 @@ export const TrebloReplica: React.FC = () => {
                     setActivePlayerSongId('song-2');
                     setIsPlaying(true);
                   }}
-                  className="bg-white dark:bg-emerald-50/50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer group transition-all"
+                  className="bg-slate-900/80 border border-slate-800 hover:border-rose-500/50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer group transition-all"
                 >
                   <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-rose-600 to-pink-800 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                    <Sparkles className="w-6 h-6 text-slate-900 dark:text-white" />
+                    <Sparkles className="w-6 h-6 text-white" />
                   </div>
                   <div className="overflow-hidden">
-                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-rose-400 break-words whitespace-normal leading-snug">Irama Prompting Gemini</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 break-words whitespace-normal leading-snug">Synthwave • Maxy Academy</p>
+                    <h4 className="text-sm font-semibold text-white group-hover:text-rose-400 break-words whitespace-normal leading-snug">Irama Prompting Gemini</h4>
+                    <p className="text-xs text-slate-400 break-words whitespace-normal leading-snug">Synthwave • Maxy Academy</p>
                     <span className="inline-block mt-1 text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded font-medium">Click to Play</span>
                   </div>
                 </div>
@@ -477,14 +477,14 @@ export const TrebloReplica: React.FC = () => {
                     setActivePlayerSongId('song-3');
                     setIsPlaying(true);
                   }}
-                  className="bg-white dark:bg-emerald-50/50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer group transition-all"
+                  className="bg-slate-900/80 border border-slate-800 hover:border-rose-500/50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer group transition-all"
                 >
                   <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                    <Headphones className="w-6 h-6 text-slate-900 dark:text-white" />
+                    <Headphones className="w-6 h-6 text-white" />
                   </div>
                   <div className="overflow-hidden">
-                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-rose-400 break-words whitespace-normal leading-snug">Melodi Belajar AI</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 break-words whitespace-normal leading-snug">Lofi Chill • Maxy Academy</p>
+                    <h4 className="text-sm font-semibold text-white group-hover:text-rose-400 break-words whitespace-normal leading-snug">Melodi Belajar AI</h4>
+                    <p className="text-xs text-slate-400 break-words whitespace-normal leading-snug">Lofi Chill • Maxy Academy</p>
                     <span className="inline-block mt-1 text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded font-medium">Instrumental</span>
                   </div>
                 </div>
@@ -496,10 +496,10 @@ export const TrebloReplica: React.FC = () => {
 
       {/* TAHAP 2: CREATE WORKSPACE */}
       {stage === 'workspace' && (
-        <div className="w-full flex-1 flex flex-col bg-[#0f0d0e] text-slate-800 dark:text-slate-100 overflow-hidden relative">
+        <div className="w-full flex-1 flex flex-col bg-[#0f0d0e] text-slate-100 overflow-hidden relative">
           {/* Top Alert Banner */}
           {showTopBanner && (
-            <div className="w-full bg-gradient-to-r from-rose-600 to-pink-600 px-4 py-2 text-xs font-semibold text-slate-900 dark:text-white flex items-center justify-between shadow-md shrink-0">
+            <div className="w-full bg-gradient-to-r from-rose-600 to-pink-600 px-4 py-2 text-xs font-semibold text-white flex items-center justify-between shadow-md shrink-0">
               <div className="flex items-center space-x-2 mx-auto">
                 <Sparkles className="w-3.5 h-3.5 text-rose-200 animate-pulse" />
                 <span>Treblo is now available on iOS and Android.</span>
@@ -524,7 +524,7 @@ export const TrebloReplica: React.FC = () => {
           {/* Main Workspace Layout (Unified 1-Column Vertical Container) */}
           <div className="flex-1 flex flex-col overflow-y-auto bg-[#0e0c0d] relative">
             {/* Top Workspace Navbar Header */}
-            <header className="border-b border-slate-200 dark:border-slate-800/80 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 bg-[#120f11] sticky top-0 z-30 shadow-md">
+            <header className="border-b border-slate-800/80 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 bg-[#120f11] sticky top-0 z-30 shadow-md">
               <div className="flex items-center space-x-4">
                 <div 
                   onClick={() => setStage('landing')}
@@ -532,9 +532,9 @@ export const TrebloReplica: React.FC = () => {
                   title="Kembali ke Landing Page"
                 >
                   <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-600 to-pink-500 flex items-center justify-center shadow-md">
-                    <Music className="w-4.5 h-4.5 text-slate-900 dark:text-white" />
+                    <Music className="w-4.5 h-4.5 text-white" />
                   </div>
-                  <span className="font-extrabold text-lg tracking-wider text-slate-900 dark:text-white group-hover:text-rose-400 transition-colors">Treblo</span>
+                  <span className="font-extrabold text-lg tracking-wider text-white group-hover:text-rose-400 transition-colors">Treblo</span>
                 </div>
 
                 <div className="h-4 w-[1px] bg-slate-800 hidden sm:block"></div>
@@ -549,12 +549,12 @@ export const TrebloReplica: React.FC = () => {
                       onBlur={() => setIsEditingTitle(false)}
                       onKeyDown={(e) => e.key === 'Enter' && setIsEditingTitle(false)}
                       autoFocus
-                      className="bg-white dark:bg-slate-900 text-rose-300 text-xs font-bold px-2 py-0.5 rounded border border-rose-500 focus:outline-none"
+                      className="bg-slate-900 text-rose-300 text-xs font-bold px-2 py-0.5 rounded border border-rose-500 focus:outline-none"
                     />
                   ) : (
                     <span 
                       onClick={() => setIsEditingTitle(true)}
-                      className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 cursor-pointer hover:text-rose-400 flex items-center space-x-1"
+                      className="text-xs sm:text-sm font-bold text-slate-200 cursor-pointer hover:text-rose-400 flex items-center space-x-1"
                       title="Klik untuk ubah judul proyek"
                     >
                       <span>{projectTitle}</span>
@@ -600,7 +600,7 @@ export const TrebloReplica: React.FC = () => {
             <main className="flex-1 p-4 md:p-6 space-y-6 max-w-5xl mx-auto w-full">
               
               {/* CARD 1: FORM GENERATOR LAGU */}
-              <div className="bg-[#110e10] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 space-y-4 shadow-xl">
+              <div className="bg-[#110e10] border border-slate-800/80 rounded-2xl p-5 space-y-4 shadow-xl">
                 {/* Model Notice Box */}
                 <div className="bg-amber-950/40 border border-amber-800/60 rounded-xl p-3 text-xs text-amber-200/90 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2 font-bold text-amber-300">
@@ -1015,19 +1015,19 @@ export const TrebloReplica: React.FC = () => {
             </main>
 
             {/* PERSISTENT BOTTOM AUDIO PLAYER */}
-              <div className="h-16 bg-[#161214] border-t border-slate-200 dark:border-slate-800/90 px-4 flex items-center justify-between shrink-0 text-xs z-20">
+              <div className="h-16 bg-[#161214] border-t border-slate-800/90 px-4 flex items-center justify-between shrink-0 text-xs z-20">
                 {/* Left: Song Info */}
                 <div className="flex items-center space-x-3 w-1/4">
                   <div className={`w-10 h-10 rounded-lg ${activePlayerSong.coverColor} flex items-center justify-center shrink-0 shadow-md`}>
-                    <Music className="w-5 h-5 text-slate-900 dark:text-white" />
+                    <Music className="w-5 h-5 text-white" />
                   </div>
                   <div className="overflow-hidden">
-                    <h5 className="font-bold text-slate-900 dark:text-white text-xs break-words whitespace-normal leading-snug">{activePlayerSong.title}</h5>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 break-words whitespace-normal leading-snug">Maxy Academy Student</p>
+                    <h5 className="font-bold text-white text-xs break-words whitespace-normal leading-snug">{activePlayerSong.title}</h5>
+                    <p className="text-[10px] text-slate-400 break-words whitespace-normal leading-snug">Maxy Academy Student</p>
                   </div>
                   <button 
                     onClick={(e) => toggleLike(activePlayerSong.id, e)}
-                    className="text-slate-500 dark:text-slate-400 hover:text-rose-400 p-1"
+                    className="text-slate-400 hover:text-rose-400 p-1"
                   >
                     <Heart className={`w-4 h-4 ${activePlayerSong.isLiked ? 'fill-rose-500 text-rose-500' : ''}`} />
                   </button>
@@ -1046,7 +1046,7 @@ export const TrebloReplica: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="w-full flex items-center space-x-2 text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                  <div className="w-full flex items-center space-x-2 text-[10px] font-mono text-slate-400">
                     <span>0:{playerProgress < 10 ? `0${playerProgress}` : playerProgress}</span>
                     <div 
                       onClick={(e) => {
@@ -1055,7 +1055,7 @@ export const TrebloReplica: React.FC = () => {
                         const pct = Math.round((clickX / rect.width) * 100);
                         setPlayerProgress(pct);
                       }}
-                      className="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full cursor-pointer relative overflow-hidden min-w-0"
+                      className="flex-1 h-1.5 bg-slate-800 rounded-full cursor-pointer relative overflow-hidden min-w-0"
                     >
                       <div 
                         style={{ width: `${playerProgress}%` }}
@@ -1071,7 +1071,7 @@ export const TrebloReplica: React.FC = () => {
                   <div className="flex items-center space-x-1.5">
                     <button 
                       onClick={() => setIsMuted(!isMuted)}
-                      className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white"
+                      className="text-slate-400 hover:text-white"
                     >
                       {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4" />}
                     </button>
@@ -1084,13 +1084,13 @@ export const TrebloReplica: React.FC = () => {
                         setVolume(Number(e.target.value));
                         setIsMuted(false);
                       }}
-                      className="w-16 accent-rose-500 h-1 bg-slate-100 dark:bg-slate-800 rounded-lg cursor-pointer"
+                      className="w-16 accent-rose-500 h-1 bg-slate-800 rounded-lg cursor-pointer"
                     />
                   </div>
 
                   <button 
                     onClick={() => setStage('landing')}
-                    className="text-slate-500 hover:text-slate-900 dark:text-white p-1"
+                    className="text-slate-500 hover:text-white p-1"
                     title="Tutup Player / Kembali ke Landing Page"
                   >
                     <X className="w-4 h-4" />
