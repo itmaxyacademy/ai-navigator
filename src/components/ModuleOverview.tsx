@@ -95,20 +95,29 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
           {t('overview.keyConcepts')}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className={`grid grid-cols-1 ${overview.keyAdvantages.length === 4 ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4`}>
           {overview.keyAdvantages.map((adv, idx) => {
             const IconComponent = (adv.icon && ADVANTAGE_ICONS[adv.icon]) || Layers;
+            const isLeadCard = idx === 0 && overview.keyAdvantages.length >= 3;
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 sm:p-5 flex flex-col gap-3 shadow-xs"
+                className={`rounded-2xl border p-4 sm:p-5 flex flex-col gap-3 shadow-xs ${
+                  isLeadCard
+                    ? `${overview.keyAdvantages.length === 4 ? 'md:col-span-3' : 'md:col-span-2'} bg-amber-50/40 dark:bg-amber-950/20 border-amber-300/80 dark:border-amber-700/60 border-l-4 border-l-[#FF8400]`
+                    : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154]'
+                }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-[#A94F00] dark:text-[#FFC15C] shrink-0">
                     <IconComponent className="w-4 h-4" />
                   </div>
-                  <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]">
-                    0{idx + 1}
+                  <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-md border ${
+                    isLeadCard
+                      ? 'bg-amber-100/80 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-[#A94F00] dark:text-[#FFC15C]'
+                      : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+                  }`}>
+                    {isLeadCard ? 'Fokus Inti • 01' : `0${idx + 1}`}
                   </span>
                 </div>
                 <div className="space-y-1.5 min-w-0">
@@ -148,7 +157,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAllChapters((v) => !v)}
-                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors cursor-pointer shrink-0"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors cursor-pointer shrink-0"
               >
                 {showAllChapters ? t('overview.stepMode') : `${t('overview.allMode')} (${sections.length})`}
               </button>
@@ -164,7 +173,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => setActiveChapterIdx(idx)}
-                    className={`min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer text-left flex items-center gap-1.5 ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer text-left flex items-center gap-1.5 ${
                       isActive
                         ? 'bg-[#FFB034] border-amber-500 text-[#17212F]'
                         : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:border-[#94A3B8]'
@@ -208,7 +217,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                       type="button"
                       onClick={() => setActiveChapterIdx((i) => Math.max(0, i - 1))}
                       disabled={safeChapterIdx === 0}
-                      className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed inline-flex items-center gap-1.5"
+                      className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed inline-flex items-center gap-1.5"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>{t('overview.prevStep')}</span>
@@ -217,7 +226,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                       type="button"
                       onClick={() => setActiveChapterIdx((i) => Math.min(sections.length - 1, i + 1))}
                       disabled={safeChapterIdx >= sections.length - 1}
-                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed inline-flex items-center gap-1.5"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed inline-flex items-center gap-1.5"
                     >
                       <span>{t('overview.nextStep')}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

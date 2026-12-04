@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Lock, Sparkles, Check, X, Tag, CheckCircle2 } from 'lucide-react';
 import { UserTier } from '../types';
 import { verifyVoucher } from '../services/api';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 interface UpgradeModalProps {
   isOpen: boolean;
@@ -70,6 +71,8 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, prefilledVoucher]);
+
+  useEscapeKey(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -402,7 +405,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
  disabled={currentTier === 'tier1' || currentTier === 'tier2' || isLoading}
               className={`w-full py-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
  currentTier === 'tier1' || currentTier === 'tier2' || isLoading
-                  ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                  ? 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-not-allowed'
                   : finalTier1PriceNum === 0
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-500/20 hover:scale-[1.02]'
                   : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200 shadow-sm'
@@ -497,7 +500,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               disabled={currentTier === 'tier2' || isLoading}
               className={`w-full py-4 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 currentTier === 'tier2' || isLoading
-                  ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'bg-slate-800 text-slate-300 cursor-not-allowed'
                   : finalTier2PriceNum === 0
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-500/20 hover:scale-[1.02]'
                   : 'bg-[#ffb034] hover:bg-[#e59d2a] text-slate-900 shadow-lg shadow-[#ffb034]/25 hover:shadow-xl hover:shadow-[#ffb034]/35'

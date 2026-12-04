@@ -198,6 +198,20 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
 
       {/* Flippable Card Container */}
       <div className="relative z-10 min-h-[250px]">
+        {filteredCards.length === 0 ? (
+          <div className="w-full min-h-[250px] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col items-center justify-center text-center gap-2">
+            <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              Tidak ada kartu pada kategori ini.
+            </p>
+            <button
+              type="button"
+              onClick={() => handleSelectCategory('Semua')}
+              className="min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-[#A94F00] dark:text-[#FFC15C] text-xs font-bold cursor-pointer"
+            >
+              Tampilkan Semua Kartu
+            </button>
+          </div>
+        ) : (
         <AnimatePresence mode="wait">
           <motion.div
             key={`${currentCard.id}-${selectedCategory}`}
@@ -240,7 +254,7 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
                     <AlertCircle className="w-3 h-3" /> Review
                   </span>
                 )}
-                <span className="text-slate-500 text-[10px] font-mono">
+                <span className="text-slate-600 dark:text-slate-400 text-[10px] font-mono">
                   {isFlipped ? 'Jawaban' : 'Klik Buka'}
                 </span>
               </div>
@@ -336,13 +350,14 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
                 </div>
               </div>
             ) : (
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-500">
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-400">
                 <span>Kartu {safeIndex + 1} dari {filteredCards.length}</span>
                 <span>Klik untuk Balik Kartu</span>
               </div>
             )}
           </motion.div>
         </AnimatePresence>
+        )}
       </div>
 
       {/* Footer Navigation Bar */}

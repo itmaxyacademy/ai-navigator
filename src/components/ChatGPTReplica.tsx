@@ -397,7 +397,7 @@ export const ChatGPTReplica: React.FC = () => {
 
   // Model Dropdown Component (Matches Uploaded Screenshot Image 4)
   const renderModelDropdown = () => (
-    <div className="absolute top-11 left-0 w-72 bg-[#2f2f2f] border border-neutral-700/80 rounded-2xl shadow-2xl p-2 z-50 space-y-1.5 text-xs text-left animate-in fade-in duration-150">
+    <div className="absolute top-11 left-0 w-72 bg-[#2f2f2f] border border-neutral-700/80 rounded-2xl shadow-lg p-2 z-50 space-y-1.5 text-xs text-left animate-in fade-in duration-150">
       {/* ChatGPT Plus */}
       <div 
         onClick={() => {
@@ -493,7 +493,7 @@ export const ChatGPTReplica: React.FC = () => {
 
       {/* VIEW MODE 1: DESKTOP LAYOUT */}
       {viewMode === 'desktop' && (
-        <div className="flex h-[620px] w-full bg-[#171717] text-slate-100 rounded-2xl overflow-hidden font-sans border border-neutral-800 shadow-2xl relative">
+        <div className="flex h-[620px] w-full bg-[#171717] text-slate-100 rounded-2xl overflow-hidden font-sans border border-neutral-800 shadow-lg relative">
           
           {/* LEFT SIDEBAR REPLICA */}
           <div className={`${
@@ -656,7 +656,7 @@ export const ChatGPTReplica: React.FC = () => {
           <div className="flex-1 bg-[#212121] flex flex-col justify-between relative overflow-hidden">
             
             {/* Top Header Bar */}
-            <div className="h-14 px-5 border-b border-neutral-800/60 flex items-center justify-between shrink-0 bg-[#212121]/90 backdrop-blur">
+            <div className="h-14 px-5 border-b border-neutral-800/60 flex items-center justify-between shrink-0 bg-[#212121]">
               {/* Left Actions / Model Selector */}
               <div className="flex items-center gap-2 flex-wrap max-w-full">
                 {isSidebarCollapsed && (
@@ -783,7 +783,7 @@ export const ChatGPTReplica: React.FC = () => {
                   </h1>
 
                   {/* Central Input Box Capsule */}
-                  <div className="relative bg-[#2f2f2f] border border-neutral-700/80 rounded-3xl p-3 shadow-2xl transition-all focus-within:border-neutral-500">
+                  <div className="relative bg-[#2f2f2f] border border-neutral-700/80 rounded-3xl p-3 shadow-lg transition-all focus-within:border-neutral-500">
                     
                     {/* Text Area Input */}
                     <textarea
@@ -797,7 +797,7 @@ export const ChatGPTReplica: React.FC = () => {
                         }
                       }}
                       placeholder="Ask anything"
-                      className="w-full bg-transparent text-sm text-white placeholder-neutral-400 focus:outline-none resize-none px-2 pt-1"
+                      className="w-full bg-transparent text-sm text-white placeholder-neutral-400 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md resize-none px-2 pt-1"
                     />
 
                     {/* Bottom Bar Controls inside Capsule */}
@@ -815,7 +815,7 @@ export const ChatGPTReplica: React.FC = () => {
 
                         {/* PLUS DROPDOWN MENU */}
                         {isPlusMenuOpen && (
-                          <div className="absolute bottom-12 left-0 w-64 bg-[#171717] border border-neutral-800 rounded-2xl shadow-2xl p-2 z-50 space-y-1 text-xs text-left">
+                          <div className="absolute bottom-12 left-0 w-64 bg-[#171717] border border-neutral-800 rounded-2xl shadow-lg p-2 z-50 space-y-1 text-xs text-left">
                             <div className="px-3 py-1.5 text-[10px] font-bold text-neutral-500 uppercase tracking-wider border-b border-neutral-800">
                               Pilih Lampiran / Mode AI
                             </div>
@@ -997,7 +997,7 @@ export const ChatGPTReplica: React.FC = () => {
                         
                         {/* PLUS DROPDOWN MENU */}
                         {isPlusMenuOpen && (
-                          <div className="absolute bottom-12 left-0 w-64 bg-[#171717] border border-neutral-800 rounded-2xl shadow-2xl p-2 z-50 space-y-1 text-xs text-left">
+                          <div className="absolute bottom-12 left-0 w-64 bg-[#171717] border border-neutral-800 rounded-2xl shadow-lg p-2 z-50 space-y-1 text-xs text-left">
                             <div className="px-3 py-1.5 text-[10px] font-bold text-neutral-500 uppercase tracking-wider border-b border-neutral-800">
                               Pilih Lampiran / Mode AI
                             </div>
@@ -1059,7 +1059,7 @@ export const ChatGPTReplica: React.FC = () => {
                         onChange={(e) => setInputPrompt(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                         placeholder="Tulis balasan..."
-                        className="flex-1 bg-transparent text-xs text-white focus:outline-none placeholder-neutral-500 min-w-0"
+                        className="flex-1 bg-transparent text-xs text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md placeholder-neutral-500 min-w-0"
                       />
                       <button
                         onClick={handleSendMessage}
@@ -1115,7 +1115,7 @@ export const ChatGPTReplica: React.FC = () => {
 
       {/* VIEW MODE 2: MOBILE LAYOUT (Matches Uploaded Mobile Screenshots) */}
       {viewMode === 'mobile' && (
-        <div className="w-full max-w-[390px] mx-auto h-[640px] bg-black text-white rounded-[32px] border-4 border-neutral-800 shadow-2xl relative overflow-hidden flex flex-col justify-between font-sans select-none">
+        <div className="w-full max-w-[390px] mx-auto h-[640px] bg-black text-white rounded-[32px] border-4 border-neutral-800 shadow-lg relative overflow-hidden flex flex-col justify-between font-sans select-none">
           
           {/* MOBILE TOP HEADER BAR (Image 1) */}
           <div className="h-14 px-4 bg-black border-b border-neutral-900 flex items-center justify-between shrink-0 z-20">
@@ -1241,7 +1241,7 @@ export const ChatGPTReplica: React.FC = () => {
               
               {/* MOBILE (+) POPOVER MENU (Image 2) */}
               {isPlusMenuOpen && (
-                <div className="absolute bottom-16 left-0 w-60 bg-[#1c1c1e] border border-neutral-800 rounded-3xl p-2.5 shadow-2xl z-50 space-y-1 text-xs text-white animate-in fade-in slide-in-from-bottom-2">
+                <div className="absolute bottom-16 left-0 w-60 bg-[#1c1c1e] border border-neutral-800 rounded-3xl p-2.5 shadow-lg z-50 space-y-1 text-xs text-white animate-in fade-in slide-in-from-bottom-2">
                   <button
                     onClick={() => handleOpenModal('camera')}
                     className="w-full flex items-center gap-3 p-2 rounded-2xl hover:bg-neutral-800 text-left transition-colors flex-wrap max-w-full"
@@ -1305,14 +1305,14 @@ export const ChatGPTReplica: React.FC = () => {
               )}
 
               {/* INPUT CAPSULE BOX */}
-              <div className="bg-[#212121] border border-neutral-800 rounded-[28px] p-3 shadow-2xl flex flex-col justify-between space-y-2">
+              <div className="bg-[#212121] border border-neutral-800 rounded-[28px] p-3 shadow-lg flex flex-col justify-between space-y-2">
                 <input
                   type="text"
                   value={inputPrompt}
                   onChange={(e) => setInputPrompt(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                   placeholder="Ask anything"
-                  className="w-full bg-transparent text-xs text-white focus:outline-none placeholder-neutral-500 px-1"
+                  className="w-full bg-transparent text-xs text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md placeholder-neutral-500 px-1"
                 />
 
                 <div className="flex items-center justify-between pt-1">

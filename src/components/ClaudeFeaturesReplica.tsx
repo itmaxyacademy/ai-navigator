@@ -35,9 +35,7 @@ export const ClaudeFeaturesReplica: React.FC = () => {
     setTimeout(() => setToast(null), 3000);
   };
 
-  // =========================================================
-  // STAGE 1: NAVIGASI & CHAT UTAMA STATE
-  // =========================================================
+  // Stage 1: Navigasi & chat utama state
   const [selectedNav, setSelectedNav] = useState<string>('Obrolan');
   const [recentsList, setRecentsList] = useState<ChatThread[]>([
     {
@@ -128,9 +126,7 @@ export const ClaudeFeaturesReplica: React.FC = () => {
     }
   };
 
-  // =========================================================
-  // STAGE 2: ARTIFACTS STATE
-  // =========================================================
+  // Stage 2: Artifacts state
   const [showArtifactModal, setShowArtifactModal] = useState<boolean>(false);
   const [artifactPrompt, setArtifactPrompt] = useState<string>('');
   const [artifactRevisionPrompt, setArtifactRevisionPrompt] = useState<string>('');
@@ -180,7 +176,7 @@ export const ClaudeFeaturesReplica: React.FC = () => {
       setCurrentArtifact({
         title: isRevision ? `revised_${currentArtifact.title}` : 'interactive_dashboard.tsx',
         summary: `Artefak interaktif berhasil dibuat secara luring berdasarkan prompt: "${promptToSubmit}".`,
-        code: `// Interactive React Component — Generated Offline
+        code: `// Interactive React Component - Generated Offline
 import React from 'react';
 
 export default function InteractiveApp() {
@@ -208,9 +204,7 @@ export default function InteractiveApp() {
     }
   };
 
-  // =========================================================
-  // STAGE 3: COWORK AGENT STATE
-  // =========================================================
+  // Stage 3: Cowork agent state
   const [selectedQuickAction, setSelectedQuickAction] = useState<string>('Crunch data');
   const [coworkPrompt, setCoworkPrompt] = useState<string>(
     'Summarize my meetings from this week and find action items. Where do you think I can be more efficient?'
@@ -266,9 +260,7 @@ export default function InteractiveApp() {
     }
   };
 
-  // =========================================================
-  // STAGE 4: EXCEL & PPT STATE
-  // =========================================================
+  // Stage 4: Excel & PPT state
   const [officeApp, setOfficeApp] = useState<'excel' | 'powerpoint'>('excel');
 
   // Editable Student Data Table State
@@ -352,7 +344,7 @@ export default function InteractiveApp() {
   };
 
   return (
-    <div className="w-full min-h-[750px] bg-[#141416] text-slate-100 font-sans rounded-2xl overflow-hidden border border-slate-800 flex flex-col relative shadow-2xl">
+    <div className="w-full min-h-[750px] bg-[#141416] text-slate-100 font-sans rounded-2xl overflow-hidden border border-slate-800 flex flex-col relative shadow-lg">
       
       {/* Top Navigation Bar Across All Stages */}
       <div className="bg-[#1c1c20] border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-30">
@@ -361,7 +353,7 @@ export default function InteractiveApp() {
 
           </div>
           <span className="font-extrabold text-slate-100 text-sm">Claude Features Studio</span>
-          <span className="text-slate-500 text-xs hidden sm:inline">| Artifacts, Cowork & Office Extensions</span>
+          <span className="text-slate-400 text-xs hidden sm:inline">| Artifacts, Cowork & Office Extensions</span>
         </div>
 
         {/* Stage Switcher Controls */}
@@ -395,7 +387,7 @@ export default function InteractiveApp() {
 
       {/* Global Toast Banner */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-amber-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-2xl border border-amber-400 flex items-center space-x-2 animate-bounce">
+        <div className="fixed bottom-6 right-6 z-50 bg-amber-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg border border-amber-400 flex items-center space-x-2 transition-all duration-200">
           <Sparkles className="w-4 h-4 text-amber-200" />
           <span>{toast}</span>
         </div>
@@ -477,9 +469,9 @@ export default function InteractiveApp() {
 
               {/* Terbaru (Recent Chat History) Section */}
               <div className="pt-2 border-t border-slate-800 space-y-1">
-                <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 uppercase tracking-wider px-1">
+                <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider px-1">
                   <span>Terbaru</span>
-                  <Sliders className="w-3 h-3 text-slate-500" />
+                  <Sliders className="w-3 h-3 text-slate-400" />
                 </div>
 
                 <div className="space-y-0.5 text-slate-400">
@@ -504,7 +496,7 @@ export default function InteractiveApp() {
                 </div>
                 <div className="truncate">
                   <div className="font-bold text-slate-200 truncate">Maxy Student</div>
-                  <div className="text-[10px] text-slate-500">Paket gratis</div>
+                  <div className="text-[10px] text-slate-400">Paket gratis</div>
                 </div>
               </div>
               <button onClick={() => showToast('Unduh aplikasi desktop Claude')} className="p-1.5 text-slate-400 hover:text-white rounded-lg">
@@ -565,7 +557,7 @@ export default function InteractiveApp() {
                     onChange={(e) => setNavChatInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSendNavChat()}
                     placeholder="Mulai percakapan dengan Claude..."
-                    className="flex-1 bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none px-2 min-w-0"
+                    className="flex-1 bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md px-2 min-w-0"
                   />
                   <button
                     onClick={() => handleSendNavChat()}
@@ -670,7 +662,7 @@ export default function InteractiveApp() {
 
           <div className="flex-1 max-w-4xl w-full mx-auto p-6 sm:p-10 flex flex-col space-y-6">
             {/* Artifact Workspace Container */}
-            <div className="bg-[#202025] border border-slate-700 rounded-3xl overflow-hidden shadow-2xl space-y-4 p-6">
+            <div className="bg-[#202025] border border-slate-700 rounded-3xl overflow-hidden shadow-lg space-y-4 p-6">
               <div className="flex items-center justify-between border-b border-slate-700 pb-3">
                 <div className="flex items-center space-x-2">
                   <span className="w-3 h-3 rounded-full bg-red-500"></span>
@@ -827,7 +819,7 @@ export default function InteractiveApp() {
                 value={coworkPrompt}
                 onChange={(e) => setCoworkPrompt(e.target.value)}
                 rows={3}
-                className="w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none resize-none font-medium"
+                className="w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md resize-none font-medium"
               />
 
               {attachedFolder && (
@@ -862,7 +854,7 @@ export default function InteractiveApp() {
 
             {/* Progress Checklist Card */}
             {coworkProgressStep > 0 && (
-              <div className="bg-white border border-slate-300 rounded-3xl p-6 shadow-2xl max-w-md mx-auto w-full space-y-4 animate-fade-in">
+              <div className="bg-white border border-slate-300 rounded-3xl p-6 shadow-lg max-w-md mx-auto w-full space-y-4 animate-fade-in">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <h4 className="font-bold text-sm text-slate-900 flex items-center space-x-2">
                     <Sparkles className="w-4 h-4 text-amber-600" />
@@ -890,11 +882,11 @@ export default function InteractiveApp() {
                             ↻
                           </div>
                         ) : (
-                          <div className="w-6 h-6 rounded-full border-2 border-slate-300 text-slate-500 flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-6 h-6 rounded-full border-2 border-slate-300 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0">
                             {stepNum}
                           </div>
                         )}
-                        <span className={`font-semibold ${isDone ? 'text-slate-800 line-through' : isCurrent ? 'text-amber-700 font-bold' : 'text-slate-500'}`}>
+                        <span className={`font-semibold ${isDone ? 'text-slate-800 line-through' : isCurrent ? 'text-amber-700 font-bold' : 'text-slate-600'}`}>
                           {stepLabel}
                         </span>
                       </div>
@@ -923,7 +915,7 @@ export default function InteractiveApp() {
                     <Folder className="w-4 h-4 text-amber-600" />
                     <span>Select Folder for Cowork Context</span>
                   </div>
-                  <button onClick={() => setShowFilePicker(false)} className="text-slate-500 hover:text-slate-700">
+                  <button onClick={() => setShowFilePicker(false)} className="text-slate-600 hover:text-slate-900">
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -952,7 +944,7 @@ export default function InteractiveApp() {
                 </div>
 
                 <div className="bg-slate-100 border-t border-slate-200 px-5 py-3 flex items-center justify-between">
-                  <span className="text-xs text-slate-500 font-medium">Selected: {selectedFolder}</span>
+                  <span className="text-xs text-slate-600 font-medium">Selected: {selectedFolder}</span>
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={() => setShowFilePicker(false)}
@@ -1037,7 +1029,7 @@ export default function InteractiveApp() {
                       <tbody className="divide-y font-mono text-slate-800">
                         {studentData.map((row) => (
                           <tr key={row.id} className="hover:bg-slate-50">
-                            <td className="p-2 border-r bg-slate-50 font-bold text-slate-500">{row.id}</td>
+                            <td className="p-2 border-r bg-slate-50 font-bold text-slate-600">{row.id}</td>
                             <td className="p-2 border-r">
                               <input
                                 type="text"
@@ -1117,7 +1109,7 @@ export default function InteractiveApp() {
 
                 {/* Quick Prompts */}
                 <div className="space-y-1.5">
-                  <span className="text-[10px] text-slate-500 font-bold uppercase">Quick Actions</span>
+                  <span className="text-[10px] text-slate-400 font-bold uppercase">Quick Actions</span>
                   {(officeApp === 'excel' ? [
                     "Hitung rata-rata nilai per kursus",
                     "Buat formula VLOOKUP status kelulusan",

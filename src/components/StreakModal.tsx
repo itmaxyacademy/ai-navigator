@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { UserProgress } from '../types';
 import { getUserLevelInfo, getLocalDateString, getDaysDifference } from '../lib/gamification';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 interface StreakModalProps {
   isOpen: boolean;
@@ -18,6 +19,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
   progress,
   totalModulesCount,
 }) => {
+  useEscapeKey(isOpen, onClose);
   if (!isOpen) return null;
 
   const todayStr = getLocalDateString();
@@ -148,7 +150,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
                       }`}
                     >
                       <span className="flex items-center gap-1">
-                        <Star className={`w-3 h-3 ${isCurrent ? 'text-amber-400 fill-amber-400' : 'text-slate-500'}`} />
+                        <Star className={`w-3 h-3 ${isCurrent ? 'text-amber-400 fill-amber-400' : 'text-slate-500 dark:text-slate-400'}`} />
                         Lvl {lvl.level}: {lvl.name}
                       </span>
                       <span className="text-[10px] opacity-80">{lvl.range}</span>

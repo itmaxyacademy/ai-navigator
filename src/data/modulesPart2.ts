@@ -501,8 +501,8 @@ export const MODULES_PART_2: CourseModule[] = [
           {
             title: 'Pipeline Praktik: Konstruksi Data NotebookLM -> Penyelesaian Visual Gamma',
             content: `Rekap manual lintas divisi sering menyita **20-50% waktu tim** (mis. menyatukan 4 notulen mingguan Keamanan, Cleaning, dan Teknisi):
-1. **Tahap 1 — Konstruksi Data (NotebookLM, <=50 Sources):** Unggah notulen, *occupancy rate*, *foot traffic*, dan SOP; pakai **Report** & **Data Table** berprompt **RCTF-A** untuk ringkasan eksekutif bersitasi (*minim halusinasi*).
-2. **Tahap 2 — Visualisasi (Gamma):** Impor ringkasan terverifikasi (*Create New AI -> Import file/URL -> Presentasi -> tema 6 slide*) dalam hitungan menit.
+1. **Tahap 1: Konstruksi Data (NotebookLM, <=50 Sources):** Unggah notulen, *occupancy rate*, *foot traffic*, dan SOP; pakai **Report** & **Data Table** berprompt **RCTF-A** untuk ringkasan eksekutif bersitasi (*minim halusinasi*).
+2. **Tahap 2: Visualisasi (Gamma):** Impor ringkasan terverifikasi (*Create New AI -> Import file/URL -> Presentasi -> tema 6 slide*) dalam hitungan menit.
 3. **Co-Writer Kebijakan (5 Langkah Setup Persona):** Jadikan NotebookLM sumber kebenaran aturan kerja fleksibel untuk draf pengumuman + 3 FAQ sebelum dipoles di *Custom Gem*.`,
           },
         ],
@@ -789,7 +789,7 @@ export const MODULES_PART_2: CourseModule[] = [
         summary: 'Jangan langsung meminta AI "buatkan aplikasi sempurna". Susun PRD (dokumen spesifikasi kebutuhan produk: siapa pengguna, masalah, fitur wajib, dan batasannya) lebih dulu, kunci format datanya dengan Structured Outputs (JSON), lalu turunkan ke Build Mode.',
         bestPractices: [
           'Setiap PRD wajib memuat: target pengguna, masalah utama, ruang lingkup fitur inti, kondisi gagal/kosong (edge cases seperti input kosong atau offline), dan aturan privasi data.',
-          'Aktifkan Structured Outputs (format JSON—penulisan data terstruktur seperti formulir digital kaku agar program tidak salah membaca) dengan temperature rendah (0.0-0.2 agar jawaban konsisten dan tidak mengarang variasi).',
+          'Aktifkan Structured Outputs (format JSON, yaitu penulisan data terstruktur seperti formulir digital kaku agar program tidak salah membaca) dengan temperature rendah (0.0-0.2 agar jawaban konsisten dan tidak mengarang variasi).',
           'Jangan pernah menaruh GEMINI_API_KEY (kunci akses berbayar layanan AI) atau rahasia database di kode tampilan browser (frontend); simpan selalu di server backend/secrets.',
         ],
         tips: [
@@ -1600,7 +1600,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Memetakan ekosistem AI terbaru di luar trio utama dan memilih kombinasi model berdasarkan privasi, media, biaya, dan kontrol',
         description:
-          'Ekosistem AI melampaui trio Gemini, ChatGPT, dan Claude. Modul ini memetakan tujuh pilar lanskap terkini (diverifikasi Desember 2026): Muse AI dari Meta, Google Flow, Google Antigravity hingga 2.0, Duck.ai, model terbuka Qwen (Qwen3 & Qwen-Coder), statistik Hugging Face Hub, dan trafik API OpenRouter—agar tim mampu memilih alat tanpa vendor lock-in.',
+          'Ekosistem AI melampaui trio Gemini, ChatGPT, dan Claude. Modul ini memetakan tujuh pilar lanskap terkini (diverifikasi Desember 2026): Muse AI dari Meta, Google Flow, Google Antigravity hingga 2.0, Duck.ai, model terbuka Qwen (Qwen3 & Qwen-Coder), statistik Hugging Face Hub, dan trafik API OpenRouter, agar tim mampu memilih alat tanpa vendor lock-in.',
         developer: 'Meta, Google, Alibaba, DuckDuckGo, Hugging Face & OpenRouter (Diverifikasi 3 Desember 2026)',
         releaseYear: '2025 - 2027',
         keyAdvantages: [
@@ -1642,7 +1642,7 @@ export const MODULES_PART_2: CourseModule[] = [
             content: `- **Google Flow (4 Langkah):** *New Project* -> **Prompt + Screenshot** tiap *scene* -> atur output -> *Timeline Editing* (gaya/narasi sinkron).
 - **Google Pomelli (\`labs.google.com/pomelli\`):** *Business DNA* merek -> video/animasi (**Veo 3.1**, **Nano Banana**).
 - **Hugging Face & AI Horde:** **Nov 2026**: **3.214.434 model** (*Llama-3-8B-Instruct*, *Mistral-7B-Instruct-v0.3*, *gemma-2-9b-it*, *Qwen2.5-7B-Instruct*, *Phi-3-mini-4k-instruct*); unduhan tinggi didorong RAG (*embedding/reranker*). **AI Horde**: GPU relawan terdesentralisasi.
-- **AI Lokal (Atomic Chat & LM Studio — 7 Aturan):** Perangkat disetujui, cek lisensi, uji data publik, kunci API lokal, pantau log/cadangan, uji mutu, *rollback*.`,
+- **AI Lokal (Atomic Chat & LM Studio, 7 Aturan):** Perangkat disetujui, cek lisensi, uji data publik, kunci API lokal, pantau log/cadangan, uji mutu, *rollback*.`,
           },
         ],
         bestFor: [
@@ -1830,7 +1830,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengubah seluruh ilmu kurikulum menjadi sistem produktivitas harian yang aman, terukur, dan berkelanjutan lewat rencana 30-60-90 hari',
         description:
-          'Modul penutup ini memadukan strategi produktivitas harian dan inklusivitas kerja dengan misi **Reclaim the Clock**—mengambil kembali jam kerja dari beban administratif rutin demi keputusan strategis dan empati. Anda akan memilah Mitos vs Realita AI, menggabungkan kerangka **RCTF-A**, **CLEAR**, dan **PREP**, merangkai otomasi kerja, menjaga cek 3P, serta menyusun **Rencana Aksi 30-60-90 Hari**.',
+          'Modul penutup ini memadukan strategi produktivitas harian dan inklusivitas kerja dengan misi **Reclaim the Clock** (mengambil kembali jam kerja dari beban administratif rutin demi keputusan strategis dan empati). Anda akan memilah Mitos vs Realita AI, menggabungkan kerangka **RCTF-A**, **CLEAR**, dan **PREP**, merangkai otomasi kerja, menjaga cek 3P, serta menyusun **Rencana Aksi 30-60-90 Hari**.',
         developer: 'AI Navigator Maxy Academy',
         releaseYear: '2025 - 2027',
         keyAdvantages: [

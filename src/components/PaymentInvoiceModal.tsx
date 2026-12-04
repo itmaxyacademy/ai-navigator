@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Printer, CheckCircle2, ShieldCheck, Calendar, FileText, Building2 } from 'lucide-react';
 import { verifyPaymentOrder } from '../services/api';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 interface InvoiceData {
   id?: number;
@@ -63,6 +64,8 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
       });
     }
   }, [isOpen, orderId, userName, userEmail]);
+
+  useEscapeKey(isOpen, onClose);
 
   if (!isOpen) return null;
 

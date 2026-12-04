@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Award, X, Send, Info, CheckCircle2, Link2, FileText, User, Mail, Clock, AlertCircle, BookOpen, Sparkles, Check, ChevronRight, RefreshCw, Lock } from 'lucide-react';
 import { UserProgress, CapstoneSubmission } from '../types';
 import { CAPSTONE_BANK, CapstoneTopic } from '../data/capstoneBank';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 export const MAX_CAPSTONE_TITLE_LENGTH = 50;
 export const MIN_CAPSTONE_TITLE_LENGTH = 8;
@@ -26,6 +27,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
   initialEmail = '',
 }) => {
   const submitHandler = onSubmitCapstone || onSubmit || (() => {});
+  useEscapeKey(isOpen, onClose);
   const [activeTab, setActiveTab] = useState<'form' | 'history' | 'bank'>('form');
   const [selectedBankTopic, setSelectedBankTopic] = useState<CapstoneTopic | null>(null);
 

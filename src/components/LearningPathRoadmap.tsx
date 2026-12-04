@@ -36,9 +36,7 @@ interface LearningPathRoadmapProps {
   onOpenCertificateModal?: (certType?: 'capstone' | 'completion') => void;
 }
 
-// -----------------------------------------------------------------------------
-// 5 KELOMPOK MODULE GROUPS
-// -----------------------------------------------------------------------------
+// Kelompok 5 modul utama
 export interface GroupData {
   id: number;
   title: string;
@@ -109,9 +107,7 @@ export const PATH_GROUPS: GroupData[] = [
   },
 ];
 
-// -----------------------------------------------------------------------------
-// TREASURE CHESTS DATA
-// -----------------------------------------------------------------------------
+// Data peti harta karun milestone
 export interface TreasureChestData {
   id: number;
   afterModuleId: number;
@@ -245,9 +241,7 @@ export const TREASURE_CHESTS: TreasureChestData[] = [
   },
 ];
 
-// -----------------------------------------------------------------------------
-// CHECKPOINT MILESTONES DATA
-// -----------------------------------------------------------------------------
+// Data milestone sertifikat & pencapaian
 export interface CheckpointMilestone {
   afterModuleId: number;
   title: string;
@@ -282,9 +276,7 @@ export const CHECKPOINT_MILESTONES: CheckpointMilestone[] = [
   },
 ];
 
-// -----------------------------------------------------------------------------
-// HELPER ICON RENDERER
-// -----------------------------------------------------------------------------
+// Helper pemetaan ikon modul
 const getModuleIcon = (iconName: string) => {
   switch (iconName) {
     case 'Sparkles':
@@ -944,7 +936,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                 <button
                                   type="button"
                                   onClick={handleStageClick}
-                                  className="group flex flex-col items-center text-center focus:outline-none cursor-pointer"
+                                  className="group flex flex-col items-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8400] focus-visible:ring-offset-2 rounded-2xl cursor-pointer"
                                 >
                                   <div
                                     className={`w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] rounded-[22px] flex flex-col items-center justify-center border-2 transition-colors ${

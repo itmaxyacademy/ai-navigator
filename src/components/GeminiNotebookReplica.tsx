@@ -560,7 +560,7 @@ export const GeminiNotebookReplica: React.FC = () => {
       {/* ========================================================================= */}
       {/* MAIN NOTEBOOK APPLICATION FRAME                                           */}
       {/* ========================================================================= */}
-      <div className="relative rounded-3xl border border-slate-800 bg-[#12151c] text-slate-100 overflow-hidden shadow-2xl font-sans min-h-[680px]">
+      <div className="relative rounded-3xl border border-slate-800 bg-[#12151c] text-slate-100 overflow-hidden shadow-lg font-sans min-h-[680px]">
         {/* TOP BAR / NAVIGATION HEADER (Matching Screenshots) */}
         <div className="bg-[#1a1e28] border-b border-slate-800/80 px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-2">
           {/* Left Logo & Title */}
@@ -748,7 +748,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                       value={searchSourceQuery}
                       onChange={(e) => setSearchSourceQuery(e.target.value)}
                       placeholder="Search the web for new sources"
-                      className="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none text-xs"
+                      className="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md text-xs"
                     />
                     <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-800/60">
                       <div className="flex items-center gap-1 flex-wrap max-w-full">
@@ -774,7 +774,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                       {selectAll ? (
                         <CheckSquare className="w-4 h-4 text-blue-400" />
                       ) : (
-                        <Square className="w-4 h-4 text-slate-500" />
+                        <Square className="w-4 h-4 text-slate-400" />
                       )}
                       <span>Select all</span>
                     </button>
@@ -783,14 +783,19 @@ export const GeminiNotebookReplica: React.FC = () => {
 
                 {/* Source File Checkbox List */}
                 <div className="space-y-1.5 max-h-[360px] overflow-y-auto pr-1">
-                  {filteredSources.map((source) => (
+                  {filteredSources.length === 0 ? (
+                    <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-950/60 text-center text-xs text-slate-400">
+                      Tidak ada sumber yang cocok dengan pencarian Anda.
+                    </div>
+                  ) : (
+                    filteredSources.map((source) => (
                     <div
                       key={source.id}
                       onClick={() => handleToggleSource(source.id)}
                       className={`group p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
                         source.checked
                           ? 'bg-[#0d1322] border-slate-700 text-slate-100'
-                          : 'bg-slate-950/40 border-slate-900 text-slate-500 opacity-60'
+                          : 'bg-slate-950/40 border-slate-900 text-slate-400 opacity-75'
                       }`}
                     >
                       <div className="flex items-center gap-2 overflow-hidden flex-wrap max-w-full">
@@ -814,7 +819,8 @@ export const GeminiNotebookReplica: React.FC = () => {
                         )}
                       </div>
                     </div>
-                  ))}
+                    ))
+                  )}
                 </div>
               </div>
 
@@ -966,7 +972,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                       }
                     }}
                     placeholder="Start typing..."
-                    className="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none text-xs resize-none h-12"
+                    className="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md text-xs resize-none h-12"
                   />
 
                   <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-xs">
@@ -984,7 +990,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                     </button>
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-500 text-center mt-1.5">
+                <p className="text-[10px] text-slate-400 text-center mt-1.5">
                   Gemini Notebook can be inaccurate; please double check its responses.
                 </p>
               </div>
@@ -1465,7 +1471,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Search the web for new sources"
-                  className="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none text-xs"
+                  className="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md text-xs"
                 />
                 <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800">
                   <div className="flex items-center gap-2 flex-wrap max-w-full">

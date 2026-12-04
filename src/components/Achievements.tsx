@@ -50,7 +50,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
   });
 
   const renderIcon = (name: BadgeDefinition['iconName'], isUnlocked: boolean, colorClass: string) => {
-    const iconProps = { className: `w-6 h-6 ${isUnlocked ? colorClass : 'text-slate-500'}` };
+    const iconProps = { className: `w-6 h-6 ${isUnlocked ? colorClass : 'text-slate-500 dark:text-slate-400'}` };
     switch (name) {
       case 'Zap': return <Zap {...iconProps} />;
       case 'Trophy': return <Trophy {...iconProps} />;

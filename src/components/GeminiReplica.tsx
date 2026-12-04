@@ -365,7 +365,7 @@ export const GeminiReplica: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full bg-[#131314] text-neutral-200 rounded-2xl border border-neutral-800 overflow-hidden shadow-2xl flex flex-col font-sans select-none">
+    <div className="relative w-full bg-[#131314] text-neutral-200 rounded-2xl border border-neutral-800 overflow-hidden shadow-lg flex flex-col font-sans select-none">
       {/* ========================================================= */}
       {/* TOP CONTROL BAR (View Mode Toggle & App Header) */}
       {/* ========================================================= */}
@@ -411,14 +411,14 @@ export const GeminiReplica: React.FC = () => {
       {/* ========================================================= */}
       <div
         className={`relative w-full overflow-hidden transition-all duration-300 flex ${
-          viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 rounded-3xl border-2 border-neutral-700 h-[620px] shadow-2xl' : 'h-[620px]'
+          viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 rounded-3xl border-2 border-neutral-700 h-[620px] shadow-lg' : 'h-[620px]'
         }`}
       >
         {/* ========================================================= */}
         {/* MOBILE HEADER (Only when viewMode === 'mobile') */}
         {/* ========================================================= */}
         {viewMode === 'mobile' && (
-          <div className="absolute top-0 left-0 right-0 h-13 bg-[#1e1f20]/95 backdrop-blur-md border-b border-neutral-800/80 px-3 flex items-center justify-between z-20">
+          <div className="absolute top-0 left-0 right-0 h-13 bg-[#1e1f20] border-b border-neutral-800/80 px-3 flex items-center justify-between z-20">
             <div className="flex items-center gap-2 flex-wrap max-w-full">
               <button
                 onClick={() => setIsMobileSidebarOpen(true)}
@@ -914,7 +914,7 @@ export const GeminiReplica: React.FC = () => {
 
                 {/* Tools Popup Menu */}
                 {isToolsMenuOpen && (
-                  <div className="absolute bottom-11 left-0 z-50 w-56 bg-[#1e1f20] border border-neutral-700 rounded-2xl shadow-2xl p-1.5 space-y-0.5 text-xs animate-in fade-in slide-in-from-bottom-2">
+                  <div className="absolute bottom-11 left-0 z-50 w-56 bg-[#1e1f20] border border-neutral-700 rounded-2xl shadow-lg p-1.5 space-y-0.5 text-xs animate-in fade-in slide-in-from-bottom-2">
                     <button
                       type="button"
                       onClick={() => {
@@ -993,7 +993,7 @@ export const GeminiReplica: React.FC = () => {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask Gemini"
-                className="flex-1 bg-transparent text-xs sm:text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none px-1 min-w-0"
+                className="flex-1 bg-transparent text-xs sm:text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md px-1 min-w-0"
               />
 
               {/* Right Input Controls */}
@@ -1014,7 +1014,7 @@ export const GeminiReplica: React.FC = () => {
 
                   {/* Model Dropdown List */}
                   {isModelDropdownOpen && (
-                    <div className="absolute bottom-10 right-0 z-50 w-64 bg-[#1e1f20] border border-neutral-700 rounded-2xl shadow-2xl p-2 space-y-1 text-xs animate-in fade-in slide-in-from-bottom-2">
+                    <div className="absolute bottom-10 right-0 z-50 w-64 bg-[#1e1f20] border border-neutral-700 rounded-2xl shadow-lg p-2 space-y-1 text-xs animate-in fade-in slide-in-from-bottom-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -1115,12 +1115,12 @@ export const GeminiReplica: React.FC = () => {
                   setIsSettingsMenuOpen(false);
                   setIsThemeSubmenuOpen(false);
                 }}
-                className="absolute inset-0 z-40 bg-black/20 backdrop-blur-[1px]"
+                className="absolute inset-0 z-40 bg-black/35"
               />
 
               {/* Floating Popover Menu Card */}
               <div
-                className={`absolute z-50 bg-[#1e1f20] border border-neutral-700/80 rounded-[22px] shadow-2xl p-2.5 max-h-[500px] overflow-y-auto text-xs text-neutral-200 animate-in fade-in zoom-in-95 duration-150 ${
+                className={`absolute z-50 bg-[#1e1f20] border border-neutral-700/80 rounded-[22px] shadow-lg p-2.5 max-h-[500px] overflow-y-auto text-xs text-neutral-200 animate-in fade-in zoom-in-95 duration-150 ${
                   viewMode === 'mobile'
                     ? 'bottom-2 left-2 right-2 w-[calc(100%-16px)]'
                     : 'bottom-16 left-3 w-72'
@@ -1225,7 +1225,7 @@ export const GeminiReplica: React.FC = () => {
                     {isThemeSubmenuOpen && (
                       <div className={viewMode === 'mobile' 
                         ? "ml-7 my-1 p-1 bg-[#282a2c] rounded-xl border border-neutral-700/80 space-y-0.5 animate-in fade-in"
-                        : "absolute left-[calc(100%+6px)] bottom-0 bg-[#1e1f20] border border-neutral-700/80 rounded-2xl p-1.5 shadow-2xl w-32 space-y-0.5 z-50 animate-in fade-in"
+                        : "absolute left-[calc(100%+6px)] bottom-0 bg-[#1e1f20] border border-neutral-700/80 rounded-2xl p-1.5 shadow-lg w-32 space-y-0.5 z-50 animate-in fade-in"
                       }>
                         <button
                           onClick={() => {

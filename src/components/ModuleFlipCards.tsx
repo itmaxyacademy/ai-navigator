@@ -159,7 +159,7 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
             <button
               type="button"
               onClick={toggleUnderstood}
-              className={`min-h-[34px] px-3 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isUnderstood
                   ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#13734D] dark:text-[#64D6A1]'
                   : 'bg-[#FFB034] border-amber-500 text-[#17212F] hover:bg-amber-400'
@@ -177,7 +177,7 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
         <button
           type="button"
           onClick={() => goTo(safeIndex - 1)}
-          className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>{language === 'en' ? 'Previous' : 'Sebelumnya'}</span>
@@ -209,7 +209,7 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
         <button
           type="button"
           onClick={() => goTo(safeIndex + 1)}
-          className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-xs font-bold text-[#17212F] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-xs font-bold text-[#17212F] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
         >
           <span>{language === 'en' ? 'Next' : 'Berikutnya'}</span>
           <ChevronRight className="w-4 h-4" />

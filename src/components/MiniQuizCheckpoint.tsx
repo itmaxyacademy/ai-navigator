@@ -165,7 +165,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
               <button
                 type="button"
                 onClick={handleReset}
-                className="min-h-[36px] px-2 font-bold text-[#B42335] dark:text-[#FDA4AF] underline cursor-pointer"
+                className="min-h-[44px] px-3 font-bold text-[#B42335] dark:text-[#FDA4AF] underline cursor-pointer inline-flex items-center"
               >
                 {t('checkpoint.retry')}
               </button>
@@ -173,7 +173,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
               <button
                 type="button"
                 onClick={() => setIsReviewing(false)}
-                className="min-h-[36px] px-2 font-bold text-[#13734D] dark:text-[#64D6A1] underline cursor-pointer"
+                className="min-h-[44px] px-3 font-bold text-[#13734D] dark:text-[#64D6A1] underline cursor-pointer inline-flex items-center"
               >
                 {t('checkpoint.closeReview')}
               </button>

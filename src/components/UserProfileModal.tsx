@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Phone, Building2, Mail, Sparkles, ArrowRight, ShieldCheck, X } from 'lucide-react';
 import { UserProgress } from '../types';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -29,6 +30,8 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
       setInstitution(progress.userInstitution || '');
     }
   }, [isOpen, progress.userName, progress.userEmail, progress.userPhone, progress.userInstitution]);
+
+  useEscapeKey(isOpen, onClose);
 
   if (!isOpen) return null;
 

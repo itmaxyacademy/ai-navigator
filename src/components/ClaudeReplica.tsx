@@ -365,7 +365,7 @@ export const ClaudeReplica: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#171717] text-neutral-100 rounded-2xl border border-neutral-800 overflow-hidden shadow-2xl font-sans relative">
+    <div className="w-full bg-[#171717] text-neutral-100 rounded-2xl border border-neutral-800 overflow-hidden shadow-lg font-sans relative">
       
       {/* Top Controls: Switch View Mode & Quick Info Banner */}
       <div className="bg-[#1f1f1f] border-b border-neutral-800 px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
@@ -401,7 +401,7 @@ export const ClaudeReplica: React.FC = () => {
       </div>
 
       {/* Workspace Outer Container */}
-      <div className={`relative flex ${viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 border-x border-neutral-800 rounded-3xl overflow-hidden shadow-2xl min-h-[560px]' : 'w-full min-h-[540px] lg:h-[580px] overflow-hidden'}`}>
+      <div className={`relative flex ${viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 border-x border-neutral-800 rounded-3xl overflow-hidden shadow-lg min-h-[560px]' : 'w-full min-h-[540px] lg:h-[580px] overflow-hidden'}`}>
         
         {/* ========================================================= */}
         {/* DESKTOP / MOBILE SIDEBAR */}
@@ -645,7 +645,7 @@ export const ClaudeReplica: React.FC = () => {
             
             {/* User Profile Popup Menu */}
             {isProfileMenuOpen && (
-              <div className="absolute bottom-16 left-3 right-3 bg-[#242424] border border-neutral-700 rounded-2xl shadow-2xl p-1.5 z-50 text-xs space-y-1 animate-in fade-in slide-in-from-bottom-2">
+              <div className="absolute bottom-16 left-3 right-3 bg-[#242424] border border-neutral-700 rounded-2xl shadow-lg p-1.5 z-50 text-xs space-y-1 animate-in fade-in slide-in-from-bottom-2">
                 <div className="px-3 py-2 border-b border-neutral-700 text-[11px] text-neutral-400 font-mono truncate">
                   maxyacademy.one@gmail.com
                 </div>
@@ -934,7 +934,7 @@ export const ClaudeReplica: React.FC = () => {
                 </div>
 
                 {/* Big Dark Input Card Box */}
-                <div className="w-full bg-[#262626] border border-neutral-700/80 rounded-2xl p-4 shadow-2xl relative text-left space-y-3">
+                <div className="w-full bg-[#262626] border border-neutral-700/80 rounded-2xl p-4 shadow-lg relative text-left space-y-3">
                   <textarea
                     value={inputPrompt}
                     onChange={(e) => setInputPrompt(e.target.value)}
@@ -946,7 +946,7 @@ export const ClaudeReplica: React.FC = () => {
                     }}
                     placeholder="How can I help you today?"
                     rows={3}
-                    className="w-full bg-transparent text-neutral-100 placeholder-neutral-500 text-sm focus:outline-none resize-none leading-relaxed"
+                    className="w-full bg-transparent text-neutral-100 placeholder-neutral-500 text-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md resize-none leading-relaxed"
                   />
 
                   {/* Active indicator dot */}
@@ -967,7 +967,7 @@ export const ClaudeReplica: React.FC = () => {
 
                       {/* Plus Dropdown Popup Menu */}
                       {isPlusMenuOpen && (
-                        <div className="absolute left-0 bottom-10 w-64 bg-[#2a2a2a] border border-neutral-700 rounded-2xl shadow-2xl p-1.5 z-50 text-xs space-y-0.5 animate-in fade-in slide-in-from-bottom-2">
+                        <div className="absolute left-0 bottom-10 w-64 bg-[#2a2a2a] border border-neutral-700 rounded-2xl shadow-lg p-1.5 z-50 text-xs space-y-0.5 animate-in fade-in slide-in-from-bottom-2">
                           <button
                             onClick={() => { handleOpenModal('plus-menu'); setIsPlusMenuOpen(false); }}
                             className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left"
@@ -1075,7 +1075,7 @@ export const ClaudeReplica: React.FC = () => {
 
                       {/* Model Selector Popup Menu */}
                       {isModelPickerOpen && (
-                        <div className="absolute right-0 bottom-10 w-72 bg-[#2a2a2a] border border-neutral-700 rounded-2xl shadow-2xl p-2 z-50 text-xs space-y-1 animate-in fade-in slide-in-from-bottom-2 text-left">
+                        <div className="absolute right-0 bottom-10 w-72 bg-[#2a2a2a] border border-neutral-700 rounded-2xl shadow-lg p-2 z-50 text-xs space-y-1 animate-in fade-in slide-in-from-bottom-2 text-left">
                           
                           <div 
                             onClick={() => { setSelectedModel('Fable 5'); setIsModelPickerOpen(false); }}
@@ -1286,7 +1286,7 @@ export const ClaudeReplica: React.FC = () => {
                   onChange={(e) => setInputPrompt(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendPrompt()}
                   placeholder="Ketik instruksi balasan untuk Claude..."
-                  className="flex-1 bg-transparent text-neutral-100 placeholder-neutral-500 text-xs focus:outline-none px-2 min-w-0"
+                  className="flex-1 bg-transparent text-neutral-100 placeholder-neutral-500 text-xs focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md px-2 min-w-0"
                 />
                 <button
                   onClick={() => handleSendPrompt()}

@@ -53,7 +53,7 @@ export type LessonDiagramSpec =
 
 /** Visual diagrams paired 1-to-1 with each (moduleId, sectionIndex) lesson card. */
 export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
-  // === MODULE 1: Sejarah AI (4 sections) ===
+  // Module 1: Sejarah AI (4 sections)
   '1-0': {
     kind: 'flow',
     title: 'Alur Pergeseran Paradigma AI (1950 → 2012+)',
@@ -95,7 +95,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 2: How AI Works (4 sections) ===
+  // Module 2: How AI Works (4 sections)
   '2-0': {
     kind: 'flow',
     title: 'Pipa Tokenisasi & Koordinat Makna (Embeddings)',
@@ -137,7 +137,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 3: Limitasi AI (4 sections) ===
+  // Module 3: Limitasi AI (4 sections)
   '3-0': {
     kind: 'compare',
     title: 'Satu Akar Kembar: Kreativitas vs Halusinasi',
@@ -162,9 +162,9 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     kind: 'u-curve',
     title: 'Kurva Perhatian "Lost in the Middle" & Context Window Cliff',
     caption: 'Perhatikan mengapa instruksi penting yang terselip di tengah dokumen panjang kerap terabaikan AI.',
-    startLabel: 'Awal Prompt (Tinggi — Front-Load)',
-    midLabel: 'Bagian Tengah (Anjlok — Lost in Middle)',
-    endLabel: 'Akhir Prompt (Tinggi — Recap Syarat)',
+    startLabel: 'Awal Prompt (Tinggi: Front-Load)',
+    midLabel: 'Bagian Tengah (Anjlok: Lost in Middle)',
+    endLabel: 'Akhir Prompt (Tinggi: Recap Syarat)',
     cliffNote: 'Context Window Cliff: saat chat kelewat panjang, aturan awal terdorong keluar memori aktif.',
   },
   '3-3': {
@@ -178,7 +178,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 4: Etika AI & Regulasi di Indonesia (5 sections - PRIORITY 1) ===
+  // Module 4: Etika AI & Regulasi di Indonesia (5 sections)
   '4-0': {
     kind: 'pillars',
     title: '5 Pilar Etika AI Global (UNESCO & Komisi Eropa)',
@@ -194,7 +194,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
   '4-1': {
     kind: 'flow',
     title: 'Anatomi "Ethics Washing": Kasus ATEAC (2019) & 5 Red Flags',
-    caption: 'Dewan etika tanpa kewenangan audit runtuh hanya dalam 9 hari—waspadai 5 sinyal bahaya vendor AI.',
+    caption: 'Dewan etika tanpa kewenangan audit runtuh hanya dalam 9 hari; waspadai 5 sinyal bahaya vendor AI.',
     steps: [
       { label: 'Klaim Kabur + Hindari Bias', sub: 'Slogan "etis" tanpa data uji bias', tag: 'Flag 1-2', tone: 'amber' },
       { label: 'Klaim 100% Tanpa Audit', sub: 'Tolak uji studi independen & demo nyata', tag: 'Flag 3-4', tone: 'rose' },
@@ -233,7 +233,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 5: 4D Framework (4 sections) ===
+  // Module 5: 4D Framework (4 sections)
   '5-0': {
     kind: 'pillars',
     title: 'Empat Pilar Kerangka Kerja 4D (Anthropic AI Fluency)',
@@ -279,7 +279,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 6: Effective Prompting (3 sections) ===
+  // Module 6: Effective Prompting (3 sections)
   '6-0': {
     kind: 'compare',
     title: 'Zero-Shot vs Few-Shot vs Iterasi Terstruktur',
@@ -311,17 +311,17 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 7: RCTF-A Prompting (2 sections) ===
+  // Module 7: RCTF-A Prompting (2 sections)
   '7-0': {
     kind: 'flow',
     title: 'Anatomi 5 Blok Formula RCTF-A',
     caption: 'Klik tiap blok untuk memahami fungsi setiap elemen saat menyusun instruksi kelas profesional.',
     steps: [
-      { label: 'R — Role', sub: 'Sudut pandang keahlian AI', tag: 'Peran', tone: 'sky' },
-      { label: 'C — Context', sub: 'Latar kondisi, batasan & data aman', tag: 'Situasi', tone: 'amber' },
-      { label: 'T — Task', sub: 'Kata kerja perintah spesifik', tag: 'Aksi', tone: 'sky' },
-      { label: 'F — Format', sub: 'Tabel, JSON, atau jumlah poin', tag: 'Bentuk', tone: 'amber' },
-      { label: 'A — Action / Aim', sub: 'Keputusan nyata sesudah hasil terbit', tag: 'Tujuan Akhir', tone: 'emerald' },
+      { label: 'R: Role', sub: 'Sudut pandang keahlian AI', tag: 'Peran', tone: 'sky' },
+      { label: 'C: Context', sub: 'Latar kondisi, batasan & data aman', tag: 'Situasi', tone: 'amber' },
+      { label: 'T: Task', sub: 'Kata kerja perintah spesifik', tag: 'Aksi', tone: 'sky' },
+      { label: 'F: Format', sub: 'Tabel, JSON, atau jumlah poin', tag: 'Bentuk', tone: 'amber' },
+      { label: 'A: Action / Aim', sub: 'Keputusan nyata sesudah hasil terbit', tag: 'Tujuan Akhir', tone: 'emerald' },
     ],
   },
   '7-1': {
@@ -334,7 +334,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 8: Hubungan RCTF-A & 4D (2 sections) ===
+  // Module 8: Hubungan RCTF-A & 4D (2 sections)
   '8-0': {
     kind: 'compare',
     title: 'Jembatan Peta: Bagaimana RCTF-A Mengisi Kerangka 4D',
@@ -355,7 +355,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 9: Gemini Environment (2 sections) ===
+  // Module 9: Gemini Environment (2 sections)
   '9-0': {
     kind: 'pillars',
     title: 'Ekosistem Fitur Utama Google Gemini',
@@ -378,7 +378,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 10: GPT Environment (2 sections) ===
+  // Module 10: GPT Environment (2 sections)
   '10-0': {
     kind: 'compare',
     title: 'Isolasi Projects vs Memory Global ChatGPT',
@@ -399,7 +399,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 11: Claude Environment (2 sections) ===
+  // Module 11: Claude Environment (2 sections)
   '11-0': {
     kind: 'pillars',
     title: 'Keunggulan Ruang Kerja Anthropic Claude',
@@ -422,7 +422,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 12: NotebookLM & Grounded AI (2 sections) ===
+  // Module 12: NotebookLM & Grounded AI (2 sections)
   '12-0': {
     kind: 'flow',
     title: 'Cara Kerja Grounded AI di NotebookLM',
@@ -443,7 +443,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 13: Google AI Studio, PRD & Turunannya (2 sections) ===
+  // Module 13: Google AI Studio, PRD & Turunannya (2 sections)
   '13-0': {
     kind: 'flow',
     title: 'Dari Ide → PRD → JSON Schema & Build Mode (AI Studio)',
@@ -464,7 +464,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 14: Connector & MCP (2 sections) ===
+  // Module 14: Connector & MCP (2 sections)
   '14-0': {
     kind: 'flow',
     title: 'Arsitektur Aman Model Context Protocol (MCP / Connector)',
@@ -485,7 +485,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 15: Skills (2 sections) ===
+  // Module 15: Skills (2 sections)
   '15-0': {
     kind: 'flow',
     title: 'Progressive Loading pada SKILL.md (Hemat Kuota Token)',
@@ -506,7 +506,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 16: Plugin (2 sections) ===
+  // Module 16: Plugin (2 sections)
   '16-0': {
     kind: 'flow',
     title: 'Anatomi Plugin: Gabungan 3 Lapis Dalam Satu Paket',
@@ -529,7 +529,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 17: Lanskap AI Terkini (2 sections) ===
+  // Module 17: Lanskap AI Terkini (2 sections)
   '17-0': {
     kind: 'pillars',
     title: 'Peta Platform Spesialis di Luar Chatbot Utama (2027)',
@@ -551,7 +551,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // === MODULE 18: AI for Productivity (4 sections - PRIORITY 2) ===
+  // Module 18: AI for Productivity (4 sections)
   '18-0': {
     kind: 'flow',
     title: 'Siklus Human-in-the-Loop ("Reclaim the Clock")',

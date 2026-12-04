@@ -394,7 +394,7 @@ export const GoogleFlowReplica: React.FC = () => {
       </div>
 
       {/* REPLICA WRAPPER CONTAINER */}
-      <div className={`mx-auto transition-all duration-300 ${deviceMode === 'mobile' ? 'max-w-sm border-8 border-slate-900 rounded-[36px] shadow-2xl bg-black p-1' : 'w-full'}`}>
+      <div className={`mx-auto transition-all duration-300 ${deviceMode === 'mobile' ? 'max-w-sm border-8 border-slate-900 rounded-[36px] shadow-lg bg-black p-1' : 'w-full'}`}>
         <div className="bg-[#0b0d14] text-slate-100 rounded-2xl border border-slate-800/80 overflow-hidden min-h-[640px] flex flex-col font-sans relative">
           
           {/* TOP HEADER BAR */}
@@ -460,7 +460,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                      className="absolute right-0 top-10 w-48 bg-[#181c28] border border-slate-700 rounded-2xl shadow-2xl p-1.5 z-50 space-y-0.5"
+                      className="absolute right-0 top-10 w-48 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5"
                     >
                       <button
                         onClick={() => {
@@ -542,7 +542,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                      className="absolute right-0 top-10 w-52 bg-[#181c28] border border-slate-700 rounded-2xl shadow-2xl p-1.5 z-50 space-y-0.5 text-xs"
+                      className="absolute right-0 top-10 w-52 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5 text-xs"
                     >
                       <button
                         onClick={() => {
@@ -691,7 +691,7 @@ export const GoogleFlowReplica: React.FC = () => {
                         {deviceMode === 'desktop' && <span>{item.name}</span>}
                       </div>
                       {deviceMode === 'desktop' && item.count !== undefined && (
-                        <span className="text-[10px] text-slate-500 font-mono">
+                        <span className="text-[10px] text-slate-400 font-mono">
                           {item.count}
                         </span>
                       )}
@@ -710,7 +710,7 @@ export const GoogleFlowReplica: React.FC = () => {
                     <PanelLeftClose className="w-4 h-4" />
                     <span>Collapse</span>
                   </button>
-                  <p className="text-[10px] text-slate-500 leading-tight px-1">
+                  <p className="text-[10px] text-slate-400 leading-tight px-1">
                     Google Flow can make mistakes, so double check it
                   </p>
                 </div>
@@ -728,10 +728,10 @@ export const GoogleFlowReplica: React.FC = () => {
                     alt="Warehouse Pallets"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white">
+                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
                     <Play className="w-3.5 h-3.5 fill-white" />
                   </div>
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 backdrop-blur-md p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60 opacity-0 group-hover:opacity-100 transition-opacity">
                     <span className="font-bold text-amber-300 block">Adegan 1: Gudang Logistik</span>
                     <span>Whip-pan kamera dari tumpukan kardus.</span>
                   </div>
@@ -746,10 +746,10 @@ export const GoogleFlowReplica: React.FC = () => {
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                   <div className="relative z-20 flex items-center justify-between">
-                    <span className="p-1.5 rounded-lg bg-black/60 text-white backdrop-blur-md">
+                    <span className="p-1.5 rounded-lg bg-black/60 text-white">
                       <Film className="w-4 h-4" />
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                       Gabungan Proyek
                     </span>
                   </div>
@@ -777,10 +777,10 @@ export const GoogleFlowReplica: React.FC = () => {
                     alt="Captain Maxy Character"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white">
+                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
                     <Play className="w-3.5 h-3.5 fill-white" />
                   </div>
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 backdrop-blur-md p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60">
+                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60">
                     <span className="font-bold text-emerald-300 block">Captain Maxy (Logistics)</span>
                     <span className="text-[9px] text-slate-400">Character Anchor Active</span>
                   </div>
@@ -793,10 +793,10 @@ export const GoogleFlowReplica: React.FC = () => {
                     alt="Captain Maxy Briefing Room"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white">
+                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
                     <Play className="w-3.5 h-3.5 fill-white" />
                   </div>
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 backdrop-blur-md p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60">
+                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60">
                     <span className="font-bold text-blue-300 block">Briefing Room Command</span>
                     <span className="text-[9px] text-slate-400">Seamless Whip-pan Transition</span>
                   </div>
@@ -809,7 +809,7 @@ export const GoogleFlowReplica: React.FC = () => {
                     alt="Captain Maxy Close-up"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white">
+                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
                     <Play className="w-3.5 h-3.5 fill-white" />
                   </div>
                 </div>
@@ -821,7 +821,7 @@ export const GoogleFlowReplica: React.FC = () => {
                     alt="Monas Landscape"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white">
+                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
                     <Play className="w-3.5 h-3.5 fill-white" />
                   </div>
                 </div>
@@ -953,7 +953,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       }
                     }}
                     placeholder="What do you want to create?"
-                    className="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none resize-none"
+                    className="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md resize-none"
                   />
 
                   <div className="flex items-center justify-between pt-1 border-t border-slate-800/60">

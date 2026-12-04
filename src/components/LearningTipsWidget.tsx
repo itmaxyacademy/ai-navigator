@@ -213,7 +213,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
 
         {/* Understood Action Button */}
         <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
-          <span className="text-[10px] text-slate-500">
+          <span className="text-[10px] text-slate-600 dark:text-slate-400">
             Tip {currentIndex + 1} dari {LEARNING_TIPS.length}
           </span>
 

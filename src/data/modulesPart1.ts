@@ -804,7 +804,7 @@ AI mencerminkan data historis & asumsi pembuatnya; mesin tak punya intuisi moral
             title: 'Mengenali "Ethics Washing" & 5 Tanda Bahaya Vendor AI',
             content: `**Ethics Washing** = memamerkan slogan etis untuk pencitraan tanpa pengawasan nyata.
 
-**Studi Kasus — Google ATEAC (2019):** Dewan pengawas etika AI bentukan Maret 2019 ini bubar hanya dalam **9 hari** akibat protes transparansi, representasi, dan ketiadaan wewenang audit mengikat.
+**Studi Kasus: Google ATEAC (2019).** Dewan pengawas etika AI bentukan Maret 2019 ini bubar hanya dalam **9 hari** akibat protes transparansi, representasi, dan ketiadaan wewenang audit mengikat.
 
 **5 Red Flags saat menilai vendor AI:**
 1. **Klaim Kabur (*Vague Claims*):** Banyak jargon "etis" tanpa dokumen tata kelola.
@@ -826,7 +826,7 @@ AI mencerminkan data historis & asumsi pembuatnya; mesin tak punya intuisi moral
 1. **Hentikan** pengiriman lanjutan di tab tersebut.
 2. **Laporkan** segera ke DPO / tim keamanan informasi kantor.
 3. **Catat** data apa yang masuk, layanan, akun, dan waktunya.
-4. **Audit salinan** sesuai SOP — menghapus riwayat chat *tidak* otomatis menghapus salinan server.`,
+4. **Audit salinan** sesuai SOP, karena menghapus riwayat chat *tidak* otomatis menghapus salinan server.`,
           },
           {
             title: 'Evaluasi 4 Tahap & Kebijakan Guardrail 3-Bagian',
@@ -990,7 +990,7 @@ Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan
             'Mengizinkan setiap divisi memakai ekstensi browser AI bebas selama kontrak diunggah dalam format PDF terkunci',
           ],
           correctAnswer: 0,
-          explanation: 'Tahap Procurement mensyaratkan pemilihan arsitektur yang sesuai sensitivitas data—dokumen rahasia tidak layak masuk ke Public Cloud konsumen.',
+          explanation: 'Tahap Procurement mensyaratkan pemilihan arsitektur yang sesuai sensitivitas data, sehingga dokumen rahasia tidak layak masuk ke Public Cloud konsumen.',
         },
         {
           id: 'm4-q4',
@@ -1071,7 +1071,7 @@ Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan
           {
             title: 'D1 Delegation & Impact-Implementation Matrix',
             content: `Tahap **Delegation** terjadi **sebelum menulis prompt**. Gunakan **Impact-Implementation Matrix** (dampak bisnis vs kemudahan penerapan) untuk memilih *Quick Wins*:
-- **High Impact, Easy Implementation:** Sasar kebocoran waktu rutin—misalnya rekap keluhan mingguan atau sortir CV teranonim yang menyita **5 jam/minggu**, bukan membangun agen otonom pemutus kontrak vendor.
+- **High Impact, Easy Implementation:** Sasar kebocoran waktu rutin, misalnya rekap keluhan mingguan atau sortir CV teranonim yang menyita **5 jam/minggu**, bukan membangun agen otonom pemutus kontrak vendor.
 - **Cegah Salah Delegasi:** Meminta tarif pajak terbaru tanpa lampiran dokumen acuan (*grounding*) atau akses pencarian web adalah kegagalan *Delegation* terhadap batas **Knowledge cutoff** model.`,
           },
           {
@@ -1083,7 +1083,7 @@ Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan
           },
           {
             title: 'D4 Diligence & Hubungan 4D ke Pengendalian Sifat Mesin LLM',
-            content: `**Diligence** mewajibkan pemilihan alat aman, sanitasi PII (**UU PDP** — memakai akun AI pribadi gratis untuk data NIK/BPJS tetap gagal walau output akurat!), tahan *prompt injection*, transparansi, dan **akuntabilitas manusia**.
+            content: `**Diligence** mewajibkan pemilihan alat aman, sanitasi PII (**UU PDP**: memakai akun AI pribadi gratis untuk data NIK/BPJS tetap gagal walau output akurat!), tahan *prompt injection*, transparansi, dan **akuntabilitas manusia**.
 
 | Sifat Mesin LLM | Pilar 4D Pengendali | Praktik Pengendalian Nyata |
 | :--- | :--- | :--- |
@@ -1632,7 +1632,7 @@ Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan
         bestPractices: [
           'Pastikan kolom Task (Tugas) berisi pekerjaan AI di dalam chat (mis. "bandingkan 3 opsi"), sedangkan Action/Aim (Tujuan Aksi) berisi keputusan nyata Anda sesudahnya (mis. "untuk memilih 1 vendor minggu ini").',
           'Isi kolom Context (Latar Situasi) dengan batasan sumber daya nyata di Indonesia (anggaran, ukuran tim, durasi, saluran distribusi).',
-          'Jangan menaruh data pribadi (NIK, rekening, nama lengkap pelanggan) di kolom Context—ganti dengan kode samaran (placeholder).',
+          'Jangan menaruh data pribadi (NIK, rekening, nama lengkap pelanggan) di kolom Context, dan ganti dengan kode samaran (placeholder).',
         ],
         tips: [
           {
@@ -1759,7 +1759,7 @@ Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan
       overview: {
         tagline: 'Pemetaan eksplisit tiga arah antara strategi kolaborasi 4D, struktur prompt RCTF-A, dan pengendalian 4 sifat mesin LLM',
         description:
-          'Banyak pengguna mengira hasil AI yang meleset cukup diperbaiki lewat **Format**. Padahal tiap kegagalan berakar pada pilar **4D** spesifik—mulai dari salah **Delegation** (tanpa sumber/keputusan hak manusia) hingga bocornya PII di **Context** (**Diligence**).\n\nModul ini memetakan **4D <-> RCTF-A <-> 4 Sifat Mesin** secara eksplisit agar Anda membenahi komponen yang tepat.',
+          'Banyak pengguna mengira hasil AI yang meleset cukup diperbaiki lewat **Format**. Padahal tiap kegagalan berakar pada pilar **4D** spesifik: mulai dari salah **Delegation** (tanpa sumber/keputusan hak manusia) hingga bocornya PII di **Context** (**Diligence**).\n\nModul ini memetakan **4D <-> RCTF-A <-> 4 Sifat Mesin** secara eksplisit agar Anda membenahi komponen yang tepat.',
         developer: 'AI Navigator Maxy Academy',
         releaseYear: '2026 - 2027',
         keyAdvantages: [
@@ -1800,7 +1800,7 @@ Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan
           },
           {
             title: 'Matriks Diagnosis Masalah: Jangan Mengobati Salah Pilar dengan Mengedit Format',
-            content: `Saat output meleset, diagnosis pilar yang bocor—jangan langsung edit **Format**:
+            content: `Saat output meleset, diagnosis pilar yang bocor dan jangan langsung edit **Format**:
 1. **Disuruh putus PHK/SP atau mengarang pasal?** -> Bocor **Delegation** (\`R & T\`): ubah **T** jadi *"rangkum metrik"* atau pasok regulasi di **C**.
 2. **Syarat hal. 25 dari 50 lupa, tugas 2 hilang, atau teoretis?** -> Bocor **Description** (\`C, T, F, A\`): pecah **T**, lengkapi **C**, pertajam **A**, ulang **F** di akhir.
 3. **Tabel rapi tapi margin meleset atau istilah rumit bagi UMKM?** -> Bocor **Discernment**: tahan di audit **Produk/Proses** atau benahi **Performa** (*Audience/Format*).

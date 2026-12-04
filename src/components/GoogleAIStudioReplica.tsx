@@ -322,11 +322,11 @@ export const GoogleAIStudioReplica: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl flex flex-col min-h-[750px]">
+    <div className="w-full bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg flex flex-col min-h-[750px]">
       {/* Toast Notification Banner */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 bg-indigo-600 text-white px-4 py-2.5 rounded-xl shadow-2xl border border-indigo-400 text-xs font-medium flex items-center gap-2 animate-bounce flex-wrap max-w-full">
-          <Sparkles className="w-4 h-4 text-amber-300 animate-spin" />
+        <div className="fixed top-6 right-6 z-50 bg-indigo-600 text-white px-4 py-2.5 rounded-xl shadow-lg border border-indigo-400 text-xs font-medium flex items-center gap-2 transition-all duration-200 flex-wrap max-w-full">
+          <Sparkles className="w-4 h-4 text-amber-300" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -358,7 +358,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
         )}
 
         {/* Left Sidebar Navigation */}
-        <aside className={`${isSidebarCollapsed ? 'w-16' : 'w-56 sm:w-64'} bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800/80 flex flex-col shrink-0 select-none absolute lg:relative z-50 sticky top-0 self-start transition-all duration-200 ${isMobileMenuOpen ? 'translate-x-0 flex shadow-2xl' : '-translate-x-full lg:translate-x-0 hidden lg:flex'}`}>
+        <aside className={`${isSidebarCollapsed ? 'w-16' : 'w-56 sm:w-64'} bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800/80 flex flex-col shrink-0 select-none absolute lg:relative z-50 sticky top-0 self-start transition-all duration-200 ${isMobileMenuOpen ? 'translate-x-0 flex shadow-lg' : '-translate-x-full lg:translate-x-0 hidden lg:flex'}`}>
           <div className="p-3 sm:p-4 flex flex-col space-y-5">
             <div className="space-y-5">
               {/* Logo / Header */}
@@ -391,7 +391,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 {/* EXPLORE */}
                 <div>
                   {!isSidebarCollapsed && (
-                    <p className="px-2 mb-1 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="px-2 mb-1 text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                       Explore
                     </p>
                   )}
@@ -427,7 +427,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 {/* BUILD */}
                 <div>
                   {!isSidebarCollapsed && (
-                    <p className="px-2 mb-1 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="px-2 mb-1 text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                       Build
                     </p>
                   )}
@@ -472,7 +472,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 {/* MANAGE */}
                 <div>
                   {!isSidebarCollapsed && (
-                    <p className="px-2 mb-1 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="px-2 mb-1 text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                       Manage
                     </p>
                   )}
@@ -490,7 +490,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         <Key className="w-4 h-4 shrink-0" />
                         {!isSidebarCollapsed && <span className="truncate">Dashboard & Keys</span>}
                       </div>
-                      {!isSidebarCollapsed && <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />}
+                      {!isSidebarCollapsed && <ChevronRight className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />}
                     </button>
 
                     <button
@@ -524,7 +524,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 </div>
 
                 {!isSidebarCollapsed && (
-                  <div className="flex items-center gap-1 text-slate-500 shrink-0">
+                  <div className="flex items-center gap-1 text-slate-600 dark:text-slate-400 shrink-0">
                     <Settings className="w-3.5 h-3.5 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer" onClick={() => showToast('Pengaturan Akun Maxy Academy')} />
                   </div>
                 )}
@@ -545,14 +545,14 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 <div className="flex items-center bg-slate-100 dark:bg-slate-950 rounded-xl p-1">
                   <button
                     onClick={() => setPlaygroundMobileTab('prompt')}
-                    className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${playgroundMobileTab === 'prompt' ? 'bg-white dark:bg-slate-800 shadow text-blue-500' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                    className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${playgroundMobileTab === 'prompt' ? 'bg-white dark:bg-slate-800 shadow text-blue-500' : 'text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
                   >
                     <Terminal className="w-4 h-4" />
                     Prompt & Chat
                   </button>
                   <button
                     onClick={() => setPlaygroundMobileTab('settings')}
-                    className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${playgroundMobileTab === 'settings' ? 'bg-white dark:bg-slate-800 shadow text-blue-500' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                    className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${playgroundMobileTab === 'settings' ? 'bg-white dark:bg-slate-800 shadow text-blue-500' : 'text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}
                   >
                     <Sliders className="w-4 h-4" />
                     Run Settings
@@ -616,7 +616,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
                 {/* Section RECENT */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     Recent Prompts
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -630,7 +630,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         }}
                         className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs flex items-center gap-2 transition-all group cursor-pointer flex-wrap max-w-full"
                       >
-                        <Clock className="w-3 h-3 text-slate-500 group-hover:text-blue-400" />
+                        <Clock className="w-3 h-3 text-slate-600 dark:text-slate-400 group-hover:text-blue-400" />
                         <span>{item}</span>
                       </button>
                     ))}
@@ -815,7 +815,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                           : 'Start typing a prompt or app requirement to see what our models can do...'
                       }
                       rows={selectedGridMode === 'image_gen' ? 4 : 3}
-                      className="w-full bg-transparent text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 focus:outline-none resize-none leading-relaxed"
+                      className="w-full bg-transparent text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md resize-none leading-relaxed"
                     />
 
                     {/* Toolbar inside input box */}
@@ -909,9 +909,9 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         <span>Gemini AI Studio sedang mengolah request Anda...</span>
                       </div>
                     ) : playgroundOutput ? (
-                      <div className="p-4 rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800/90 space-y-4 shadow-2xl">
+                      <div className="p-4 rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800/90 space-y-4 shadow-lg">
                         {playgroundOutput.imageUrl && (
-                          <div className="w-full max-w-sm mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-700/80 shadow-2xl">
+                          <div className="w-full max-w-sm mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-700/80 shadow-lg">
                             <img
                               src={playgroundOutput.imageUrl}
                               alt="Generasi AI"
@@ -979,7 +979,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
               {/* Right Panel: RUN SETTINGS (Floating Drawer Overlay) */}
               {showSettingsPanel && (
-                <aside className="absolute right-0 top-0 bottom-0 z-30 w-80 bg-white dark:bg-[#0d1322] border-l border-slate-200 dark:border-slate-800 p-5 space-y-6 overflow-y-auto shadow-2xl animate-in slide-in-from-right duration-200">
+                <aside className="absolute right-0 top-0 bottom-0 z-30 w-80 bg-white dark:bg-[#0d1322] border-l border-slate-200 dark:border-slate-800 p-5 space-y-6 overflow-y-auto shadow-lg animate-in slide-in-from-right duration-200">
                   <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-3">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-2">
                       <Sliders className="w-4 h-4 text-blue-400" />
@@ -1018,7 +1018,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between">
                     <span>System instructions</span>
-                    <span className="text-[10px] text-slate-500 font-normal">Optional</span>
+                    <span className="text-[10px] text-slate-600 dark:text-slate-400 font-normal">Optional</span>
                   </label>
                   <textarea
                     value={systemInstruction}
@@ -1027,7 +1027,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     rows={3}
                     className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 focus:border-blue-500 focus:outline-none resize-none leading-relaxed"
                   />
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-slate-600 dark:text-slate-400">
                     Atur peran khusus (seperti "Senior Software Architect") sebelum prompt diproses.
                   </p>
                 </div>
@@ -1070,7 +1070,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                   </div>
 
                   {isThinkingOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl p-1 z-20 space-y-1">
+                    <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg p-1 z-20 space-y-1">
                       {(['High', 'Medium', 'Low'] as const).map((level) => (
                         <button
                           key={level}
@@ -1091,14 +1091,14 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       ))}
                     </div>
                   )}
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-slate-600 dark:text-slate-400">
                     High = Pemikiran mendalam multi-langkah untuk penyelesaian masalah kompleks.
                   </p>
                 </div>
 
                 {/* Tools Section Toggles */}
                 <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800/80">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block">
                     Tools Toggle
                   </span>
 
@@ -1106,7 +1106,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                   <div className="flex items-center justify-between text-xs py-1">
                     <div>
                       <span className="text-slate-700 dark:text-slate-200 font-medium block">Structured outputs</span>
-                      <span className="text-[10px] text-slate-500">JSON Schema enforcement</span>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-400">JSON Schema enforcement</span>
                     </div>
                     <div className="flex items-center gap-2 flex-wrap max-w-full">
                       <button
@@ -1133,7 +1133,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                   <div className="flex items-center justify-between text-xs py-1">
                     <div>
                       <span className="text-slate-700 dark:text-slate-200 font-medium block">Code execution</span>
-                      <span className="text-[10px] text-slate-500">Jalankan skrip Python/JS aman</span>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-400">Jalankan skrip Python/JS aman</span>
                     </div>
                     <button
                       onClick={() => {
@@ -1152,7 +1152,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                   <div className="flex items-center justify-between text-xs py-1">
                     <div>
                       <span className="text-slate-700 dark:text-slate-200 font-medium block">Function calling</span>
-                      <span className="text-[10px] text-slate-500">Panggil API eksternal</span>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-400">Panggil API eksternal</span>
                     </div>
                     <div className="flex items-center gap-2 flex-wrap max-w-full">
                       <button
@@ -1200,7 +1200,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                   <div className="flex items-center justify-between text-xs py-1">
                     <div>
                       <span className="text-slate-700 dark:text-slate-200 font-medium block">Grounding Google Maps</span>
-                      <span className="text-[10px] text-slate-500">Lokasi & data spasial</span>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-400">Lokasi & data spasial</span>
                     </div>
                     <button
                       onClick={() => {
@@ -1297,7 +1297,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                                 <Sparkles className="w-3 h-3" />
                                 Gemini 3.6 Flash
                               </span>
-                              <span className="text-slate-500 font-mono">{msg.duration || 'Ran for 10s'}</span>
+                              <span className="text-slate-600 dark:text-slate-400 font-mono">{msg.duration || 'Ran for 10s'}</span>
                             </div>
 
                             <p className="text-slate-700 dark:text-slate-200 font-semibold">{msg.text}</p>
@@ -1351,13 +1351,13 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         onChange={(e) => setWorkspaceInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSendWorkspaceMessage()}
                         placeholder="Make changes, add new features, ask for anything..."
-                        className="flex-1 bg-transparent text-xs text-slate-800 dark:text-slate-100 placeholder-slate-500 focus:outline-none min-w-0"
+                        className="flex-1 bg-transparent text-xs text-slate-800 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md min-w-0"
                       />
                       <button
                         type="button"
                         onClick={() => showToast('Input suara tidak aktif pada simulator sandbox.')}
                         title="Voice Input (Sandbox)"
-                        className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
+                        className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                       >
                         <Mic className="w-3.5 h-3.5" />
                       </button>
@@ -1365,7 +1365,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         type="button"
                         onClick={() => showToast('Lampiran file disimulasikan dari konteks modul aktif.')}
                         title="Attach Context (Sandbox)"
-                        className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
+                        className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                       >
                         <Paperclip className="w-3.5 h-3.5" />
                       </button>
@@ -1416,7 +1416,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         <button
                           onClick={() => setDeviceMode('desktop')}
                           className={`p-1 rounded-lg transition-all ${
-                            deviceMode === 'desktop' ? 'bg-slate-100 dark:bg-slate-800 text-blue-400' : 'text-slate-500'
+                            deviceMode === 'desktop' ? 'bg-slate-100 dark:bg-slate-800 text-blue-400' : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           <Monitor className="w-3.5 h-3.5" />
@@ -1424,7 +1424,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         <button
                           onClick={() => setDeviceMode('mobile')}
                           className={`p-1 rounded-lg transition-all ${
-                            deviceMode === 'mobile' ? 'bg-slate-100 dark:bg-slate-800 text-blue-400' : 'text-slate-500'
+                            deviceMode === 'mobile' ? 'bg-slate-100 dark:bg-slate-800 text-blue-400' : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           <Smartphone className="w-3.5 h-3.5" />
@@ -1451,7 +1451,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     {workspaceTab === 'preview' ? (
                       /* Live Interactive App Preview */
                       <div
-                        className={`transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col ${
+                        className={`transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-lg overflow-hidden flex flex-col ${
                           deviceMode === 'mobile' ? 'w-[360px] h-[520px]' : 'w-full h-full min-h-[450px]'
                         }`}
                       >
@@ -1513,14 +1513,14 @@ export const GoogleAIStudioReplica: React.FC = () => {
                         </div>
 
                         {/* App Footer */}
-                        <div className="p-2.5 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-500 text-center">
+                        <div className="p-2.5 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-600 dark:text-slate-400 text-center">
  Build with ️ at Maxy Academy
                         </div>
                       </div>
                     ) : (
                       /* Live TypeScript Code Viewer */
                       <div className="w-full h-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 overflow-auto font-mono text-xs text-slate-600 dark:text-slate-300 space-y-2">
-                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2 text-[11px] text-slate-500">
+                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2 text-[11px] text-slate-600 dark:text-slate-400">
                           <span>App.tsx - Maxy AI Navigator</span>
                           <button
                             onClick={() => showToast('Kode TypeScript disalin!')}
@@ -1633,7 +1633,7 @@ export const MaxyAINavigator = () => {
                         <p className="text-xs text-slate-500 dark:text-slate-400">{app.description}</p>
                       </div>
 
-                      <div className="text-right text-xs text-slate-500">
+                      <div className="text-right text-xs text-slate-600 dark:text-slate-400">
                         <p>{app.updatedAt}</p>
                         <p className="text-[10px] text-slate-600">Dibuat: {app.createdAt}</p>
                       </div>
@@ -1694,14 +1694,14 @@ export const MaxyAINavigator = () => {
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
                           {item.category}
                         </span>
-                        <span className="text-[11px] text-slate-500">{item.remixes} remixes</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400">{item.remixes} remixes</span>
                       </div>
                       <h3 className="text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
                       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{item.description}</p>
                     </div>
 
                     <div className="pt-2 flex items-center justify-between border-t border-slate-200 dark:border-slate-800/80">
-                      <span className="text-[10px] font-mono text-slate-500">{item.model}</span>
+                      <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">{item.model}</span>
                       <button
                         onClick={() => {
                           setWorkspaceAppTitle(`Remix: ${item.title}`);
@@ -1759,14 +1759,14 @@ export const MaxyAINavigator = () => {
                     <span>...g90g</span>
                     <button
                       onClick={() => showToast('API Key disalin!')}
-                      className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                      className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>
                   </div>
                   <div className="col-span-4">
                     <p className="font-bold text-slate-900 dark:text-white">MAXY Academy Task 1</p>
-                    <p className="text-[10px] text-slate-500 font-mono">gen-lang-client-0345334223</p>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400 font-mono">gen-lang-client-0345334223</p>
                   </div>
                   <div className="col-span-3 text-slate-500 dark:text-slate-400">
                     27 Jan 2026

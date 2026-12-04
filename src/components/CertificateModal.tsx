@@ -4,6 +4,7 @@ import { UserProgress } from '../types';
 import { issueCertificateApi } from '../services/api';
 import { MODULES_DATA } from '../data/modulesData';
 import { isCertificateEligible } from '../lib/gamification';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 export interface CertificateModalProps {
   isOpen: boolean;
@@ -57,6 +58,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const page4Ref = useRef<HTMLDivElement>(null);
   const [certWidth, setCertWidth] = useState(850);
   const syncedKeyRef = useRef<string>('');
+  useEscapeKey(isOpen, onClose);
 
   React.useEffect(() => {
     if (!isOpen) {
@@ -965,7 +967,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             {(activePageTab === 1 || isDownloading) && (
               <div
                 ref={page1Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-2xl border border-slate-300 dark:border-slate-700"
+                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
                 style={{ display: activePageTab === 1 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600' }}
               >
                 <div 
@@ -1170,7 +1172,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             {(activePageTab === 2 || isDownloading) && (
               <div
                 ref={page2Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-2xl border border-slate-300 dark:border-slate-700"
+                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
                 style={{ display: activePageTab === 2 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
               >
                 <div 
@@ -1255,7 +1257,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             {part2Modules.length > 0 && (activePageTab === 3 || isDownloading) && (
               <div
                 ref={page3Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-2xl border border-slate-300 dark:border-slate-700"
+                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
                 style={{ display: activePageTab === 3 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
               >
               <div 
@@ -1341,7 +1343,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             {part3Modules.length > 0 && (activePageTab === 4 || isDownloading) && (
               <div
                 ref={page4Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-2xl border border-slate-300 dark:border-slate-700"
+                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
                 style={{ display: activePageTab === 4 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
               >
               <div 

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { Trophy, Award, Sparkles, CheckCircle2, ArrowRight, X } from 'lucide-react';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 interface MilestoneCelebrationModalProps {
   isOpen: boolean;
@@ -32,6 +33,8 @@ const MilestoneCelebrationModalComponent: React.FC<MilestoneCelebrationModalProp
       }
     }
   }, [isOpen, tierCompleted]);
+
+  useEscapeKey(isOpen, onClose);
 
   if (!isOpen) return null;
 
