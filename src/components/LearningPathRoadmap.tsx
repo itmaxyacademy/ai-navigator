@@ -470,13 +470,35 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   };
 
   const handleCheckpointClick = (cp: CheckpointMilestone) => {
+    const targetGroup = PATH_GROUPS.find(
+      (g) => cp.afterModuleId >= g.moduleRange[0] && cp.afterModuleId <= g.moduleRange[1]
+    );
+    const requiredIds = targetGroup
+      ? Array.from(
+          { length: targetGroup.moduleRange[1] - targetGroup.moduleRange[0] + 1 },
+          (_, i) => targetGroup.moduleRange[0] + i
+        )
+      : [cp.afterModuleId];
+    const isUnlocked = requiredIds.every((id) => progress.completedModules.includes(id));
+
+    if (!isUnlocked) {
+      const rangeLabel = targetGroup
+        ? `Modul ${targetGroup.moduleRange[0]}-${targetGroup.moduleRange[1]}`
+        : `Modul ${cp.afterModuleId}`;
+      setLockedTooltip(`Selesaikan ${rangeLabel} terlebih dahulu untuk membuka pencapaian "${cp.levelBadge}"!`);
+      setTimeout(() => setLockedTooltip(null), 3500);
+      return;
+    }
+
     setActiveCheckpoint(cp);
     setTimeout(() => {
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.6 }
-      });
+      try {
+        confetti({
+          particleCount: 50,
+          spread: 60,
+          origin: { y: 0.6 }
+        });
+      } catch (_) {}
     }, 120);
   };
 
@@ -1037,10 +1059,16 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                             ? 'bg-emerald-600 border-emerald-400 text-white'
                                             : isPrereqDone
                                             ? 'bg-[#FFB034] border-amber-300 text-[#17212F]'
-                                            : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] group-hover:border-[#FFB034]'
+                                            : 'bg-[#F8FAFC] dark:bg-[#111722] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
                                         }`}
                                       >
-                                        {isOpened ? <Check className="w-6 h-6" /> : <Gift className="w-6 h-6" />}
+                                        {isOpened ? (
+                                          <Check className="w-6 h-6" />
+                                        ) : isPrereqDone ? (
+                                          <Gift className="w-6 h-6" />
+                                        ) : (
+                                          <Lock className="w-5 h-5" />
+                                        )}
                                       </div>
                                       <span
                                         className={`text-xs font-bold ${
@@ -1059,30 +1087,62 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                               })()}
 
                               {/* Chapter Level-Up Gate */}
-                              {milestoneAfter && (
-                                <div className="w-full mt-5">
-                                  <button
-                                    type="button"
-                                    onClick={() => handleCheckpointClick(milestoneAfter)}
-                                    className="w-full text-left rounded-[18px] p-4 bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] hover:border-[#A94F00] dark:hover:border-[#FFB034] flex items-center justify-between gap-3 transition-colors cursor-pointer"
-                                  >
-                                    <div className="flex items-center gap-3 min-w-0">
-                                      <div className="w-10 h-10 rounded-xl bg-[#FFB034] text-[#17212F] flex items-center justify-center shrink-0">
-                                        <Award className="w-5 h-5" />
+                              {milestoneAfter && (() => {
+                                const isMilestoneUnlocked = groupModules.every((m) =>
+                                  progress.completedModules.includes(m.id)
+                                );
+                                return (
+                                  <div className="w-full mt-5">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCheckpointClick(milestoneAfter)}
+                                      className={`w-full text-left rounded-[18px] p-4 border flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                                        isMilestoneUnlocked
+                                          ? 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] hover:border-[#A94F00] dark:hover:border-[#FFB034]'
+                                          : 'bg-[#F8FAFC]/70 dark:bg-[#111722] border-[#D7DEE7] dark:border-[#344154] opacity-80'
+                                      }`}
+                                    >
+                                      <div className="flex items-center gap-3 min-w-0">
+                                        <div
+                                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                                            isMilestoneUnlocked
+                                              ? 'bg-[#FFB034] text-[#17212F]'
+                                              : 'bg-[#E2E8F0] dark:bg-[#222D3D] text-[#475569] dark:text-[#C0CAD8]'
+                                          }`}
+                                        >
+                                          {isMilestoneUnlocked ? (
+                                            <Award className="w-5 h-5" />
+                                          ) : (
+                                            <Lock className="w-4 h-4" />
+                                          )}
+                                        </div>
+                                        <div className="min-w-0">
+                                          <span className="text-xs sm:text-sm font-bold text-[#17212F] dark:text-white block truncate">
+                                            {milestoneAfter.title}
+                                          </span>
+                                          <span className="text-xs text-[#475569] dark:text-[#C0CAD8]">
+                                            {isMilestoneUnlocked ? (
+                                              <>
+                                                Lencana terbuka:{' '}
+                                                <strong className="text-[#A94F00] dark:text-[#FFC15C]">
+                                                  {milestoneAfter.levelBadge}
+                                                </strong>
+                                              </>
+                                            ) : (
+                                              `Terkunci · Selesaikan Modul ${group.moduleRange[0]}-${group.moduleRange[1]}`
+                                            )}
+                                          </span>
+                                        </div>
                                       </div>
-                                      <div className="min-w-0">
-                                        <span className="text-xs sm:text-sm font-bold text-[#17212F] dark:text-white block truncate">
-                                          {milestoneAfter.title}
-                                        </span>
-                                        <span className="text-xs text-[#475569] dark:text-[#C0CAD8]">
-                                          Lencana: <strong className="text-[#A94F00] dark:text-[#FFC15C]">{milestoneAfter.levelBadge}</strong>
-                                        </span>
-                                      </div>
-                                    </div>
-                                    <ChevronRight className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
-                                  </button>
-                                </div>
-                              )}
+                                      {isMilestoneUnlocked ? (
+                                        <ChevronRight className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
+                                      ) : (
+                                        <Lock className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
+                                      )}
+                                    </button>
+                                  </div>
+                                );
+                              })()}
                             </React.Fragment>
                           );
                         })}

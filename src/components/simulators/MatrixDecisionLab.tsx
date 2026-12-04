@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CheckCircle2, XCircle, ShieldCheck, ArrowRight, RotateCcw } from 'lucide-react';
 import { MATRIX_LAB_CONFIGS } from '../../data/simulatorScenarios';
 
@@ -12,7 +12,19 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [selectedByScenario, setSelectedByScenario] = useState<Record<string, string>>({});
 
-  if (!config || config.scenarios.length === 0) {
+  const shuffledScenarios = useMemo(() => {
+    if (!config) return [];
+    return config.scenarios.map((sc) => {
+      const opts = [...sc.options];
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      return { ...sc, options: opts };
+    });
+  }, [config, moduleId]);
+
+  if (!config || shuffledScenarios.length === 0) {
     return (
       <div className="p-5 rounded-2xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-xs text-[#475569] dark:text-[#C0CAD8]">
         Skenario latihan untuk modul ini belum tersedia.
@@ -20,10 +32,10 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
     );
   }
 
-  const scenario = config.scenarios[Math.min(scenarioIdx, config.scenarios.length - 1)];
+  const scenario = shuffledScenarios[Math.min(scenarioIdx, shuffledScenarios.length - 1)];
   const pickedId = selectedByScenario[scenario.id];
   const pickedOption = scenario.options.find((o) => o.id === pickedId);
-  const completedCount = config.scenarios.filter((s) => {
+  const completedCount = shuffledScenarios.filter((s) => {
     const pick = selectedByScenario[s.id];
     return s.options.some((o) => o.id === pick && o.isOptimal);
   }).length;
@@ -39,13 +51,13 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
           </div>
         </div>
         <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9]">
-          Tepat: {completedCount}/{config.scenarios.length}
+          Tepat: {completedCount}/{shuffledScenarios.length}
         </span>
       </div>
 
       {/* Scenario tabs */}
       <div className="px-5 pt-4 flex flex-wrap gap-2">
-        {config.scenarios.map((sc, idx) => {
+        {shuffledScenarios.map((sc, idx) => {
           const pick = selectedByScenario[sc.id];
           const isSolved = sc.options.some((o) => o.id === pick && o.isOptimal);
           const isActive = idx === scenarioIdx;
@@ -91,10 +103,10 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
                   onClick={() => {
                     const nextSelected = { ...selectedByScenario, [scenario.id]: opt.id };
                     setSelectedByScenario(nextSelected);
-                    const nextCompletedCount = config.scenarios.filter((s) =>
+                    const nextCompletedCount = shuffledScenarios.filter((s) =>
                       s.options.some((o) => o.id === nextSelected[s.id] && o.isOptimal)
                     ).length;
-                    if (nextCompletedCount === config.scenarios.length) {
+                    if (nextCompletedCount === shuffledScenarios.length) {
                       onInteract?.();
                     }
                   }}
@@ -146,7 +158,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
             <span>Reset Skenario</span>
           </button>
 
-          {scenarioIdx < config.scenarios.length - 1 && (
+          {scenarioIdx < shuffledScenarios.length - 1 && (
             <button
               type="button"
               onClick={() => setScenarioIdx((i) => Math.min(config.scenarios.length - 1, i + 1))}

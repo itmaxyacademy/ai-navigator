@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useTranslation } from '../i18n/translations';
@@ -21,6 +21,15 @@ interface MiniQuizCheckpointProps {
   onCompleteCheckpoint: (checkpointId: string, xpBonus: number) => void;
 }
 
+function shuffleWithCorrect(options: string[], correctAnswer: number) {
+  const tagged = options.map((text, idx) => ({ text, isCorrect: idx === correctAnswer }));
+  for (let i = tagged.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+  }
+  return tagged;
+}
+
 export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   checkpointId,
   title = 'Cek Pemahaman',
@@ -34,12 +43,19 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [isReviewing, setIsReviewing] = useState(false);
+  const [attemptSeed, setAttemptSeed] = useState(0);
+
+  const shuffledOptions = useMemo(
+    () => shuffleWithCorrect(question.options, question.correctAnswer),
+    [checkpointId, question.question, question.options, question.correctAnswer, attemptSeed]
+  );
 
   useEffect(() => {
     setSelectedOption(null);
     setIsSubmitted(false);
     setIsCorrect(false);
     setIsReviewing(false);
+    setAttemptSeed(0);
   }, [checkpointId]);
 
   const handleSubmit = (optionIdx: number) => {
@@ -47,7 +63,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
     setSelectedOption(optionIdx);
     setIsSubmitted(true);
 
-    const correct = optionIdx === question.correctAnswer;
+    const correct = Boolean(shuffledOptions[optionIdx]?.isCorrect);
     setIsCorrect(correct);
 
     if (correct) {
@@ -68,6 +84,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
     setIsSubmitted(false);
     setIsCorrect(false);
     setIsReviewing(true);
+    setAttemptSeed((s) => s + 1);
   };
 
   const explanation = question.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '');
@@ -110,15 +127,15 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
       </p>
 
       <div className="space-y-2">
-        {question.options.map((opt, idx) => {
+        {shuffledOptions.map((opt, idx) => {
           let optionStyle =
             'bg-white dark:bg-[#111722] hover:bg-amber-50/50 dark:hover:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9]';
 
           if (isSubmitted) {
-            if (idx === question.correctAnswer) {
+            if (isCorrect && opt.isCorrect) {
               optionStyle =
                 'bg-emerald-50 dark:bg-emerald-950/40 border-[#13734D] dark:border-[#64D6A1] text-[#17212F] dark:text-white font-semibold';
-            } else if (idx === selectedOption) {
+            } else if (idx === selectedOption && !opt.isCorrect) {
               optionStyle =
                 'bg-rose-50 dark:bg-rose-950/40 border-[#B42335] dark:border-[#FDA4AF] text-[#17212F] dark:text-white';
             } else {
@@ -138,7 +155,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
               <span className="w-6 h-6 rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                 {String.fromCharCode(65 + idx)}
               </span>
-              <span className="flex-1 leading-relaxed">{opt}</span>
+              <span className="flex-1 leading-relaxed">{opt.text}</span>
             </button>
           );
         })}
@@ -179,7 +196,11 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
               </button>
             ) : null}
           </div>
-          <p className="text-[#475569] dark:text-[#C0CAD8] leading-relaxed">{explanation}</p>
+          <p className="text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
+            {isCorrect
+              ? explanation
+              : 'Belum tepat. Tinjau kembali konsep pada bagian ini, lalu klik Coba Lagi dengan urutan opsi baru.'}
+          </p>
         </div>
       )}
     </section>
