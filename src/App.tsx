@@ -46,6 +46,91 @@ const isLocalDevEnv = typeof window !== 'undefined' && (
   window.location.hostname.startsWith('10.')
 );
 
+function resolveSubscriptionPayload(sub: Record<string, any> | undefined) {
+  const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
+  const userTier: UserTier =
+    rawTier === 'tier_2' || rawTier === 'tier2'
+      ? 'tier2'
+      : rawTier === 'tier_1' || rawTier === 'tier1'
+      ? 'tier1'
+      : 'free';
+  const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
+  const maxAllowedModuleId = sub?.max_allowed_module_id
+    ? Math.min(tierCap, Number(sub.max_allowed_module_id))
+    : tierCap;
+  const paidTiers: UserTier[] = Array.isArray(sub?.paid_tiers)
+    ? sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t) as UserTier)
+    : userTier !== 'free'
+    ? [userTier]
+    : [];
+  const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
+  const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
+  return { userTier, maxAllowedModuleId, paidTiers, hasTier1, hasTier2 };
+}
+
+function persistTierCache(
+  resolved: ReturnType<typeof resolveSubscriptionPayload>,
+  packageName?: string,
+  userName?: string,
+  userEmail?: string
+) {
+  if (userName) localStorage.setItem('maxy_user_name', userName);
+  if (userEmail) localStorage.setItem('maxy_user_email', userEmail);
+  if (resolved.userTier !== 'free') {
+    localStorage.setItem('maxy_user_tier', resolved.userTier);
+    localStorage.setItem('maxy_has_tier1', resolved.hasTier1 ? 'true' : 'false');
+    localStorage.setItem('maxy_has_tier2', resolved.hasTier2 ? 'true' : 'false');
+    if (packageName) localStorage.setItem('maxy_package_name', packageName);
+  } else {
+    localStorage.setItem('maxy_user_tier', 'free');
+    localStorage.setItem('maxy_has_tier1', 'false');
+    localStorage.setItem('maxy_has_tier2', 'false');
+    localStorage.removeItem('maxy_package_name');
+  }
+}
+
+function buildSubscriptionPatch(
+  profileData: Record<string, any>,
+  prev: UserProgress
+): Partial<UserProgress> {
+  const sub = profileData.subscription;
+  const user = profileData.user;
+  const { userTier, maxAllowedModuleId, paidTiers, hasTier1, hasTier2 } = resolveSubscriptionPayload(sub);
+
+  let fallbackModules = Array.isArray(prev.completedModules) ? prev.completedModules : [];
+  if (fallbackModules.length === 0 && Number(profileData?.progress?.completed_modules) > 0) {
+    const cCount = Number(profileData.progress.completed_modules);
+    fallbackModules = Array.from({ length: cCount }, (_, i) => i + 1);
+  }
+
+  return {
+    completedModules: fallbackModules,
+    userTier,
+    maxAllowedModuleId,
+    paidTiers,
+    hasTier1,
+    hasTier2,
+    userName: user?.name || prev.userName || undefined,
+    userEmail: user?.email || prev.userEmail || undefined,
+    packageName: sub?.package_name || prev.packageName || undefined,
+    subscriptionExpiredAt: sub?.expired_at || null,
+    isExpired: Boolean(sub?.is_expired),
+    expiredAt: sub?.expired_at || null,
+    expiredDays: sub?.expired_days || null,
+    assignedMentorId: sub?.assigned_mentor_id || prev.assignedMentorId || null,
+    assignedMentorName: sub?.assigned_mentor_name || prev.assignedMentorName || null,
+    mentorAssignedAt: sub?.mentor_assigned_at || prev.mentorAssignedAt || null,
+    capstoneTitle: sub?.capstone_title || prev.capstoneTitle || null,
+    capstoneUrl: sub?.capstone_url || prev.capstoneUrl || null,
+    capstoneStatus: sub?.capstone_status || prev.capstoneStatus || null,
+    capstoneScore: sub?.capstone_score !== undefined ? sub.capstone_score : (prev.capstoneScore ?? null),
+    capstoneNotes: sub?.capstone_notes || prev.capstoneNotes || null,
+    capstoneReviewedAt: sub?.capstone_reviewed_at || prev.capstoneReviewedAt || null,
+    capstoneAssignedByMentor: sub?.capstone_assigned_by_mentor || prev.capstoneAssignedByMentor || null,
+    capstoneAssignedAt: sub?.capstone_assigned_at || prev.capstoneAssignedAt || null,
+  };
+}
+
 export default function App() {
   const [progress, setProgress] = useState<UserProgress>(() => {
     let parsed: Partial<UserProgress> = {};
@@ -254,37 +339,12 @@ export default function App() {
                 if (res.success && res.data) {
                   const sub = res.data.subscription;
                   const user = res.data.user;
-                  const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
-                  const userTier: UserProgress['userTier'] = (rawTier === 'tier_2' || rawTier === 'tier2') ? 'tier2' : (rawTier === 'tier_1' || rawTier === 'tier1') ? 'tier1' : 'free';
-                  const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
-                  const maxAllowed = sub?.max_allowed_module_id ? Math.min(tierCap, sub.max_allowed_module_id) : tierCap;
-                  const paidTiers: UserProgress['paidTiers'] = sub?.paid_tiers ? (sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t))) : (userTier !== 'free' ? [userTier] : []);
-                  const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
-                  const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
+                  const resolved = resolveSubscriptionPayload(sub);
+                  persistTierCache(resolved, sub?.package_name, user?.name, user?.email);
 
                   setProgress((prev) => ({
                     ...prev,
-                    userTier,
-                    tier: userTier,
-                    maxAllowedModuleId: maxAllowed,
-                    paidTiers,
-                    hasTier1,
-                    hasTier2,
-                    userName: user?.name || prev.userName,
-                    userEmail: user?.email || prev.userEmail,
-                    packageName: sub?.package_name || prev.packageName,
-                    subscriptionExpiredAt: sub?.expired_at || null,
-                    isExpired: sub?.is_expired || false,
-                    expiredAt: sub?.expired_at || null,
-                    expiredDays: sub?.expired_days || null,
-                    assignedMentorId: sub?.assigned_mentor_id || prev.assignedMentorId || null,
-                    assignedMentorName: sub?.assigned_mentor_name || prev.assignedMentorName || null,
-                    mentorAssignedAt: sub?.mentor_assigned_at || prev.mentorAssignedAt || null,
-                    capstoneTitle: sub?.capstone_title || prev.capstoneTitle || null,
-                    capstoneUrl: sub?.capstone_url || prev.capstoneUrl || null,
-                    capstoneStatus: sub?.capstone_status || prev.capstoneStatus || null,
-                    capstoneNotes: sub?.capstone_notes || prev.capstoneNotes || null,
-                    capstoneAssignedByMentor: sub?.capstone_assigned_by_mentor || prev.capstoneAssignedByMentor || null,
+                    ...buildSubscriptionPatch(res.data, prev),
                   }));
 
                   try {
@@ -564,69 +624,15 @@ export default function App() {
         if (res && res.success && res.data) {
           const sub = res.data.subscription;
           const user = res.data.user;
-          const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
-          const userTier: UserProgress['userTier'] = (rawTier === 'tier_2' || rawTier === 'tier2') ? 'tier2' : (rawTier === 'tier_1' || rawTier === 'tier1') ? 'tier1' : 'free';
-          const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
-          const maxAllowed = sub?.max_allowed_module_id ? Math.min(tierCap, sub.max_allowed_module_id) : tierCap;
-          const paidTiers: UserProgress['paidTiers'] = sub?.paid_tiers ? (sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t))) : (userTier !== 'free' ? [userTier] : []);
-          const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
-          const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
-
+          const resolved = resolveSubscriptionPayload(sub);
           const resolvedName = user?.name || user?.nickname || user?.email || undefined;
           const resolvedEmail = user?.email || undefined;
-          const resolvedPkgName = sub?.package_name || undefined;
+          persistTierCache(resolved, sub?.package_name, resolvedName, resolvedEmail);
 
-          if (resolvedName) localStorage.setItem('maxy_user_name', resolvedName);
-          if (resolvedEmail) localStorage.setItem('maxy_user_email', resolvedEmail);
-
-          if (userTier !== 'free') {
-            localStorage.setItem('maxy_user_tier', userTier);
-            localStorage.setItem('maxy_has_tier1', hasTier1 ? 'true' : 'false');
-            localStorage.setItem('maxy_has_tier2', hasTier2 ? 'true' : 'false');
-            if (resolvedPkgName) localStorage.setItem('maxy_package_name', resolvedPkgName);
-          } else {
-            localStorage.setItem('maxy_user_tier', 'free');
-            localStorage.setItem('maxy_has_tier1', 'false');
-            localStorage.setItem('maxy_has_tier2', 'false');
-            localStorage.removeItem('maxy_package_name');
-          }
-
-          setProgress((prev) => {
-            let fallbackModules = Array.isArray(prev.completedModules) ? prev.completedModules : [];
-            if (fallbackModules.length === 0 && res?.data?.progress && Number(res.data.progress.completed_modules) > 0) {
-              const cCount = Number(res.data.progress.completed_modules);
-              fallbackModules = Array.from({ length: cCount }, (_, i) => i + 1);
-            }
-
-            return {
-              ...prev,
-              completedModules: fallbackModules,
-              userTier,
-              tier: userTier,
-              maxAllowedModuleId: maxAllowed,
-              paidTiers,
-              hasTier1,
-              hasTier2,
-              userName: user?.name || prev.userName || undefined,
-              userEmail: user?.email || prev.userEmail || undefined,
-              packageName: sub?.package_name || prev.packageName || undefined,
-              subscriptionExpiredAt: sub?.expired_at || null,
-              isExpired: sub?.is_expired || false,
-              expiredAt: sub?.expired_at || null,
-              expiredDays: sub?.expired_days || null,
-              assignedMentorId: sub?.assigned_mentor_id || prev.assignedMentorId || null,
-              assignedMentorName: sub?.assigned_mentor_name || prev.assignedMentorName || null,
-              mentorAssignedAt: sub?.mentor_assigned_at || prev.mentorAssignedAt || null,
-              capstoneTitle: sub?.capstone_title || prev.capstoneTitle || null,
-              capstoneUrl: sub?.capstone_url || prev.capstoneUrl || null,
-              capstoneStatus: sub?.capstone_status || prev.capstoneStatus || null,
-              capstoneScore: sub?.capstone_score !== undefined ? sub.capstone_score : (prev.capstoneScore ?? null),
-              capstoneNotes: sub?.capstone_notes || prev.capstoneNotes || null,
-              capstoneReviewedAt: sub?.capstone_reviewed_at || prev.capstoneReviewedAt || null,
-              capstoneAssignedByMentor: sub?.capstone_assigned_by_mentor || prev.capstoneAssignedByMentor || null,
-              capstoneAssignedAt: sub?.capstone_assigned_at || prev.capstoneAssignedAt || null,
-            };
-          });
+          setProgress((prev) => ({
+            ...prev,
+            ...buildSubscriptionPatch(res.data, prev),
+          }));
         } else if (res?.status === 401) {
           redirectToLogin();
         }
@@ -1054,26 +1060,12 @@ export default function App() {
             if (profileRes?.success && profileRes?.data) {
               const sub = profileRes.data.subscription;
               const user = profileRes.data.user;
-              const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
-              const userTier: UserProgress['userTier'] = (rawTier === 'tier_2' || rawTier === 'tier2') ? 'tier2' : (rawTier === 'tier_1' || rawTier === 'tier1') ? 'tier1' : 'free';
-              const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
-              const maxAllowed = sub?.max_allowed_module_id ? Math.min(tierCap, sub.max_allowed_module_id) : tierCap;
-              const paidTiers: UserProgress['paidTiers'] = sub?.paid_tiers ? (sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t))) : (userTier !== 'free' ? [userTier] : []);
-              const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
-              const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
+              const resolved = resolveSubscriptionPayload(sub);
+              persistTierCache(resolved, sub?.package_name, user?.name, user?.email);
 
               setProgress((prev) => ({
                 ...prev,
-                userTier,
-                tier: userTier,
-                maxAllowedModuleId: maxAllowed,
-                paidTiers,
-                hasTier1,
-                hasTier2,
-                userName: user?.name || prev.userName,
-                userEmail: user?.email || prev.userEmail,
-                packageName: sub?.package_name || prev.packageName,
-                subscriptionExpiredAt: sub?.expired_at || null,
+                ...buildSubscriptionPatch(profileRes.data, prev),
               }));
             }
           });

@@ -50,7 +50,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
           setInvoice({
             order_number: orderId,
             description: 'Upgrade Paket AI Navigator',
-            amount: 49500,
+            amount: 49900,
             status: res.isPaid ? 'paid' : 'pending',
             paid_at: new Date().toLocaleString('id-ID'),
             user_name: userName || 'Siswa AI Navigator',
@@ -202,7 +202,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
                         </td>
                         <td className="py-3.5 px-4 text-center font-semibold text-amber-500">Subscription Access</td>
                         <td className="py-3.5 px-4 text-right font-mono font-bold">
-                          Rp {(invoice?.amount || 49500).toLocaleString('id-ID')}
+                          Rp {(invoice?.amount || 49900).toLocaleString('id-ID')}
                         </td>
                       </tr>
                     </tbody>
@@ -220,7 +220,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
                 <div className="w-full sm:w-64 space-y-1.5 text-xs text-right">
                   <div className="flex justify-between text-slate-500 dark:text-slate-400">
                     <span>Subtotal:</span>
-                    <span className="font-mono">Rp {((invoice?.original_amount || invoice?.amount || 49500)).toLocaleString('id-ID')}</span>
+                    <span className="font-mono">Rp {((invoice?.original_amount || invoice?.amount || 49900)).toLocaleString('id-ID')}</span>
                   </div>
                   {Boolean(invoice?.discount_amount) && (
                     <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
@@ -230,7 +230,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
                   )}
                   <div className="flex justify-between text-sm font-black text-slate-900 dark:text-white pt-2 border-t border-slate-200 dark:border-slate-800">
                     <span>Total Dibayar:</span>
-                    <span className="font-mono text-amber-500">Rp {(invoice?.amount || 49500).toLocaleString('id-ID')}</span>
+                    <span className="font-mono text-amber-500">Rp {(invoice?.amount || 49900).toLocaleString('id-ID')}</span>
                   </div>
                 </div>
               </div>

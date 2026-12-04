@@ -1143,7 +1143,11 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   </div>
                   <div className="space-y-1">
                     <span className="text-xs font-bold text-[#475569] dark:text-[#C0CAD8]">
-                      {hasTier2 ? 'Program Tier 2 VIP Master' : 'Program Tier 1 Basic'} · {completedCount}/{requiredModulesCount} Modul ({certPercent}%)
+                      {hasTier2
+                        ? 'Program Tier 2 VIP Master'
+                        : userTier === 'tier1'
+                        ? 'Program Tier 1 Basic'
+                        : 'Free Trial · Sertifikat Tersedia Mulai Tier 1'} · {completedCount}/{requiredModulesCount} Modul ({certPercent}%)
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white tracking-tight">
                       {isFullyCompleted
@@ -1151,7 +1155,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                         : 'Sertifikat & Transkrip Akademik'}
                     </h3>
                     <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] max-w-2xl leading-relaxed">
-                      {isFullyCompleted
+                      {userTier === 'free'
+                        ? 'Sertifikat kelulusan tersedia mulai Paket Tier 1 (10 Modul) dan Tier 2 (18 Modul + Capstone). Upgrade paket Anda untuk membuka akses penuh.'
+                        : isFullyCompleted
                         ? 'Seluruh kurikulum telah selesai. Anda dapat mencetak sertifikat digital dan transkrip akademik terakreditasi.'
                         : `Selesaikan ${requiredModulesCount - completedCount} modul tersisa untuk membuka penerbitan sertifikat digital dan transkrip akademik.`}
                     </p>
@@ -1189,6 +1195,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       </button>
                     )}
                   </div>
+                ) : userTier === 'free' && onOpenUpgradeModal ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpenUpgradeModal(4)}
+                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs inline-flex items-center gap-2 cursor-pointer sm:shrink-0 transition-colors"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>Upgrade untuk Sertifikat</span>
+                  </button>
                 ) : (
                   <button
                     type="button"

@@ -73,14 +73,14 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
 
   if (!isOpen) return null;
 
-  const rawTier1Price = packages?.tier1?.price ?? 49500;
+  const rawTier1Price = packages?.tier1?.price ?? 49900;
   const rawTier1FakePriceNum = packages?.tier1?.fake_price ?? 125000;
   const tier1FakePrice = `Rp ${rawTier1FakePriceNum.toLocaleString('id-ID')}`;
   const tier1DiscountPercent = rawTier1FakePriceNum > rawTier1Price
     ? Math.round(((rawTier1FakePriceNum - rawTier1Price) / rawTier1FakePriceNum) * 100)
     : 60;
 
-  const rawTier2Price = packages?.tier2?.price ?? 299500;
+  const rawTier2Price = packages?.tier2?.price ?? 299900;
   const rawTier2FakePriceNum = packages?.tier2?.fake_price ?? 899000;
   const tier2FakePrice = `Rp ${rawTier2FakePriceNum.toLocaleString('id-ID')}`;
   const tier2DiscountPercent = rawTier2FakePriceNum > rawTier2Price

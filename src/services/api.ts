@@ -167,7 +167,7 @@ export async function verifyVoucher(code: string, amount?: number, packageId?: n
 export async function checkoutUpgrade(tier: 'tier1' | 'tier2' | 'tier_1' | 'tier_2', amount?: number, voucherCode?: string) {
   try {
     const isTier1 = tier === 'tier1' || tier === 'tier_1';
-    const finalAmount = amount !== undefined ? amount : (isTier1 ? 49500 : 299500);
+    const finalAmount = amount !== undefined ? amount : (isTier1 ? 49900 : 299900);
     const description = `Upgrade Paket ${isTier1 ? 'Tier 1' : 'Tier 2'} AI Navigator`;
 
     const payload: Record<string, any> = {
