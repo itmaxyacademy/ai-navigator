@@ -46,12 +46,12 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
   // Process data for each module
   const heatmapData: HeatmapNode[] = modules.map((m) => {
     const isCompleted = progress.completedModules.includes(m.id);
-    const quizCount = m.content.quiz?.length || 5;
+    const quizCount = Math.max(m.content.quiz?.length || 5, 10);
     const rawScore = progress.moduleScores[m.id];
     
     let score = 0;
     if (rawScore !== undefined) {
-      score = Math.round((rawScore / quizCount) * 100);
+      score = Math.min(100, Math.round((rawScore / quizCount) * 100));
     } else if (isCompleted) {
       score = 80;
     }
@@ -108,44 +108,43 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
   });
 
   return (
-    <div className="bg-white border-slate-200 text-slate-900 dark:bg-[#0d1322] dark:border-slate-800 dark:text-white border rounded-3xl p-6 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="bg-white border-[#D7DEE7] text-[#17212F] dark:bg-[#1A2230] dark:border-[#344154] dark:text-[#F1F5F9] border rounded-[18px] p-5 sm:p-6 space-y-6 relative overflow-hidden">
       {/* Header Title Section */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D7DEE7] dark:border-[#344154] pb-5">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-semibold">
-            <BarChart3 className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
-            <span>Peta Analisis Matrik Penguasaan Materi</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-            <span>Kinerja modul</span>
-            <span className="text-xs font-mono font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700 px-2.5 py-0.5 rounded-full">
+          <div className="flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
+            <h2 className="text-lg sm:text-xl font-bold text-[#17212F] dark:text-white">
+              Peta Penguasaan Materi
+            </h2>
+            <span className="text-xs font-mono font-bold bg-[#F8FAFC] dark:bg-[#222D3D] text-[#475569] dark:text-[#C0CAD8] border border-[#D7DEE7] dark:border-[#344154] px-2.5 py-0.5 rounded-md">
               {filteredData.length} Modul
             </span>
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed max-w-xl">
+          </div>
+          <p className="text-[#475569] dark:text-[#C0CAD8] text-xs leading-relaxed max-w-xl">
             Gunakan nilai kuis dan riwayat latihan untuk menentukan modul berikutnya.
           </p>
         </div>
 
         {/* Legend Indicator */}
-        <div className="bg-slate-50 dark:bg-slate-950/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-800/80 text-xs space-y-2 shrink-0">
-          <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Skala Warna Penguasaan</div>
-          <div className="flex items-center gap-2 text-[11px]">
+        <div className="bg-[#F8FAFC] dark:bg-[#222D3D] p-3 rounded-xl border border-[#D7DEE7] dark:border-[#344154] text-xs space-y-1.5 shrink-0">
+          <div className="text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8]">Skala Penguasaan</div>
+          <div className="flex items-center gap-2.5 text-[11px]">
             <div className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded bg-rose-500 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block" />
               <span className="text-rose-700 dark:text-rose-300 font-bold">&lt;60%</span>
             </div>
             <div className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded bg-amber-500 inline-block" />
-              <span className="text-amber-800 dark:text-amber-300 font-bold">60-75%</span>
+              <span className="w-2.5 h-2.5 rounded-xs bg-amber-500 inline-block" />
+              <span className="text-[#A94F00] dark:text-[#FFC15C] font-bold">60-75%</span>
             </div>
             <div className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded bg-blue-500 inline-block" />
-              <span className="text-blue-800 dark:text-blue-300 font-bold">75-85%</span>
+              <span className="w-2.5 h-2.5 rounded-xs bg-blue-500 inline-block" />
+              <span className="text-blue-700 dark:text-blue-300 font-bold">75-85%</span>
             </div>
             <div className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded bg-emerald-500 inline-block" />
-              <span className="text-emerald-800 dark:text-emerald-300 font-bold">85-100%</span>
+              <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block" />
+              <span className="text-[#13734D] dark:text-[#64D6A1] font-bold">85-100%</span>
             </div>
           </div>
         </div>
@@ -307,8 +306,8 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                   )}
                 </div>
 
-                <span className="px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-[#0d1322] border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold flex items-center gap-1">
-                  <RefreshCw className="w-3 h-3 text-amber-500" />
+                <span className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] text-[10px] font-bold flex items-center gap-1">
+                  <RefreshCw className="w-3 h-3 text-[#A94F00] dark:text-[#FFC15C]" />
                   <span>{node.revisits}x</span>
                 </span>
               </div>
@@ -317,7 +316,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
         })}
       </div>
       {filteredData.length === 0 && (
-        <p className="rounded-xl border border-slate-200 dark:border-slate-800 p-5 text-sm text-slate-600 dark:text-slate-300 text-center">
+        <p className="rounded-xl border border-[#D7DEE7] dark:border-[#344154] p-5 text-sm text-[#475569] dark:text-[#C0CAD8] text-center">
           Tidak ada modul pada kategori ini.
         </p>
       )}
@@ -325,52 +324,56 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
       {/* Detail Modal / Quick Action Popup when cell clicked */}
       <AnimatePresence>
         {selectedHeatmapNode && (
-          <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-center justify-center p-4">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5 relative"
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 max-w-md w-full shadow-lg space-y-5 relative"
             >
-              <div className="flex items-start justify-between">
+              <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-400 bg-indigo-950 border border-indigo-800 px-2.5 py-0.5 rounded-full">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
                     <BookOpen className="w-3.5 h-3.5" />
-                    <span>Modul #{selectedHeatmapNode.id} • {selectedHeatmapNode.badge}</span>
+                    <span>Modul {selectedHeatmapNode.id} · {selectedHeatmapNode.badge}</span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">{selectedHeatmapNode.title}</h3>
+                  <h3 className="text-lg font-bold text-[#17212F] dark:text-white">{selectedHeatmapNode.title}</h3>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Tutup detail modul"
                   onClick={() => setSelectedHeatmapNode(null)}
-                  className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white font-bold p-1.5 rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] cursor-pointer"
                 >
                   ✕
                 </button>
               </div>
 
               {/* Status Breakdown */}
-              <div className="bg-slate-100 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+              <div className="bg-[#F8FAFC] dark:bg-[#222D3D] p-4 rounded-xl border border-[#D7DEE7] dark:border-[#344154] space-y-3 text-xs">
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500 dark:text-slate-400">Skor Kuis Saat Ini:</span>
-                  <span className={`font-extrabold ${selectedHeatmapNode.score >= 80 ? 'text-emerald-700 dark:text-emerald-300' : selectedHeatmapNode.score < 60 ? 'text-rose-700 dark:text-rose-300' : 'text-amber-800 dark:text-amber-300'}`}>
+                  <span className="text-[#475569] dark:text-[#C0CAD8]">Skor Kuis Saat Ini:</span>
+                  <span className={`font-bold ${selectedHeatmapNode.score >= 80 ? 'text-[#13734D] dark:text-[#64D6A1]' : selectedHeatmapNode.score < 60 ? 'text-rose-700 dark:text-rose-300' : 'text-[#A94F00] dark:text-[#FFC15C]'}`}>
                     {selectedHeatmapNode.isCompleted ? `${selectedHeatmapNode.score}%` : 'Belum Pernah Diuji'}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500 dark:text-slate-400">Frekuensi Dilihat Ulang:</span>
-                  <span className="font-extrabold text-amber-800 dark:text-amber-300">{selectedHeatmapNode.revisits}x Sesi Latihan</span>
+                  <span className="text-[#475569] dark:text-[#C0CAD8]">Frekuensi Dilihat Ulang:</span>
+                  <span className="font-bold text-[#17212F] dark:text-white">{selectedHeatmapNode.revisits}x Sesi Latihan</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500 dark:text-slate-400">Rekomendasi Tindakan:</span>
-                  <span className="font-bold text-indigo-800 dark:text-indigo-300">
+                  <span className="text-[#475569] dark:text-[#C0CAD8]">Rekomendasi Tindakan:</span>
+                  <span className="font-bold text-[#17212F] dark:text-white">
                     {selectedHeatmapNode.score < 70 ? 'Ulangi Kuis Modul Ini' : 'Pertahankan Mastery'}
                   </span>
                 </div>
               </div>
 
               {/* Action buttons */}
-              <div className="flex flex-col sm:flex-row items-center gap-2 pt-2">
+              <div className="flex flex-col sm:flex-row items-center gap-2 pt-1">
                 <button
+                  type="button"
                   onClick={() => {
                     if (!canAccessModule(selectedHeatmapNode.id)) {
                       onOpenUpgradeModal?.(selectedHeatmapNode.id);
@@ -383,21 +386,21 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                     onSelectModule(selectedHeatmapNode.id);
                     setSelectedHeatmapNode(null);
                   }}
-                  className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold py-3 px-4 rounded-2xl shadow-xl flex items-center justify-center gap-2 text-xs transition-transform hover:scale-[1.02]"
+                  className="w-full min-h-[42px] bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-xs transition-colors cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-300" />
-                  <span>{canAccessModule(selectedHeatmapNode.id) ? 'Mulai Latihan Ulang Modul Ini' : 'Upgrade untuk membuka modul'}</span>
+                  <span>{canAccessModule(selectedHeatmapNode.id) ? 'Mulai Latihan Ulang' : 'Upgrade untuk membuka modul'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
                 {onIncrementRevisit && canAccessModule(selectedHeatmapNode.id) && (
                   <button
+                    type="button"
                     onClick={() => {
                       onIncrementRevisit(selectedHeatmapNode.id);
                     }}
-                    className="w-full sm:w-auto bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 px-4 rounded-2xl text-xs flex items-center justify-center gap-1.5 shrink-0"
+                    className="w-full sm:w-auto min-h-[42px] bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
                   >
-                    <RefreshCw className="w-3.5 h-3.5 text-amber-400" />
+                    <RefreshCw className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" />
                     <span>Catat Revisit (+1)</span>
                   </button>
                 )}

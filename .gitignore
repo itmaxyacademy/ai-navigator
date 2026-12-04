@@ -84,3 +84,9 @@ public/logos/
 
 # Root scratch SVG (master is in public/logo-ai-navigator.svg)
 maxy-navigator.svg
+
+# Local reference materials, verification scripts & backups
+materi/
+scratch/
+screenshots_verifikasi/
+backup-*.zip

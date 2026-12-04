@@ -42,7 +42,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
       {isVisible && (
         <div
           role="tooltip"
-          className={`absolute z-50 ${positionClasses} w-64 p-3 bg-white dark:bg-slate-900/95 backdrop-blur-md border border-slate-300 dark:border-slate-700/80 rounded-2xl shadow-2xl text-slate-700 dark:text-slate-200 text-xs leading-relaxed pointer-events-none animate-fadeIn`}
+          className={`absolute z-50 ${positionClasses} w-64 p-3 bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl shadow-lg text-[#17212F] dark:text-[#F1F5F9] text-xs leading-relaxed pointer-events-none`}
         >
           {/* Arrow */}
           <div className={`absolute w-0 h-0 border-4 ${arrowClasses}`} />

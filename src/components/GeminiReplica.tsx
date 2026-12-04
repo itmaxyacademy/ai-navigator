@@ -93,6 +93,16 @@ export const GeminiReplica: React.FC = () => {
   const [messages, setMessages] = useState<Array<{ id: string; sender: 'user' | 'gemini'; text: string; modelUsed?: string }>>([]);
   const [isGenerating, setIsGenerating] = useState(false);
 
+  // Interactive Official Feature Modes (Canvas, Gems, Workspace Apps, Deep Research)
+  const [isCanvasOpen, setIsCanvasOpen] = useState(false);
+  const [canvasContent, setCanvasContent] = useState(
+    '# Draf SOP Serah Terima Shift UMKM\n\n1. Cek saldo kas laci kasir (awal & akhir shift).\n2. Catat sisa stok bahan baku utama di Google Sheets.\n3. Laporkan kendala alat ke koordinator operasional.'
+  );
+  const [activeGem, setActiveGem] = useState<'Default Gemini' | 'Gem: Editor SOP' | 'Gem: Partner Koding'>('Default Gemini');
+  const [isDeepResearch, setIsDeepResearch] = useState(false);
+  const [connectedWorkspaceApps, setConnectedWorkspaceApps] = useState<string[]>(['Google Drive', 'Google Docs']);
+  const [activeToolDrawer, setActiveToolDrawer] = useState<'none' | 'gems' | 'apps'>('none');
+
   // Modal State for Feature Explanations
   const [activeModal, setActiveModal] = useState<GeminiFeatureModalInfo | null>(null);
 
@@ -325,12 +335,20 @@ export const GeminiReplica: React.FC = () => {
 
     setTimeout(() => {
       let replyText = '';
-      if (userText.toLowerCase().includes('drive') || userText.includes('@Drive')) {
-        replyText = ' Saya telah mengakses Google Drive Maxy Academy. Berkas **"Draf Kurikulum Bahasa Inggris Pemula"** telah dianalisis dan siap diproses lebih lanjut!';
+      if (userText.toLowerCase().includes('drive') || userText.includes('@Drive') || userText.includes('@Google')) {
+        replyText = `**[Connected Apps: ${connectedWorkspaceApps.join(', ') || 'Workspace'}]**\nSaya telah menelusuri berkas terkait di Google Drive Maxy Academy (**"SOP_Operasional_Q4.gdoc"** & **"Kurikulum_AI.pdf"**).\n\n• **Poin Utama**: Ditemukan 3 prosedur wajib serah terima dan panduan anonimisasi data pelanggan.\n• **Tindak Lanjut**: Buka panel **Canvas** di sebelah kanan jika Anda ingin menyunting langsung drafnya.`;
+      } else if (isDeepResearch || userText.toLowerCase().includes('deep research')) {
+        replyText = `**[Gemini Deep Research · 3 Langkah Selesai]**\n1. Merancang kueri riset terstruktur across 14 sumber web terpercaya.\n2. Membandingkan temuan adopsi AI di Asia Tenggara & regulasi lokal.\n3. **Kesimpulan Bersitasi**: Fokus utama organisasi pada 2026 adalah keamanan data (UU PDP), *Grounded AI*, dan otomatisasi *workflow* dengan pengawasan manusia. [Sumber 1, 4, 9]`;
       } else if (userText.toLowerCase().includes('gambar') || userText.toLowerCase().includes('image')) {
-        replyText = ' Menggunakan **Imagen 3**, saya telah menghasilkan konsep ilustrasi visual berkualitas tinggi sesuai permintaan Anda!';
+        replyText = 'Menggunakan **Imagen 3**, konsep ilustrasi visual telah disiapkan sesuai deskripsi Anda dengan rasio 16:9 dan tata cahaya bersih.';
       } else {
-        replyText = `Halo Maxy Academy! Sebagai Google Gemini dengan model **${selectedModel}**, saya siap membantu Anda menyelesaikan tugas, koding, riset, maupun penulisan ide kreatif secara instan.`;
+        replyText = `Halo Maxy Academy! Sebagai **Gemini ${selectedModel}** (Persona aktif: **${activeGem}**), saya telah memproses instruksi: "${userText}".\n\n• **Apps Terhubung**: ${connectedWorkspaceApps.join(', ') || 'Belum ada'}\n• Anda bisa mengaktifkan **Canvas** di menu (+) untuk mengedit dokumen ini secara berdampingan.`;
+      }
+
+      if (isCanvasOpen) {
+        setCanvasContent(
+          `# Hasil Iterasi Canvas (${activeGem})\n\nTopik: ${userText}\n\n- Ringkasan terstruktur siap disunting.\n- Gunakan tombol transformasi di atas panel Canvas untuk memoles panjang atau format tabel.`
+        );
       }
 
       setMessages((prev) => [
@@ -343,7 +361,7 @@ export const GeminiReplica: React.FC = () => {
         },
       ]);
       setIsGenerating(false);
-    }, 1000);
+    }, 600);
   };
 
   return (
@@ -530,13 +548,27 @@ export const GeminiReplica: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleOpenModal('gems')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-left group"
+                onClick={() => setActiveToolDrawer(d => d === 'gems' ? 'none' : 'gems')}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-colors text-left group cursor-pointer ${
+                  activeGem !== 'Default Gemini' ? 'bg-amber-500/10 text-amber-300' : 'text-neutral-300 hover:bg-neutral-800/80'
+                }`}
               >
                 <div className="flex items-center gap-2.5 flex-wrap max-w-full">
-                  <Gem className="w-4 h-4 text-neutral-400 group-hover:text-amber-400" />
+                  <Gem className="w-4 h-4 text-amber-400" />
                   <span>Gems</span>
                 </div>
+                <span className="text-[10px] text-amber-300 font-semibold">Pilih</span>
+              </button>
+
+              <button
+                onClick={() => setActiveToolDrawer(d => d === 'apps' ? 'none' : 'apps')}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-left group cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 flex-wrap max-w-full">
+                  <HardDrive className="w-4 h-4 text-emerald-400" />
+                  <span>Connected Apps (@)</span>
+                </div>
+                <span className="text-[10px] font-bold text-emerald-400">{connectedWorkspaceApps.length}</span>
               </button>
 
               <button
@@ -648,7 +680,92 @@ export const GeminiReplica: React.FC = () => {
             </div>
           )}
 
-          {/* Central Workspace / Chat Area */}
+          {/* Interactive Top Mode Strip (Gems / Workspace Apps / Canvas / Deep Research) */}
+          {viewMode === 'desktop' && (
+            <div className="px-4 py-2 border-b border-neutral-800/80 bg-[#18191b] flex flex-wrap items-center gap-2 text-[11px] z-10 pr-28">
+              <button
+                type="button"
+                onClick={() => setActiveToolDrawer(d => d === 'gems' ? 'none' : 'gems')}
+                className="px-2.5 py-1 rounded-lg bg-[#282a2c] hover:bg-neutral-700 text-amber-300 font-semibold cursor-pointer"
+              >
+                {activeGem}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveToolDrawer(d => d === 'apps' ? 'none' : 'apps')}
+                className="px-2.5 py-1 rounded-lg bg-[#282a2c] hover:bg-neutral-700 text-emerald-300 font-semibold cursor-pointer"
+              >
+                @Apps ({connectedWorkspaceApps.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsCanvasOpen(v => !v)}
+                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+                  isCanvasOpen ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-[#282a2c] text-cyan-300 hover:bg-neutral-700'
+                }`}
+              >
+                {isCanvasOpen ? 'Canvas: Terbuka' : 'Buka Canvas'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsDeepResearch(v => !v)}
+                className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+                  isDeepResearch ? 'bg-violet-500 text-white font-bold' : 'bg-[#282a2c] text-violet-300 hover:bg-neutral-700'
+                }`}
+              >
+                Deep Research: {isDeepResearch ? 'On' : 'Off'}
+              </button>
+            </div>
+          )}
+
+          {activeToolDrawer === 'gems' && (
+            <div className="px-4 py-2.5 bg-[#1e1f20] border-b border-neutral-800 flex flex-wrap items-center gap-2 text-xs z-10">
+              <span className="font-bold text-amber-300 mr-1">Pilih Persona Gem:</span>
+              {(['Default Gemini', 'Gem: Editor SOP', 'Gem: Partner Koding'] as const).map(gem => (
+                <button
+                  key={gem}
+                  type="button"
+                  onClick={() => { setActiveGem(gem); setActiveToolDrawer('none'); }}
+                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                    activeGem === gem ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-[#282a2c] text-neutral-300 border-neutral-700'
+                  }`}
+                >
+                  {gem}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {activeToolDrawer === 'apps' && (
+            <div className="px-4 py-2.5 bg-[#1e1f20] border-b border-neutral-800 flex flex-wrap items-center gap-2 text-xs z-10">
+              <span className="font-bold text-emerald-300 mr-1">Sambungkan Workspace Apps:</span>
+              {['Google Drive', 'Gmail', 'Google Docs', 'Google Sheets'].map(app => {
+                const on = connectedWorkspaceApps.includes(app);
+                return (
+                  <button
+                    key={app}
+                    type="button"
+                    onClick={() => setConnectedWorkspaceApps(prev => on ? prev.filter(a => a !== app) : [...prev, app])}
+                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                      on ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-[#282a2c] border-neutral-700 text-neutral-400'
+                    }`}
+                  >
+                    {on ? `✓ @${app}` : `+ @${app}`}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => { setInputValue('@Google Drive rangkum file SOP_Operasional_Q4'); setActiveToolDrawer('none'); }}
+                className="ml-auto px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer"
+              >
+                Sisipkan @Google Drive ke Prompt
+              </button>
+            </div>
+          )}
+
+          {/* Central Workspace / Chat Area + Split Canvas */}
+          <div className="flex-1 flex min-h-0 overflow-hidden">
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col items-center justify-center relative">
             {/* Background Gradient Glow */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-indigo-900/20 via-neutral-900/10 to-transparent pointer-events-none" />
@@ -738,6 +855,44 @@ export const GeminiReplica: React.FC = () => {
             )}
           </div>
 
+          {/* Interactive Split-Screen Gemini Canvas Editor */}
+          {isCanvasOpen && viewMode === 'desktop' && (
+            <aside className="w-72 xl:w-80 bg-[#18191b] border-l border-neutral-800 p-3.5 flex flex-col gap-3 shrink-0">
+              <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
+                <span className="text-xs font-bold text-cyan-400">Gemini Canvas Editor</span>
+                <button
+                  type="button"
+                  onClick={() => setIsCanvasOpen(false)}
+                  className="text-[11px] text-neutral-400 hover:text-white cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setCanvasContent('## Ringkasan SOP Shift (Singkat)\n- Cek kas awal/akhir\n- Catat stok utama di Sheets\n- Eskalasi kendala ke Koordinator')}
+                  className="px-2 py-1 rounded bg-[#282a2c] hover:bg-neutral-700 text-[10px] font-bold text-neutral-200 cursor-pointer"
+                >
+                  Singkatkan
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCanvasContent('| Tahap | Tugas Utama | PJ |\n|---|---|---|\n| 1 | Cek kas awal | Kasir Pagi |\n| 2 | Rekap stok | Staf Gudang |\n| 3 | Serah terima | Kepala Shift |')}
+                  className="px-2 py-1 rounded bg-[#282a2c] hover:bg-neutral-700 text-[10px] font-bold text-neutral-200 cursor-pointer"
+                >
+                  Ubah Jadi Tabel
+                </button>
+              </div>
+              <textarea
+                value={canvasContent}
+                onChange={(e) => setCanvasContent(e.target.value)}
+                className="flex-1 min-h-[220px] w-full p-3 rounded-xl bg-[#131314] border border-neutral-800 text-[11px] font-mono text-neutral-200 focus:outline-none focus:border-cyan-500 resize-none"
+              />
+            </aside>
+          )}
+          </div>
+
           {/* ========================================================= */}
           {/* INPUT PROMPT BAR & TOOLS ("Ask Gemini") */}
           {/* ========================================================= */}
@@ -774,13 +929,14 @@ export const GeminiReplica: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        handleOpenModal('drive');
+                        setActiveToolDrawer('apps');
+                        setInputValue((v) => v ? v : '@Google Drive ');
                         setIsToolsMenuOpen(false);
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800 text-left flex-wrap max-w-full"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800 text-left flex-wrap max-w-full cursor-pointer"
                     >
                       <HardDrive className="w-4 h-4 text-emerald-400" />
-                      <span>Add from Drive</span>
+                      <span>Add from Drive (@)</span>
                     </button>
                     <div className="h-px bg-neutral-800 my-1" />
                     <button
@@ -808,24 +964,24 @@ export const GeminiReplica: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        handleOpenModal('canvas');
+                        setIsCanvasOpen(v => !v);
                         setIsToolsMenuOpen(false);
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800 text-left flex-wrap max-w-full"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800 text-left flex-wrap max-w-full cursor-pointer"
                     >
                       <Layout className="w-4 h-4 text-cyan-400" />
-                      <span>Canvas</span>
+                      <span>{isCanvasOpen ? 'Tutup Canvas' : 'Buka Canvas Split View'}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => {
-                        handleOpenModal('deep-research');
+                        setIsDeepResearch(v => !v);
                         setIsToolsMenuOpen(false);
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800 text-left flex-wrap max-w-full"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800 text-left flex-wrap max-w-full cursor-pointer"
                     >
                       <Brain className="w-4 h-4 text-violet-400" />
-                      <span>Deep research</span>
+                      <span>Deep research ({isDeepResearch ? 'On' : 'Off'})</span>
                     </button>
                   </div>
                 )}

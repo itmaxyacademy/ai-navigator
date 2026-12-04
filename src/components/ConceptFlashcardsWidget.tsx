@@ -148,21 +148,18 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
   };
 
   return (
-    <div className={`bg-white border-slate-200 text-slate-900 dark:bg-[#0d1322] dark:border-slate-800 dark:text-white border rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden space-y-4 ${className}`}>
+    <div className={`bg-white border-[#D7DEE7] text-[#17212F] dark:bg-[#1A2230] dark:border-[#344154] dark:text-[#F1F5F9] border rounded-[18px] p-4 sm:p-5 relative overflow-hidden space-y-4 ${className}`}>
       {/* Widget Header */}
-      <div className="relative z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
+      <div className="flex items-center justify-between border-b border-[#D7DEE7] dark:border-[#344154] pb-3 gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="p-2.5 rounded-xl bg-amber-500/10 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 shrink-0">
-            <Layers className="w-5 h-5 text-amber-500" />
+          <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] shrink-0">
+            <Layers className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight break-words">Flashcard Konsep AI</h3>
-              <span className="text-[10px] font-extrabold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0">
-                Kartu Istilah
-              </span>
+              <h3 className="text-sm font-bold text-[#17212F] dark:text-white tracking-tight break-words">Flashcard Konsep AI</h3>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+            <p className="text-xs text-[#475569] dark:text-[#C0CAD8] truncate">
               Uji pemahaman istilah penting &amp; parameter LLM
             </p>
           </div>

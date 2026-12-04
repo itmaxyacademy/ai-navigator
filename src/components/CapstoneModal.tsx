@@ -37,7 +37,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const completedModulesCount = (progress?.completedModules || []).length;
-  const isProgress100 = completedModulesCount >= 29;
+  const isProgress100 = completedModulesCount >= 18;
 
   // Sync state whenever modal opens or progress changes
   useEffect(() => {
@@ -102,7 +102,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
     }
 
     if (!isProgress100) {
-      alert(`Pengumpulan Capstone Project Terkunci.\n\nAnda harus menyelesaikan seluruh 29 Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedModulesCount}/29 modul.`);
+      alert(`Pengumpulan Capstone Project Terkunci.\n\nAnda harus menyelesaikan seluruh 18 Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedModulesCount}/18 modul.`);
       return;
     }
 
@@ -147,8 +147,8 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div className="relative bg-white dark:bg-slate-900 border border-amber-500/40 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl my-8 text-slate-900 dark:text-white animate-fadeIn">
+    <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="relative bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-lg my-8 text-[#17212F] dark:text-[#F1F5F9]">
         {/* Close Button (Min 44x44px touch target) */}
         <button
           onClick={onClose}
@@ -321,7 +321,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                     Pengumpulan Capstone Project Masih Terkunci
                   </span>
                   <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Anda saat ini baru menyelesaikan <strong>{completedModulesCount}/29 modul</strong>. Selesaikan seluruh 29 modul pembelajaran kurikulum AI Navigator (100%) terlebih dahulu untuk membuka akses pengiriman tugas Capstone.
+                    Anda saat ini baru menyelesaikan <strong>{completedModulesCount}/18 modul</strong>. Selesaikan seluruh 18 modul pembelajaran kurikulum AI Navigator (100%) terlebih dahulu untuk membuka akses pengiriman tugas Capstone.
                   </p>
                 </div>
               </div>
@@ -448,7 +448,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                   className="w-full py-3.5 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Lock className="w-4 h-4 text-amber-500" />
-                  <span>Tuntaskan 29 Modul (100%) untuk Membuka Pengumpulan Capstone</span>
+                  <span>Tuntaskan 18 Modul (100%) untuk Membuka Pengumpulan Capstone</span>
                 </button>
               ) : (
                 <button

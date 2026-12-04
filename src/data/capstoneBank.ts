@@ -19,7 +19,7 @@ export const CAPSTONE_BANK: CapstoneTopic[] = [
     objectives: [
       'Membuat pipeline pemrosesan dokumen knowledge base (PDF/Markdown)',
       'Mengonfigurasi vector embeddings dan retrieval database',
-      'Mengintegrasikan prompt grounding RCTF untuk memastikan respons faktual',
+      'Mengintegrasikan prompt grounding RCTF-A untuk memastikan respons faktual',
     ],
     recommendedTools: ['Gemini 1.5 Pro / GPT-4o', 'LangChain / LlamaIndex', 'ChromaDB / Pinecone', 'Streamlit / Next.js'],
     deliverables: ['Repositori GitHub / Demo App', 'Dokumen Knowledge Base & Prompt SOP', 'Laporan Evaluasi Akurasi Respon (PDF)'],
@@ -29,14 +29,14 @@ export const CAPSTONE_BANK: CapstoneTopic[] = [
     title: 'AI Marketing & Content Personalization Engine',
     category: 'Digital Marketing & Growth',
     difficulty: 'Beginner',
-    description: 'Sistem pembuatan materi promosi omnichannel otomatis (copywriting Instagram, script video TikTok/Reels, subject & body email blast) dengan framework prompt RCTF dan gaya bahasa brand yang konsisten.',
+    description: 'Sistem pembuatan materi promosi omnichannel otomatis (copywriting Instagram, script video TikTok/Reels, subject & body email blast) dengan framework prompt RCTF-A dan gaya bahasa brand yang konsisten.',
     objectives: [
       'Merancang sistem prompt modular untuk multi-channel copy generation',
       'Mengotomasi pembuatan variasi A/B testing konten iklan',
       'Mengintegrasikan workflow otomatisasi n8n atau Make.com',
     ],
-    recommendedTools: ['Claude 3.5 Sonnet', 'ChatGPT 4o', 'Canva AI / Midjourney', 'Make.com / Google Sheets'],
-    deliverables: ['Template Prompt Framework RCTF', 'Contoh 10 Hasil Variasi Konten Kampanye', 'Dokumen Strategi Workflow Marketing'],
+    recommendedTools: ['Claude Projects & Artifacts', 'ChatGPT Canvas', 'Google Flow', 'Gemini Workspace'],
+    deliverables: ['Template Prompt Framework RCTF-A', 'Contoh 10 Hasil Variasi Konten Kampanye', 'Dokumen Strategi Workflow Marketing'],
   },
   {
     id: 'financial-report-analyzer',
@@ -91,7 +91,7 @@ export const CAPSTONE_BANK: CapstoneTopic[] = [
       'Pemeriksaan keamanan kode terhadap SQL Injection, XSS, dan Secret Leaks',
       'Memberikan saran refactoring kode yang efisien beserta unit test',
     ],
-    recommendedTools: ['GitHub Actions API', 'DeepSeek Coder / Claude 3.5 Sonnet', 'Node.js / Python', 'SonarQube / ESLint'],
+    recommendedTools: ['GitHub Actions API', 'Claude Code / Qwen-Coder', 'Node.js / Python', 'ESLint'],
     deliverables: ['GitHub Action Workflow Script', 'Contoh PR Review & Vulnerability Report', 'Panduan Setup & Dokumentasi'],
   },
   {

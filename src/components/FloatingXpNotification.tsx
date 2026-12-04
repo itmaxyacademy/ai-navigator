@@ -59,21 +59,21 @@ export const FloatingXpNotification: React.FC<FloatingXpNotificationProps> = ({
               onAnimationComplete={() => {
                 setTimeout(() => onDismiss(item.id), 2500);
               }}
-              className={`pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl ${bgColor} border-2 ${borderColor} shadow-2xl text-white cursor-pointer hover:scale-105 transition-transform`}
+              className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl ${bgColor} border ${borderColor} shadow-lg text-white cursor-pointer transition-opacity`}
               onClick={() => onDismiss(item.id)}
             >
-              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-950/40 border border-white/20 shrink-0">
-                <Icon className={`w-6 h-6 ${textColor} animate-bounce`} />
+              <div className="p-2 rounded-lg bg-white/10 border border-white/15 shrink-0">
+                <Icon className={`w-5 h-5 ${textColor}`} />
               </div>
 
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
-                  <span className={`text-xl sm:text-2xl font-black ${textColor} tracking-tight font-mono drop-shadow-md`}>
+                  <span className={`text-lg font-bold ${textColor} tracking-tight font-mono`}>
                     +{item.amount} XP
                   </span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
                 </div>
-                <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100 opacity-90 drop-shadow">
+                <span className="text-xs font-medium text-slate-100">
                   {item.label}
                 </span>
               </div>

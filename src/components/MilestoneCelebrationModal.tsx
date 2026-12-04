@@ -38,39 +38,40 @@ const MilestoneCelebrationModalComponent: React.FC<MilestoneCelebrationModalProp
   const isTier2 = tierCompleted === 'tier2';
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn">
-      <div className="bg-[#0f111a] border border-purple-500/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative text-center overflow-hidden">
+    <div className="fixed inset-0 bg-[#17212F]/75 z-50 flex items-center justify-center p-4">
+      <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-lg relative text-center text-[#17212F] dark:text-[#F1F5F9]">
         {/* Close Button */}
         <button
+          type="button"
+          aria-label="Tutup modal pencapaian"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-all cursor-pointer z-10"
+          className="absolute top-4 right-4 p-2 rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Trophy Icon Badge */}
-        <div className="relative z-10 space-y-3">
-          <div className={`w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-3xl shadow-lg border ${
+        <div className="space-y-3">
+          <div className={`w-16 h-16 mx-auto rounded-2xl flex items-center justify-center border ${
             isTier2
-              ? 'bg-purple-700 border-purple-500'
-              : 'bg-emerald-600 border-emerald-400'
+              ? 'bg-[#FFB034] border-amber-400 text-[#17212F]'
+              : 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-[#13734D] dark:text-[#64D6A1]'
           }`}>
-            {isTier2 ? <Trophy className="w-10 h-10 text-amber-300" /> : <Award className="w-10 h-10 text-white" />}
+            {isTier2 ? <Trophy className="w-8 h-8" /> : <Award className="w-8 h-8" />}
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-amber-400 text-xs font-bold shadow-xs">
-            <Award className="w-3.5 h-3.5" />
-            <span>Pencapaian Kurikulum Terbuka</span>
-          </div>
+          <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C] block">
+            Pencapaian Kurikulum Terbuka
+          </span>
 
-          <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">
+          <h2 className="text-2xl font-bold text-[#17212F] dark:text-white leading-tight">
             {isTier2 ? 'Master AI Navigator Qualified' : 'Tier 1 Fundamental Selesai'}
           </h2>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8] leading-relaxed max-w-md mx-auto">
             {isTier2
-              ? 'Selamat! Anda telah menyelesaikan seluruh 29 Modul Kurikulum Master AI Navigator dengan sempurna. Dokumen sertifikat digital dan transkrip akademik Anda siap diterbitkan.'
-              : 'Selamat! Anda berhasil menyelesaikan 22 Modul Tingkat Fundamental. Anda telah resmi memenuhi syarat penerbitan Sertifikat Tier 1 AI Navigator.'}
+              ? 'Selamat! Anda telah menyelesaikan seluruh 18 Modul Kurikulum Master AI Navigator dengan sempurna. Dokumen sertifikat digital dan transkrip akademik Anda siap diterbitkan.'
+              : 'Selamat! Anda berhasil menyelesaikan 10 Modul Tingkat Fundamental. Anda telah resmi memenuhi syarat penerbitan Sertifikat Tier 1 AI Navigator.'}
           </p>
         </div>
 
@@ -83,7 +84,7 @@ const MilestoneCelebrationModalComponent: React.FC<MilestoneCelebrationModalProp
           <div className="space-y-1.5 text-[11px]">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>{isTier2 ? '29 Modul Lengkap (Tier 1 + Tier 2 Master)' : '22 Modul Lengkap (Tier 1 Fundamental)'}</span>
+              <span>{isTier2 ? '18 Modul Lengkap (Tier 1 + Tier 2 Master)' : '10 Modul Lengkap (Tier 1 Fundamental)'}</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />

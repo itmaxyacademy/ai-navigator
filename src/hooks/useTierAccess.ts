@@ -5,16 +5,15 @@ export function useTierAccess(
   maxAllowedModuleId?: number,
   isExpired: boolean = false
 ) {
-  const effectiveMaxModule = maxAllowedModuleId || (
-    userTier === 'tier2' ? 29 : userTier === 'tier1' ? 22 : 3
-  );
+  const effectiveMaxModule =
+    maxAllowedModuleId || (userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3);
 
   /**
    * Checks if a given module is accessible based on the user's tier & expiration.
    * - If expired (for paid tiers): modules cannot be rewatched/accessed.
    * - Free Trial: Modules 1 to 3
-   * - Tier 1: Modules 1 to 22
-   * - Tier 2 VIP: Modules 1 to 29 (All Modules)
+   * - Tier 1: Modules 1 to 10
+   * - Tier 2 VIP: Modules 1 to 18 (All Modules)
    */
   const canAccessModule = (moduleId: number): boolean => {
     if (isExpired && userTier !== 'free') {

@@ -69,24 +69,24 @@ export const DailyXpTrendChart: React.FC<DailyXpTrendChartProps> = React.memo(({
   }, [dailyXpHistory, totalXp]);
 
   return (
-    <div className="bg-white border-slate-200 text-slate-900 dark:bg-[#0d1322] dark:border-slate-800 dark:text-white border rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80 pb-4">
+    <div className="bg-white border-[#D7DEE7] text-[#17212F] dark:bg-[#1A2230] dark:border-[#344154] dark:text-[#F1F5F9] border rounded-[18px] p-5 sm:p-6 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D7DEE7] dark:border-[#344154] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="p-2.5 rounded-2xl bg-indigo-500/10 dark:bg-indigo-500/20 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400">
+          <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C]">
             <Activity className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+            <h3 className="text-base font-bold text-[#17212F] dark:text-white">
               Tren Perolehan XP (7 Hari Terakhir)
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Pantau konsistensi aktivitas dan lonjakan pengalaman belajar harian Anda.
+            <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
+              Pantau konsistensi aktivitas dan perolehan XP harian Anda.
             </p>
           </div>
         </div>
 
         {/* Toggle Area vs Bar Chart */}
-        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start sm:self-auto">
+        <div className="flex items-center gap-1 bg-[#F8FAFC] dark:bg-[#222D3D] p-1 rounded-xl border border-[#D7DEE7] dark:border-[#344154] self-start sm:self-auto">
           <button
             onClick={() => setChartType('area')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${

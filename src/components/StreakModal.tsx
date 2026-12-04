@@ -34,31 +34,31 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70">
       <div
-        className="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-slate-800 dark:text-slate-100"
+        className="relative w-full max-w-xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] shadow-lg overflow-hidden flex flex-col max-h-[90vh] text-[#17212F] dark:text-[#F1F5F9]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Banner */}
-        <div className="relative bg-white dark:bg-slate-900 p-6 border-b border-slate-200 dark:border-slate-800">
+        <div className="relative bg-white dark:bg-[#1A2230] p-6 border-b border-[#D7DEE7] dark:border-[#344154]">
           <button
+            type="button"
+            aria-label="Tutup modal aktivitas"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-full bg-slate-100 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
-              <Flame className="w-7 h-7 text-amber-500 stroke-[1.75]" />
+            <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center shrink-0">
+              <Flame className="w-6 h-6 text-[#A94F00] dark:text-[#FFC15C]" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 uppercase tracking-wider">
-                  Aktivitas Belajar &amp; Level
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">
+              <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                Aktivitas Belajar &amp; Level
+              </span>
+              <h2 className="text-xl font-bold text-[#17212F] dark:text-white mt-0.5">
                 Streak {progress.streakDays} Hari Berturut-turut
               </h2>
             </div>

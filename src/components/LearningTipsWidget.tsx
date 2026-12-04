@@ -104,19 +104,18 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
   };
 
   return (
-    <div className={`bg-white border-slate-200 text-slate-900 dark:bg-[#0d1322] dark:border-slate-800 dark:text-white border rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden space-y-4 ${className}`}>
+    <div className={`bg-white border-[#D7DEE7] text-[#17212F] dark:bg-[#1A2230] dark:border-[#344154] dark:text-[#F1F5F9] border rounded-[18px] p-4 sm:p-5 relative overflow-hidden space-y-4 ${className}`}>
       {/* Widget Header */}
-      <div className="relative z-10 flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div className="flex items-center justify-between gap-3 border-b border-[#D7DEE7] dark:border-[#344154] pb-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="p-2 rounded-xl bg-amber-500/10 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 shrink-0">
-            <Lightbulb className="w-4 h-4 text-amber-500" />
+          <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] shrink-0">
+            <Lightbulb className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight break-words">Tips Belajar AI</h3>
+              <h3 className="text-sm font-bold text-[#17212F] dark:text-white tracking-tight break-words">Tips Belajar AI</h3>
               {isDailyTip && (
-                <span className="text-[10px] font-extrabold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded-md uppercase tracking-wider flex items-center gap-1 shrink-0">
-                  <Sparkles className="w-3 h-3 text-amber-500" />
+                <span className="text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-[#A94F00] dark:text-[#FFC15C] px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0">
                   Tip Hari Ini
                 </span>
               )}

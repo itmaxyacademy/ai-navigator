@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useMemo, Suspense } from 'react';
 import { 
   Sparkles, MessageSquare, Feather, Sparkle, Search, Bot, Share2, BrainCircuit, BookOpen,
-  CheckCircle2, Lock, ArrowRight, Play, Trophy, Clock, Star, Award, Compass,
- Gift, Crown, Map as MapIcon, LayoutGrid, X, Zap, ChevronRight, Check, Video, Music, Terminal, Gem,
-  Download, ShieldCheck, ExternalLink, HelpCircle, RefreshCw, CheckCircle, UserCheck, FileText, Info, AlertCircle
+  CheckCircle2, Lock, ArrowRight, Trophy, Clock, Star, Award, Compass,
+  Gift, Map as MapIcon, LayoutGrid, X, ChevronRight, Check, Video, Music, Terminal, Gem,
+  Download, ShieldCheck, Cpu, AlertTriangle, Layers, PenTool, Workflow, Code, Link, Wand2, Store, Globe
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -17,7 +17,7 @@ const KnowledgeHeatmap = React.lazy(() => import('./KnowledgeHeatmap').then(m =>
 
 // Lightweight skeleton for Suspense fallback
 const WidgetSkeleton = () => (
-  <div className="w-full h-40 rounded-xl bg-slate-800/40 animate-pulse border border-slate-700/30" />
+  <div className="w-full h-40 rounded-[18px] bg-[#F8FAFC] dark:bg-[#222D3D] animate-pulse border border-[#D7DEE7] dark:border-[#344154]" />
 );
 
 interface LearningPathRoadmapProps {
@@ -55,58 +55,58 @@ export interface GroupData {
 export const PATH_GROUPS: GroupData[] = [
   {
     id: 1,
-    title: "KELOMPOK 1: Pengenalan & Prompting Dasar",
-    subtitle: "RCTF, ChatGPT, Claude, Gemini, Perplexity, Copilot, Meta AI, & DeepSeek",
-    badge: "Fondasi Utama (Modul 1-8)",
-    moduleRange: [1, 8],
+    title: "KELOMPOK 1: Fondasi & Batasan AI",
+    subtitle: "Sejarah AI, How AI Works (Token & Temperature), dan Limitasi AI",
+    badge: "Free Trial (Modul 1-3)",
+    moduleRange: [1, 3],
     solidColor: "bg-blue-600",
     borderColor: "border-blue-500/40",
     badgeBg: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30",
-    iconName: "Sparkles",
+    iconName: "Compass",
   },
   {
     id: 2,
-    title: "KELOMPOK 2: AI Generatif Visual, Video & Riset Konten",
-    subtitle: "NotebookLM, Google Flow, Leonardo.Ai, Stitch, Stable Diffusion, OpenArt, & Craiyon",
-    badge: "Media & Riset (Modul 9-15)",
-    moduleRange: [9, 15],
-    solidColor: "bg-purple-600",
-    borderColor: "border-purple-500/40",
-    badgeBg: "bg-purple-50 text-purple-800 border-purple-200 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/30",
-    iconName: "Video",
-  },
-  {
-    id: 3,
-    title: "KELOMPOK 3: AI Generatif Audio, Musik & Dev Environment",
-    subtitle: "ElevenLabs, Suno AI, Google AI Studio, & Sonauto / Treblo",
-    badge: "Audio & Dev (Modul 16-19)",
-    moduleRange: [16, 19],
-    solidColor: "bg-amber-500",
-    borderColor: "border-amber-500/40",
-    badgeBg: "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30",
-    iconName: "Music",
-  },
-  {
-    id: 4,
-    title: "KELOMPOK 4: AI Agent & Produktivitas Kustom",
-    subtitle: "Fathom Meeting Notetaker, Gemini Custom Gems, & Mistral Vibe Agent",
-    badge: "Agent & Automation (Modul 20-22)",
-    moduleRange: [20, 22],
+    title: "KELOMPOK 2: Etika Indonesia, 4D & RCTF-A Prompting",
+    subtitle: "UU PDP, UU ITE, SE Menkominfo 9/2023, 4D Framework, Effective & RCTF-A Prompting",
+    badge: "Tier 1 Fondasi Kerja (Modul 4-8)",
+    moduleRange: [4, 8],
     solidColor: "bg-emerald-600",
     borderColor: "border-emerald-500/40",
     badgeBg: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30",
+    iconName: "ShieldCheck",
+  },
+  {
+    id: 3,
+    title: "KELOMPOK 3: Ekosistem Gemini, GPT & Claude",
+    subtitle: "Perbandingan Workspace, Canvas, Projects, Artifacts, Deep Research & Skills",
+    badge: "Lingkungan Utama (Modul 9-11)",
+    moduleRange: [9, 11],
+    solidColor: "bg-amber-500",
+    borderColor: "border-amber-500/40",
+    badgeBg: "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30",
+    iconName: "Sparkles",
+  },
+  {
+    id: 4,
+    title: "KELOMPOK 4: Grounded AI, PRD & Ekstensibilitas",
+    subtitle: "NotebookLM Studio, Google AI Studio & PRD, Connector (MCP), Skills & Plugin",
+    badge: "Tier 2 Spesialisasi (Modul 12-16)",
+    moduleRange: [12, 16],
+    solidColor: "bg-purple-600",
+    borderColor: "border-purple-500/40",
+    badgeBg: "bg-purple-50 text-purple-800 border-purple-200 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/30",
     iconName: "Bot",
   },
   {
     id: 5,
-    title: "KELOMPOK 5: Skill Automation & Fungsi Lanjutan Platform",
-    subtitle: "Claude Artifacts, Kimi AI, Lumo, Lovable, Gamma, Manus, & Notion AI",
-    badge: "Skill Lanjutan (Modul 23-29)",
-    moduleRange: [23, 29],
+    title: "KELOMPOK 5: Lanskap Terkini & Produktivitas",
+    subtitle: "Muse AI, Google Flow, Qwen, Antigravity, Duck.ai, Hugging Face, OpenRouter & AI for Productivity",
+    badge: "Strategi & Aksi (Modul 17-18)",
+    moduleRange: [17, 18],
     solidColor: "bg-slate-700",
     borderColor: "border-slate-500/40",
     badgeBg: "bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
-    iconName: "Terminal",
+    iconName: "Trophy",
   },
 ];
 
@@ -132,137 +132,118 @@ export interface TreasureChestData {
 export const TREASURE_CHESTS: TreasureChestData[] = [
   {
     id: 1,
-    afterModuleId: 4,
- title: "Bonus Toolkit 1: Midjourney Prompting",
- bonusToolName: "Midjourney Prompting",
+    afterModuleId: 3,
+    title: "Bonus Toolkit 1: Checklist Calibrated Trust",
+    bonusToolName: "Audit Cepat 4 Sifat LLM",
     xpReward: 100,
-    badgeReward: "Midjourney Explorer",
+    badgeReward: "Calibrated Explorer",
     icon: "Gift",
- description: "Bonus spesial! Atur komposisi dan kadar gaya artistik gambar Midjourney dengan parameter seperti `--ar` dan `--stylize`.",
+    description: "Bonus spesial setelah Free Trial! Gunakan checklist 4 pertanyaan ini sebelum memakai output AI di tugas nyata.",
     miniTutorial: {
- overview: "Midjourney membuat gambar dari prompt teks. Parameter membantu mengatur bentuk kanvas dan seberapa kuat gaya artistik diterapkan; hasil tetap perlu ditinjau dan disesuaikan.",
+      overview: "Memahami spektrum batasan AI membantu Anda tahu kapan cukup pakai draf langsung dan kapan wajib verifikasi dokumen sumber.",
       keyTips: [
- "Tambahkan `--ar 16:9` untuk komposisi lanskap; rasio aspek mengatur proporsi gambar, bukan menjamin hasil sinematik.",
- "Pilih versi model di pengaturan atau gunakan parameter versi yang tersedia. Versi baru dan lama dapat menafsirkan prompt secara berbeda.",
- "Coba nilai `--stylize` yang berbeda: nilai lebih tinggi memberi pengaruh gaya bawaan lebih kuat, tetapi belum tentu lebih sesuai dengan kebutuhan."
+        "Cek apakah pertanyaan membutuhkan fakta pasca-pelatihan; jika iya, lampirkan dokumen atau aktifkan pencarian web.",
+        "Untuk perhitungan uang atau pajak, minta model menulis rumus spreadsheet atau kode, bukan menebak angka akhir.",
+        "Jika chat sudah panjang dan aturan format terlewat, rangkum konteks lalu buka sesi bersih."
       ],
- samplePrompt: "Futuristic city at night, reflective streets after rain, teal and amber lights, wide establishing shot --ar 16:9 --stylize 100"
+      samplePrompt: "Jawab hanya dari teks terlampir di bawah. Jika angkanya tidak tercantum, tulis 'Data belum tersedia' tanpa menebak."
     }
   },
   {
     id: 2,
-    afterModuleId: 8,
- title: "Bonus Toolkit 2: Runway Gen-4.5",
- bonusToolName: "Runway Gen-4.5 Video",
+    afterModuleId: 6,
+    title: "Bonus Toolkit 2: Sanitasi Data UU PDP",
+    bonusToolName: "Template Placeholder Aman",
     xpReward: 150,
-    badgeReward: "Video Motion Master",
+    badgeReward: "Privacy Steward",
     icon: "Gift",
- description: "Bonus spesial! Buat klip video dari prompt teks atau animasikan gambar dengan prompt gerakan.",
+    description: "Bonus spesial! Amankan NIK, nama nasabah, dan angka rahasia dengan token samaran sebelum memproses data di AI publik.",
     miniTutorial: {
- overview: "Runway Gen-4.5 mendukung pembuatan video dari teks dan gambar. Prompt gambar-ke-video sebaiknya berfokus pada gerakan yang diinginkan.",
+      overview: "Anonimisasi menjaga struktur analisis tetap berjalan tanpa memindahkan data pribadi teridentifikasi ke layanan publik.",
       keyTips: [
- "Untuk teks-ke-video, jelaskan subjek, lingkungan, dan gerakan yang terjadi.",
- "Untuk gambar-ke-video, jelaskan perubahan atau gerakan; gambar yang diunggah sudah memberi konteks visual awal.",
- "Tentukan gerakan kamera secara sederhana dan spesifik, lalu buat beberapa iterasi untuk membandingkan hasil."
+        "Ganti nama lengkap, NIK, email, dan nomor telepon menjadi kode seperti [Pelanggan-01] atau [Staf-A].",
+        "Hapus kolom pengenal dari tabel spreadsheet sebelum mengunggah sampel data.",
+        "Gunakan akun Workspace/Enterprise berizin atau alat nol-retensi untuk dokumen internal."
       ],
- samplePrompt: "A small robot lifts a coffee cup and takes a sip. Rain slides down the cafe window; slow camera push-in, steady framing."
+      samplePrompt: "Analisis tren keluhan dari tabel teranonim ini (Kolom: ID_Tiket, Kategori, Hari_Selesai). Jangan menebak identitas pemilik data."
     }
   },
   {
     id: 3,
-    afterModuleId: 12,
-    title: "Bonus Toolkit 3: Canva Magic",
-    bonusToolName: "Canva Magic Studio",
+    afterModuleId: 8,
+    title: "Bonus Toolkit 3: Template Master RCTF-A + 4D",
+    bonusToolName: "RCTF-A Action Blueprint",
     xpReward: 200,
-    badgeReward: "Canva Magic Designer",
+    badgeReward: "Prompt Architect",
     icon: "Gift",
- description: "Bonus spesial! Gunakan Canva AI untuk membuat draf desain dan presentasi, lalu sesuaikan hasilnya di editor.",
+    description: "Bonus spesial! Template siap salin yang menyatukan Role, Context, Task, Format, dan Action/Aim dengan pagar 4D.",
     miniTutorial: {
- overview: "Canva AI dapat membuat draf presentasi dari deskripsi atau kerangka. Magic Design juga membantu menata konten menjadi desain yang bisa diedit.",
+      overview: "Menuliskan Action/Aim di akhir prompt mengarahkan model agar menyusun informasi yang langsung mendukung keputusan nyata Anda.",
       keyTips: [
- "Jelaskan topik, audiens, tujuan, dan poin utama. Tinjau kerangka yang dihasilkan sebelum membuat draf presentasi.",
- "Sesuaikan teks, gambar, dan tata letak di editor; hasil AI adalah draf yang perlu diperiksa, bukan materi final otomatis.",
- "Gunakan Magic Switch bila tersedia untuk mengubah desain ke format atau jenis konten lain, lalu cek ulang tata letak dan teksnya."
+        "Tulis Role dan batas Task agar wewenang keputusan tetap di tangan manusia (Delegation).",
+        "Isi Context dengan ukuran tim, anggaran, dan audiens nyata di Indonesia (Description & Diligence).",
+        "Selalu periksa fakta dan nada hasil sebelum mengeksekusi Action/Aim (Discernment)."
       ],
- samplePrompt: "Buat draf presentasi untuk pemilik UMKM tentang strategi pemasaran digital. Audiens pemula; susun alur dari tujuan, pemilihan kanal, kalender konten, metrik, hingga langkah berikutnya. Gunakan palet navy dan emas."
+      samplePrompt: "[ROLE]: Analis operasional ritel.\n[CONTEXT]: Toko cabang Bandung, 5 staf, stok akhir pekan sering telat kirim.\n[TASK]: Susun 5 indikator peringatan dini keterlambatan supplier.\n[FORMAT]: Tabel 4 kolom.\n[ACTION/AIM]: Dipakai kepala gudang setiap Kamis untuk menilai kontrak supplier."
     }
   },
   {
     id: 4,
-    afterModuleId: 15,
- title: "Bonus Toolkit 4: AI Video Storytelling",
- bonusToolName: "AI Video Prompting & Storyboarding",
-    xpReward: 200,
- badgeReward: "Video Storyteller",
+    afterModuleId: 10,
+    title: "Bonus Toolkit 4: Perbandingan Gemini vs ChatGPT",
+    bonusToolName: "Matriks Pilih Platform Tier 1",
+    xpReward: 250,
+    badgeReward: "Workspace Navigator",
     icon: "Gift",
- description: "Bonus spesial! Susun prompt dan storyboard untuk video AI tanpa bergantung pada satu layanan tertentu.",
+    description: "Bonus Tier 1! Panduan cepat menentukan kapan memilih ekosistem Google Gemini atau ChatGPT.",
     miniTutorial: {
- overview: "Model video AI dapat menghasilkan klip dari deskripsi, tetapi durasi, fitur, dan ketersediaannya berbeda antarproduk. Rencanakan adegan sebagai shot singkat yang mudah ditinjau.",
+      overview: "Keduanya memiliki Canvas dan Deep Research, tetapi kekuatan integrasinya berbeda tergantung alur kerja harian Anda.",
       keyTips: [
- "Tulis satu aksi utama yang jelas untuk setiap shot; terlalu banyak aksi sekaligus dapat membuat hasil sulit dikendalikan.",
- "Sebutkan subjek, latar, pencahayaan, dan gaya visual yang diinginkan.",
- "Tentukan framing atau gerakan kamera bila relevan, lalu sesuaikan prompt dengan batas durasi dan fitur layanan yang dipakai."
+        "Pilih Gemini bila pekerjaan harian Anda bertumpu pada Gmail, Docs, Drive, dan Sheets lewat sintaks @.",
+        "Pilih ChatGPT Projects bila Anda menangani banyak klien paralel yang butuh memori terisolasi per proyek.",
+        "Selalu pindahkan draf panjang ke Canvas agar mudah direvisi sebagian tanpa mengulang seluruh percakapan."
       ],
- samplePrompt: "Shot 1: Wide view of a rainy Tokyo side street at dusk, warm neon reflections on the pavement. A woman with a red umbrella walks from left to right. Slow tracking camera, restrained documentary style."
+      samplePrompt: "Bandingkan kebutuhan proyek kami: [tulis 3 aplikasi utama tim] -> rekomendasikan apakah lebih efisien di Gemini Workspace atau ChatGPT Projects."
     }
   },
   {
     id: 5,
-    afterModuleId: 19,
-    title: "Bonus Toolkit 5: ElevenLabs Voice",
-    bonusToolName: "ElevenLabs Voice Cloning & Dubbing",
-    xpReward: 250,
-    badgeReward: "Voice Maestro",
+    afterModuleId: 13,
+    title: "Bonus Toolkit 5: PRD ke JSON Schema Checklist",
+    bonusToolName: "AI Studio Product Pack",
+    xpReward: 300,
+    badgeReward: "AI Product Builder",
     icon: "Gift",
- description: "Bonus spesial! Buat narasi dengan text-to-speech, voice cloning, atau terjemahkan audio dengan fitur dubbing. Ikuti kebijakan izin dan verifikasi dari layanan yang digunakan.",
+    description: "Bonus spesial! Ubah dokumen PRD menjadi kontrak data JSON yang aman sebelum dijalankan di Build Mode.",
     miniTutorial: {
- overview: "ElevenLabs menyediakan text-to-speech, voice cloning, dan dubbing. Kualitas serta dukungan bahasa bergantung pada model, suara, paket, dan materi sumber yang dipakai.",
+      overview: "Prototipe yang rapi dimulai dari PRD yang jelas dan skema data yang pasti, bukan menebak-nebak langsung di antarmuka.",
       keyTips: [
- "Untuk voice cloning, gunakan rekaman bersih dari suara yang Anda miliki dan ikuti kebijakan layanan untuk izin serta jenis kloning. ElevenLabs mensyaratkan verifikasi suara sendiri untuk Professional Voice Clone.",
- "Pada model yang mendukung audio tags, coba arahan seperti [whispers] atau [excited]. Dengarkan hasilnya karena respons tiap suara dapat berbeda.",
- "Gunakan Dubbing untuk menerjemahkan audio atau video ke bahasa yang didukung. Periksa hasil terjemahan, pelafalan nama, dan sinkronisasi sebelum dipublikasikan."
+        "Tulis alur utama, status kosong/error, dan peran pengguna di PRD.",
+        "Gunakan Structured Outputs agar payload JSON tidak meleset dari tipe data.",
+        "Simpan API key selalu di backend atau server secrets, jangan pernah di kode browser."
       ],
-      samplePrompt: "Halo teman-teman! Selamat datang di modul pembelajaran AI Navigator. Hari ini kita akan membahas masa depan LLM."
+      samplePrompt: "Berdasarkan PRD terlampir, turunkan User Flow 5 langkah dan skema JSON tervalidasi beserta 3 skenario error yang wajib ditangani."
     }
   },
   {
     id: 6,
-    afterModuleId: 22,
-    title: "Bonus Toolkit 6: Web Agents",
-    bonusToolName: "Autonomous Web Agent Workflows",
-    xpReward: 300,
-    badgeReward: "Autonomous Agent Builder",
+    afterModuleId: 16,
+    title: "Bonus Toolkit 6: Audit Keamanan MCP & SKILL.md",
+    bonusToolName: "Connector & Skill Pack",
+    xpReward: 350,
+    badgeReward: "Extensibility Guardian",
     icon: "Gift",
- description: "Bonus spesial! Rancang alur agent yang menggunakan alat secara terbatas, mencatat sumber, dan meminta tinjauan manusia pada langkah penting.",
+    description: "Bonus spesial! Daftar periksa keamanan sebelum menghubungkan Connector, SKILL.md, atau Plugin ke akun kerja tim.",
     miniTutorial: {
- overview: "Agent dapat menjalankan beberapa langkah menggunakan model dan alat yang diberikan. Hasilnya perlu dibatasi, diverifikasi, dan diawasi; agent tidak selalu menyelesaikan tugas dengan benar.",
+      overview: "Ekstensibilitas mempercepat kerja hanya jika hak akses dibatasi seperlunya dan pemicu Skill tidak bertabrakan.",
       keyTips: [
- "Tetapkan tujuan, sumber yang boleh digunakan, batas waktu atau jumlah langkah, dan format hasil.",
- "Minta agent menyertakan tautan sumber dan tandai hal yang belum terverifikasi; periksa fakta sebelum digunakan.",
- "Jangan berikan akses rahasia atau izin eksekusi luas. Wajibkan persetujuan manusia sebelum mengirim pesan, mengubah data, atau menjalankan perintah berisiko."
+        "Terapkan prinsip least privilege: beri izin Read-Only bila tidak perlu menulis.",
+        "Wajibkan konfirmasi manusia (Elicitation) sebelum mengirim pesan atau mengubah data produksi.",
+        "Tulis syarat pengecualian di deskripsi SKILL.md agar tidak terjadi false trigger."
       ],
- samplePrompt: "Cari 5 produk LMS SaaS untuk UKM. Gunakan situs resmi produk sebagai sumber utama; catat nama produk, 3 fitur yang dinyatakan, URL sumber, dan tanggal akses. Sajikan sebagai tabel. Jangan menghubungi siapa pun atau membuat akun. Tandai data yang tidak dapat diverifikasi."
+      samplePrompt: "Audit daftar izin plugin berikut terhadap risiko indirect prompt injection dan tentukan izin mana yang harus diturunkan ke Read-Only."
     }
   },
-  {
-    id: 7,
-    afterModuleId: 26,
-    title: "Bonus Toolkit 7: Full-Stack AI",
- bonusToolName: "v0 & Bolt App Builders",
-    xpReward: 350,
-    badgeReward: "AI Fullstack Pioneer",
-    icon: "Gift",
- description: "Bonus spesial! Gunakan v0 dan Bolt untuk membuat draf antarmuka atau aplikasi web dari prompt, lalu tinjau dan iterasikan hasilnya.",
-    miniTutorial: {
- overview: "v0 dan Bolt dapat membantu menghasilkan UI atau aplikasi web dari instruksi. Fitur dan stack yang tersedia berbeda; kode, keamanan, integrasi, dan perilaku aplikasi tetap perlu ditinjau sebelum dipakai.",
-      keyTips: [
- "Jelaskan pengguna, tujuan halaman, bagian yang diperlukan, gaya visual, dan perilaku pada layar kecil.",
- "Minta satu alur utama terlebih dahulu. Sertakan kondisi kosong, loading, error, dan validasi input bila relevan.",
- "Tinjau pratinjau dan kode, jalankan pemeriksaan yang sesuai, lalu konfigurasikan integrasi dan deployment sebelum aplikasi dibagikan."
-      ],
- samplePrompt: "Build a responsive crypto portfolio dashboard prototype with a dark theme, sample balance chart, and recent transactions. Use clearly labeled mock data; do not connect wallets, execute trades, or collect secrets. Include loading, empty, and error states."
-    }
-  }
 ];
 
 // -----------------------------------------------------------------------------
@@ -277,28 +258,28 @@ export interface CheckpointMilestone {
 
 export const CHECKPOINT_MILESTONES: CheckpointMilestone[] = [
   {
+    afterModuleId: 3,
+    title: "Level Up: Fondasi & Batasan AI Selesai",
+    levelBadge: "AI Foundation Explorer",
+    message: "Bagus! Anda telah menuntaskan 3 modul Free Trial: Sejarah AI, How AI Works, dan Limitasi AI.",
+  },
+  {
     afterModuleId: 8,
-    title: "Level Up: Master Prompting & Conversational AI",
-    levelBadge: "Prompt Engineer Level 1",
-    message: "Luar biasa! Anda telah menyelesaikan Kelompok 1: 8 modul dasar prompting & AI percakapan terpopuler!",
+    title: "Level Up: Etika, 4D & RCTF-A Mastered",
+    levelBadge: "Prompt & Governance Practitioner",
+    message: "Mantap! Anda menguasai regulasi AI Indonesia, 4D Framework, Effective Prompting, dan pemetaan RCTF-A.",
   },
   {
-    afterModuleId: 15,
-    title: "Level Up: Kreator Visual & Video AI",
-    levelBadge: "Visual AI Specialist",
-    message: "Hebat! Anda telah menyelesaikan Kelompok 2: Alat-alat AI terkemuka untuk media visual, video, dan riset!",
+    afterModuleId: 11,
+    title: "Level Up: Tiga Ekosistem Utama",
+    levelBadge: "Multi-Platform Navigator",
+    message: "Hebat! Anda telah membandingkan alur kerja lengkap Gemini, ChatGPT, dan Claude secara langsung.",
   },
   {
-    afterModuleId: 19,
-    title: "Level Up: Maestro Audio & Developer AI",
-    levelBadge: "Audio & Dev Specialist",
-    message: "Spektakuler! Anda telah menyelesaikan Kelompok 3: AI Voice, Suno Music Studio, dan Google AI Studio!",
-  },
-  {
-    afterModuleId: 22,
-    title: "Level Up: Spesialis Agent & Produktivitas",
-    levelBadge: "AI Productivity Architect",
-    message: "Dahsyat! Anda telah menyelesaikan Kelompok 4: Fathom, Custom Gems, dan Mistral Vibe Agents!",
+    afterModuleId: 16,
+    title: "Level Up: Builder & Ekstensibilitas AI",
+    levelBadge: "AI Workflow Architect",
+    message: "Luar biasa! Anda menuntaskan NotebookLM, AI Studio & PRD, Connector, Skills, hingga audit Plugin.",
   },
 ];
 
@@ -333,29 +314,35 @@ const getModuleIcon = (iconName: string) => {
       return <Terminal className="w-6 h-6 sm:w-7 sm:h-7 text-blue-700 dark:text-blue-300" />;
     case 'Gem':
       return <Gem className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-800 dark:text-cyan-300" />;
+    case 'Compass':
+      return <Compass className="w-6 h-6 sm:w-7 sm:h-7 text-blue-700 dark:text-blue-300" />;
+    case 'Cpu':
+      return <Cpu className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-700 dark:text-indigo-300" />;
+    case 'AlertTriangle':
+      return <AlertTriangle className="w-6 h-6 sm:w-7 sm:h-7 text-rose-700 dark:text-rose-300" />;
+    case 'ShieldCheck':
+      return <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-700 dark:text-emerald-300" />;
+    case 'Layers':
+      return <Layers className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
+    case 'PenTool':
+      return <PenTool className="w-6 h-6 sm:w-7 sm:h-7 text-sky-700 dark:text-sky-300" />;
+    case 'Workflow':
+      return <Workflow className="w-6 h-6 sm:w-7 sm:h-7 text-purple-700 dark:text-purple-300" />;
+    case 'Code':
+      return <Code className="w-6 h-6 sm:w-7 sm:h-7 text-blue-700 dark:text-blue-300" />;
+    case 'Link':
+      return <Link className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-800 dark:text-cyan-300" />;
+    case 'Wand2':
+      return <Wand2 className="w-6 h-6 sm:w-7 sm:h-7 text-violet-700 dark:text-violet-300" />;
+    case 'Store':
+      return <Store className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
+    case 'Globe':
+      return <Globe className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-700 dark:text-indigo-300" />;
+    case 'Trophy':
+      return <Trophy className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
     default:
       return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-700 dark:text-indigo-300" />;
   }
-};
-
-// Indicator badge pointing to current active uncompleted node
-const NavigatorPointer: React.FC<{ label: string }> = ({ label }) => {
-  return (
-    <motion.div
-      initial={{ y: -4, opacity: 0 }}
-      animate={{ y: [0, -4, 0], opacity: 1 }}
-      transition={{
-        y: { repeat: Infinity, duration: 2, ease: "easeInOut" },
-        opacity: { duration: 0.2 }
-      }}
-      className="absolute -top-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none whitespace-nowrap"
-    >
-      <div className="bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-md flex items-center gap-1 border border-slate-700 dark:border-amber-400">
-        <span>{label}</span>
-      </div>
-      <div className="w-2 h-2 bg-slate-900 dark:bg-amber-500 rotate-45 -mt-1 border-r border-b border-slate-700 dark:border-amber-400" />
-    </motion.div>
-  );
 };
 
 export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.memo(({
@@ -397,8 +384,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   const certBannerRef = useRef<HTMLDivElement | null>(null);
 
   const isTier1User = !hasTier2;
-  const tierTargetModules = isTier1User ? 22 : modules.length;
-  const completedCount = progress.completedModules.length;
+  const tierTargetModules = isTier1User ? 10 : modules.length;
+  const completedCount = progress.completedModules.filter((id) => id <= tierTargetModules).length;
   const totalModules = tierTargetModules;
   const progressPercent = Math.min(100, Math.round((completedCount / totalModules) * 100));
 
@@ -509,7 +496,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       origin: { y: 0.5 }
     });
 
-    if (hasTier2 && !progress.capstoneSubmission && onOpenCapstoneModal) {
+    const hasCapstoneSubmitted = Boolean(progress.capstoneSubmission || (progress.capstoneTitle && progress.capstoneUrl));
+    if (hasTier2 && !hasCapstoneSubmitted && onOpenCapstoneModal) {
       onOpenCapstoneModal();
     } else if (onOpenCertificateModal) {
       onOpenCertificateModal();
@@ -522,806 +510,785 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
     }
   };
 
-  // Node position pattern left-center-right zig-zag
-  const getNodePositionX = (index: number) => {
-    const pattern = [50, 26, 50, 74, 50, 26, 50, 74];
-    return pattern[index % pattern.length];
-  };
+  const queryLower = searchQuery.trim().toLocaleLowerCase();
+  const visibleModules = useMemo(
+    () =>
+      !queryLower
+        ? modules
+        : modules.filter((m) =>
+            `${m.title} ${m.subtitle} ${m.badge}`.toLocaleLowerCase().includes(queryLower)
+          ),
+    [modules, queryLower]
+  );
 
   return (
-    <div className="space-y-6 sm:space-y-8 pb-16 min-h-screen p-2 sm:p-6 rounded-2xl sm:rounded-3xl font-sans text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#0b0f19]">
-      {/* ---------------- TOP HERO BANNER ---------------- */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c111d] border border-slate-200 dark:border-slate-800 text-slate-900 shadow-sm dark:text-white p-5 sm:p-7 md:p-8">
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div className="space-y-8 pb-16 font-sans text-[#17212F] dark:text-[#F1F5F9]">
+      {/* TOP WORKSPACE OVERVIEW */}
+      <section className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
-            {/* Program & Tier Access Badges */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                Applied AI Curriculum
-              </span>
-              {userTier === 'free' ? (
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
-                  Free Trial (Akses Modul 1–3)
-                </span>
-              ) : hasTier2 ? (
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
- Tier 2: Full Mentoring &amp; CAAI (29 Modul)
-                </span>
-              ) : (
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 border border-indigo-500/20">
-                  Tier 1: Self-Paced Basic (22 Modul)
-                </span>
-              )}
-              {progress.isExpired && (
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20">
-                  Masa Aktif Akses Modul Selesai
-                </span>
-              )}
-            </div>
-
-            {/* Title & Branding */}
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/logo-m.png"
-                  alt="Maxy Academy"
-                  className="h-8 w-8 sm:h-9 sm:w-9 object-contain shrink-0"
-                />
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  {t('roadmap.title')}
-                </h1>
-              </div>
-              <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl font-normal">
+            <div className="space-y-2">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#17212F] dark:text-white tracking-tight">
+                {t('roadmap.title')}
+              </h1>
+              <p className="text-[#475569] dark:text-[#C0CAD8] text-sm sm:text-[15px] leading-relaxed max-w-2xl">
                 {t('roadmap.description')}
               </p>
             </div>
 
-            {/* Direct Primary Action: Next Lesson CTA */}
-            <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               {completedCount < totalModules ? (
                 <button
+                  type="button"
                   onClick={() => onSelectModule(currentActiveModule.id)}
-                  className="inline-flex items-center justify-between sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer group hover:scale-[1.01]"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
-                  <BookOpen className="w-4 h-4 stroke-[2.2] shrink-0" />
+                  <BookOpen className="w-4 h-4 shrink-0" />
                   <span className="truncate">
                     {completedCount === 0
-                      ? `${t('roadmap.start')}: Modul ${currentActiveModule.id} — ${currentActiveModule.title}`
-                      : `${t('roadmap.continue')}: Modul ${currentActiveModule.id} — ${currentActiveModule.title}`}
+                      ? `${t('roadmap.start')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`
+                      : `${t('roadmap.continue')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`}
                   </span>
-                  <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={() => {
                     const el = document.getElementById('certificate-section');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#13734D] hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
-                  <Award className="w-4 h-4" />
+                  <Award className="w-4 h-4 shrink-0" />
                   <span>{t('roadmap.claimCertificate')} ({totalModules} Modul Selesai)</span>
-                  <ArrowRight className="w-4 h-4" />
                 </button>
               )}
 
               {userTier === 'free' && onOpenUpgradeModal && (
                 <button
+                  type="button"
                   onClick={() => onOpenUpgradeModal()}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-500/60 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#D7DEE7] dark:border-[#344154] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] text-[#17212F] dark:text-[#F1F5F9] text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <Lock className="w-3.5 h-3.5 text-amber-500" />
+                  <Lock className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" />
                   <span>{t('roadmap.upgrade')}</span>
                 </button>
               )}
             </div>
 
-            {/* Metric Pills (Clean, calm, accurate) */}
-            <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
-              <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                <span>{t('roadmap.progress')}: <strong className="text-slate-900 dark:text-slate-100">{completedCount} / {totalModules} Modul</strong> ({progressPercent}%)</span>
-              </div>
-              <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
-                <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span>{t('roadmap.estimate')}: <strong className="text-slate-900 dark:text-slate-100">{timeCalc.formattedText}</strong></span>
-              </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#475569] dark:text-[#C0CAD8] pt-1">
+              <span>
+                <strong className="text-[#17212F] dark:text-white">{completedCount}/{totalModules}</strong> modul selesai ({progressPercent}%)
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>Estimasi sisa: <strong className="text-[#17212F] dark:text-white">{timeCalc.formattedText}</strong></span>
+              <span aria-hidden="true">·</span>
               <button
+                type="button"
                 onClick={onOpenStreakModal}
-                className="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                className="font-semibold text-[#A94F00] dark:text-[#FFC15C] hover:underline cursor-pointer"
               >
-                <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>XP: <strong className="text-slate-900 dark:text-slate-100">{progress.xp} XP</strong> (Lvl {levelInfo.level})</span>
+                {progress.xp} XP (Lvl {levelInfo.level})
               </button>
               {onOpenAchievements && (
-                <button
-                  onClick={onOpenAchievements}
-                  className="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
-                >
-                  <Gift className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>Bonus Toolkit ({allOpenedChestIds.length}/{TREASURE_CHESTS.length})</span>
-                </button>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={onOpenAchievements}
+                    className="hover:underline cursor-pointer"
+                  >
+                    Bonus Toolkit: <strong className="text-[#17212F] dark:text-white">{allOpenedChestIds.length}/{TREASURE_CHESTS.length}</strong>
+                  </button>
+                </>
               )}
             </div>
           </div>
 
-          {/* Progress Card */}
-          <div className="lg:col-span-4 bg-slate-50 dark:bg-slate-900/90 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 text-left space-y-3">
+          <div className="lg:col-span-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] p-5 space-y-3">
             <div className="flex justify-between items-center text-xs">
-              <span className="font-bold text-slate-800 dark:text-slate-200">{t('roadmap.graduationProgress')}</span>
-              <span className="font-extrabold text-amber-600 dark:text-amber-400 text-sm">{progressPercent}%</span>
+              <span className="font-bold text-[#17212F] dark:text-white">{t('roadmap.graduationProgress')}</span>
+              <span className="font-bold text-[#A94F00] dark:text-[#FFC15C]">{progressPercent}%</span>
             </div>
-            <div className="w-full bg-slate-200 dark:bg-slate-950 rounded-full h-3 overflow-hidden p-0.5 border border-slate-200 dark:border-slate-800">
+            <div className="w-full bg-[#D7DEE7] dark:bg-[#111722] rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-[#ffb034] h-full rounded-full transition-all duration-700"
+                className="bg-[#FFB034] h-full rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+            <p className="text-xs text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
               {completedCount >= totalModules
-                ? `Seluruh ${totalModules} modul kurikulum telah diselesaikan. Sertifikat resmi dan transkrip akademik telah siap diunduh.`
+                ? `Seluruh ${totalModules} modul telah tuntas. Sertifikat dan transkrip kelulusan siap diunduh di bagian bawah halaman.`
                 : userTier === 'free'
-                ? `Akun Free Trial memiliki akses Modul 1–3. Upgrade untuk membuka seluruh ${totalModules} modul kurikulum dan sertifikat resmi.`
+                ? `Status Free Trial (akses lokal terbuka penuh). Upgrade paket untuk klaim sertifikat kelulusan resmi.`
                 : hasTier2
- ? `Selesaikan ${totalModules - completedCount} modul tersisa & submit capstone project untuk sertifikasi CAAI Level 1.`
+                ? `Selesaikan ${totalModules - completedCount} modul tersisa & kumpulkan capstone untuk sertifikasi CAAI Level 1.`
                 : `Selesaikan ${totalModules - completedCount} modul tersisa untuk menerbitkan sertifikat penyelesaian program.`}
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Toolbar: Mode Switcher & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Mode Switcher */}
-        <div className="flex flex-wrap items-center gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      {/* UNIFIED TOOLBAR */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="inline-flex items-center p-1 rounded-xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] self-start">
           <button
+            type="button"
             onClick={() => setViewMode('map')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`min-h-[38px] flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
               viewMode === 'map'
-                ? 'bg-slate-900 text-white dark:bg-[#ffb034] dark:text-slate-950 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#17212F] text-white dark:bg-[#FFB034] dark:text-[#17212F]'
+                : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
             }`}
           >
             <MapIcon className="w-4 h-4" />
-            <span>Alur Roadmap</span>
+            <span>Peta Stage</span>
           </button>
           <button
+            type="button"
             onClick={() => setViewMode('grid')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`min-h-[38px] flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
               viewMode === 'grid'
-                ? 'bg-slate-900 text-white dark:bg-[#ffb034] dark:text-slate-950 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#17212F] text-white dark:bg-[#FFB034] dark:text-[#17212F]'
+                : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
             }`}
           >
             <LayoutGrid className="w-4 h-4" />
-            <span>Daftar Modul</span>
+            <span>Daftar &amp; Peta Penguasaan</span>
           </button>
         </div>
 
-        {/* Search Input */}
-        <div className="w-full sm:w-72 relative">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
+        <div className="w-full sm:w-80 relative">
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569] dark:text-[#C0CAD8]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Cari modul atau materi pembelajaran..."
-            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl pl-9 pr-4 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors"
+            placeholder="Cari modul atau topik pembelajaran..."
+            className="w-full min-h-[42px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl pl-10 pr-4 py-2 text-xs sm:text-[13px] text-[#17212F] dark:text-white placeholder-[#475569] dark:placeholder-[#C0CAD8] focus:outline-none focus:border-[#A94F00] dark:focus:border-[#FFC15C] transition-colors"
           />
         </div>
       </div>
 
-      {/* Floating Toast Tooltip for Locked Nodes */}
       <AnimatePresence>
         {lockedTooltip && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-amber-500 text-slate-950 px-5 py-3 rounded-2xl font-extrabold text-xs shadow-2xl border border-amber-300 flex items-center gap-2"
+            exit={{ opacity: 0, y: 12 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#17212F] dark:bg-[#FFB034] text-white dark:text-[#17212F] px-5 py-3 rounded-xl font-bold text-xs shadow-md border border-[#344154] dark:border-amber-400 flex items-center gap-2 max-w-md"
           >
-            <Lock className="w-4 h-4 text-slate-950 shrink-0" />
+            <Lock className="w-4 h-4 shrink-0" />
             <span>{lockedTooltip}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Main Container Layout */}
- <div className="grid grid-cols-1 gap-8 items-start">
-        {/* Main Column */}
- <div className="space-y-6">
-          {/* MODULE COMPLETION VERIFICATION CHECKPOINT CARD */}
-          {(() => {
-            const requiredModulesCount = hasTier2 ? 29 : 22;
-            const isFullyCompleted = completedCount >= requiredModulesCount;
-            const progressPercent = Math.min(100, Math.round((completedCount / requiredModulesCount) * 100));
+      {/* Main Content */}
+      <div className="space-y-8">
+        {/* GRID / HEATMAP VIEW */}
+        {viewMode === 'grid' && (
+          <Suspense fallback={<WidgetSkeleton />}>
+            <KnowledgeHeatmap
+              modules={modules}
+              progress={progress}
+              onSelectModule={onSelectModule}
+              onIncrementRevisit={onIncrementRevisit}
+              searchQuery={searchQuery}
+              canAccessModule={canAccessModule}
+              onOpenUpgradeModal={onOpenUpgradeModal}
+            />
+          </Suspense>
+        )}
 
-            return (
-              <div 
-                ref={certBannerRef} 
-                id="certificate-section" 
-                className="w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c111d] border border-slate-200/90 dark:border-slate-800/90 shadow-lg shadow-slate-900/5 dark:shadow-black/30 overflow-hidden relative text-slate-900 dark:text-white animate-fadeIn scroll-mt-24"
-              >
-                {/* Refined Top Accent Line */}
-                <div className="h-[2px] w-full bg-amber-500/30" />
-
-                <div className="p-6 sm:p-7 space-y-5">
-                  {/* Header Row */}
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center text-slate-800 dark:text-amber-400 shrink-0 shadow-xs">
-                        <Award className="w-5 h-5 stroke-[1.75]" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/50">
-                            {hasTier2 ? 'Akreditasi Program • Tier 2 VIP Master' : 'Akreditasi Program • Tier 1 Basic'}
-                          </span>
-                          {isFullyCompleted && (
-                            <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                              Memenuhi Syarat Kelulusan
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight mt-1">
-                          {isFullyCompleted
-                            ? `Sertifikasi Kelulusan Resmi (${requiredModulesCount} Modul Selesai)`
-                            : `Program Sertifikasi Kurikulum AI Navigator`}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <div className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap self-start sm:self-auto flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 stroke-[2]" />
-                      <span>{completedCount} / {requiredModulesCount} Modul ({progressPercent}%)</span>
-                    </div>
-                  </div>
-
-                  {/* Subtitle Description */}
-                  <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-                    {isFullyCompleted
-                      ? 'Seluruh kurikulum pembelajaran telah berhasil Anda selesaikan secara penuh. Anda berhak menerbitkan dan mengunduh dokumen sertifikat resmi beserta transkrip akademik terakreditasi di bawah ini.'
-                      : `Selesaikan seluruh ${requiredModulesCount} modul pembelajaran untuk membuka akses penerbitan dokumen sertifikat digital dan transkrip akademik resmi.`}
+        {/* GAME-LIKE STAGE PROGRESSION MAP (MINIMALIST MODERN) */}
+        {viewMode === 'map' && (
+          queryLower.length > 0 ? (
+            <div className="space-y-4">
+              {visibleModules.length === 0 ? (
+                <div className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-10 text-center space-y-3">
+                  <p className="text-sm font-bold text-[#17212F] dark:text-white">
+                    Tidak ada stage yang cocok dengan "{searchQuery}"
                   </p>
-
-                  {/* Action / Certificate Cards Section */}
-                  <div className="w-full pt-1">
-                    {isFullyCompleted ? (
-                      hasTier2 ? (
-                        (() => {
-                          const rawCapStatus = (progress.capstoneStatus || (progress.capstoneSubmission ? 'submitted' : 'not_started')).toLowerCase();
-                          const isCapApproved = rawCapStatus === 'approved';
-                          const isCapRevision = rawCapStatus === 'revision' || rawCapStatus === 'rejected';
-                          const isCapInReview = rawCapStatus === 'in_review' || rawCapStatus === 'submitted';
-                          const capTitle = progress.capstoneTitle || progress.capstoneSubmission?.title;
-                          const capLink = isCapRevision
-                            ? 'Perbaiki & kumpulkan ulang Capstone'
-                            : isCapInReview
-                            ? 'Lihat status review Capstone'
-                            : 'Kumpulkan Capstone untuk Sertifikat CAAI';
-
-                          return (
-                            <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-3">
-                              <div className="flex items-start justify-between gap-3">
-                                <div className="flex items-center gap-2.5">
-                                  <div className="w-8 h-8 rounded-lg bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-amber-400 shrink-0">
-                                    <Award className="w-4 h-4 stroke-[1.75]" />
-                                  </div>
-                                  <div>
-                                    <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
-                                      {isCapApproved ? 'Sertifikat Resmi CAAI' : 'Sertifikat Completion'}
-                                    </h4>
-                                    <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium block mt-0.5">
-                                      {isCapApproved ? 'Certified AI Associate • Capstone Project Track' : 'Kurikulum Lengkap 29 Modul (29 JP)'}
-                                    </span>
-                                  </div>
-                                </div>
-                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold shrink-0">
-                                  {isCapApproved ? 'Disetujui Mentor' : 'Siap Diunduh'}
-                                </span>
-                              </div>
-
-                              <div className="p-3 rounded-xl bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
-                                {isCapApproved && capTitle ? (
-                                  <>
-                                    <div className="flex items-center gap-1.5 font-medium">
-                                      <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                                      <span className="truncate">Proyek: <strong className="text-slate-900 dark:text-white font-semibold">"{capTitle}"</strong></span>
-                                    </div>
-                                    {progress.capstoneScore != null && (
-                                      <div className="text-[10.5px] text-emerald-600 dark:text-emerald-400 font-bold pl-5">
-                                        Nilai Evaluasi: {progress.capstoneScore}/100 • Lulus
-                                      </div>
-                                    )}
-                                  </>
-                                ) : (
-                                  <div className="flex items-center gap-1.5 font-semibold">
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                                    <span>29 Modul Selesai (29 Jam Pelajaran Terstruktur)</span>
-                                  </div>
-                                )}
-                                {isCapRevision && progress.capstoneNotes && (
-                                  <div className="text-[10px] text-rose-600 dark:text-rose-400 font-medium italic">
-                                    Catatan Capstone: "{progress.capstoneNotes}"
-                                  </div>
-                                )}
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onOpenCertificateModal?.(isCapApproved ? 'capstone' : 'completion');
-                                }}
-                                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs active:scale-[0.99]"
-                              >
-                                <Award className="w-3.5 h-3.5 stroke-[1.75]" />
-                                <span>{isCapApproved ? 'Cetak Sertifikat Resmi CAAI' : 'Download Sertifikat Completion (29 JP)'}</span>
-                              </button>
-
-                              {!isCapApproved && onOpenCapstoneModal && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onOpenCapstoneModal();
-                                  }}
-                                  className="w-full text-center text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white font-semibold underline underline-offset-2 transition-colors cursor-pointer py-0.5"
-                                >
-                                  {capLink}
-                                </button>
-                              )}
-                            </div>
-                          );
-                        })()
-                      ) : (
-                        /* Tier 1 Completed Action Card */
-                        <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                          <div className="space-y-1">
-                            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                              Sertifikat Completion &amp; Transkrip Akademik (22 JP)
-                            </h4>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                              22 Modul Fundamental AI Navigator telah diselesaikan 100%. Dokumen sertifikat digital siap diunduh.
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => onOpenCertificateModal && onOpenCertificateModal('completion')}
-                            className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer whitespace-nowrap self-stretch sm:self-auto"
-                          >
-                            <Award className="w-4 h-4 stroke-[1.75]" />
-                            <span>Download Sertifikat &amp; Transkrip</span>
-                          </button>
-                        </div>
-                      )
-                    ) : (
-                      /* In-Progress / Not Yet Completed State */
-                      <div className="space-y-3.5 pt-1">
-                        <div className="w-full bg-slate-100 dark:bg-slate-800/80 rounded-full h-2 overflow-hidden border border-slate-200/60 dark:border-slate-700/60">
-                          <div 
-                            className="bg-slate-800 dark:bg-amber-500 h-full rounded-full transition-all duration-500" 
-                            style={{ width: `${progressPercent}%` }} 
-                          />
-                        </div>
-
-                        {hasTier2 && (
-                          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 text-xs flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-[11px]">
-                              <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span>Pengumpulan Capstone Project akan terbuka otomatis setelah 29 modul diselesaikan (100%).</span>
-                            </div>
-                            <span className="text-[10.5px] font-bold text-slate-700 dark:text-slate-300 bg-slate-200/60 dark:bg-slate-800 px-2.5 py-0.5 rounded-md shrink-0">
-                              {completedCount}/{requiredModulesCount} Modul
-                            </span>
-                          </div>
-                        )}
-
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/30 border border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-                          <span>Selesaikan {requiredModulesCount - completedCount} modul tersisa untuk membuka klaim sertifikat.</span>
-                          <span className="font-semibold text-slate-900 dark:text-slate-200">{progressPercent}% Selesai</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
+                    Coba kata kunci lain seperti Prompting, Gemini, Claude, Etika, atau NotebookLM.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onSearchChange('')}
+                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    Tampilkan Semua Stage
+                  </button>
                 </div>
-              </div>
-            );
-          })()}
-
-          {/* D3 KNOWLEDGE HEATMAP VIEW */}
-          {viewMode === 'grid' && (
-            <Suspense fallback={<WidgetSkeleton />}>
-              <KnowledgeHeatmap
-                modules={modules}
-                progress={progress}
-                onSelectModule={onSelectModule}
-                onIncrementRevisit={onIncrementRevisit}
-                searchQuery={searchQuery}
-                canAccessModule={canAccessModule}
-                onOpenUpgradeModal={onOpenUpgradeModal}
-              />
-            </Suspense>
-          )}
-
-          {/* ========================================================================= */}
-          {/* INTERACTIVE SKILL TREE / DUOLINGO PATH (VERTICAL ZIG-ZAG ROADMAP)         */}
-          {/* ========================================================================= */}
-          {viewMode === 'map' && (
-            <div className="relative max-w-2xl mx-auto py-8 sm:py-12 px-2 sm:px-8 bg-slate-100 dark:bg-slate-950/80 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-
-              {/* Path Container */}
-              <div className="relative flex flex-col items-center space-y-10 sm:space-y-12 z-10">
-                {modules.map((module, index) => {
+              ) : (
+                visibleModules.map((module) => {
+                  const fullIndex = modules.findIndex((m) => m.id === module.id);
                   const isCompleted = progress.completedModules.includes(module.id);
                   const isCurrent = currentActiveModuleId !== null && module.id === currentActiveModuleId && !isCompleted;
-                  
-                  // Free Trial lock: User on 'free' tier can access Modules 1, 2, and 3 directly
                   const isFreeTrialLocked = !canAccessModule(module.id);
-
-                  // Module is locked sequentially ONLY IF it's beyond accessible range and previous module not finished
-                  const isLocked = index > 0 && !progress.completedModules.includes(modules[index - 1].id) && !isCurrent && !isCompleted && !canAccessModule(module.id);
-                  
-                  const posX = getNodePositionX(index);
-                  const score = progress.moduleScores[module.id];
-
-                  // Fast O(1) checks
-                  const groupStart = groupStartMap.get(module.id);
-                  const chestAfter = chestAfterMap.get(module.id);
-                  const milestoneAfter = milestoneAfterMap.get(module.id);
-
-                  // Calculate Star rating (1 to 3 stars if completed, based on 10-question quiz)
-                  const starCount = isCompleted
-                    ? (score !== undefined ? Math.min(3, Math.max(1, Math.ceil((score / 10) * 3))) : 3)
-                    : 0;
+                  const isLocked =
+                    fullIndex > 0 &&
+                    !progress.completedModules.includes(modules[fullIndex - 1].id) &&
+                    !isCurrent &&
+                    !isCompleted &&
+                    !canAccessModule(module.id);
 
                   return (
-                    <React.Fragment key={module.id}>
-                      {/* GROUP HEADER BANNER (If module is first in group) */}
-                      {groupStart && (
-                        <div className="w-full my-6 sm:my-8 py-4 sm:py-5 px-4 sm:px-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2 text-center relative overflow-hidden text-slate-900 dark:text-white">
-                          <div className={`absolute top-0 left-0 w-2.5 h-full ${groupStart.solidColor}`} />
+                    <button
+                      key={module.id}
+                      type="button"
+                      onClick={() => {
+                        if (progress.isExpired && userTier !== 'free') {
+                          setLockedTooltip('Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.');
+                          setTimeout(() => setLockedTooltip(null), 4500);
+                        } else if (isFreeTrialLocked) {
+                          onOpenUpgradeModal ? onOpenUpgradeModal(module.id) : setLockedTooltip('Status Free Trial dapat mengakses Stage 1 hingga Stage 3.');
+                        } else if (isLocked) {
+                          const prevModule = modules[fullIndex - 1];
+                          setLockedTooltip(`Selesaikan Stage ${prevModule.id} (${prevModule.title}) terlebih dahulu.`);
+                          setTimeout(() => setLockedTooltip(null), 3500);
+                        } else {
+                          setSelectedNodeModule(module);
+                        }
+                      }}
+                      className="w-full text-left rounded-[18px] p-4 sm:p-5 bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] hover:border-[#94A3B8] dark:hover:border-[#475569] flex items-center justify-between gap-4 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-4 min-w-0">
+                        <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${
+                          isCompleted
+                            ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-[#13734D] dark:text-[#64D6A1]'
+                            : isCurrent
+                            ? 'bg-[#FFB034] border-amber-400 text-[#17212F]'
+                            : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+                        }`}>
+                          {isFreeTrialLocked || isLocked ? <Lock className="w-5 h-5" /> : isCompleted ? <CheckCircle2 className="w-5 h-5" /> : getModuleIcon(module.icon)}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                            Stage {module.id} · {module.estimatedMinutes} mnt
+                          </span>
+                          <h3 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white truncate">{module.title}</h3>
+                          <p className="text-xs text-[#475569] dark:text-[#C0CAD8] truncate">{module.subtitle}</p>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          ) : (
+            <div className="max-w-2xl mx-auto rounded-[24px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] px-4 sm:px-8 py-7 sm:py-9">
+              <div className="flex flex-col items-center">
+                {PATH_GROUPS.map((group) => {
+                  const groupModules = modules.filter(
+                    (m) => m.id >= group.moduleRange[0] && m.id <= group.moduleRange[1]
+                  );
+
+                  const getStageOffset = (idxInGroup: number): -1 | 0 | 1 => {
+                    const mod = idxInGroup % 4;
+                    if (mod === 1) return -1;
+                    if (mod === 3) return 1;
+                    return 0;
+                  };
+
+                  return (
+                    <div key={group.id} className="w-full flex flex-col items-center mb-8 last:mb-2">
+                      {/* Stage Chapter Header */}
+                      <div className="w-full rounded-[18px] bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] p-4 sm:p-5 mb-6 relative overflow-hidden">
+                        <div className={`absolute top-0 left-0 w-1.5 h-full ${group.solidColor}`} />
+                        <div className="pl-2 space-y-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className={`text-[11px] font-black px-3 py-1 rounded-full border shadow-xs ${groupStart.badgeBg}`}>
-                              {groupStart.badge}
+                            <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                              {group.badge}
                             </span>
-                            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
-                              Modul {groupStart.moduleRange[0]} - {groupStart.moduleRange[1]}
+                            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] tabular-nums">
+                              Stage {group.moduleRange[0]} - {group.moduleRange[1]}
                             </span>
                           </div>
-                          <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
-                            {groupStart.title}
-                          </h3>
-                          <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-xl mx-auto">
-                            {groupStart.subtitle}
+                          <h2 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white tracking-tight">
+                            {group.title}
+                          </h2>
+                          <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
+                            {group.subtitle}
                           </p>
                         </div>
-                      )}
+                      </div>
 
-                      {/* MODULE ZIG-ZAG NODE ITEM */}
-                      <div 
-                        ref={isCurrent ? activeNodeRef : null}
-                        className={`flex flex-col group w-full transition-all ${isCurrent ? 'pt-8' : ''}`}
-                        style={{
-                          alignItems: posX === 50 ? 'center' : posX < 50 ? 'flex-start' : 'flex-end',
-                          paddingLeft: posX < 50 ? '6%' : '0',
-                          paddingRight: posX > 50 ? '6%' : '0',
-                        }}
-                      >
-                        <div className="relative flex flex-col items-center">
-                          {/* Pointer badge hovering on current uncompleted node */}
-                          {isCurrent && (
-                            <NavigatorPointer label={t('roadmap.continueHere')} />
-                          )}
+                      {/* Stage Nodes & Curved Connectors */}
+                      <div className="w-full flex flex-col items-center">
+                        {groupModules.map((module, idxInGroup) => {
+                          const fullIndex = modules.findIndex((m) => m.id === module.id);
+                          const isCompleted = progress.completedModules.includes(module.id);
+                          const isCurrent =
+                            currentActiveModuleId !== null &&
+                            module.id === currentActiveModuleId &&
+                            !isCompleted;
+                          const isFreeTrialLocked = !canAccessModule(module.id);
+                          const isLocked =
+                            fullIndex > 0 &&
+                            !progress.completedModules.includes(modules[fullIndex - 1].id) &&
+                            !isCurrent &&
+                            !isCompleted &&
+                            !canAccessModule(module.id);
 
-                          {/* NODE BUTTON */}
-                          <button
-                          onClick={() => {
+                          const score = progress.moduleScores[module.id];
+                          const starCount = isCompleted
+                            ? score !== undefined
+                              ? Math.min(3, Math.max(1, Math.ceil((score / 10) * 3)))
+                              : 3
+                            : 0;
+
+                          const offset = getStageOffset(idxInGroup);
+                          const prevOffset = idxInGroup > 0 ? getStageOffset(idxInGroup - 1) : 0;
+                          const isPrevCompleted =
+                            idxInGroup > 0 &&
+                            progress.completedModules.includes(groupModules[idxInGroup - 1].id);
+
+                          const x1 = 90 + prevOffset * 56;
+                          const x2 = 90 + offset * 56;
+
+                          const chestAfter = chestAfterMap.get(module.id);
+                          const milestoneAfter = milestoneAfterMap.get(module.id);
+
+                          const handleStageClick = () => {
                             if (progress.isExpired && userTier !== 'free') {
-                              setLockedTooltip(`Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.`);
+                              setLockedTooltip(
+                                'Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.'
+                              );
                               setTimeout(() => setLockedTooltip(null), 4500);
                             } else if (isFreeTrialLocked) {
                               if (onOpenUpgradeModal) {
                                 onOpenUpgradeModal(module.id);
                               } else {
-                                setLockedTooltip(`Status Free Trial dapat mengakses Modul 1 hingga Modul 3. Silakan upgrade ke Tier 1 atau Tier 2!`);
+                                setLockedTooltip(
+                                  'Status Free Trial dapat mengakses Stage 1 hingga Stage 3. Silakan upgrade ke Tier 1 atau Tier 2.'
+                                );
                                 setTimeout(() => setLockedTooltip(null), 3500);
                               }
                             } else if (isLocked) {
-                              const prevModule = modules[index - 1];
-                              setLockedTooltip(`Selesaikan Modul ${prevModule.id} (${prevModule.title}) terlebih dahulu!`);
+                              const prevModule = modules[fullIndex - 1];
+                              setLockedTooltip(
+                                `Selesaikan Stage ${prevModule.id} (${prevModule.title}) terlebih dahulu.`
+                              );
                               setTimeout(() => setLockedTooltip(null), 3500);
                             } else {
                               setSelectedNodeModule(module);
                             }
-                          }}
-                          className={`relative group flex flex-col items-center focus:outline-none transition-transform duration-300 hover:scale-105 active:scale-95 ${
-                            isCurrent ? 'z-20' : 'z-10'
-                          }`}
-                        >
-                          {/* Node Circle Shape */}
-                          <div
-                            className={`w-20 h-20 sm:w-22 sm:h-22 rounded-3xl flex flex-col items-center justify-center relative shadow-xl transition-all border-4 ${
-                              isCompleted
-                                ? 'bg-emerald-600 border-emerald-400 text-white shadow-md'
-                                : isFreeTrialLocked
-                                ? 'bg-white dark:bg-slate-900 border-amber-500/50 text-amber-500 dark:text-amber-400 shadow-sm'
-                                : isCurrent
-                                ? 'bg-amber-500 border-amber-300 text-slate-950 shadow-md ring-4 ring-amber-400/30'
-                                : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-300 shadow-sm'
-                            }`}
-                          >
-                            {/* Shimmer top gloss */}
-                            <div className="absolute inset-x-2 top-1 h-3 bg-white/20 rounded-t-xl pointer-events-none" />
+                          };
 
-                            {/* Node Icon or Lock */}
-                            <div className="relative z-10">
-                              {isFreeTrialLocked ? (
-                                <div className="flex flex-col items-center">
-                                  <Lock className="w-6 h-6 text-amber-500 dark:text-amber-400" />
-                                  <span className="text-[7px] font-black text-amber-600 dark:text-amber-300 uppercase tracking-tighter mt-0.5">Free Trial</span>
-                                </div>
-                              ) : isLocked ? (
-                                <Lock className="w-7 h-7 text-slate-500 dark:text-slate-400" />
-                              ) : isCompleted ? (
-                                <CheckCircle2 className="w-8 h-8 text-white drop-shadow-md" />
-                              ) : (
-                                getModuleIcon(module.icon)
+                          const offsetClass =
+                            offset === -1
+                              ? '-translate-x-10 sm:-translate-x-14'
+                              : offset === 1
+                              ? 'translate-x-10 sm:translate-x-14'
+                              : 'translate-x-0';
+
+                          return (
+                            <React.Fragment key={module.id}>
+                              {/* Connector between stages */}
+                              {idxInGroup > 0 && (
+                                <svg
+                                  viewBox="0 0 180 42"
+                                  className="w-[180px] h-[42px] overflow-visible pointer-events-none select-none my-0.5"
+                                  aria-hidden="true"
+                                >
+                                  <path
+                                    d={`M ${x1} 0 C ${x1} 21, ${x2} 21, ${x2} 42`}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.5"
+                                    strokeLinecap="round"
+                                    strokeDasharray={isPrevCompleted ? undefined : '5 5'}
+                                    className={
+                                      isPrevCompleted
+                                        ? 'text-emerald-500 dark:text-emerald-400'
+                                        : 'text-[#D7DEE7] dark:text-[#344154]'
+                                    }
+                                  />
+                                </svg>
                               )}
-                            </div>
 
-                            {/* Module Number Tag */}
-                            <span className={`text-[10px] font-black px-2 py-0.5 rounded-full mt-1 z-10 ${
-                              isCompleted
-                                ? 'bg-emerald-950/90 text-emerald-200 border border-emerald-400/40'
-                                : isFreeTrialLocked
-                                ? 'bg-amber-50 dark:bg-amber-950/90 text-amber-700 dark:text-amber-300 border border-amber-500/50'
-                                : isCurrent
-                                ? 'bg-slate-950/90 text-amber-300 border border-amber-400/60 font-bold'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700'
-                            }`}>
-                              Modul {module.id}
-                            </span>
-                          </div>
-
-                          {/* 3-Star Rating Indicator */}
-                          <div className="flex items-center gap-1 mt-2 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 shadow-md">
-                            {[1, 2, 3].map((starNum) => {
-                              const hasStar = isCompleted && starNum <= starCount;
-                              return (
-                                <Star
-                                  key={starNum}
-                                  className={`w-3.5 h-3.5 ${
-                                    hasStar
-                                      ? 'text-amber-400 fill-amber-400 drop-shadow-[0_0_6px_#f59e0b]'
-                                      : 'text-slate-400 dark:text-slate-500'
-                                  }`}
-                                />
-                              );
-                            })}
-                          </div>
-
-                          {/* Module Short Title */}
-                          <span className={`text-xs font-bold mt-1.5 max-w-[150px] text-center line-clamp-1 transition-colors ${
-                            isCurrent
-                              ? 'text-amber-500 dark:text-amber-300 font-black drop-shadow-sm'
-                              : isCompleted
-                              ? 'text-slate-800 dark:text-slate-100 font-extrabold group-hover:text-amber-400'
-                              : 'text-slate-600 dark:text-slate-300 font-medium'
-                          }`}>
-                            {module.title}
-                          </span>
-
-                          {/* First Module Active "Mulai" Badge */}
-                          {module.id === 1 && !isCompleted && (
-                            <span className="mt-1 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px] shadow-lg animate-bounce">
-                              Mulai Di Sini!
-                            </span>
-                          )}
-                        </button>
-                        </div>
-                      </div>
-
-                      {/* ========================================================== */}
-                      {/* TREASURE CHEST ITEM (Interspersed Rewards)                */}
-                      {/* ========================================================== */}
-                      {chestAfter && (
-                        <div className="relative flex flex-col items-center my-3 z-10">
-                          {(() => {
-                            const isOpened = allOpenedChestIds.includes(chestAfter.id);
-                            const isPrereqDone = progress.completedModules.includes(chestAfter.afterModuleId);
-
-                            return (
-                              <button
-                                onClick={() => handleChestClick(chestAfter)}
-                                className="group flex flex-col items-center hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                              {/* Stage Node */}
+                              <div
+                                ref={isCurrent ? activeNodeRef : null}
+                                className={`flex flex-col items-center transition-transform ${offsetClass} ${
+                                  isCurrent ? 'pt-2' : ''
+                                }`}
                               >
-                                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center relative shadow-xl transition-all ${
-                                  isOpened
-                                    ? 'bg-emerald-700 border-2 border-emerald-400 shadow-md'
-                                    : isPrereqDone
-                                    ? 'bg-amber-500 border-2 border-amber-300 shadow-md ring-4 ring-amber-400/30'
-                                    : 'bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-600'
-                                }`}>
-                                  <Gift className={`w-8 h-8 ${
-                                    isOpened
-                                      ? 'text-white'
-                                      : isPrereqDone
-                                      ? 'text-slate-950 fill-amber-200'
-                                      : 'text-slate-500'
-                                  }`} />
+                                {isCurrent && (
+                                  <span className="mb-2 px-3 py-1 rounded-full bg-[#17212F] dark:bg-[#FFB034] text-white dark:text-[#17212F] text-[11px] font-bold">
+                                    {completedCount === 0 && module.id === 1 ? 'Mulai Di Sini' : 'Sedang Dipelajari'}
+                                  </span>
+                                )}
 
-                                  {/* Unopened Alert Badge */}
-                                  {!isOpened && isPrereqDone && (
-                                    <div className="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 rounded-full border-2 border-white text-[10px] font-black text-white flex items-center justify-center animate-pulse">
-                                      !
+                                <button
+                                  type="button"
+                                  onClick={handleStageClick}
+                                  className="group flex flex-col items-center text-center focus:outline-none cursor-pointer"
+                                >
+                                  <div
+                                    className={`w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] rounded-[22px] flex flex-col items-center justify-center border-2 transition-colors ${
+                                      isCompleted
+                                        ? 'bg-emerald-600 border-emerald-400 text-white'
+                                        : isCurrent
+                                        ? 'bg-[#FFB034] border-amber-300 text-[#17212F] ring-4 ring-[#FFB034]/20'
+                                        : isFreeTrialLocked || isLocked
+                                        ? 'bg-[#F8FAFC] dark:bg-[#111722] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+                                        : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] group-hover:border-[#FFB034] text-[#17212F] dark:text-white'
+                                    }`}
+                                  >
+                                    <div>
+                                      {isFreeTrialLocked || isLocked ? (
+                                        <Lock className="w-5 h-5" />
+                                      ) : isCompleted ? (
+                                        <CheckCircle2 className="w-6 h-6 text-white" />
+                                      ) : (
+                                        getModuleIcon(module.icon)
+                                      )}
                                     </div>
-                                  )}
+                                    <span
+                                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 tabular-nums ${
+                                        isCompleted
+                                          ? 'bg-emerald-950/70 text-emerald-100'
+                                          : isCurrent
+                                          ? 'bg-[#17212F] text-[#FFB034]'
+                                          : 'bg-white dark:bg-[#1A2230] text-[#475569] dark:text-[#C0CAD8] border border-[#D7DEE7] dark:border-[#344154]'
+                                      }`}
+                                    >
+                                      Stage {module.id}
+                                    </span>
+                                  </div>
 
-                                  {isOpened && (
-                                    <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-400 rounded-full text-slate-950 flex items-center justify-center">
-                                      <Check className="w-3 h-3 stroke-[3]" />
+                                  {/* 3-Star Pill */}
+                                  <div className="flex items-center gap-1 mt-2 px-2.5 py-0.5 rounded-full bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154]">
+                                    {[1, 2, 3].map((starNum) => (
+                                      <Star
+                                        key={starNum}
+                                        className={`w-3 h-3 ${
+                                          isCompleted && starNum <= starCount
+                                            ? 'text-amber-500 fill-amber-500'
+                                            : 'text-[#CBD5E1] dark:text-[#344154]'
+                                        }`}
+                                      />
+                                    ))}
+                                    {isCompleted && score !== undefined && (
+                                      <span className="text-[10px] font-bold text-[#13734D] dark:text-[#64D6A1] ml-1 tabular-nums">
+                                        {score}/10
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  {/* Stage Title */}
+                                  <span
+                                    className={`text-xs font-bold mt-1.5 max-w-[156px] line-clamp-2 leading-snug transition-colors ${
+                                      isCurrent
+                                        ? 'text-[#A94F00] dark:text-[#FFC15C]'
+                                        : isCompleted
+                                        ? 'text-[#17212F] dark:text-white'
+                                        : 'text-[#475569] dark:text-[#C0CAD8] group-hover:text-[#17212F] dark:group-hover:text-white'
+                                    }`}
+                                  >
+                                    {module.title}
+                                  </span>
+                                  <span className="text-[11px] text-[#475569] dark:text-[#C0CAD8] mt-0.5 tabular-nums">
+                                    {isFreeTrialLocked
+                                      ? module.id <= 10
+                                        ? 'Tier 1'
+                                        : 'Tier 2'
+                                      : `${module.estimatedMinutes} mnt`}
+                                  </span>
+                                </button>
+                              </div>
+
+                              {/* Inline Bonus Toolkit Stage */}
+                              {chestAfter && (() => {
+                                const isOpened = allOpenedChestIds.includes(chestAfter.id);
+                                const isPrereqDone = progress.completedModules.includes(chestAfter.afterModuleId);
+                                return (
+                                  <div className="flex flex-col items-center my-2">
+                                    <div
+                                      className={`w-0.5 h-6 mb-2 ${
+                                        isPrereqDone
+                                          ? 'bg-emerald-500 dark:bg-emerald-400'
+                                          : 'border-l-2 border-dashed border-[#D7DEE7] dark:border-[#344154]'
+                                      }`}
+                                      aria-hidden="true"
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() => handleChestClick(chestAfter)}
+                                      className="group flex flex-col items-center gap-1.5 cursor-pointer"
+                                    >
+                                      <div
+                                        className={`w-14 h-14 rounded-2xl border-2 flex items-center justify-center transition-colors ${
+                                          isOpened
+                                            ? 'bg-emerald-600 border-emerald-400 text-white'
+                                            : isPrereqDone
+                                            ? 'bg-[#FFB034] border-amber-300 text-[#17212F]'
+                                            : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] group-hover:border-[#FFB034]'
+                                        }`}
+                                      >
+                                        {isOpened ? <Check className="w-6 h-6" /> : <Gift className="w-6 h-6" />}
+                                      </div>
+                                      <span
+                                        className={`text-xs font-bold ${
+                                          isOpened
+                                            ? 'text-[#13734D] dark:text-[#64D6A1]'
+                                            : isPrereqDone
+                                            ? 'text-[#A94F00] dark:text-[#FFC15C]'
+                                            : 'text-[#475569] dark:text-[#C0CAD8]'
+                                        }`}
+                                      >
+                                        {chestAfter.title} (+{chestAfter.xpReward} XP)
+                                      </span>
+                                    </button>
+                                  </div>
+                                );
+                              })()}
+
+                              {/* Chapter Level-Up Gate */}
+                              {milestoneAfter && (
+                                <div className="w-full mt-5">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCheckpointClick(milestoneAfter)}
+                                    className="w-full text-left rounded-[18px] p-4 bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] hover:border-[#A94F00] dark:hover:border-[#FFB034] flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                                  >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                      <div className="w-10 h-10 rounded-xl bg-[#FFB034] text-[#17212F] flex items-center justify-center shrink-0">
+                                        <Award className="w-5 h-5" />
+                                      </div>
+                                      <div className="min-w-0">
+                                        <span className="text-xs sm:text-sm font-bold text-[#17212F] dark:text-white block truncate">
+                                          {milestoneAfter.title}
+                                        </span>
+                                        <span className="text-xs text-[#475569] dark:text-[#C0CAD8]">
+                                          Lencana: <strong className="text-[#A94F00] dark:text-[#FFC15C]">{milestoneAfter.levelBadge}</strong>
+                                        </span>
+                                      </div>
                                     </div>
-                                  )}
+                                    <ChevronRight className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
+                                  </button>
                                 </div>
-
-                                <span className={`text-[11px] font-bold mt-1.5 flex items-center gap-1 ${
-                                  isOpened ? 'text-emerald-500 dark:text-emerald-400' : isPrereqDone ? 'text-amber-600 dark:text-amber-400 font-extrabold' : 'text-slate-500'
-                                }`}>
-                                  <Gift className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                                  {chestAfter.title} (+{chestAfter.xpReward} XP)
-                                </span>
-                              </button>
-                            );
-                          })()}
-                        </div>
-                      )}
-
-                      {/* ========================================================== */}
-                      {/* CHECKPOINT MILESTONE (Inter-Group Level Up)               */}
-                      {/* ========================================================== */}
-                      {milestoneAfter && (
-                        <div className="w-full my-4 py-3 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1 shadow-xs z-10">
-                          <button
-                            onClick={() => handleCheckpointClick(milestoneAfter)}
-                            className="w-full flex items-center justify-between text-left group cursor-pointer"
-                          >
-                            <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-bold shrink-0">
-                                <Award className="w-5 h-5 text-slate-950 stroke-[2]" />
-                              </div>
-                              <div>
-                                <h4 className="text-xs sm:text-sm font-extrabold text-[#d98200] dark:text-amber-400 group-hover:text-amber-500 transition-colors">
-                                  {milestoneAfter.title}
-                                </h4>
-                                <p className="text-[11px] text-slate-600 dark:text-slate-300">
-                                  Lencana: <strong className="text-slate-900 dark:text-white font-bold">{milestoneAfter.levelBadge}</strong>
-                                </p>
-                              </div>
-                            </div>
-                            <ChevronRight className="w-5 h-5 text-amber-500 group-hover:translate-x-1 transition-transform" />
-                          </button>
-                        </div>
-                      )}
-                    </React.Fragment>
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
+                      </div>
+                    </div>
                   );
                 })}
 
-                {/* ========================================================== */}
-                {/* FINAL CROWN NODE — "Puncak Kelulusan AI Master"           */}
-                {/* ========================================================== */}
-                <div className="relative flex flex-col items-center pt-8 z-10 w-full">
+                {/* Final Stage: Puncak Kelulusan AI Master */}
+                <div className="flex flex-col items-center pt-4 border-t border-[#D7DEE7] dark:border-[#344154] w-full">
                   <button
+                    type="button"
                     onClick={handleGraduationClick}
-                    className="group flex flex-col items-center hover:scale-105 transition-all cursor-pointer"
+                    className="group flex flex-col items-center text-center cursor-pointer pt-3"
                   >
-                    <div className={`w-24 h-24 rounded-3xl flex items-center justify-center relative shadow-2xl transition-all border-4 ${
-                      completedCount === totalModules
-                        ? 'bg-amber-500 border-amber-300 shadow-xl ring-4 ring-amber-400/30'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600'
-                    }`}>
-                      <Crown className={`w-12 h-12 ${
-                        completedCount === totalModules
-                          ? 'text-slate-950 fill-amber-200 animate-bounce'
-                          : 'text-slate-600'
-                      }`} />
+                    <div
+                      className={`w-20 h-20 rounded-[22px] border-2 flex items-center justify-center transition-colors ${
+                        completedCount >= totalModules
+                          ? 'bg-[#FFB034] border-amber-300 text-[#17212F] ring-4 ring-[#FFB034]/20'
+                          : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] group-hover:border-[#94A3B8]'
+                      }`}
+                    >
+                      <Trophy className="w-9 h-9" />
                     </div>
-
-                    <span className={`text-sm font-black mt-3 flex items-center gap-1.5 ${
-                      completedCount === totalModules ? 'text-amber-400' : 'text-slate-700 dark:text-slate-300'
-                    }`}>
-                      <Trophy className="w-4 h-4 text-amber-400" />
-                      Puncak Kelulusan AI Master
+                    <span
+                      className={`text-sm font-bold mt-2.5 ${
+                        completedCount >= totalModules
+                          ? 'text-[#A94F00] dark:text-[#FFC15C]'
+                          : 'text-[#17212F] dark:text-white'
+                      }`}
+                    >
+                      Stage Akhir: Puncak Kelulusan AI Master
                     </span>
-                    <span className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 font-medium">
-                      {completedCount === totalModules
-                        ? 'Klik untuk Mengklaim Sertifikat Kelulusan Resmi!'
-                        : `Terkunci: Selesaikan seluruh ${totalModules} modul untuk klaim sertifikat.`}
+                    <span className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-0.5">
+                      {completedCount >= totalModules
+                        ? 'Klik untuk mengklaim sertifikat kelulusan resmi'
+                        : `Selesaikan seluruh ${totalModules} stage untuk membuka sertifikat`}
                     </span>
                   </button>
                 </div>
               </div>
             </div>
-          )}
+          )
+        )}
 
-          {/* GRID CARD VIEW */}
-        </div>
+        {/* CERTIFICATION & GRADUATION SECTION */}
+        {(() => {
+          const requiredModulesCount = hasTier2 ? 18 : 10;
+          const isFullyCompleted = completedCount >= requiredModulesCount;
+          const certPercent = Math.min(100, Math.round((completedCount / requiredModulesCount) * 100));
+          const rawCapStatus = (progress.capstoneStatus || (progress.capstoneSubmission ? 'submitted' : 'not_started')).toLowerCase();
+          const isCapApproved = rawCapStatus === 'approved';
+          const isCapRevision = rawCapStatus === 'revision' || rawCapStatus === 'rejected';
+          const isCapInReview = rawCapStatus === 'in_review' || rawCapStatus === 'submitted';
+          const capTitle = progress.capstoneTitle || progress.capstoneSubmission?.title;
 
-          </div>
+          return (
+            <section
+              ref={certBannerRef}
+              id="certificate-section"
+              className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-6 sm:p-7 space-y-4 scroll-mt-24"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex items-center justify-center text-[#A94F00] dark:text-[#FFC15C] shrink-0">
+                    <Trophy className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <span className="text-xs font-bold text-[#475569] dark:text-[#C0CAD8]">
+                      {hasTier2 ? 'Program Tier 2 VIP Master' : 'Program Tier 1 Basic'} · {completedCount}/{requiredModulesCount} Modul ({certPercent}%)
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white tracking-tight">
+                      {isFullyCompleted
+                        ? `Sertifikasi Kelulusan Resmi (${requiredModulesCount} Modul Selesai)`
+                        : 'Sertifikat & Transkrip Akademik'}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] max-w-2xl leading-relaxed">
+                      {isFullyCompleted
+                        ? 'Seluruh kurikulum telah selesai. Anda dapat mencetak sertifikat digital dan transkrip akademik terakreditasi.'
+                        : `Selesaikan ${requiredModulesCount - completedCount} modul tersisa untuk membuka penerbitan sertifikat digital dan transkrip akademik.`}
+                    </p>
+                  </div>
+                </div>
+
+                {isFullyCompleted ? (
+                  <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleGraduationClick()}
+                      className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <Award className="w-4 h-4" />
+                      <span>
+                        {hasTier2
+                          ? isCapApproved
+                            ? 'Cetak Sertifikat CAAI'
+                            : 'Unduh Sertifikat Completion (18 JP)'
+                          : 'Unduh Sertifikat & Transkrip (10 JP)'}
+                      </span>
+                    </button>
+
+                    {hasTier2 && !isCapApproved && onOpenCapstoneModal && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenCapstoneModal()}
+                        className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs hover:border-[#94A3B8] transition-colors cursor-pointer"
+                      >
+                        {isCapRevision
+                          ? 'Perbaiki Capstone'
+                          : isCapInReview
+                          ? 'Status Review Capstone'
+                          : 'Kumpulkan Capstone CAAI'}
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleGraduationClick}
+                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] font-bold text-xs inline-flex items-center gap-2 cursor-pointer sm:shrink-0"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>Belum Terbuka</span>
+                  </button>
+                )}
+              </div>
+
+              {isFullyCompleted && hasTier2 && capTitle && (
+                <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#C0CAD8]">
+                  <span>
+                    Proyek Capstone: <strong className="text-[#17212F] dark:text-white">"{capTitle}"</strong>
+                  </span>
+                  {progress.capstoneScore != null && (
+                    <span className="font-bold text-[#13734D] dark:text-[#64D6A1]">
+                      Nilai Evaluasi: {progress.capstoneScore}/100
+                    </span>
+                  )}
+                  {isCapRevision && progress.capstoneNotes && (
+                    <span className="text-rose-600 dark:text-rose-400">
+                      Catatan Mentor: "{progress.capstoneNotes}"
+                    </span>
+                  )}
+                </div>
+              )}
+            </section>
+          );
+        })()}
+      </div>
       {/* NODE CLICK PREVIEW MODAL                                                  */}
       {/* ========================================================================= */}
       <AnimatePresence>
         {selectedNodeModule && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-slate-900 dark:text-white"
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.16 }}
+              className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-7 shadow-xl space-y-5 text-[#17212F] dark:text-[#F1F5F9]"
             >
               <button
+                type="button"
+                aria-label="Tutup dialog"
                 onClick={() => setSelectedNodeModule(null)}
-                className="absolute top-4 right-4 p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 min-h-[40px] min-w-[40px] flex items-center justify-center text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-amber-500/40 flex items-center justify-center shrink-0 shadow-lg">
-                  {getModuleIcon(selectedNodeModule.icon)}
+              <div className="space-y-1.5 pr-8">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C]">
+                  <span>Modul {selectedNodeModule.id}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{selectedNodeModule.badge}</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30">
-                      Level Modul {selectedNodeModule.id}
-                    </span>
-                    <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-500/30">
-                      {selectedNodeModule.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white">{selectedNodeModule.title}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{selectedNodeModule.subtitle}</p>
-                </div>
+                <h3 className="text-xl font-bold text-[#17212F] dark:text-white">{selectedNodeModule.title}</h3>
+                <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">{selectedNodeModule.subtitle}</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-                <div className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-                  Fokus Pembelajaran:
+              <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] space-y-2.5 text-xs">
+                <div className="font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                  Fokus Pembelajaran
                 </div>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                <p className="text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
                   {selectedNodeModule.content.overview.tagline}
                 </p>
-                <div className="flex items-center gap-4 text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-900 text-[11px] font-medium">
-                  <span>Estimasi: {selectedNodeModule.estimatedMinutes} Menit</span>
-                  <span>Kuis: {selectedNodeModule.content.quiz.length} Soal</span>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#475569] dark:text-[#C0CAD8] pt-2 border-t border-[#D7DEE7] dark:border-[#344154] text-[11px] font-medium">
+                  <span>Estimasi: {selectedNodeModule.estimatedMinutes} menit</span>
+                  <span>Kuis: 10 soal (bank 15)</span>
                   <span>Hadiah: +100 XP</span>
                 </div>
               </div>
 
-              <div className="pt-2">
-                <button
-                  onClick={() => {
-                    const id = selectedNodeModule.id;
-                    setSelectedNodeModule(null);
-                    if (!canAccessModule(id)) {
-                      if (onOpenUpgradeModal) {
-                        onOpenUpgradeModal(id);
-                      }
-                    } else {
-                      onSelectModule(id);
+              <button
+                type="button"
+                onClick={() => {
+                  const id = selectedNodeModule.id;
+                  setSelectedNodeModule(null);
+                  if (!canAccessModule(id)) {
+                    if (onOpenUpgradeModal) {
+                      onOpenUpgradeModal(id);
                     }
-                  }}
-                  className="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
-                >
-                  <Play className="w-4 h-4 fill-current" />
-                  <span>
-                    {progress.completedModules.includes(selectedNodeModule.id)
-                      ? 'Pelajari Kembali Modul Ini'
-                      : 'Mulai Petualangan Modul Ini'}
-                  </span>
-                </button>
-              </div>
+                  } else {
+                    onSelectModule(id);
+                  }
+                }}
+                className="w-full min-h-[44px] py-3 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>
+                  {progress.completedModules.includes(selectedNodeModule.id)
+                    ? 'Pelajari Kembali Modul Ini'
+                    : 'Mulai Belajar Modul Ini'}
+                </span>
+              </button>
             </motion.div>
           </div>
         )}
@@ -1334,71 +1301,75 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         {unboxedChest && (() => {
           const isClaimed = allOpenedChestIds.includes(unboxedChest.id);
           return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70">
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-amber-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 text-center text-slate-900 dark:text-white"
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.16 }}
+                className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg space-y-5 text-center text-[#17212F] dark:text-[#F1F5F9]"
               >
                 <button
+                  type="button"
+                  aria-label="Tutup modal bonus"
                   onClick={() => setUnboxedChest(null)}
-                  className="absolute top-4 right-4 p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className={`w-20 h-20 mx-auto rounded-3xl flex items-center justify-center shadow-2xl border-2 ${
+                <div className={`w-14 h-14 mx-auto rounded-2xl flex items-center justify-center border ${
                   isClaimed
-                    ? 'bg-emerald-600 border-emerald-400 shadow-md'
-                    : 'bg-amber-500 border-amber-300 shadow-md'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-[#13734D] dark:text-[#64D6A1]'
+                    : 'bg-[#FFB034] border-amber-400 text-[#17212F]'
                 }`}>
-                  <Gift className={`w-10 h-10 ${isClaimed ? 'text-white' : 'text-slate-950 fill-amber-200'}`} />
+                  <Gift className="w-7 h-7" />
                 </div>
 
                 <div className="space-y-1">
-                  <span className={`text-[10px] font-black uppercase tracking-wider ${isClaimed ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-800 dark:text-amber-400'}`}>
-                    {isClaimed ? '✓ Bonus Telah Diklaim' : 'Bonus Peti Harta Karun'}
+                  <span className={`text-xs font-bold ${isClaimed ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`}>
+                    {isClaimed ? 'Bonus Telah Diklaim' : 'Bonus Toolkit'}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-amber-800 dark:text-amber-300">{unboxedChest.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                  <h3 className="text-xl font-bold text-[#17212F] dark:text-white">{unboxedChest.title}</h3>
+                  <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8]">
                     {unboxedChest.description}
                   </p>
                 </div>
 
                 {/* Bonus Mini Tutorial Preview */}
-                <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-left space-y-3 text-xs">
-                  <div className="font-extrabold text-amber-800 dark:text-amber-300 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-left space-y-3 text-xs">
+                  <div className="font-bold text-[#17212F] dark:text-white flex items-center justify-between border-b border-[#D7DEE7] dark:border-[#344154] pb-2 gap-2">
                     <span>Mini Tutorial: {unboxedChest.bonusToolName}</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full border ${
+                    <span className={`text-[11px] px-2 py-0.5 rounded-md font-bold shrink-0 ${
                       isClaimed
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40'
-                        : 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40'
+                        ? 'bg-emerald-50 text-[#13734D] dark:bg-emerald-950/50 dark:text-[#64D6A1]'
+                        : 'bg-amber-50 text-[#A94F00] dark:bg-amber-950/50 dark:text-[#FFC15C]'
                     }`}>
-                      {isClaimed ? `✓ Sudah Diklaim (+${unboxedChest.xpReward} XP)` : `+${unboxedChest.xpReward} XP`}
+                      {isClaimed ? `Diklaim (+${unboxedChest.xpReward} XP)` : `+${unboxedChest.xpReward} XP`}
                     </span>
                   </div>
 
-                  <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                  <p className="text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
                     {unboxedChest.miniTutorial.overview}
                   </p>
 
                   <div className="space-y-1 pt-1">
-                    <span className="font-bold text-slate-700 dark:text-slate-200 block">Pro Tips:</span>
-                    <ul className="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 font-medium">
+                    <span className="font-bold text-[#17212F] dark:text-white block">Tips Praktis:</span>
+                    <ul className="list-disc list-inside space-y-1 text-[#475569] dark:text-[#C0CAD8]">
                       {unboxedChest.miniTutorial.keyTips.map((tip, idx) => (
                         <li key={idx}>{tip}</li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-amber-900 dark:text-amber-200 select-all">
-                    <span className="text-[9px] text-slate-600 dark:text-slate-400 font-sans block mb-1">Contoh Prompt:</span>
+                  <div className="p-3 rounded-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] font-mono text-[11px] text-[#17212F] dark:text-[#F1F5F9] select-all">
+                    <span className="text-[10px] text-[#475569] dark:text-[#C0CAD8] font-sans block mb-1">Contoh Prompt:</span>
                     {unboxedChest.miniTutorial.samplePrompt}
                   </div>
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => {
                     if (isClaimed) {
                       setUnboxedChest(null);
@@ -1406,13 +1377,13 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       handleClaimChest(unboxedChest);
                     }
                   }}
-                  className={`w-full py-3.5 rounded-2xl font-bold text-xs shadow-md transition-all cursor-pointer ${
+                  className={`w-full min-h-[44px] py-3 rounded-xl font-bold text-xs transition-colors cursor-pointer ${
                     isClaimed
-                      ? 'bg-slate-800 hover:bg-slate-700 text-white'
-                      : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/10'
+                      ? 'bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white'
+                      : 'bg-[#FFB034] hover:bg-amber-400 text-[#17212F]'
                   }`}
                 >
-                  {isClaimed ? '✓ Peti Sudah Diklaim (Tutup Tutorial)' : `Buka Peti & Klaim (+${unboxedChest.xpReward} XP)`}
+                  {isClaimed ? 'Tutup Tutorial' : `Klaim Bonus (+${unboxedChest.xpReward} XP)`}
                 </button>
               </motion.div>
             </div>
@@ -1425,44 +1396,48 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       {/* ========================================================================= */}
       <AnimatePresence>
         {activeCheckpoint && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-indigo-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-4 text-slate-900 dark:text-white"
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.16 }}
+              className="relative w-full max-w-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg text-center space-y-4 text-[#17212F] dark:text-[#F1F5F9]"
             >
               <button
+                type="button"
+                aria-label="Tutup modal checkpoint"
                 onClick={() => setActiveCheckpoint(null)}
-                className="absolute top-4 right-4 p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="w-20 h-20 mx-auto rounded-3xl bg-indigo-600 flex items-center justify-center shadow-xl">
-                <Sparkles className="w-8 h-8 text-white" />
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FFB034] text-[#17212F] flex items-center justify-center">
+                <Award className="w-7 h-7" />
               </div>
 
-              <div className="space-y-2">
-                <span className="text-xs font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-widest block">
-                  Milestone Reached!
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C] block">
+                  Pencapaian Tahap
                 </span>
-                <h3 className="text-xl font-black text-amber-800 dark:text-amber-300">{activeCheckpoint.title}</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                <h3 className="text-xl font-bold text-[#17212F] dark:text-white">{activeCheckpoint.title}</h3>
+                <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
                   {activeCheckpoint.message}
                 </p>
               </div>
 
-              <div className="p-3 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-center gap-2">
-                <Award className="w-4 h-4 text-emerald-700 dark:text-emerald-300" />
-                <span>Gelar Lencana: {activeCheckpoint.levelBadge}</span>
+              <div className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#13734D] dark:text-[#64D6A1] flex items-center justify-center gap-2">
+                <Award className="w-4 h-4" />
+                <span>Lencana: {activeCheckpoint.levelBadge}</span>
               </div>
 
               <button
+                type="button"
                 onClick={() => setActiveCheckpoint(null)}
-                className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                className="w-full min-h-[44px] py-3 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs transition-colors cursor-pointer"
               >
-                Lanjutkan ke Kelompok Berikutnya
+                Lanjutkan Belajar
               </button>
             </motion.div>
           </div>
@@ -1474,73 +1449,76 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       {/* ========================================================================= */}
       <AnimatePresence>
         {showGraduationModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/75 overflow-y-auto">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-6 text-slate-900 dark:text-white my-8"
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.16 }}
+              className="relative w-full max-w-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg text-center space-y-6 text-[#17212F] dark:text-[#F1F5F9] my-8"
             >
               <button
+                type="button"
+                aria-label="Tutup pratinjau sertifikat"
                 onClick={() => setShowGraduationModal(false)}
-                className="absolute top-4 right-4 p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Certificate Canvas Preview */}
-              <div className="relative p-6 sm:p-8 rounded-2xl bg-slate-950 border-2 border-amber-400 shadow-2xl space-y-4 text-center overflow-hidden">
-
-                <div className="flex justify-between items-center border-b border-amber-500/30 pb-4">
-                  <div className="flex items-center gap-2 text-left">
-                    <Crown className="w-8 h-8 text-amber-400" />
+              <div className="relative p-6 sm:p-8 rounded-[18px] bg-[#111722] border border-[#344154] space-y-4 text-center text-white">
+                <div className="flex justify-between items-center border-b border-[#344154] pb-4 gap-3">
+                  <div className="flex items-center gap-2.5 text-left">
+                    <Award className="w-7 h-7 text-[#FFB034] shrink-0" />
                     <div>
-                      <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider block">
-                        AI NAVIGATOR ACADEMY
+                      <span className="text-[11px] font-bold text-[#FFC15C] block">
+                        AI Navigator Academy
                       </span>
-                      <span className="text-xs font-extrabold text-slate-900 dark:text-white">SERTIFIKAT KELULUSAN RESMI</span>
+                      <span className="text-xs font-bold text-white">Sertifikat Kelulusan Resmi</span>
                     </div>
                   </div>
-                  <span className="text-[10px] font-extrabold px-3 py-1 rounded-full bg-amber-500 text-slate-950">
-                    AI MASTER 2026
+                  <span className="text-[11px] font-bold px-3 py-1 rounded-md bg-[#FFB034] text-[#17212F] shrink-0">
+                    AI Master 2026
                   </span>
                 </div>
 
-                <div className="py-4 space-y-2">
-                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Sertifikat ini secara sah diberikan kepada:</span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">
+                <div className="py-3 space-y-2">
+                  <span className="text-xs text-[#C0CAD8] block">Sertifikat ini diberikan kepada:</span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#FFC15C] tracking-tight">
                     Praktisi LLM Master
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 max-w-lg mx-auto font-medium leading-relaxed">
-                    Atas keberhasilan menyelesaikan seluruh <strong>29 Modul Pembelajaran LLM Interaktif</strong>, mengumpulkan seluruh Peti Karun Spesialis, dan meraih nilai kuis tertinggi pada platform AI Navigator.
+                  <p className="text-xs text-[#C0CAD8] max-w-lg mx-auto leading-relaxed">
+                    Atas penyelesaian seluruh <strong className="text-white">18 Modul Pembelajaran AI Navigator</strong> serta asesmen interaktif pada program AI Navigator.
                   </p>
                 </div>
 
                 {/* Certificate Stats Grid */}
-                <div className="grid grid-cols-3 gap-2 py-3 bg-white dark:bg-[#0d1322] rounded-2xl border border-slate-200 dark:border-slate-800 text-xs">
+                <div className="grid grid-cols-3 gap-2 py-3 bg-[#1A2230] rounded-xl border border-[#344154] text-xs">
                   <div>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-medium">Modul Selesai</span>
-                    <strong className="text-amber-400 font-black text-base">{totalModules}/{totalModules}</strong>
+                    <span className="text-[11px] text-[#C0CAD8] block">Modul Selesai</span>
+                    <strong className="text-[#FFC15C] font-bold text-base tabular-nums">{totalModules}/{totalModules}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-medium">Total XP</span>
-                    <strong className="text-amber-400 font-black text-base">{progress.xp} XP</strong>
+                    <span className="text-[11px] text-[#C0CAD8] block">Total XP</span>
+                    <strong className="text-[#FFC15C] font-bold text-base tabular-nums">{progress.xp} XP</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-medium">Status Gelar</span>
-                    <strong className="text-emerald-400 font-black text-base">AI Master</strong>
+                    <span className="text-[11px] text-[#C0CAD8] block">Status Gelar</span>
+                    <strong className="text-[#64D6A1] font-bold text-base">AI Master</strong>
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center text-[10px] text-slate-500 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <span>ID Verifikasi: AINAV-2026-M29-CERT</span>
-                  <span>Diterbitkan: 29 Juli 2026</span>
+                <div className="flex justify-between items-center text-[11px] text-[#C0CAD8] pt-2 border-t border-[#344154]">
+                  <span>ID Verifikasi: AINAV-2026-M18-CERT</span>
+                  <span>Diterbitkan: 3 Desember 2026</span>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
+                  type="button"
                   onClick={() => {
                     alert('Sertifikat Digital berhasil diunduh dalam format PNG!');
                     
@@ -1576,13 +1554,13 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       
                       ctx.fillStyle = '#94a3b8';
                       ctx.font = '14px Arial';
-                      ctx.fillText('Atas keberhasilan menyelesaikan seluruh 29 Modul Pembelajaran LLM Interaktif,', canvas.width / 2, 400);
+                      ctx.fillText('Atas keberhasilan menyelesaikan seluruh 18 Modul Pembelajaran AI Interaktif,', canvas.width / 2, 400);
                       ctx.fillText('mengumpulkan seluruh Peti Karun Spesialis, dan meraih nilai kuis tertinggi.', canvas.width / 2, 430);
                       
                       ctx.fillStyle = '#64748b';
                       ctx.font = '12px Arial';
-                      ctx.fillText('ID Verifikasi: AINAV-2026-M29-CERT', canvas.width / 2, 520);
-                      ctx.fillText('Diterbitkan: 29 Juli 2026', canvas.width / 2, 540);
+                      ctx.fillText('ID Verifikasi: AINAV-2026-M18-CERT', canvas.width / 2, 520);
+                      ctx.fillText('Diterbitkan: 3 Desember 2026', canvas.width / 2, 540);
                       
                       const dataUrl = canvas.toDataURL('image/png');
                       const link = document.createElement('a');
@@ -1593,14 +1571,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       document.body.removeChild(link);
                     }
                   }}
-                  className="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Unduh Sertifikat Digital (PNG)</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => setShowGraduationModal(false)}
-                  className="px-6 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs transition-colors cursor-pointer"
                 >
                   Tutup
                 </button>

@@ -51,10 +51,8 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-slate-950/80 animate-fadeIn">
-      <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-slate-900 dark:text-white space-y-6 overflow-hidden">
-        {/* Soft Background Accent Glow */}
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+    <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-[#17212F]/70">
+      <div className="relative w-full max-w-md bg-white dark:bg-[#1A2230] rounded-[24px] shadow-lg border border-[#D7DEE7] dark:border-[#344154] p-6 sm:p-8 text-[#17212F] dark:text-[#F1F5F9] space-y-6 overflow-hidden">
 
         {/* Close / Remind Me Later Button (Min 44x44px touch target) */}
         <button

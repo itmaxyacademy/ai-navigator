@@ -30,34 +30,34 @@ export interface DomainSkill {
 
 const DOMAIN_DEFINITIONS = [
   {
+    key: 'fondasi',
+    domain: 'Fondasi & Limitasi AI',
+    shortDomain: 'Fondasi AI',
+    moduleIds: [1, 2, 3],
+  },
+  {
+    key: 'etika_4d',
+    domain: 'Etika, Regulasi & 4D',
+    shortDomain: 'Etika & 4D',
+    moduleIds: [4, 5],
+  },
+  {
     key: 'prompting',
-    domain: 'Prompt Engineering',
+    domain: 'Effective Prompting & RCTF-A',
     shortDomain: 'Prompting',
-    moduleIds: [1, 10, 11, 21],
+    moduleIds: [6, 7, 8],
   },
   {
-    key: 'llm_theory',
-    domain: 'Teori & Arsitektur LLM',
-    shortDomain: 'Arsitektur LLM',
-    moduleIds: [2, 3, 4, 7],
+    key: 'workspaces',
+    domain: 'Gemini, GPT, Claude & NotebookLM',
+    shortDomain: 'Platform AI',
+    moduleIds: [9, 10, 11, 12],
   },
   {
-    key: 'rag_knowledge',
-    domain: 'RAG & Pengetahuan',
-    shortDomain: 'RAG & Data',
-    moduleIds: [5, 8, 22],
-  },
-  {
-    key: 'multimodal',
-    domain: 'Generasi Multimodal',
-    shortDomain: 'Multimodal',
-    moduleIds: [12, 13, 14, 15, 16],
-  },
-  {
-    key: 'tools_workflow',
-    domain: 'Tools & Produktivitas',
-    shortDomain: 'Tools AI',
-    moduleIds: [6, 9, 17, 18, 19, 20, 23],
+    key: 'builder_ext',
+    domain: 'AI Studio, MCP, Skills & Lanskap',
+    shortDomain: 'Builder & AI',
+    moduleIds: [13, 14, 15, 16, 17, 18],
   },
 ];
 
@@ -83,9 +83,9 @@ export const SkillRadarChartWidget: React.FC<SkillRadarChartWidgetProps> = React
         if (isCompleted) {
           completedCount++;
           const quizScore = progress.moduleScores[m.id];
-          const maxQuestions = m.content.quiz.length || 1;
+          const maxQuestions = Math.max(m.content.quiz.length, 10);
           if (quizScore !== undefined) {
-            totalScoreSum += (quizScore / maxQuestions) * 100;
+            totalScoreSum += Math.min(100, (quizScore / maxQuestions) * 100);
           } else {
             totalScoreSum += 80;
           }
@@ -131,21 +131,18 @@ export const SkillRadarChartWidget: React.FC<SkillRadarChartWidgetProps> = React
   const activeRecModule = modules.find((m) => m.id === activeDomain.recommendationModuleId);
 
   return (
-    <div className={`bg-white border-slate-200 text-slate-900 dark:bg-[#0d1322] dark:border-slate-800 dark:text-white border rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden space-y-4 ${className}`}>
+    <div className={`bg-white border-[#D7DEE7] text-[#17212F] dark:bg-[#1A2230] dark:border-[#344154] dark:text-[#F1F5F9] border rounded-[18px] p-4 sm:p-5 relative overflow-hidden space-y-4 ${className}`}>
       {/* Header */}
-      <div className="relative z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
+      <div className="flex items-center justify-between border-b border-[#D7DEE7] dark:border-[#344154] pb-3 gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="p-2.5 rounded-xl bg-indigo-500/10 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 shrink-0">
-            <Target className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] shrink-0">
+            <Target className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight break-words">Radar Kompetensi AI</h3>
-              <span className="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0">
-                Pemetaan Skill
-              </span>
+              <h3 className="text-sm font-bold text-[#17212F] dark:text-white tracking-tight break-words">Radar Kompetensi AI</h3>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+            <p className="text-xs text-[#475569] dark:text-[#C0CAD8] truncate">
               Evaluasi tingkat keahlian dalam 5 bidang utama LLM
             </p>
           </div>

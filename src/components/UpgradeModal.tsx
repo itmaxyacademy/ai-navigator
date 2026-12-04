@@ -179,8 +179,8 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md overflow-y-auto p-4 sm:p-6 flex justify-center">
-      <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-6xl w-full p-5 sm:p-8 space-y-4 shadow-2xl text-slate-900 dark:text-white animate-fadeIn m-auto">
+    <div className="fixed inset-0 z-50 bg-[#17212F]/70 overflow-y-auto p-4 sm:p-6 flex justify-center">
+      <div className="relative bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-6xl w-full p-5 sm:p-8 space-y-4 shadow-lg text-[#17212F] dark:text-[#F1F5F9] m-auto">
         {/* Close Button (Min 44x44px touch target) */}
         <button
           onClick={onClose}
@@ -208,11 +208,11 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
             {targetModuleId ? (
               <>
-                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>{currentTier === 'free' ? ' (hanya dapat mengakses Modul 1 hingga Modul 3)' : ''}. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">29 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
+                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>{currentTier === 'free' ? ' (hanya dapat mengakses Modul 1 hingga Modul 3)' : ''}. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">18 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
               </>
             ) : (
               <>
-                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">29 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
+                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">18 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
               </>
             )}
           </p>
@@ -286,7 +286,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Cocok untuk eksplorasi awal — coba 3 modul pengenalan AI tanpa biaya
+                Cocok untuk eksplorasi awal: coba 3 modul fondasi AI tanpa biaya
               </p>
 
               <div className="pt-2">
@@ -342,12 +342,12 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">Tier 1: Belajar Basic</h3>
                 </div>
                 <span className="px-3.5 py-1 rounded-full bg-[#ffb034]/20 border border-[#ffb034]/50 text-slate-900 text-xs font-mono font-black shrink-0 shadow-xs">
-                  21 JP
+                  10 MODUL
                 </span>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                21 Hari pembelajaran mandiri untuk membangun dasar AI &amp; portfolio awal
+                Pembelajaran mandiri Modul 1-10 untuk membangun etika, 4D &amp; RCTF-A, serta ekosistem Gemini &amp; GPT
               </p>
 
               <div className="pt-2">
@@ -376,7 +376,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               <ul className="space-y-3.5 text-xs sm:text-sm text-slate-700 pt-4 border-t border-slate-100">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
-                  <span>21 modul belajar atur sendiri waktumu</span>
+                  <span>10 modul belajar terstruktur atur sendiri waktumu</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
@@ -384,7 +384,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
-                  <span>Sertifikat Penyelesaian Program (21 JP)</span>
+                  <span>Sertifikat Penyelesaian Program (10 Modul / 10 JP)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
@@ -416,14 +416,14 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
             </button>
           </div>
 
- {/* CARD 3: TIER 2: FULL MENTORING & CAAI CERTIFICATION (DARK SLEEK GOLD) */}
-          <div className={`p-6 sm:p-7 rounded-[2rem] bg-slate-900 text-white border-2 border-[#ffb034] shadow-2xl shadow-[#ffb034]/15 relative flex flex-col justify-between space-y-6 transition-all ${
+          {/* CARD 3: TIER 2: FULL MENTORING & CAAI CERTIFICATION */}
+          <div className={`p-6 sm:p-7 rounded-[18px] bg-[#1A2230] text-white border-2 border-[#FFB034] shadow-md relative flex flex-col justify-between space-y-6 transition-colors ${
             currentTier === 'tier2'
-              ? 'ring-2 ring-[#ffb034]/70'
+              ? 'ring-2 ring-[#FFB034]/60'
               : ''
           }`}>
-            <div className="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-[#ffb034] text-slate-900 font-black text-[10px] uppercase tracking-wider shadow-md">
-              RECOMMENDED CERTIFICATION
+            <div className="absolute -top-3.5 right-6 px-3.5 py-1 rounded-lg bg-[#FFB034] text-[#17212F] font-bold text-[11px]">
+              Rekomendasi Sertifikasi
             </div>
 
             <div className="space-y-4">
@@ -437,12 +437,12 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   </h3>
                 </div>
                 <span className="px-3.5 py-1 rounded-full bg-[#ffb034] text-slate-900 text-xs font-mono font-black shrink-0 shadow-md">
-                  28 JP
+                  18 MODUL
                 </span>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                28 Hari lengkap dengan mentoring + capstone project untuk CV &amp; LinkedIn-mu
+                Akses penuh 18 Modul + mentoring + capstone project untuk CV &amp; LinkedIn-mu
               </p>
 
               <div className="pt-2">
@@ -479,15 +479,15 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Dibimbing membuat karya nyata pakai AI — step by step, dinilai mentor</span>
+                  <span>Dibimbing membuat karya nyata pakai AI secara bertahap dan dinilai mentor</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
- <span>Sertifikat Resmi Certified Applied AI Level 1 (28 JP)</span>
+                  <span>Sertifikat Resmi Certified Applied AI Level 1 (18 JP)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Lencana digital terverifikasi — tambahkan ke CV dan LinkedIn</span>
+                  <span>Lencana digital terverifikasi untuk ditambahkan ke CV dan LinkedIn</span>
                 </li>
               </ul>
             </div>

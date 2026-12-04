@@ -73,7 +73,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
   const isPaid = invoice?.status === 'paid' || invoice?.status === 'PAID' || invoice?.status === 'SETTLED';
 
   return (
-    <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-[#17212F]/70">
       {/* Print Styles Injection */}
       <style>{`
         @media print {
@@ -102,7 +102,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
 
       <div
         id="printable-invoice"
-        className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto"
+        className="relative w-full max-w-2xl bg-white dark:bg-[#1A2230] rounded-[24px] shadow-lg border border-[#D7DEE7] dark:border-[#344154] overflow-hidden my-auto"
       >
         {/* Header Actions (hidden on print) */}
         <div className="no-print flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">

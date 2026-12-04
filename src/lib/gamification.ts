@@ -126,12 +126,12 @@ export function isCertificateEligible(progress: { completedModules?: number[]; u
   const hasTier1 = Boolean(progress?.hasTier1 || progress?.paidTiers?.includes('tier1') || userTier === 'tier1' || hasTier2);
 
   if (hasTier2) {
-    // Tier 2 requires 100% completion of ALL 29 modules (Modul 1 through Modul 29)
-    const requiredModules = Array.from({ length: 29 }, (_, i) => i + 1);
+    // Tier 2 requires 100% completion of ALL 18 modules (Modul 1 through Modul 18)
+    const requiredModules = Array.from({ length: 18 }, (_, i) => i + 1);
     return requiredModules.every((id) => completed.includes(id));
   } else if (hasTier1) {
-    // Tier 1 requires 100% completion of ALL 22 modules (Modul 1 through Modul 22)
-    const requiredModules = Array.from({ length: 22 }, (_, i) => i + 1);
+    // Tier 1 requires 100% completion of ALL 10 modules (Modul 1 through Modul 10)
+    const requiredModules = Array.from({ length: 10 }, (_, i) => i + 1);
     return requiredModules.every((id) => completed.includes(id));
   }
 

@@ -59,10 +59,17 @@ export const ClaudeReplica: React.FC = () => {
 
   // Chat execution state
   const [inputPrompt, setInputPrompt] = useState('');
-  const [messages, setMessages] = useState<Array<{ sender: 'user' | 'ai'; text: string; hasArtifact?: boolean }>>([]);
+  const [messages, setMessages] = useState<Array<{ sender: 'user' | 'ai'; text: string; hasArtifact?: boolean; thoughtSteps?: string[] }>>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const [showArtifactPanel, setShowArtifactPanel] = useState(true);
+  const [showArtifactPanel, setShowArtifactPanel] = useState(false);
+  const [artifactTab, setArtifactTab] = useState<'preview' | 'code'>('preview');
+  const [activeProject, setActiveProject] = useState<string | null>('Project: SOP & Kebijakan UU PDP');
+  const [activeStyle, setActiveStyle] = useState<'Normal' | 'Concise' | 'Explanatory' | 'Formal'>('Normal');
+  const [isExtendedThinking, setIsExtendedThinking] = useState(true);
+  const [connectedMcps, setConnectedMcps] = useState<string[]>(['Google Drive MCP']);
+  const [activeSubPanel, setActiveSubPanel] = useState<'none' | 'connectors' | 'styles' | 'projects' | 'skills'>('none');
+  const [activeSkill, setActiveSkill] = useState<string>('contract-audit.skill.md');
   const [recentsPage, setRecentsPage] = useState(0);
   const RECENTS_PER_PAGE = 3;
 
@@ -274,19 +281,42 @@ export const ClaudeReplica: React.FC = () => {
     setIsLoading(true);
 
     setTimeout(() => {
-      let aiText = `[Respon Simulasi Claude (${selectedModel})]\n\nTerima kasih! Saya telah memproses instruksi Anda: "${textToSend}" dengan kemampuan analisis mendalam dan bahasa yang alami.\n\n` +
-        `• **Gaya Bahasa**: Responsif, terstruktur, dan bernada alami tanpa frasa kaku.\n` +
-        `• **Fitur Pendukung**: Anda dapat menguji fitur Artifacts di sebelah kanan untuk melihat hasil generasi visual atau komponen terpisah.`;
-      
-      let hasArtifact = false;
-      if (textToSend.toLowerCase().includes('code') || textToSend.toLowerCase().includes('buatkan') || textToSend.toLowerCase().includes('ui') || textToSend.toLowerCase().includes('gambar')) {
-        hasArtifact = true;
- aiText += `\n\n **Artifacts Diperbarui**: Jendela pratinjau komponen React interaktif telah dirender secara live di panel samping!`;
+      const mcpTrace = connectedMcps.length > 0
+        ? `[Tool Call MCP Aktif (${connectedMcps.join(', ')})]: Membaca dokumen referensi di ruang kerja secara Read-Only.\n\n`
+        : '';
+      const styleNote = activeStyle === 'Concise'
+        ? 'Ringkas & Padat (Style: Concise)'
+        : activeStyle === 'Formal'
+        ? 'Resmi & Terstruktur (Style: Formal)'
+        : activeStyle === 'Explanatory'
+        ? 'Edukatif Bertahap (Style: Explanatory)'
+        : 'Alami & Seimbang (Style: Normal)';
+      const projectNote = activeProject ? `\n• **Konteks Project**: ${activeProject} (2 dokumen acuan dimuat).` : '';
+      const searchNote = isWebSearchEnabled ? `\n• **Web Search**: Aktif (sitasi terverifikasi).` : '';
+
+      let aiText = `${mcpTrace}[Respon Simulasi Claude (${selectedModel})]\n\nMenjawab instruksi: "${textToSend}"\n• **Gaya Bahasa**: ${styleNote}${projectNote}${searchNote}`;
+
+      const hasArtifact =
+        showArtifactPanel ||
+        /code|buatkan|ui|gambar|tabel|kalkulator|diagram/i.test(textToSend);
+      if (hasArtifact) {
+        setShowArtifactPanel(true);
+        aiText += `\n• **Artifacts Live**: Komponen interaktif & kode telah diperbarui pada panel Artifacts di sebelah kanan.`;
       }
 
-      setMessages(prev => [...prev, { sender: 'ai', text: aiText, hasArtifact }]);
+      const thoughtSteps = isExtendedThinking
+        ? [
+            `1. Memeriksa batas konteks (${activeProject || 'Chat Bebas'}) & Skill aktif (${activeSkill}).`,
+            connectedMcps.length > 0
+              ? `2. Memanggil MCP Read-Only (${connectedMcps.join(', ')}) dan memvalidasi tidak ada PII bocor.`
+              : `2. Menyusun struktur jawaban dengan Style "${activeStyle}".`,
+            `3. Memisahkan keluaran interaktif ke panel Artifacts agar mudah ditinjau.`,
+          ]
+        : undefined;
+
+      setMessages(prev => [...prev, { sender: 'ai', text: aiText, hasArtifact, thoughtSteps }]);
       setIsLoading(false);
-    }, 450);
+    }, 380);
   };
 
   const handleCopyMessage = (index: number, text: string) => {
@@ -463,61 +493,70 @@ export const ClaudeReplica: React.FC = () => {
               </div>
 
               <div
-                onClick={() => handleOpenModal('projects')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-left group cursor-pointer"
+                onClick={() => setActiveSubPanel(p => p === 'projects' ? 'none' : 'projects')}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-colors text-left group cursor-pointer ${
+                  activeProject ? 'bg-amber-500/10 text-amber-300' : 'text-neutral-300 hover:bg-neutral-800/80'
+                }`}
               >
                 <div className="flex items-center gap-2.5 flex-wrap max-w-full">
-                  <Folder className="w-4 h-4 text-neutral-400" />
+                  <Folder className="w-4 h-4 text-amber-400" />
                   <span>Projects</span>
                 </div>
                 <button
                   onClick={(e) => { e.stopPropagation(); handleOpenModal('projects'); }}
-                  className="opacity-0 group-hover:opacity-100 text-amber-400"
+                  className="opacity-70 hover:opacity-100 text-amber-400"
+                  title="Penjelasan fitur Projects"
                 >
                   <HelpCircle className="w-3 h-3" />
                 </button>
               </div>
 
               <button
-                onClick={() => handleOpenModal('artifacts')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-left group"
+                onClick={() => setShowArtifactPanel(v => !v)}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-colors text-left group cursor-pointer ${
+                  showArtifactPanel ? 'bg-amber-500/15 text-amber-300' : 'text-neutral-300 hover:bg-neutral-800/80'
+                }`}
               >
                 <div className="flex items-center gap-2.5 flex-wrap max-w-full">
                   <Layers className="w-4 h-4 text-amber-400" />
                   <span>Artifacts</span>
                 </div>
                 <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
-                  Live
+                  {showArtifactPanel ? 'On' : 'Buka'}
                 </span>
               </button>
 
               <button
-                onClick={() => handleOpenModal('code')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-left group"
+                onClick={() => {
+                  setIsExtendedThinking(v => !v);
+                  setActiveSubPanel('none');
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-colors text-left group cursor-pointer ${
+                  isExtendedThinking ? 'bg-indigo-500/15 text-indigo-300' : 'text-neutral-300 hover:bg-neutral-800/80'
+                }`}
               >
                 <div className="flex items-center gap-2.5 flex-wrap max-w-full">
-                  <Code className="w-4 h-4 text-neutral-400" />
-                  <span>Code</span>
+                  <Code className="w-4 h-4 text-indigo-400" />
+                  <span>Extended Thinking</span>
                 </div>
-                <span className="text-[10px] text-neutral-400 bg-neutral-800 px-1.5 py-0.5 rounded border border-neutral-700">
-                  Upgrade
+                <span className="text-[10px] text-indigo-300 bg-neutral-800 px-1.5 py-0.5 rounded border border-neutral-700">
+                  {isExtendedThinking ? 'Aktif' : 'Off'}
                 </span>
               </button>
 
               <div
-                onClick={() => handleOpenModal('customize')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-left group cursor-pointer"
+                onClick={() => setActiveSubPanel(p => p === 'connectors' ? 'none' : 'connectors')}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-colors text-left group cursor-pointer ${
+                  activeSubPanel === 'connectors' ? 'bg-emerald-500/15 text-emerald-300' : 'text-neutral-300 hover:bg-neutral-800/80'
+                }`}
               >
                 <div className="flex items-center gap-2.5 flex-wrap max-w-full">
-                  <Sliders className="w-4 h-4 text-neutral-400" />
-                  <span>Customize</span>
+                  <Sliders className="w-4 h-4 text-emerald-400" />
+                  <span>Connectors (MCP)</span>
                 </div>
-                <button
-                  onClick={(e) => { e.stopPropagation(); handleOpenModal('customize'); }}
-                  className="opacity-0 group-hover:opacity-100 text-amber-400"
-                >
-                  <HelpCircle className="w-3 h-3" />
-                </button>
+                <span className="text-[10px] font-bold text-emerald-300">
+                  {connectedMcps.length}
+                </span>
               </div>
             </div>
 
@@ -743,17 +782,136 @@ export const ClaudeReplica: React.FC = () => {
               <span className="text-amber-400 font-bold">Upgrade</span>
             </button>
 
-            {/* Top Right Feedback / Ghost Icon */}
+            {/* Top Right Controls: Style, Connectors, Artifacts Toggle */}
             <div className="flex items-center gap-2 text-neutral-400 flex-wrap max-w-full">
               <button
-                onClick={() => handleOpenModal('artifacts')}
-                className="p-1.5 hover:text-white hover:bg-neutral-800 rounded-lg text-xs flex items-center gap-1 text-amber-400 flex-wrap max-w-full"
+                type="button"
+                onClick={() => setActiveSubPanel(p => p === 'styles' ? 'none' : 'styles')}
+                className="px-2.5 py-1 hover:text-white bg-neutral-800/80 hover:bg-neutral-700 rounded-lg text-[11px] font-medium text-neutral-200 cursor-pointer"
+              >
+                Style: <strong className="text-amber-400">{activeStyle}</strong>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowArtifactPanel(v => !v)}
+                className={`px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 cursor-pointer transition-colors ${
+                  showArtifactPanel
+                    ? 'bg-amber-500 text-neutral-950 font-bold'
+                    : 'hover:text-white bg-neutral-800/80 text-amber-400'
+                }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Artifacts</span>
+                <span className="hidden sm:inline">{showArtifactPanel ? 'Tutup Artifacts' : 'Buka Artifacts'}</span>
               </button>
             </div>
           </div>
+
+          {/* Interactive Active State Bar + Sub-Panel Drawer */}
+          {(activeSubPanel !== 'none' || connectedMcps.length > 0 || activeProject) && (
+            <div className="px-4 py-2 bg-[#1a1a1a] border-b border-neutral-800 space-y-2 text-[11px]">
+              <div className="flex flex-wrap items-center gap-2 text-neutral-300">
+                {activeProject && (
+                  <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">
+                    {activeProject}
+                  </span>
+                )}
+                {connectedMcps.map(mcp => (
+                  <span key={mcp} className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
+                    MCP: {mcp}
+                  </span>
+                ))}
+                {isExtendedThinking && (
+                  <span className="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-semibold">
+                    Extended Thinking: On
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveSubPanel(p => p === 'connectors' ? 'none' : 'connectors')}
+                  className="ml-auto text-amber-400 hover:underline font-semibold cursor-pointer"
+                >
+                  Atur MCP / Project / Style
+                </button>
+              </div>
+
+              {activeSubPanel === 'connectors' && (
+                <div className="p-2.5 rounded-xl bg-[#242424] border border-neutral-700 flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-white mr-1">Hubungkan Connector MCP:</span>
+                  {['Google Drive MCP', 'GitHub MCP', 'Slack MCP'].map(mcp => {
+                    const active = connectedMcps.includes(mcp);
+                    return (
+                      <button
+                        key={mcp}
+                        type="button"
+                        onClick={() => setConnectedMcps(prev => active ? prev.filter(x => x !== mcp) : [...prev, mcp])}
+                        className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                          active
+                            ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                            : 'bg-neutral-800 border-neutral-700 text-neutral-300'
+                        }`}
+                      >
+                        {active ? `✓ ${mcp}` : `+ Hubungkan ${mcp}`}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {activeSubPanel === 'styles' && (
+                <div className="p-2.5 rounded-xl bg-[#242424] border border-neutral-700 flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-white mr-1">Pilih Style Jawaban:</span>
+                  {(['Normal', 'Concise', 'Explanatory', 'Formal'] as const).map(st => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => { setActiveStyle(st); setActiveSubPanel('none'); }}
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                        activeStyle === st ? 'bg-amber-500 text-neutral-950 border-amber-400' : 'bg-neutral-800 text-neutral-300 border-neutral-700'
+                      }`}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeSubPanel === 'projects' && (
+                <div className="p-2.5 rounded-xl bg-[#242424] border border-neutral-700 flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-white mr-1">Pilih Project Claude:</span>
+                  {[null, 'Project: SOP & Kebijakan UU PDP', 'Project: Riset Produk UMKM'].map(prj => (
+                    <button
+                      key={prj || 'none'}
+                      type="button"
+                      onClick={() => { setActiveProject(prj); setActiveSubPanel('none'); }}
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                        activeProject === prj ? 'bg-amber-500 text-neutral-950 border-amber-400' : 'bg-neutral-800 text-neutral-300 border-neutral-700'
+                      }`}
+                    >
+                      {prj || 'Chat Umum (Tanpa Project)'}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeSubPanel === 'skills' && (
+                <div className="p-2.5 rounded-xl bg-[#242424] border border-neutral-700 flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-white mr-1">Aktifkan SKILL.md:</span>
+                  {['contract-audit.skill.md', 'sop-writer.skill.md', 'rctfa-reviewer.skill.md'].map(sk => (
+                    <button
+                      key={sk}
+                      type="button"
+                      onClick={() => { setActiveSkill(sk); setActiveSubPanel('none'); }}
+                      className={`px-2.5 py-1 rounded-lg border font-mono text-[11px] font-bold cursor-pointer ${
+                        activeSkill === sk ? 'bg-amber-500 text-neutral-950 border-amber-400' : 'bg-neutral-800 text-neutral-300 border-neutral-700'
+                      }`}
+                    >
+                      {sk}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Main Content View (Empty State vs Active Messages) */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 max-h-[520px] min-w-0">
@@ -830,8 +988,8 @@ export const ClaudeReplica: React.FC = () => {
                           </button>
 
                           <button
-                            onClick={() => { handleOpenModal('projects'); setIsPlusMenuOpen(false); }}
-                            className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left"
+                            onClick={() => { setActiveSubPanel('projects'); setIsPlusMenuOpen(false); }}
+                            className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left cursor-pointer"
                           >
                             <div className="flex items-center gap-2 flex-wrap max-w-full">
                               <Folder className="w-3.5 h-3.5 text-neutral-400" />
@@ -841,43 +999,49 @@ export const ClaudeReplica: React.FC = () => {
                           </button>
 
                           <button
-                            onClick={() => { handleOpenModal('code'); setIsPlusMenuOpen(false); }}
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left flex-wrap max-w-full"
+                            onClick={() => {
+                              setConnectedMcps(prev => prev.includes('GitHub MCP') ? prev : [...prev, 'GitHub MCP']);
+                              setIsPlusMenuOpen(false);
+                            }}
+                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left flex-wrap max-w-full cursor-pointer"
                           >
                             <Github className="w-3.5 h-3.5 text-neutral-400" />
-                            <span>Add from GitHub</span>
+                            <span>Add from GitHub (MCP)</span>
                           </button>
 
                           <div className="border-t border-neutral-700 my-1" />
 
                           <button
-                            onClick={() => { handleOpenModal('plus-menu'); setIsPlusMenuOpen(false); }}
-                            className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left"
+                            onClick={() => { setActiveSubPanel('skills'); setIsPlusMenuOpen(false); }}
+                            className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left cursor-pointer"
                           >
                             <div className="flex items-center gap-2 flex-wrap max-w-full">
                               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                              <span>Skills</span>
+                              <span>Skills ({activeSkill})</span>
                             </div>
                             <span className="text-neutral-500">&gt;</span>
                           </button>
 
                           <button
-                            onClick={() => { handleOpenModal('plus-menu'); setIsPlusMenuOpen(false); }}
-                            className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left"
+                            onClick={() => { setActiveSubPanel('connectors'); setIsPlusMenuOpen(false); }}
+                            className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left cursor-pointer"
                           >
                             <div className="flex items-center gap-2 flex-wrap max-w-full">
-                              <Layers className="w-3.5 h-3.5 text-neutral-400" />
-                              <span>Add connector</span>
+                              <Layers className="w-3.5 h-3.5 text-emerald-400" />
+                              <span>Add connector (MCP)</span>
                             </div>
                             <span className="text-neutral-500">&gt;</span>
                           </button>
 
                           <button
-                            onClick={() => { handleOpenModal('plus-menu'); setIsPlusMenuOpen(false); }}
-                            className="w-full flex items-center gap-2 px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left flex-wrap max-w-full"
+                            onClick={() => { setActiveSubPanel('styles'); setIsPlusMenuOpen(false); }}
+                            className="w-full flex items-center justify-between px-3 py-2 hover:bg-neutral-700/60 rounded-xl text-neutral-200 text-left cursor-pointer"
                           >
-                            <Wand2 className="w-3.5 h-3.5 text-neutral-400" />
-                            <span>Add plugins...</span>
+                            <div className="flex items-center gap-2 flex-wrap max-w-full">
+                              <Palette className="w-3.5 h-3.5 text-amber-400" />
+                              <span>Use style ({activeStyle})</span>
+                            </div>
+                            <span className="text-neutral-500">&gt;</span>
                           </button>
 
                           <div className="border-t border-neutral-700 my-1" />
@@ -1059,6 +1223,19 @@ export const ClaudeReplica: React.FC = () => {
                         )}
                       </div>
 
+                      {msg.thoughtSteps && msg.thoughtSteps.length > 0 && (
+                        <details className="rounded-xl bg-[#1a1a1a] border border-neutral-700 p-2.5 text-[11px] text-neutral-300">
+                          <summary className="cursor-pointer font-semibold text-indigo-300">
+                            Thought process (Extended Thinking · 3 langkah)
+                          </summary>
+                          <ul className="mt-2 space-y-1 pl-3 text-neutral-400">
+                            {msg.thoughtSteps.map((ts, tIdx) => (
+                              <li key={tIdx}>{ts}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+
                       <FormattedOutput text={msg.text} className="font-sans text-xs" />
 
                       {/* Claude Artifacts Window Panel Mockup */}
@@ -1118,6 +1295,73 @@ export const ClaudeReplica: React.FC = () => {
           )}
 
         </main>
+
+        {/* Live Split-Screen Claude Artifacts Side Panel */}
+        {showArtifactPanel && viewMode === 'desktop' && (
+          <aside className="w-72 xl:w-80 bg-[#171717] border-l border-neutral-800 flex flex-col justify-between shrink-0">
+            <div className="p-3.5 border-b border-neutral-800 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <span className="text-[11px] font-bold text-amber-400 block truncate">
+                  Artifacts: Margin &amp; Audit Widget
+                </span>
+                <span className="text-[10px] text-neutral-400">v1 · Live Sandbox</span>
+              </div>
+              <div className="flex items-center gap-1 bg-neutral-800 p-0.5 rounded-lg text-[10px]">
+                <button
+                  type="button"
+                  onClick={() => setArtifactTab('preview')}
+                  className={`px-2 py-1 rounded cursor-pointer font-bold ${
+                    artifactTab === 'preview' ? 'bg-amber-500 text-neutral-950' : 'text-neutral-300'
+                  }`}
+                >
+                  Preview
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setArtifactTab('code')}
+                  className={`px-2 py-1 rounded cursor-pointer font-bold ${
+                    artifactTab === 'code' ? 'bg-amber-500 text-neutral-950' : 'text-neutral-300'
+                  }`}
+                >
+                  Code
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 flex-1 overflow-y-auto text-xs">
+              {artifactTab === 'preview' ? (
+                <div className="p-4 rounded-xl bg-[#222222] border border-neutral-700 space-y-3">
+                  <h4 className="font-bold text-white text-sm">Checklist Kepatuhan Prompt</h4>
+                  <ul className="space-y-2 text-[11px] text-neutral-300">
+                    <li>[✓] Role &amp; Context terpisah dari data PII</li>
+                    <li>[✓] Project: {activeProject || 'Umum'}</li>
+                    <li>[✓] MCP Active: {connectedMcps.join(', ') || 'None'}</li>
+                    <li>[✓] Style: {activeStyle}</li>
+                  </ul>
+                  <button
+                    type="button"
+                    onClick={() => handleSendPrompt('Ubah checklist Artifacts di kanan menjadi tabel 3 kolom siap ekspor.')}
+                    className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs cursor-pointer transition-colors"
+                  >
+                    Iterasi Artifact di Chat
+                  </button>
+                </div>
+              ) : (
+                <pre className="p-3 rounded-xl bg-[#0e0e0e] border border-neutral-800 text-[10px] font-mono text-emerald-300 overflow-x-auto whitespace-pre-wrap">
+{`export function AuditChecklist() {
+  const mcp = ${JSON.stringify(connectedMcps)};
+  const style = "${activeStyle}";
+  return (
+    <Card title="Audit UU PDP">
+      <Status ok mcpCount={mcp.length} />
+    </Card>
+  );
+}`}
+                </pre>
+              )}
+            </div>
+          </aside>
+        )}
       </div>
 
       {/* ========================================================= */}

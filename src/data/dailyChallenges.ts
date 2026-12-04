@@ -63,10 +63,10 @@ export const DAILY_CHALLENGES_POOL: DailyChallengeSet[] = [
         id: 'q1-2',
         question: 'Apa kepanjangan dan konsep utama dari teknik RAG?',
         options: [
-          'Random Automated Generation — membuat kata secara acak',
-          'Retrieval-Augmented Generation — mengambil dokumen eksternal relevan lalu memasukkannya sebagai konteks prompt',
-          'Realtime AI Graph — menghubungkan jaringan komputer',
-          'Rapid Algorithm Gate — mempercepat kecepatan internet'
+          'Random Automated Generation: membuat kata secara acak',
+          'Retrieval-Augmented Generation: mengambil dokumen eksternal relevan lalu memasukkannya sebagai konteks prompt',
+          'Realtime AI Graph: menghubungkan jaringan komputer',
+          'Rapid Algorithm Gate: mempercepat kecepatan internet'
         ],
         correctIndex: 1,
         explanation: 'RAG (Retrieval-Augmented Generation) mencari dokumen acuan terbaru dari database, lalu menyuntikkannya ke konteks prompt LLM untuk mencegah halusinasi.',
@@ -154,16 +154,16 @@ export const DAILY_CHALLENGES_POOL: DailyChallengeSet[] = [
       },
       {
         id: 'q2-4',
-        question: 'Dalam framework RCTF untuk prompting, huruf "R" dan "C" masing-masing mewakili:',
+        question: 'Dalam framework RCTF-A untuk prompting, huruf "R" dan "A" masing-masing mewakili:',
         options: [
           'Result & Character',
-          'Role (Peran) & Context (Konteks)',
+          'Role (Peran) & Action/Aim (Tujuan Aksi Nyata)',
           'Revision & Code',
           'Read & Clear'
         ],
         correctIndex: 1,
-        explanation: 'Kerangka RCTF adalah singkatan dari Role (Peran), Context (Konteks), Task (Tugas), dan Format (Format Luaran).',
-        topic: 'Framework RCTF'
+        explanation: 'Kerangka RCTF-A adalah singkatan dari Role (Peran), Context (Konteks), Task (Tugas), Format (Format Luaran), dan Action/Aim (Tujuan Aksi Nyata).',
+        topic: 'Framework RCTF-A'
       },
       {
         id: 'q3-4',

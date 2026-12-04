@@ -57,6 +57,17 @@ export const ChatGPTReplica: React.FC = () => {
   const [selectedModel, setSelectedModel] = useState('ChatGPT');
   const [isModelPickerOpen, setIsModelPickerOpen] = useState(false);
 
+  // Interactive Official Feature States (Projects, Apps/MCP, Canvas, Thinking, Deep Research)
+  const [activeProject, setActiveProject] = useState<string | null>('Project: Riset Ekspor UMKM');
+  const [connectedApps, setConnectedApps] = useState<string[]>(['Google Drive Connector']);
+  const [isThinkingMode, setIsThinkingMode] = useState(false);
+  const [isDeepResearchMode, setIsDeepResearchMode] = useState(false);
+  const [isCanvasOpen, setIsCanvasOpen] = useState(false);
+  const [canvasDraft, setCanvasDraft] = useState(
+    'Ringkasan Eksekutif Ekspor UMKM:\n1. Pastikan standar label kemasan & HS Code diverifikasi.\n2. Gunakan tarif kurir B2B terukur per zona kota.\n3. Simpan riwayat riset di Project terisolasi agar konteks tetap rapi.'
+  );
+  const [activeSubDrawer, setActiveSubDrawer] = useState<'none' | 'projects' | 'apps'>('none');
+
   // Modal explanation data dictionary
   const modalData: Record<string, ModalContent> = {
     'new-chat': {
@@ -339,6 +350,23 @@ export const ChatGPTReplica: React.FC = () => {
     setMessages(prev => [...prev, { sender: 'user', text: userText }]);
     setIsLoading(true);
 
+    const modeTags = [
+      activeProject ? `Project: ${activeProject}` : null,
+      connectedApps.length > 0 ? `Apps/MCP: ${connectedApps.join(', ')}` : null,
+      isThinkingMode ? 'Mode: Reason/Thinking' : null,
+      isDeepResearchMode ? 'Mode: Deep Research' : null,
+    ].filter(Boolean).join(' | ');
+
+    const fallbackSimulationText =
+      `[Respon Simulasi ChatGPT (${selectedModel})]\n` +
+      (modeTags ? `(${modeTags})\n\n` : '\n') +
+      (isDeepResearchMode
+        ? `Laporan Deep Research untuk "${userText}":\n1. Penelusuran 12 sumber industri & regulasi selesai.\n2. Temuan utama diringkas ke poin aksi terukur [Sumber 1, 3].\n\n`
+        : isThinkingMode
+        ? `Langkah Penalaran (Thinking):\n- Mengurai batasan masalah -> mengevaluasi risiko -> menyusun opsi rekomendasi terbaik untuk "${userText}".\n\n`
+        : '') +
+      `Instruksi "${userText}" diproses. Gunakan tombol **Canvas** di panel atas atau menu (+) untuk memoles bagian paragraf spesifik.`;
+
     try {
       // Coba panggil AI asli (dibatasi 3x)
       const realAiResponse = await generateWithGemini(userText);
@@ -352,23 +380,10 @@ export const ChatGPTReplica: React.FC = () => {
           }
         ]);
       } else {
-        // Fallback ke simulasi jika kuota habis atau gagal
-        setMessages(prev => [
-          ...prev,
-          {
-            sender: 'ai',
-            text: `[Respon Simulasi ChatGPT (${selectedModel})]\n\nTerima kasih telah mengajukan instruksi: "${userText}".\n\nSebagai model AI multimodal dari OpenAI, saya siap membantu Anda menyelesaikan tugas ini secara offline. Gunakan menu (+) untuk melampirkan berkas, mencoba DALL-E 3, atau menguji fitur suara!`
-          }
-        ]);
+        setMessages(prev => [...prev, { sender: 'ai', text: fallbackSimulationText }]);
       }
     } catch (error) {
-      setMessages(prev => [
-        ...prev,
-        {
-          sender: 'ai',
-          text: `[Respon Simulasi ChatGPT (${selectedModel})]\n\nTerima kasih telah mengajukan instruksi: "${userText}".\n\nSebagai model AI multimodal dari OpenAI, saya siap membantu Anda menyelesaikan tugas ini secara offline. Gunakan menu (+) untuk melampirkan berkas, mencoba DALL-E 3, atau menguji fitur suara!`
-        }
-      ]);
+      setMessages(prev => [...prev, { sender: 'ai', text: fallbackSimulationText }]);
     } finally {
       setIsLoading(false);
     }
@@ -549,19 +564,27 @@ export const ChatGPTReplica: React.FC = () => {
                 </button>
 
                 <button
-                  onClick={() => handleOpenModal('plugins')}
-                  className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-neutral-800/60 text-neutral-300 hover:text-white transition-colors group flex-wrap max-w-full"
+                  onClick={() => setActiveSubDrawer(d => d === 'apps' ? 'none' : 'apps')}
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-neutral-800/60 text-neutral-300 hover:text-white transition-colors group cursor-pointer"
                 >
-                  <Plug className="w-4 h-4 text-neutral-400 group-hover:text-purple-400 transition-colors" />
-                  <span>Plugins</span>
+                  <div className="flex items-center gap-3">
+                    <Plug className="w-4 h-4 text-purple-400" />
+                    <span>Apps &amp; MCP</span>
+                  </div>
+                  <span className="text-[10px] font-bold text-emerald-400">{connectedApps.length}</span>
                 </button>
 
                 <button
-                  onClick={() => handleOpenModal('projects')}
-                  className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-neutral-800/60 text-neutral-300 hover:text-white transition-colors group flex-wrap max-w-full"
+                  onClick={() => setActiveSubDrawer(d => d === 'projects' ? 'none' : 'projects')}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl transition-colors group cursor-pointer ${
+                    activeProject ? 'bg-emerald-500/10 text-emerald-300' : 'hover:bg-neutral-800/60 text-neutral-300 hover:text-white'
+                  }`}
                 >
-                  <Folder className="w-4 h-4 text-neutral-400 group-hover:text-emerald-400 transition-colors" />
-                  <span>Projects</span>
+                  <div className="flex items-center gap-3">
+                    <Folder className="w-4 h-4 text-emerald-400" />
+                    <span>Projects</span>
+                  </div>
+                  <span className="text-[10px] font-bold text-emerald-400">Pilih</span>
                 </button>
 
                 <button
@@ -663,16 +686,93 @@ export const ChatGPTReplica: React.FC = () => {
               {/* Top Right Actions */}
               <div className="flex items-center gap-2 flex-wrap max-w-full">
                 <button
-                  onClick={() => handleOpenModal('upgrade')}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold text-emerald-400 rounded-full border border-neutral-700 transition-colors flex-wrap max-w-full"
+                  type="button"
+                  onClick={() => setIsCanvasOpen(v => !v)}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-full border transition-colors cursor-pointer ${
+                    isCanvasOpen
+                      ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                      : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border-neutral-700'
+                  }`}
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Upgrade</span>
+                  {isCanvasOpen ? 'Tutup Canvas' : 'Buka Canvas'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSubDrawer(d => d === 'apps' ? 'none' : 'apps')}
+                  className="px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold text-purple-300 rounded-full border border-neutral-700 transition-colors cursor-pointer"
+                >
+                  Apps/MCP ({connectedApps.length})
                 </button>
               </div>
             </div>
 
-            {/* Center Scrollable Chat Container */}
+            {/* Active Workspace Context & Interactive Sub-Drawers */}
+            <div className="px-5 py-2 bg-[#1a1a1a] border-b border-neutral-800/80 flex flex-wrap items-center gap-2 text-[11px]">
+              {activeProject && (
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
+                  {activeProject}
+                </span>
+              )}
+              {isThinkingMode && (
+                <span className="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300 font-semibold">
+                  Thinking Active
+                </span>
+              )}
+              {isDeepResearchMode && (
+                <span className="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-semibold">
+                  Deep Research Active
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setActiveSubDrawer(d => d === 'projects' ? 'none' : 'projects')}
+                className="ml-auto text-emerald-400 hover:underline font-semibold cursor-pointer"
+              >
+                Ganti Project / Atur Apps
+              </button>
+            </div>
+
+            {activeSubDrawer === 'projects' && (
+              <div className="px-5 py-2.5 bg-[#171717] border-b border-neutral-800 flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-bold text-white mr-1">Folder Project Terisolasi:</span>
+                {[null, 'Project: Riset Ekspor UMKM', 'Project: Audit SOP HR'].map(prj => (
+                  <button
+                    key={prj || 'none'}
+                    type="button"
+                    onClick={() => { setActiveProject(prj); setActiveSubDrawer('none'); }}
+                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                      activeProject === prj ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-neutral-800 text-neutral-300 border-neutral-700'
+                    }`}
+                  >
+                    {prj || 'Obrolan Umum'}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {activeSubDrawer === 'apps' && (
+              <div className="px-5 py-2.5 bg-[#171717] border-b border-neutral-800 flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-bold text-white mr-1">Hubungkan Apps &amp; MCP:</span>
+                {['Google Drive Connector', 'Notion MCP', 'Canva App', 'Custom GPT: Analis Data'].map(app => {
+                  const active = connectedApps.includes(app);
+                  return (
+                    <button
+                      key={app}
+                      type="button"
+                      onClick={() => setConnectedApps(prev => active ? prev.filter(x => x !== app) : [...prev, app])}
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                        active ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-neutral-800 border-neutral-700 text-neutral-300'
+                      }`}
+                    >
+                      {active ? `✓ ${app}` : `+ ${app}`}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Center Scrollable Chat + Optional Canvas Split */}
+            <div className="flex-1 flex min-h-0 overflow-hidden">
             <div className="flex-1 overflow-y-auto p-6 space-y-6 flex flex-col justify-center max-w-3xl mx-auto w-full">
               
               {messages.length === 0 ? (
@@ -737,27 +837,27 @@ export const ChatGPTReplica: React.FC = () => {
                             </button>
 
                             <button
-                              onClick={() => handleOpenModal('code-analysis')}
-                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full"
+                              onClick={() => { setIsCanvasOpen(v => !v); setIsPlusMenuOpen(false); }}
+                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full cursor-pointer"
                             >
                               <BarChart3 className="w-4 h-4 text-indigo-400" />
-                              <span>Code & Data analysis</span>
+                              <span>{isCanvasOpen ? 'Tutup Canvas Editor' : 'Buka Canvas & Data Analysis'}</span>
                             </button>
 
                             <button
-                              onClick={() => handleOpenModal('web-search')}
-                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full"
+                              onClick={() => { setIsDeepResearchMode(v => !v); setIsPlusMenuOpen(false); }}
+                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full cursor-pointer"
                             >
                               <Globe className="w-4 h-4 text-cyan-400" />
-                              <span>Web search / Browse</span>
+                              <span>Deep Research ({isDeepResearchMode ? 'On' : 'Off'})</span>
                             </button>
 
                             <button
-                              onClick={() => handleOpenModal('reason-think')}
-                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full"
+                              onClick={() => { setIsThinkingMode(v => !v); setIsPlusMenuOpen(false); }}
+                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full cursor-pointer"
                             >
                               <Brain className="w-4 h-4 text-purple-400" />
-                              <span>Reason / Think (o1/o3)</span>
+                              <span>Reason / Think ({isThinkingMode ? 'On' : 'Off'})</span>
                             </button>
 
                             <div className="pt-1 border-t border-neutral-800">
@@ -919,27 +1019,27 @@ export const ChatGPTReplica: React.FC = () => {
                             </button>
 
                             <button
-                              onClick={() => handleOpenModal('code-analysis')}
-                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full"
+                              onClick={() => { setIsCanvasOpen(v => !v); setIsPlusMenuOpen(false); }}
+                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full cursor-pointer"
                             >
                               <BarChart3 className="w-4 h-4 text-indigo-400" />
-                              <span>Code & Data analysis</span>
+                              <span>{isCanvasOpen ? 'Tutup Canvas Editor' : 'Buka Canvas & Data Analysis'}</span>
                             </button>
 
                             <button
-                              onClick={() => handleOpenModal('web-search')}
-                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full"
+                              onClick={() => { setIsDeepResearchMode(v => !v); setIsPlusMenuOpen(false); }}
+                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full cursor-pointer"
                             >
                               <Globe className="w-4 h-4 text-cyan-400" />
-                              <span>Web search / Browse</span>
+                              <span>Deep Research ({isDeepResearchMode ? 'On' : 'Off'})</span>
                             </button>
 
                             <button
-                              onClick={() => handleOpenModal('reason-think')}
-                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full"
+                              onClick={() => { setIsThinkingMode(v => !v); setIsPlusMenuOpen(false); }}
+                              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-neutral-800 text-neutral-200 hover:text-white text-left font-medium flex-wrap max-w-full cursor-pointer"
                             >
                               <Brain className="w-4 h-4 text-purple-400" />
-                              <span>Reason / Think (o1/o3)</span>
+                              <span>Reason / Think ({isThinkingMode ? 'On' : 'Off'})</span>
                             </button>
 
                             <div className="pt-1 border-t border-neutral-800">
@@ -971,6 +1071,43 @@ export const ChatGPTReplica: React.FC = () => {
                   </div>
                 </div>
               )}
+            </div>
+
+            {isCanvasOpen && (
+              <aside className="w-72 xl:w-80 bg-[#171717] border-l border-neutral-800 p-4 flex flex-col gap-3 shrink-0">
+                <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
+                  <span className="text-xs font-bold text-emerald-400">ChatGPT Canvas (Inline Edit)</span>
+                  <button
+                    type="button"
+                    onClick={() => setIsCanvasOpen(false)}
+                    className="text-[11px] text-neutral-400 hover:text-white cursor-pointer"
+                  >
+                    Tutup
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setCanvasDraft('Ringkasan Eksekutif Ekspor:\n- Verifikasi label & HS Code.\n- Hitung ongkos kirim B2B.\n- Isolasi folder Project tiap klien.')}
+                    className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-[10px] font-bold text-neutral-200 cursor-pointer"
+                  >
+                    Ringkas 30%
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCanvasDraft('Checklist Audit Ekspor UMKM:\n[ ] Verifikasi HS Code tujuan\n[ ] Cek sertifikasi kemasan pangan/BPOM\n[ ] Tetapkan skema pembayaran LC/Transfer')}
+                    className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-[10px] font-bold text-neutral-200 cursor-pointer"
+                  >
+                    Tambah Checklist
+                  </button>
+                </div>
+                <textarea
+                  value={canvasDraft}
+                  onChange={(e) => setCanvasDraft(e.target.value)}
+                  className="flex-1 min-h-[220px] w-full p-3 rounded-xl bg-[#212121] border border-neutral-800 text-[11px] font-mono text-neutral-200 focus:outline-none focus:border-emerald-500 resize-none"
+                />
+              </aside>
+            )}
             </div>
           </div>
         </div>

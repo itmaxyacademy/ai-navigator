@@ -6,13 +6,12 @@ import { LearningPathRoadmap } from './components/LearningPathRoadmap';
 import { ModuleView } from './components/ModuleView';
 import { StreakModal } from './components/StreakModal';
 import { Achievements } from './components/Achievements';
-import { AllNotesModal } from './components/AllNotesModal';
 import { UpgradeModal } from './components/UpgradeModal';
 import { PaymentInvoiceModal } from './components/PaymentInvoiceModal';
 import { MilestoneCelebrationModal } from './components/MilestoneCelebrationModal';
 import { DevPanel } from './components/DevPanel';
 
-// Lazy-load heavy modals — only downloaded when user opens them
+// Lazy-load heavy modals, only downloaded when user opens them
 const CertificateModal = React.lazy(() => import('./components/CertificateModal').then(m => ({ default: m.CertificateModal })));
 const CapstoneModal = React.lazy(() => import('./components/CapstoneModal').then(m => ({ default: m.CapstoneModal })));
 const UserProfileModal = React.lazy(() => import('./components/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
@@ -84,7 +83,7 @@ export default function App() {
     const cachedPackageName = localStorage.getItem('maxy_package_name') || undefined;
 
     const resolvedTier = (cachedTier === 'tier1' || cachedTier === 'tier2') ? cachedTier : 'free';
-    const resolvedMaxAllowed = resolvedTier === 'tier2' ? 29 : (resolvedTier === 'tier1' ? 22 : 3);
+    const resolvedMaxAllowed = resolvedTier === 'tier2' ? 18 : (resolvedTier === 'tier1' ? 10 : 3);
     const resolvedHasTier1 = resolvedTier === 'tier1' || resolvedTier === 'tier2';
     const resolvedHasTier2 = resolvedTier === 'tier2';
     const resolvedPaidTiers = resolvedTier === 'tier2' ? ['tier1', 'tier2'] : (resolvedTier === 'tier1' ? ['tier1'] : []);
@@ -103,14 +102,16 @@ export default function App() {
     return {
       ...defaultProgress,
       ...parsed,
-      completedModules: Array.isArray(parsed.completedModules) ? parsed.completedModules : [],
+      completedModules: Array.isArray(parsed.completedModules)
+        ? parsed.completedModules.filter((id: number) => id >= 1 && id <= 18)
+        : [],
       openedChests: initialOpenedChests,
       completedCheckpoints: Array.isArray(parsed.completedCheckpoints) ? parsed.completedCheckpoints : [],
       unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [],
       moduleScores: parsed.moduleScores || {},
       xp: Number(parsed.xp) || 0,
       streakDays: Number(parsed.streakDays) || 1,
-      currentModuleId: Number(parsed.currentModuleId) || 1,
+      currentModuleId: Math.min(18, Math.max(1, Number(parsed.currentModuleId) || 1)),
       userTier: resolvedTier,
       tier: resolvedTier,
       maxAllowedModuleId: resolvedMaxAllowed,
@@ -141,7 +142,6 @@ export default function App() {
   const [certificateOpen, setCertificateOpen] = useState(false);
   const [streakModalOpen, setStreakModalOpen] = useState(false);
   const [achievementsOpen, setAchievementsOpen] = useState(false);
-  const [allNotesOpen, setAllNotesOpen] = useState(false);
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
   const [targetUpgradeModuleId, setTargetUpgradeModuleId] = useState<number | null>(null);
   const [capstoneModalOpen, setCapstoneModalOpen] = useState(false);
@@ -256,7 +256,8 @@ export default function App() {
                   const user = res.data.user;
                   const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
                   const userTier: UserProgress['userTier'] = (rawTier === 'tier_2' || rawTier === 'tier2') ? 'tier2' : (rawTier === 'tier_1' || rawTier === 'tier1') ? 'tier1' : 'free';
-                  const maxAllowed = sub?.max_allowed_module_id || (userTier === 'tier2' ? 29 : userTier === 'tier1' ? 22 : 3);
+                  const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
+                  const maxAllowed = sub?.max_allowed_module_id ? Math.min(tierCap, sub.max_allowed_module_id) : tierCap;
                   const paidTiers: UserProgress['paidTiers'] = sub?.paid_tiers ? (sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t))) : (userTier !== 'free' ? [userTier] : []);
                   const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
                   const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
@@ -565,7 +566,8 @@ export default function App() {
           const user = res.data.user;
           const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
           const userTier: UserProgress['userTier'] = (rawTier === 'tier_2' || rawTier === 'tier2') ? 'tier2' : (rawTier === 'tier_1' || rawTier === 'tier1') ? 'tier1' : 'free';
-          const maxAllowed = sub?.max_allowed_module_id || (userTier === 'tier2' ? 29 : userTier === 'tier1' ? 22 : 3);
+          const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
+          const maxAllowed = sub?.max_allowed_module_id ? Math.min(tierCap, sub.max_allowed_module_id) : tierCap;
           const paidTiers: UserProgress['paidTiers'] = sub?.paid_tiers ? (sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t))) : (userTier !== 'free' ? [userTier] : []);
           const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
           const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
@@ -957,13 +959,13 @@ export default function App() {
       };
     });
 
-    // Milestone Celebration Check (Tier 1: Module 22, Tier 2: Module 29)
+    // Milestone Celebration Check (Tier 1: Module 10, Tier 2: Module 18)
     if (!isAlreadyCompleted) {
-      if (moduleId === 22 || newCompleted.length === 22) {
+      if (moduleId === 10 || newCompleted.length === 10) {
         setTimeout(() => {
           setMilestoneModalState({ isOpen: true, tierCompleted: 'tier1' });
         }, 500);
-      } else if (moduleId === 29 || newCompleted.length === 29) {
+      } else if (moduleId === 18 || newCompleted.length === 18) {
         setTimeout(() => {
           setMilestoneModalState({ isOpen: true, tierCompleted: 'tier2' });
         }, 500);
@@ -1054,7 +1056,8 @@ export default function App() {
               const user = profileRes.data.user;
               const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
               const userTier: UserProgress['userTier'] = (rawTier === 'tier_2' || rawTier === 'tier2') ? 'tier2' : (rawTier === 'tier_1' || rawTier === 'tier1') ? 'tier1' : 'free';
-              const maxAllowed = sub?.max_allowed_module_id || (userTier === 'tier2' ? 29 : userTier === 'tier1' ? 22 : 3);
+              const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
+              const maxAllowed = sub?.max_allowed_module_id ? Math.min(tierCap, sub.max_allowed_module_id) : tierCap;
               const paidTiers: UserProgress['paidTiers'] = sub?.paid_tiers ? (sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t))) : (userTier !== 'free' ? [userTier] : []);
               const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
               const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
@@ -1180,11 +1183,12 @@ export default function App() {
   const handleNextModule = () => {
     if (!selectedModuleId) return;
     const userTier = progress.userTier || 'free';
- const maxModuleForTier = progress.maxAllowedModuleId || (userTier === 'tier2' ? 29 : userTier === 'tier1' ? 22 : 3);
+    const maxModuleForTier = progress.maxAllowedModuleId || (userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3);
     const completedCount = progress.completedModules.length;
+    const hasCapstoneSubmitted = Boolean(progress.capstoneSubmission || (progress.capstoneTitle && progress.capstoneUrl));
     if (completedCount >= maxModuleForTier) {
       setActiveTab('path');
-      if (userTier === 'tier2' && !progress.capstoneSubmission) {
+      if (userTier === 'tier2' && !hasCapstoneSubmitted) {
         // Tier 2: Must submit capstone first
         setCapstoneModalOpen(true);
  } else if (userTier !== 'free') {
@@ -1266,7 +1270,7 @@ export default function App() {
   };
 
   const currentModule = MODULES_DATA.find((m) => m.id === selectedModuleId);
-  // Sertifikat hanya aktif jika user 100% menyelesaikan seluruh modul (Tier 1: Modul 1-22, Tier 2: Modul 1-29)
+  // Sertifikat hanya aktif jika user 100% menyelesaikan seluruh modul (Tier 1: Modul 1-10, Tier 2: Modul 1-18)
   const allModulesCompleted = isCertificateEligible(progress);
 
   const handleOpenCertificateSection = useCallback(() => {
@@ -1290,9 +1294,6 @@ export default function App() {
   const handleOpenAchievements = useCallback(() => setAchievementsOpen(true), []);
   const handleCloseAchievements = useCallback(() => setAchievementsOpen(false), []);
 
-  const handleOpenNotes = useCallback(() => setAllNotesOpen(true), []);
-  const handleCloseNotes = useCallback(() => setAllNotesOpen(false), []);
-
   const handleOpenUpgradeModal = useCallback((targetId?: number | unknown) => {
     if (typeof targetId === 'number' && targetId > 0) {
       setTargetUpgradeModuleId(targetId);
@@ -1309,7 +1310,7 @@ export default function App() {
 
   const handleOpenCapstoneModal = useCallback(() => {
     const completedCount = (progress.completedModules || []).length;
-    const requiredCount = 29;
+    const requiredCount = 18;
     if (completedCount < requiredCount) {
       alert(`Pengumpulan Capstone Project Terkunci\n\nAnda harus menyelesaikan seluruh ${requiredCount} Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedCount}/${requiredCount} modul (${Math.round((completedCount / requiredCount) * 100)}%).`);
       return;
@@ -1411,26 +1412,18 @@ export default function App() {
   if (shouldShowInitialLoading) {
     return (
       <div className={`min-h-screen flex flex-col items-center justify-center p-4 font-sans ${
-        theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-[#0b0f19] text-white'
+        theme === 'light' ? 'bg-[#F5F6F7] text-[#17212F]' : 'bg-[#111722] text-[#F1F5F9]'
       }`}>
-        <div className="relative mb-6">
-          <div className="w-16 h-16 rounded-3xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shadow-xl shadow-amber-500/10 animate-pulse">
-            <Sparkles className="w-8 h-8 text-amber-500" />
-          </div>
-          <div className="absolute -inset-1 rounded-3xl bg-amber-400/20 blur-md -z-10 animate-pulse" />
+        <div className="mb-5 w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center">
+          <Sparkles className="w-7 h-7 text-[#A94F00] dark:text-[#FFC15C]" />
         </div>
-        <div className="text-center space-y-2 max-w-xs">
-          <h3 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-wide">
+        <div className="text-center space-y-1.5 max-w-xs">
+          <h3 className="text-sm font-bold text-[#17212F] dark:text-white">
             Menyiapkan Peta Belajar AI Navigator...
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
             Memuat progress &amp; status belajar Anda
           </p>
-        </div>
-        <div className="mt-5 flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '0ms' }} />
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '150ms' }} />
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '300ms' }} />
         </div>
       </div>
     );
@@ -1456,7 +1449,6 @@ export default function App() {
         onOpenStreakModal={handleOpenStreakModal}
         onOpenAchievements={handleOpenAchievements}
         onAwardXp={handleAwardXp}
-        onOpenNotes={handleOpenNotes}
         onOpenUpgradeModal={handleOpenUpgradeModal}
         onOpenCapstoneModal={handleOpenCapstoneModal}
         onOpenInvoice={handleOpenInvoiceModal}
@@ -1576,13 +1568,6 @@ export default function App() {
         totalModulesCount={MODULES_DATA.length}
       />
 
-      {/* All Notes Collection Modal */}
-      <AllNotesModal
-        isOpen={allNotesOpen}
-        onClose={handleCloseNotes}
-        onSelectModule={handleSelectModule}
-      />
-
       {/* Floating XP Animation Feedback Overlay */}
       <FloatingXpNotification
         notifications={floatingXpItems}
@@ -1593,80 +1578,75 @@ export default function App() {
 
       {/* Loading Screen: Memverifikasi pembayaran setelah redirect dari Xendit */}
       {isVerifyingPayment && (
-        <div className="fixed inset-0 z-[200] bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center gap-6 text-white">
-          <div className="w-16 h-16 rounded-full border-4 border-amber-400/30 border-t-amber-400 animate-spin" />
-          <div className="text-center space-y-2">
-            <h3 className="text-xl font-black text-white">Memverifikasi Pembayaran...</h3>
-            <p className="text-sm text-slate-400 max-w-xs">
+        <div className="fixed inset-0 z-[200] bg-[#17212F]/80 flex flex-col items-center justify-center gap-5 text-white">
+          <div className="w-12 h-12 rounded-full border-4 border-amber-400/30 border-t-amber-400 animate-spin" />
+          <div className="text-center space-y-1.5">
+            <h3 className="text-lg font-bold text-white">Memverifikasi Pembayaran...</h3>
+            <p className="text-xs text-[#C0CAD8] max-w-xs">
               Mohon tunggu sebentar, kami sedang mengkonfirmasi pembayaran Anda dengan Xendit.
             </p>
-          </div>
-          <div className="flex gap-1.5">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="w-2 h-2 rounded-full bg-amber-400/40 animate-pulse"
-                style={{ animationDelay: `${i * 0.2}s` }}
-              />
-            ))}
           </div>
         </div>
       )}
 
       {/* Expiration Lock Modal (Masa Aktif 6 Bulan Berakhir) */}
       {expiredModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-          <div className="relative bg-white dark:bg-slate-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl text-slate-900 dark:text-white text-center">
+        <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="relative bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-lg text-[#17212F] dark:text-[#F1F5F9] text-center">
             <button
+              type="button"
+              aria-label="Tutup modal masa akses"
               onClick={() => setExpiredModalOpen(false)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-200 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-16 h-16 rounded-3xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto text-amber-400">
-              <Clock className="w-8 h-8" />
+            <div className="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center mx-auto text-[#A94F00] dark:text-[#FFC15C]">
+              <Clock className="w-7 h-7" />
             </div>
 
             <div className="space-y-2">
-              <span className="px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold inline-block">
+              <span className="px-3 py-1 rounded-md bg-amber-50 dark:bg-amber-950/60 text-[#A94F00] dark:text-[#FFC15C] border border-amber-200 dark:border-amber-800/60 text-xs font-bold inline-block">
                 Masa Akses Modul Selesai (6 Bulan)
               </span>
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white">Akses Modul Telah Berakhir</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mx-auto">
-                Masa akses aktif 6 bulan untuk membuka dan mengulang modul interaktif telah berakhir. Namun, seluruh sertifikat dan transkrip kelulusan resmi Anda tetap aktif dan dapat dicetak/diunduh kapan saja!
+              <h3 className="text-xl font-bold text-[#17212F] dark:text-white">Akses Modul Telah Berakhir</h3>
+              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed max-w-sm mx-auto">
+                Masa akses aktif 6 bulan untuk membuka dan mengulang modul interaktif telah berakhir. Sertifikat dan transkrip kelulusan resmi Anda tetap aktif dan dapat diunduh kapan saja.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2 text-left">
-              <div className="flex justify-between font-bold text-slate-700 dark:text-slate-300">
+            <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs space-y-2 text-left">
+              <div className="flex justify-between font-bold text-[#17212F] dark:text-white">
                 <span>Status Akses:</span>
-                <span className="text-amber-500 uppercase">{progress.userTier === 'tier2' ? 'Tier 2 VIP Master (Expired)' : 'Tier 1 Basic (Expired)'}</span>
+                <span className="text-[#A94F00] dark:text-[#FFC15C]">{progress.userTier === 'tier2' ? 'Tier 2 VIP Master (Expired)' : 'Tier 1 Basic (Expired)'}</span>
               </div>
-              <div className="flex justify-between text-slate-600 dark:text-slate-400">
+              <div className="flex justify-between text-[#475569] dark:text-[#C0CAD8]">
                 <span>Akses Sertifikat &amp; Transkrip:</span>
-                <span className="text-emerald-400 font-bold">Aktif Seumur Hidup</span>
+                <span className="text-[#13734D] dark:text-[#64D6A1] font-bold">Aktif Seumur Hidup</span>
               </div>
             </div>
 
             <div className="space-y-2.5 pt-1">
               <button
+                type="button"
                 onClick={() => {
                   setExpiredModalOpen(false);
                   setCertificateOpen(true);
                 }}
-                className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <Award className="w-4 h-4" />
-                <span>Buka &amp; Download Sertifikat Kelulusan</span>
+                <span>Buka &amp; Unduh Sertifikat Kelulusan</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => {
                   setExpiredModalOpen(false);
                   setUpgradeModalOpen(true);
                 }}
-                className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer"
+                className="w-full min-h-[44px] py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs transition-colors cursor-pointer"
               >
                 Perpanjang Masa Akses / Upgrade Paket
               </button>
@@ -1686,16 +1666,17 @@ export default function App() {
 
       {/* Toast: Pembayaran berhasil dikonfirmasi */}
       {paymentVerifyStatus === 'success' && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201] animate-fadeIn">
-          <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-2xl shadow-emerald-900/50 max-w-md">
-            <Sparkles className="w-6 h-6 text-emerald-200 shrink-0" />
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201]">
+          <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-emerald-700 text-white shadow-lg max-w-md border border-emerald-600">
+            <Sparkles className="w-5 h-5 text-emerald-200 shrink-0" />
             <div className="flex-1">
-              <p className="font-black text-sm">Pembayaran Berhasil Dikonfirmasi</p>
-              <p className="text-xs text-emerald-100 mt-0.5">Akses modul Anda sudah aktif. Selamat belajar!</p>
+              <p className="font-bold text-sm">Pembayaran Berhasil Dikonfirmasi</p>
+              <p className="text-xs text-emerald-100 mt-0.5">Akses modul Anda sudah aktif. Selamat belajar.</p>
             </div>
             <button
+              type="button"
               onClick={() => setInvoiceModalOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-white text-slate-900 font-extrabold text-xs hover:bg-emerald-100 transition-colors shadow-sm whitespace-nowrap cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-white text-[#17212F] font-bold text-xs hover:bg-emerald-50 transition-colors whitespace-nowrap cursor-pointer"
             >
               Lihat Invoice
             </button>
@@ -1705,26 +1686,26 @@ export default function App() {
 
       {/* Toast: Pembayaran dibatalkan */}
       {paymentVerifyStatus === 'cancelled' && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201] animate-fadeIn">
-          <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-slate-700 text-white shadow-2xl max-w-sm">
-            <X className="w-6 h-6 text-slate-300 shrink-0" />
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201]">
+          <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-[#1A2230] text-white shadow-lg max-w-sm border border-[#344154]">
+            <X className="w-5 h-5 text-[#C0CAD8] shrink-0" />
             <div>
-              <p className="font-black text-sm">Pembayaran Dibatalkan</p>
-              <p className="text-xs text-slate-300 mt-0.5">Anda dapat memilih tier kapan saja dari menu upgrade.</p>
+              <p className="font-bold text-sm">Pembayaran Dibatalkan</p>
+              <p className="text-xs text-[#C0CAD8] mt-0.5">Anda dapat memilih tier kapan saja dari menu upgrade.</p>
             </div>
           </div>
         </div>
       )}
 
-      {/* Toast: Timeout — webhook belum tiba */}
+      {/* Toast: Timeout, webhook belum tiba */}
       {paymentVerifyStatus === 'timeout' && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201] animate-fadeIn">
-          <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-amber-600 text-white shadow-2xl shadow-amber-900/50 max-w-sm">
-            <Clock className="w-6 h-6 text-amber-200 shrink-0 animate-spin" />
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201]">
+          <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-amber-700 text-white shadow-lg max-w-sm border border-amber-600">
+            <Clock className="w-5 h-5 text-amber-200 shrink-0 animate-spin" />
             <div>
-              <p className="font-black text-sm">Pembayaran Masih Diproses</p>
+              <p className="font-bold text-sm">Pembayaran Masih Diproses</p>
               <p className="text-xs text-amber-100 mt-0.5">
-                Konfirmasi sedang dikirim oleh Xendit. Silakan refresh halaman dalam 1-2 menit, atau hubungi support jika belum aktif.
+                Konfirmasi sedang dikirim oleh Xendit. Silakan muat ulang halaman dalam 1-2 menit jika status belum aktif.
               </p>
             </div>
           </div>
@@ -1732,18 +1713,17 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 py-6 mt-auto">
+      <footer className="bg-white dark:bg-[#1A2230] border-t border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8] py-5 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-2.5">
             <img
-              src="/logo-m.png"
+              src={`${import.meta.env.BASE_URL}logo-m.png`}
               alt="AI Navigator"
               className="h-6 w-6 object-contain"
             />
-            <span className="font-bold text-slate-700 dark:text-slate-200">AI Navigator</span>
-            <span>— Platform Pembelajaran LLM Interaktif Maxy Academy</span>
+            <span className="font-bold text-[#17212F] dark:text-white">AI Navigator</span>
+            <span>Platform Pembelajaran AI Interaktif Maxy Academy</span>
           </div>
-
         </div>
       </footer>
     </div>

@@ -61,6 +61,11 @@ export interface PromptingGuide {
   tips: PromptingTip[];
 }
 
+export interface LessonSection {
+  title: string;
+  content: string;
+}
+
 export interface ModuleSectionContent {
   overview: {
     tagline: string;
@@ -68,6 +73,7 @@ export interface ModuleSectionContent {
     developer: string;
     releaseYear: string;
     keyAdvantages: LLMAdvantage[];
+    lessonSections?: LessonSection[];
     bestFor: string[];
     uniqueCapabilities: string[];
   };
@@ -79,7 +85,18 @@ export interface ModuleSectionContent {
     simulatedResponse: string;
     hotspots: Hotspot[];
     specialControls?: {
-      type: 'rctf-builder' | 'artifacts' | 'google-apps' | 'perplexity-sources' | 'copilot-styles' | 'meta-imagine' | 'deepseek-reasoning' | 'gemini-notebook-studio' | 'google-flow-studio' | 'leonardo-ai-studio' | 'google-stitch-studio' | 'stable-diffusion-studio' | 'openart-studio' | 'craiyon-studio' | 'elevenlabs-studio' | 'suno-studio' | 'google-ai-studio' | 'treblo-studio' | 'fathom-studio' | 'gemini-gems-studio' | 'mistral-vibe-studio' | 'claude-features-studio' | 'kimi-ai-studio';
+      type:
+        | 'matrix-lab'
+        | 'token-playground'
+        | 'before-after-prompt'
+        | 'rctfa-builder'
+        | 'gemini-workspace'
+        | 'chatgpt-workspace'
+        | 'claude-workspace'
+        | 'notebooklm-studio'
+        | 'google-ai-studio'
+        | 'skill-builder'
+        | 'productivity-planner';
       title: string;
       description: string;
     };
@@ -111,8 +128,8 @@ export interface CapstoneSubmission {
 }
 
 export interface UserProgress {
-  userTier?: UserTier; // 'free' (Free Trial), 'tier1' (Modul 1-22), 'tier2' (VIP Master Modul 1-29)
-  maxAllowedModuleId?: number; // e.g. 3 for free, 22 for tier1, 29 for tier2
+  userTier?: UserTier; // 'free' (Free Trial), 'tier1' (Modul 1-10), 'tier2' (VIP Master Modul 1-18)
+  maxAllowedModuleId?: number; // e.g. 3 for free, 10 for tier1, 18 for tier2
   paidTiers?: UserTier[]; // List of owned tiers e.g. ['tier1', 'tier2']
   hasTier1?: boolean;
   hasTier2?: boolean;
@@ -173,4 +190,5 @@ export interface RCTFState {
   context: string;
   task: string;
   format: string;
+  action: string;
 }

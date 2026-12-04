@@ -99,7 +99,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         capstone_url: progress.capstoneUrl || progress.capstoneSubmission?.capstoneUrl || '#',
         capstone_status: progress.capstoneStatus || 'approved',
         mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
-        completed_modules_count: (progress.completedModules || []).length || 29,
+        completed_modules_count: (progress.completedModules || []).length || 18,
       };
 
       // Fetch official database-backed certificate UUID & number for this user & certType
@@ -150,22 +150,24 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const isEligible = isCertificateEligible(progress);
 
   if (!isEligible) {
-    const targetTotal = hasTier2 ? 29 : 22;
+    const targetTotal = hasTier2 ? 18 : 10;
     const completedCount = (progress.completedModules || []).filter(id => id <= targetTotal).length;
     const remainingCount = Math.max(0, targetTotal - completedCount);
 
     return (
-      <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-        <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-5">
+      <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#17212F]/70">
+        <div className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] rounded-[24px] shadow-lg border border-[#D7DEE7] dark:border-[#344154] p-8 text-center space-y-5">
           <button
+            type="button"
+            aria-label="Tutup modal sertifikat"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-lg text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="w-16 h-16 rounded-3xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto text-amber-500">
-            <Lock className="w-8 h-8" />
+          <div className="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center mx-auto text-[#A94F00] dark:text-[#FFC15C]">
+            <Lock className="w-7 h-7" />
           </div>
 
           <div>
@@ -220,21 +222,23 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
  // Capstone requirement ONLY applies when student wants to open/print the CAAI Capstone Certificate
   if (certType === 'capstone' && !isCapstoneApproved) {
     return (
-      <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-        <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-amber-500/40 p-6 sm:p-8 text-center space-y-5">
+      <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#17212F]/70">
+        <div className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] rounded-[24px] shadow-lg border border-[#D7DEE7] dark:border-[#344154] p-6 sm:p-8 text-center space-y-5">
           <button
+            type="button"
+            aria-label="Tutup modal status capstone"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-lg text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className={`w-16 h-16 rounded-3xl flex items-center justify-center mx-auto ${
+          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto border ${
             isCapstoneRevision
-              ? 'bg-rose-500/10 border border-rose-500/30 text-rose-500'
-              : 'bg-amber-500/10 border border-amber-500/30 text-amber-500'
+              ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400'
+              : 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C]'
           }`}>
-            {isCapstoneRevision ? <AlertCircle className="w-8 h-8" /> : <Clock className="w-8 h-8" />}
+            {isCapstoneRevision ? <AlertCircle className="w-7 h-7" /> : <Clock className="w-7 h-7" />}
           </div>
 
           <div>
@@ -244,7 +248,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 : 'bg-amber-500/20 text-amber-400 border-amber-500/40'
             }`}>
               <Award className="w-3.5 h-3.5" />
- <span>{isCapstoneRevision ? 'Capstone Perlu Revisi' : 'Sertifikat Resmi CAAI — Review Capstone'}</span>
+ <span>{isCapstoneRevision ? 'Capstone Perlu Revisi' : 'Sertifikat Resmi CAAI: Review Capstone'}</span>
             </div>
             <h3 className="font-black text-xl text-slate-900 dark:text-white">
               {!hasCapstone
@@ -367,7 +371,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const hasCmsTemplate = Boolean(bgImage || templateObjects.length > 0);
 
   const isTier1 = !hasTier2;
-  const displayModules = isTier1 ? MODULES_DATA.slice(0, 22) : MODULES_DATA;
+  const displayModules = isTier1 ? MODULES_DATA.slice(0, 10) : MODULES_DATA;
 
   // Split modules into 10-module chunks per page for large, crisp, legible 13.5px font rendering
   const part1Modules = displayModules.slice(0, 10);
@@ -429,7 +433,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         capstone_url: progress.capstoneUrl || progress.capstoneSubmission?.capstoneUrl || '#',
         capstone_status: progress.capstoneStatus || 'approved',
         mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
-        completed_modules_count: (progress.completedModules || []).length || 29,
+        completed_modules_count: (progress.completedModules || []).length || 18,
       };
 
       const res = await issueCertificateApi(userName.trim(), userEmail.trim(), certType, extraData);
@@ -568,7 +572,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         pdf.addImage(imgData3, 'JPEG', 0, 0, pdfWidth, pdfHeight);
       }
 
-      // Page 4: Transkrip Part 3 (if Tier 2 29 modules)
+      // Page 4: Transkrip Part 3 (kept for >20 modules)
       if (imgData4) {
         pdf.addPage();
         pdf.addImage(imgData4, 'JPEG', 0, 0, pdfWidth, pdfHeight);
@@ -623,12 +627,14 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const totalPages = 1 + 1 + (part2Modules.length > 0 ? 1 : 0) + (part3Modules.length > 0 ? 1 : 0);
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-start justify-center p-4 overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-4xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative animate-fadeIn my-8 text-slate-900 dark:text-white">
+    <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-start justify-center p-4 overflow-y-auto">
+      <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-4xl w-full p-6 sm:p-8 space-y-6 shadow-lg relative my-8 text-[#17212F] dark:text-[#F1F5F9]">
         {/* Close Button */}
         <button
+          type="button"
+          aria-label="Tutup modal sertifikat"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer z-10"
+          className="absolute top-4 right-4 p-2.5 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] transition-colors cursor-pointer z-10"
         >
           <X className="w-5 h-5" />
         </button>
@@ -637,19 +643,18 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         {!isVerified ? (
           <div className="space-y-6">
             <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-50 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 text-xs font-black shadow-xs">
-                <Award className="w-4 h-4 text-amber-500" />
-                <span>Request Sertifikat Kelulusan</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                Data Identitas <span className="text-amber-500 dark:text-amber-400">Sertifikat</span>
+              <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                Permintaan Sertifikat Kelulusan
+              </span>
+              <h2 className="text-2xl font-bold text-[#17212F] dark:text-white tracking-tight">
+                Data Identitas Sertifikat
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-300 font-medium max-w-md mx-auto leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] max-w-md mx-auto leading-relaxed">
                 Nama &amp; Email resmi dicetak otomatis sesuai akun terdaftar Anda pada sistem Maxy Academy untuk <strong>Certificate of Completion &amp; Transkrip Kurikulum Modul</strong>.
               </p>
             </div>
 
-            <form onSubmit={handleVerifyCert} className="space-y-4 max-w-md mx-auto bg-slate-50 dark:bg-slate-950/80 p-6 sm:p-7 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm text-xs">
+            <form onSubmit={handleVerifyCert} className="space-y-4 max-w-md mx-auto bg-[#F8FAFC] dark:bg-[#222D3D] p-6 sm:p-7 rounded-[18px] border border-[#D7DEE7] dark:border-[#344154] text-xs">
               {/* Nama Lengkap Siswa (Terkunci Sesuai Akun Terdaftar) */}
               <div className="space-y-1.5 text-left">
                 <label className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center justify-between text-xs">
@@ -826,7 +831,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                         </span>
                         <span className="font-black text-slate-900 dark:text-white text-xs block">
                           {progress.capstoneStatus === 'approved'
-                            ? `Disetujui Mentor (Approved) ${progress.capstoneScore ? `— Skor: ${progress.capstoneScore}/100` : ''}`
+                            ? `Disetujui Mentor (Approved) ${progress.capstoneScore ? `• Skor: ${progress.capstoneScore}/100` : ''}`
                             : progress.capstoneStatus === 'revision'
                             ? 'Perlu Revisi dari Siswa'
                             : (progress.capstoneStatus === 'in_review' ? 'Sedang Direview Mentor' : 'Menunggu Approval Mentor')}
@@ -931,7 +936,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>Hal 3: Transkrip (11-20)</span>
+                  <span>Hal 3: Transkrip (11-{displayModules.length})</span>
                 </button>
               )}
               {part3Modules.length > 0 && (
@@ -945,7 +950,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>Hal 4: Transkrip (21-29)</span>
+                  <span>Hal 4: Transkrip (21-{displayModules.length})</span>
                 </button>
               )}
             </div>
@@ -1110,7 +1115,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                     </div>
 
                     <div className="space-y-1 mt-4">
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold tracking-[0.3em] uppercase block">Maxy Academy — AI Navigator Program</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold tracking-[0.3em] uppercase block">Maxy Academy: AI Navigator Program</span>
                       <h2 className="text-3xl sm:text-4xl font-black text-slate-800 tracking-wide" style={{ fontFamily: 'Georgia, serif' }}>
                         CERTIFICATE
                       </h2>
@@ -1189,8 +1194,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                         </div>
                         <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
                           {certType === 'capstone'
-                            ? 'Lampiran Resmi Certificate of Capstone Project & AI Mastery – AI Navigator (Tier 2 VIP Master)'
-                            : `Lampiran Resmi Certificate of Completion – AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
+                            ? 'Lampiran Resmi Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)'
+                            : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
                         </div>
                       </div>
                     </div>
@@ -1217,11 +1222,26 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                     </table>
                   </div>
 
-                  {/* Footer Part 1 */}
-                  <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
-                    <span>Halaman 2 dari {totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator</span>
-                    <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? 'Memuat...' : '-')}</span>
-                  </div>
+                  {/* Footer Part 1 (or Summary if Tier 1 10 modules) */}
+                  {part2Modules.length > 0 ? (
+                    <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
+                      <span>Halaman 2 dari {totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator</span>
+                      <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? 'Memuat...' : '-')}</span>
+                    </div>
+                  ) : (
+                    <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
+                        <div>* Total Beban Belajar: <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{displayModules.length} JP</strong> (1 JP = 45 menit pembelajaran terstruktur &amp; evaluasi).</div>
+                        <div>* Status Kelulusan: <strong style={{ color: '#047857' }}>100% LULUS TERVERIFIKASI</strong>.</div>
+                        <div>* Masa Berlaku: <strong style={{ color: '#1e3a5f' }}>2 Tahun (s.d. {validUntilStr})</strong>.</div>
+                        <div>* Verifikasi Keaslian: <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                      </div>
+                      <div style={{ textAlign: 'right' }}>
+                        <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? 'Memuat...' : '-'))}</div>
+                        <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 </div>
               </div>
@@ -1259,8 +1279,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                         </div>
                         <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
                           {certType === 'capstone'
-                            ? 'Lampiran Resmi Certificate of Capstone Project & AI Mastery – AI Navigator (Tier 2 VIP Master)'
-                            : `Lampiran Resmi Certificate of Completion – AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
+                            ? 'Lampiran Resmi Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)'
+                            : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
                         </div>
                       </div>
                     </div>
@@ -1304,7 +1324,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                       <div style={{ textAlign: 'right' }}>
                         <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? 'Memuat...' : '-'))}</div>
-                        <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy — Executive Education Board</div>
+                        <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                       </div>
                     </div>
                   )}
@@ -1313,7 +1333,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
               </div>
             )}
 
-            {/* ============ HALAMAN 4: TRANSKRIP PART 3 (FOR TIER 2 29 MODULES) ============ */}
+            {/* ============ HALAMAN 4: TRANSKRIP PART 3 (IF > 20 MODULES) ============ */}
             {part3Modules.length > 0 && (activePageTab === 4 || isDownloading) && (
               <div
                 ref={page4Ref}
@@ -1345,8 +1365,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                         </div>
                         <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
                           {certType === 'capstone'
-                            ? 'Lampiran Resmi Certificate of Capstone Project & AI Mastery – AI Navigator (Tier 2 VIP Master)'
-                            : 'Lampiran Resmi Certificate of Completion – AI Navigator (Tier 2 VIP Master)'}
+                            ? 'Lampiran Resmi Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)'
+                            : 'Lampiran Resmi Certificate of Completion - AI Navigator (Tier 2 VIP Master)'}
                         </div>
                       </div>
                     </div>
@@ -1384,7 +1404,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                     <div style={{ textAlign: 'right' }}>
                       <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? 'Memuat...' : '-'))}</div>
-                      <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy — Executive Education Board</div>
+                      <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                     </div>
                   </div>
                   </div>
