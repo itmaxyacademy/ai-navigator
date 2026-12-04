@@ -18,7 +18,7 @@ const UserProfileModal = React.lazy(() => import('./components/UserProfileModal'
 import { useTierAccess } from './hooks/useTierAccess';
 import { BADGES_LIST } from './lib/achievementsData';
 import { FloatingXpNotification, FloatingXpItem } from './components/FloatingXpNotification';
-import { getLocalDateString, getDaysDifference, isCertificateEligible } from './lib/gamification';
+import { getLocalDateString, getDaysDifference, isCertificateEligible, normalizeModuleScore, normalizeModuleScores } from './lib/gamification';
 import { Compass, Sparkles, Clock, Lock, Award, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Language, LanguageContext, translate } from './i18n/translations';
@@ -203,7 +203,7 @@ export default function App() {
       openedChests: initialOpenedChests,
       completedCheckpoints: Array.isArray(parsed.completedCheckpoints) ? parsed.completedCheckpoints : [],
       unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [],
-      moduleScores: parsed.moduleScores || {},
+      moduleScores: normalizeModuleScores(parsed.moduleScores),
       xp: Number(parsed.xp) || 0,
       streakDays: Number(parsed.streakDays) || 1,
       currentModuleId: Math.min(18, Math.max(1, Number(parsed.currentModuleId) || 1)),
@@ -571,11 +571,12 @@ export default function App() {
             ...(Array.isArray(cloudData.completedCheckpoints) ? cloudData.completedCheckpoints : [])
           ]));
 
-          const mergedModuleScores: Record<number, number> = { ...(prev.moduleScores || {}) };
+          const mergedModuleScores: Record<number, number> = normalizeModuleScores(prev.moduleScores);
           if (cloudData.moduleScores && typeof cloudData.moduleScores === 'object') {
             for (const [k, v] of Object.entries(cloudData.moduleScores as Record<string, number>)) {
               const modId = Number(k);
-              mergedModuleScores[modId] = Math.max(mergedModuleScores[modId] || 0, Number(v) || 0);
+              const normalized = normalizeModuleScore(Number(v)) ?? 0;
+              mergedModuleScores[modId] = Math.max(mergedModuleScores[modId] || 0, normalized);
             }
           }
 
@@ -981,7 +982,10 @@ export default function App() {
         completedModules: newCompleted,
         moduleScores: {
           ...prev.moduleScores,
-          [moduleId]: Math.max(prev.moduleScores[moduleId] || 0, score),
+          [moduleId]: Math.max(
+            normalizeModuleScore(prev.moduleScores[moduleId]) ?? 0,
+            normalizeModuleScore(score) ?? 0
+          ),
         },
         xp: prev.xp + addedXp,
         streakDays: newStreak,

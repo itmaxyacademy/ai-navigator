@@ -137,3 +137,24 @@ export function isCertificateEligible(progress: { completedModules?: number[]; u
 
   return false; // Free trial users without paid tier are not eligible for certificates
 }
+
+/** Normalize a stored module quiz score onto the 0-10 scale (converts legacy 11-100 percentages). */
+export function normalizeModuleScore(rawScore: number | undefined): number | undefined {
+  if (rawScore === undefined || rawScore === null) return undefined;
+  const n = Number(rawScore);
+  if (!Number.isFinite(n)) return undefined;
+  if (n > 10) return Math.min(10, Math.max(0, Math.round(n / 10)));
+  return Math.min(10, Math.max(0, Math.round(n)));
+}
+
+export function normalizeModuleScores(
+  scores: Record<number, number> | undefined
+): Record<number, number> {
+  const out: Record<number, number> = {};
+  if (!scores || typeof scores !== 'object') return out;
+  for (const [k, v] of Object.entries(scores)) {
+    const normalized = normalizeModuleScore(Number(v));
+    if (normalized !== undefined) out[Number(k)] = normalized;
+  }
+  return out;
+}

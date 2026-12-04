@@ -5,6 +5,7 @@ import {
   Target, BarChart3, HelpCircle, ArrowRight, Zap, BookOpen, Lock
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { normalizeModuleScore } from '../lib/gamification';
 
 interface KnowledgeHeatmapProps {
   modules: CourseModule[];
@@ -47,7 +48,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
   const heatmapData: HeatmapNode[] = modules.map((m) => {
     const isCompleted = progress.completedModules.includes(m.id);
     const quizCount = Math.max(m.content.quiz?.length || 5, 10);
-    const rawScore = progress.moduleScores[m.id];
+    const rawScore = normalizeModuleScore(progress.moduleScores[m.id]);
     
     let score = 0;
     if (rawScore !== undefined) {

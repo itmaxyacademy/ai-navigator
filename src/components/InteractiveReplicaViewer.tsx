@@ -112,6 +112,12 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
     setExtensionLabTab('official');
   }, [module.id]);
 
+  const wrapReplicaInteraction = (node: React.ReactNode) => (
+    <div onClick={handleSimulatorInteraction} onChange={triggerPracticeVerified}>
+      {node}
+    </div>
+  );
+
   const renderSimulator = () => {
     const controlType = replica.specialControls?.type;
 
@@ -127,9 +133,9 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
       case 'productivity-planner':
         return <SkillAndWorkflowLab mode="productivity-planner" onInteract={triggerPracticeVerified} />;
       case 'gemini-workspace':
-        return <GeminiReplica />;
+        return wrapReplicaInteraction(<GeminiReplica />);
       case 'chatgpt-workspace':
-        return <ChatGPTReplica />;
+        return wrapReplicaInteraction(<ChatGPTReplica />);
       case 'claude-workspace':
         return (
           <div className="space-y-3">
@@ -157,13 +163,15 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 Projects &amp; Workflow Studio
               </button>
             </div>
-            {claudeViewTab === 'workspace' ? <ClaudeReplica /> : <ClaudeFeaturesReplica />}
+            {wrapReplicaInteraction(
+              claudeViewTab === 'workspace' ? <ClaudeReplica /> : <ClaudeFeaturesReplica />
+            )}
           </div>
         );
       case 'notebooklm-studio':
-        return <GeminiNotebookReplica />;
+        return wrapReplicaInteraction(<GeminiNotebookReplica />);
       case 'google-ai-studio':
-        return <GoogleAIStudioReplica />;
+        return wrapReplicaInteraction(<GoogleAIStudioReplica />);
       case 'matrix-lab':
       default:
         if (module.id === 14 || module.id === 16) {
@@ -238,7 +246,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
               {landscapeTab === 'selector' ? (
                 <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
               ) : (
-                <GoogleFlowReplica />
+                wrapReplicaInteraction(<GoogleFlowReplica />)
               )}
             </div>
           );
@@ -283,11 +291,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
       {/* Main Interactive Workspace Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div
-          className="lg:col-span-8 space-y-4"
-          onClick={handleSimulatorInteraction}
-          onChange={triggerPracticeVerified}
-        >
+        <div className="lg:col-span-8 space-y-4">
           <React.Suspense fallback={<ReplicaLoadingFallback />}>
             {renderSimulator()}
           </React.Suspense>

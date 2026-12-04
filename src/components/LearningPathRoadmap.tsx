@@ -8,7 +8,7 @@ import {
 import confetti from 'canvas-confetti';
 import { CourseModule, UserProgress } from '../types';
 import { useTierAccess } from '../hooks/useTierAccess';
-import { calculateRemainingTimeMinutes, getUserLevelInfo } from '../lib/gamification';
+import { calculateRemainingTimeMinutes, getUserLevelInfo, normalizeModuleScore } from '../lib/gamification';
 import { Language, translate } from '../i18n/translations';
 
 // Keep optional practice tools out of the initial bundle until their section renders.
@@ -851,7 +851,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                             !isCurrent &&
                             !isCompleted;
 
-                          const score = progress.moduleScores[module.id];
+                          const score = normalizeModuleScore(progress.moduleScores[module.id]);
                           const starCount = isCompleted
                             ? score !== undefined
                               ? Math.min(3, Math.max(1, Math.ceil((score / 10) * 3)))

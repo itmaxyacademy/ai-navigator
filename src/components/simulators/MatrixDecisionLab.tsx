@@ -89,8 +89,14 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
                   key={opt.id}
                   type="button"
                   onClick={() => {
-                    setSelectedByScenario((prev) => ({ ...prev, [scenario.id]: opt.id }));
-                    onInteract?.();
+                    const nextSelected = { ...selectedByScenario, [scenario.id]: opt.id };
+                    setSelectedByScenario(nextSelected);
+                    const nextCompletedCount = config.scenarios.filter((s) =>
+                      s.options.some((o) => o.id === nextSelected[s.id] && o.isOptimal)
+                    ).length;
+                    if (nextCompletedCount === config.scenarios.length) {
+                      onInteract?.();
+                    }
                   }}
                   className={`w-full min-h-[44px] p-3.5 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-2.5 ${
                     isSelected
