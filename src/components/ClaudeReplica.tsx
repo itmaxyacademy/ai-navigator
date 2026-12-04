@@ -320,7 +320,7 @@ export const ClaudeReplica: React.FC = () => {
   };
 
   const handleCopyMessage = (index: number, text: string) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text)?.catch(() => {});
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
   };
@@ -1250,7 +1250,11 @@ export const ClaudeReplica: React.FC = () => {
                             </span>
                           </div>
                           <div className="p-4 bg-[#222222] rounded-lg text-center flex items-center justify-center">
-                            <button className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-neutral-950 font-bold rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all text-xs">
+                            <button
+                              type="button"
+                              onClick={() => setArtifactTab((prev) => (prev === 'preview' ? 'code' : 'preview'))}
+                              className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-neutral-950 font-bold rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all text-xs"
+                            >
  Live Interaktif Component Claude
                             </button>
                           </div>

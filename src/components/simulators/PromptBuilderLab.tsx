@@ -137,7 +137,7 @@ export const PromptBuilderLab: React.FC<PromptBuilderLabProps> = ({ mode, onInte
 
   const handleCopy = () => {
     const textToCopy = mode === 'before-after' ? combinedBeforeAfterPrompt : combinedRctfaPrompt;
-    navigator.clipboard.writeText(textToCopy);
+    navigator.clipboard?.writeText(textToCopy)?.catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };

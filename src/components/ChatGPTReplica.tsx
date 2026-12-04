@@ -390,7 +390,7 @@ export const ChatGPTReplica: React.FC = () => {
   };
 
   const handleCopy = (text: string, index: number) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text)?.catch(() => {});
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
   };

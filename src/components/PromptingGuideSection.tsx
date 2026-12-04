@@ -26,7 +26,7 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
   const promptingQuestion = getSectionCheckpointQuestion(module, 'prompting');
 
   const handleCopy = (text: string, index: number) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text)?.catch(() => {});
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 1800);
   };

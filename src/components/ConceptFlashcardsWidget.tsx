@@ -24,7 +24,8 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
   const [confidenceMap, setConfidenceMap] = useState<Record<string, ConfidenceLevel>>(() => {
     try {
       const saved = localStorage.getItem('ai_navigator_flashcards_confidence_v1');
-      return saved ? JSON.parse(saved) : {};
+      const parsed = saved ? JSON.parse(saved) : null;
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
     } catch {
       return {};
     }
@@ -34,7 +35,8 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
   const [awardedXpCardIds, setAwardedXpCardIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('ai_navigator_flashcards_xp_awarded_v1');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }

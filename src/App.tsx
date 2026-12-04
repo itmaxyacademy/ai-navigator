@@ -1016,6 +1016,7 @@ export default function App() {
   };
 
   const handleCompleteCheckpoint = (checkpointId: string, xpBonus: number) => {
+    if (progressRef.current.completedCheckpoints?.includes(checkpointId)) return;
     const todayStr = getLocalDateString();
 
     setProgress((prev) => {
@@ -1393,6 +1394,7 @@ export default function App() {
   }, []);
 
   const handleOpenChest = useCallback((chestId: number, xpReward: number, chestTitle: string) => {
+    if (Array.isArray(progressRef.current.openedChests) && progressRef.current.openedChests.includes(chestId)) return;
     setProgress((prev) => {
       const currentChests = Array.isArray(prev.openedChests) ? prev.openedChests : [];
       if (currentChests.includes(chestId)) return prev;

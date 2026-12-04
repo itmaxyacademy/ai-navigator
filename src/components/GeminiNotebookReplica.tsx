@@ -439,9 +439,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         alert('Tabel Data Terstruktur & Matriks KPI berhasil diekstrak!');
         break;
       case 'do-copy':
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(window.location.href);
-        }
+        navigator.clipboard?.writeText(window.location.href)?.catch(() => {});
         alert('Tautan Notebook Maxy Academy berhasil disalin ke clipboard!');
         break;
       case 'do-share':
@@ -1379,7 +1377,11 @@ export const GeminiNotebookReplica: React.FC = () => {
               <div className="w-full h-36 bg-slate-900 border-2 border-dashed border-slate-700 rounded-2xl flex items-center justify-center relative overflow-hidden group">
                 <div className="text-center space-y-2">
                   <Upload className="w-8 h-8 text-slate-400 mx-auto" />
-                  <button className="px-4 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-600">
+                  <button
+                    type="button"
+                    onClick={() => alert('Unggah gambar banner dinonaktifkan pada mode simulasi sandbox. Anda tetap dapat mengubah judul dan ringkasan notebook di bawah.')}
+                    className="px-4 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-600"
+                  >
                     Upload banner
                   </button>
                 </div>

@@ -82,7 +82,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
   }, [tasks]);
 
   const handleCopyText = (content: string) => {
-    navigator.clipboard.writeText(content);
+    navigator.clipboard?.writeText(content)?.catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };

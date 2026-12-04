@@ -65,6 +65,7 @@ export const GoogleFlowReplica: React.FC = () => {
   // Chat/Agent prompt state
   const [promptInput, setPromptInput] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
+  const [messageFeedback, setMessageFeedback] = useState<'up' | 'down' | 'copied' | 'flagged' | null>(null);
   const [chatMessages, setChatMessages] = useState<Array<{ id: string; text: string; time?: string }>>([
     {
       id: '1',
@@ -841,10 +842,20 @@ export const GoogleFlowReplica: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex items-center gap-1 shrink-0 flex-wrap max-w-full">
-                  <button className="p-1 text-slate-400 hover:text-white rounded">
+                  <button
+                    type="button"
+                    title="Muat draf prompt contoh"
+                    onClick={() => setPromptInput('Lanjutkan animasi Captain Maxy dengan sudut kamera low-angle di gudang logistik')}
+                    className="p-1 text-slate-400 hover:text-white rounded"
+                  >
                     <Edit3 className="w-3.5 h-3.5" />
                   </button>
-                  <button className="p-1 text-slate-400 hover:text-white rounded">
+                  <button
+                    type="button"
+                    title="Bersihkan draf prompt"
+                    onClick={() => setPromptInput('')}
+                    className="p-1 text-slate-400 hover:text-white rounded"
+                  >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -880,10 +891,51 @@ export const GoogleFlowReplica: React.FC = () => {
 
                 {/* Message Feedback Action Bar */}
                 <div className="flex items-center gap-3 text-slate-400 pt-1 px-1 flex-wrap max-w-full">
-                  <button className="hover:text-white"><ThumbsUp className="w-3.5 h-3.5" /></button>
-                  <button className="hover:text-white"><ThumbsDown className="w-3.5 h-3.5" /></button>
-                  <button className="hover:text-white"><Copy className="w-3.5 h-3.5" /></button>
-                  <button className="hover:text-white"><Flag className="w-3.5 h-3.5" /></button>
+                  <button
+                    type="button"
+                    title="Suka respons ini"
+                    onClick={() => setMessageFeedback((prev) => (prev === 'up' ? null : 'up'))}
+                    className={messageFeedback === 'up' ? 'text-emerald-400' : 'hover:text-white'}
+                  >
+                    <ThumbsUp className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title="Beri masukan kurang sesuai"
+                    onClick={() => setMessageFeedback((prev) => (prev === 'down' ? null : 'down'))}
+                    className={messageFeedback === 'down' ? 'text-amber-400' : 'hover:text-white'}
+                  >
+                    <ThumbsDown className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title="Salin status antrean"
+                    onClick={() => {
+                      const lastMsg = chatMessages[chatMessages.length - 1]?.text || '';
+                      navigator.clipboard?.writeText(lastMsg)?.catch(() => {});
+                      setMessageFeedback('copied');
+                      setTimeout(() => setMessageFeedback((prev) => (prev === 'copied' ? null : prev)), 1800);
+                    }}
+                    className={messageFeedback === 'copied' ? 'text-emerald-400' : 'hover:text-white'}
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title="Laporkan output"
+                    onClick={() => setMessageFeedback((prev) => (prev === 'flagged' ? null : 'flagged'))}
+                    className={messageFeedback === 'flagged' ? 'text-rose-400' : 'hover:text-white'}
+                  >
+                    <Flag className="w-3.5 h-3.5" />
+                  </button>
+                  {messageFeedback && (
+                    <span className="text-[10px] text-slate-400">
+                      {messageFeedback === 'up' && 'Umpan balik positif dicatat'}
+                      {messageFeedback === 'down' && 'Masukan dicatat untuk iterasi berikutnya'}
+                      {messageFeedback === 'copied' && 'Teks status disalin'}
+                      {messageFeedback === 'flagged' && 'Laporan ditandai'}
+                    </span>
+                  )}
                 </div>
               </div>
 

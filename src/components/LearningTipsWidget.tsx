@@ -33,7 +33,8 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
   const [completedTipIds, setCompletedTipIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('ai_navigator_completed_tips_v1');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -42,7 +43,8 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
   const [bookmarkedTipIds, setBookmarkedTipIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('ai_navigator_bookmarked_tips_v1');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -71,7 +73,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
 
   const handleCopyPrompt = (text?: string) => {
     if (!text) return;
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text)?.catch(() => {});
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 2000);
   };

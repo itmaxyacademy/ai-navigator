@@ -38,20 +38,25 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  const loadAndPrepareQuestions = async () => {
+  const loadAndPrepareQuestions = async (isCancelled?: () => boolean) => {
     setIsLoading(true);
     setPreparedForModuleId(null);
     try {
       const saved = localStorage.getItem(quizStorageKey);
       if (saved) {
         const session = JSON.parse(saved);
-        if (session.version === 2 && Array.isArray(session.questions) && session.questions.length > 0) {
+        if (session && typeof session === 'object' && session.version === 2 && Array.isArray(session.questions) && session.questions.length > 0) {
+          if (isCancelled?.()) return;
           setQuizQuestions(session.questions);
           if (typeof session.bankPoolSize === 'number') {
             setBankPoolSize(session.bankPoolSize);
           }
-          setCurrentQuestionIdx(Math.min(session.currentQuestionIdx || 0, session.questions.length - 1));
-          setSelectedAnswers(session.selectedAnswers || {});
+          const rawIdx = typeof session.currentQuestionIdx === 'number' && Number.isFinite(session.currentQuestionIdx) ? session.currentQuestionIdx : 0;
+          setCurrentQuestionIdx(Math.max(0, Math.min(rawIdx, session.questions.length - 1)));
+          const safeAnswers = session.selectedAnswers && typeof session.selectedAnswers === 'object' && !Array.isArray(session.selectedAnswers)
+            ? session.selectedAnswers
+            : {};
+          setSelectedAnswers(safeAnswers);
           setIsSubmitted(Boolean(session.isSubmitted));
           setPreparedForModuleId(module.id);
           return;
@@ -83,6 +88,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
         options: shuffleArray(q.options),
       }));
 
+      if (isCancelled?.()) return;
       setQuizQuestions(preparedQuestions);
       setCurrentQuestionIdx(0);
       setSelectedAnswers({});
@@ -91,12 +97,18 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
     } catch (error) {
       console.error("Failed to load question bank:", error);
     } finally {
-      setIsLoading(false);
+      if (!isCancelled?.()) {
+        setIsLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    loadAndPrepareQuestions();
+    let cancelled = false;
+    loadAndPrepareQuestions(() => cancelled);
+    return () => {
+      cancelled = true;
+    };
   }, [module.id, quizLength]);
 
   useAntiCopyGuard(!isLoading && quizQuestions.length > 0);
@@ -142,8 +154,11 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   
   if (quizQuestions.length === 0) return null;
 
-  const currentQuestion = quizQuestions[currentQuestionIdx];
-  const isAnsweredCurrent = selectedAnswers[currentQuestionIdx] !== undefined;
+  const safeQuestionIdx = quizQuestions.length > 0
+    ? Math.max(0, Math.min(currentQuestionIdx, quizQuestions.length - 1))
+    : 0;
+  const currentQuestion = quizQuestions[safeQuestionIdx];
+  const isAnsweredCurrent = selectedAnswers[safeQuestionIdx] !== undefined;
 
   const handleSelectOption = (optionId: string) => {
     if (isSubmitted) return;
@@ -164,6 +179,9 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   };
 
   const handleSubmitQuiz = () => {
+    if (isSubmitted || quizQuestions.length === 0 || Object.keys(selectedAnswers).length < quizQuestions.length) {
+      return;
+    }
     setIsSubmitted(true);
     const score = calculateScore();
     const passed = score >= Math.ceil(quizQuestions.length * 0.6);
