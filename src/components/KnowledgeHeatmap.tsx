@@ -366,7 +366,13 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                 <div className="flex justify-between items-center">
                   <span className="text-[#475569] dark:text-[#C0CAD8]">Rekomendasi Tindakan:</span>
                   <span className="font-bold text-[#17212F] dark:text-white">
-                    {selectedHeatmapNode.score < 70 ? 'Ulangi Kuis Modul Ini' : 'Pertahankan Mastery'}
+                    {!canAccessModule(selectedHeatmapNode.id)
+                      ? 'Upgrade Paket untuk Akses Modul'
+                      : !selectedHeatmapNode.isCompleted
+                      ? 'Selesaikan Modul Ini Pertama Kali'
+                      : selectedHeatmapNode.score < 70
+                      ? 'Ulangi Kuis Modul Ini'
+                      : 'Pertahankan Mastery'}
                   </span>
                 </div>
               </div>
@@ -389,7 +395,13 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                   }}
                   className="w-full min-h-[42px] bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-xs transition-colors cursor-pointer"
                 >
-                  <span>{canAccessModule(selectedHeatmapNode.id) ? 'Mulai Latihan Ulang' : 'Upgrade untuk membuka modul'}</span>
+                  <span>
+                    {!canAccessModule(selectedHeatmapNode.id)
+                      ? 'Upgrade untuk membuka modul'
+                      : selectedHeatmapNode.isCompleted
+                      ? 'Mulai Latihan Ulang'
+                      : 'Mulai Modul Ini'}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
