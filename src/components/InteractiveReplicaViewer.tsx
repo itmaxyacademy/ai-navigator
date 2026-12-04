@@ -6,6 +6,7 @@ import {
 import { CourseModule } from '../types';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
+import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 import { TokenPlaygroundSimulator } from './simulators/TokenPlaygroundSimulator';
 import { MatrixDecisionLab } from './simulators/MatrixDecisionLab';
@@ -41,7 +42,7 @@ interface InteractiveReplicaViewerProps {
 }
 
 const PRACTICE_MISSIONS: Record<number, string> = {
-  1: 'Kelompokkan 3 studi kasus ke kategori AI Prediktif atau AI Generatif (modul ini fokus pada pemahaman konsep tanpa simulator alat AI).',
+  1: 'Kelompokkan 3 studi kasus ke kategori AI Prediktif atau AI Generatif untuk menguji pemahaman konsep evolusi AI.',
   2: 'Ketik kalimat bahasa Indonesia atau Inggris dan geser slider Temperature (0.1 - 1.2) untuk mengamati pecahan token dan distribusi kandidat kata.',
   3: 'Uji 3 skenario jebakan LLM dan bandingkan hasil tanpa mitigasi dengan hasil sesudah mitigasi untuk melatih kepercayaan terkalibrasi.',
   4: 'Periksa skenario prompt berisi data pribadi/identitas di Simulator Triase Data sesuai UU PDP, UU ITE 2024, dan SE Menkominfo No. 9/2023.',
@@ -57,7 +58,7 @@ const PRACTICE_MISSIONS: Record<number, string> = {
   14: 'Hubungkan server MCP/Connector di tab UI Claude, ChatGPT, atau Gemini, atur izin Read-Only vs Write, lalu uji Elicitation dan serangan Prompt Injection.',
   15: 'Susun metadata frontmatter dan SOP SKILL.md, lalu jalankan uji trigger positif/negatif dan lihat trace Progressive Loading.',
   16: 'Jelajahi Marketplace Claude/GPT/Gemini, periksa 3 lapisan Plugin (MCP + SKILL.md + UI), jalankan audit least privilege, dan uji /slash-command.',
-  17: 'Cocokkan kebutuhan privasi, video, biaya API, dan coding agen ke platform Lanskap AI 2026 (termasuk tab Google Flow Studio).',
+  17: 'Cocokkan kebutuhan privasi, video, biaya API, dan coding agen ke platform Lanskap AI 2027 (termasuk tab Google Flow Studio).',
   18: 'Petakan 3 tugas rutin mingguan Anda, beri kontrol UU PDP/human-in-the-loop, dan ekspor Rencana Aksi 30-60-90 Hari.',
 };
 
@@ -73,6 +74,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   const replicaQuestion = getSectionCheckpointQuestion(module, 'replica');
   const practiceCheckpointId = `m${module.id}-replica-practice`;
   const isPracticeVerified = completedCheckpoints?.includes(practiceCheckpointId) ?? false;
+
+  const isCaseStudy = isCaseStudyModule(module.id);
 
   const [rightTab, setRightTab] = useState<'features' | 'checkpoint'>('features');
   const [hotspotPage, setHotspotPage] = useState(0);
@@ -261,14 +264,14 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
       <div className="pb-5 border-b border-[#D7DEE7] dark:border-[#344154] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
-            <span>{module.id === 1 ? t('replica.partConcept') : t('replica.partPractice')}</span>
+            <span>{isCaseStudy ? t('replica.partConcept') : t('replica.partPractice')}</span>
             <span aria-hidden="true">·</span>
             {isPracticeVerified ? (
               <span className="inline-flex items-center gap-1 text-[#13734D] dark:text-[#64D6A1] font-bold">
-                <Check className="w-3.5 h-3.5" /> {t('replica.practiceDone')}
+                <Check className="w-3.5 h-3.5" /> {isCaseStudy ? t('replica.caseStudyDone') : t('replica.practiceDone')}
               </span>
             ) : (
-              <span className="text-[#8A4B00] dark:text-[#FFC15C]">{t('replica.practiceTodo')}</span>
+              <span className="text-[#8A4B00] dark:text-[#FFC15C]">{isCaseStudy ? t('replica.caseStudyTodo') : t('replica.practiceTodo')}</span>
             )}
           </div>
           <h2 className="text-2xl font-bold text-[#17212F] dark:text-white tracking-tight">
@@ -433,7 +436,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             </button>
             {!canAdvance && (
               <p className="text-xs text-[#8A4B00] dark:text-[#FFC15C] text-center">
-                {t('replica.lockedHint')}
+                {isCaseStudy ? t('replica.lockedCaseStudyHint') : t('replica.lockedHint')}
               </p>
             )}
           </div>

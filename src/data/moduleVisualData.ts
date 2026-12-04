@@ -24,7 +24,7 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   1: {
     moduleId: 1,
     webmFile: 'illustrations/module-01.webm',
-    webmTitle: 'Animasi Evolusi AI (1950 - 2026)',
+    webmTitle: 'Animasi Evolusi AI (1950 - 2027)',
     webmCaption:
       'Visualisasi pergeseran dari aturan manual jika-maka ke Machine Learning prediktif, arsitektur Transformer (2017), hingga AI Generatif & Agentic modern.',
     interactiveTitle: 'Eksplorasi Linimasa & Beda Prediktif vs Generatif',
@@ -63,7 +63,7 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
       },
       {
         id: 'agentic',
-        label: 'LLM & Agentic AI (2022-2026)',
+        label: 'LLM & Agentic AI (2022-2027)',
         shortTag: 'Generatif',
         summary: 'AI tidak lagi hanya memprediksi label, melainkan menghasilkan teks/kode baru dan menjalankan alur kerja bertahap dengan alat eksternal.',
         example: 'Contoh: Menyusun draf SOP, merangkum riset multi-PDF di NotebookLM, hingga otomasi spreadsheet.',
@@ -809,11 +809,11 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   17: {
     moduleId: 17,
     webmFile: 'illustrations/module-17.webm',
-    webmTitle: 'Animasi Peta Lanskap AI Terkini 2026',
+    webmTitle: 'Animasi Peta Lanskap AI Terkini 2027',
     webmCaption:
-      'Membandingkan kekuatan ekosistem 2026: Google Flow & Muse AI untuk kreasi visual, Duck.ai untuk privasi, Qwen/Hugging Face open-weight, Antigravity & OpenRouter.',
-    interactiveTitle: 'Router Rekomendasi Tool Lanskap AI 2026',
-    interactiveSubtitle: 'Pilih prioritas pekerjaan Anda untuk mencocokkan platform yang paling pas di ekosistem 2026.',
+      'Membandingkan kekuatan ekosistem 2027: Google Flow & Muse AI untuk kreasi visual, Duck.ai untuk privasi, Qwen/Hugging Face open-weight, Antigravity & OpenRouter.',
+    interactiveTitle: 'Router Rekomendasi Tool Lanskap AI 2027',
+    interactiveSubtitle: 'Pilih prioritas pekerjaan Anda untuk mencocokkan platform yang paling pas di ekosistem 2027.',
     kind: 'steps',
     items: [
       {

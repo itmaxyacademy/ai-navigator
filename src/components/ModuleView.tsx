@@ -6,6 +6,7 @@ import { PromptingGuideSection } from './PromptingGuideSection';
 import { QuizComponent } from './QuizComponent';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
+import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 import { ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
 
@@ -89,6 +90,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
     onBackToPath();
   };
 
+  const isCaseStudy = isCaseStudyModule(module.id);
   const steps: Array<{
     id: 'overview' | 'replica' | 'prompting' | 'quiz';
     label: string;
@@ -96,7 +98,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
     done: boolean;
   }> = [
     { id: 'overview', label: t('module.stepOverview'), enabled: true, done: canAdvanceToReplica },
-    { id: 'replica', label: t('module.stepPractice'), enabled: canAdvanceToReplica, done: canAdvanceToPrompting },
+    { id: 'replica', label: isCaseStudy ? t('module.stepCaseStudy') : t('module.stepPractice'), enabled: canAdvanceToReplica, done: canAdvanceToPrompting },
     { id: 'prompting', label: t('module.stepGuide'), enabled: canAdvanceToPrompting, done: canAdvanceToQuiz },
     { id: 'quiz', label: t('module.stepQuiz'), enabled: canAdvanceToQuiz, done: isCompleted },
   ];

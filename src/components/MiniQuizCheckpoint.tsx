@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useTranslation } from '../i18n/translations';
@@ -34,6 +34,13 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   const [isCorrect, setIsCorrect] = useState(false);
   const [isReviewing, setIsReviewing] = useState(false);
 
+  useEffect(() => {
+    setSelectedOption(null);
+    setIsSubmitted(false);
+    setIsCorrect(false);
+    setIsReviewing(false);
+  }, [checkpointId]);
+
   const handleSubmit = (optionIdx: number) => {
     if (isSubmitted || (isAlreadyCompleted && !isReviewing)) return;
     setSelectedOption(optionIdx);
@@ -50,8 +57,8 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
       }
       if (!isAlreadyCompleted) {
         onCompleteCheckpoint(checkpointId, 25);
+        setIsReviewing(false);
       }
-      setIsReviewing(false);
     }
   };
 
@@ -153,7 +160,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
               )}
               {isCorrect ? t('checkpoint.correct') : t('checkpoint.wrong')}
             </span>
-            {!isCorrect && (
+            {!isCorrect ? (
               <button
                 type="button"
                 onClick={handleReset}
@@ -161,7 +168,15 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
               >
                 {t('checkpoint.retry')}
               </button>
-            )}
+            ) : isAlreadyCompleted ? (
+              <button
+                type="button"
+                onClick={() => setIsReviewing(false)}
+                className="min-h-[36px] px-2 font-bold text-[#13734D] dark:text-[#64D6A1] underline cursor-pointer"
+              >
+                {t('checkpoint.closeReview')}
+              </button>
+            ) : null}
           </div>
           <p className="text-[#475569] dark:text-[#C0CAD8] leading-relaxed">{explanation}</p>
         </div>

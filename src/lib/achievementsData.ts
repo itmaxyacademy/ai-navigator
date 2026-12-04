@@ -96,7 +96,7 @@ export const BADGES_LIST: BadgeDefinition[] = [
     id: 'group_5',
     title: 'KELOMPOK 5: Lanskap Terkini & Produktivitas',
     category: 'milestone',
-    description: 'Lanskap AI 2026 (Muse AI, Flow, Qwen, Antigravity, Duck.ai, HF, OpenRouter) & AI for Productivity.',
+    description: 'Lanskap AI 2027 (Muse AI, Flow, Qwen, Antigravity, Duck.ai, HF, OpenRouter) & AI for Productivity.',
     iconName: 'Trophy',
     gradientBg: 'from-blue-500/20 via-indigo-900/40 to-slate-900',
     borderColor: 'border-blue-500/50',

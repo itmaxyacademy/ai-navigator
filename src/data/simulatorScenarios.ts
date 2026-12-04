@@ -22,10 +22,17 @@ export interface ModuleMatrixConfig {
   scenarios: MatrixScenario[];
 }
 
+/** Modules focused on conceptual classification/decision case studies rather than a tool playground. */
+export const CASE_STUDY_MODULE_IDS = new Set([1, 3, 4, 5, 8]);
+
+export function isCaseStudyModule(moduleId: number): boolean {
+  return CASE_STUDY_MODULE_IDS.has(moduleId);
+}
+
 export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
   1: {
     moduleId: 1,
-    labTitle: 'Latihan Klasifikasi Kasus (Tanpa Simulator Khusus)',
+    labTitle: 'Latihan Klasifikasi Studi Kasus',
     labSubtitle: 'Modul 1 berfokus pada kerangka sejarah AI. Uji pemahaman Anda dengan mengelompokkan kasus nyata berikut.',
     scenarios: [
       {
@@ -529,7 +536,7 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
             label: 'Tim Kreatif -> Google Flow (atau Muse Video); Tim Software -> Google Antigravity IDE (atau Qwen-Coder via Hugging Face/vLLM)',
             isOptimal: true,
             outputPreview: 'Pemetaan Tepat: Flow menangani video sinematik; Antigravity mengorkestrasi agen coding paralel; Muse AI untuk agen VM tugas web privat.',
-            feedback: 'Tepat. Setiap platform pada lanskap 2026 memiliki spesialisasi tugas yang jelas.',
+            feedback: 'Tepat. Setiap platform pada lanskap 2027 memiliki spesialisasi tugas yang jelas.',
           },
           {
             id: 'b',

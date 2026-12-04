@@ -72,10 +72,34 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
     []
   );
 
+  const isEnglishInput = /\b(the|needs|weekly|sales|report|consistently|extract|invoice)\b/i.test(text);
+
   const candidates = useMemo(() => {
     const lowTemp = temperature <= 0.3;
     const highTemp = temperature >= 0.9;
-    const base = [
+    if (isEnglishInput) {
+      return [
+        {
+          token: ' so',
+          prob: lowTemp ? 68 : highTemp ? 36 : 52,
+          continuation: 'so inventory and cashflow decisions can be audited every Friday.',
+          tone: 'Lurus & faktual',
+        },
+        {
+          token: ' before',
+          prob: lowTemp ? 22 : highTemp ? 33 : 29,
+          continuation: 'before the monthly evaluation meeting begins with the business owner.',
+          tone: 'Terjadwal & prosedural',
+        },
+        {
+          token: ' like',
+          prob: lowTemp ? 10 : highTemp ? 31 : 19,
+          continuation: 'like a steady compass keeping the business ship on course.',
+          tone: 'Kreatif & metaforis',
+        },
+      ];
+    }
+    return [
       {
         token: ' agar',
         prob: lowTemp ? 68 : highTemp ? 36 : 52,
@@ -95,8 +119,7 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
         tone: 'Kreatif & metaforis',
       },
     ];
-    return base;
-  }, [temperature]);
+  }, [temperature, isEnglishInput]);
 
   const activeCandidate = candidates[sampleSeed % candidates.length];
   const recommendedCandidate = temperature <= 0.3 ? candidates[0] : activeCandidate;
@@ -151,13 +174,18 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
 
         {/* Token blocks visualization */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-[#17212F] dark:text-[#F1F5F9]">Pecahan Blok Token:</span>
             <span className="text-[#475569] dark:text-[#C0CAD8] flex items-center gap-1">
               <Languages className="w-3.5 h-3.5" />
-              Perbandingan setara Inggris: {englishCounterpartTokens.length} token
+              {isEnglishInput
+                ? `Setara Indonesia: ${tokenizeEducational(PRESETS[0].text).length} token`
+                : `Setara Inggris: ${englishCounterpartTokens.length} token (makin sedikit token = kuota lebih hemat)`}
             </span>
           </div>
+          <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
+            AI tidak membaca per kata utuh, melainkan memotong kata berimbuhan menjadi beberapa potongan kecil (token) seperti warna di bawah.
+          </p>
           {tokens.length === 0 ? (
             <p className="p-3 rounded-lg border border-dashed border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8]">
               Ketik minimal satu kata di atas untuk melihat blok tokennya.

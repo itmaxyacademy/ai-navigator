@@ -7,6 +7,7 @@ import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { FormattedOutput } from './FormattedOutput';
 import { ConceptVisualWidget } from './ConceptVisualWidget';
 import { ModuleFlipCards } from './ModuleFlipCards';
+import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 
 interface ModuleOverviewProps {
@@ -188,15 +189,15 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#D7DEE7] dark:border-[#344154]">
         <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
           {canAdvance
-            ? t('overview.readyNext')
-            : t('overview.lockedNext')}
+            ? (isCaseStudyModule(module.id) ? t('overview.readyCaseStudy') : t('overview.readyNext'))
+            : (isCaseStudyModule(module.id) ? t('overview.lockedCaseStudy') : t('overview.lockedNext'))}
         </p>
         <button
           onClick={onAdvanceToReplica}
           disabled={!canAdvance}
           className="min-h-[44px] w-full sm:w-auto px-6 py-3 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-[#17212F] dark:disabled:text-slate-400 font-bold text-xs sm:text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed shrink-0"
         >
-          <span>{t('overview.nextPractice')}</span>
+          <span>{isCaseStudyModule(module.id) ? t('overview.nextCaseStudy') : t('overview.nextPractice')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

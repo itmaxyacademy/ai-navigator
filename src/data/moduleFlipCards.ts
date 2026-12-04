@@ -302,7 +302,7 @@ export const MODULE_FLIP_CARDS: Record<number, ModuleFlipCardDeck> = {
   },
   17: {
     moduleId: 17,
-    title: 'Kartu Tanya-Jawab: Memilih Tool di Lanskap AI 2026',
+    title: 'Kartu Tanya-Jawab: Memilih Tool di Lanskap AI 2027',
     subtitle: 'Cocokkan kebutuhan nyata (privasi, video, open-weight, agentic coding, multi-API) dengan platform yang tepat.',
     cards: [
       {
@@ -329,7 +329,7 @@ export const MODULE_FLIP_CARDS: Record<number, ModuleFlipCardDeck> = {
       {
         id: 'm17-fc4',
         topic: 'Multi-Model & Agentic Workflow',
-        question: 'Apa beda peran Antigravity dengan OpenRouter di ekosistem developer 2026?',
+        question: 'Apa beda peran Antigravity dengan OpenRouter di ekosistem developer 2027?',
         answer: 'Antigravity adalah lingkungan agen coding multi-langkah; OpenRouter adalah gerbang satu API untuk merutekan berbagai LLM.',
         explanation: 'OpenRouter mempermudah perbandingan harga token, latensi, dan fallback antarpenyedia model lewat satu kunci API.',
       },

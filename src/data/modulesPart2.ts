@@ -15,7 +15,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'ChatGPT berkembang dari jendela tanya-jawab tunggal menjadi ruang kerja terstruktur. Mengikuti struktur perbandingan yang sama dengan Modul 9 dan 11, modul ini mengulas antarmuka ChatGPT (sidebar Projects, Custom GPTs, dan panel Canvas), fitur inti (Projects dengan memori terpisah, Canvas untuk edit inline tulisan/kode, serta Custom GPTs), fitur lanjutan (Deep Research multi-sumber, Apps/Connectors berbasis MCP dengan komponen UI interaktif, dan Skills), batasan teknis serta kontrol privasi data, skenario kerja di Indonesia, dan simulasi praktik langsung.',
         developer: 'OpenAI (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2022 - 2026',
+        releaseYear: '2022 - 2027',
         keyAdvantages: [
           {
             title: '1. Antarmuka & Sidebar Terstruktur',
@@ -244,7 +244,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Anthropic Claude dikenal kuat pada penulisan terstruktur, analisis dokumen panjang, dan rekayasa perangkat lunak. Dengan struktur yang seragam dengan Modul 9 dan 10, Anda akan mempelajari tata letak workspace Claude (Projects, Styles, dan panel Artifacts), fitur inti (Projects untuk menyimpan panduan gaya/kode dan Artifacts untuk merender dokumen, diagram, atau UI interaktif langsung di sisi kanan), fitur lanjutan (Extended Thinking, Research, Connectors berbasis MCP dengan Elicitation, Agent Skills, serta Claude Code), batasan kuota konteks, skenario kerja di Indonesia, dan simulasi praktik.',
         developer: 'Anthropic (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2023 - 2026',
+        releaseYear: '2023 - 2027',
         keyAdvantages: [
           {
             title: '1. Antarmuka Bersih & Panel Artifacts',
@@ -473,7 +473,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Chatbot umum sering mencampur isi dokumen Anda dengan memori bawaan internet sehingga muncul fakta yang sulit dilacak asalnya. Grounded AI menyelesaikan masalah itu dengan membatasi jawaban pada sumber yang Anda pilih secara eksplisit. Modul ini mengupas Google NotebookLM: manajemen hingga maksimal 50 sumber berkualitas per notebook, tanya-jawab dengan nomor sitasi klik-ke-paragraf, alur konstruksi laporan operasional lintas divisi menuju deck visual di Gamma (studi kasus operasional), serta panel Studio generasi terbaru yang mendukung Audio Overviews (>50 bahasa + Interactive Mode), Video Overviews, Mind Maps interaktif, dan pembuatan banyak artefak belajar sekaligus.',
         developer: 'Google NotebookLM (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2023 - 2026',
+        releaseYear: '2023 - 2027',
         keyAdvantages: [
           {
             title: 'Grounded QA & Sitasi Klik-ke-Sumber',
@@ -699,7 +699,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Google AI Studio adalah workbench pengembang berbasis browser untuk menguji parameter model Gemini, menyusun System Instructions, mengaktifkan Google Search Grounding dan URL Context, hingga memaksa format keluaran JSON yang ketat (Structured Outputs). Modul ini berfokus pada alur kerja nyata membangun produk: menyusun Product Requirements Document (PRD) yang tajam lalu menurunkannya menjadi User Flow, skema data JSON, dan prototipe aplikasi web (React/Node.js) atau Android lewat Build Mode beserta integrasi Firebase dan Cloud Run.',
         developer: 'Google AI Studio (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2024 - 2026',
+        releaseYear: '2024 - 2027',
         keyAdvantages: [
           {
             title: 'Workbench & System Instructions',
@@ -925,7 +925,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Menyalin data bolak-balik dari email, dokumen, atau papan tugas ke jendela chat tidak efisien dan rawan salah tempel. Konektor menjembatani AI langsung ke layanan kerja seperti Google Drive, Gmail, Slack, GitHub, Jira, atau basis data. Modul ini membedah Model Context Protocol (MCP) sebagai standar terbuka penghubung alat dan data, membandingkan penerapannya di Gemini (Connected Apps / @Workspace & MCP), ChatGPT (Apps berbasis MCP dengan komponen UI interaktif), dan Claude (Connectors MCP dengan background tasks & Elicitation), serta membahas pengamanan izin akses.',
         developer: 'Ekosistem Terbuka MCP, Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2024 - 2026',
+        releaseYear: '2024 - 2027',
         keyAdvantages: [
           {
             title: 'Standar Terbuka MCP',
@@ -1154,7 +1154,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Jika Connector memberi AI "tangan dan mata" untuk mengakses sistem luar, Skills mengajarkan AI "prosedur dan standar mutu" cara mengerjakan tugas tertentu. Modul ini membedah standar terbuka SKILL.md (yang diadopsi lintas platform melalui Agentic AI Foundation / AAIF), mekanisme pemuatan bertahap (progressive loading) agar jendela konteks tidak penuh, serta perbandingan penerapannya di Gemini Workspace (evolusi dari Gems ke Skills dengan pemicu @ / / dan Workspace Studio), ChatGPT/Codex, dan Claude Agent Skills.',
         developer: 'Agentic AI Foundation (AAIF), Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2025 - 2026',
+        releaseYear: '2025 - 2027',
         keyAdvantages: [
           {
             title: 'Prompt vs Connector vs Skill',
@@ -1382,7 +1382,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Berbeda dari plugin generasi 2023 yang sekadar membungkus REST API sederhana, Plugin modern adalah paket instalasi terpadu yang dapat menggabungkan Connector/MCP, Agent Skills (SKILL.md), hooks/perintah kustom, serta komponen antarmuka dalam satu unit siap pasang. Modul ini membandingkan katalog distribusi di ketiga vendor: Google Workspace Marketplace & Gemini CLI Extensions, Direktori Plugin/Apps ChatGPT, dan Claude Marketplace (Connectors & Plugins, Buyable Agents, Service Partners), disertai audit keamanan sebelum instalasi.',
         developer: 'Google Workspace Marketplace, OpenAI App Directory & Claude Marketplace (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2024 - 2026',
+        releaseYear: '2024 - 2027',
         keyAdvantages: [
           {
             title: 'Plugin Modern = Bundel Komposit',
@@ -1612,7 +1612,7 @@ Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Aud
         description:
           'Dunia AI tidak berhenti pada Gemini, ChatGPT, dan Claude. Modul ini memetakan tujuh pilar lanskap AI terkini (diverifikasi Desember 2026): Muse AI dari Meta (agen otonom di atas Secure Virtual Machine beserta Muse Image/Video), Google Flow (studio video sinematik berbasis Veo & Gemini Omni), Google Antigravity (IDE dan ekosistem pengembang multi-agen hingga Antigravity 2.0), Duck.ai (chat privasi nol-retensi dari DuckDuckGo), keluarga model terbuka Qwen (Alibaba Qwen3 & Qwen-Coder), cara membaca tren model terlaris di Hugging Face, serta metrik trafik token langsung di OpenRouter.',
         developer: 'Meta, Google, Alibaba, DuckDuckGo, Hugging Face & OpenRouter (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2025 - 2026',
+        releaseYear: '2025 - 2027',
         keyAdvantages: [
           {
             title: 'Muse AI (Meta) & Google Flow',
@@ -1710,7 +1710,7 @@ Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Aud
         },
       },
       promptingGuide: {
-        llmName: 'Strategi Multi-Model 2026',
+        llmName: 'Strategi Multi-Model 2027',
         summary: 'Pilih model bukan dari mana yang paling ramai dibicarakan, melainkan berdasarkan empat kriteria: jenis keluaran, sensitivitas data, latensi, dan biaya per juta token.',
         bestPractices: [
           'Gunakan Duck.ai atau model open-weight mandiri (seperti Qwen) saat mengolah teks sensitif yang tidak boleh meninggalkan kendali privasi ketat.',
@@ -1844,7 +1844,7 @@ Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Aud
         description:
           'Menggabungkan strategi produktivitas kerja harian serta prinsip inklusivitas (*AI for Accessibility & Inclusion*), modul penutup ini berfokus pada dampak kerja nyata: **Reclaim the Clock** (merebut kembali jam kerja dari beban administratif rutin) agar manusia punya lebih banyak waktu untuk keputusan strategis, empati, dan interaksi bernilai tinggi.\n\nAnda diajak memilah **Mitos vs Realita AI**, menggabungkan **RCTF-A** dengan kerangka **CLEAR** (*Context, Level/Audience, End Goal, Activity/Format, Response Tone*) dan **PREP** untuk komunikasi inklusif, merangkai otomasi kerja (NotebookLM -> Gamma hingga Gemini di Sheets + Autocrat), menjaga keseimbangan lewat cek 3 pertanyaan (**Purpose, Privacy, Design**), dan menyusun **Rencana Aksi 30-60-90 Hari**.',
         developer: 'AI Navigator Maxy Academy',
-        releaseYear: '2025 - 2026',
+        releaseYear: '2025 - 2027',
         keyAdvantages: [
           {
             title: 'Reclaim the Clock & AI Myth vs Reality',
