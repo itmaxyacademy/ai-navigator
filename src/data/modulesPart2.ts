@@ -1847,73 +1847,69 @@ Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Aud
         releaseYear: '2025 - 2027',
         keyAdvantages: [
           {
-            title: 'Reclaim the Clock & AI Myth vs Reality',
+            title: 'Reclaim the Clock & Realita AI',
             description:
-              'Audit 4 tugas berulang mingguan Anda untuk direbut kembali waktunya. Pegang realita batas AI (mengacu WEF Future of Jobs & kutipan Salman Khan): AI unggul dalam meringkas, menyusun draf, dan klasifikasi awal, namun **tidak bisa menggantikan empati manusia**, pertimbangan nilai etis, atau akuntabilitas keputusan.',
+              'Audit 4 beban kerja berulang mingguan. AI unggul membuat draf & klasifikasi awal, tetapi tidak menggantikan empati dan akuntabilitas keputusan manusia.',
             icon: 'UserCheck',
           },
           {
-            title: 'Pustaka Prompt: RCTF-A, CLEAR & PREP Inklusif',
+            title: 'Pustaka RCTF-A, CLEAR & PREP',
             description:
-              'Lengkapi RCTF-A dengan kerangka **CLEAR** (**Context, Level/Audience, End Goal, Activity/Format, Response Tone**) beserta teknik *Few-Shot*, *Iterative Prompting*, dan *Chain-of-Thought*. Saat membuat materi tim beragam atau edukasi, tambahkan struktur **PREP** (*Purpose, Role, Expectations, Parameters*) agar hasil mudah diakses semua audiens.',
+              'Padukan **CLEAR** (*Context, Level, End Goal, Activity, Response Tone*) dengan *Few-Shot*, *CoT*, dan **PREP** agar instruksi inklusif.',
             icon: 'BookOpen',
           },
           {
-            title: 'Komunikasi Visual & Otomasi Workflow (Gamma + Sheets)',
+            title: 'Visual Gamma & Sheets Otomasi',
             description:
-              'Ubah ringkasan dokumen terverifikasi (**NotebookLM**) menjadi presentasi visual rapi dalam hitungan menit memakai **Gamma**. Untuk tugas berulang administratif, terapkan 6 kategori otomasi kerja seperti merangkai **Gemini di Google Sheets + Autocrat** guna mengirim umpan balik atau laporan PDF terstruktur otomatis.',
+              'Ubah ringkasan tersitasi **NotebookLM** menjadi dek slide via **Gamma**, lalu otomasi umpan balik PDF personal via **Gemini Sheets + Autocrat**.',
             icon: 'Workflow',
           },
           {
-            title: 'Cek Keseimbangan & Rencana Aksi 30-60-90 Hari',
+            title: 'Cek 3P & Peta 30-60-90 Hari',
             description:
-              'Cegah ketergantungan berlebih (*over-reliance*) dengan 3 cek keseimbangan: **Purpose** (masalah apa yang diselesaikan?), **Privacy** (apakah data UU PDP aman?), dan **Design** (masihkah manusia memegang kendali kreatif?). Jalankan bertahap lewat **Phase 1: Plan & Initiate (Hari 1-30)**, **Phase 2: Monitor & Adapt (Hari 31-60)**, dan **Phase 3: Evaluate & Sustain (Hari 61-90)**.',
+              'Cegah *over-reliance* lewat cek **Purpose, Privacy, Design**, lalu jalankan bertahap: Hari **1-30** (Pilot), **31-60** (Adapt), **61-90** (Sustain).',
             icon: 'Target',
           },
         ],
         lessonSections: [
           {
-            title: 'Bagian 1-3: Reclaim the Clock, Myth vs Reality & Pergeseran Kerja (WEF 2025)',
-            content: `> "You won't be replaced by an AI, but you might be replaced by someone using AI." (Salman Khan, Founder Khan Academy)
+            title: 'Reclaim the Clock, Mitos vs Realita & Tren Kerja (WEF 2025)',
+            content: `> "You won't be replaced by an AI, but you might be replaced by someone using AI." (Salman Khan)
 
-Langkah pertama produktivitas kerja dengan AI adalah **Reclaim the Clock**: mengidentifikasi **4 tugas berulang non-inti** yang menyita jam kerja mingguan Anda (misal pencarian info, menyusun jadwal/rencana, menulis laporan rutin, dan komunikasi berulang). Berdasarkan *Future of Jobs Report 2025* (World Economic Forum), pembagian tugas manusia-mesin bergeser cepat hingga 2030, sehingga fokusnya adalah berkolaborasi (*upskilling*) bukan bersaing melawan mesin.
-
-Membedah **Mitos vs Realita** agar tim tidak salah langkah:
-- **Mitos yang sering beredar:** AI bebas dari kesalahan, selalu terlalu mahal untuk organisasi, pasti menghilangkan sentuhan manusia, akan menyelesaikan semua masalah operasional sekaligus, selalu netral bebas bias, otomatis mempersonalisasi tanpa arahan manusia, atau pemakaiannya dianggap curang.
-- **Apa yang BISA vs TIDAK BISA dilakukan AI:** AI unggul mengotomasi tugas administratif, menyusun draf awal, mengorganisasi teks, meringkas dokumen, serta memberi ide kerangka. Sebaliknya, **AI TIDAK BISA** berpikir/merasakan konteks kemanusiaan secara sadar, beradaptasi spontan terhadap dinamika emosional manusia di ruangan, maupun berinovasi memakai intuisi, empati, dan pengalaman hidup.`,
+**Reclaim the Clock** dimulai dengan mengaudit **4 beban rutin** (riset info, jadwal, laporan berkala, komunikasi berulang):
+- **Mitos Salah:** AI bebas salah, terlalu mahal, pasti menggantikan sentuhan manusia, selalu netral, atau menggunakannya berarti curang.
+- **Bisa Dilakukan AI:** Menyusun draf cepat, merangkum dokumen, mengorganisasi tabel, & membuat kerangka kerja.
+- **Tidak Bisa Dilakukan AI:** Empati nyata, membaca emosi ruangan, serta memutus risiko etika & akuntabilitas hukum.`,
           },
           {
-            title: 'Bagian 4: Kerangka CLEAR, Teknik Lanjutan & PREP Inklusif',
-            content: `Selain formula **RCTF-A**, Anda dapat memakai kerangka **CLEAR** untuk mengubah prompt samar menjadi perintah terarah:
-- **C - Context:** Latar belakang proyek atau situasi kerja.
-- **L - Level / Audience:** Untuk siapa output ditujukan dan tingkat keahlian pembacanya.
-- **E - End Goal:** Tujuan akhir yang ingin dicapai.
-- **A - Activity / Format:** Jenis dan struktur keluaran (daftar, tabel, ringkasan, rubrik).
-- **R - Response Tone:** Gaya penyampaian (profesional, empatik, ringkas).
+            title: 'Kerangka CLEAR, Teknik Lanjutan & PREP Inklusif',
+            content: `Selain **RCTF-A**, gunakan **CLEAR** untuk memperjelas instruksi tim:
+- **C – Context:** Latar situasi atau proyek kerja.
+- **L – Level / Audience:** Siapa pembaca & tingkat pengalamannya.
+- **E – End Goal:** Keputusan/tujuan akhir yang ingin dicapai.
+- **A – Activity / Format:** Struktur keluaran (tabel, poin, rubrik).
+- **R – Response Tone:** Gaya nada (ringkas, formal, empatik).
 
-Perkuat dengan tiga teknik lanjutan berikut: **Few-Shot Prompting** (beri 2 contoh gaya/format agar tidak generik), **Iterative Prompting** (revisi bertahap seperti dialog: *"persingkat dan hapus jargon teknis"*), dan **Chain-of-Thought** (*"berpikir langkah demi langkah"* untuk alur logika rumit). Saat menyusun materi lintas peserta yang beragam, gunakan pula prinsip **Universal Design** dan kerangka **PREP** (**Purpose, Role, Expectations, Parameters**) dari modul *AI for Accessibility & Inclusion* guna menembus empat hambatan aksesibilitas (**Fisik, Kognitif, Budaya & Bahasa, Digital**).`,
+Tambahkan *Few-Shot* (2 contoh gaya), *Iterative Prompting* (revisi bertahap), *Chain-of-Thought* (*langkah demi langkah*), serta **PREP** (*Purpose, Role, Expectations, Parameters*) & **Universal Design** untuk menembus 4 hambatan akses (**Fisik, Kognitif, Bahasa, Digital**).`,
           },
           {
-            title: 'Bagian 5-6: Komunikasi Visual (Gamma) & 6 Kategori Otomasi + Gemini Sheets',
-            content: `Setelah materi selesai disusun dengan akurat, tingkatkan kejelasannya:
-1. **Presentasi Visual dengan Gamma (5 Langkah):** Hindari slide penuh teks padat. Siapkan kerangka terstruktur (bisa dari ringkasan terverifikasi **NotebookLM**) -> impor atau tempel ke **Gamma** -> biarkan AI membuat kartu slide awal -> sesuaikan tema, tata letak, dan ilustrasi -> ekspor menjadi dek/PDF siap presentasi.
-2. **6 Kategori Alat Otomasi Produktivitas:** (a) *Task Automation* lintas aplikasi, (b) *Review & Feedback Tools*, (c) *Data Visualization & Report Automation*, (d) *Email & Communication Automation*, (e) *Document Creation* (sertifikat/kontrak berbasis template), dan (f) *Project Management Automation*.
-3. **Contoh Alur Nyata: Gemini in Google Sheets + Autocrat:** Gunakan formula AI/Gemini di dalam **Google Sheets** untuk menganalisis baris capaian kerja atau belajar setiap individu menjadi 1-2 kalimat apresiasi/umpan balik personal -> periksa kolomnya oleh manusia -> gunakan add-on **Autocrat** untuk menggabungkan nama dan catatan tersebut ke template Google Docs/Slides menjadi PDF individual yang terkirim otomatis lewat email.`,
+            title: 'Presentasi Gamma & 6 Kategori Otomasi (Sheets + Autocrat)',
+            content: `1. **Gamma (5 Langkah):** Ringkas sumber di **NotebookLM** → tempel ke Gamma → buat kartu slide → rapikan tata letak → ekspor PDF/dek.
+2. **6 Kategori Otomasi:** *Task Automation*, *Review & Feedback*, *Data & Report*, *Email/Komunikasi*, *Document Creation*, & *Project Management*.
+3. **Alur Praktis Sheets + Autocrat:** Rumus Gemini di **Google Sheets** membuat catatan personal tiap baris → manusia review kolomnya → **Autocrat** mengirim sertifikat/laporan PDF otomatis.`,
           },
           {
-            title: 'Bagian 7-8: Cek Keseimbangan (3 Pertanyaan) & Rencana Aksi 30-60-90 Hari',
-            content: `Agar efisiensi tidak berubah menjadi ketergantungan berbahaya (*over-reliance* saat AI berhalusinasi, menyederhanakan masalah rumit, atau kehilangan konteks budaya), terapkan **3 Pertanyaan Evaluasi Keseimbangan** dan hindari **3 Kesalahan Umum** (menyalin tanpa mengecek, berhenti di satu prompt pertama, atau enggan bereksperimen):
-1. **Purpose:** Pekerjaan spesifik apa yang terbantu oleh alat ini?
-2. **Privacy:** Data apa yang dikumpulkan dan bagaimana kepatuhannya terhadap UU PDP?
-3. **Design:** Siapa pembuat alatnya dan apakah hasilnya tetap menjaga kendali kritis manusia?
-
-Tutup adopsi Anda dengan **Peta Jalan Implementasi 30-60-90 Hari**:
+            title: 'Cek Keseimbangan 3P & Peta Jalan 30-60-90 Hari',
+            content: `Hindari *over-reliance* dan 3 kesalahan umum (asal salin tanpa cek, berhenti di prompt pertama, takut mencoba) dengan **3 Pertanyaan Keseimbangan**:
+- **Purpose:** Pekerjaan spesifik apa yang terbantu?
+- **Privacy:** Apakah datanya aman sesuai UU PDP?
+- **Design:** Apakah kendali kritis & kreativitas tetap di manusia?
 
 | Fase | Fokus Utama | Langkah Aksi Terukur |
 | :--- | :--- | :--- |
-| **Phase 1 (Hari 1-30)** | **Plan & Initiate** | Pilih 3-4 tugas rutin berupaya tinggi (*Reclaim the Clock*), pilih alat aman & kerangka RCTF-A/CLEAR, perkirakan target penghematan jam kerja, lalu mulai uji coba skala kecil. |
-| **Phase 2 (Hari 31-60)** | **Monitor & Adapt** | Ukur waktu penghematan bersih (dikurangi waktu verifikasi manusia) serta mutu output, identifikasi kendala, dan perbaiki prompt/workflow menjadi **Prompt Library / SKILL.md** tim. |
-| **Phase 3 (Hari 61-90)** | **Evaluate & Sustain** | Tetapkan metrik keberhasilan jangka panjang, standarisasi workflow terbaik agar bebas insiden privasi, dan bagikan praktik baiknya kepada seluruh tim. |`,
+| **Hari 1–30** | **Plan & Initiate** | Pilih 3–4 tugas rutin + terapkan RCTF-A/CLEAR pada pilot kecil aman UU PDP. |
+| **Hari 31–60** | **Monitor & Adapt** | Hitung penghematan bersih (dikurangi waktu review manusia) → simpan jadi *SKILL.md*. |
+| **Hari 61–90** | **Evaluate & Sustain** | Tetapkan standar mutu bebas insiden privasi lalu bagikan ke seluruh divisi. |`,
           },
         ],
         bestFor: [

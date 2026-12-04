@@ -1,0 +1,248 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Play, Pause, Sparkles } from 'lucide-react';
+import { DiagramNode, DiagramTone, getLessonDiagram } from '../data/lessonDiagrams';
+import { useTranslation } from '../i18n/translations';
+
+interface LessonSectionDiagramProps {
+  moduleId: number;
+  sectionIndex: number;
+}
+
+const NODE_TONES: Record<DiagramTone, { active: string; tag: string; dot: string }> = {
+  amber: {
+    active: 'border-[#A94F00] dark:border-[#FFB034] bg-amber-50/90 dark:bg-amber-950/40',
+    tag: 'bg-amber-100 dark:bg-amber-950/70 text-[#8A4B00] dark:text-[#FFC15C] border-amber-200 dark:border-amber-800',
+    dot: 'bg-[#FFB034]',
+  },
+  sky: {
+    active: 'border-sky-500 dark:border-sky-400 bg-sky-50/90 dark:bg-sky-950/40',
+    tag: 'bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800',
+    dot: 'bg-sky-500',
+  },
+  emerald: {
+    active: 'border-[#13734D] dark:border-[#64D6A1] bg-emerald-50/90 dark:bg-emerald-950/40',
+    tag: 'bg-emerald-100 dark:bg-emerald-950/70 text-[#13734D] dark:text-[#64D6A1] border-emerald-200 dark:border-emerald-800',
+    dot: 'bg-emerald-500',
+  },
+  rose: {
+    active: 'border-rose-500 dark:border-rose-400 bg-rose-50/90 dark:bg-rose-950/40',
+    tag: 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+    dot: 'bg-rose-500',
+  },
+};
+
+export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ moduleId, sectionIndex }) => {
+  const { t } = useTranslation();
+  const spec = getLessonDiagram(moduleId, sectionIndex);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(() =>
+    typeof window !== 'undefined' ? !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches : false
+  );
+
+  const cycleLength =
+    spec?.kind === 'flow' ? spec.steps.length : spec?.kind === 'pillars' ? spec.items.length : 0;
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [moduleId, sectionIndex]);
+
+  useEffect(() => {
+    if (!isPlaying || cycleLength <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % cycleLength);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, [isPlaying, cycleLength, moduleId, sectionIndex]);
+
+  if (!spec) return null;
+
+  const renderNodeCard = (node: DiagramNode, idx: number, interactive: boolean) => {
+    const tone = NODE_TONES[node.tone || 'amber'];
+    const isActive = interactive && idx === activeIdx;
+    return (
+      <button
+        key={`${node.label}-${idx}`}
+        type="button"
+        onClick={() => {
+          if (!interactive) return;
+          setActiveIdx(idx);
+          setIsPlaying(false);
+        }}
+        className={`w-full text-left p-3.5 rounded-xl border transition-all duration-300 space-y-1.5 ${
+          interactive ? 'cursor-pointer' : 'cursor-default'
+        } ${
+          isActive
+            ? `${tone.active} shadow-xs scale-[1.01]`
+            : 'border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230]'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          {node.tag && (
+            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${tone.tag}`}>
+              {node.tag}
+            </span>
+          )}
+          <span
+            className={`w-2 h-2 rounded-full shrink-0 ${tone.dot} ${
+              isActive ? 'animate-pulse ring-4 ring-amber-400/20' : 'opacity-60'
+            }`}
+          />
+        </div>
+        <div className="text-xs sm:text-[13px] font-bold text-[#17212F] dark:text-white leading-snug">
+          {node.label}
+        </div>
+        <p className="text-[11px] sm:text-xs text-[#475569] dark:text-[#C0CAD8] leading-snug">
+          {node.sub}
+        </p>
+      </button>
+    );
+  };
+
+  return (
+    <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#111722] border border-[#D7DEE7] dark:border-[#344154] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="space-y-0.5">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#17212F] dark:text-white">
+            <Sparkles className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+            <span>{spec.title}</span>
+          </div>
+          <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">{spec.caption}</p>
+        </div>
+
+        {cycleLength > 1 && (
+          <button
+            type="button"
+            onClick={() => setIsPlaying((p) => !p)}
+            className="min-h-[30px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[11px] font-semibold text-[#17212F] dark:text-[#F1F5F9] inline-flex items-center gap-1 cursor-pointer shrink-0"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isPlaying ? t('overview.diagramPause') : t('overview.diagramPlay')}</span>
+          </button>
+        )}
+      </div>
+
+      {spec.kind === 'flow' && (
+        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2">
+          {spec.steps.map((step, idx) => (
+            <React.Fragment key={`${step.label}-${idx}`}>
+              <div className="flex-1 min-w-0">{renderNodeCard(step, idx, true)}</div>
+              {idx < spec.steps.length - 1 && (
+                <div className="flex items-center justify-center shrink-0 text-[#A94F00] dark:text-[#FFC15C]">
+                  <ArrowRight
+                    className={`w-4 h-4 rotate-90 md:rotate-0 transition-transform duration-300 ${
+                      idx === activeIdx ? 'scale-125 opacity-100' : 'opacity-45'
+                    }`}
+                  />
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      )}
+
+      {spec.kind === 'pillars' && (
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            spec.items.length >= 5 ? 'lg:grid-cols-5' : spec.items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+          } gap-2.5`}
+        >
+          {spec.items.map((item, idx) => renderNodeCard(item, idx, true))}
+        </div>
+      )}
+
+      {spec.kind === 'compare' && (
+        <div
+          className={`grid grid-cols-1 ${
+            spec.columns.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
+          } gap-3`}
+        >
+          {spec.columns.map((col, idx) => {
+            const tone = NODE_TONES[col.tone];
+            return (
+              <div
+                key={`${col.heading}-${idx}`}
+                className="p-3.5 rounded-xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#D7DEE7] dark:border-[#344154]">
+                  <span className="text-xs font-bold text-[#17212F] dark:text-white">{col.heading}</span>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${tone.tag}`}>
+                    {col.badge}
+                  </span>
+                </div>
+                <ul className="space-y-1.5">
+                  {col.points.map((pt, pIdx) => (
+                    <li
+                      key={pIdx}
+                      className="flex items-start gap-2 text-[11px] sm:text-xs text-[#475569] dark:text-[#C0CAD8] leading-snug"
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${tone.dot}`} />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {spec.kind === 'u-curve' && (
+        <div className="space-y-2.5">
+          <div className="rounded-xl bg-[#111722] border border-[#344154] p-3">
+            <svg viewBox="0 0 600 155" className="w-full h-36 sm:h-40" role="img" aria-label={spec.title}>
+              <defs>
+                <linearGradient id="uCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#10B981" />
+                  <stop offset="50%" stopColor="#F43F5E" />
+                  <stop offset="85%" stopColor="#10B981" />
+                  <stop offset="100%" stopColor="#F59E0B" />
+                </linearGradient>
+              </defs>
+              <line x1="40" y1="25" x2="40" y2="125" stroke="#475569" strokeWidth="1.5" />
+              <line x1="40" y1="125" x2="575" y2="125" stroke="#475569" strokeWidth="1.5" />
+              <path
+                d="M 55 32 Q 165 36, 265 108 Q 365 110, 465 34 L 520 34 L 548 118"
+                fill="none"
+                stroke="url(#uCurveGrad)"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <circle cx="65" cy="33" r="6" fill="#10B981" />
+              <circle cx="290" cy="110" r="6" fill="#F43F5E" className="animate-pulse" />
+              <circle cx="465" cy="34" r="6" fill="#10B981" />
+              <circle cx="548" cy="118" r="5" fill="#F59E0B" />
+              <text x="52" y="18" fill="#64D6A1" fontSize="11" fontWeight="bold">Awal Tinggi</text>
+              <text x="235" y="92" fill="#FDA4AF" fontSize="11" fontWeight="bold">Anjlok di Tengah</text>
+              <text x="418" y="18" fill="#64D6A1" fontSize="11" fontWeight="bold">Akhir Tinggi</text>
+              <text x="506" y="142" fill="#FFC15C" fontSize="10" fontWeight="bold">Window Cliff</text>
+            </svg>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-semibold">
+            <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-[#13734D] dark:text-[#64D6A1]">
+              {spec.startLabel}
+            </div>
+            <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300">
+              {spec.midLabel}
+            </div>
+            <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-[#13734D] dark:text-[#64D6A1]">
+              {spec.endLabel}
+            </div>
+          </div>
+          <p className="text-[11px] text-[#8A4B00] dark:text-[#FFC15C] font-medium">{spec.cliffNote}</p>
+        </div>
+      )}
+
+      {spec.kind === 'quadrant' && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8]">
+            <span>{spec.yAxis}</span>
+            <span>{spec.xAxis}</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {spec.cells.map((cell, idx) => renderNodeCard(cell, idx, false))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

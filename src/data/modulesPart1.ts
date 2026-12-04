@@ -768,90 +768,86 @@ Tugas utama pengguna bukanlah mencari AI yang "tidak pernah salah", melainkan me
         releaseYear: '2022 - 2027',
         keyAdvantages: [
           {
-            title: '5 Prinsip Etika AI & Mengenal Ethics Washing',
+            title: '5 Prinsip Etika & Ethics Washing',
             description:
-              'Lima pilar etika global: **Accountability** (manusia tetap bertanggung jawab), **Fairness** (bebas bias diskriminatif), **Privacy**, **Safety**, dan **Transparency**. Waspadai **Ethics Washing** (klaim pemasaran etika tanpa audit nyata, seperti pelajaran pembubaran dewan etika *Google ATEAC 2019* dalam 9 hari karena dinilai kurang transparan dan tanpa wewenang mengikat).',
+              'Pegang **Accountability, Fairness, Privacy, Safety,** dan **Transparency**. Waspadai **Ethics Washing** seperti kasus pembubaran *Google ATEAC (2019)* dalam 9 hari.',
             icon: 'BookOpen',
           },
           {
-            title: 'UU No. 27/2022 (UU PDP) & Respons Insiden Data',
+            title: 'UU PDP No. 27/2022 & Insiden Data',
             description:
-              'UU Pelindungan Data Pribadi melindungi data umum dan data **spesifik** (medis, biometrik wajah/suara, genetik, catatan kejahatan, anak, keuangan pribadi). Dilarang mengunggah data mentah ini ke AI publik tanpa dasar hukum. Jika telanjur terkirim ke alat tidak resmi: **(1)** hentikan berbagi, **(2)** lapor ke kontak privasi/keamanan, **(3)** catat detail file dan layanan, **(4)** ikuti prosedur insiden karena menghapus chat tidak otomatis menghapus salinan server.',
+              'Lindungi data **Umum** & **Spesifik** (medis, biometrik, keuangan, anak). Bila telanjur terkirim ke AI publik: hentikan kirim, lapor tim privasi, catat detail, lalu hapus/audit salinan server.',
             icon: 'ShieldCheck',
           },
           {
-            title: 'UU ITE 2024, UU Hak Cipta & Ancaman Siber AI (KOMDIGI-BSSN)',
+            title: 'UU ITE 2024, Hak Cipta & Siber AI',
             description:
-              '**UU No. 1/2024 (perubahan kedua UU ITE)** serta **UU Hak Cipta No. 28/2014** mengatur pertanggungjawaban atas disinformasi, pencemaran nama baik, komersialisasi karya berhak cipta tanpa izin, hingga kejahatan *deepfake* dan *voice cloning*. Pada akhir 2026, KOMDIGI dan BSSN juga menyoroti risiko penyalahgunaan agen otonom, rekayasa sosial berbasis AI, dan serangan *supply-chain* ekstensi AI.',
+              '**UU ITE No. 1/2024** & **UU Hak Cipta 28/2014** menjerat hoaks, komersialisasi karya tanpa izin, *deepfake*, *voice cloning*, serta penyalahgunaan agen & ekstensi.',
             icon: 'FileText',
           },
           {
-            title: 'SE Menkominfo 9/2023 & Evaluasi 4 Tahap Organisasi',
+            title: 'SE Menkominfo 9/2023 & 4 Tahap',
             description:
-              '**SE Menkominfo No. 9/2023** menjadi pedoman etika AI (inklusivitas, aksesibilitas, keamanan, transparansi, akuntabilitas) bagi PSE dan KBLI 62015, berlanjut ke arah kebijakan **Peta Jalan AI Nasional Kemkomdigi**. Untuk adopsi kantor yang aman, terapkan **Evaluasi 4 Tahap**: *Pre-Procurement* -> *Procurement* (Public Cloud vs Private AI vs On-Device) -> *Implementation* (anonimisasi & human review) -> *Monitoring & Evaluation*.',
+              'Terapkan pedoman PSE (**SE 9/2023**) bersama **Evaluasi 4 Tahap**: *Pre-Procurement → Procurement (Cloud/Private/Lokal) → Implementation → Monitoring*.',
             icon: 'Globe',
           },
         ],
         lessonSections: [
           {
-            title: 'Dilema Etis & Lima Prinsip Inti Etika AI (UNESCO / Komisi Eropa)',
-            content: `> "Algorithms are opinions embedded in code." (Cathy O'Neil, *Weapons of Math Destruction*)
+            title: 'Dilema Etis & 5 Prinsip Etika AI (UNESCO / Komisi Eropa)',
+            content: `> "Algorithms are opinions embedded in code." (Cathy O'Neil)
 
-Mengacu materi **Ethical AI**, kecerdasan buatan tidak mengambil keputusan di ruang hampa; sistem ini mencerminkan data historis serta asumsi pembuatnya. Saat nilai efisiensi berbenturan dengan privasi, keadilan, atau otonomi manusia, lahirlah **dilema etis** yang tidak dapat diputus oleh mesin karena AI tidak memiliki intuisi moral.
-
-Lima prinsip inti global (UNESCO & Komisi Eropa) beserta pemetaan pemangku kepentingan (*Stakeholder Mapping*):
-1. **Accountability (Akuntabilitas):** Harus jelas manusia mana yang bertanggung jawab atas hasil AI, lengkap dengan saluran pelaporan error dan hak banding keputusan.
-2. **Fairness (Keadilan):** Mencegah diskriminasi terhadap kelompok tertentu akibat bias data historis (misal penyaringan kandidat kerja).
-3. **Privacy (Privasi):** Minimisasi data pribadi dan perolehan persetujuan yang jelas dan sadar (*informed consent*) sebelum memproses data.
-4. **Safety (Keamanan):** Menjaga **human-in-the-loop** agar AI berfungsi sebagai alat bantu, bukan pengambil keputusan otonom berisiko tinggi tanpa pengawasan.
-5. **Transparency (Transparansi):** Memberi tahu pengguna kapan mereka berinteraksi dengan AI, bagaimana dasar keputusannya, serta data apa yang dipakai.`,
+AI mencerminkan data historis & asumsi pembuatnya; mesin tak punya intuisi moral untuk memutus **dilema etis**:
+- **Accountability:** Jelas siapa manusia yang bertanggung jawab + jalur banding error.
+- **Fairness:** Cegah bias diskriminatif historis (mis. penyaringan kandidat kerja).
+- **Privacy:** Minimasi data & wajib persetujuan sadar (*informed consent*).
+- **Safety:** Wajib **human-in-the-loop** pada keputusan berisiko tinggi.
+- **Transparency:** Terbuka kapan AI dipakai, sumber data, dan dasar keputusannya.`,
           },
           {
             title: 'Mengenali "Ethics Washing" & 5 Tanda Bahaya Vendor AI',
-            content: `**Ethics Washing** adalah praktik memamerkan kepedulian etis sebagai pencitraan humas tanpa tindakan pengawasan nyata.
+            content: `**Ethics Washing** = memamerkan slogan etis untuk pencitraan tanpa pengawasan nyata.
 
-**Studi Kasus: Pembubaran Google ATEAC (2019).** Pada Maret 2019, Google membentuk *Advanced Technology External Advisory Council (ATEAC)* untuk mengawasi pengembangan AI yang bertanggung jawab. Namun protes internal dan kritik publik terkait transparansi, representasi nilai hak asasi, serta ketiadaan wewenang pengawasan nyata memicu pengunduran diri hingga pembubaran dewan tersebut hanya dalam **9 hari** setelah diumumkan.
+**Studi Kasus — Google ATEAC (2019):** Dewan pengawas etika AI bentukan Maret 2019 ini bubar hanya dalam **9 hari** akibat protes transparansi, representasi, dan ketiadaan wewenang audit mengikat.
 
-Saat menilai klaim etis vendor atau platform AI di tempat kerja, waspadai **5 Red Flags Ethics Washing**:
-1. **Klaim Kabur & Terlalu Indah (*Vague Claims*):** Banyak jargon "etis" atau "bertanggung jawab" tanpa rincian tata kelola konkret.
-2. **Menghindar soal Bias & Keamanan:** Gagal menjelaskan cara model diuji terhadap bias, halusinasi, atau potensi penyalahgunaan.
-3. **Klaim Dampak Tanpa Bukti Independen:** Menjanjikan lonjakan angka sempurna tanpa studi teruji atau audit pihak ketiga.
-4. **Menolak Demo Nyata:** Enggan menunjukkan demonstrasi transparan dalam skenario operasional sebenarnya.
-5. **Menutup Kebijakan Data & Retensi:** Asal data pelatihan, lokasi penyimpanan, dan masa retensi informasi disembunyikan ("kotak hitam").`,
+**5 Red Flags saat menilai vendor AI:**
+1. **Klaim Kabur (*Vague Claims*):** Banyak jargon "etis" tanpa dokumen tata kelola.
+2. **Menghindar soal Bias:** Gagal menjelaskan uji bias, halusinasi, atau penyalahgunaan.
+3. **Klaim Sempurna Tanpa Audit:** Tidak ada studi teruji atau audit pihak ketiga.
+4. **Menolak Demo Nyata:** Enggan menampilkan skenario uji operasional sebenarnya.
+5. **Menutup Retensi Data:** Asal data latih & lama penyimpanan disembunyikan (*kotak hitam*).`,
           },
           {
-            title: 'Payung Hukum Aktif di Indonesia & Respons Insiden Kebocoran Data',
-            content: `Di Indonesia, adopsi AI tunduk pada regulasi positif dan ancaman keamanan siber nyata:
-
-| Instrumen / Isu | Cakupan Kewajiban Praktis bagi Pengguna & Organisasi |
+            title: 'Payung Hukum Indonesia & Protokol Kebocoran Data',
+            content: `| Instrumen Hukum / Isu | Kewajiban Praktis Pengguna & Organisasi |
 | :--- | :--- |
-| **UU No. 27 Tahun 2022 (UU PDP)** | Melindungi data pribadi **Umum** (nama lengkap, kontak, alamat) dan **Spesifik** (rekam medis, data biometrik wajah/suara, genetik, catatan kejahatan, data anak, keuangan pribadi). Dilarang mengunggah data ini ke AI publik tanpa dasar hukum & persetujuan sah. |
-| **UU No. 1 Tahun 2024 (UU ITE) & UU Hak Cipta (No. 28/2014)** | Pengguna/penerbit bertanggung jawab secara hukum atas hoaks, pencemaran nama baik, komersialisasi karya berhak cipta tanpa izin, maupun pemalsuan identitas digital (*deepfake* & *voice cloning*). |
-| **SE Menkominfo No. 9 Tahun 2023 & Peta Jalan AI Nasional** | Pedoman *soft regulation* etika AI (inklusivitas, aksesibilitas, keamanan, transparansi, akuntabilitas) bagi PSE dan KBLI 62015, menjadi fondasi menuju Perpres Tata Kelola AI Kemkomdigi (sektor kesehatan, keuangan, pertanian, transportasi). |
-| **Koordinasi Siber KOMDIGI-BSSN (2026)** | Sorotan resmi akhir 2026 atas penipuan berbasis *deepfake*, rekayasa sosial AI, serangan rantai pasok ekstensi (contoh insiden ekstensi *Cursor-Claude Code* Okt-Nov 2026), dan agen otonom tanpa batas izin (insiden terhapusnya database produksi). |
+| **UU PDP No. 27/2022** | Lindungi data **Umum** (nama, NIK, HP) & **Spesifik** (medis, biometrik, keuangan, anak). Samarkan sebelum masuk ke AI publik. |
+| **UU ITE 1/2024 & Hak Cipta 28/2014** | Pengguna bertanggung jawab hukum atas hoaks, komersialisasi karya tanpa izin, *deepfake*, & *voice cloning*. |
+| **SE Menkominfo 9/2023** | Asas inklusivitas, aksesibilitas, transparansi & akuntabilitas untuk PSE/KBLI 62015 menuju Peta Jalan AI Nasional. |
+| **KOMDIGI–BSSN (2026)** | Waspadai penipuan *deepfake*, serangan rantai pasok ekstensi (*Cursor-Claude Code* Okt–Nov 2026), & agen otonom tanpa batas izin. |
 
-**Protokol 4 Langkah Jika Data Sensitif Telanjur Masuk ke AI Tidak Resmi:**
-1. Hentikan pengiriman lanjutan segera dan amankan rincian kejadian.
-2. Laporkan secepatnya ke kontak keamanan informasi atau petugas privasi instansi.
-3. Catat apa yang dibagikan, kapan waktunya, lewat layanan/akun mana, dan file apa yang terlibat.
-4. Ikuti prosedur respons insiden resmi; ingat bahwa menghapus riwayat chat di layar **tidak otomatis menghapus salinan data di server vendor**.`,
+**4 Langkah Darurat Jika Data Sensitif Masuk AI Tidak Resmi:**
+1. **Hentikan** pengiriman lanjutan di tab tersebut.
+2. **Laporkan** segera ke DPO / tim keamanan informasi kantor.
+3. **Catat** data apa yang masuk, layanan, akun, dan waktunya.
+4. **Audit salinan** sesuai SOP — menghapus riwayat chat *tidak* otomatis menghapus salinan server.`,
           },
           {
-            title: 'Evaluasi 4 Tahap, Guardrail 3-Bagian & Kebijakan AI Bertanggung Jawab',
-            content: `Agar penerapan Etika AI tidak berhenti di teori, jalankan **Kerangka Evaluasi 4 Tahap** sebelum dan sesudah membeli atau memakai alat AI:
-1. **Stage 1 - Pre-Procurement (Perencanaan):** Apakah alat ini menyelesaikan masalah nyata sesuai standar aksesibilitas, dan apakah pihak yang terdampak sudah dilibatkan?
-2. **Stage 2 - Procurement (Seleksi):** Apakah vendor transparan soal kebijakan privasi, keamanan, retensi data, serta kejelasan tanggung jawab pemeliharaan? Pilih **Private AI** atau **On-Device AI** jika data sensitif tidak layak ke *Public Cloud*.
-3. **Stage 3 - Implementation (Penerapan):** Apakah staf memahami keterbatasan AI, prosedur sanitasi data (*placeholder* seperti \`[Nasabah-01]\`), dan titik kontrol *human-in-the-loop*?
-4. **Stage 4 - Monitoring & Evaluation (Pemantauan):** Apakah akurasi, dampak nyata, dan munculnya bias baru dipantau berkala, lengkap dengan mekanisme penghentian bila merugikan?
+            title: 'Evaluasi 4 Tahap & Kebijakan Guardrail 3-Bagian',
+            content: `Jalankan **4 Tahap Adopsi AI** sebelum dan sesudah implementasi tim:
+1. **Pre-Procurement:** Pastikan alat menjawab masalah nyata, inklusif, & libatkan pihak terdampak.
+2. **Procurement:** Cek kebijakan privasi/retensi; pilih **Private AI** atau **On-Device AI** bila data sensitif.
+3. **Implementation:** Wajib sanitasi (*placeholder* \`[Nasabah-01]\`) dan tinjauan **human-in-the-loop**.
+4. **Monitoring & Evaluation:** Audit berkala akurasi, bias baru, & mekanisme penghentian.
 
-Untuk setiap kategori alat AI kantor, tulis aturan praktis 3 lapis: **Benefit** (efisiensi konkret) + **Risk** (potensi hoaks/kebocoran/IP) + **Safety Strategy** (wajib anonimisasi, cek fakta sumber primer, dan keterbukaan penggunaan AI). Bentuk gugus tugas lintas divisi (pimpinan, teknis, hukum, pengguna harian) untuk menyusun **Responsible AI Policy** yang singkat, praktis, dan terus diperbarui sebagai *living document*.`,
+Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan formula 3-lapis tiap alat: **Benefit** + **Risk** + **Safety Strategy**.`,
           },
           {
-            title: 'Inklusivitas, Equity vs Equality, Digital Divide & Universal Design (SE Menkominfo 9/2023)',
-            content: `Salah satu asas utama dalam **SE Menkominfo No. 9 Tahun 2023** adalah **inklusivitas dan aksesibilitas** agar teknologi AI tidak menciptakan kesenjangan baru. Merujuk materi *AI for Accessibility & Inclusion*:
-- **Equality vs Equity (Analogi Kisi Aksesibilitas / Accessibility Grid):** Memberi alat yang persis sama kepada semua orang (*equality*) belum tentu adil jika kondisinya berbeda; **equity** menyesuaikan format, bahasa, dan dukungan agar semua orang memiliki kesempatan berhasil yang setara (termasuk menghormati *neurodiversity* layaknya menyusun blok *LEGO* yang sama menjadi jalur belajar berbeda).
-- **4 Hambatan Utama yang Wajib Diantisipasi:** (1) **Physical** (hambatan penglihatan, pendengaran, motorik), (2) **Cognitive** (bahasa terlalu berbelit atau beban informasi berlebih), (3) **Cultural & Linguistic** (jargon asing atau contoh tidak relevan dengan konteks daerah Indonesia), dan (4) **Digital / Digital Divide** (perbedaan perangkat, kuota, dan literasi digital).
-- **3 Prinsip Universal Design saat Memakai AI:** Minta AI menyediakan beragam cara penyajian (**Representation**: teks ringkas, audio, daftar poin), beragam cara interaksi (**Engagement**), dan beragam cara mengekspresikan pemahaman (**Expression**).`,
+            title: 'Inklusivitas, Equity vs Equality & Universal Design (SE 9/2023)',
+            content: `Asas **inklusivitas SE Menkominfo 9/2023** & *AI for Accessibility* memastikan AI tidak melebarkan kesenjangan:
+- **Equality vs Equity:** Alat persis sama (*equality*) belum tentu adil; **equity** menyesuaikan format & dukungan (termasuk menghormati *neurodiversity* layaknya menyusun blok *LEGO*).
+- **4 Hambatan Akses:** (1) **Physical** (penglihatan/pendengaran/motorik), (2) **Cognitive** (bahasa berbelit), (3) **Cultural & Linguistic** (jargon asing), (4) **Digital Divide** (kuota & perangkat).
+- **3 Prinsip Universal Design:** Sediakan beragam **Representation** (teks/audio/visual), **Engagement**, dan **Expression**.`,
           },
         ],
         bestFor: [
