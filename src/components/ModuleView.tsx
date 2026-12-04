@@ -5,6 +5,7 @@ import { InteractiveReplicaViewer } from './InteractiveReplicaViewer';
 import { PromptingGuideSection } from './PromptingGuideSection';
 import { QuizComponent } from './QuizComponent';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
+import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { useTranslation } from '../i18n/translations';
 import { ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
 
@@ -33,7 +34,11 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   const completedCheckpoints = progress.completedCheckpoints || [];
   const isCheckpointComplete = (checkpointId: string) => isCompleted || completedCheckpoints.includes(checkpointId);
 
-  const canAdvanceToReplica = isCheckpointComplete(getSectionCheckpointQuestion(module, 'overview').id);
+  const hasFlipCards = Boolean(MODULE_FLIP_CARDS[module.id]?.cards?.length);
+  const canAdvanceToReplica =
+    isCompleted ||
+    (isCheckpointComplete(getSectionCheckpointQuestion(module, 'overview').id) &&
+      (!hasFlipCards || isCheckpointComplete(`m${module.id}-flipcards`)));
   const canAdvanceToPrompting =
     isCompleted ||
     (canAdvanceToReplica &&
@@ -143,6 +148,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
           <ModuleOverview
             module={module}
             canAdvance={canAdvanceToReplica}
+            isModuleCompleted={isCompleted}
             onAdvanceToReplica={() => requestSectionChange('replica')}
             completedCheckpoints={progress.completedCheckpoints}
             onCompleteCheckpoint={onCompleteCheckpoint}

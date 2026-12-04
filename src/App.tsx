@@ -848,6 +848,14 @@ export default function App() {
       setUpgradeModalOpen(true);
       return;
     }
+    const isUnlocked =
+      moduleId <= 1 ||
+      progress.completedModules.includes(moduleId) ||
+      progress.completedModules.includes(moduleId - 1);
+    if (!isUnlocked) {
+      alert(`Selesaikan kuis Modul ${moduleId - 1} terlebih dahulu sebelum membuka Modul ${moduleId}.`);
+      return;
+    }
     setSelectedModuleId(moduleId);
     setProgress((prev) => ({
       ...prev,
@@ -859,7 +867,7 @@ export default function App() {
       },
     }));
     setActiveTab('module');
-  }, [progress.isExpired, progress.userTier, canAccessModule]);
+  }, [progress.isExpired, progress.userTier, progress.completedModules, canAccessModule]);
 
   const handleIncrementRevisit = useCallback((moduleId: number) => {
     setProgress((prev) => ({

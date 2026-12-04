@@ -13,6 +13,7 @@ interface ModuleOverviewProps {
   module: CourseModule;
   onAdvanceToReplica: () => void;
   canAdvance?: boolean;
+  isModuleCompleted?: boolean;
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
 }
@@ -28,6 +29,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   module,
   onAdvanceToReplica,
   canAdvance = true,
+  isModuleCompleted = false,
   completedCheckpoints,
   onCompleteCheckpoint,
 }) => {
@@ -164,7 +166,12 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       </section>
 
       {/* Active-Recall Q&A Flip Cards (selected conceptual & comparison modules) */}
-      <ModuleFlipCards moduleId={module.id} />
+      <ModuleFlipCards
+        moduleId={module.id}
+        isModuleCompleted={isModuleCompleted}
+        completedCheckpoints={completedCheckpoints}
+        onCompleteCheckpoint={onCompleteCheckpoint}
+      />
 
       {/* Inline Checkpoint */}
       {onCompleteCheckpoint && (

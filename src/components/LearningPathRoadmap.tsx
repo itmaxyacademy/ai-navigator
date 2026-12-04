@@ -426,7 +426,10 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   const isAllModulesCompleted = progress.completedModules.length >= totalModules;
   const currentActiveModuleId = isAllModulesCompleted
     ? null
-    : (progress.currentModuleId && !progress.completedModules.includes(progress.currentModuleId)
+    : (progress.currentModuleId &&
+        !progress.completedModules.includes(progress.currentModuleId) &&
+        (progress.currentModuleId === 1 ||
+          progress.completedModules.includes(progress.currentModuleId - 1))
         ? progress.currentModuleId
         : (modules.find(m => !progress.completedModules.includes(m.id))?.id || null));
 
@@ -748,8 +751,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     fullIndex > 0 &&
                     !progress.completedModules.includes(modules[fullIndex - 1].id) &&
                     !isCurrent &&
-                    !isCompleted &&
-                    !canAccessModule(module.id);
+                    !isCompleted;
 
                   return (
                     <button
@@ -847,8 +849,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                             fullIndex > 0 &&
                             !progress.completedModules.includes(modules[fullIndex - 1].id) &&
                             !isCurrent &&
-                            !isCompleted &&
-                            !canAccessModule(module.id);
+                            !isCompleted;
 
                           const score = progress.moduleScores[module.id];
                           const starCount = isCompleted

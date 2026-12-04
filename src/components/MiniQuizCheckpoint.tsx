@@ -32,9 +32,10 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
+  const [isReviewing, setIsReviewing] = useState(false);
 
   const handleSubmit = (optionIdx: number) => {
-    if (isSubmitted || isAlreadyCompleted) return;
+    if (isSubmitted || (isAlreadyCompleted && !isReviewing)) return;
     setSelectedOption(optionIdx);
     setIsSubmitted(true);
 
@@ -47,7 +48,10 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
       } catch {
         // Ignore confetti failures
       }
-      onCompleteCheckpoint(checkpointId, 25);
+      if (!isAlreadyCompleted) {
+        onCompleteCheckpoint(checkpointId, 25);
+      }
+      setIsReviewing(false);
     }
   };
 
@@ -55,11 +59,12 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
     setSelectedOption(null);
     setIsSubmitted(false);
     setIsCorrect(false);
+    setIsReviewing(true);
   };
 
   const explanation = question.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '');
 
-  if (isAlreadyCompleted) {
+  if (isAlreadyCompleted && !isReviewing) {
     return (
       <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">

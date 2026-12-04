@@ -1,30 +1,47 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCw, Check, HelpCircle } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
+import { useTranslation } from '../i18n/translations';
 
 interface ModuleFlipCardsProps {
   moduleId: number;
+  isModuleCompleted?: boolean;
+  completedCheckpoints?: string[];
+  onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
 }
 
-export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({ moduleId }) => {
+export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
+  moduleId,
+  isModuleCompleted = false,
+  completedCheckpoints = [],
+  onCompleteCheckpoint,
+}) => {
+  const { language } = useTranslation();
   const deck = MODULE_FLIP_CARDS[moduleId];
+  const checkpointId = `m${moduleId}-flipcards`;
+  const isDeckCompleted = Boolean(isModuleCompleted || completedCheckpoints.includes(checkpointId));
+
   const [index, setIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [understoodIds, setUnderstoodIds] = useState<string[]>([]);
+  const [understoodIds, setUnderstoodIds] = useState<string[]>(() =>
+    isDeckCompleted && deck ? deck.cards.map((c) => c.id) : []
+  );
 
   useEffect(() => {
     setIndex(0);
     setIsFlipped(false);
-    setUnderstoodIds([]);
-  }, [moduleId]);
+    const nextDeck = MODULE_FLIP_CARDS[moduleId];
+    const done = Boolean(isModuleCompleted || completedCheckpoints.includes(`m${moduleId}-flipcards`));
+    setUnderstoodIds(done && nextDeck ? nextDeck.cards.map((c) => c.id) : []);
+  }, [moduleId, isModuleCompleted, completedCheckpoints.includes(checkpointId)]);
 
   if (!deck || deck.cards.length === 0) return null;
 
   const total = deck.cards.length;
   const safeIndex = index < total ? index : 0;
   const card = deck.cards[safeIndex];
-  const isUnderstood = understoodIds.includes(card.id);
+  const isUnderstood = isDeckCompleted || understoodIds.includes(card.id);
+  const understoodCount = isDeckCompleted ? total : understoodIds.length;
 
   const goTo = (nextIdx: number) => {
     setIsFlipped(false);
@@ -33,9 +50,14 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({ moduleId }) =>
 
   const toggleUnderstood = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setUnderstoodIds((prev) =>
-      prev.includes(card.id) ? prev.filter((id) => id !== card.id) : [...prev, card.id]
-    );
+    if (isDeckCompleted) return;
+    const nextIds = understoodIds.includes(card.id)
+      ? understoodIds.filter((id) => id !== card.id)
+      : [...understoodIds, card.id];
+    setUnderstoodIds(nextIds);
+    if (nextIds.length >= total && onCompleteCheckpoint) {
+      onCompleteCheckpoint(checkpointId, 25);
+    }
   };
 
   return (
@@ -56,10 +78,25 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({ moduleId }) =>
           </p>
         </div>
 
-        <span className="px-2.5 py-1 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#475569] dark:text-[#C0CAD8] tabular-nums shrink-0">
-          {understoodIds.length}/{total} Paham
+        <span
+          className={`px-2.5 py-1 rounded-md border text-xs font-bold tabular-nums shrink-0 ${
+            understoodCount >= total
+              ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-[#13734D] dark:text-[#64D6A1]'
+              : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+          }`}
+        >
+          {understoodCount}/{total} {language === 'en' ? 'Mastered' : 'Paham'}
+          {understoodCount >= total ? ' (+25 XP)' : ''}
         </span>
       </div>
+
+      {understoodCount < total && (
+        <p className="text-xs font-semibold text-[#8A4B00] dark:text-[#FFC15C]">
+          {language === 'en'
+            ? `Flip and mark all ${total} cards as understood before moving to Practice.`
+            : `Balik dan tandai paham semua ${total} kartu di bawah sebelum lanjut ke Praktik.`}
+        </p>
+      )}
 
       {/* Interactive Flip Card */}
       <div
@@ -85,47 +122,35 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({ moduleId }) =>
             {card.topic}
           </span>
           <span className="font-mono text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8] tabular-nums">
-            Kartu {safeIndex + 1} / {total} · {isFlipped ? 'Jawaban' : 'Pertanyaan'}
+            {language === 'en' ? 'Card' : 'Kartu'} {safeIndex + 1} / {total} · {isFlipped ? (language === 'en' ? 'Answer' : 'Jawaban') : (language === 'en' ? 'Question' : 'Pertanyaan')}
           </span>
         </div>
 
-        <AnimatePresence mode="wait">
-          {!isFlipped ? (
-            <motion.div
-              key={`${card.id}-front`}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.16 }}
-              className="py-2 space-y-2 text-center"
-            >
-              <p className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white leading-snug max-w-2xl mx-auto">
-                {card.question}
-              </p>
-            </motion.div>
-          ) : (
-            <motion.div
-              key={`${card.id}-back`}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.16 }}
-              className="py-1 space-y-3"
-            >
-              <p className="text-base sm:text-lg font-bold text-[#13734D] dark:text-[#64D6A1] leading-snug">
-                {card.answer}
-              </p>
-              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
-                {card.explanation}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {!isFlipped ? (
+          <div className="py-2 space-y-2 text-center">
+            <p className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white leading-snug max-w-2xl mx-auto">
+              {card.question}
+            </p>
+          </div>
+        ) : (
+          <div className="py-1 space-y-3">
+            <p className="text-base sm:text-lg font-bold text-[#13734D] dark:text-[#64D6A1] leading-snug">
+              {card.answer}
+            </p>
+            <p className="text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
+              {card.explanation}
+            </p>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D7DEE7] dark:border-[#344154] text-xs">
           <span className="inline-flex items-center gap-1.5 font-bold text-[#A94F00] dark:text-[#FFC15C]">
             <RotateCw className="w-3.5 h-3.5" />
-            <span>{isFlipped ? 'Klik kartu untuk kembali ke pertanyaan' : 'Klik kartu untuk balik & lihat jawaban'}</span>
+            <span>
+              {isFlipped
+                ? (language === 'en' ? 'Click card to return to question' : 'Klik kartu untuk kembali ke pertanyaan')
+                : (language === 'en' ? 'Click card to flip & see answer' : 'Klik kartu untuk balik & lihat jawaban')}
+            </span>
           </span>
 
           {isFlipped && (
@@ -135,11 +160,11 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({ moduleId }) =>
               className={`min-h-[34px] px-3 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isUnderstood
                   ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#13734D] dark:text-[#64D6A1]'
-                  : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white hover:border-[#FFB034]'
+                  : 'bg-[#FFB034] border-amber-500 text-[#17212F] hover:bg-amber-400'
               }`}
             >
               <Check className="w-3.5 h-3.5" />
-              <span>{isUnderstood ? 'Sudah Paham' : 'Tandai Paham'}</span>
+              <span>{isUnderstood ? (language === 'en' ? 'Understood' : 'Sudah Paham') : (language === 'en' ? 'Mark Understood' : 'Tandai Paham')}</span>
             </button>
           )}
         </div>
@@ -153,13 +178,13 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({ moduleId }) =>
           className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
-          <span>Sebelumnya</span>
+          <span>{language === 'en' ? 'Previous' : 'Sebelumnya'}</span>
         </button>
 
         <div className="flex items-center gap-1.5" role="tablist" aria-label="Pilih kartu tanya-jawab">
           {deck.cards.map((item, i) => {
             const active = i === safeIndex;
-            const done = understoodIds.includes(item.id);
+            const done = isDeckCompleted || understoodIds.includes(item.id);
             return (
               <button
                 key={item.id}
@@ -184,7 +209,7 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({ moduleId }) =>
           onClick={() => goTo(safeIndex + 1)}
           className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-xs font-bold text-[#17212F] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <span>Berikutnya</span>
+          <span>{language === 'en' ? 'Next' : 'Berikutnya'}</span>
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
