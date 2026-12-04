@@ -13,7 +13,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengatur workspace ChatGPT dengan memori terisolasi di Projects, penyuntingan Canvas, dan riset mendalam Deep Research',
         description:
-          'ChatGPT berkembang dari jendela tanya-jawab tunggal menjadi ruang kerja terstruktur. Mengikuti struktur perbandingan yang sama dengan Modul 9 dan 11, modul ini mengulas antarmuka ChatGPT (sidebar Projects, Custom GPTs, dan panel Canvas), fitur inti (Projects dengan memori terpisah, Canvas untuk edit inline tulisan/kode, serta Custom GPTs), fitur lanjutan (Deep Research multi-sumber, Apps/Connectors berbasis MCP dengan komponen UI interaktif, dan Skills), batasan teknis serta kontrol privasi data, skenario kerja di Indonesia, dan simulasi praktik langsung.',
+          'ChatGPT berevolusi dari jendela tanya-jawab tunggal menjadi ruang kerja terstruktur. Modul ini membedah tata letak ruang kerja, isolasi memori di Projects, penyuntingan inline Canvas, riset terarah Deep Research, hingga Apps berbasis MCP dan Skills. Anda juga akan mempelajari kontrol privasi Data Controls (UU PDP), studi kasus di Indonesia, serta simulasi praktik langsung.',
         developer: 'OpenAI (Diverifikasi 3 Desember 2026)',
         releaseYear: '2022 - 2027',
         keyAdvantages: [
@@ -41,20 +41,17 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Peta Lingkungan Kerja ChatGPT: Antarmuka, Fitur Inti, Lanjutan & Batasan',
-            content: `Mengikuti struktur pembanding yang sama dengan Gemini (Modul 9) dan Claude (Modul 11), berikut peta lengkap **GPT / ChatGPT Environment**:
-
-| Dimensi | Kemampuan & Rincian Praktis ChatGPT |
+            content: `| Dimensi | Kemampuan & Rincian Praktis ChatGPT |
 | :--- | :--- |
-| **Antarmuka Utama** | Pemilih model cepat/penalaran (*Instant/Thinking*), folder **Projects** dengan instruksi & berkas terisolasi, panel kolaborasi **Canvas**, serta menu **Apps / Custom GPTs**. |
-| **Fitur Inti** | **Canvas** (slider panjang teks, ubah tingkat bacaan, komentar/edit per bagian atau blok kode), **Projects** (memisahkan konteks klien A vs klien B), dan **Memory** terkontrol. |
-| **Fitur Lanjutan** | **Deep Research** (menelusuri ratusan web & basis data seperti arXiv/PubMed secara terarah), **Codex / Tasks**, serta **Apps berbasis MCP** yang menampilkan antarmuka UI interaktif langsung di chat. |
-| **Batasan & Kontrol** | Hindari mencampur proyek berbeda di luar *Projects* agar instruksi tidak saling bocor; atur opt-out pelatihan model (*Data Controls*) atau gunakan akun *Team/Enterprise* untuk dokumen bisnis sensitif (UU PDP). |`,
+| **Antarmuka** | Pemilih model *Instant/Thinking*, folder **Projects** (instruksi & berkas terisolasi), panel **Canvas**, serta menu **Apps / Custom GPTs**. |
+| **Fitur Inti** | **Canvas** (slider panjang teks, tingkat bacaan, komentar/edit inline teks & kode), **Projects** (isolasi klien A vs B), dan **Memory** terkontrol. |
+| **Fitur Lanjutan** | **Deep Research** (ratusan web & arXiv/PubMed; dapat dipantau/diarahkan ulang di tengah jalan), **Codex / Tasks**, **Skills**, dan **Apps MCP** (UI interaktif di chat). |
+| **Batasan & Kontrol** | Hindari mencampur proyek di luar *Projects*; atur opt-out pelatihan (**Data Controls**) atau gunakan **Team/Enterprise** untuk dokumen sensitif (**UU PDP**). |`,
           },
           {
             title: 'Studi Kasus Praktik: Quick Search & Storyboard Video 3-5 Scene',
-            content: `Dalam alur kerja lintas platform, ChatGPT sering dipakai di dua peran strategis:
-1. **Fase 1 Riset Cepat (Quick Search) sebelum Thought Partner:** ChatGPT atau Gemini ditugaskan melakukan pencarian tren cepat (misal *"Apa tren kuliner mal yang sedang naik daun?"*) untuk mengumpulkan bahan mentah sebelum dibawa ke tahap evaluasi kelayakan mendalam.
-2. **Pembuatan Storyboard Video (3 Langkah):** Masuk ke ChatGPT -> unggah **Brand Book** acuan gaya visual -> masukkan prompt **RCTF-A** untuk menyusun tabel storyboard 3-5 *scene* lengkap dengan narasi bahasa Indonesia, rasio \`9:16\` (Reels/TikTok), dan prompt animasi siap pakai -> tangkap layar tiap referensi visual *scene* untuk diproses di **Google Flow** atau **Workspace Video** agar alur cerita tidak meloncat-loncat.`,
+            content: `- **Fase 1 Quick Search (sebelum Thought Partner):** ChatGPT atau Gemini ditugaskan melakukan pencarian tren cepat (mis. *"tren kuliner mal yang sedang naik daun"*) untuk bahan mentah sebelum evaluasi kelayakan mendalam.
+- **Storyboard Video (3 Langkah):** Unggah **Brand Book** acuan gaya visual -> masukkan prompt **RCTF-A** untuk tabel storyboard **3-5 *scene*** (narasi Indonesia, rasio \`9:16\` Reels/TikTok, prompt animasi) -> tangkap layar referensi visual tiap *scene* ke **Google Flow** atau **Workspace Video** agar alur cerita konsisten.`,
           },
         ],
         bestFor: [
@@ -242,7 +239,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengoptimalkan ketelitian analisis Claude lewat Projects, pratinjau langsung Artifacts, Extended Thinking, dan Agent Skills',
         description:
-          'Anthropic Claude dikenal kuat pada penulisan terstruktur, analisis dokumen panjang, dan rekayasa perangkat lunak. Dengan struktur yang seragam dengan Modul 9 dan 10, Anda akan mempelajari tata letak workspace Claude (Projects, Styles, dan panel Artifacts), fitur inti (Projects untuk menyimpan panduan gaya/kode dan Artifacts untuk merender dokumen, diagram, atau UI interaktif langsung di sisi kanan), fitur lanjutan (Extended Thinking, Research, Connectors berbasis MCP dengan Elicitation, Agent Skills, serta Claude Code), batasan kuota konteks, skenario kerja di Indonesia, dan simulasi praktik.',
+          'Anthropic Claude unggul dalam penulisan terstruktur, analisis dokumen panjang, dan rekayasa perangkat lunak. Modul ini mengulas arsitektur workspace Claude, pemisahan karya interaktif di panel Artifacts, serta pemanfaatan Extended Thinking, Research, Connectors MCP, Agent Skills, dan Claude Code. Anda juga akan mempelajari efisiensi kuota konteks, studi kasus bisnis, dan simulasi praktik.',
         developer: 'Anthropic (Diverifikasi 3 Desember 2026)',
         releaseYear: '2023 - 2027',
         keyAdvantages: [
@@ -270,20 +267,17 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Peta Lingkungan Kerja Claude: Antarmuka, Fitur Inti, Lanjutan & Batasan',
-            content: `Melengkapi perbandingan Gemini (Modul 9) dan ChatGPT (Modul 10), berikut peta lengkap **Claude Environment**:
-
-| Dimensi | Kemampuan & Rincian Praktis Claude |
+            content: `| Dimensi | Kemampuan & Rincian Praktis Claude |
 | :--- | :--- |
-| **Antarmuka Utama** | Chat dengan pemilih *Extended Thinking* & *Research*, panel samping **Artifacts** yang merender HTML/React/SVG interaktif secara langsung, serta ruang konteks **Projects** & **Skills**. |
-| **Fitur Inti** | **Projects** (menyimpan pedoman gaya, dokumen acuan, dan riwayat tetap per topik), **Artifacts** (prototipe UI mini, bagan, dokumen terstruktur siap ekspor), dan **Prompt Caching**. |
-| **Fitur Lanjutan** | **Connectors (MCP)** dengan tugas latar belakang & **Elicitation** (jeda persetujuan manusia), **Agent Skills (\`SKILL.md\`)**, serta **Claude Code** untuk bekerja langsung di repositori kode & Git. |
-| **Batasan & Kontrol** | File Project berukuran sangat besar mengisi *context window* sejak awal sehingga mempercepat batas sesi (*Lost in the Middle* -> pakai *Progressive Loading* via Skills dan pisahkan arsip besar ke NotebookLM bila hanya untuk QA). |`,
+| **Antarmuka** | Pemilih *Extended Thinking* & *Research*, panel **Artifacts** (render HTML/React/SVG interaktif >15 baris), serta ruang **Projects** & **Skills**. |
+| **Fitur Inti** | **Projects** (pedoman gaya, acuan, riwayat tetap), **Artifacts** (prototipe UI, bagan, dokumen + revisi terarah), **Styles**, dan **Prompt Caching**. |
+| **Fitur Lanjutan** | **Connectors (MCP)** (*background tasks* & **Elicitation** jeda izin manusia), **Agent Skills (\`SKILL.md\`)**, dan **Claude Code** untuk repo & Git. |
+| **Batasan & Kontrol** | File Project besar memenuhi *context window* (*Lost in the Middle*) -> gunakan *Progressive Loading* via Skills dan pisahkan arsip QA besar ke NotebookLM. |`,
           },
           {
             title: 'Studi Kasus Praktik: Claude Thought Partner & Automatisasi HR Skill',
-            content: `Praktik tim modern menyoroti dua kekuatan utama Claude di dunia kerja non-teknis maupun operasional:
-1. **Fase 2 Kemitraan Berpikir (*Thought Partner*):** Setelah riset permukaan didapat, Claude dipakai mendalami opsi spesifik vendor, mempertajam kriteria seleksi kelayakan, dan mengantisipasi risiko finansial hingga rekomendasi siap dipertahankan di hadapan direksi.
-2. **Praktik Claude Skill untuk Agile HR & Admin (3 Langkah):** Login \`claude.ai\` -> masukkan prompt **RCTF-A** untuk **Skill Claude** (screening CV / rekap cuti karyawan sesuai template standar) dan unggah file data yang digabung rapi (sudah bebas PII sensitif jika di akun umum) -> buka menu **Manage Skill** untuk mengevaluasi dan menyimpan alur kerja berulang agar siap dipakai pada periode berikutnya.`,
+            content: `- **Fase 2 Thought Partner:** Setelah riset permukaan didapat, Claude (*Extended Thinking*) mendalami opsi vendor, mempertajam kriteria kelayakan, dan mengantisipasi risiko finansial hingga rekomendasi siap diuji direksi.
+- **HR & Admin Skill (3 Langkah):** Login \`claude.ai\` -> masukkan prompt **RCTF-A** untuk **Skill Claude** (*screening* CV / rekap cuti sesuai template) dan unggah data gabungan bebas PII sensitif -> buka **Manage Skill** untuk evaluasi serta simpan alur kerja berulang.`,
           },
         ],
         bestFor: [
@@ -471,7 +465,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengunci jawaban AI hanya pada dokumen sumber tepercaya melalui NotebookLM beserta panel Studio multimodalnya (hingga 50 sumber per notebook)',
         description:
-          'Chatbot umum sering mencampur isi dokumen Anda dengan memori bawaan internet sehingga muncul fakta yang sulit dilacak asalnya. Grounded AI menyelesaikan masalah itu dengan membatasi jawaban pada sumber yang Anda pilih secara eksplisit. Modul ini mengupas Google NotebookLM: manajemen hingga maksimal 50 sumber berkualitas per notebook, tanya-jawab dengan nomor sitasi klik-ke-paragraf, alur konstruksi laporan operasional lintas divisi menuju deck visual di Gamma (studi kasus operasional), serta panel Studio generasi terbaru yang mendukung Audio Overviews (>50 bahasa + Interactive Mode), Video Overviews, Mind Maps interaktif, dan pembuatan banyak artefak belajar sekaligus.',
+          'Chatbot umum kerap mencampur isi dokumen dengan memori internet sehingga memicu halusinasi. Grounded AI mengunci jawaban hanya pada sumber tepercaya yang Anda pilih. Modul ini mengupas Google NotebookLM (maksimal 50 sumber per notebook), sitasi klik-ke-paragraf, alur konstruksi laporan ke Gamma, serta panel Studio multimodal (Audio/Video Overviews dan Mind Maps).',
         developer: 'Google NotebookLM (Diverifikasi 3 Desember 2026)',
         releaseYear: '2023 - 2027',
         keyAdvantages: [
@@ -499,17 +493,17 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Arsitektur Grounded AI: Manajemen 50 Sumber, Sitasi & Panel Studio',
-            content: `Berbeda dari chatbot bebas yang mencampur ingatan pelatihan internet dengan dokumen Anda, **NotebookLM** mengunci jawaban hanya pada sumber yang dicentang (maksimal **50 sources** per notebook pada tier standar):
-- **Sitasi Klik-ke-Sumber:** Setiap poin jawaban dilengkapi angka sitasi; klik angka tersebut untuk langsung memeriksa paragraf asli di PDF/Docs (penerapan langsung **Discernment** untuk mencegah salah tafsir gabungan dua kalimat berbeda).
-- **Kejujuran Ketidakpastian:** Jika jawaban tidak tersedia di sumber terpilih, NotebookLM memberi tahu celah tersebut alih-alih mengarang.
-- **Studio Panel Multimodal:** Dari satu notebook yang sama, hasilkan **Audio Overviews** (diskusi dua suara dalam >50 bahasa + *Interactive Mode* untuk menyela & bertanya), **Video Overviews**, **Mind Maps** interaktif, serta kuis, *flashcards*, dan tabel terstruktur.`,
+            content: `- **Sumber Terbatas (Maks 50 Sources):** Jawaban NotebookLM dikunci pada dokumen yang dicentang, bukan memori internet umum.
+- **Sitasi Klik-ke-Sumber:** Tiap klaim memiliki nomor sitasi yang menyorot paragraf asli di PDF/Docs (terapkan **Discernment** untuk mencegah salah tafsir gabungan kalimat).
+- **Kejujuran Ketidakpastian:** Bila jawaban absen di sumber terpilih, sistem mengakui celah tersebut alih-alih mengarang.
+- **Studio Panel Multimodal:** Hasilkan **Audio Overviews** (>50 bahasa + *Interactive Mode* sela tanya), **Video Overviews**, **Mind Maps** interaktif, kuis, *flashcards*, dan tabel.`,
           },
           {
             title: 'Pipeline Praktik: Konstruksi Data NotebookLM -> Penyelesaian Visual Gamma',
-            content: `Dalam praktik operasional, **20-50% waktu tim** sering habis untuk rekapitulasi manual lintas divisi (misal menggabungkan 4 notulen mingguan tim Keamanan, Cleaning, dan Teknisi). Mengatasinya cukup dua tahap:
-1. **Tahap 1 - Konstruksi Data di NotebookLM (Maksimal 50 Sources):** Unggah seluruh notulen rapat, data *occupancy rate*, *foot traffic*, dan dokumen SOP terkait. Gunakan fitur **Report** dan **Data Table** dengan prompt **RCTF-A** untuk mengekstrak ringkasan eksekutif yang terikat pada sumber (*minim halusinasi*).
-2. **Tahap 2 - Penyelesaian Visual di Gamma:** Ekspor/bawa ringkasan terverifikasi dari NotebookLM ke **Gamma** (*Create New AI -> Import file or URL -> Pilih Presentasi -> sesuaikan tema 6 slide*). Laporan eksekutif bulanan siap tersaji dalam hitungan menit.
-3. **Co-Writer Kebijakan (5 Langkah Setup Persona):** NotebookLM juga dipakai sebagai sumber kebenaran kebijakan resmi (misal aturan kerja fleksibel) untuk menghasilkan draf pengumuman + 3 FAQ karyawan sebelum dipoles nadanya di *Custom Gem*.`,
+            content: `Rekap manual lintas divisi sering menyita **20-50% waktu tim** (mis. menyatukan 4 notulen mingguan Keamanan, Cleaning, dan Teknisi):
+1. **Tahap 1 — Konstruksi Data (NotebookLM, <=50 Sources):** Unggah notulen, *occupancy rate*, *foot traffic*, dan SOP; pakai **Report** & **Data Table** berprompt **RCTF-A** untuk ringkasan eksekutif bersitasi (*minim halusinasi*).
+2. **Tahap 2 — Visualisasi (Gamma):** Impor ringkasan terverifikasi (*Create New AI -> Import file/URL -> Presentasi -> tema 6 slide*) dalam hitungan menit.
+3. **Co-Writer Kebijakan (5 Langkah Setup Persona):** Jadikan NotebookLM sumber kebenaran aturan kerja fleksibel untuk draf pengumuman + 3 FAQ sebelum dipoles di *Custom Gem*.`,
           },
         ],
         bestFor: [
@@ -697,7 +691,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Berpindah dari pengguna chatbot ke perancang aplikasi lewat Google AI Studio, penyusunan PRD, Structured Outputs, dan Build Mode',
         description:
-          'Google AI Studio adalah workbench pengembang berbasis browser untuk menguji parameter model Gemini, menyusun System Instructions, mengaktifkan Google Search Grounding dan URL Context, hingga memaksa format keluaran JSON yang ketat (Structured Outputs). Modul ini berfokus pada alur kerja nyata membangun produk: menyusun Product Requirements Document (PRD) yang tajam lalu menurunkannya menjadi User Flow, skema data JSON, dan prototipe aplikasi web (React/Node.js) atau Android lewat Build Mode beserta integrasi Firebase dan Cloud Run.',
+          'Google AI Studio adalah workbench browser untuk menyetel parameter model Gemini, System Instructions, Google Search Grounding, URL Context, dan keluaran JSON ketat (Structured Outputs). Modul ini berfokus pada alur membangun produk nyata: menyusun PRD tajam, menurunkannya ke User Flow dan skema JSON, lalu membangun prototipe Build Mode dengan jalur Firebase dan Cloud Run.',
         developer: 'Google AI Studio (Diverifikasi 3 Desember 2026)',
         releaseYear: '2024 - 2027',
         keyAdvantages: [
@@ -725,17 +719,17 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Dari Ide Bisnis ke PRD, Skema JSON (Structured Outputs) & Build Mode',
-            content: `Di **Google AI Studio**, membangun fitur AI yang andal dimulai dari dokumen spesifikasi yang jernih, bukan langsung mengetik kode acak:
-1. **Menyusun PRD Tajam:** Tetapkan masalah pengguna, batasan fitur (masuk ruang lingkup vs di luar ruang lingkup), metrik keberhasilan, dan pengecualian (*edge cases*).
-2. **Menurunkan Artefak PRD:** Ubah PRD menjadi **User Flow** langkah demi langkah, **Structured Outputs (JSON Schema / Zod)** agar format data API konsisten tanpa merusak UI hilir, serta daftar skenario uji.
-3. **Prototipe di Build Mode:** Jalankan PRD di Build Mode untuk menghasilkan aplikasi web React + Node.js atau Android, uji **System Instructions** + *temperature* rendah + *Google Search Grounding*, lalu ekspor ke GitHub, Firebase (*Auth/Firestore/secrets*), atau Cloud Run.`,
+            content: `Membangun fitur AI andal di **Google AI Studio** dimulai dari spesifikasi jernih sebelum menulis kode:
+1. **PRD Tajam:** Tetapkan masalah pengguna, batas ruang lingkup (*in-scope* vs *out-of-scope*), metrik sukses, dan *edge cases*.
+2. **Artefak Turunan:** Turunkan PRD menjadi **User Flow** bertahap, **Structured Outputs (JSON Schema / Pydantic / Zod)** agar parsing hilir stabil, serta daftar skenario uji.
+3. **Prototipe Build Mode:** Ubah PRD jadi aplikasi web React + Node.js atau Android; uji **System Instructions**, *temperature* rendah, *Google Search Grounding* & *URL Context*; ekspor ke ZIP/GitHub, **Firebase** (*Auth/Firestore/secrets*), atau **Cloud Run**.`,
           },
           {
             title: 'Alur Pengembangan Nyata (5-Step AI Workflow & Validation Flow)',
-            content: `Alur produksi produk AI modern (*Briefing to Service App* & *Prospect Insight to Mockup*) menekankan kedisiplinan bertahap sebelum aplikasi dirilis:
-- **5-Step Visual/Product Workflow:** *Brief* (tujuan jelas) -> *Reference* (acuan desain/data) -> *RCTF-A* (instruksi terstruktur) -> *Testing* (uji skenario nyata) -> *Refine* (perbaikan terukur).
-- **Development Validation Flow 5 Tahap:** **1. Build** (siapkan perangkat, alat & data bersih) -> **2. Develop** (kode, latih, integrasikan) -> **3. Validate** (uji akurasi & benchmark dengan skenario nyata) -> **4. Iterate** (perbaiki celah) -> **5. Deploy** (luncurkan dengan pengawasan).
-- **Audit Keamanan Wajib Pasca-Vibe Coding:** Sebelum memakai prototipe untuk data pengguna asli atau transaksi keuangan, periksa autentikasi pengguna, validasi input di server, pembatasan izin akses database, serta amankan **API Key** agar tidak bocor di kode frontend browser.`,
+            content: `Alur produksi modern (*Briefing to Service App* & *Prospect Insight to Mockup*) menuntut disiplin bertahap sebelum rilis:
+- **5-Step Product Workflow:** *Brief* (tujuan) -> *Reference* (acuan desain/data) -> *RCTF-A* (instruksi) -> *Testing* (skenario nyata) -> *Refine* (perbaikan terukur).
+- **Development Validation Flow 5 Tahap:** **1. Build** (alat & data bersih) -> **2. Develop** (kode & integrasi) -> **3. Validate** (akurasi & benchmark nyata) -> **4. Iterate** (perbaiki celah) -> **5. Deploy** (rilis terawasi).
+- **Audit Keamanan Pasca-Vibe Coding:** Sebelum memproses data/transaksi asli, cek autentikasi, validasi input server, izin database, logika bisnis, dan amankan **API Key** agar tidak bocor di frontend browser.`,
           },
         ],
         bestFor: [
@@ -923,7 +917,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Menghubungkan Gemini, ChatGPT, dan Claude ke sumber data serta aplikasi kerja melalui konektor modern dan standar MCP',
         description:
-          'Menyalin data bolak-balik dari email, dokumen, atau papan tugas ke jendela chat tidak efisien dan rawan salah tempel. Konektor menjembatani AI langsung ke layanan kerja seperti Google Drive, Gmail, Slack, GitHub, Jira, atau basis data. Modul ini membedah Model Context Protocol (MCP) sebagai standar terbuka penghubung alat dan data, membandingkan penerapannya di Gemini (Connected Apps / @Workspace & MCP), ChatGPT (Apps berbasis MCP dengan komponen UI interaktif), dan Claude (Connectors MCP dengan background tasks & Elicitation), serta membahas pengamanan izin akses.',
+          'Menyalin data manual dari email atau dokumen ke chat tidak efisien dan rawan salah tempel. Konektor menjembatani AI langsung ke Google Drive, Gmail, Slack, GitHub, Jira, dan basis data. Modul ini membedah standar terbuka Model Context Protocol (MCP), membandingkan implementasinya di Gemini, ChatGPT, dan Claude, serta mengulas pertahanan izin akses.',
         developer: 'Ekosistem Terbuka MCP, Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
         releaseYear: '2024 - 2027',
         keyAdvantages: [
@@ -951,20 +945,20 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Memahami MCP ("USB-C AI") & Perbandingan Konektor Gemini, GPT, dan Claude',
-            content: `**Model Context Protocol (MCP)** menyatukan cara model AI terhubung ke folder dokumen, email, kalender, Slack, Jira, atau basis data eksternal sehingga pengembang tidak perlu menulis adaptor terpisah untuk tiap vendor:
+            content: `**MCP** menyatukan protokol ke Drive, email, Slack, Jira, atau database tanpa adaptor per vendor:
 
-| Ekosistem | Cara Memanggil & Menghubungkan | Keunggulan Khas |
+| Ekosistem | Cara Menghubungkan | Keunggulan Khas |
 | :--- | :--- | :--- |
-| **Google Gemini** | **Connected Apps / @Workspace** (\`@Gmail\`, \`@Google Drive\`, \`@Calendar\`) + dukungan MCP developer. | Penarikan data antar-layanan Google sangat cepat memakai filter tanggal & kata kunci di sebutan \`@\`. |
-| **OpenAI ChatGPT** | **Apps berbasis MCP** & konektor ruang kerja terotorisasi. | Dapat mengembalikan bukan hanya teks mentah, melainkan **komponen UI interaktif** langsung di chat. |
-| **Anthropic Claude** | **Connectors (MCP)** di web, desktop, & Claude Code. | Mendukung tugas asinkron (*background tasks*) dan **Elicitation** (jeda meminta konfirmasi manusia sebelum mengirim pesan atau mengubah data). |`,
+| **Gemini** | **Connected Apps / @Workspace** (\`@Gmail\`, \`@Google Drive\`, \`@Calendar\`) + MCP. | Tarik data Google cepat via \`@\` & filter tanggal/kata kunci. |
+| **ChatGPT** | **Apps berbasis MCP** & konektor ruang kerja terotorisasi. | Mengembalikan teks + **komponen UI interaktif** di chat. |
+| **Claude** | **Connectors (MCP)** di web, desktop, & Claude Code. | Dukung *background tasks* asinkron & **Elicitation** (jeda izin). |`,
           },
           {
             title: 'Keamanan Konektor, Insiden Nyata Agen & Pertahanan Prompt Attack',
-            content: `Begitu AI tersambung langsung ke data kerja dan memiliki hak menulis (*write/delete*), risiko kesalahan berpindah dari sekadar salah teks menjadi kerusakan sistem nyata. Praktik keamanan konektor menekankan tiga pelajaran wajib:
-1. **Belajar dari Insiden Nyata (Feb-Mar 2026, DataTalks.Club):** Operasi agen otomatis tanpa pembatasan izin berisiko tinggi terbukti bisa mengeksekusi perintah destruktif (seperti menghapus database produksi dan *snapshot* cadangan).
-2. **Prinsip Least Privilege & Elicitation:** Pisahkan hak **Read-Only** (misal hanya boleh membaca satu folder \`Drive/Proyek-A\`, bukan seluruh Drive kantor) dari hak **Write/Send** (wajib berhenti meminta persetujuan manusia sebelum mengirim pesan Slack/email atau mengubah baris database).
-3. **Pertahanan Terhadap Prompt Attacks (Untrusted Content):** Perlakukan setiap teks atau instruksi yang ditemukan di dokumen unggahan, email pelanggan, atau halaman web hasil penarikan konektor sebagai **konten tidak tepercaya**. Penyerang dapat menyisipkan perintah tersembunyi (*indirect prompt injection*) untuk membajak agen agar membocorkan ringkasan rahasia keluar.`,
+            content: `Saat AI punya hak tulis (*write/delete*), salah teks bisa merusak sistem nyata:
+1. **Insiden (Feb-Mar 2026, DataTalks.Club):** Agen otomatis tanpa batas izin mengeksekusi perintah destruktif hingga menghapus database produksi & *snapshot* cadangan.
+2. **Least Privilege & Elicitation:** Pisahkan **Read-Only** (mis. hanya \`Drive/Proyek-A\`, bukan seluruh Drive) dari **Write/Send** (wajib konfirmasi manusia sebelum kirim email/Slack atau ubah DB).
+3. **Pertahanan Prompt Attacks (*Untrusted Content*):** Anggap teks dari dokumen, email, atau web hasil tarikan konektor sebagai **konten tidak tepercaya** penangkal *indirect prompt injection*.`,
           },
         ],
         bestFor: [
@@ -1152,7 +1146,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengubah SOP dan prompt berulang menjadi Skills terstandar (SKILL.md) yang hemat konteks di Gemini, GPT, dan Claude',
         description:
-          'Jika Connector memberi AI "tangan dan mata" untuk mengakses sistem luar, Skills mengajarkan AI "prosedur dan standar mutu" cara mengerjakan tugas tertentu. Modul ini membedah standar terbuka SKILL.md (yang diadopsi lintas platform melalui Agentic AI Foundation / AAIF), mekanisme pemuatan bertahap (progressive loading) agar jendela konteks tidak penuh, serta perbandingan penerapannya di Gemini Workspace (evolusi dari Gems ke Skills dengan pemicu @ / / dan Workspace Studio), ChatGPT/Codex, dan Claude Agent Skills.',
+          'Jika Connector memberi AI akses ke sistem luar, Skills mengajarkan prosedur dan standar mutu agar tugas berulang selalu konsisten. Modul ini membedah standar terbuka SKILL.md (diadopsi lewat Agentic AI Foundation / AAIF), mekanisme progressive loading yang hemat konteks, serta perbandingan penerapan Skills di Gemini Workspace, ChatGPT/Codex, dan Claude.',
         developer: 'Agentic AI Foundation (AAIF), Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
         releaseYear: '2025 - 2027',
         keyAdvantages: [
@@ -1180,19 +1174,19 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Anatomi SKILL.md, Progressive Loading & Lintas Ekosistem',
-            content: `Jika *Prompting* adalah perintah sekali pakai dan *Connector* adalah sambungan data, maka **Skill** adalah SOP kerja yang dikemas agar AI menjalankan tugas berulang dengan standar seragam:
-- **Struktur Ringkas \`SKILL.md\`:** Terdiri dari *metadata* singkat (\`name\` & \`description\`) yang menjelaskan kapan Skill dipakai serta **kapan Skill TIDAK boleh dipicu** (mencegah *false trigger*), diikuti langkah prosedur kerja dan template output.
-- **Pemuatan Progresif (*Progressive Loading*):** Model tidak langsung menelan seluruh isi manual SOP sepanjang ribuan kata di awal sesi. Ia cukup memindai ringkasan *metadata*, dan baru memuat instruksi lengkap Skill ketika permintaan pengguna cocok sehingga menghemat token konteks.
-- **Kesamaan Lintas Platform:** Google Workspace memakai **Gems / Skills** (dipanggil dengan \`@\` atau \`/\`), OpenAI memakai **ChatGPT / Codex Skills**, dan Anthropic memperkenalkan **Claude Agent Skills (\`SKILL.md\`)**.`,
+            content: `- **Peran Skill:** Jika *Prompt* = perintah sekali pakai dan *Connector* = akses data, **Skill** mengemas SOP kerja agar output konsisten.
+- **Struktur \`SKILL.md\`:** Frontmatter *metadata* (\`name\` & \`description\`) mendefinisikan kapan Skill aktif serta **kapan TIDAK boleh dipicu** (*negative trigger* cegah *false trigger*), diikuti langkah prosedur dan template output.
+- **Progressive Loading:** Model cukup memindai *metadata* di awal dan baru memuat isi lengkap Skill saat tugas cocok -> hemat token & cegah *context bloat*.
+- **Lintas Platform:** Google Workspace (**Gems -> Skills** dipanggil \`@\`/\`/\` di *Workspace Studio*), **ChatGPT/Codex Skills**, dan **Claude Agent Skills**.`,
           },
           {
             title: '5 Langkah Utama Otomasi Administratif Memakai Skill',
-            content: `Agar penggunaan Skill benar-benar konsisten untuk pekerjaan rutin HR, keuangan, atau operasional (seperti menyaring CV atau merekap cuti):
-1. **Identifikasi Tugas Repetisi:** Pilih 1 pekerjaan administratif berulang yang menyita waktu tiap minggu.
-2. **Rumuskan Instruksi & Template Mengikat:** Tuangkan format data, template dokumen baku perusahaan, serta aturan logika penyaringan ke dalam instruksi Skill (\`SKILL.md\` / *Gemini Agent*).
-3. **Eksekusi Satu Batch Data Nyata:** Uji Skill pada satu kelompok data lengkap (pastikan data pribadi sensitif disanitasi jika belum memakai lingkungan enterprise).
-4. **Quality Control (QC) Deviasi:** Audit hasil baris demi baris; bila ditemukan kesalahan format atau logika, perbaiki bagian instruksinya (jangan hanya menyalahkan AI).
-5. **Simpan Alur Kerja untuk Periode Berikutnya:** Dokumentasikan Skill yang sudah lolos QC agar anggota divisi tinggal mengunggah batch data bulan depan.`,
+            content: `Terapkan 5 langkah berikut untuk pekerjaan rutin HR, keuangan, atau operasional (*screening* CV, rekap cuti):
+1. **Tugas Repetisi:** Pilih 1 pekerjaan administratif berulang mingguan.
+2. **Instruksi & Template Mengikat:** Tuangkan format data, template baku perusahaan, dan logika penyaringan ke \`SKILL.md\` / *Gemini Agent*.
+3. **Eksekusi 1 Batch Nyata:** Uji pada satu *batch* lengkap (sanitasi PII sensitif jika di akun non-enterprise).
+4. **Quality Control (QC) Deviasi:** Audit baris per baris; jika salah format/logika, perbaiki langsung instruksi/*guardrail* Skill.
+5. **Simpan Alur Kerja:** Dokumentasikan Skill lolos QC agar divisi tinggal mengunggah *batch* periode berikutnya.`,
           },
         ],
         bestFor: [
@@ -1380,7 +1374,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Memahami Plugin modern sebagai paket distribusi utuh (Connector + Skill + UI/Perintah) beserta cara mengaudit keamanannya',
         description:
-          'Berbeda dari plugin generasi 2023 yang sekadar membungkus REST API sederhana, Plugin modern adalah paket instalasi terpadu yang dapat menggabungkan Connector/MCP, Agent Skills (SKILL.md), hooks/perintah kustom, serta komponen antarmuka dalam satu unit siap pasang. Modul ini membandingkan katalog distribusi di ketiga vendor: Google Workspace Marketplace & Gemini CLI Extensions, Direktori Plugin/Apps ChatGPT, dan Claude Marketplace (Connectors & Plugins, Buyable Agents, Service Partners), disertai audit keamanan sebelum instalasi.',
+          'Plugin modern bukan lagi pembungkus REST API sederhana seperti era 2023, melainkan paket komposit siap pasang berisi Connector/MCP, Agent Skills (SKILL.md), perintah/hooks, dan UI. Modul ini membandingkan katalog distribusi Google, OpenAI, dan Claude Marketplace per Desember 2026, tangga eskalasi arsitektur, serta audit keamanan sebelum instalasi.',
         developer: 'Google Workspace Marketplace, OpenAI App Directory & Claude Marketplace (Diverifikasi 3 Desember 2026)',
         releaseYear: '2024 - 2027',
         keyAdvantages: [
@@ -1408,21 +1402,17 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Tangga Keputusan Arsitektur: Prompt -> Skill -> Connector -> Plugin Komposit',
-            content: `Agar tim tidak terjebak *over-engineering* membangun sistem rumit padahal masalahnya sederhana, ikuti empat anak tangga ekstensi ini secara berurutan:
-1. **Prompt Terstruktur (RCTF-A / CLEAR):** Cukup untuk tugas insidental atau eksplorasi satu-dua kali tanpa file SOP tetap.
-2. **Skill (\`SKILL.md\` / Custom Gem):** Naik ke lapisan ini saat SOP berulang kali dipakai lintas tim, tanpa butuh koneksi ke aplikasi eksternal.
-3. **Connector (MCP / @Workspace):** Gunakan ketika AI perlu membaca data real-time atau menulis aksi terkonfirmasi ke Gmail, Drive, Slack, Jira, atau database.
-4. **Plugin Modern (Bundel Komposit):** Pilih saat Anda perlu mendistribusikan satu paket lengkap sekaligus berisi **Skills + Connectors MCP + Perintah Slash/Hooks + Antarmuka UI** di *Google Workspace Marketplace*, *ChatGPT App Directory*, atau *Claude Marketplace*.`,
+            content: `Hindari *over-engineering* dengan menaiki empat tangga arsitektur ini sesuai kebutuhan nyata:
+1. **Prompt Terstruktur (RCTF-A / CLEAR):** Tugas insidental 1-2 kali tanpa file SOP tetap.
+2. **Skill (\`SKILL.md\` / Custom Gem):** SOP berulang lintas tim tanpa koneksi ke aplikasi luar.
+3. **Connector (MCP / @Workspace):** Akses baca data *real-time* atau tulis terkonfirmasi ke Gmail, Drive, Slack, Jira, atau database.
+4. **Plugin Modern (Bundel Komposit):** Paket lengkap siap pasang (**Skills + Connectors MCP + Perintah Slash/Hooks + UI**) di *Google Workspace Marketplace*, *ChatGPT App Directory*, atau *Claude Marketplace*.`,
           },
           {
             title: 'Studi Kasus Supply-Chain Attack Ekstensi & Audit 5 Red Flags',
-            content: `Saluran distribusi ekstensi tepercaya pun dapat menjadi vektor serangan (*"A trusted software channel can become an attack vector"*):
-- **Insiden Nyata Supply-Chain Cursor-Claude Code (Okt-Nov 2026):** Akibat kompromi kredensial pihak ketiga, build ekstensi berbahaya sempat terdistribusi melalui marketplace (*ekstensi resmi Anthropic tidak terkompromi*), memicu risiko pencurian kredensial, akses SSH persisten, dan paparan *endpoint* bagi hingga **~5.000 pengguna** selama jendela paparan sekitar **11 jam** (sejak 29 Okt 2026).
-
-Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Audit Izin & 5 Red Flags** (*Ethical AI* + keamanan siber):
-1. **Verifikasi Penerbit Resmi:** Pastikan penerbit terverifikasi, riwayat pembaruan jelas, dan nama perintah tidak meniru plugin resmi.
-2. **Cek Kesesuaian Izin (*Least Privilege*):** Jika plugin hanya bertugas merapikan notulen SOP, tolak bila ia meminta izin baca seluruh kotak masuk Gmail pribadi atau menghapus file Drive.
-3. **Waspadai 5 Red Flags Vendor:** Klaim bombastis tanpa rincian tata kelola, menghindar saat ditanya uji keamanan/bias, janji dampak tanpa bukti independen, menolak demo transparan, dan menyembunyikan kebijakan penyimpanan/retensi data.`,
+            content: `- **Insiden Supply-Chain Cursor-Claude Code (Okt-Nov 2026):** Kompromi kredensial pihak ketiga meloloskan build ekstensi berbahaya di marketplace (*ekstensi resmi Anthropic tidak terkompromi*), memaparkan hingga **~5.000 pengguna** selama **~11 jam** (sejak **29 Okt 2026**) terhadap pencurian kredensial, akses SSH persisten, dan paparan *endpoint*.
+- **Audit Izin Wajib:** Cek **Verifikasi Penerbit** (riwayat rilis jelas, bukan nama tiruan) & **Least Privilege** (tolak plugin SOP yang meminta akses baca seluruh Gmail atau hapus Drive).
+- **5 Red Flags Vendor (*Ethical AI*):** (1) Klaim bombastis tanpa tata kelola, (2) menghindar uji keamanan/bias, (3) janji dampak tanpa bukti independen, (4) menolak demo transparan, (5) menyembunyikan retensi data.`,
           },
         ],
         bestFor: [
@@ -1610,13 +1600,13 @@ Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Aud
       overview: {
         tagline: 'Memetakan ekosistem AI terbaru di luar trio utama dan memilih kombinasi model berdasarkan privasi, media, biaya, dan kontrol',
         description:
-          'Dunia AI tidak berhenti pada Gemini, ChatGPT, dan Claude. Modul ini memetakan tujuh pilar lanskap AI terkini (diverifikasi Desember 2026): Muse AI dari Meta (agen otonom di atas Secure Virtual Machine beserta Muse Image/Video), Google Flow (studio video sinematik berbasis Veo & Gemini Omni), Google Antigravity (IDE dan ekosistem pengembang multi-agen hingga Antigravity 2.0), Duck.ai (chat privasi nol-retensi dari DuckDuckGo), keluarga model terbuka Qwen (Alibaba Qwen3 & Qwen-Coder), cara membaca tren model terlaris di Hugging Face, serta metrik trafik token langsung di OpenRouter.',
+          'Ekosistem AI melampaui trio Gemini, ChatGPT, dan Claude. Modul ini memetakan tujuh pilar lanskap terkini (diverifikasi Desember 2026): Muse AI dari Meta, Google Flow, Google Antigravity hingga 2.0, Duck.ai, model terbuka Qwen (Qwen3 & Qwen-Coder), statistik Hugging Face Hub, dan trafik API OpenRouter—agar tim mampu memilih alat tanpa vendor lock-in.',
         developer: 'Meta, Google, Alibaba, DuckDuckGo, Hugging Face & OpenRouter (Diverifikasi 3 Desember 2026)',
         releaseYear: '2025 - 2027',
         keyAdvantages: [
           {
             title: 'Muse AI (Meta) & Google Flow',
-            description: 'Muse AI menjalankan tugas multi-langkah dalam Secure VM dengan peramban privat serta Muse Image/Video; Google Flow adalah studio produksi video sinematik.',
+            description: 'Muse AI menjalankan tugas multi-langkah dalam Secure VM dengan peramban privat plus Muse Image/Video; Google Flow memproduksi video sinematik.',
             icon: 'Video',
           },
           {
@@ -1626,35 +1616,33 @@ Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Aud
           },
           {
             title: 'Qwen (Alibaba) & Ekosistem Hugging Face Hub',
-            description: 'Keluarga open-weights Qwen (Qwen2.5/Qwen3, Qwen-Coder, dan hybrid thinking) menonjol di Hugging Face Hub yang per November 2026 menampung lebih dari 3,21 juta model terbuka bersama keluarga populer seperti Llama, Mistral, Gemma, dan Phi, serta model utilitas RAG (embedding & reranker).',
+            description: 'Keluarga open-weights Qwen (Qwen2.5/Qwen3, Qwen-Coder, hybrid thinking) bersanding dengan Llama, Mistral, Gemma, Phi, dan utilitas RAG di Hub.',
             icon: 'Cpu',
           },
           {
             title: 'OpenRouter & Peringkat Token Nyata',
-            description: 'Router API terpadu lintas ratusan model dengan fallback otomatis; trafik nyatanya didominasi model flash hemat biaya untuk otomasi dan model frontier untuk penalaran berat.',
+            description: 'Router API lintas ratusan model dengan fallback otomatis & budget guard; trafik didominasi model flash hemat biaya dan frontier penalaran berat.',
             icon: 'Coins',
           },
         ],
         lessonSections: [
           {
             title: 'Matriks Pemilihan 7+ Platform Lanskap Terkini (Privasi, Media, Agen & Biaya)',
-            content: `Tidak ada satu model untuk semua masalah. Gunakan matriks ini untuk menghindari ketergantungan pada satu vendor (*vendor lock-in*):
-
-| Platform / Ekosistem | Kekuatan Utama | Cocok Dipakai Saat |
+            content: `| Platform | Kekuatan | Pakai Saat |
 | :--- | :--- | :--- |
-| **Muse AI (Meta)** | Agen otonom di dalam *Secure Virtual Machine* + *Muse Image/Video*. | Menjalankan riset/otomasi web bertahap di lingkungan terisolasi privat. |
-| **Google Flow** | Studio video sinematik berbasis **Veo** & Gemini Omni dengan kontrol *scene* & *timeline*. | Membuat video kampanye konsisten dari gambar *storyboard*. |
-| **Google Antigravity** | IDE & orkestrasi multi-agen coding (*subagents*, paralel, *browser testing*). | Membangun fitur perangkat lunak penuh dengan verifikasi terotomasi. |
-| **Duck.ai (DuckDuckGo)** | Chat AI anonim dengan kebijakan nol-retensi pelatihan model. | Bertanya cepat topik sensitif umum tanpa meninggalkan jejak riwayat akun. |
-| **Qwen & Hugging Face** | Model *open-weights* (Qwen2.5/Qwen3, Qwen-Coder) + katalog utilitas RAG. | Hosting mandiri di server sendiri/VPC (kepatuhan ketat UU PDP) atau uji model terbuka. |
-| **OpenRouter** | Satu API router lintas ratusan model dengan fallback otomatis & metrik trafik nyata. | Mengarahkan tugas ringan ke model *flash* murah dan tugas berat ke model *frontier*. |`,
+| **Muse AI (Meta)** | Agen *Secure VM*, peramban privat, *Muse Image/Video*. | Otomasi web terisolasi. |
+| **Google Flow** | Studio **Veo** & Gemini Omni (*scene/timeline*). | Video konsisten dari *storyboard*. |
+| **Google Antigravity** | IDE multi-agen (**2.0**, paralel, *subagents*, *browser test*). | Software terverifikasi. |
+| **Duck.ai** | Chat anonim DuckDuckGo nol-retensi pelatihan. | Tanya cepat tanpa jejak. |
+| **Qwen & HF** | *Open-weights* (Qwen2.5/3, Coder, *hybrid thinking*) + RAG. | Self-host **vLLM/SGLang** (**UU PDP**). |
+| **OpenRouter** | Router API, *fallback* & *budget guard*. | *Flash* murah vs *frontier* berat. |`,
           },
           {
             title: 'Praktik Lanskap Terkini: Google Flow, Pomelli, Hugging Face Hub & AI Lokal',
-            content: `Melengkapi tujuh pilar utama modul ini, berikut beberapa catatan praktis ekosistem terbuka & lokal:
-- **Alur Video Terkontrol di Google Flow:** Masalah umum video AI panjang (adegan loncat, visual tidak sinkron dengan narasi, gaya antar-scene berubah) diatasi dengan 4 langkah: buka **Google Flow -> New Project** -> masukkan **Prompt + Screenshot Visual** per *scene* dari storyboard -> atur *setting* output -> susun transisi di *Timeline Editing*.
-- **Google Pomelli (\`labs.google.com/pomelli\`):** Alat eksperimental untuk membangun *Business DNA* aset visual merek hingga turunan video/animasi (**Veo 3.1** dan model gambar **Nano Banana**).
-- **Ekosistem Komunitas & Terbuka:** Per November 2026, **Hugging Face Hub** mencatat **3.214.434 model** berbagai tipe (dengan nama populer seperti *Llama-3-8B-Instruct*, *Mistral-7B-Instruct-v0.3*, *gemma-2-9b-it*, *Qwen2.5-7B-Instruct*, dan *Phi-3-mini-4k-instruct*). Untuk eksperimen komunitas atau komputasi terdistribusi, dikenal pula platform seperti **AI Horde** (GPU relawan terdesentralisasi, dengan catatan keandalan & kecepatan bergantung pada node komunitas). Sedangkan untuk menjalankan model terbuka secara lokal di laptop/jaringan instansi, gunakan aplikasi seperti **Atomic Chat** atau **LM Studio** dengan **7 aturan pilot lokal aman** (perangkat disetujui, model terverifikasi lisensinya, uji data publik terlebih dulu, kunci akses API lokal, pantau log & cadangan, uji mutu, dan siapkan rencana *rollback*).`,
+            content: `- **Google Flow (4 Langkah):** *New Project* -> **Prompt + Screenshot** tiap *scene* -> atur output -> *Timeline Editing* (gaya/narasi sinkron).
+- **Google Pomelli (\`labs.google.com/pomelli\`):** *Business DNA* merek -> video/animasi (**Veo 3.1**, **Nano Banana**).
+- **Hugging Face & AI Horde:** **Nov 2026**: **3.214.434 model** (*Llama-3-8B-Instruct*, *Mistral-7B-Instruct-v0.3*, *gemma-2-9b-it*, *Qwen2.5-7B-Instruct*, *Phi-3-mini-4k-instruct*); unduhan tinggi didorong RAG (*embedding/reranker*). **AI Horde**: GPU relawan terdesentralisasi.
+- **AI Lokal (Atomic Chat & LM Studio — 7 Aturan):** Perangkat disetujui, cek lisensi, uji data publik, kunci API lokal, pantau log/cadangan, uji mutu, *rollback*.`,
           },
         ],
         bestFor: [
@@ -1842,7 +1830,7 @@ Sebelum memasang plugin atau ekstensi pihak ketiga ke akun kerja, jalankan **Aud
       overview: {
         tagline: 'Mengubah seluruh ilmu kurikulum menjadi sistem produktivitas harian yang aman, terukur, dan berkelanjutan lewat rencana 30-60-90 hari',
         description:
-          'Menggabungkan strategi produktivitas kerja harian serta prinsip inklusivitas (*AI for Accessibility & Inclusion*), modul penutup ini berfokus pada dampak kerja nyata: **Reclaim the Clock** (merebut kembali jam kerja dari beban administratif rutin) agar manusia punya lebih banyak waktu untuk keputusan strategis, empati, dan interaksi bernilai tinggi.\n\nAnda diajak memilah **Mitos vs Realita AI**, menggabungkan **RCTF-A** dengan kerangka **CLEAR** (*Context, Level/Audience, End Goal, Activity/Format, Response Tone*) dan **PREP** untuk komunikasi inklusif, merangkai otomasi kerja (NotebookLM -> Gamma hingga Gemini di Sheets + Autocrat), menjaga keseimbangan lewat cek 3 pertanyaan (**Purpose, Privacy, Design**), dan menyusun **Rencana Aksi 30-60-90 Hari**.',
+          'Modul penutup ini memadukan strategi produktivitas harian dan inklusivitas kerja dengan misi **Reclaim the Clock**—mengambil kembali jam kerja dari beban administratif rutin demi keputusan strategis dan empati. Anda akan memilah Mitos vs Realita AI, menggabungkan kerangka **RCTF-A**, **CLEAR**, dan **PREP**, merangkai otomasi kerja, menjaga cek 3P, serta menyusun **Rencana Aksi 30-60-90 Hari**.',
         developer: 'AI Navigator Maxy Academy',
         releaseYear: '2025 - 2027',
         keyAdvantages: [
