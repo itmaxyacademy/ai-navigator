@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti';
 import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, HelpCircle, RotateCcw, ShieldAlert } from 'lucide-react';
 import { CourseModule, BankQuestion } from '../types';
 import { useTranslation } from '../i18n/translations';
+import { antiCopyHandlers, useAntiCopyGuard } from '../lib/antiCopy';
 
 interface QuizComponentProps {
   module: CourseModule;
@@ -98,6 +99,8 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
     loadAndPrepareQuestions();
   }, [module.id, quizLength]);
 
+  useAntiCopyGuard(!isLoading && quizQuestions.length > 0);
+
   useEffect(() => {
     if (preparedForModuleId !== module.id || quizQuestions.length === 0) return;
     try {
@@ -188,7 +191,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   const isPassed = score >= Math.ceil(quizQuestions.length * 0.6);
 
   return (
-    <div className="space-y-6 text-[#17212F] dark:text-[#F1F5F9]">
+    <div {...antiCopyHandlers} className="select-none space-y-6 text-[#17212F] dark:text-[#F1F5F9]">
       {/* Calm Assessment Header */}
       <div className="pb-5 border-b border-[#D7DEE7] dark:border-[#344154] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="space-y-1">
@@ -216,6 +219,9 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
             </p>
             <p>
               {t('quiz.refreshWarning')}
+            </p>
+            <p className="font-medium text-[#8A4B00] dark:text-[#FFC15C]">
+              {t('quiz.antiCopyNotice')}
             </p>
           </div>
           {/* Question Title */}

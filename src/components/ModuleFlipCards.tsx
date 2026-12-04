@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCw, Check, HelpCircle } from 'lucide-react';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { useTranslation } from '../i18n/translations';
+import { antiCopyHandlers } from '../lib/antiCopy';
 
 interface ModuleFlipCardsProps {
   moduleId: number;
@@ -62,7 +63,8 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
 
   return (
     <section
-      className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 sm:p-6 space-y-5"
+      {...antiCopyHandlers}
+      className="select-none rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 sm:p-6 space-y-5"
       aria-label={deck.title}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">

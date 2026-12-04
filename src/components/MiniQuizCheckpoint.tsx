@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useTranslation } from '../i18n/translations';
+import { antiCopyHandlers } from '../lib/antiCopy';
 
 export interface MiniQuizQuestion {
   id: string;
@@ -73,7 +74,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
 
   if (isAlreadyCompleted && !isReviewing) {
     return (
-      <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 flex items-center justify-between gap-4">
+      <div {...antiCopyHandlers} className="select-none rounded-xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <CheckCircle2 className="w-5 h-5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
           <div className="text-sm">
@@ -94,7 +95,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   }
 
   return (
-    <section className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-5 sm:p-6 space-y-4">
+    <section {...antiCopyHandlers} className="select-none rounded-2xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D7DEE7] dark:border-[#344154]">
         <h3 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white">
           {title}

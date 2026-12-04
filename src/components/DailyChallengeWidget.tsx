@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { getLocalDateString, getDaysDifference } from '../lib/gamification';
 import { getTodayChallengeSet, DailyChallengeSet, DailyQuestion } from '../data/dailyChallenges';
+import { antiCopyHandlers } from '../lib/antiCopy';
 import { 
   Flame, CheckCircle2, XCircle, Sparkles, 
   HelpCircle, ArrowRight, Clock, ShieldCheck
@@ -193,7 +194,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
   };
 
   return (
-    <div className={`bg-white border-[#D7DEE7] text-[#17212F] dark:bg-[#1A2230] dark:border-[#344154] dark:text-[#F1F5F9] border rounded-[18px] p-4 sm:p-5 relative overflow-hidden space-y-4 ${className}`}>
+    <div {...antiCopyHandlers} className={`select-none bg-white border-[#D7DEE7] text-[#17212F] dark:bg-[#1A2230] dark:border-[#344154] dark:text-[#F1F5F9] border rounded-[18px] p-4 sm:p-5 relative overflow-hidden space-y-4 ${className}`}>
       {/* Widget Header */}
       <div className="space-y-2 border-b border-[#D7DEE7] dark:border-[#344154] pb-3">
         <div className="flex items-start justify-between gap-2 flex-wrap">
