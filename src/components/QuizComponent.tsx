@@ -205,12 +205,15 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       {!isSubmitted ? (
         /* Active Question Card */
         <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[18px] p-5 sm:p-7 space-y-6">
-          <div role="note" className="rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] p-3.5 text-xs text-[#475569] dark:text-[#C0CAD8] space-y-1">
+          <div role="note" className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 p-3.5 text-xs text-[#475569] dark:text-[#C0CAD8] space-y-1">
+            <p className="font-bold text-[#17212F] dark:text-white flex items-center gap-1.5">
+              <ShieldAlert className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+              <span>
+                Syarat lulus minimal {Math.ceil(quizQuestions.length * 0.6)}/{quizQuestions.length} benar (60%); nilai di bawah batas wajib mengulang kuis.
+              </span>
+            </p>
             <p>
-              <strong className="text-[#17212F] dark:text-white">
-                {quizQuestions.length} soal acak dari bank {bankPoolSize} soal · Syarat lulus: minimal {Math.ceil(quizQuestions.length * 0.6)}/{quizQuestions.length} benar (60%).
-              </strong>{' '}
-              Progres kuis tersimpan otomatis di browser.
+              Jangan me-refresh atau menutup tab saat kuis berlangsung agar sesi tidak terganggu. Progres kuis juga tersimpan otomatis di browser.
             </p>
           </div>
           {/* Question Title */}
@@ -360,7 +363,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                     )}
                     <div className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-2 bg-white dark:bg-[#1A2230] p-3 rounded-lg border border-[#D7DEE7] dark:border-[#344154] leading-relaxed">
                       <span className="font-bold text-[#17212F] dark:text-white">Penjelasan: </span>
-                      {q.explanation}
+                      {q.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '')}
                     </div>
                   </div>
                 </div>

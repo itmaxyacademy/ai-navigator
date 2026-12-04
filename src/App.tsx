@@ -9,7 +9,6 @@ import { Achievements } from './components/Achievements';
 import { UpgradeModal } from './components/UpgradeModal';
 import { PaymentInvoiceModal } from './components/PaymentInvoiceModal';
 import { MilestoneCelebrationModal } from './components/MilestoneCelebrationModal';
-import { DevPanel } from './components/DevPanel';
 
 // Lazy-load heavy modals, only downloaded when user opens them
 const CertificateModal = React.lazy(() => import('./components/CertificateModal').then(m => ({ default: m.CertificateModal })));
@@ -47,25 +46,32 @@ const isLocalDevEnv = typeof window !== 'undefined' && (
 );
 
 function resolveSubscriptionPayload(sub: Record<string, any> | undefined) {
-  const rawTier = sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free');
-  const userTier: UserTier =
-    rawTier === 'tier_2' || rawTier === 'tier2'
-      ? 'tier2'
-      : rawTier === 'tier_1' || rawTier === 'tier1'
-      ? 'tier1'
-      : 'free';
-  const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
-  const maxAllowedModuleId = sub?.max_allowed_module_id
-    ? Math.min(tierCap, Number(sub.max_allowed_module_id))
-    : tierCap;
+  const rawTier = String(sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free')).toLowerCase();
   const paidTiers: UserTier[] = Array.isArray(sub?.paid_tiers)
     ? sub.paid_tiers.map((t: string) => (t === 'tier_2' ? 'tier2' : t === 'tier_1' ? 'tier1' : t) as UserTier)
-    : userTier !== 'free'
-    ? [userTier]
     : [];
-  const hasTier1 = Boolean(sub?.has_tier1 || paidTiers.includes('tier1'));
-  const hasTier2 = Boolean(sub?.has_tier2 || paidTiers.includes('tier2'));
-  return { userTier, maxAllowedModuleId, paidTiers, hasTier1, hasTier2 };
+  const hasTier2 = Boolean(sub?.has_tier2 || rawTier === 'tier_2' || rawTier === 'tier2' || paidTiers.includes('tier2'));
+  const hasTier1 = Boolean(hasTier2 || sub?.has_tier1 || rawTier === 'tier_1' || rawTier === 'tier1' || paidTiers.includes('tier1'));
+  const userTier: UserTier = hasTier2 ? 'tier2' : hasTier1 ? 'tier1' : 'free';
+  const resolvedPaidTiers: UserTier[] = paidTiers.length > 0 ? paidTiers : (hasTier2 ? ['tier1', 'tier2'] : hasTier1 ? ['tier1'] : []);
+  const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
+  const maxAllowedModuleId = userTier === 'tier2'
+    ? 18
+    : sub?.max_allowed_module_id
+    ? Math.min(tierCap, Number(sub.max_allowed_module_id))
+    : tierCap;
+  return { userTier, maxAllowedModuleId, paidTiers: resolvedPaidTiers, hasTier1, hasTier2 };
+}
+
+function readJwtEmail(jwt: string): string | null {
+  try {
+    const part = jwt.split('.')[1];
+    if (!part) return null;
+    const json = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/')));
+    return typeof json?.email === 'string' ? json.email.toLowerCase() : null;
+  } catch {
+    return null;
+  }
 }
 
 function persistTierCache(
@@ -167,7 +173,11 @@ export default function App() {
     const cachedHasTier2 = localStorage.getItem('maxy_has_tier2') === 'true';
     const cachedPackageName = localStorage.getItem('maxy_package_name') || undefined;
 
-    const resolvedTier = (cachedTier === 'tier1' || cachedTier === 'tier2') ? cachedTier : 'free';
+    const resolvedTier: UserTier = cachedHasTier2 || cachedTier === 'tier2'
+      ? 'tier2'
+      : cachedHasTier1 || cachedTier === 'tier1'
+      ? 'tier1'
+      : 'free';
     const resolvedMaxAllowed = resolvedTier === 'tier2' ? 18 : (resolvedTier === 'tier1' ? 10 : 3);
     const resolvedHasTier1 = resolvedTier === 'tier1' || resolvedTier === 'tier2';
     const resolvedHasTier2 = resolvedTier === 'tier2';
@@ -281,11 +291,18 @@ export default function App() {
     const paymentParam = urlParams.get('payment');
     const orderId = urlParams.get('order_id');
 
-    // 1. Process Auth Tokens immediately into storage
+    // 1. Process Auth Tokens immediately into storage (preserve progress on upgrade/same-account return)
     if (tokenFromUrl) {
       const oldToken = localStorage.getItem('maxy_access_token');
- const isUpgradeReturn = upgradeParam === 'true' || paymentParam === 'success';
- if (oldToken && oldToken !== tokenFromUrl && !isUpgradeReturn) {
+      const isUpgradeReturn =
+        upgradeParam === 'true' ||
+        paymentParam === 'success' ||
+        Boolean(sessionStorage.getItem('ai_navigator_checkout_in_progress'));
+      const oldEmail = localStorage.getItem('maxy_user_email')?.toLowerCase() || null;
+      const incomingEmail = readJwtEmail(tokenFromUrl);
+      const isDifferentUser = Boolean(oldEmail && incomingEmail && oldEmail !== incomingEmail);
+
+      if (oldToken && oldToken !== tokenFromUrl && !isUpgradeReturn && isDifferentUser) {
         localStorage.removeItem('maxy_user_name');
         localStorage.removeItem('maxy_user_email');
         localStorage.removeItem('maxy_user_tier');
@@ -296,6 +313,7 @@ export default function App() {
         localStorage.removeItem(BACKUP_KEY);
         localStorage.removeItem('ai_navigator_opened_chests');
       }
+      sessionStorage.removeItem('ai_navigator_checkout_in_progress');
       localStorage.setItem('maxy_access_token', tokenFromUrl);
     }
     if (refreshTokenFromUrl) {
@@ -1042,18 +1060,34 @@ export default function App() {
         res?.invoice_url;
 
       // Check if order was activated directly for free (100% Discount / Giveaway Voucher)
+      const statusLower = String(dataObj?.status || res?.status || '').toLowerCase();
       const isPaidDirectly =
-        dataObj?.status === 'paid' ||
-        dataObj?.is_giveaway ||
-        res?.status === 'paid' ||
-        res?.is_giveaway ||
-        (dataObj?.amount === 0 && (res?.success || res?.status === 200));
+        statusLower === 'paid' ||
+        statusLower === 'settled' ||
+        statusLower === 'active' ||
+        Boolean(dataObj?.is_giveaway || res?.is_giveaway || dataObj?.free_upgrade) ||
+        (dataObj?.amount === 0 && (res?.success || res?.status === 200)) ||
+        Boolean(res?.success && !invoiceUrl);
 
       if (isPaidDirectly) {
+        // Persist unlocked tier optimistically while confirming from /auth/me
+        const activatedResolved = {
+          userTier: selectedTier,
+          maxAllowedModuleId: selectedTier === 'tier2' ? 18 : 10,
+          paidTiers: (selectedTier === 'tier2' ? ['tier1', 'tier2'] : ['tier1']) as UserTier[],
+          hasTier1: true,
+          hasTier2: selectedTier === 'tier2',
+        };
+        persistTierCache(activatedResolved, undefined, progressRef.current.userName, progressRef.current.userEmail);
+        setProgress((prev) => ({
+          ...prev,
+          ...activatedResolved,
+          isExpired: false,
+        }));
+        setTargetUpgradeModuleId(null);
         setUpgradeModalOpen(false);
         setPaymentVerifyStatus('success');
 
-        // Immediate profile refetch to update tier & module access in React state
         const token = localStorage.getItem('maxy_access_token');
         if (token) {
           fetchUserProfile(token).then((profileRes) => {
@@ -1061,11 +1095,22 @@ export default function App() {
               const sub = profileRes.data.subscription;
               const user = profileRes.data.user;
               const resolved = resolveSubscriptionPayload(sub);
-              persistTierCache(resolved, sub?.package_name, user?.name, user?.email);
+              // Keep activated tier if profile endpoint hasn't propagated yet
+              const finalResolved =
+                selectedTier === 'tier2' && resolved.userTier !== 'tier2'
+                  ? activatedResolved
+                  : resolved;
+              persistTierCache(finalResolved, sub?.package_name, user?.name, user?.email);
 
               setProgress((prev) => ({
                 ...prev,
                 ...buildSubscriptionPatch(profileRes.data, prev),
+                userTier: finalResolved.userTier,
+                maxAllowedModuleId: finalResolved.maxAllowedModuleId,
+                paidTiers: finalResolved.paidTiers,
+                hasTier1: finalResolved.hasTier1,
+                hasTier2: finalResolved.hasTier2,
+                isExpired: false,
               }));
             }
           });
@@ -1080,6 +1125,17 @@ export default function App() {
       }
 
       if (invoiceUrl) {
+        // Flush current module/quiz progress synchronously before leaving for Xendit
+        try {
+          const snapshot = JSON.stringify(progressRef.current);
+          localStorage.setItem(STORAGE_KEY, snapshot);
+          localStorage.setItem(BACKUP_KEY, snapshot);
+          sessionStorage.setItem('ai_navigator_checkout_in_progress', '1');
+        } catch (_) { /* ignore */ }
+        const token = localStorage.getItem('maxy_access_token');
+        if (token) {
+          await saveCloudProgress(token, progressRef.current as unknown as Record<string, unknown>, true);
+        }
         window.location.href = invoiceUrl;
         return;
       }
@@ -1176,40 +1232,33 @@ export default function App() {
     if (!selectedModuleId) return;
     const userTier = progress.userTier || 'free';
     const maxModuleForTier = progress.maxAllowedModuleId || (userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3);
-    const completedCount = progress.completedModules.length;
+    const completedCount = progress.completedModules.filter((id) => id <= maxModuleForTier).length;
     const hasCapstoneSubmitted = Boolean(progress.capstoneSubmission || (progress.capstoneTitle && progress.capstoneUrl));
-    if (completedCount >= maxModuleForTier) {
-      setActiveTab('path');
-      if (userTier === 'tier2' && !hasCapstoneSubmitted) {
-        // Tier 2: Must submit capstone first
-        setCapstoneModalOpen(true);
- } else if (userTier !== 'free') {
- // Paid tiers can claim a certificate after completing their module allowance.
-        setCertificateOpen(true);
- } else {
- setTargetUpgradeModuleId(maxModuleForTier + 1);
- setUpgradeModalOpen(true);
- }
- return;
- }
+    const nextId = selectedModuleId + 1;
 
- const nextId = selectedModuleId + 1;
- if (nextId > MODULES_DATA.length || !canAccessModule(nextId)) {
- if (progress.isExpired && userTier !== 'free') {
- setExpiredModalOpen(true);
- } else {
- setTargetUpgradeModuleId(nextId);
- setUpgradeModalOpen(true);
+    if (nextId > MODULES_DATA.length || !canAccessModule(nextId)) {
+      if (progress.isExpired && userTier !== 'free') {
+        setExpiredModalOpen(true);
+      } else if (completedCount >= maxModuleForTier && userTier !== 'free') {
+        setActiveTab('path');
+        if (userTier === 'tier2' && !hasCapstoneSubmitted) {
+          setCapstoneModalOpen(true);
+        } else {
+          setCertificateOpen(true);
+        }
+      } else {
+        setTargetUpgradeModuleId(Math.min(nextId, MODULES_DATA.length));
+        setUpgradeModalOpen(true);
       }
- return;
+      return;
     }
 
- setSelectedModuleId(nextId);
- setProgress((prev) => ({
- ...prev,
- currentModuleId: nextId,
- activeSection: 'overview',
- }));
+    setSelectedModuleId(nextId);
+    setProgress((prev) => ({
+      ...prev,
+      currentModuleId: nextId,
+      activeSection: 'overview',
+    }));
   };
 
   // Data Management

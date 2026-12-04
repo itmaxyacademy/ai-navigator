@@ -329,7 +329,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
 
           {/* CARD 2: TIER 1: BELAJAR BASIC */}
           <div className={`p-6 sm:p-7 rounded-[2rem] bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 ${
- currentTier === 'tier1' || currentTier === 'tier2'
+            currentTier === 'tier1'
               ? 'ring-2 ring-amber-500/40 border-amber-500'
               : ''
           }`}>

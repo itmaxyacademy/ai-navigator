@@ -538,19 +538,37 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {completedCount < totalModules ? (
-                <button
-                  type="button"
-                  onClick={() => onSelectModule(currentActiveModule.id)}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
-                >
-                  <BookOpen className="w-4 h-4 shrink-0" />
-                  <span className="truncate">
-                    {completedCount === 0
-                      ? `${t('roadmap.start')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`
-                      : `${t('roadmap.continue')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`}
-                  </span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
+                canAccessModule(currentActiveModule.id) ? (
+                  <button
+                    type="button"
+                    onClick={() => onSelectModule(currentActiveModule.id)}
+                    className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+                  >
+                    <BookOpen className="w-4 h-4 shrink-0" />
+                    <span className="truncate">
+                      {completedCount === 0
+                        ? `${t('roadmap.start')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`
+                        : `${t('roadmap.continue')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`}
+                    </span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenUpgradeModal
+                        ? onOpenUpgradeModal(currentActiveModule.id)
+                        : onSelectModule(currentActiveModule.id)
+                    }
+                    className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+                  >
+                    <Lock className="w-4 h-4 shrink-0" />
+                    <span className="truncate">
+                      Buka Modul {currentActiveModule.id} ({currentActiveModule.id <= 10 ? 'Tier 1' : 'Tier 2'})
+                    </span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                )
               ) : (
                 <button
                   type="button"
@@ -621,7 +639,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
               {completedCount >= totalModules
                 ? `Seluruh ${totalModules} modul telah tuntas. Sertifikat dan transkrip kelulusan siap diunduh di bagian bawah halaman.`
                 : userTier === 'free'
-                ? `Status Free Trial (akses lokal terbuka penuh). Upgrade paket untuk klaim sertifikat kelulusan resmi.`
+                ? `Status Free Trial (akses Modul 1-3). Upgrade ke Tier 1 atau Tier 2 untuk akses lanjutan & sertifikat resmi.`
                 : hasTier2
                 ? `Selesaikan ${totalModules - completedCount} modul tersisa & kumpulkan capstone untuk sertifikasi CAAI Level 1.`
                 : `Selesaikan ${totalModules - completedCount} modul tersisa untuk menerbitkan sertifikat penyelesaian program.`}

@@ -91,6 +91,17 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
     }
   };
 
+  const handleSimulatorInteraction = (e: React.SyntheticEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+    const interactiveEl = target.closest(
+      'button, input, select, textarea, summary, a, [role="button"], [role="slider"], [role="tab"], [role="switch"]'
+    );
+    if (interactiveEl) {
+      triggerPracticeVerified();
+    }
+  };
+
   useEffect(() => {
     setHotspotPage(0);
     setRightTab('features');
@@ -270,7 +281,11 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
       {/* Main Interactive Workspace Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 space-y-4" onClick={triggerPracticeVerified}>
+        <div
+          className="lg:col-span-8 space-y-4"
+          onClick={handleSimulatorInteraction}
+          onChange={triggerPracticeVerified}
+        >
           <React.Suspense fallback={<ReplicaLoadingFallback />}>
             {renderSimulator()}
           </React.Suspense>

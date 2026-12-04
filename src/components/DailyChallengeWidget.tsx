@@ -169,12 +169,18 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
       setCurrentStreak(newStreak);
       setIsProcessing(false);
 
-      // Trigger Confetti
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.6 },
-      });
+      // Trigger Confetti only when at least 1 answer is correct
+      if (correctCount > 0) {
+        try {
+          confetti({
+            particleCount: 50,
+            spread: 60,
+            origin: { y: 0.6 },
+          });
+        } catch {
+          // Ignore confetti failures
+        }
+      }
 
       // Award XP
       if (onAwardXp && totalEarnedXp > 0) {
@@ -395,7 +401,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
                   <span>Pembahasan Penjelasan:</span>
                 </div>
                 <p className="leading-relaxed text-xs text-slate-700 dark:text-slate-300 break-words">
-                  {currentQuestion.explanation}
+                  {currentQuestion.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '')}
                 </p>
               </motion.div>
             )}
