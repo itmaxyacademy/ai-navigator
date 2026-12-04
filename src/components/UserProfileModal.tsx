@@ -56,6 +56,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
 
         {/* Close / Remind Me Later Button (Min 44x44px touch target) */}
         <button
+          type="button"
           onClick={onClose}
           className="absolute top-4 right-4 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           aria-label="Tutup"

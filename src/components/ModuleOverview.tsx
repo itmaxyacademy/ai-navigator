@@ -101,10 +101,10 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         <section className="space-y-6">
           <div className="space-y-1">
             <h2 className="text-xl font-bold text-[#17212F] dark:text-white">
-              Materi Lengkap &amp; Pendalaman
+              {t('overview.deepDiveTitle')}
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8]">
-              Baca tiap bagian secara berurutan untuk memahami kerangka, tabel perbandingan, dan contoh penerapan nyatanya.
+              {t('overview.deepDiveDesc')}
             </p>
           </div>
 
@@ -116,7 +116,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
               >
                 <div className="flex items-baseline gap-3 pb-2.5 border-b border-[#D7DEE7] dark:border-[#344154]">
                   <span className="font-mono text-xs font-bold text-[#A94F00] dark:text-[#FFC15C] shrink-0">
-                    Bagian {idx + 1}
+                    {t('overview.chapterPrefix')} {idx + 1}
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white leading-snug">
                     {sec.title}

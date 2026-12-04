@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { useTranslation } from '../i18n/translations';
 
 export interface MiniQuizQuestion {
   id: string;
@@ -26,6 +27,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   completedCheckpoints = [],
   onCompleteCheckpoint,
 }) => {
+  const { t } = useTranslation();
   const isAlreadyCompleted = completedCheckpoints.includes(checkpointId);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -64,7 +66,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
           <CheckCircle2 className="w-5 h-5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
           <div className="text-sm">
             <span className="font-bold text-[#17212F] dark:text-white">{title}</span>
-            <span className="ml-2 text-xs font-semibold text-[#13734D] dark:text-[#64D6A1]">(+25 XP selesai)</span>
+            <span className="ml-2 text-xs font-semibold text-[#13734D] dark:text-[#64D6A1]">{t('checkpoint.doneXp')}</span>
           </div>
         </div>
 
@@ -73,7 +75,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
           onClick={handleReset}
           className="min-h-[44px] px-2 text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C] hover:underline cursor-pointer shrink-0"
         >
-          Ulangi
+          {t('checkpoint.reset')}
         </button>
       </div>
     );
@@ -144,7 +146,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
               ) : (
                 <XCircle className="w-4 h-4 text-[#B42335] dark:text-[#FDA4AF]" />
               )}
-              {isCorrect ? 'Jawaban tepat.' : 'Belum tepat, coba lagi.'}
+              {isCorrect ? t('checkpoint.correct') : t('checkpoint.wrong')}
             </span>
             {!isCorrect && (
               <button
@@ -152,7 +154,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
                 onClick={handleReset}
                 className="min-h-[36px] px-2 font-bold text-[#B42335] dark:text-[#FDA4AF] underline cursor-pointer"
               >
-                Coba Lagi
+                {t('checkpoint.retry')}
               </button>
             )}
           </div>

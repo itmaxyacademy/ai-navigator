@@ -79,7 +79,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
               {isCompletedToday ? (
                 <CheckCircle2 className="w-6 h-6 text-[#13734D] dark:text-[#64D6A1]" />
               ) : (
-                <Clock className="w-6 h-6 text-[#A94F00] dark:text-[#FFC15C] animate-spin" style={{ animationDuration: '6s' }} />
+                <Clock className="w-6 h-6 text-[#A94F00] dark:text-[#FFC15C]" />
               )}
             </div>
             <div className="text-xs space-y-0.5">

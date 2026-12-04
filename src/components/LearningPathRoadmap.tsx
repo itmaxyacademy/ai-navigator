@@ -379,6 +379,18 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   const [showGraduationModal, setShowGraduationModal] = useState<boolean>(false);
   const [lockedTooltip, setLockedTooltip] = useState<string | null>(null);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (selectedNodeModule) setSelectedNodeModule(null);
+      else if (unboxedChest) setUnboxedChest(null);
+      else if (activeCheckpoint) setActiveCheckpoint(null);
+      else if (showGraduationModal) setShowGraduationModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeCheckpoint, selectedNodeModule, showGraduationModal, unboxedChest]);
+
   // Ref to active module node for auto-scroll and certification banner
   const activeNodeRef = useRef<HTMLDivElement | null>(null);
   const certBannerRef = useRef<HTMLDivElement | null>(null);

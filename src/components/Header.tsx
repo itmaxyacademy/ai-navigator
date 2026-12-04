@@ -13,37 +13,27 @@ interface HeaderProps {
   progress: UserProgress;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
- language: Language;
- onToggleLanguage: () => void;
-  onUpdateGoal: (newGoalMinutes: number) => void;
-  onAddMinutes?: (extraMins: number) => void;
+  language: Language;
+  onToggleLanguage: () => void;
   onSelectTab: (tab: 'path') => void;
   activeTab: string;
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
   onLogout: () => void;
   onOpenCertificate: () => void;
   onOpenStreakModal: () => void;
   onOpenAchievements?: () => void;
   onAwardXp?: (amount: number, label: string) => void;
   onOpenUpgradeModal?: () => void;
-  onOpenCapstoneModal?: () => void;
   onOpenInvoice?: () => void;
   onOpenUserProfile?: () => void;
   allModulesCompleted: boolean;
-  onManualSave: () => void;
-  onExportJSON: () => void;
-  onImportJSON: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const HeaderComponent: React.FC<HeaderProps> = ({
   progress,
   theme,
   onToggleTheme,
- language,
- onToggleLanguage,
-  onUpdateGoal,
-  onAddMinutes,
+  language,
+  onToggleLanguage,
   onSelectTab,
   activeTab,
   onLogout,
@@ -55,14 +45,10 @@ const HeaderComponent: React.FC<HeaderProps> = ({
   onOpenInvoice,
   onOpenUserProfile,
   allModulesCompleted,
-  onManualSave,
-  onExportJSON,
-  onImportJSON,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [practiceOpen, setPracticeOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const fileInputRef = React.useRef<HTMLInputElement>(null);
   const levelInfo = getUserLevelInfo(progress.xp);
   const userTier = progress.userTier || 'free';
  const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
@@ -244,15 +230,6 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 <span className="truncate max-w-[90px]">{progress.userName}</span>
               </button>
             )}
-
-            {/* Hidden file input for Import JSON */}
-            <input
-              type="file"
-              accept=".json"
-              ref={fileInputRef}
-              onChange={onImportJSON}
-              className="hidden"
-            />
 
             {onOpenInvoice && userTier !== 'free' && (
               <button

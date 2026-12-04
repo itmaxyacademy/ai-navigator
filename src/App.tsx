@@ -997,30 +997,6 @@ export default function App() {
     }
   };
 
-  const handleUpdateGoal = (newGoalMinutes: number) => {
-    setProgress((prev) => ({
-      ...prev,
-      dailyGoalMinutes: newGoalMinutes,
-    }));
-  };
-
-  const handleAddMinutes = (extraMins: number) => {
-    const todayStr = getLocalDateString();
-    setProgress((prev) => {
-      const currentMinHistory = prev.dailyMinutesHistory || {};
-      const currentTodayMins = currentMinHistory[todayStr] || 0;
-      // Cap at 180 minutes max daily to ensure fair learning progress and prevent spamming
-      if (currentTodayMins >= 180) return prev;
-      return {
-        ...prev,
-        dailyMinutesHistory: {
-          ...currentMinHistory,
-          [todayStr]: Math.min(180, currentTodayMins + extraMins),
-        },
-      };
-    });
-  };
-
   const handleCompleteCheckpoint = (checkpointId: string, xpBonus: number) => {
     const todayStr = getLocalDateString();
 
@@ -1261,58 +1237,37 @@ export default function App() {
     }));
   };
 
-  // Data Management
-  const handleManualSave = () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    const token = localStorage.getItem('maxy_access_token');
-    if (token) {
-      saveCloudProgress(token, progress as unknown as Record<string, unknown>);
-    }
-    alert('Progres berhasil disimpan ke memori lokal & cloud!');
-  };
-
-  const handleExportJSON = () => {
-    const dataStr = JSON.stringify(progress, null, 2);
-    const blob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-
-    // Format nama file: ainavigator-progress-NamaUser-YYYY-MM-DD.json
-    const safeName = progress.userName ? progress.userName.replace(/[^a-zA-Z0-9]/g, '_') + '-' : '';
-    const dateStr = new Date().toISOString().split('T')[0];
-    a.download = `ainavigator-progress-${safeName}${dateStr}.json`;
-
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      try {
-        const json = JSON.parse(event.target?.result as string);
-        if (json && typeof json === 'object') {
-          // Simple validation
-          setProgress((prev) => ({ ...prev, ...json }));
-          alert('Data berhasil di-import! Progres telah diperbarui.');
-        } else {
-          alert('Format file tidak valid.');
-        }
-      } catch (err) {
-        alert('Gagal membaca file JSON. Pastikan file valid.');
-      }
-    };
-    reader.readAsText(file);
-    // Reset input
-    e.target.value = '';
-  };
-
   const currentModule = MODULES_DATA.find((m) => m.id === selectedModuleId);
   // Sertifikat hanya aktif jika user 100% menyelesaikan seluruh modul (Tier 1: Modul 1-10, Tier 2: Modul 1-18)
   const allModulesCompleted = isCertificateEligible(progress);
+
+  // Close topmost app-level modal on Escape (Antislop R-32)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (invoiceModalOpen) setInvoiceModalOpen(false);
+      else if (userProfileModalOpen) setUserProfileModalOpen(false);
+      else if (expiredModalOpen) setExpiredModalOpen(false);
+      else if (upgradeModalOpen) setUpgradeModalOpen(false);
+      else if (capstoneModalOpen) setCapstoneModalOpen(false);
+      else if (certificateOpen) setCertificateOpen(false);
+      else if (milestoneModalState.isOpen) setMilestoneModalState((prev) => ({ ...prev, isOpen: false }));
+      else if (streakModalOpen) setStreakModalOpen(false);
+      else if (achievementsOpen) setAchievementsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    achievementsOpen,
+    capstoneModalOpen,
+    certificateOpen,
+    expiredModalOpen,
+    invoiceModalOpen,
+    milestoneModalState.isOpen,
+    streakModalOpen,
+    upgradeModalOpen,
+    userProfileModalOpen,
+  ]);
 
   const handleOpenCertificateSection = useCallback(() => {
     setActiveTab('path');
@@ -1480,27 +1435,19 @@ export default function App() {
         progress={progress}
         theme={theme}
         onToggleTheme={handleToggleTheme}
- language={language}
- onToggleLanguage={handleToggleLanguage}
-        onUpdateGoal={handleUpdateGoal}
-        onAddMinutes={handleAddMinutes}
+        language={language}
+        onToggleLanguage={handleToggleLanguage}
         activeTab={activeTab === 'module' ? 'path' : activeTab}
         onSelectTab={handleSelectTab}
-        searchQuery={searchQuery}
-        onSearchChange={handleSearchChange}
         onLogout={handleLogout}
         onOpenCertificate={handleOpenCertificateSection}
         onOpenStreakModal={handleOpenStreakModal}
         onOpenAchievements={handleOpenAchievements}
         onAwardXp={handleAwardXp}
         onOpenUpgradeModal={handleOpenUpgradeModal}
-        onOpenCapstoneModal={handleOpenCapstoneModal}
         onOpenInvoice={handleOpenInvoiceModal}
         onOpenUserProfile={handleOpenUserProfile}
         allModulesCompleted={allModulesCompleted}
-        onManualSave={handleManualSave}
-        onExportJSON={handleExportJSON}
-        onImportJSON={handleImportJSON}
       />
 
       {/* Main Container */}
@@ -1745,7 +1692,7 @@ export default function App() {
       {paymentVerifyStatus === 'timeout' && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201]">
           <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-amber-700 text-white shadow-lg max-w-sm border border-amber-600">
-            <Clock className="w-5 h-5 text-amber-200 shrink-0 animate-spin" />
+            <Clock className="w-5 h-5 text-amber-200 shrink-0" />
             <div>
               <p className="font-bold text-sm">Pembayaran Masih Diproses</p>
               <p className="text-xs text-amber-100 mt-0.5">
