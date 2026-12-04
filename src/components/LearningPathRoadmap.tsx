@@ -5,7 +5,6 @@ import {
   Gift, Map as MapIcon, LayoutGrid, X, ChevronRight, Check, Video, Music, Terminal, Gem,
   Download, ShieldCheck, Cpu, AlertTriangle, Layers, PenTool, Workflow, Code, Link, Wand2, Store, Globe
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { CourseModule, UserProgress } from '../types';
 import { useTierAccess } from '../hooks/useTierAccess';
@@ -391,7 +390,6 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeCheckpoint, selectedNodeModule, showGraduationModal, unboxedChest]);
 
-  // Ref to active module node for auto-scroll and certification banner
   const activeNodeRef = useRef<HTMLDivElement | null>(null);
   const certBannerRef = useRef<HTMLDivElement | null>(null);
 
@@ -439,15 +437,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
     return modules.find(m => !progress.completedModules.includes(m.id)) || modules[0];
   }, [currentActiveModuleId, modules, progress.completedModules]);
 
-  // Smooth scroll to active node on mount / view switch (only if learning in progress)
-  useEffect(() => {
-    if (viewMode === 'map' && !isAllModulesCompleted && currentActiveModuleId && activeNodeRef.current) {
-      const timer = setTimeout(() => {
-        activeNodeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 350);
-      return () => clearTimeout(timer);
-    }
-  }, [viewMode]);
+  // Auto-scroll removed so initial load and tab switches never hijack user scrolling.
 
   const handleChestClick = (chest: TreasureChestData) => {
     // Check prerequisite module completion
@@ -701,19 +691,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         </div>
       </div>
 
-      <AnimatePresence>
-        {lockedTooltip && (
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#17212F] dark:bg-[#FFB034] text-white dark:text-[#17212F] px-5 py-3 rounded-xl font-bold text-xs shadow-md border border-[#344154] dark:border-amber-400 flex items-center gap-2 max-w-md"
-          >
-            <Lock className="w-4 h-4 shrink-0" />
-            <span>{lockedTooltip}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {lockedTooltip && (
+        <div
+          role="status"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#17212F] dark:bg-[#FFB034] text-white dark:text-[#17212F] px-5 py-3 rounded-xl font-bold text-xs shadow-md border border-[#344154] dark:border-amber-400 flex items-center gap-2 max-w-md"
+        >
+          <Lock className="w-4 h-4 shrink-0" />
+          <span>{lockedTooltip}</span>
+        </div>
+      )}
 
       {/* Main Content */}
       <div className="space-y-8">
@@ -1269,16 +1255,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       </div>
       {/* NODE CLICK PREVIEW MODAL                                                  */}
       {/* ========================================================================= */}
-      <AnimatePresence>
-        {selectedNodeModule && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.16 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-7 shadow-xl space-y-5 text-[#17212F] dark:text-[#F1F5F9]"
-            >
+      {selectedNodeModule && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80"
+          onClick={() => setSelectedNodeModule(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-7 shadow-xl space-y-5 text-[#17212F] dark:text-[#F1F5F9]"
+          >
               <button
                 type="button"
                 aria-label="Tutup dialog"
@@ -1334,26 +1319,24 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     : t('roadmap.previewStart')}
                 </span>
               </button>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* TREASURE CHEST UNBOXING MODAL                                             */}
       {/* ========================================================================= */}
-      <AnimatePresence>
-        {unboxedChest && (() => {
-          const isClaimed = allOpenedChestIds.includes(unboxedChest.id);
-          return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.16 }}
-                className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg space-y-5 text-center text-[#17212F] dark:text-[#F1F5F9]"
-              >
+      {unboxedChest && (() => {
+        const isClaimed = allOpenedChestIds.includes(unboxedChest.id);
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70"
+            onClick={() => setUnboxedChest(null)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg space-y-5 text-center text-[#17212F] dark:text-[#F1F5F9]"
+            >
                 <button
                   type="button"
                   aria-label="Tutup modal bonus"
@@ -1430,25 +1413,23 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 >
                   {isClaimed ? 'Tutup Tutorial' : `Klaim Bonus (+${unboxedChest.xpReward} XP)`}
                 </button>
-              </motion.div>
             </div>
-          );
-        })()}
-      </AnimatePresence>
+          </div>
+        );
+      })()}
 
       {/* ========================================================================= */}
       {/* CHECKPOINT MILESTONE MODAL                                                */}
       {/* ========================================================================= */}
-      <AnimatePresence>
-        {activeCheckpoint && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.16 }}
-              className="relative w-full max-w-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg text-center space-y-4 text-[#17212F] dark:text-[#F1F5F9]"
-            >
+      {activeCheckpoint && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70"
+          onClick={() => setActiveCheckpoint(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg text-center space-y-4 text-[#17212F] dark:text-[#F1F5F9]"
+          >
               <button
                 type="button"
                 aria-label="Tutup modal checkpoint"
@@ -1484,24 +1465,22 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
               >
                 Lanjutkan Belajar
               </button>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* FINAL GRADUATION CELEBRATION MODAL (CERTIFICATE)                         */}
       {/* ========================================================================= */}
-      <AnimatePresence>
-        {showGraduationModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/75 overflow-y-auto">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.16 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg text-center space-y-6 text-[#17212F] dark:text-[#F1F5F9] my-8"
-            >
+      {showGraduationModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/75 overflow-y-auto"
+          onClick={() => setShowGraduationModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 sm:p-8 shadow-lg text-center space-y-6 text-[#17212F] dark:text-[#F1F5F9] my-8"
+          >
               <button
                 type="button"
                 aria-label="Tutup pratinjau sertifikat"
@@ -1629,10 +1608,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   Tutup
                 </button>
               </div>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 });

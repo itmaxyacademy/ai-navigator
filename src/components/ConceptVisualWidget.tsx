@@ -68,6 +68,29 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
     }
   }, [moduleId]);
 
+  // Pause background VP9 WebM decoding when scrolled out of viewport
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || typeof IntersectionObserver === 'undefined') return;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      vid.pause();
+      setIsPaused(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && !vid.paused) {
+          vid.pause();
+          setIsPaused(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    obs.observe(vid);
+    return () => obs.disconnect();
+  }, [moduleId]);
+
   if (!config) return null;
 
   const videoSrc = `${import.meta.env.BASE_URL}${config.webmFile}`;
@@ -132,6 +155,7 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
             key={videoSrc}
             ref={videoRef}
             src={videoSrc}
+            preload="metadata"
             autoPlay
             loop
             muted

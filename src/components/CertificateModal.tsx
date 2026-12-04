@@ -59,8 +59,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const syncedKeyRef = useRef<string>('');
 
   React.useEffect(() => {
-    if (isOpen) {
-      const uName = (progress as any)?.userName || progress?.certName || progress?.capstoneSubmission?.name || '';
+    if (!isOpen) {
+      syncedKeyRef.current = '';
+      return;
+    }
+    const uName = (progress as any)?.userName || progress?.certName || progress?.capstoneSubmission?.name || '';
       const uEmail = (progress as any)?.userEmail || progress?.certEmail || progress?.capstoneSubmission?.email || '';
       const uPhone = (progress as any)?.userPhone || progress?.certPhone || '';
       const uInst = (progress as any)?.userInstitution || progress?.certInstitution || '';
@@ -102,8 +105,10 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         completed_modules_count: (progress.completedModules || []).length || 18,
       };
 
-      // Fetch official database-backed certificate UUID & number for this user & certType
-      if (uName && uEmail) {
+      // Fetch official database-backed certificate UUID & number once per modal open/certType/user
+      const syncKey = `${certType}:${uName}:${uEmail}`;
+      if (uName && uEmail && syncedKeyRef.current !== syncKey) {
+        syncedKeyRef.current = syncKey;
         setIsIssuing(true);
         issueCertificateApi(uName, uEmail, certType, extraData)
           .then((res) => {
@@ -138,7 +143,6 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             setIsIssuing(false);
           });
       }
-    }
   }, [isOpen, certType, progress?.userName, progress?.userEmail, progress?.capstoneCertUuid, progress?.completionCertUuid, progress?.certUuid]);
 
   if (!isOpen) return null;

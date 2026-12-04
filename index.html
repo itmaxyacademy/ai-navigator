@@ -47,12 +47,19 @@
 
       gtag('config', 'G-PSDJRKBJ15');
     </script>
-    <!-- PWA Service Worker Registration -->
+    <!-- PWA Service Worker Registration (disabled on localhost dev to prevent stale cache) -->
     <script>
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        var isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
         window.addEventListener('load', function() {
-          navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' })
-            .catch(function(err) { console.warn('PWA SW registration:', err); });
+          if (isLocalHost) {
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+              regs.forEach(function(r) { r.unregister(); });
+            });
+          } else {
+            navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' })
+              .catch(function(err) { console.warn('PWA SW registration:', err); });
+          }
         });
       }
     </script>

@@ -52,10 +52,10 @@ export const FloatingXpNotification: React.FC<FloatingXpNotificationProps> = ({
           return (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 30, scale: 0.6, rotate: -5 }}
-              animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0, y: -40, scale: 0.8, filter: 'blur(4px)' }}
-              transition={{ type: 'spring', stiffness: 350, damping: 22 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.16 }}
               onAnimationComplete={() => {
                 setTimeout(() => onDismiss(item.id), 2500);
               }}

@@ -523,11 +523,11 @@ export default function App() {
       return;
     }
 
-    // Safety fallback: ensure loading screen clears within 2s even if network is offline
+    // Safety fallback: ensure loading screen clears promptly even if network is slow/offline
     const safetyTimeout = setTimeout(() => {
       setIsCloudProgressLoaded(true);
       setIsAuthValidating(false);
-    }, 2000);
+    }, 1200);
 
     // 1. Fetch Cloud Progress independently & apply immediately
     loadCloudProgress(token)
@@ -750,6 +750,7 @@ export default function App() {
 
   const progressRef = useRef(progress);
   progressRef.current = progress;
+  const lastSavedLocalRef = useRef<string>('');
 
   // Unload & visibility change listener: immediately flush progress to cloud when user leaves/switches tab
   useEffect(() => {
@@ -791,9 +792,13 @@ export default function App() {
       delete cleanLocal.userName;
       delete cleanLocal.userEmail;
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanLocal));
-      if (Array.isArray(progress.completedModules) && progress.completedModules.length > 0) {
-        localStorage.setItem(BACKUP_KEY, JSON.stringify(cleanLocal));
+      const serializedLocal = JSON.stringify(cleanLocal);
+      if (serializedLocal !== lastSavedLocalRef.current) {
+        lastSavedLocalRef.current = serializedLocal;
+        localStorage.setItem(STORAGE_KEY, serializedLocal);
+        if (Array.isArray(progress.completedModules) && progress.completedModules.length > 0) {
+          localStorage.setItem(BACKUP_KEY, serializedLocal);
+        }
       }
     } catch (e: unknown) {
       const err = e as { name?: string; code?: number };
@@ -895,12 +900,13 @@ export default function App() {
   }, []);
 
   // Handle section switching inside a module (overview, replica, prompting, quiz)
-  const handleSectionChange = (section: 'overview' | 'replica' | 'prompting' | 'quiz') => {
-    setProgress((prev) => ({
-      ...prev,
-      activeSection: section,
-    }));
-  };
+  const handleSectionChange = useCallback((section: 'overview' | 'replica' | 'prompting' | 'quiz') => {
+    setProgress((prev) => (
+      prev.activeSection === section
+        ? prev
+        : { ...prev, activeSection: section }
+    ));
+  }, []);
 
   // Handle quiz completion with full XP & Streak calculation logic
   const handleQuizComplete = (moduleId: number, score: number) => {
@@ -1429,7 +1435,7 @@ export default function App() {
 
   return (
  <LanguageContext.Provider value={language}>
- <div className="app-shell min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] transition-colors duration-200 selection:bg-[#ffb034] selection:text-slate-950">
+ <div className="app-shell min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] selection:bg-[#ffb034] selection:text-slate-950">
       {/* Header */}
       <Header
         progress={progress}

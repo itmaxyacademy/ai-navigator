@@ -223,34 +223,31 @@ export async function verifyPaymentOrder(orderId: string): Promise<{ isPaid: boo
 }
 
 export async function fetchAiNavigatorPackages() {
-  try {
-    const endpoints = [
-      `${API_BASE}/packages/ai-navigator`,
-      `${API_BASE}/ai-navigator/packages`,
-      'https://cms.maxy.academy/api/m2m/ai-navigator/packages',
-      'https://ainavigator.maxy.academy/api/m2m/ai-navigator/packages',
-      'https://ainavigator.maxy.academy/api/packages/ai-navigator'
-    ];
+  const endpoints = [
+    `${API_BASE}/packages/ai-navigator`,
+    `${API_BASE}/ai-navigator/packages`,
+    'https://cms.maxy.academy/api/m2m/ai-navigator/packages',
+    'https://ainavigator.maxy.academy/api/m2m/ai-navigator/packages',
+    'https://ainavigator.maxy.academy/api/packages/ai-navigator',
+  ];
 
-    for (const url of endpoints) {
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2000);
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(timeoutId);
-        if (res.ok) {
-          const json = await res.json();
-          if (json && json.data) {
-            return json;
-          }
-        }
-      } catch (_) {
-        // try next endpoint
-      }
+  const probe = async (url: string) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 2000);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (!json || !json.data) throw new Error('Empty payload');
+      return json;
+    } finally {
+      clearTimeout(timeoutId);
     }
-    return { success: false };
-  } catch (err) {
-    console.error('API fetchAiNavigatorPackages failed:', err);
+  };
+
+  try {
+    return await Promise.any(endpoints.map(probe));
+  } catch {
     return { success: false };
   }
 }
