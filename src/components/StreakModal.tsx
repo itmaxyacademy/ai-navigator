@@ -77,9 +77,9 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
           >
             <div className="p-2 rounded-xl bg-white dark:bg-slate-900/80 shrink-0">
               {isCompletedToday ? (
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+                <CheckCircle2 className="w-6 h-6 text-[#13734D] dark:text-[#64D6A1]" />
               ) : (
-                <Clock className="w-6 h-6 text-amber-400 animate-spin" style={{ animationDuration: '6s' }} />
+                <Clock className="w-6 h-6 text-[#A94F00] dark:text-[#FFC15C] animate-spin" style={{ animationDuration: '6s' }} />
               )}
             </div>
             <div className="text-xs space-y-0.5">
@@ -115,7 +115,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
             {/* Level XP Progress Bar */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
-                <span>Total XP: <strong className="text-amber-400">{progress.xp} XP</strong></span>
+                <span>Total XP: <strong className="text-[#A94F00] dark:text-[#FFC15C]">{progress.xp} XP</strong></span>
                 <span>
                   {levelInfo.maxXp
                     ? `${levelInfo.currentLevelXp} / ${levelInfo.requiredLevelXp} XP Ke Level Berikutnya`
@@ -162,7 +162,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
           {/* XP Rules & Rewards Section */}
           <div className="bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
             <h3 className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" /> Aturan Perolehan XP & Streak
+              <Sparkles className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" /> Aturan Perolehan XP &amp; Streak
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">

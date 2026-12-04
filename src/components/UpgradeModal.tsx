@@ -241,10 +241,10 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
             </button>
           </div>
           {activeVoucher && (
-            <div className="mt-2 text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="mt-2 text-xs text-[#13734D] dark:text-[#64D6A1] font-semibold flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
               <span>
-                Voucher <code className="bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-300 font-mono">{activeVoucher.code}</code> berhasil diklaim
+                Voucher <code className="bg-emerald-100 dark:bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-800 dark:text-emerald-300 font-mono">{activeVoucher.code}</code> berhasil diklaim
                 {activeVoucher.applicableTier === 'tier1' && ' (Khusus Tier 1 Basic)'}
                 {activeVoucher.applicableTier === 'tier2' && ' (Khusus Tier 2 VIP Master)'}
                 {activeVoucher.applicableTier === 'all' && ' (Semua Paket)'}!
@@ -252,7 +252,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
             </div>
           )}
           {voucherError && (
-            <div className="mt-2 text-xs text-rose-400 font-medium">
+            <div className="mt-2 text-xs text-[#B42335] dark:text-[#FDA4AF] font-medium">
               {voucherError}
             </div>
           )}
@@ -262,7 +262,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2 items-stretch">
 
           {/* CARD 1: FREE TRIAL */}
-          <div className={`p-6 sm:p-7 rounded-[2rem] bg-white text-slate-900 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 relative overflow-hidden ${
+          <div className={`p-6 sm:p-7 rounded-[2rem] bg-white dark:bg-[#222D3D] text-slate-900 dark:text-[#F1F5F9] border border-slate-200/90 dark:border-[#344154] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 relative overflow-hidden ${
             currentTier === 'free'
               ? 'ring-2 ring-emerald-500/40 border-emerald-500'
               : ''
@@ -275,45 +275,45 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-mono text-slate-500 font-black uppercase tracking-wider">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 font-black uppercase tracking-wider">
                     FREE TRIAL
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">Free Tier: Pengenalan AI</h3>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">Free Tier: Pengenalan AI</h3>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-black shrink-0 shadow-xs">
+                <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-mono font-black shrink-0 shadow-xs">
                   3 MODUL
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Cocok untuk eksplorasi awal: coba 3 modul fondasi AI tanpa biaya
               </p>
 
               <div className="pt-2">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-black tracking-wide">
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-black tracking-wide">
                     100% GRATIS
                   </span>
                 </div>
-                <div className="text-3xl font-black text-slate-900 tracking-tight">Rp 0</div>
-                <div className="text-xs text-slate-500 font-medium mt-1">Akses coba 3 modul • Tanpa komitmen</div>
+                <div className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Rp 0</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Akses coba 3 modul • Tanpa komitmen</div>
               </div>
 
-              <ul className="space-y-3 text-xs sm:text-sm text-slate-700 pt-4 border-t border-slate-100">
+              <ul className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 pt-4 border-t border-slate-100 dark:border-slate-700">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Akses 3 modul pengenalan AI</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Latihan langsung pakai AI</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Gabung komunitas belajar</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Upgrade kapan saja</span>
                 </li>
               </ul>
@@ -321,14 +321,14 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
 
             <button
               onClick={onClose}
-              className="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
             >
               Coba Gratis (3 Modul)
             </button>
           </div>
 
           {/* CARD 2: TIER 1: BELAJAR BASIC */}
-          <div className={`p-6 sm:p-7 rounded-[2rem] bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 ${
+          <div className={`p-6 sm:p-7 rounded-[2rem] bg-white dark:bg-[#222D3D] text-slate-900 dark:text-[#F1F5F9] border border-slate-200 dark:border-[#344154] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 ${
             currentTier === 'tier1'
               ? 'ring-2 ring-amber-500/40 border-amber-500'
               : ''
@@ -336,17 +336,17 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-mono text-[#d98200] font-extrabold uppercase tracking-wider">
+                  <span className="text-xs font-mono text-[#d98200] dark:text-[#FFC15C] font-extrabold uppercase tracking-wider">
                     BASIC TIER
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">Tier 1: Belajar Basic</h3>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">Tier 1: Belajar Basic</h3>
                 </div>
-                <span className="px-3.5 py-1 rounded-full bg-[#ffb034]/20 border border-[#ffb034]/50 text-slate-900 text-xs font-mono font-black shrink-0 shadow-xs">
+                <span className="px-3.5 py-1 rounded-full bg-[#ffb034]/20 border border-[#ffb034]/50 text-slate-900 dark:text-[#FFC15C] text-xs font-mono font-black shrink-0 shadow-xs">
                   10 MODUL
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Pembelajaran mandiri Modul 1-10 untuk membangun etika, 4D &amp; RCTF-A, serta ekosistem Gemini &amp; GPT
               </p>
 
@@ -355,43 +355,43 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   <span className="text-sm sm:text-base font-semibold text-slate-400 line-through">
                     {tier1FakePrice}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-black tracking-wide">
+                  <span className="px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-[11px] font-black tracking-wide">
                     HEMAT {tier1DiscountPercent}%
                   </span>
                 </div>
-                <div className="text-3xl font-black text-slate-900 tracking-tight">{tier1Price}</div>
-                <div className="text-xs text-slate-500 font-medium mt-1">Sekali bayar • Akses mandiri 21 hari</div>
+                <div className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">{tier1Price}</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Sekali bayar • Akses mandiri 21 hari</div>
                 {activeVoucher && isTier1VoucherEligible && tier1Discount > 0 && (
-                  <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200 self-start">
+                  <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-800 self-start">
                     <span>Diskon Voucher: -Rp {tier1Discount.toLocaleString('id-ID')}</span>
                   </div>
                 )}
                 {activeVoucher && !isTier1VoucherEligible && (
-                  <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200 self-start">
+                  <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-lg border border-amber-200 dark:border-amber-800 self-start">
                     <span>Voucher ini hanya berlaku untuk Tier 2</span>
                   </div>
                 )}
               </div>
 
-              <ul className="space-y-3.5 text-xs sm:text-sm text-slate-700 pt-4 border-t border-slate-100">
+              <ul className="space-y-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 pt-4 border-t border-slate-100 dark:border-slate-700">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>10 modul belajar terstruktur atur sendiri waktumu</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Evaluasi otomatis tiap modul</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Sertifikat Penyelesaian Program (10 Modul / 10 JP)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Akses komunitas AI Navigator</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
                   <span>Upgrade kapan saja</span>
                 </li>
               </ul>

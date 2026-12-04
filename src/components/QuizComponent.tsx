@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, HelpCircle, RotateCcw, ShieldAlert } from 'lucide-react';
 import { CourseModule, BankQuestion } from '../types';
+import { useTranslation } from '../i18n/translations';
 
 interface QuizComponentProps {
   module: CourseModule;
@@ -26,6 +27,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   onNextModule,
   quizLength = 10,
 }) => {
+  const { t } = useTranslation();
   const quizStorageKey = `ai_navigator_quiz_session_v2_m${module.id}`;
   const [quizQuestions, setQuizQuestions] = useState<BankQuestion[]>([]);
   const [bankPoolSize, setBankPoolSize] = useState<number>(15);
@@ -130,7 +132,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
     return (
       <div className="flex flex-col items-center justify-center p-12 space-y-4 animate-pulse">
         <RefreshCw className="w-10 h-10 text-amber-500 animate-spin" />
-        <p className="text-slate-500 dark:text-slate-400 font-semibold">Mempersiapkan Soal Kuis...</p>
+        <p className="text-slate-500 dark:text-slate-400 font-semibold">{t('quiz.loading')}</p>
       </div>
     );
   }
@@ -191,14 +193,14 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       <div className="pb-5 border-b border-[#D7DEE7] dark:border-[#344154] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="space-y-1">
           <p className="text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
-            Bagian 4 dari 4 · Evaluasi Modul {module.id}
+            {t('quiz.partLabel')} {module.id}
           </p>
           <h2 className="text-2xl font-bold text-[#17212F] dark:text-white tracking-tight">
             {module.title}
           </h2>
         </div>
         <span className="text-xs font-mono font-bold text-[#475569] dark:text-[#C0CAD8] shrink-0">
-          Soal {currentQuestionIdx + 1} dari {quizQuestions.length}
+          {t('quiz.questionCounter', { current: currentQuestionIdx + 1, total: quizQuestions.length })}
         </span>
       </div>
 
@@ -209,11 +211,11 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
             <p className="font-bold text-[#17212F] dark:text-white flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
               <span>
-                Syarat lulus minimal {Math.ceil(quizQuestions.length * 0.6)}/{quizQuestions.length} benar (60%); nilai di bawah batas wajib mengulang kuis.
+                {t('quiz.minScoreRule', { min: Math.ceil(quizQuestions.length * 0.6), total: quizQuestions.length })}
               </span>
             </p>
             <p>
-              Jangan me-refresh atau menutup tab saat kuis berlangsung agar sesi tidak terganggu. Progres kuis juga tersimpan otomatis di browser.
+              {t('quiz.refreshWarning')}
             </p>
           </div>
           {/* Question Title */}
@@ -263,7 +265,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
               disabled={currentQuestionIdx === 0}
               className="min-h-[42px] px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] disabled:opacity-40 text-[#17212F] dark:text-white text-xs font-bold rounded-xl border border-[#D7DEE7] dark:border-[#344154] transition-colors cursor-pointer disabled:cursor-not-allowed"
             >
-              Kembali
+              {t('quiz.back')}
             </button>
 
             {currentQuestionIdx < quizQuestions.length - 1 ? (
@@ -273,7 +275,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                 disabled={!isAnsweredCurrent}
                 className="min-h-[42px] px-6 py-2.5 bg-[#FFB034] hover:bg-amber-400 text-[#17212F] disabled:opacity-40 text-xs font-bold rounded-xl flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
               >
-                <span>Pertanyaan Berikutnya</span>
+                <span>{t('quiz.nextQuestion')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             ) : (
@@ -283,7 +285,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                 disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
                 className="min-h-[44px] px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
-                <span>Selesaikan Kuis &amp; Kirim</span>
+                <span>{t('quiz.submit')}</span>
                 <Award className="w-4 h-4" />
               </button>
             )}
@@ -304,21 +306,21 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
 
           <div className="space-y-1">
             <h3 className="text-xl sm:text-2xl font-bold text-[#17212F] dark:text-white tracking-tight">
-              {isPassed ? 'Selamat, Anda Lulus Kuis' : 'Belum Mencapai Skor Minimum'}
+              {isPassed ? t('quiz.passedTitle') : t('quiz.failedTitle')}
             </h3>
             <p className="text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8]">
-              Skor Anda:{' '}
+              {t('quiz.scoreLabel')}{' '}
               <strong className="text-[#A94F00] dark:text-[#FFC15C] text-base font-bold tabular-nums">
                 {score} / {quizQuestions.length}
               </strong>{' '}
-              benar ({Math.round((score / quizQuestions.length) * 100)}%)
+              {t('quiz.correctSuffix')} ({Math.round((score / quizQuestions.length) * 100)}%)
             </p>
           </div>
 
           {/* Question Review Breakdown */}
           <div className="space-y-4 text-left border-t border-[#D7DEE7] dark:border-[#344154] pt-5">
             <h4 className="text-xs font-bold text-[#475569] dark:text-[#C0CAD8]">
-              Pembahasan Kunci Jawaban
+              {t('quiz.reviewHeading')}
             </h4>
             {quizQuestions.map((q, idx) => {
               const userAnsId = selectedAnswers[idx];
@@ -345,7 +347,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                   </div>
                   <div className="text-[#475569] dark:text-[#C0CAD8] pl-6 space-y-1">
                     <div>
-                      Jawaban Anda:{' '}
+                      {t('quiz.yourAnswer')}{' '}
                       <strong
                         className={
                           isCorrect
@@ -358,11 +360,11 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                     </div>
                     {!isCorrect && (
                       <div className="text-[#13734D] dark:text-[#64D6A1] font-bold mt-0.5">
-                        Jawaban Benar: {correctAnsText}
+                        {t('quiz.correctAnswer')} {correctAnsText}
                       </div>
                     )}
                     <div className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-2 bg-white dark:bg-[#1A2230] p-3 rounded-lg border border-[#D7DEE7] dark:border-[#344154] leading-relaxed">
-                      <span className="font-bold text-[#17212F] dark:text-white">Penjelasan: </span>
+                      <span className="font-bold text-[#17212F] dark:text-white">{t('quiz.explanation')}</span>
                       {q.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '')}
                     </div>
                   </div>
@@ -379,7 +381,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
               className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] text-[#17212F] dark:text-white text-xs font-bold rounded-xl border border-[#D7DEE7] dark:border-[#344154] flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <RotateCcw className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-              <span>Ulangi Kuis Modul Ini</span>
+              <span>{t('quiz.restart')}</span>
             </button>
 
             {isPassed && onNextModule && (
@@ -388,7 +390,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                 onClick={onNextModule}
                 className="w-full sm:w-auto min-h-[44px] px-7 py-2.5 bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <span>Lanjut ke Modul Berikutnya</span>
+                <span>{t('quiz.nextModule')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}

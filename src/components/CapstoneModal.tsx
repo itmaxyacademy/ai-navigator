@@ -161,12 +161,12 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
         {/* Header */}
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
-            <Award className="w-4 h-4 text-amber-400" />
- <span>Sertifikasi CAAI &amp; Capstone Project: Tier 2 VIP Master</span>
+            <Award className="w-4 h-4 text-[#A94F00] dark:text-amber-400" />
+            <span>Sertifikasi CAAI &amp; Capstone Project: Tier 2 VIP Master</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-            Pengajuan <span className="text-amber-400">Capstone Project</span>
+            Pengajuan <span className="text-[#A94F00] dark:text-[#FFC15C]">Capstone Project</span>
           </h2>
 
           <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-lg mx-auto">
@@ -297,16 +297,16 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4 text-xs animate-fadeIn">
             {/* Locked Info if Approved */}
             {isApproved && (
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Pengumpulan Capstone telah disetujui resmi oleh Mentor dan dikunci untuk penerbitan sertifikat.</span>
               </div>
             )}
 
             {/* Save confirmation banner */}
             {isSavedSuccess && (
-              <div className="flex items-center gap-2 p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-semibold animate-fadeIn">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold animate-fadeIn">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Pengajuan Capstone Project berhasil disimpan dan dikirimkan untuk verifikasi Mentor!</span>
               </div>
             )}
@@ -543,8 +543,8 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
         {/* TAB 2: BANK CAPSTONE */}
         {activeTab === 'bank' && (
           <div className="space-y-3.5 animate-fadeIn max-h-[420px] overflow-y-auto pr-1">
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-start gap-2.5">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2.5">
+              <Sparkles className="w-4 h-4 text-[#A94F00] dark:text-amber-400 shrink-0 mt-0.5" />
               <p className="text-[11px] leading-relaxed">
                 Pilih salah satu topik studi kasus industri dari <strong>Bank Capstone</strong> di bawah ini jika Anda belum memiliki topik sendiri atau belum ditentukan oleh mentor. Klik <strong>"Pilih Topik Ini"</strong> untuk otomatis mengisinya ke formulir pengajuan.
               </p>
@@ -558,22 +558,22 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                     key={item.id}
                     className={`p-4 rounded-2xl border transition-all ${
                       isCurrent
-                        ? 'bg-amber-500/15 border-amber-500 text-white shadow-md'
+                        ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-500 text-slate-900 dark:text-white shadow-md'
                         : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-amber-500/50'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div>
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 text-[10px] font-bold">
                             {item.category}
                           </span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             item.difficulty === 'Beginner'
-                              ? 'bg-emerald-500/20 text-emerald-300'
+                              ? 'bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                               : item.difficulty === 'Intermediate'
-                              ? 'bg-amber-500/20 text-amber-300'
-                              : 'bg-purple-500/20 text-purple-300'
+                              ? 'bg-amber-50 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                              : 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300'
                           }`}>
                             {item.difficulty}
                           </span>
@@ -603,7 +603,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] bg-slate-200/50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80">
                       <div>
-                        <span className="font-bold text-amber-400 block mb-0.5">Objektif Utama:</span>
+                        <span className="font-bold text-[#A94F00] dark:text-amber-400 block mb-0.5">Objektif Utama:</span>
                         <ul className="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-0.5 text-[10.5px]">
                           {item.objectives.slice(0, 2).map((obj, i) => (
                             <li key={i} className="truncate">{obj}</li>
@@ -611,7 +611,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                         </ul>
                       </div>
                       <div>
-                        <span className="font-bold text-cyan-400 block mb-0.5">Rekomendasi Tools:</span>
+                        <span className="font-bold text-cyan-700 dark:text-cyan-400 block mb-0.5">Rekomendasi Tools:</span>
                         <p className="text-slate-600 dark:text-slate-300 text-[10.5px]">
                           {item.recommendedTools.join(', ')}
                         </p>

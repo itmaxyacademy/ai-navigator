@@ -21,7 +21,7 @@ import { FloatingXpNotification, FloatingXpItem } from './components/FloatingXpN
 import { getLocalDateString, getDaysDifference, isCertificateEligible } from './lib/gamification';
 import { Compass, Sparkles, Clock, Lock, Award, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { Language } from './i18n/translations';
+import { Language, LanguageContext, translate } from './i18n/translations';
 
 import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
 
@@ -1452,25 +1452,28 @@ export default function App() {
 
   if (shouldShowInitialLoading) {
     return (
-      <div className={`min-h-screen flex flex-col items-center justify-center p-4 font-sans ${
-        theme === 'light' ? 'bg-[#F5F6F7] text-[#17212F]' : 'bg-[#111722] text-[#F1F5F9]'
-      }`}>
-        <div className="mb-5 w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center">
-          <Sparkles className="w-7 h-7 text-[#A94F00] dark:text-[#FFC15C]" />
+      <LanguageContext.Provider value={language}>
+        <div className={`min-h-screen flex flex-col items-center justify-center p-4 font-sans ${
+          theme === 'light' ? 'bg-[#F5F6F7] text-[#17212F]' : 'bg-[#111722] text-[#F1F5F9]'
+        }`}>
+          <div className="mb-5 w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center">
+            <Sparkles className="w-7 h-7 text-[#A94F00] dark:text-[#FFC15C]" />
+          </div>
+          <div className="text-center space-y-1.5 max-w-xs">
+            <h3 className="text-sm font-bold text-[#17212F] dark:text-white">
+              {translate(language, 'app.loadingTitle')}
+            </h3>
+            <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
+              {translate(language, 'app.loadingSubtitle')}
+            </p>
+          </div>
         </div>
-        <div className="text-center space-y-1.5 max-w-xs">
-          <h3 className="text-sm font-bold text-[#17212F] dark:text-white">
-            Menyiapkan Peta Belajar AI Navigator...
-          </h3>
-          <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
-            Memuat progress &amp; status belajar Anda
-          </p>
-        </div>
-      </div>
+      </LanguageContext.Provider>
     );
   }
 
   return (
+ <LanguageContext.Provider value={language}>
  <div className="app-shell min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] transition-colors duration-200 selection:bg-[#ffb034] selection:text-slate-950">
       {/* Header */}
       <Header
@@ -1763,10 +1766,11 @@ export default function App() {
               className="h-6 w-6 object-contain"
             />
             <span className="font-bold text-[#17212F] dark:text-white">AI Navigator</span>
-            <span>Platform Pembelajaran AI Interaktif Maxy Academy</span>
+            <span>{translate(language, 'footer.tagline')}</span>
           </div>
         </div>
       </footer>
     </div>
+    </LanguageContext.Provider>
   );
 }

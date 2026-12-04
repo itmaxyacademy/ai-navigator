@@ -564,7 +564,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   >
                     <Lock className="w-4 h-4 shrink-0" />
                     <span className="truncate">
-                      Buka Modul {currentActiveModule.id} ({currentActiveModule.id <= 10 ? 'Tier 1' : 'Tier 2'})
+                      {t('roadmap.openModule')} {currentActiveModule.id} ({currentActiveModule.id <= 10 ? 'Tier 1' : 'Tier 2'})
                     </span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
@@ -579,7 +579,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#13734D] hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
                   <Award className="w-4 h-4 shrink-0" />
-                  <span>{t('roadmap.claimCertificate')} ({totalModules} Modul Selesai)</span>
+                  <span>{t('roadmap.claimCertificate')} ({totalModules} {t('roadmap.modulesDoneSuffix')})</span>
                 </button>
               )}
 
@@ -597,10 +597,10 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#475569] dark:text-[#C0CAD8] pt-1">
               <span>
-                <strong className="text-[#17212F] dark:text-white">{completedCount}/{totalModules}</strong> modul selesai ({progressPercent}%)
+                <strong className="text-[#17212F] dark:text-white">{completedCount}/{totalModules}</strong> {t('roadmap.modulesCompletedSuffix')} ({progressPercent}%)
               </span>
               <span aria-hidden="true">·</span>
-              <span>Estimasi sisa: <strong className="text-[#17212F] dark:text-white">{timeCalc.formattedText}</strong></span>
+              <span>{t('roadmap.estimateRemaining')} <strong className="text-[#17212F] dark:text-white">{timeCalc.formattedText}</strong></span>
               <span aria-hidden="true">·</span>
               <button
                 type="button"
@@ -661,7 +661,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
             }`}
           >
             <MapIcon className="w-4 h-4" />
-            <span>Peta Stage</span>
+            <span>{t('roadmap.stageMapView')}</span>
           </button>
           <button
             type="button"
@@ -673,7 +673,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
             }`}
           >
             <LayoutGrid className="w-4 h-4" />
-            <span>Daftar &amp; Peta Penguasaan</span>
+            <span>{t('roadmap.gridView')}</span>
           </button>
         </div>
 
@@ -683,7 +683,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Cari modul atau topik pembelajaran..."
+            placeholder={t('roadmap.searchPlaceholder')}
             className="w-full min-h-[42px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl pl-10 pr-4 py-2 text-xs sm:text-[13px] text-[#17212F] dark:text-white placeholder-[#475569] dark:placeholder-[#C0CAD8] focus:outline-none focus:border-[#A94F00] dark:focus:border-[#FFC15C] transition-colors"
           />
         </div>
@@ -1123,12 +1123,12 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                           : 'text-[#17212F] dark:text-white'
                       }`}
                     >
-                      Stage Akhir: Puncak Kelulusan AI Master
+                      {t('roadmap.finalStageTitle')}
                     </span>
                     <span className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-0.5">
                       {completedCount >= totalModules
-                        ? 'Klik untuk mengklaim sertifikat kelulusan resmi'
-                        : `Selesaikan seluruh ${totalModules} stage untuk membuka sertifikat`}
+                        ? t('roadmap.finalStageReady')
+                        : t('roadmap.finalStageLocked').replace('{total}', String(totalModules))}
                     </span>
                   </button>
                 </div>
@@ -1170,7 +1170,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     <h3 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white tracking-tight">
                       {isFullyCompleted
                         ? `Sertifikasi Kelulusan Resmi (${requiredModulesCount} Modul Selesai)`
-                        : 'Sertifikat & Transkrip Akademik'}
+                        : t('roadmap.certTitle')}
                     </h3>
                     <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] max-w-2xl leading-relaxed">
                       {userTier === 'free'
@@ -1220,7 +1220,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs inline-flex items-center gap-2 cursor-pointer sm:shrink-0 transition-colors"
                   >
                     <Lock className="w-3.5 h-3.5" />
-                    <span>Upgrade untuk Sertifikat</span>
+                    <span>{t('roadmap.certUpgradeBtn')}</span>
                   </button>
                 ) : (
                   <button
@@ -1229,7 +1229,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     className="min-h-[40px] px-4 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] font-bold text-xs inline-flex items-center gap-2 cursor-pointer sm:shrink-0"
                   >
                     <Lock className="w-3.5 h-3.5" />
-                    <span>Belum Terbuka</span>
+                    <span>{t('roadmap.certLockedBtn')}</span>
                   </button>
                 )}
               </div>
@@ -1288,7 +1288,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
               <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] space-y-2.5 text-xs">
                 <div className="font-bold text-[#A94F00] dark:text-[#FFC15C]">
-                  Fokus Pembelajaran
+                  {t('roadmap.previewFocus')}
                 </div>
                 <p className="text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
                   {selectedNodeModule.content.overview.tagline}
@@ -1318,8 +1318,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 <BookOpen className="w-4 h-4" />
                 <span>
                   {progress.completedModules.includes(selectedNodeModule.id)
-                    ? 'Pelajari Kembali Modul Ini'
-                    : 'Mulai Belajar Modul Ini'}
+                    ? t('roadmap.previewReview')
+                    : t('roadmap.previewStart')}
                 </span>
               </button>
             </motion.div>

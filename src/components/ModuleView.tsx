@@ -5,6 +5,7 @@ import { InteractiveReplicaViewer } from './InteractiveReplicaViewer';
 import { PromptingGuideSection } from './PromptingGuideSection';
 import { QuizComponent } from './QuizComponent';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
+import { useTranslation } from '../i18n/translations';
 import { ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
 
 interface ModuleViewProps {
@@ -26,6 +27,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   onNextModule,
   onCompleteCheckpoint,
 }) => {
+  const { t } = useTranslation();
   const activeSection = progress.activeSection || 'overview';
   const isCompleted = progress.completedModules.includes(module.id);
   const completedCheckpoints = progress.completedCheckpoints || [];
@@ -64,7 +66,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
       visibleSection === 'quiz' &&
       section !== 'quiz' &&
       !isCompleted &&
-      !window.confirm('Progres kuis tersimpan otomatis. Yakin keluar dari kuis?')
+      !window.confirm(t('module.leaveQuizConfirm'))
     ) {
       return;
     }
@@ -75,7 +77,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
     if (
       visibleSection === 'quiz' &&
       !isCompleted &&
-      !window.confirm('Progres kuis tersimpan otomatis. Yakin keluar dari kuis?')
+      !window.confirm(t('module.leaveQuizConfirm'))
     ) {
       return;
     }
@@ -88,10 +90,10 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
     enabled: boolean;
     done: boolean;
   }> = [
-    { id: 'overview', label: '1. Materi', enabled: true, done: canAdvanceToReplica },
-    { id: 'replica', label: '2. Praktik', enabled: canAdvanceToReplica, done: canAdvanceToPrompting },
-    { id: 'prompting', label: '3. Panduan', enabled: canAdvanceToPrompting, done: canAdvanceToQuiz },
-    { id: 'quiz', label: '4. Kuis', enabled: canAdvanceToQuiz, done: isCompleted },
+    { id: 'overview', label: t('module.stepOverview'), enabled: true, done: canAdvanceToReplica },
+    { id: 'replica', label: t('module.stepPractice'), enabled: canAdvanceToReplica, done: canAdvanceToPrompting },
+    { id: 'prompting', label: t('module.stepGuide'), enabled: canAdvanceToPrompting, done: canAdvanceToQuiz },
+    { id: 'quiz', label: t('module.stepQuiz'), enabled: canAdvanceToQuiz, done: isCompleted },
   ];
 
   const isWideView = visibleSection === 'replica';
@@ -106,7 +108,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             className="min-h-[44px] inline-flex items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white transition-colors cursor-pointer self-start focus-visible:outline-2 focus-visible:outline-[#A94F00]"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Peta Belajar</span>
+            <span>{t('nav.learningPath')}</span>
           </button>
 
           <nav aria-label="Tahapan modul" className="flex items-center gap-1 sm:gap-2 overflow-x-auto">

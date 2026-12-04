@@ -158,10 +158,10 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               content={
                 <div className="space-y-1 text-left min-w-[180px]">
                   <div className="font-bold text-[#A94F00] dark:text-[#FFC15C] text-xs">
-                    Status Belajar
+                    {t('nav.streakStatus')}
                   </div>
                   <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-                    Lvl {levelInfo.level} ({levelInfo.title}) · {progress.xp} XP · {progress.streakDays} Hari
+                    Lvl {levelInfo.level} ({levelInfo.title}) · {progress.xp} XP · {progress.streakDays} {t('nav.daysLabel')}
                   </p>
                 </div>
               }
@@ -171,7 +171,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 onClick={onOpenStreakModal}
                 className="min-h-[38px] flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] hover:border-[#A94F00]/40 text-xs font-semibold text-[#17212F] dark:text-[#F1F5F9] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span className="text-[#475569] dark:text-[#C0CAD8]">{progress.streakDays}h</span>
+                <span className="text-[#475569] dark:text-[#C0CAD8]">{progress.streakDays}{t('nav.daysShort')}</span>
                 <span aria-hidden="true" className="text-[#D7DEE7] dark:text-[#344154]">·</span>
                 <span className="text-[#A94F00] dark:text-[#FFC15C] font-bold">{progress.xp} XP</span>
               </button>
@@ -184,11 +184,11 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               className="min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] text-xs font-semibold text-[#17212F] dark:text-[#F1F5F9] transition-colors cursor-pointer whitespace-nowrap"
             >
               {userTier === 'free' ? (
-                <span>Free Trial · Upgrade</span>
+                <span>{t('nav.freeUpgrade')}</span>
               ) : userTier === 'tier1' ? (
-                <span>Tier 1</span>
+                <span>{t('nav.tier1')}</span>
               ) : (
-                <span>Tier 2 VIP</span>
+                <span>{t('nav.tier2')}</span>
               )}
             </button>
 
@@ -201,7 +201,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                   ? 'bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold'
                   : 'border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] text-[#17212F] dark:text-[#F1F5F9]'
               }`}
-              title="Lihat Sertifikat & Transkrip"
+              title={t('nav.certTitle')}
             >
               <Award className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
               <span>{t('nav.certificate')}</span>
@@ -235,7 +235,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onOpenUserProfile}
-                title="Edit Profil"
+                title={t('nav.profile')}
                 className="min-h-[38px] flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] text-xs font-semibold text-[#17212F] dark:text-[#F1F5F9] transition-colors cursor-pointer"
               >
                 <span className="w-6 h-6 rounded-md bg-[#FFB034] text-[#17212F] flex items-center justify-center text-[11px] font-bold shrink-0 uppercase">
@@ -258,8 +258,8 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onOpenInvoice}
-                aria-label="Invoice Pembayaran"
-                title="Invoice Pembayaran"
+                aria-label={t('nav.invoice')}
+                title={t('nav.invoice')}
                 className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] text-[#475569] dark:text-[#C0CAD8] transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
@@ -269,8 +269,8 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onLogout}
-              aria-label="Logout"
-              title="Keluar"
+              aria-label={t('nav.logout')}
+              title={t('nav.logout')}
               className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] hover:text-[#B42335] dark:hover:text-[#FDA4AF] text-[#475569] dark:text-[#C0CAD8] transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
@@ -327,7 +327,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                   <span className="text-[11px] text-[#475569] dark:text-[#C0CAD8] truncate">{progress.userEmail}</span>
                 )}
               </div>
-              <span className="text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C]">Profil</span>
+              <span className="text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C]">{t('nav.profileShort')}</span>
             </button>
           )}
 
@@ -379,7 +379,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             }}
             className="w-full flex items-center justify-between p-3 min-h-[44px] rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] cursor-pointer text-xs font-semibold"
           >
-            <span>{progress.streakDays} Hari Streak</span>
+            <span>{progress.streakDays} {t('nav.streakDaysSuffix')}</span>
             <span className="text-[#A94F00] dark:text-[#FFC15C] font-bold">Lvl {levelInfo.level} · {progress.xp} XP</span>
           </button>
 
@@ -390,7 +390,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               className="p-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 text-[#FFC15C]" /> : <Moon className="w-4 h-4" />}
-              <span>{theme === 'dark' ? 'Terang' : 'Gelap'}</span>
+              <span>{theme === 'dark' ? t('theme.lightShort') : t('theme.darkShort')}</span>
             </button>
 
             <button
@@ -424,7 +424,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               }}
               className="w-full p-3 min-h-[44px] rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
-              {userTier === 'free' ? 'Upgrade ke Tier 1 / Tier 2' : userTier === 'tier1' ? 'Tier 1 Aktif · Kelola Paket' : 'Tier 2 VIP Aktif'}
+              {userTier === 'free' ? t('nav.freeUpgradeMobile') : userTier === 'tier1' ? t('nav.tier1Mobile') : t('nav.tier2Mobile')}
             </button>
           )}
         </div>

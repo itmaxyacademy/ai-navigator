@@ -7,6 +7,7 @@ import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { FormattedOutput } from './FormattedOutput';
 import { ConceptVisualWidget } from './ConceptVisualWidget';
 import { ModuleFlipCards } from './ModuleFlipCards';
+import { useTranslation } from '../i18n/translations';
 
 interface ModuleOverviewProps {
   module: CourseModule;
@@ -30,6 +31,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   completedCheckpoints,
   onCompleteCheckpoint,
 }) => {
+  const { language, t } = useTranslation();
   const overview = module.content.overview;
   const overviewQuestion = getSectionCheckpointQuestion(module, 'overview');
   const isRCTFA = module.id === 7;
@@ -39,11 +41,11 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       {/* Editorial Article Header */}
       <header className="space-y-4 pb-8 border-b border-[#D7DEE7] dark:border-[#344154]">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
-          <span>Modul {module.id} dari {MODULES_DATA.length}</span>
+          <span>{language === 'en' ? `Module ${module.id} of ${MODULES_DATA.length}` : `Modul ${module.id} dari ${MODULES_DATA.length}`}</span>
           <span aria-hidden="true">·</span>
           <span>{module.badge}</span>
           <span aria-hidden="true">·</span>
-          <span>Estimasi {module.estimatedMinutes} menit</span>
+          <span>{language === 'en' ? `Est. ${module.estimatedMinutes} ${t('overview.minutesSuffix')}` : `Estimasi ${module.estimatedMinutes} ${t('overview.minutesSuffix')}`}</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#17212F] dark:text-white leading-tight">
@@ -66,7 +68,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       {/* Core Concepts: Calm Numbered Reading List */}
       <section className="space-y-5">
         <h2 className="text-xl font-bold text-[#17212F] dark:text-white">
-          Konsep Utama
+          {t('overview.keyConcepts')}
         </h2>
 
         <div className="divide-y divide-[#D7DEE7] dark:divide-[#344154] border-y border-[#D7DEE7] dark:border-[#344154]">
@@ -134,7 +136,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
         <div className="space-y-3">
           <h2 className="text-base font-bold text-[#17212F] dark:text-white">
-            Kapan Digunakan
+            {t('overview.whenToUse')}
           </h2>
           <ul className="space-y-2.5">
             {overview.bestFor.map((item, idx) => (
@@ -148,7 +150,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
 
         <div className="space-y-3">
           <h2 className="text-base font-bold text-[#17212F] dark:text-white">
-            Poin Kunci yang Perlu Diingat
+            {t('overview.keyTakeaways')}
           </h2>
           <ul className="space-y-2.5">
             {overview.uniqueCapabilities.map((item, idx) => (
@@ -179,15 +181,15 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#D7DEE7] dark:border-[#344154]">
         <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
           {canAdvance
-            ? 'Materi selesai. Lanjutkan ke ruang praktik interaktif.'
-            : 'Jawab cek pemahaman di atas dengan benar untuk membuka langkah berikutnya.'}
+            ? t('overview.readyNext')
+            : t('overview.lockedNext')}
         </p>
         <button
           onClick={onAdvanceToReplica}
           disabled={!canAdvance}
           className="min-h-[44px] w-full sm:w-auto px-6 py-3 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-[#17212F] dark:disabled:text-slate-400 font-bold text-xs sm:text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed shrink-0"
         >
-          <span>Lanjut ke Praktik</span>
+          <span>{t('overview.nextPractice')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

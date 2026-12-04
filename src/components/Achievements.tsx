@@ -199,7 +199,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                   </span>
 
                   {isUnlocked ? (
-                    <span className="p-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <span className="p-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-[#13734D] dark:text-[#64D6A1] border border-emerald-300 dark:border-emerald-500/30">
                       <Check className="w-3 h-3" />
                     </span>
                   ) : (
@@ -230,7 +230,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                   <span className="text-slate-500 dark:text-slate-400 font-medium">{badge.conditionDescription}</span>
                   <span
                     className={`font-mono font-bold ${
-                      isUnlocked ? 'text-emerald-400' : 'text-slate-500 dark:text-slate-400'
+                      isUnlocked ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     {progressInfo.current} / {progressInfo.max}

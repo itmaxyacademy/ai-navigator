@@ -76,22 +76,22 @@ const MilestoneCelebrationModalComponent: React.FC<MilestoneCelebrationModalProp
         </div>
 
         {/* Accomplishment Highlights Card */}
-        <div className="relative z-10 p-4 rounded-2xl bg-[#141724] border border-slate-800 text-left space-y-2.5 text-xs text-slate-200">
-          <div className="flex items-center justify-between font-bold border-b border-slate-800 pb-2">
-            <span className="text-slate-300">Ringkasan Pencapaian:</span>
-            <span className="font-mono text-emerald-400">100% Terverifikasi</span>
+        <div className="relative z-10 p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-left space-y-2.5 text-xs text-[#17212F] dark:text-[#F1F5F9]">
+          <div className="flex items-center justify-between font-bold border-b border-[#D7DEE7] dark:border-[#344154] pb-2">
+            <span className="text-[#475569] dark:text-[#C0CAD8]">Ringkasan Pencapaian:</span>
+            <span className="font-mono text-[#13734D] dark:text-[#64D6A1]">100% Terverifikasi</span>
           </div>
           <div className="space-y-1.5 text-[11px]">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
               <span>{isTier2 ? '18 Modul Lengkap (Tier 1 + Tier 2 Master)' : '10 Modul Lengkap (Tier 1 Fundamental)'}</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
               <span>Seluruh Praktik Simulator &amp; Evaluasi Mandiri Selesai</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
               <span>Dokumen Sertifikat Digital &amp; Transkrip Akademik Ready</span>
             </div>
           </div>
@@ -113,7 +113,7 @@ const MilestoneCelebrationModalComponent: React.FC<MilestoneCelebrationModalProp
 
           <button
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-400 hover:text-white font-semibold text-xs transition-all cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white font-semibold text-xs transition-all cursor-pointer"
           >
             Lanjut Belajar
           </button>

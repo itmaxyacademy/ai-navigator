@@ -6,6 +6,7 @@ import {
 import { CourseModule } from '../types';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
+import { useTranslation } from '../i18n/translations';
 import { TokenPlaygroundSimulator } from './simulators/TokenPlaygroundSimulator';
 import { MatrixDecisionLab } from './simulators/MatrixDecisionLab';
 import { PromptBuilderLab } from './simulators/PromptBuilderLab';
@@ -67,6 +68,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   completedCheckpoints,
   onCompleteCheckpoint,
 }) => {
+  const { t } = useTranslation();
   const replica = module.content.interactiveReplica;
   const replicaQuestion = getSectionCheckpointQuestion(module, 'replica');
   const practiceCheckpointId = `m${module.id}-replica-practice`;
@@ -251,14 +253,14 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
       <div className="pb-5 border-b border-[#D7DEE7] dark:border-[#344154] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
-            <span>Bagian 2 dari 4 · {module.id === 1 ? 'Latihan Konsep' : 'Praktik Interaktif'}</span>
+            <span>{module.id === 1 ? t('replica.partConcept') : t('replica.partPractice')}</span>
             <span aria-hidden="true">·</span>
             {isPracticeVerified ? (
               <span className="inline-flex items-center gap-1 text-[#13734D] dark:text-[#64D6A1] font-bold">
-                <Check className="w-3.5 h-3.5" /> Praktik selesai (+50 XP)
+                <Check className="w-3.5 h-3.5" /> {t('replica.practiceDone')}
               </span>
             ) : (
-              <span className="text-[#8A4B00] dark:text-[#FFC15C]">Coba interaksi di bawah (+50 XP)</span>
+              <span className="text-[#8A4B00] dark:text-[#FFC15C]">{t('replica.practiceTodo')}</span>
             )}
           </div>
           <h2 className="text-2xl font-bold text-[#17212F] dark:text-white tracking-tight">
@@ -274,7 +276,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           disabled={!canAdvance}
           className="shrink-0 min-h-[44px] px-5 py-2.5 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-[#17212F] dark:disabled:text-slate-400 font-bold text-xs sm:text-sm rounded-xl flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
         >
-          <span>Lanjut ke Panduan</span>
+          <span>{t('replica.nextGuide')}</span>
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
@@ -305,7 +307,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                   }`}
                 >
                   <Info className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
-                  <span>Konsep ({replica.hotspots.length})</span>
+                  <span>{t('replica.conceptsTab')} ({replica.hotspots.length})</span>
                 </button>
                 <button
                   onClick={() => setRightTab('checkpoint')}
@@ -316,7 +318,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                   }`}
                 >
                   <Sparkles className={`w-3.5 h-3.5 shrink-0 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} />
-                  <span>Checkpoint</span>
+                  <span>{t('replica.checkpointTab')}</span>
                   {isCheckpointDone && <Check className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />}
                 </button>
               </div>
@@ -324,10 +326,10 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
               <div className="flex items-center justify-between border-b border-[#D7DEE7] dark:border-[#344154] pb-3">
                 <h3 className="font-bold text-sm sm:text-base text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-2">
                   <Info className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-                  Poin Utama Praktik
+                  {t('replica.keyPoints')}
                 </h3>
                 <span className="text-[11px] text-[#475569] dark:text-[#C0CAD8] font-mono font-bold">
-                  {replica.hotspots.length} Poin
+                  {replica.hotspots.length} {t('replica.pointsSuffix')}
                 </span>
               </div>
             )}
@@ -374,11 +376,11 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                         className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-[#17212F] dark:text-[#F1F5F9] text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
-                        <span>Sebelumnya</span>
+                        <span>{t('replica.prev')}</span>
                       </button>
 
                       <span className="text-[11px] font-mono font-bold text-[#475569] dark:text-[#C0CAD8]">
-                        Hal {safePage + 1} / {totalPages}
+                        {t('replica.page')} {safePage + 1} / {totalPages}
                       </span>
 
                       <button
@@ -386,7 +388,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                         disabled={safePage >= totalPages - 1}
                         className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-[#17212F] dark:text-[#F1F5F9] text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                       >
-                        <span>Berikutnya</span>
+                        <span>{t('replica.next')}</span>
                         <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -397,7 +399,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                       onClick={() => setRightTab('checkpoint')}
                       className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-300 dark:border-amber-700 text-[#8A4B00] dark:text-[#FFC15C] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <span>Buka Mid-Module Checkpoint</span>
+                      <span>{t('replica.openCheckpoint')}</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   )}
@@ -422,12 +424,12 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
               disabled={!canAdvance}
               className="w-full min-h-[44px] py-3.5 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-400 dark:disabled:bg-slate-700 text-[#17212F] font-bold text-xs sm:text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <span>Lanjut ke Panduan Kerja</span>
+              <span>{t('replica.nextWorkGuide')}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
             {!canAdvance && (
               <p className="text-xs text-[#8A4B00] dark:text-[#FFC15C] text-center">
-                Coba interaksi simulator di kiri dan selesaikan checkpoint dengan benar untuk melanjutkan.
+                {t('replica.lockedHint')}
               </p>
             )}
           </div>
