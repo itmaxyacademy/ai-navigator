@@ -8,7 +8,7 @@ import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
-import { ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Lock, NotebookPen } from 'lucide-react';
 
 interface ModuleViewProps {
   module: CourseModule;
@@ -18,6 +18,8 @@ interface ModuleViewProps {
   onQuizComplete: (moduleId: number, score: number) => void;
   onNextModule?: () => void;
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
+  onOpenNotes?: (moduleId: number) => void;
+  onOpenGlossary?: (moduleId: number) => void;
 }
 
 export const ModuleView: React.FC<ModuleViewProps> = ({
@@ -28,6 +30,8 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   onQuizComplete,
   onNextModule,
   onCompleteCheckpoint,
+  onOpenNotes,
+  onOpenGlossary,
 }) => {
   const { t } = useTranslation();
   const activeSection = progress.activeSection || 'overview';
@@ -140,6 +144,27 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
                 </button>
               );
             })}
+            {onOpenGlossary && (
+              <button
+                type="button"
+                onClick={() => onOpenGlossary(module.id)}
+                className="min-h-[44px] ml-1 px-3 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00] text-xs font-bold text-[#17212F] dark:text-white whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
+                <span>Glosarium</span>
+              </button>
+            )}
+
+            {onOpenNotes && (
+              <button
+                type="button"
+                onClick={() => onOpenNotes(module.id)}
+                className="min-h-[44px] ml-1 px-3 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00] text-xs font-bold text-[#17212F] dark:text-white whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
+              >
+                <NotebookPen className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" />
+                <span>{t('nav.notes')}</span>
+              </button>
+            )}
           </nav>
         </div>
       </div>

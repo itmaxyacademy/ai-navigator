@@ -66,32 +66,32 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
   },
   '1-1': {
     kind: 'compare',
-    title: 'Tiga Laboratorium Pembentuk AI Modern (2015-2020)',
-    caption: 'Persaingan tiga taruhan algoritma yang melahirkan arsitektur LLM hari ini.',
+    title: 'Tiga Terobosan Pembentuk AI Modern (2015-2020)',
+    caption: 'Tiga pendekatan besar yang membuat komputer mampu belajar pola dan bahasa.',
     columns: [
-      { heading: 'DeepMind', badge: 'Reinforcement Learning', tone: 'sky', points: ['Belajar lewat hadiah/penalti', 'AlphaGo Move 37 (2016)', 'AlphaZero kuasai Catur 4 jam'] },
-      { heading: 'Google Brain', badge: 'Transformer (2017)', tone: 'amber', points: ['Self-Attention paralel', 'Baca konteks panjang sekaligus', 'Fondasi GPT, Gemini & Claude'] },
-      { heading: 'OpenAI', badge: 'Scaling + RLHF', tone: 'emerald', points: ['GPT-1 (1B token BookCorpus)', 'GPT-2 (1,5B parameter)', 'GPT-3 dijinakkan lewat RLHF'] },
+      { heading: 'DeepMind', badge: 'Belajar Coba-Coba (RL)', tone: 'sky', points: ['Belajar lewat hadiah & penalti', 'Unggul di game strategi (Go & Catur)', 'Tidak perlu diajari trik satu per satu'] },
+      { heading: 'Google Brain', badge: 'Transformer (2017)', tone: 'amber', points: ['Baca hubungan kata sekaligus', 'Paham teks panjang lebih baik', 'Fondasi GPT, Gemini & Claude'] },
+      { heading: 'OpenAI', badge: 'Tahapan GPT + RLHF', tone: 'emerald', points: ['GPT-1: tebak pola kalimat awal', 'GPT-2/3: perbesar data & GPU', 'RLHF: diselaraskan penilai manusia'] },
     ],
   },
   '1-2': {
     kind: 'flow',
-    title: 'Rumus Skala ("Big Blob") & Lingkar Umpan Balik RLHF',
-    caption: 'Skala memberi kepintaran mentah; RLHF menyelaraskannya agar aman dan membantu.',
+    title: '3 Faktor Besar + Umpan Balik Manusia (RLHF)',
+    caption: 'Ukuran besar memberi kelancaran bahasa; umpan balik manusia membuatnya membantu dan aman.',
     steps: [
-      { label: 'Compute + Param + Data', sub: 'Diperbesar serentak (2017+)', tag: 'Skala', tone: 'sky' },
-      { label: 'Output A vs B', sub: 'Penilai manusia memilih terbaik', tag: 'Preferensi', tone: 'amber' },
-      { label: 'Reward Model', sub: 'Melatih skor keselarasan AI', tag: 'RLHF', tone: 'emerald' },
+      { label: 'Data + GPU + Transformer', sub: 'Tiga pemicu lonjakan AI modern', tag: 'Skala Besar', tone: 'sky' },
+      { label: 'Bandingkan Jawaban A vs B', sub: 'Penilai manusia memilih yang paling pas', tag: 'Umpan Balik', tone: 'amber' },
+      { label: 'Model Lebih Selaras', sub: 'Lebih aman, sopan & patuh perintah', tag: 'RLHF', tone: 'emerald' },
     ],
   },
   '1-3': {
     kind: 'compare',
-    title: 'Peta Keputusan Cepat: Kapan Pakai AI?',
-    caption: 'Jangan gunakan LLM mahal untuk pekerjaan yang sudah pasti pakai rumus.',
+    title: 'Spektrum AI Modern: Pilih Solusi Sesuai Pekerjaan',
+    caption: 'Acuan 3 kelompok (Biru, Kuning, Hijau) agar tidak memakai AI mahal untuk pekerjaan rumus biasa.',
     columns: [
       { heading: 'Aturan Pasti 100%', badge: 'Rumus / Kode Biasa', tone: 'sky', points: ['Pajak PPh & potongan gaji', 'Validasi 10 digit rekening', 'Akurat mutlak & hemat biaya'] },
       { heading: 'Pola Historis', badge: 'AI Prediktif / ML', tone: 'amber', points: ['Filter spam kotak masuk', 'Skor fraud & kredit bank', 'Rekomendasi e-commerce'] },
-      { heading: 'Konten & Alur Baru', badge: 'AI Generatif & Agentic', tone: 'emerald', points: ['Ringkasan rapat & draf SOP', 'Asisten riset multimodal', 'Otomasi lintas alat (2022-2027)'] },
+      { heading: 'Konten & Alur Baru', badge: 'AI Generatif & Agentic', tone: 'emerald', points: ['Ringkasan rapat & draf SOP', 'Asisten riset multimodal', 'Otomasi lintas alat (2022-2030)'] },
     ],
   },
 
@@ -217,7 +217,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     items: [
       { label: 'UU ITE No. 1/2024', sub: 'Jerat hukum disinformasi, deepfake & voice cloning', tag: 'Hukum Pidana', tone: 'rose' },
       { label: 'UU Hak Cipta 28/2014', sub: 'Larangan komersialisasi karya AI tanpa izin', tag: 'Kekayaan Intelektual', tone: 'amber' },
-      { label: 'Peta Jalan KOMDIGI 2026-29', sub: 'Pengamanan ekstra sektor kesehatan & keuangan', tag: 'Sektor Kritis', tone: 'sky' },
+      { label: 'Peta Jalan AI KOMDIGI (2030)', sub: '4 pilar tata kelola & target 9-12 juta talenta digital', tag: 'Peta Jalan RI', tone: 'sky' },
       { label: 'Ancaman Agen & Supply-Chain', sub: 'Awasi ekstensi palsu & izin hapus database', tag: 'BSSN Guard', tone: 'emerald' },
     ],
   },
@@ -532,7 +532,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
   // Module 17: Lanskap AI Terkini (2 sections)
   '17-0': {
     kind: 'pillars',
-    title: 'Peta Platform Spesialis di Luar Chatbot Utama (2027)',
+    title: 'Peta Platform Spesialis & Arah Ekosistem (2026–2030)',
     caption: 'Cocokkan kekuatan tiap ekosistem dengan prioritas tugas harian tim Anda.',
     items: [
       { label: 'Google Flow & Muse AI', sub: 'Video sinematik konsisten & agen VM privat', tag: 'Visual & Agen', tone: 'rose' },
@@ -589,6 +589,107 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
       { label: '30 Hari: Uji 1 Tugas Harian', sub: 'Cek UU PDP & hitung menit yang terhemat', tag: 'Pondasi Aman', tone: 'sky' },
       { label: '60 Hari: Standardisasi Tim', sub: 'Dokumentasikan Prompt Library / SKILL.md', tag: 'Konsistensi', tone: 'amber' },
       { label: '90 Hari: Skala + Cek 3P', sub: 'Audit Purpose · Privacy · Universal Design rutin', tag: 'Berkelanjutan', tone: 'emerald' },
+    ],
+  },
+
+  // Module 19: MAXY AI Compendium (5 sections covering 50 AI Terms)
+  '19-0': {
+    kind: 'compare',
+    title: 'Pilar Dasar AI (01-08): ANI vs AGI & Kendali Manusia',
+    caption: 'Memahami batas nyata Sistem AI agar tidak terjebak ekspektasi fiksi ilmiah.',
+    columns: [
+      { heading: 'Sistem AI & ANI Saat Ini', badge: 'Nyata & Spesifik', tone: 'sky', points: ['Model + Data + Aplikasi + Aturan', 'ANI fokus satu bidang tugas spesifik', 'Kalkulator pola: input salah -> output salah'] },
+      { heading: 'AGI & Human-in-the-Loop', badge: 'Peran Manusia', tone: 'emerald', points: ['AGI serbaguna masih bersifat hipotetis', 'AI tidak memiliki emosi maupun kesadaran', 'Manusia meninjau & menyetujui draf'] },
+    ],
+  },
+  '19-1': {
+    kind: 'flow',
+    title: 'Rantai Data Menuju Neural Network (09-17)',
+    caption: 'Kualitas dan keragaman data menentukan keadilan serta ketajaman pola Machine Learning.',
+    steps: [
+      { label: 'Data & Dataset Berlabel', sub: 'Teks, gambar, audio & label terkurasi', tag: 'Kualitas & Adil', tone: 'sky' },
+      { label: 'Algoritma & ML', sub: 'Komputer belajar pola tanpa aturan manual 1-per-1', tag: 'Pola Data', tone: 'amber' },
+      { label: 'Deep Learning & Neural Net', sub: 'Lapisan simpul bertingkat mengenali ciri kompleks', tag: 'Arsitektur', tone: 'emerald' },
+    ],
+  },
+  '19-2': {
+    kind: 'flow',
+    title: 'Siklus Training, Validasi, Test Data & Inference (18-27)',
+    caption: 'Pemisahan ketat data belajar, try-out, dan ujian akhir sebelum dipakai pengguna nyata.',
+    steps: [
+      { label: 'Training Data', sub: 'Melatih & menyetel jutaan parameter model', tag: 'Latihan', tone: 'sky' },
+      { label: 'Validation & Test Data', sub: 'Try-out penyetelan & ujian akhir terisolasi', tag: 'Evaluasi Jujur', tone: 'amber' },
+      { label: 'Inference Produksi', sub: 'Model menjawab pertanyaan/input pengguna baru', tag: 'Eksekusi', tone: 'emerald' },
+    ],
+  },
+  '19-3': {
+    kind: 'flow',
+    title: 'Alur Generative AI, Embedding, Vector DB & RAG (28-37)',
+    caption: 'Cara kerja LLM modern menjawab berbasis fakta dokumen tanpa mengarang.',
+    steps: [
+      { label: 'Prompt & Token', sub: 'Brief instruksi dipecah jadi keping token di Context Window', tag: 'Input Terstruktur', tone: 'sky' },
+      { label: 'Embedding & Vector DB', sub: 'Mencari dokumen paling mirip secara makna', tag: 'Pencarian Semantik', tone: 'amber' },
+      { label: 'RAG / Fine-Tuning', sub: 'LLM merangkai jawaban berdasar rujukan terpercaya', tag: 'Output Akurat', tone: 'emerald' },
+    ],
+  },
+  '19-4': {
+    kind: 'flow',
+    title: 'Peta Besar Kompendium: Data -> Model -> Manusia -> Masa Depan (38-50)',
+    caption: 'Rantai penerapan Multimodal AI & Agent yang wajib dikawal AI Safety & Human Oversight.',
+    steps: [
+      { label: 'Multimodal & AI Agent', sub: 'NLP, Vision, Speech + Tool Use sesuai izin', tag: 'Aksi Agen', tone: 'sky' },
+      { label: 'Evaluasi & Anti-Hallucination', sub: 'Uji akurasi, cek sumber & telusuri Explainability', tag: 'Verifikasi', tone: 'amber' },
+      { label: 'AI Ethics, Safety & Oversight', sub: 'Keadilan, pagar pengaman & tombol Review/Stop manusia', tag: 'Tanggung Jawab', tone: 'emerald' },
+    ],
+  },
+
+  // Module 20: AI Tools Terbaik untuk 20 Bidang (5 sections)
+  '20-0': {
+    kind: 'flow',
+    title: 'Pipeline Riset Akurat (Bidang 01-05)',
+    caption: 'Jangan andalkan satu chatbot untuk semua hal; hubungkan pencarian bersitasi, sumber PDF, dan penyuntingan.',
+    steps: [
+      { label: 'Web & Academic Search', sub: 'Perplexity, Consensus & Elicit mencari temuan bersitasi', tag: 'Cek Sumber Asli', tone: 'sky' },
+      { label: 'PDF & Knowledge Base', sub: 'NotebookLM & SciSpace mengunci jawaban pada file Anda', tag: 'Anti-Halusinasi', tone: 'amber' },
+      { label: 'Writing & Proofread', sub: 'LanguageTool & Grammarly poles tata bahasa tanpa ubah suara', tag: 'Siap Terbit', tone: 'emerald' },
+    ],
+  },
+  '20-1': {
+    kind: 'compare',
+    title: 'Produksi Kreatif & Multimedia (Bidang 06-11)',
+    caption: 'Bandingkan kemampuan kreatif paket gratis terhadap batasan komersial sebelum menerbitkan aset.',
+    columns: [
+      { heading: 'Slide, Desain, Gambar & Video', badge: 'Cek Watermark & Ekspor', tone: 'sky', points: ['Slide: Canva, Gamma, Slides+Gemini, Pitch', 'Gambar: Leonardo, Firefly, Ideogram', 'Video: CapCut, Runway, Pika, Clipchamp'] },
+      { heading: 'Audio, Transkripsi & Musik', badge: 'Cek Izin & Lisensi', tone: 'amber', points: ['Transkripsi/Suara: Whisper, Otter, ElevenLabs', 'Musik: Suno, Udio, BandLab, Soundraw', 'Minta izin rekam & cek lisensi komersial'] },
+    ],
+  },
+  '20-2': {
+    kind: 'flow',
+    title: 'Alur Builder, Rapat & Data Teknis (Bidang 12-16)',
+    caption: 'Percepatan teknis tetap membutuhkan uji kode, persetujuan rapat, dan validasi angka manusia.',
+    steps: [
+      { label: 'Coding & No-Code', sub: 'Cursor/Copilot & Lovable/Bolt/v0 percepat prototipe', tag: 'Uji & Audit Kode', tone: 'sky' },
+      { label: 'Produktivitas & Rapat', sub: 'Notion/ClickUp & Fathom/tl;dv rapikan aksi tim', tag: 'Izin Rekam Wajib', tone: 'amber' },
+      { label: 'Analisis Data', sub: 'Google Colab, Julius AI & Datawrapper visualkan insight', tag: 'Cek Rumus & Asumsi', tone: 'emerald' },
+    ],
+  },
+  '20-3': {
+    kind: 'compare',
+    title: 'Distribusi Pasar, Bahasa & Belajar Mandiri (Bidang 17-20)',
+    caption: 'Menjaga ketepatan pasar, nuansa istilah lintas bahasa, dan pembelajaran bertahap.',
+    columns: [
+      { heading: 'Marketing & Medsos (17-18)', badge: 'Uji Data Primer', tone: 'sky', points: ['Trends, HubSpot, Perplexity untuk riset pasar', 'Buffer & Metricool untuk kalender sosial', 'Cek fakta & hak penggunaan aset per platform'] },
+      { heading: 'Bahasa & Belajar (19-20)', badge: 'Konteks & Latihan', tone: 'emerald', points: ['DeepL & LanguageTool jaga presisi istilah', 'Khanmigo, Quizlet, NotebookLM untuk latihan', 'Cocokkan penjelasan AI dengan materi resmi'] },
+    ],
+  },
+  '20-4': {
+    kind: 'flow',
+    title: 'Alur 4 Langkah Memilih AI Tool & Cek Sebelum Upgrade',
+    caption: 'Pilih berdasarkan pekerjaan nyata; upgrade hanya jika batas gratis menghambat kinerja.',
+    steps: [
+      { label: '01-02 · Kebutuhan -> Uji Gratis', sub: 'Tentukan pekerjaan lalu tes memakai kuota freemium', tag: 'Hemat Biaya', tone: 'sky' },
+      { label: '03 · Verifikasi Hasil', sub: 'Pastikan akurasi, format & kualitas memenuhi standar', tag: 'Audit Mutu', tone: 'amber' },
+      { label: '04 · 4 Cek Sebelum Upgrade', sub: 'Tinjau Kuota, Fitur Ekspor, Lisensi & Wilayah', tag: 'Keputusan Tepat', tone: 'emerald' },
     ],
   },
 };

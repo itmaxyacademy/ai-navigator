@@ -11,9 +11,8 @@ export interface VisualNodeItem {
 
 export interface ModuleVisualConfig {
   moduleId: number;
-  webmFile: string;
-  webmTitle: string;
-  webmCaption: string;
+  animTitle: string;
+  animCaption: string;
   interactiveTitle: string;
   interactiveSubtitle: string;
   kind: 'steps' | 'temperature' | 'layers' | 'triage';
@@ -23,9 +22,8 @@ export interface ModuleVisualConfig {
 export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   1: {
     moduleId: 1,
-    webmFile: 'illustrations/module-01.webm',
-    webmTitle: 'Animasi Evolusi AI (1950 - 2027)',
-    webmCaption:
+    animTitle: 'Animasi Evolusi AI (1950 - 2030)',
+    animCaption:
       'Visualisasi pergeseran dari aturan manual jika-maka ke Machine Learning prediktif, arsitektur Transformer (2017), hingga AI Generatif & Agentic modern.',
     interactiveTitle: 'Eksplorasi Linimasa & Beda Prediktif vs Generatif',
     interactiveSubtitle: 'Klik setiap era di bawah untuk melihat mekanisme kerja dan contohnya di Indonesia.',
@@ -35,8 +33,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
         id: 'rules',
         label: 'Sistem Pakar (1950-1980)',
         shortTag: 'Aturan Manual',
-        summary: 'Programmer menuliskan seluruh kondisi logika secara eksplisit (jika A maka B). Akurat pada domain sangat sempit, namun rapuh saat variasi bertambah.',
-        example: 'Contoh: Mesin penentu kelayakan sederhana berbasis aturan skor tetap.',
+        summary: 'Pembuat program menuliskan semua aturan logika satu per satu ("jika A maka B"). Cocok untuk aturan sempit, tetapi gagal menghadapi bahasa manusia yang beragam.',
+        example: 'Contoh: Hitungan gaji atau potongan pajak dengan aturan angka yang selalu tetap.',
         metricLabel: 'Fleksibilitas Data Baru',
         metricPercent: 18,
         tone: 'sky',
@@ -45,29 +43,29 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
         id: 'ml',
         label: 'Machine Learning (1990s-2012)',
         shortTag: 'AI Prediktif',
-        summary: 'Komputer mempelajari pola statistik dari ribuan data historis untuk memprediksi angka atau kategori tanpa ditulis aturan satu per satu.',
-        example: 'Contoh: Filter spam email, deteksi transaksi kartu mencurigakan, dan rekomendasi e-commerce.',
+        summary: 'Komputer belajar mencari pola langsung dari ribuan contoh data lama untuk menebak angka atau kategori tanpa ditulis aturan satu per satu.',
+        example: 'Contoh: Filter spam email, skor keamanan transaksi kartu, dan rekomendasi belanja e-commerce.',
         metricLabel: 'Kapasitas Pola Data',
         metricPercent: 52,
-        tone: 'sky',
+        tone: 'amber',
       },
       {
         id: 'transformer',
-        label: 'Transformer (2017)',
-        shortTag: 'Attention',
-        summary: 'Arsitektur Google Brain memperkenalkan mekanisme self-attention yang membaca hubungan antar-kata dalam dokumen panjang secara paralel via GPU.',
-        example: 'Contoh: Fondasi teknis lahirnya keluarga model GPT, Gemini, Claude, dan Qwen.',
+        label: 'Transformer & Awal GPT (2017-2020)',
+        shortTag: 'Perhatian Paralel',
+        summary: 'Arsitektur Transformer membaca hubungan antarkata dalam kalimat panjang secara bersamaan via GPU, lalu berkembang dari GPT-1 hingga GPT-3.',
+        example: 'Contoh: Mesin penebak kelanjutan kalimat yang menjadi dasar ChatGPT, Gemini, dan Claude.',
         metricLabel: 'Pemahaman Konteks',
         metricPercent: 84,
         tone: 'amber',
       },
       {
         id: 'agentic',
-        label: 'LLM & Agentic AI (2022-2027)',
+        label: 'LLM + RLHF & Agentic AI (Kini)',
         shortTag: 'Generatif',
-        summary: 'AI tidak lagi hanya memprediksi label, melainkan menghasilkan teks/kode baru dan menjalankan alur kerja bertahap dengan alat eksternal.',
+        summary: 'Model diselaraskan dengan umpan balik manusia (RLHF) sehingga mampu membuat ringkasan rapat, draf SOP, hingga membantu alur kerja lintas alat dengan pengawasan manusia.',
         example: 'Contoh: Menyusun draf SOP, merangkum riset multi-PDF di NotebookLM, hingga otomasi spreadsheet.',
-        metricLabel: 'Otonomi Alur Kerja',
+        metricLabel: 'Kelengkapan Kemampuan',
         metricPercent: 95,
         tone: 'emerald',
       },
@@ -75,38 +73,38 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   2: {
     moduleId: 2,
-    webmFile: 'illustrations/module-02.webm',
-    webmTitle: 'Animasi Tokenisasi & Pengaruh Temperature',
-    webmCaption:
-      'Memperlihatkan bagaimana kalimat bahasa Indonesia dipecah menjadi potongan sub-kata (token) lalu dihitung probabilitas kata berikutnya saat Temperature digeser.',
-    interactiveTitle: 'Simulasi Interaktif: Probabilitas Token & Temperature',
-    interactiveSubtitle: 'Pilih nilai Temperature untuk melihat perubahan distribusi kandidat token berikutnya pada kalimat: "Strategi pemasaran UMKM harus ___".',
+    animTitle: 'Animasi Cara AI Memilih Kata Berikutnya',
+    animCaption:
+      'Memperlihatkan bagaimana kalimat dibaca per potongan kata lalu AI memilih kata selanjutnya tergantung tombol main aman (0.1) atau berani coba (0.9).',
+    interactiveTitle: 'Simulasi: Seberapa Berani AI Memilih Kata?',
+    interactiveSubtitle:
+      'AI menyusun kalimat dengan menebak kata berikutnya. Geser tombol di bawah untuk melihat bagaimana pilihan katanya berubah pada kalimat: "Strategi pemasaran UMKM harus ___" (seperti memilih menu favorit atau mencoba menu baru di warung langganan).',
     kind: 'temperature',
     items: [
       {
         id: '0.1',
-        label: '0.1 (Fokus & Stabil)',
-        shortTag: 'Deterministik',
-        summary: 'Model hampir selalu memilih kandidat teratas yang paling lazim. Cocok untuk ringkasan fakta, ekstraksi tabel, dan JSON.',
-        example: 'Distribusi: terukur (72%), kreatif (16%), fokus (8%), berani (4%).',
+        label: '0.1 · Main Aman',
+        shortTag: 'Jawaban hampir selalu sama',
+        summary: 'AI hampir selalu memilih kata yang paling umum. Cocok untuk ringkasan fakta, mengambil data ke tabel, dan JSON.',
+        example: 'Peluang: terukur (92%), kreatif (5%), fokus (2%), berani (1%).',
         metricPercent: 10,
         tone: 'sky',
       },
       {
         id: '0.6',
-        label: '0.6 (Seimbang)',
-        shortTag: 'Editorial',
-        summary: 'Memberi variasi kosakata yang wajar tanpa melenceng jauh dari konteks. Ideal untuk penulisan email, SOP, dan materi edukasi.',
-        example: 'Distribusi: terukur (48%), kreatif (26%), fokus (16%), berani (10%).',
+        label: '0.6 · Seimbang',
+        shortTag: 'Ada sedikit variasi',
+        summary: 'Campuran antara pilihan aman dan sedikit variasi agar kalimat tetap mengalir. Cocok untuk penulisan email, SOP, dan materi edukasi.',
+        example: 'Peluang: terukur (55%), kreatif (25%), fokus (13%), berani (7%).',
         metricPercent: 55,
         tone: 'amber',
       },
       {
         id: '0.9',
-        label: '0.9 (Kreatif & Eksploratif)',
-        shortTag: 'Brainstorming',
-        summary: 'Meratakan peluang antarkandidat sehingga kata yang lebih jarang tetap punya kesempatan terpilih. Gunakan saat mencari ide segar.',
-        example: 'Distribusi: terukur (34%), kreatif (28%), fokus (21%), berani (17%).',
+        label: '0.9 · Berani Coba',
+        shortTag: 'Jawaban lebih beragam',
+        summary: 'AI lebih sering memilih kata yang tidak biasa. Cocok untuk mencari ide dan brainstorming.',
+        example: 'Peluang: terukur (32%), kreatif (27%), fokus (23%), berani (18%).',
         metricPercent: 90,
         tone: 'rose',
       },
@@ -114,9 +112,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   3: {
     moduleId: 3,
-    webmFile: 'illustrations/module-03.webm',
-    webmTitle: 'Animasi 4 Sifat Mesin LLM & Kepercayaan Terkalibrasi',
-    webmCaption:
+    animTitle: 'Animasi 4 Sifat Mesin LLM & Kepercayaan Terkalibrasi',
+    animCaption:
       'Visualisasi bagaimana kefasihan bahasa LLM tetap bisa membawa kekeliruan hitung, amnesia sumber, dan lupa konteks tengah apabila tidak melewati filter verifikasi manusia.',
     interactiveTitle: 'Bedah Visual 4 Limitasi LLM & Cara Mitigasinya',
     interactiveSubtitle: 'Klik salah satu sifat mesin untuk membandingkan risiko default dengan protokol verifikasi yang tepat.',
@@ -166,9 +163,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   4: {
     moduleId: 4,
-    webmFile: 'illustrations/module-04.webm',
-    webmTitle: 'Animasi Gerbang Anonimisasi UU PDP & Regulasi RI',
-    webmCaption:
+    animTitle: 'Animasi Gerbang Anonimisasi UU PDP & Regulasi RI',
+    animCaption:
       'Alur triase sebelum mengirim prompt ke AI publik: identitas pribadi seperti NIK dan nama staf disamarkan terlebih dahulu mengikuti UU PDP No. 27/2022.',
     interactiveTitle: 'Simulasi Triase Keamanan Data (UU PDP & SE Menkominfo)',
     interactiveSubtitle: 'Pilih skenario data di bawah untuk mengecek apakah boleh langsung diproses AI publik atau wajib dianonimkan.',
@@ -208,9 +204,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   5: {
     moduleId: 5,
-    webmFile: 'illustrations/module-05.webm',
-    webmTitle: 'Animasi 4D Framework & Impact-Implementation Matrix',
-    webmCaption:
+    animTitle: 'Animasi 4D Framework & Impact-Implementation Matrix',
+    animCaption:
       'Memetakan 4 pilar kolaborasi AI Fluency: memilih porsi tugas (Delegation), memberi instruksi tajam (Description), mengaudit hasil (Discernment), dan menjaga etika (Diligence).',
     interactiveTitle: 'Inspeksi 4 Pilar 4D Framework & Pembagian Kendali',
     interactiveSubtitle: 'Klik setiap pilar untuk melihat fokus kerja dan persentase tanggung jawab manusia vs AI.',
@@ -260,9 +255,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   6: {
     moduleId: 6,
-    webmFile: 'illustrations/module-06.webm',
-    webmTitle: 'Animasi Transformasi Before-After Effective Prompting',
-    webmCaption:
+    animTitle: 'Animasi Transformasi Before-After Effective Prompting',
+    animCaption:
       'Bagaimana penambahan kata kerja aksi, contoh Few-Shot, pemecahan bertahap (Prompt Chaining), dan batasan negatif menaikkan presisi output.',
     interactiveTitle: 'Simulasi Interaktif: Rakit 4 Penguat Presisi Prompt',
     interactiveSubtitle: 'Aktifkan setiap blok di bawah untuk melihat bagaimana prompt kabur berubah menjadi instruksi siap pakai.',
@@ -308,9 +302,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   7: {
     moduleId: 7,
-    webmFile: 'illustrations/module-07.webm',
-    webmTitle: 'Animasi Kompiler Formula Prompting RCTF-A',
-    webmCaption:
+    animTitle: 'Animasi Kompiler Formula Prompting RCTF-A',
+    animCaption:
       'Lima komponen inti (Role, Context, Task, Format, Action/Aim) dirangkai berurutan menjadi cetak biru prompt profesional.',
     interactiveTitle: 'Eksplorasi 5 Blok Formula RCTF-A',
     interactiveSubtitle: 'Klik setiap huruf RCTF-A untuk mempelajari fungsi, kesalahan umum, dan contoh kalimatnya.',
@@ -370,9 +363,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   8: {
     moduleId: 8,
-    webmFile: 'illustrations/module-08.webm',
-    webmTitle: 'Animasi Jembatan Diagnosis 4D <-> RCTF-A',
-    webmCaption:
+    animTitle: 'Animasi Jembatan Diagnosis 4D <-> RCTF-A',
+    animCaption:
       'Memperlihatkan bagaimana keluhan output AI ditelusuri kembali ke pilar 4D yang bocor dan blok RCTF-A spesifik yang perlu diperbaiki.',
     interactiveTitle: 'Matriks Diagnosis: 4D <-> RCTF-A',
     interactiveSubtitle: 'Pilih gejala masalah output di bawah untuk melihat pilar 4D dan blok RCTF-A yang harus dibenahi.',
@@ -422,9 +414,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   9: {
     moduleId: 9,
-    webmFile: 'illustrations/module-09.webm',
-    webmTitle: 'Animasi Arsitektur Google Gemini Environment',
-    webmCaption:
+    animTitle: 'Animasi Arsitektur Google Gemini Environment',
+    animCaption:
       'Sinergi Workspace Terpadu (@Drive/@Gmail/@Docs), panel sunting Canvas, Gems kustom, serta Deep Research & Deep Think dalam satu alur kerja.',
     interactiveTitle: 'Peta Fitur Inti Google Gemini',
     interactiveSubtitle: 'Klik komponen ekosistem Gemini di bawah untuk mengetahui kapan fitur tersebut paling efektif dipakai.',
@@ -474,9 +465,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   10: {
     moduleId: 10,
-    webmFile: 'illustrations/module-10.webm',
-    webmTitle: 'Animasi Ekosistem OpenAI ChatGPT',
-    webmCaption:
+    animTitle: 'Animasi Ekosistem OpenAI ChatGPT',
+    animCaption:
       'Memperlihatkan isolasi memori pada Projects, revisi terfokus via Canvas, riset multi-sumber Deep Research, dan konektor Custom GPT / MCP Apps.',
     interactiveTitle: 'Peta Fitur Inti ChatGPT Environment',
     interactiveSubtitle: 'Klik komponen ChatGPT untuk memahami pemisahan memori proyek dan cara mengontrol privasi data.',
@@ -526,9 +516,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   11: {
     moduleId: 11,
-    webmFile: 'illustrations/module-11.webm',
-    webmTitle: 'Animasi Ekosistem Anthropic Claude',
-    webmCaption:
+    animTitle: 'Animasi Ekosistem Anthropic Claude',
+    animCaption:
       'Alur kerja Claude: Projects berkapasitas besar, panel live preview Artifacts (HTML/React/SVG), Styles konsisten, dan Extended Thinking.',
     interactiveTitle: 'Peta Fitur Inti Claude Environment',
     interactiveSubtitle: 'Klik komponen Claude untuk melihat keunggulan panel Artifacts, Styles, dan efisiensi jendela konteks.',
@@ -578,9 +567,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   12: {
     moduleId: 12,
-    webmFile: 'illustrations/module-12.webm',
-    webmTitle: 'Animasi NotebookLM & Grounded AI',
-    webmCaption:
+    animTitle: 'Animasi NotebookLM & Grounded AI',
+    animCaption:
       'Sumber PDF/Docs dikunci di Grounded Engine sehingga tiap jawaban disertai nomor sitasi yang bisa diklik dan diubah menjadi Audio/Video Overview.',
     interactiveTitle: 'Alur Grounded AI & Studio Multi-Output',
     interactiveSubtitle: 'Klik setiap tahap di NotebookLM untuk melihat bagaimana sitasi menjaga akurasi riset dokumen.',
@@ -630,9 +618,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   13: {
     moduleId: 13,
-    webmFile: 'illustrations/module-13.webm',
-    webmTitle: 'Animasi Google AI Studio: PRD -> JSON -> Build Mode',
-    webmCaption:
+    animTitle: 'Animasi Google AI Studio: PRD -> JSON -> Build Mode',
+    animCaption:
       'Alur teknis dari System Instructions & Search Grounding menuju penyusunan dokumen PRD, skema JSON ketat (Structured Outputs), dan Build Mode.',
     interactiveTitle: 'Jalur Produksi Google AI Studio',
     interactiveSubtitle: 'Klik tiap tahap untuk memahami transformasi prompt uji coba menjadi aplikasi atau API terstruktur.',
@@ -682,9 +669,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   14: {
     moduleId: 14,
-    webmFile: 'illustrations/module-14.webm',
-    webmTitle: 'Animasi Arsitektur Connector MCP & Keamanan Izin',
-    webmCaption:
+    animTitle: 'Animasi Arsitektur Connector MCP & Keamanan Izin',
+    animCaption:
       'Memperlihatkan standar Model Context Protocol (MCP) yang menghubungkan host AI ke alat eksternal dengan pagar Read-Only, Elicitation, dan anti-injection.',
     interactiveTitle: 'Simulasi Keamanan Izin Connector (MCP)',
     interactiveSubtitle: 'Bandingkan tingkat risiko (Blast Radius) antara mode Read-Only, Write + Konfirmasi, dan Akses Bebas.',
@@ -724,9 +710,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   15: {
     moduleId: 15,
-    webmFile: 'illustrations/module-15.webm',
-    webmTitle: 'Animasi Progressive Loading pada SKILL.md',
-    webmCaption:
+    animTitle: 'Animasi Progressive Loading pada SKILL.md',
+    animCaption:
       'Bagaimana sistem Skill memuat hanya metadata ringan di awal (~100 token), lalu membaca SOP dan skrip penuh hanya ketika topik pemicu cocok.',
     interactiveTitle: 'Inspeksi 3 Lapis Pemuatan Progresif (SKILL.md)',
     interactiveSubtitle: 'Klik setiap tingkat pemuatan untuk melihat mengapa puluhan Skill bisa terpasang tanpa memboroskan jendela konteks.',
@@ -766,9 +751,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   16: {
     moduleId: 16,
-    webmFile: 'illustrations/module-16.webm',
-    webmTitle: 'Animasi Plugin = Bundel Komposit & Audit Keamanan',
-    webmCaption:
+    animTitle: 'Animasi Plugin = Bundel Komposit & Audit Keamanan',
+    animCaption:
       'Menunjukkan bagaimana Plugin modern menyatukan Connector MCP, panduan SKILL.md, dan antarmuka UI/Command, lalu wajib melewati audit least privilege.',
     interactiveTitle: 'Anatomi Bundel Plugin & Checklist Audit',
     interactiveSubtitle: 'Klik komponen penyusun Plugin untuk melihat peran masing-masing dan hal yang wajib diaudit sebelum instalasi.',
@@ -808,12 +792,11 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   17: {
     moduleId: 17,
-    webmFile: 'illustrations/module-17.webm',
-    webmTitle: 'Animasi Peta Lanskap AI Terkini 2027',
-    webmCaption:
-      'Membandingkan kekuatan ekosistem 2027: Google Flow & Muse AI untuk kreasi visual, Duck.ai untuk privasi, Qwen/Hugging Face open-weight, Antigravity & OpenRouter.',
-    interactiveTitle: 'Router Rekomendasi Tool Lanskap AI 2027',
-    interactiveSubtitle: 'Pilih prioritas pekerjaan Anda untuk mencocokkan platform yang paling pas di ekosistem 2027.',
+    animTitle: 'Animasi Peta Lanskap AI & Proyeksi Ekosistem',
+    animCaption:
+      'Membandingkan kekuatan ekosistem aktual serta proyeksi menuju era Hybrid NPU & Agentic Enterprise: Google Flow & Muse AI untuk visual, Duck.ai untuk privasi, Qwen/Hugging Face open-weight, Antigravity & OpenRouter.',
+    interactiveTitle: 'Router Rekomendasi Tool Lanskap AI Modern',
+    interactiveSubtitle: 'Pilih prioritas pekerjaan Anda untuk mencocokkan platform yang paling pas di ekosistem AI masa kini hingga 2030.',
     kind: 'steps',
     items: [
       {
@@ -860,9 +843,8 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
   },
   18: {
     moduleId: 18,
-    webmFile: 'illustrations/module-18.webm',
-    webmTitle: 'Animasi Produktivitas Human-in-the-Loop & Rencana 30-60-90',
-    webmCaption:
+    animTitle: 'Animasi Produktivitas Human-in-the-Loop & Rencana 30-60-90',
+    animCaption:
       'Menyeimbangkan draf cepat AI (~70%) dengan penilaian akhir manusia (~30%) serta mengeksekusi adopsi bertahap dari hari ke-1 sampai hari ke-90.',
     interactiveTitle: 'Simulasi Alokasi Waktu & Rencana Adopsi 30-60-90 Hari',
     interactiveSubtitle: 'Klik fase adopsi untuk melihat langkah konkret agar produktivitas meningkat tanpa mengorbankan akurasi.',
@@ -906,6 +888,106 @@ export const MODULE_VISUALS: Record<number, ModuleVisualConfig> = {
         example: 'Lakukan review rutin agar seluruh tim menerapkan etika data dan validasi fakta yang seragam.',
         metricLabel: 'Dampak Produktivitas Tim',
         metricPercent: 95,
+        tone: 'emerald',
+      },
+    ],
+  },
+  19: {
+    moduleId: 19,
+    animTitle: 'Peta 50 Kosakata AI: Dari Data Hingga Human Oversight',
+    animCaption: 'Kompendium Maxy Academy merangkai 50 istilah inti ke 4 lapisan saling terhubung agar pemula memahami mekanisme AI secara utuh.',
+    interactiveTitle: 'Eksplorasi 4 Lapisan Arsitektur Kompendium AI',
+    interactiveSubtitle: 'Klik tiap lapisan untuk meninjau peran kosakata inti sebelum menguji ingatan Anda di Studi Kasus & Kuis Drag-and-Drop.',
+    kind: 'steps',
+    items: [
+      {
+        id: 'c-foundation',
+        label: 'Lapisan 1: Dasar & Data (01-17)',
+        shortTag: 'Pondasi',
+        summary: 'Sistem AI memadukan data, dataset berlabel bersih bebas bias, serta algoritma Machine Learning / Neural Network untuk belajar pola.',
+        example: 'Foto berlabel Kucing/Anjing dan penghapusan bias sampel memastikan model adil sejak awal.',
+        metricLabel: 'Bobot Kesiapan Fondasi',
+        metricPercent: 35,
+        tone: 'sky',
+      },
+      {
+        id: 'c-training',
+        label: 'Lapisan 2: Pelatihan & Uji Jujur (18-27)',
+        shortTag: 'Training -> Test',
+        summary: 'Parameter disetel lewat Training Data (Supervised/Unsupervised/RL +1/-1), dituning lewat Validation Data, lalu diuji jujur memakai Test Data sebelum Inference.',
+        example: 'Test Data dianalogikan sebagai soal ujian akhir yang tidak pernah dibuka selama latihan.',
+        metricLabel: 'Validitas Model',
+        metricPercent: 60,
+        tone: 'amber',
+      },
+      {
+        id: 'c-genai',
+        label: 'Lapisan 3: Generative AI & RAG (28-37)',
+        shortTag: 'LLM & Konteks',
+        summary: 'Prompt Engineering memandu LLM mengolah token di dalam Context Window. Embedding & Vector Database memampukan RAG mengambil fakta rujukan tepercaya.',
+        example: 'RAG membuat asisten membuka dokumen SOP perusahaan terlebih dahulu sebelum menjawab pertanyaan.',
+        metricLabel: 'Ketepatan Berbasis Sumber',
+        metricPercent: 80,
+        tone: 'emerald',
+      },
+      {
+        id: 'c-governance',
+        label: 'Lapisan 4: Agen, Safety & Oversight (38-50)',
+        shortTag: 'Kendali Manusia',
+        summary: 'Multimodal AI dan AI Agent dengan Tool Use wajib dikawal Evaluasi Model, Explainability, penangkalan Hallucination, AI Ethics/Safety, dan Human Oversight.',
+        example: 'Pilot otomatis membantu kecepatan, tetapi tombol Review & Stop tetap dipegang manusia.',
+        metricLabel: 'Kematangan Tata Kelola',
+        metricPercent: 100,
+        tone: 'emerald',
+      },
+    ],
+  },
+  20: {
+    moduleId: 20,
+    animTitle: 'Peta 20 Bidang AI Tools & Kerangka Seleksi Gratis-ke-Upgrade',
+    animCaption: 'Memetakan 100+ pilihan AI tools lintas bidang kerja sambil menerapkan 4 cek wajib sebelum membayar paket berbayar.',
+    interactiveTitle: 'Simulasi 4 Langkah Memilih Tool Sesuai Pekerjaan',
+    interactiveSubtitle: 'Klik setiap langkah seleksi di bawah untuk melihat apa yang harus diuji pada 20 bidang AI Tools.',
+    kind: 'steps',
+    items: [
+      {
+        id: 't-need',
+        label: '01 · Pilih Kebutuhan Spesifik',
+        shortTag: 'Anti-FOMO',
+        summary: 'Mulai dari jenis pekerjaan: riset paper ilmiah (Consensus/Elicit), dialog PDF (NotebookLM), slide cepat (Gamma), atau prototipe web (Lovable/Bolt/v0).',
+        example: 'Jangan pakai chatbot teks mentah untuk semua tugas jika ada tool spesialis bersitasi.',
+        metricLabel: 'Ketepatan Pemilihan Alat',
+        metricPercent: 40,
+        tone: 'sky',
+      },
+      {
+        id: 't-free',
+        label: '02 · Uji Paket Gratis / Freemium',
+        shortTag: 'Tanpa Biaya Awal',
+        summary: 'Gunakan batas kuota gratis pada 2-3 kandidat tool terbaik untuk mengerjakan satu tugas nyata dari pekerjaan Anda.',
+        example: 'Bandingkan hasil NotebookLM vs ChatPDF atau DeepL vs Google Translate pada naskah tim Anda.',
+        metricLabel: 'Efisiensi Uji Coba',
+        metricPercent: 65,
+        tone: 'amber',
+      },
+      {
+        id: 't-verify',
+        label: '03 · Verifikasi Hasil & Kepatuhan',
+        shortTag: 'Cek Mutu & Izin',
+        summary: 'Buka tautan sumber asli untuk angka riset, uji keamanan kode Coding Assistant, minta izin rekam rapat, dan cek rumus data.',
+        example: 'AI mempercepat penyusunan draf dan penelusuran, tetapi keputusan & validasi tetap milik manusia.',
+        metricLabel: 'Keandalan Output',
+        metricPercent: 85,
+        tone: 'emerald',
+      },
+      {
+        id: 't-upgrade',
+        label: '04 · Upgrade Hanya Bila Perlu',
+        shortTag: '4 Cek Wajib',
+        summary: 'Sebelum berlangganan berbayar, periksa 4 hal: Kuota penggunaan, Fitur ekspor bersih (tanpa watermark), Lisensi komersial, dan Ketersediaan wilayah.',
+        example: 'Jika kuota gratis sudah cukup untuk 2 kali rapatan per minggu, Anda tidak wajib membeli lisensi mahal.',
+        metricLabel: 'Penghematan Anggaran',
+        metricPercent: 100,
         tone: 'emerald',
       },
     ],

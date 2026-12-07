@@ -8,12 +8,20 @@ export interface Hotspot {
   tag?: string;
 }
 
+export interface DragDropMatchPair {
+  id: string;
+  term: string;
+  match: string;
+}
+
 export interface QuizQuestion {
   id: string;
   question: string;
   options: string[];
   correctAnswer: number;
   explanation: string;
+  questionType?: 'multiple-choice' | 'drag-drop';
+  matchPairs?: DragDropMatchPair[];
 }
 
 export interface BankQuestionOption {
@@ -27,6 +35,8 @@ export interface BankQuestion {
   options: BankQuestionOption[];
   correctOptionId: string;
   explanation: string;
+  questionType?: 'multiple-choice' | 'drag-drop';
+  matchPairs?: DragDropMatchPair[];
 }
 
 export interface ModuleQuestionBank {
@@ -127,9 +137,18 @@ export interface CapstoneSubmission {
   submittedAt: string;
 }
 
+export interface UserLearningNote {
+  id: string;
+  moduleId: number | null;
+  title: string;
+  contentHtml: string;
+  updatedAt: string;
+  deleted?: boolean;
+}
+
 export interface UserProgress {
-  userTier?: UserTier; // 'free' (Free Trial), 'tier1' (Modul 1-10), 'tier2' (VIP Master Modul 1-18)
-  maxAllowedModuleId?: number; // e.g. 3 for free, 10 for tier1, 18 for tier2
+  userTier?: UserTier; // 'free' (Free Trial), 'tier1' (Modul 1-10), 'tier2' (VIP Master Modul 1-20)
+  maxAllowedModuleId?: number; // e.g. 3 for free, 10 for tier1, 20 for tier2
   paidTiers?: UserTier[]; // List of owned tiers e.g. ['tier1', 'tier2']
   hasTier1?: boolean;
   hasTier2?: boolean;
@@ -182,6 +201,7 @@ export interface UserProgress {
   capstoneAssignedByMentor?: boolean | null;
   capstoneAssignedAt?: string | null;
   capstoneSubmission?: CapstoneSubmission;
+  learningNotes?: UserLearningNote[];
   adminOverrideAt?: string;
 }
 

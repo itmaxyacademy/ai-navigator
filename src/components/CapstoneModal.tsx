@@ -39,7 +39,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const completedModulesCount = (progress?.completedModules || []).length;
-  const isProgress100 = completedModulesCount >= 18;
+  const isProgress100 = completedModulesCount >= 20;
 
   // Sync state whenever modal opens or progress changes
   useEffect(() => {
@@ -104,7 +104,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
     }
 
     if (!isProgress100) {
-      alert(`Pengumpulan Capstone Project Terkunci.\n\nAnda harus menyelesaikan seluruh 18 Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedModulesCount}/18 modul.`);
+      alert(`Pengumpulan Capstone Project Terkunci.\n\nAnda harus menyelesaikan seluruh 20 Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedModulesCount}/20 modul.`);
       return;
     }
 
@@ -323,7 +323,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                     Pengumpulan Capstone Project Masih Terkunci
                   </span>
                   <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Anda saat ini baru menyelesaikan <strong>{completedModulesCount}/18 modul</strong>. Selesaikan seluruh 18 modul pembelajaran kurikulum AI Navigator (100%) terlebih dahulu untuk membuka akses pengiriman tugas Capstone.
+                    Anda saat ini baru menyelesaikan <strong>{completedModulesCount}/20 modul</strong>. Selesaikan seluruh 20 modul pembelajaran kurikulum AI Navigator (100%) terlebih dahulu untuk membuka akses pengiriman tugas Capstone.
                   </p>
                 </div>
               </div>
@@ -342,7 +342,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                 value={name}
                 onChange={(e) => { setName(e.target.value); setErrors(prev => ({ ...prev, name: '' })); }}
                 placeholder="Masukkan nama lengkap untuk sertifikat..."
-                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none font-medium leading-relaxed ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.name ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
+                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] font-medium leading-relaxed ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.name ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
               />
               {errors.name && <p className="text-rose-400 text-[10px] font-semibold">{errors.name}</p>}
             </div>
@@ -360,7 +360,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setErrors(prev => ({ ...prev, email: '' })); }}
                 placeholder="nama@email.com"
-                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none font-medium leading-relaxed ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.email ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
+                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] font-medium leading-relaxed ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.email ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
               />
               {errors.email && <p className="text-rose-400 text-[10px] font-semibold">{errors.email}</p>}
             </div>
@@ -391,7 +391,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                 value={title}
                 onChange={(e) => { setTitle(e.target.value); setErrors(prev => ({ ...prev, title: '' })); }}
                 placeholder="Contoh: Chatbot RAG untuk CS Toko Online"
-                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none font-medium leading-relaxed ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.title ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
+                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] font-medium leading-relaxed ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.title ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
               />
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -428,7 +428,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                 value={capstoneUrl}
                 onChange={(e) => { setCapstoneUrl(e.target.value); setErrors(prev => ({ ...prev, capstoneUrl: '' })); }}
                 placeholder="Contoh: https://github.com/username/capstone-project atau https://drive.google.com/..."
-                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none font-medium leading-relaxed resize-none ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.capstoneUrl ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
+                className={`w-full bg-slate-100 dark:bg-slate-950 border rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] font-medium leading-relaxed resize-none ${!isProgress100 || isApproved ? 'opacity-70 cursor-not-allowed bg-slate-200 dark:bg-slate-800' : ''} ${errors.capstoneUrl ? 'border-rose-500 focus:border-rose-400' : 'border-slate-200 dark:border-slate-800 focus:border-amber-500'}`}
               />
               {errors.capstoneUrl && <p className="text-rose-400 text-[10px] font-semibold">{errors.capstoneUrl}</p>}
             </div>
@@ -450,7 +450,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                   className="w-full py-3.5 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Lock className="w-4 h-4 text-amber-500" />
-                  <span>Tuntaskan 18 Modul (100%) untuk Membuka Pengumpulan Capstone</span>
+                  <span>Tuntaskan 20 Modul (100%) untuk Membuka Pengumpulan Capstone</span>
                 </button>
               ) : (
                 <button

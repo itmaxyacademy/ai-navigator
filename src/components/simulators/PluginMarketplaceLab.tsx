@@ -160,7 +160,7 @@ export const PluginMarketplaceLab: React.FC<PluginMarketplaceLabProps> = ({ onIn
               key={id}
               type="button"
               onClick={() => switchEco(id)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+              className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#FFB034] ${
                 ecoTab === id
                   ? 'bg-[#FFB034] text-[#17212F]'
                   : 'bg-[#222D3D] text-slate-200 hover:bg-[#2D3B50]'

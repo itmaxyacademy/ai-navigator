@@ -211,11 +211,11 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
             {targetModuleId ? (
               <>
-                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>{currentTier === 'free' ? ' (hanya dapat mengakses Modul 1 hingga Modul 3)' : ''}. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">18 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
+                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>{currentTier === 'free' ? ' (hanya dapat mengakses Modul 1 hingga Modul 3)' : ''}. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">20 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
               </>
             ) : (
               <>
-                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">18 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
+                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">20 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
               </>
             )}
           </p>
@@ -233,7 +233,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               value={voucherInput}
               onChange={(e) => setVoucherInput(e.target.value)}
               placeholder="Masukkan kode voucher..."
-              className="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"
+              className="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] focus:border-amber-400"
             />
             <button
               onClick={handleClaimVoucher}
@@ -440,12 +440,12 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   </h3>
                 </div>
                 <span className="px-3.5 py-1 rounded-full bg-[#ffb034] text-slate-900 text-xs font-mono font-black shrink-0 shadow-md">
-                  18 MODUL
+                  20 MODUL
                 </span>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Akses penuh 18 Modul + mentoring + capstone project untuk CV &amp; LinkedIn-mu
+                Akses penuh 20 Modul + mentoring + capstone project untuk CV &amp; LinkedIn-mu
               </p>
 
               <div className="pt-2">
@@ -486,7 +486,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Sertifikat Resmi Certified Applied AI Level 1 (18 JP)</span>
+                  <span>Sertifikat Resmi Certified Applied AI Level 1 (20 JP)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />

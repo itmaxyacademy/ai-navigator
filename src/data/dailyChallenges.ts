@@ -185,7 +185,7 @@ export const DAILY_CHALLENGES_POOL: DailyChallengeSet[] = [
         question: 'Anda sudah menulis aturan gaya penulisan balasan CS, tetapi nada jawaban AI masih kaku dan belum sesuai standar contoh perusahaan. Teknik paling ampuh berikutnya adalah:',
         options: [
           'Few-Shot Prompting dengan menyertakan 2-3 contoh input-output standar',
-          'Menambahkan keterangan tahun 2027 di bagian pembuka System Prompt',
+          'Menambahkan keterangan tahun terkini (mis. 2028) di bagian pembuka System Prompt',
           'Mengubah seluruh kalimat aturan ke huruf kapital dan mengulanginya empat kali',
           'Mengganti bahasa instruksi menjadi teks kode JSON tanpa penjelasan contoh'
         ],

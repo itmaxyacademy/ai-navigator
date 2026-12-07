@@ -27,7 +27,7 @@ function renderInlineTokens(line: string): React.ReactNode[] {
       (token.startsWith('__') && token.endsWith('__'))
     ) {
       nodes.push(
-        <strong key={key++} className="font-bold">
+        <strong key={key++} className="font-semibold text-[#17212F] dark:text-[#F8FAFC]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -35,7 +35,7 @@ function renderInlineTokens(line: string): React.ReactNode[] {
       nodes.push(
         <code
           key={key++}
-          className="px-1 py-0.5 rounded bg-black/15 dark:bg-white/10 font-mono text-[0.92em]"
+          className="px-1.5 py-0.5 rounded-md bg-[#F1F5F9] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-mono text-[0.86em] font-medium"
         >
           {token.slice(1, -1)}
         </code>
@@ -140,7 +140,7 @@ export const FormattedOutput: React.FC<FormattedOutputProps> = ({ text, classNam
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-2 pl-3.5 py-1 border-l-2 border-[#A94F00] dark:border-[#FFC15C] italic text-[#17212F] dark:text-[#F1F5F9] bg-[#F8FAFC] dark:bg-[#222D3D]/60 rounded-r-lg pr-3"
+          className="my-2.5 pl-4 pr-3.5 py-2.5 border-l-3 border-[#FFB034] italic text-[#17212F] dark:text-[#F1F5F9] bg-amber-50/50 dark:bg-amber-950/20 rounded-r-xl"
         >
           {renderInlineTokens(trimmed.slice(2))}
         </blockquote>
@@ -152,8 +152,12 @@ export const FormattedOutput: React.FC<FormattedOutputProps> = ({ text, classNam
     const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
     if (headingMatch) {
       blocks.push(
-        <div key={`hd-${i}`} className="font-bold text-[1.05em] text-[#17212F] dark:text-white pt-1.5">
-          {renderInlineTokens(headingMatch[2])}
+        <div
+          key={`hd-${i}`}
+          className="font-sans font-bold tracking-tight text-[1.06em] text-[#17212F] dark:text-white pt-2.5 pb-1 flex items-center gap-2 border-b border-[#D7DEE7]/60 dark:border-[#344154]/60"
+        >
+          <span className="w-1 h-4 rounded-full bg-[#FFB034] shrink-0" aria-hidden="true" />
+          <span>{renderInlineTokens(headingMatch[2])}</span>
         </div>
       );
       i++;
@@ -163,9 +167,12 @@ export const FormattedOutput: React.FC<FormattedOutputProps> = ({ text, classNam
     const bulletMatch = trimmed.match(/^(?:[-*•])\s+(.+)$/);
     if (bulletMatch) {
       blocks.push(
-        <div key={`bl-${i}`} className="flex items-start gap-2 pl-1">
-          <span className="shrink-0 opacity-80">•</span>
-          <span className="min-w-0 flex-1 leading-relaxed">{renderInlineTokens(bulletMatch[1])}</span>
+        <div key={`bl-${i}`} className="flex items-start gap-2.5 pl-1">
+          <span
+            className="w-1.5 h-1.5 rounded-full bg-[#A94F00] dark:bg-[#FFC15C] shrink-0 mt-[0.6em]"
+            aria-hidden="true"
+          />
+          <span className="min-w-0 flex-1 leading-[1.7]">{renderInlineTokens(bulletMatch[1])}</span>
         </div>
       );
       i++;
@@ -175,11 +182,11 @@ export const FormattedOutput: React.FC<FormattedOutputProps> = ({ text, classNam
     const orderedMatch = trimmed.match(/^(\d+\.)\s+(.+)$/);
     if (orderedMatch) {
       blocks.push(
-        <div key={`ol-${i}`} className="flex items-start gap-2 pl-1">
-          <span className="shrink-0 font-mono text-[0.9em] font-bold text-[#A94F00] dark:text-[#FFC15C]">
-            {orderedMatch[1]}
+        <div key={`ol-${i}`} className="flex items-start gap-2.5 pl-0.5">
+          <span className="shrink-0 min-w-[1.5rem] h-5 px-1 rounded bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-center font-mono text-[11px] font-bold text-[#A94F00] dark:text-[#FFC15C] flex items-center justify-center mt-1 tabular-nums">
+            {orderedMatch[1].replace('.', '')}
           </span>
-          <span className="min-w-0 flex-1 leading-relaxed">{renderInlineTokens(orderedMatch[2])}</span>
+          <span className="min-w-0 flex-1 leading-[1.7]">{renderInlineTokens(orderedMatch[2])}</span>
         </div>
       );
       i++;
@@ -187,12 +194,12 @@ export const FormattedOutput: React.FC<FormattedOutputProps> = ({ text, classNam
     }
 
     blocks.push(
-      <div key={`ln-${i}`} className="leading-relaxed">
+      <div key={`ln-${i}`} className="leading-[1.7]">
         {renderInlineTokens(rawLine)}
       </div>
     );
     i++;
   }
 
-  return <div className={`space-y-1.5 break-words ${className}`}>{blocks}</div>;
+  return <div className={`font-reading space-y-2 break-words ${className}`}>{blocks}</div>;
 };

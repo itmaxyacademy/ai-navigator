@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, HelpCircle, RotateCcw, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, RotateCcw, ShieldAlert, GripVertical, X } from 'lucide-react';
 import { CourseModule, BankQuestion } from '../types';
 import { useTranslation } from '../i18n/translations';
 import { antiCopyHandlers, useAntiCopyGuard } from '../lib/antiCopy';
@@ -35,6 +35,9 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   const [preparedForModuleId, setPreparedForModuleId] = useState<number | null>(null);
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
+  const [dragAnswers, setDragAnswers] = useState<Record<number, Record<string, string>>>({});
+  const [selectedDragCardId, setSelectedDragCardId] = useState<string | null>(null);
+  const [dragOverSlotId, setDragOverSlotId] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -56,7 +59,11 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
           const safeAnswers = session.selectedAnswers && typeof session.selectedAnswers === 'object' && !Array.isArray(session.selectedAnswers)
             ? session.selectedAnswers
             : {};
+          const safeDragAnswers = session.dragAnswers && typeof session.dragAnswers === 'object' && !Array.isArray(session.dragAnswers)
+            ? session.dragAnswers
+            : {};
           setSelectedAnswers(safeAnswers);
+          setDragAnswers(safeDragAnswers);
           setIsSubmitted(Boolean(session.isSubmitted));
           setPreparedForModuleId(module.id);
           return;
@@ -71,13 +78,26 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       if (bankModule && bankModule.questions.length > 0) {
         pool = bankModule.questions;
       } else {
-        pool = (module.content.quiz || []).map((q) => ({
-          id: q.id,
-          question: q.question,
-          options: q.options.map((opt, idx) => ({ id: idx.toString(), text: opt })),
-          correctOptionId: q.correctAnswer.toString(),
-          explanation: q.explanation,
-        }));
+        pool = (module.content.quiz || []).map((q) => {
+          if (q.questionType === 'drag-drop' && q.matchPairs?.length) {
+            return {
+              id: q.id,
+              question: q.question,
+              questionType: 'drag-drop' as const,
+              matchPairs: q.matchPairs,
+              options: q.matchPairs.map((pair) => ({ id: pair.id, text: pair.term })),
+              correctOptionId: 'drag-drop',
+              explanation: q.explanation,
+            };
+          }
+          return {
+            id: q.id,
+            question: q.question,
+            options: q.options.map((opt, idx) => ({ id: idx.toString(), text: opt })),
+            correctOptionId: q.correctAnswer.toString(),
+            explanation: q.explanation,
+          };
+        });
       }
 
       setBankPoolSize(pool.length);
@@ -86,12 +106,16 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       const preparedQuestions = selected.map((q) => ({
         ...q,
         options: shuffleArray(q.options),
+        matchPairs: q.matchPairs ? shuffleArray(q.matchPairs) : undefined,
       }));
 
       if (isCancelled?.()) return;
       setQuizQuestions(preparedQuestions);
       setCurrentQuestionIdx(0);
       setSelectedAnswers({});
+      setDragAnswers({});
+      setSelectedDragCardId(null);
+      setDragOverSlotId(null);
       setIsSubmitted(false);
       setPreparedForModuleId(module.id);
     } catch (error) {
@@ -124,13 +148,14 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
           bankPoolSize,
           currentQuestionIdx,
           selectedAnswers,
+          dragAnswers,
           isSubmitted,
         })
       );
     } catch (error) {
       console.warn('Could not save quiz progress:', error);
     }
-  }, [bankPoolSize, currentQuestionIdx, isSubmitted, module.id, preparedForModuleId, quizQuestions, quizStorageKey, selectedAnswers]);
+  }, [bankPoolSize, currentQuestionIdx, dragAnswers, isSubmitted, module.id, preparedForModuleId, quizQuestions, quizStorageKey, selectedAnswers]);
 
  useEffect(() => {
  if (isSubmitted || preparedForModuleId !== module.id) return;
@@ -158,20 +183,68 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
     ? Math.max(0, Math.min(currentQuestionIdx, quizQuestions.length - 1))
     : 0;
   const currentQuestion = quizQuestions[safeQuestionIdx];
-  const isAnsweredCurrent = selectedAnswers[safeQuestionIdx] !== undefined;
+
+  const isQuestionAnswered = (q: BankQuestion, idx: number): boolean => {
+    if (q.questionType === 'drag-drop' && q.matchPairs?.length) {
+      const placed = dragAnswers[idx] || {};
+      return q.matchPairs.every((pair) => Boolean(placed[pair.id]));
+    }
+    return selectedAnswers[idx] !== undefined;
+  };
+
+  const isQuestionCorrect = (q: BankQuestion, idx: number): boolean => {
+    if (q.questionType === 'drag-drop' && q.matchPairs?.length) {
+      const placed = dragAnswers[idx] || {};
+      return q.matchPairs.every((pair) => placed[pair.id] === pair.id);
+    }
+    return selectedAnswers[idx] === q.correctOptionId;
+  };
+
+  const isAnsweredCurrent = isQuestionAnswered(currentQuestion, safeQuestionIdx);
+  const allQuestionsAnswered = quizQuestions.every((q, idx) => isQuestionAnswered(q, idx));
 
   const handleSelectOption = (optionId: string) => {
     if (isSubmitted) return;
     setSelectedAnswers({
       ...selectedAnswers,
-      [currentQuestionIdx]: optionId,
+      [safeQuestionIdx]: optionId,
     });
+  };
+
+  const assignCardToSlot = (slotId: string, cardId: string) => {
+    if (isSubmitted || !cardId) return;
+    setDragAnswers((prev) => {
+      const existing = { ...(prev[safeQuestionIdx] || {}) };
+      for (const [k, v] of Object.entries(existing)) {
+        if (v === cardId) delete existing[k];
+      }
+      existing[slotId] = cardId;
+      return { ...prev, [safeQuestionIdx]: existing };
+    });
+    setSelectedDragCardId(null);
+    setDragOverSlotId(null);
+  };
+
+  const removeCardFromSlot = (slotId: string) => {
+    if (isSubmitted) return;
+    setDragAnswers((prev) => {
+      const existing = { ...(prev[safeQuestionIdx] || {}) };
+      delete existing[slotId];
+      return { ...prev, [safeQuestionIdx]: existing };
+    });
+  };
+
+  const clearCurrentDragSlots = () => {
+    if (isSubmitted) return;
+    setDragAnswers((prev) => ({ ...prev, [safeQuestionIdx]: {} }));
+    setSelectedDragCardId(null);
+    setDragOverSlotId(null);
   };
 
   const calculateScore = () => {
     let score = 0;
     quizQuestions.forEach((q, idx) => {
-      if (selectedAnswers[idx] === q.correctOptionId) {
+      if (isQuestionCorrect(q, idx)) {
         score += 1;
       }
     });
@@ -179,14 +252,15 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   };
 
   const handleSubmitQuiz = () => {
-    if (isSubmitted || quizQuestions.length === 0 || Object.keys(selectedAnswers).length < quizQuestions.length) {
+    if (isSubmitted || quizQuestions.length === 0 || !allQuestionsAnswered) {
       return;
     }
     setIsSubmitted(true);
     const score = calculateScore();
     const passed = score >= Math.ceil(quizQuestions.length * 0.6);
     if (passed) {
-      onQuizComplete(score);
+      const normalizedTenScore = Math.round((score / quizQuestions.length) * 10);
+      onQuizComplete(normalizedTenScore);
       try {
         confetti({
           particleCount: 80,
@@ -249,53 +323,246 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
             </h3>
           </div>
 
-          {/* Options Grid */}
-          <div className="space-y-3">
-            {currentQuestion.options.map((opt, optIdx) => {
-              const isSelected = selectedAnswers[currentQuestionIdx] === opt.id;
+          {/* Options Grid OR Drag-and-Drop Board */}
+          {currentQuestion.questionType === 'drag-drop' && currentQuestion.matchPairs?.length ? (
+            (() => {
+              const placedMap = dragAnswers[safeQuestionIdx] || {};
+              const placedIds = new Set(Object.values(placedMap));
+              const unassignedCards = currentQuestion.options.filter((opt) => !placedIds.has(opt.id));
+              const placedCount = Object.keys(placedMap).length;
+              const totalSlots = currentQuestion.matchPairs.length;
+
               return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handleSelectOption(opt.id)}
-                  className={`w-full text-left p-4 rounded-xl border text-xs sm:text-sm font-medium transition-colors flex items-center justify-between min-h-[3.75rem] h-auto cursor-pointer ${
-                    isSelected
-                      ? 'bg-amber-50 dark:bg-amber-950/50 border-[#A94F00] dark:border-[#FFB034] text-[#17212F] dark:text-white font-semibold'
-                      : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D]'
-                  }`}
-                >
-                  <span className="flex items-start gap-3.5 w-full">
-                    <span
-                      className={`w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border mt-0.5 ${
-                        isSelected
-                          ? 'bg-[#FFB034] text-[#17212F] border-[#FFB034]'
-                          : 'bg-[#F8FAFC] dark:bg-[#222D3D] text-[#475569] dark:text-[#C0CAD8] border-[#D7DEE7] dark:border-[#344154]'
-                      }`}
-                    >
-                      {String.fromCharCode(65 + optIdx)}
-                    </span>
-                    <span className="break-words whitespace-normal leading-relaxed flex-1 pt-0.5">{opt.text}</span>
-                  </span>
-                </button>
+                <div className="space-y-5">
+                  {/* Source Card Tray */}
+                  <div className="rounded-2xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] p-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-bold text-[#17212F] dark:text-white">
+                          Kartu Kosakata ({placedCount}/{totalSlots} terpasang)
+                        </p>
+                        <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
+                          Seret kartu ke kotak tujuan di bawah, atau klik kartu lalu klik kotak tujuan.
+                        </p>
+                      </div>
+                      {placedCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={clearCurrentDragSlots}
+                          className="min-h-[44px] px-3 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-xs font-bold text-[#475569] dark:text-[#C0CAD8] hover:border-[#A94F00] hover:text-[#17212F] dark:hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Kosongkan Slot</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {unassignedCards.length > 0 ? (
+                      <div className="flex flex-wrap gap-2.5">
+                        {unassignedCards.map((opt) => {
+                          const isActive = selectedDragCardId === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              data-allow-drag="true"
+                              draggable
+                              aria-pressed={isActive}
+                              onDragStart={(e) => {
+                                e.dataTransfer.setData('text/plain', opt.id);
+                                e.dataTransfer.effectAllowed = 'move';
+                                setSelectedDragCardId(opt.id);
+                              }}
+                              onDragEnd={() => {
+                                setDragOverSlotId(null);
+                              }}
+                              onClick={() =>
+                                setSelectedDragCardId((prev) => (prev === opt.id ? null : opt.id))
+                              }
+                              className={`min-h-[44px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-grab active:cursor-grabbing transition-colors focus-visible:outline-2 focus-visible:outline-[#A94F00] ${
+                                isActive
+                                  ? 'bg-[#FFF3E6] dark:bg-[#FFB034]/25 border-[#A94F00] dark:border-[#FFB034] text-[#8A3F00] dark:text-[#FFD285] ring-2 ring-[#FFB034]/30'
+                                  : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white hover:border-[#A94F00] dark:hover:border-[#FFB034]'
+                              }`}
+                            >
+                              <GripVertical className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] shrink-0" aria-hidden="true" />
+                              <span>{opt.text}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-xs font-semibold text-[#13734D] dark:text-[#64D6A1] py-1">
+                        Semua kartu kosakata pada ronde ini telah ditempatkan. Anda masih dapat memindahkan kartu atau klik tombol lepas (X) untuk menukar.
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Target Drop Zones */}
+                  <div className="grid grid-cols-1 gap-3">
+                    {currentQuestion.matchPairs.map((pair, slotIdx) => {
+                      const placedCardId = placedMap[pair.id];
+                      const placedCard = currentQuestion.options.find((o) => o.id === placedCardId);
+                      const isOver = dragOverSlotId === pair.id;
+                      const canClickToPlace = Boolean(selectedDragCardId);
+
+                      return (
+                        <div
+                          key={pair.id}
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            e.dataTransfer.dropEffect = 'move';
+                            if (dragOverSlotId !== pair.id) setDragOverSlotId(pair.id);
+                          }}
+                          onDragEnter={(e) => {
+                            e.preventDefault();
+                            setDragOverSlotId(pair.id);
+                          }}
+                          onDragLeave={(e) => {
+                            if (
+                              e.relatedTarget instanceof Node &&
+                              e.currentTarget.contains(e.relatedTarget)
+                            ) {
+                              return;
+                            }
+                            setDragOverSlotId((prev) => (prev === pair.id ? null : prev));
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            const cardId = e.dataTransfer.getData('text/plain') || selectedDragCardId;
+                            if (cardId) assignCardToSlot(pair.id, cardId);
+                          }}
+                          className={`rounded-xl border p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors ${
+                            isOver
+                              ? 'border-[#A94F00] dark:border-[#FFB034] bg-[#FFF8F0] dark:bg-[#FFB034]/10'
+                              : 'border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230]'
+                          }`}
+                        >
+                          <div className="flex items-start gap-2.5 flex-1 min-w-0">
+                            <span className="w-6 h-6 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8] flex items-center justify-center shrink-0 mt-0.5">
+                              {slotIdx + 1}
+                            </span>
+                            <p className="text-xs sm:text-sm text-[#17212F] dark:text-[#F1F5F9] leading-relaxed font-medium">
+                              {pair.match}
+                            </p>
+                          </div>
+
+                          <div className="md:w-64 shrink-0">
+                            {placedCard ? (
+                              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#A94F00] dark:border-[#FFB034] bg-[#FFF3E6] dark:bg-[#FFB034]/15 pl-3 pr-1.5 py-1 min-h-[44px]">
+                                <button
+                                  type="button"
+                                  data-allow-drag="true"
+                                  draggable
+                                  onDragStart={(e) => {
+                                    e.dataTransfer.setData('text/plain', placedCard.id);
+                                    e.dataTransfer.effectAllowed = 'move';
+                                    setSelectedDragCardId(placedCard.id);
+                                  }}
+                                  onClick={() => {
+                                    if (selectedDragCardId && selectedDragCardId !== placedCard.id) {
+                                      assignCardToSlot(pair.id, selectedDragCardId);
+                                    } else {
+                                      setSelectedDragCardId((prev) =>
+                                        prev === placedCard.id ? null : placedCard.id
+                                      );
+                                    }
+                                  }}
+                                  className="flex items-center gap-2 text-left text-xs font-bold text-[#8A3F00] dark:text-[#FFD285] cursor-grab active:cursor-grabbing flex-1 min-w-0 py-1"
+                                >
+                                  <GripVertical className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  <span className="truncate">{placedCard.text}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => removeCardFromSlot(pair.id)}
+                                  aria-label={`Lepas ${placedCard.text}`}
+                                  className="min-h-[40px] min-w-[40px] rounded-lg text-[#8A3F00] dark:text-[#FFD285] hover:bg-[#A94F00]/10 dark:hover:bg-[#FFB034]/20 flex items-center justify-center shrink-0 cursor-pointer"
+                                >
+                                  <X className="w-4 h-4" aria-hidden="true" />
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (selectedDragCardId) assignCardToSlot(pair.id, selectedDragCardId);
+                                }}
+                                className={`w-full min-h-[44px] px-3 py-2 rounded-xl border-2 border-dashed text-xs font-semibold transition-colors flex items-center justify-center text-center ${
+                                  canClickToPlace
+                                    ? 'border-[#A94F00] dark:border-[#FFB034] bg-[#FFF8F0] dark:bg-[#FFB034]/10 text-[#8A3F00] dark:text-[#FFD285] cursor-pointer'
+                                    : 'border-[#CBD5E1] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] text-[#64748B] dark:text-[#94A3B8] cursor-default'
+                                }`}
+                              >
+                                {canClickToPlace
+                                  ? 'Klik untuk pasang kartu dipilih'
+                                  : 'Lepas kartu di sini'}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               );
-            })}
-          </div>
+            })()
+          ) : (
+            <div className="space-y-3">
+              {currentQuestion.options.map((opt, optIdx) => {
+                const isSelected = selectedAnswers[safeQuestionIdx] === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleSelectOption(opt.id)}
+                    className={`w-full text-left p-4 rounded-xl border text-xs sm:text-sm font-medium transition-colors flex items-center justify-between min-h-[3.75rem] h-auto cursor-pointer ${
+                      isSelected
+                        ? 'bg-amber-50 dark:bg-amber-950/50 border-[#A94F00] dark:border-[#FFB034] text-[#17212F] dark:text-white font-semibold'
+                        : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D]'
+                    }`}
+                  >
+                    <span className="flex items-start gap-3.5 w-full">
+                      <span
+                        className={`w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border mt-0.5 ${
+                          isSelected
+                            ? 'bg-[#FFB034] text-[#17212F] border-[#FFB034]'
+                            : 'bg-[#F8FAFC] dark:bg-[#222D3D] text-[#475569] dark:text-[#C0CAD8] border-[#D7DEE7] dark:border-[#344154]'
+                        }`}
+                      >
+                        {String.fromCharCode(65 + optIdx)}
+                      </span>
+                      <span className="break-words whitespace-normal leading-relaxed flex-1 pt-0.5">{opt.text}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Navigation Controls */}
           <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#D7DEE7] dark:border-[#344154]">
-            <button
-              type="button"
-              onClick={() => setCurrentQuestionIdx((prev) => Math.max(0, prev - 1))}
-              disabled={currentQuestionIdx === 0}
-              className="min-h-[42px] px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] disabled:opacity-40 text-[#17212F] dark:text-white text-xs font-bold rounded-xl border border-[#D7DEE7] dark:border-[#344154] transition-colors cursor-pointer disabled:cursor-not-allowed"
-            >
-              {t('quiz.back')}
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedDragCardId(null);
+                  setDragOverSlotId(null);
+                  setCurrentQuestionIdx((prev) => Math.max(0, prev - 1));
+                }}
+                disabled={currentQuestionIdx === 0}
+                className="min-h-[42px] px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] disabled:opacity-40 text-[#17212F] dark:text-white text-xs font-bold rounded-xl border border-[#D7DEE7] dark:border-[#344154] transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                {t('quiz.back')}
+              </button>
 
             {currentQuestionIdx < quizQuestions.length - 1 ? (
               <button
                 type="button"
-                onClick={() => setCurrentQuestionIdx((prev) => prev + 1)}
+                onClick={() => {
+                  setSelectedDragCardId(null);
+                  setDragOverSlotId(null);
+                  setCurrentQuestionIdx((prev) => prev + 1);
+                }}
                 disabled={!isAnsweredCurrent}
                 className="min-h-[42px] px-6 py-2.5 bg-[#FFB034] hover:bg-amber-400 text-[#17212F] disabled:opacity-40 text-xs font-bold rounded-xl flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
               >
@@ -306,7 +573,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
               <button
                 type="button"
                 onClick={handleSubmitQuiz}
-                disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
+                disabled={!allQuestionsAnswered}
                 className="min-h-[44px] px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
                 <span>{t('quiz.submit')}</span>
@@ -347,8 +614,9 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
               {t('quiz.reviewHeading')}
             </h4>
             {quizQuestions.map((q, idx) => {
+              const isCorrect = isQuestionCorrect(q, idx);
+              const isDragDrop = q.questionType === 'drag-drop' && Boolean(q.matchPairs?.length);
               const userAnsId = selectedAnswers[idx];
-              const isCorrect = userAnsId === q.correctOptionId;
               const userAnsText = q.options.find((o) => o.id === userAnsId)?.text;
               const correctAnsText = q.options.find((o) => o.id === q.correctOptionId)?.text;
 
@@ -369,23 +637,60 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                     )}
                     <span>{idx + 1}. {q.question}</span>
                   </div>
-                  <div className="text-[#475569] dark:text-[#C0CAD8] pl-6 space-y-1">
-                    <div>
-                      {t('quiz.yourAnswer')}{' '}
-                      <strong
-                        className={
-                          isCorrect
-                            ? 'text-[#13734D] dark:text-[#64D6A1] font-bold'
-                            : 'text-rose-700 dark:text-rose-300 font-bold'
-                        }
-                      >
-                        {userAnsText}
-                      </strong>
-                    </div>
-                    {!isCorrect && (
-                      <div className="text-[#13734D] dark:text-[#64D6A1] font-bold mt-0.5">
-                        {t('quiz.correctAnswer')} {correctAnsText}
+                  <div className="text-[#475569] dark:text-[#C0CAD8] pl-6 space-y-1.5">
+                    {isDragDrop && q.matchPairs ? (
+                      <div className="space-y-1.5">
+                        {q.matchPairs.map((pair) => {
+                          const placedId = dragAnswers[idx]?.[pair.id];
+                          const placedTerm = q.options.find((o) => o.id === placedId)?.text ?? '-';
+                          const pairOk = placedId === pair.id;
+                          return (
+                            <div
+                              key={pair.id}
+                              className="rounded-lg bg-white/80 dark:bg-[#1A2230]/80 border border-[#D7DEE7] dark:border-[#344154] p-2.5 space-y-0.5"
+                            >
+                              <p className="text-[#17212F] dark:text-white font-medium">{pair.match}</p>
+                              <p>
+                                Pasangan Anda:{' '}
+                                <strong
+                                  className={
+                                    pairOk
+                                      ? 'text-[#13734D] dark:text-[#64D6A1]'
+                                      : 'text-rose-700 dark:text-rose-300'
+                                  }
+                                >
+                                  {placedTerm}
+                                </strong>
+                                {!pairOk && (
+                                  <span className="ml-2 text-[#13734D] dark:text-[#64D6A1] font-bold">
+                                    (Benar: {pair.term})
+                                  </span>
+                                )}
+                              </p>
+                            </div>
+                          );
+                        })}
                       </div>
+                    ) : (
+                      <>
+                        <div>
+                          {t('quiz.yourAnswer')}{' '}
+                          <strong
+                            className={
+                              isCorrect
+                                ? 'text-[#13734D] dark:text-[#64D6A1] font-bold'
+                                : 'text-rose-700 dark:text-rose-300 font-bold'
+                            }
+                          >
+                            {userAnsText}
+                          </strong>
+                        </div>
+                        {!isCorrect && (
+                          <div className="text-[#13734D] dark:text-[#64D6A1] font-bold mt-0.5">
+                            {t('quiz.correctAnswer')} {correctAnsText}
+                          </div>
+                        )}
+                      </>
                     )}
                     <div className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-2 bg-white dark:bg-[#1A2230] p-3 rounded-lg border border-[#D7DEE7] dark:border-[#344154] leading-relaxed">
                       <span className="font-bold text-[#17212F] dark:text-white">{t('quiz.explanation')}</span>

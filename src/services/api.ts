@@ -116,7 +116,7 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
   }
 }
 
-export async function saveCloudProgress(token: string, progress: Record<string, unknown>, keepalive: boolean = false): Promise<void> {
+export async function saveCloudProgress(token: string, progress: Record<string, unknown>, keepalive: boolean = false): Promise<boolean> {
   try {
     const cleanProgress = { ...progress };
     delete cleanProgress.success;
@@ -143,10 +143,11 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
     if (!res.ok && res.status !== 502) {
       console.warn(`[CloudSync] Background sync status: ${res.status}`);
     }
+    return res.ok;
   } catch (err: unknown) {
     const error = err as { name?: string };
-    if (error?.name === 'AbortError') return; // Debounce abort
-    // Non-critical background sync silent fallback
+    if (error?.name === 'AbortError') return false; // Debounce abort
+    return false;
   }
 }
 

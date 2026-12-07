@@ -180,12 +180,12 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
       </div>
 
       {/* Category Pills Filter */}
-      <div className="relative z-10 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+      <div className="relative z-10 flex flex-wrap items-center gap-1.5 pb-1 text-xs">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => handleSelectCategory(cat)}
-            className={`px-3 py-1 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer border ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer border ${
               selectedCategory === cat
                 ? 'bg-slate-900 text-white dark:bg-[#ffb034] dark:text-slate-950 border-transparent shadow-xs'
                 : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'

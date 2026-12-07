@@ -342,27 +342,37 @@ export const ChatGPTReplica: React.FC = () => {
     setIsModelPickerOpen(false);
   };
 
-  const handleSendMessage = async () => {
-    if (!inputPrompt.trim()) return;
+  const handleSendMessage = async (
+    overridePrompt?: string,
+    opts?: { openCanvas?: boolean; thinking?: boolean; deepResearch?: boolean }
+  ) => {
+    const rawText = overridePrompt !== undefined ? overridePrompt : inputPrompt;
+    if (!rawText.trim()) return;
 
-    const userText = inputPrompt;
-    setInputPrompt('');
+    const userText = rawText.trim();
+    if (overridePrompt === undefined) setInputPrompt('');
+    const useThinking = opts?.thinking ?? isThinkingMode;
+    const useDeepResearch = opts?.deepResearch ?? isDeepResearchMode;
+    if (opts?.thinking) setIsThinkingMode(true);
+    if (opts?.deepResearch) setIsDeepResearchMode(true);
+    if (opts?.openCanvas) setIsCanvasOpen(true);
+
     setMessages(prev => [...prev, { sender: 'user', text: userText }]);
     setIsLoading(true);
 
     const modeTags = [
       activeProject ? `Project: ${activeProject}` : null,
       connectedApps.length > 0 ? `Apps/MCP: ${connectedApps.join(', ')}` : null,
-      isThinkingMode ? 'Mode: Reason/Thinking' : null,
-      isDeepResearchMode ? 'Mode: Deep Research' : null,
+      useThinking ? 'Mode: Reason/Thinking' : null,
+      useDeepResearch ? 'Mode: Deep Research' : null,
     ].filter(Boolean).join(' | ');
 
     const fallbackSimulationText =
       `[Respon Simulasi ChatGPT (${selectedModel})]\n` +
       (modeTags ? `(${modeTags})\n\n` : '\n') +
-      (isDeepResearchMode
+      (useDeepResearch
         ? `Laporan Deep Research untuk "${userText}":\n1. Penelusuran 12 sumber industri & regulasi selesai.\n2. Temuan utama diringkas ke poin aksi terukur [Sumber 1, 3].\n\n`
-        : isThinkingMode
+        : useThinking
         ? `Langkah Penalaran (Thinking):\n- Mengurai batasan masalah -> mengevaluasi risiko -> menyusun opsi rekomendasi terbaik untuk "${userText}".\n\n`
         : '') +
       `Instruksi "${userText}" diproses. Gunakan tombol **Canvas** di panel atas atau menu (+) untuk memoles bagian paragraf spesifik.`;
@@ -895,7 +905,7 @@ export const ChatGPTReplica: React.FC = () => {
                         {/* Send Button */}
                         {inputPrompt.trim() && (
                           <button
-                            onClick={handleSendMessage}
+                            onClick={() => handleSendMessage()}
                             className="p-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full transition-all shadow-md"
                           >
                             <Send className="w-4 h-4" />
@@ -905,40 +915,48 @@ export const ChatGPTReplica: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Quick Action Cards Under Box */}
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <button
-                      onClick={() => {
-                        setInputPrompt('Buatkan gambar poster kafe kopi modern bernuansa vintage.');
-                        handleOpenModal('create-image');
-                      }}
-                      className="flex items-center gap-2 px-4 py-2.5 bg-[#2f2f2f] hover:bg-neutral-700 border border-neutral-700/60 rounded-2xl text-xs font-semibold text-neutral-200 transition-colors flex-wrap max-w-full"
-                    >
-                      <ImageIcon className="w-4 h-4 text-amber-400" />
-                      <span>Create an image</span>
-                    </button>
+                  {/* Quick 1-Click Templates (Klik -> Langsung Jalan & Lihat Output) */}
+                  <div className="space-y-2 pt-2">
+                    <p className="text-[11px] font-semibold text-neutral-400">
+                      Template Cepat (klik langsung untuk uji &amp; lihat hasilnya):
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+                      <button
+                        type="button"
+                        onClick={() => handleSendMessage('Buatkan gambar konsep poster kafe kopi modern bernuansa hangat (rasio 16:9).')}
+                        className="flex items-start gap-2 px-3.5 py-2.5 bg-[#2f2f2f] hover:bg-neutral-700 border border-neutral-700/80 hover:border-amber-400/70 rounded-xl text-xs text-neutral-200 transition-colors cursor-pointer"
+                      >
+                        <ImageIcon className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-bold block">Buat Gambar</span>
+                          <span className="text-[10px] text-neutral-400">Output: Draf visual promosi</span>
+                        </div>
+                      </button>
 
-                    <button
-                      onClick={() => {
-                        setInputPrompt('Bantu saya mengedit email lamaran kerja agar terlihat profesional.');
-                        handleOpenModal('upload-file');
-                      }}
-                      className="flex items-center gap-2 px-4 py-2.5 bg-[#2f2f2f] hover:bg-neutral-700 border border-neutral-700/60 rounded-2xl text-xs font-semibold text-neutral-200 transition-colors flex-wrap max-w-full"
-                    >
-                      <SquarePen className="w-4 h-4 text-emerald-400" />
-                      <span>Write or edit</span>
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSendMessage('Rapikan email tindak lanjut penawaran klien di panel Canvas agar ringkas dan profesional.', { openCanvas: true })}
+                        className="flex items-start gap-2 px-3.5 py-2.5 bg-[#2f2f2f] hover:bg-neutral-700 border border-neutral-700/80 hover:border-emerald-400/70 rounded-xl text-xs text-neutral-200 transition-colors cursor-pointer"
+                      >
+                        <SquarePen className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-bold block">Edit Email + Canvas</span>
+                          <span className="text-[10px] text-neutral-400">Output: Buka Canvas Editor</span>
+                        </div>
+                      </button>
 
-                    <button
-                      onClick={() => {
-                        setInputPrompt('Cari informasi terbaru perkembangan teknologi AI Generatif 2026.');
-                        handleOpenModal('web-search');
-                      }}
-                      className="flex items-center gap-2 px-4 py-2.5 bg-[#2f2f2f] hover:bg-neutral-700 border border-neutral-700/60 rounded-2xl text-xs font-semibold text-neutral-200 transition-colors flex-wrap max-w-full"
-                    >
-                      <Globe className="w-4 h-4 text-cyan-400" />
-                      <span>Look something up</span>
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSendMessage('Riset tren adopsi Agentic AI di enterprise menuju 2028-2030 bersumber laporan riset.', { deepResearch: true })}
+                        className="flex items-start gap-2 px-3.5 py-2.5 bg-[#2f2f2f] hover:bg-neutral-700 border border-neutral-700/80 hover:border-cyan-400/70 rounded-xl text-xs text-neutral-200 transition-colors cursor-pointer"
+                      >
+                        <Globe className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-bold block">Deep Research</span>
+                          <span className="text-[10px] text-neutral-400">Output: Riset bersitasi 2028-2030</span>
+                        </div>
+                      </button>
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -1062,7 +1080,7 @@ export const ChatGPTReplica: React.FC = () => {
                         className="flex-1 bg-transparent text-xs text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md placeholder-neutral-500 min-w-0"
                       />
                       <button
-                        onClick={handleSendMessage}
+                        onClick={() => handleSendMessage()}
                         className="p-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full"
                       >
                         <Send className="w-4 h-4" />
@@ -1353,7 +1371,7 @@ export const ChatGPTReplica: React.FC = () => {
 
                     {inputPrompt.trim() && (
                       <button
-                        onClick={handleSendMessage}
+                        onClick={() => handleSendMessage()}
                         className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-md"
                       >
                         <Send className="w-4 h-4" />

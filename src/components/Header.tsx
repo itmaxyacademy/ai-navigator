@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, Suspense } from 'react';
-import { Award, Menu, X, Compass, Trophy, LogOut, FileText, Moon, Sun, Languages, BookOpenCheck, ChevronDown } from 'lucide-react';
+import { Award, Menu, X, Compass, Trophy, LogOut, FileText, Moon, Sun, Languages, BookOpenCheck, ChevronDown, NotebookPen, BookOpen } from 'lucide-react';
 import { UserProgress } from '../types';
 import { getUserLevelInfo } from '../lib/gamification';
 import { Tooltip } from './Tooltip';
@@ -25,6 +25,8 @@ interface HeaderProps {
   onOpenUpgradeModal?: () => void;
   onOpenInvoice?: () => void;
   onOpenUserProfile?: () => void;
+  onOpenNotes?: () => void;
+  onOpenGlossary?: () => void;
   allModulesCompleted: boolean;
 }
 
@@ -44,6 +46,8 @@ const HeaderComponent: React.FC<HeaderProps> = ({
   onOpenUpgradeModal,
   onOpenInvoice,
   onOpenUserProfile,
+  onOpenNotes,
+  onOpenGlossary,
   allModulesCompleted,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -118,6 +122,26 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 className="min-h-[38px] px-3 py-1.5 rounded-lg text-[13px] font-medium text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white hover:bg-[#F5F6F7] dark:hover:bg-[#222D3D]/60 transition-colors cursor-pointer whitespace-nowrap"
               >
                 {t('nav.achievements')}
+              </button>
+            )}
+
+            {onOpenNotes && (
+              <button
+                type="button"
+                onClick={onOpenNotes}
+                className="min-h-[38px] px-3 py-1.5 rounded-lg text-[13px] font-medium text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white hover:bg-[#F5F6F7] dark:hover:bg-[#222D3D]/60 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {t('nav.myNotes')}
+              </button>
+            )}
+
+            {onOpenGlossary && (
+              <button
+                type="button"
+                onClick={onOpenGlossary}
+                className="min-h-[38px] px-3 py-1.5 rounded-lg text-[13px] font-medium text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white hover:bg-[#F5F6F7] dark:hover:bg-[#222D3D]/60 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Glosarium
               </button>
             )}
 
@@ -346,6 +370,34 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 <span>{t('nav.achievements')}</span>
               </button>
             )}
+
+            {onOpenNotes && (
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenNotes();
+                  setMobileMenuOpen(false);
+                }}
+                className="p-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] cursor-pointer"
+              >
+                <NotebookPen className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>{t('nav.myNotes')}</span>
+              </button>
+            )}
+
+            {onOpenGlossary && (
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenGlossary();
+                  setMobileMenuOpen(false);
+                }}
+                className="p-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>Glosarium AI</span>
+              </button>
+            )}
           </div>
 
           <button
@@ -418,14 +470,29 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 <h2 className="text-sm font-bold text-[#17212F] dark:text-white">{t('nav.selfStudy')}</h2>
                 <p className="mt-0.5 text-xs text-[#475569] dark:text-[#C0CAD8]">{t('nav.selfStudyDescription')}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => setPracticeOpen(false)}
-                aria-label={t('nav.closeSelfStudy')}
-                className="min-h-[44px] min-w-[44px] rounded-lg border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] flex items-center justify-center"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2">
+                {onOpenGlossary && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPracticeOpen(false);
+                      onOpenGlossary();
+                    }}
+                    className="min-h-[44px] px-3.5 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-xs font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  >
+                    <BookOpen className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
+                    <span>Glosarium (20 Modul)</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setPracticeOpen(false)}
+                  aria-label={t('nav.closeSelfStudy')}
+                  className="min-h-[44px] min-w-[44px] rounded-lg border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] flex items-center justify-center"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
               <Suspense fallback={<div className="h-40 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D]" />}>

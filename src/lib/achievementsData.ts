@@ -94,19 +94,19 @@ export const BADGES_LIST: BadgeDefinition[] = [
   },
   {
     id: 'group_5',
-    title: 'KELOMPOK 5: Lanskap Terkini & Produktivitas',
+    title: 'KELOMPOK 5: Lanskap Terkini, Produktivitas, Kompendium & AI Tools',
     category: 'milestone',
-    description: 'Lanskap AI 2027 (Muse AI, Flow, Qwen, Antigravity, Duck.ai, HF, OpenRouter) & AI for Productivity.',
+    description: 'Lanskap AI & Proyeksi Ekosistem, AI for Productivity, Kompendium 50 Kosakata AI, serta Panduan AI Tools 20 Bidang.',
     iconName: 'Trophy',
     gradientBg: 'from-blue-500/20 via-indigo-900/40 to-slate-900',
     borderColor: 'border-blue-500/50',
     iconColor: 'text-blue-400',
     xpReward: 500,
-    conditionDescription: 'Selesaikan Modul 17 - 18',
-    checkUnlocked: (p) => checkRangeCompleted(p.completedModules, 17, 18) === 2,
+    conditionDescription: 'Selesaikan Modul 17 - 20',
+    checkUnlocked: (p) => checkRangeCompleted(p.completedModules, 17, 20) === 4,
     getCalculatedProgress: (p) => {
-      const current = checkRangeCompleted(p.completedModules, 17, 18);
-      return { current, max: 2, percent: Math.round((current / 2) * 100) };
+      const current = checkRangeCompleted(p.completedModules, 17, 20);
+      return { current, max: 4, percent: Math.round((current / 4) * 100) };
     },
   },
 ];

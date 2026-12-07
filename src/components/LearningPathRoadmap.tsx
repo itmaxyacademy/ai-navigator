@@ -34,6 +34,7 @@ interface LearningPathRoadmapProps {
   onOpenUpgradeModal?: (targetModuleId?: number) => void;
   onOpenCapstoneModal?: () => void;
   onOpenCertificateModal?: (certType?: 'capstone' | 'completion') => void;
+  onOpenGlossary?: () => void;
 }
 
 // Kelompok 5 modul utama
@@ -96,10 +97,10 @@ export const PATH_GROUPS: GroupData[] = [
   },
   {
     id: 5,
-    title: "KELOMPOK 5: Lanskap Terkini & Produktivitas",
-    subtitle: "Muse AI, Google Flow, Qwen, Antigravity, Duck.ai, Hugging Face, OpenRouter & AI for Productivity",
-    badge: "Strategi & Aksi (Modul 17-18)",
-    moduleRange: [17, 18],
+    title: "KELOMPOK 5: Lanskap Terkini, Produktivitas, Kompendium & AI Tools",
+    subtitle: "Muse AI, Google Flow, Qwen, Antigravity, Duck.ai, Hugging Face, OpenRouter, AI for Productivity, 50 Kosakata AI & 100+ AI Tools (20 Bidang)",
+    badge: "Strategi & Kompendium (Modul 17-20)",
+    moduleRange: [17, 20],
     solidColor: "bg-slate-700",
     borderColor: "border-slate-500/40",
     badgeBg: "bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
@@ -351,6 +352,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   onOpenUpgradeModal,
   onOpenCapstoneModal,
   onOpenCertificateModal,
+  onOpenGlossary,
 }) => {
   const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
   const userTier = progress.userTier || 'free';
@@ -696,15 +698,27 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           </button>
         </div>
 
-        <div className="w-full sm:w-80 relative">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569] dark:text-[#C0CAD8]" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder={t('roadmap.searchPlaceholder')}
-            className="w-full min-h-[42px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl pl-10 pr-4 py-2 text-xs sm:text-[13px] text-[#17212F] dark:text-white placeholder-[#475569] dark:placeholder-[#C0CAD8] focus:outline-none focus:border-[#A94F00] dark:focus:border-[#FFC15C] transition-colors"
-          />
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+          {onOpenGlossary && (
+            <button
+              type="button"
+              onClick={onOpenGlossary}
+              className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] hover:border-[#A94F00] dark:hover:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00] text-xs font-bold text-[#17212F] dark:text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-colors shrink-0"
+            >
+              <BookOpen className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
+              <span>Glosarium (20 Modul)</span>
+            </button>
+          )}
+          <div className="w-full sm:w-80 relative">
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569] dark:text-[#C0CAD8]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder={t('roadmap.searchPlaceholder')}
+              className="w-full min-h-[44px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl pl-10 pr-4 py-2 text-xs sm:text-[13px] text-[#17212F] dark:text-white placeholder-[#475569] dark:placeholder-[#C0CAD8] focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] dark:focus-visible:outline-[#FFC15C] focus:border-[#A94F00] dark:focus:border-[#FFC15C] transition-colors"
+            />
+          </div>
         </div>
       </div>
 
@@ -1190,7 +1204,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
         {/* CERTIFICATION & GRADUATION SECTION */}
         {(() => {
-          const requiredModulesCount = hasTier2 ? 18 : 10;
+          const requiredModulesCount = hasTier2 ? 20 : 10;
           const isFullyCompleted = completedCount >= requiredModulesCount;
           const certPercent = Math.min(100, Math.round((completedCount / requiredModulesCount) * 100));
           const rawCapStatus = (progress.capstoneStatus || (progress.capstoneSubmission ? 'submitted' : 'not_started')).toLowerCase();
@@ -1225,7 +1239,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     </h3>
                     <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] max-w-2xl leading-relaxed">
                       {userTier === 'free'
-                        ? 'Sertifikat kelulusan tersedia mulai Paket Tier 1 (10 Modul) dan Tier 2 (18 Modul + Capstone). Upgrade paket Anda untuk membuka akses penuh.'
+                        ? 'Sertifikat kelulusan tersedia mulai Paket Tier 1 (10 Modul) dan Tier 2 (20 Modul + Capstone). Upgrade paket Anda untuk membuka akses penuh.'
                         : isFullyCompleted
                         ? 'Seluruh kurikulum telah selesai. Anda dapat mencetak sertifikat digital dan transkrip akademik terakreditasi.'
                         : `Selesaikan ${requiredModulesCount - completedCount} modul tersisa untuk membuka penerbitan sertifikat digital dan transkrip akademik.`}
@@ -1245,7 +1259,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                         {hasTier2
                           ? isCapApproved
                             ? 'Cetak Sertifikat CAAI'
-                            : 'Unduh Sertifikat Completion (18 JP)'
+                            : 'Unduh Sertifikat Completion (20 JP)'
                           : 'Unduh Sertifikat & Transkrip (10 JP)'}
                       </span>
                     </button>
@@ -1307,7 +1321,6 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         })()}
       </div>
       {/* NODE CLICK PREVIEW MODAL                                                  */}
-      {/* ========================================================================= */}
       {selectedNodeModule && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80"
@@ -1376,9 +1389,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         </div>
       )}
 
-      {/* ========================================================================= */}
       {/* TREASURE CHEST UNBOXING MODAL                                             */}
-      {/* ========================================================================= */}
       {unboxedChest && (() => {
         const isClaimed = allOpenedChestIds.includes(unboxedChest.id);
         return (
@@ -1471,9 +1482,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         );
       })()}
 
-      {/* ========================================================================= */}
       {/* CHECKPOINT MILESTONE MODAL                                                */}
-      {/* ========================================================================= */}
       {activeCheckpoint && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70"
@@ -1522,9 +1531,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         </div>
       )}
 
-      {/* ========================================================================= */}
       {/* FINAL GRADUATION CELEBRATION MODAL (CERTIFICATE)                         */}
-      {/* ========================================================================= */}
       {showGraduationModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/75 overflow-y-auto"
@@ -1566,7 +1573,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     Praktisi LLM Master
                   </h2>
                   <p className="text-xs text-[#C0CAD8] max-w-lg mx-auto leading-relaxed">
-                    Atas penyelesaian seluruh <strong className="text-white">18 Modul Pembelajaran AI Navigator</strong> serta asesmen interaktif pada program AI Navigator.
+                    Atas penyelesaian seluruh <strong className="text-white">20 Modul Pembelajaran AI Navigator</strong> serta asesmen interaktif pada program AI Navigator.
                   </p>
                 </div>
 
@@ -1631,7 +1638,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       
                       ctx.fillStyle = '#94a3b8';
                       ctx.font = '14px Arial';
-                      ctx.fillText('Atas keberhasilan menyelesaikan seluruh 18 Modul Pembelajaran AI Interaktif,', canvas.width / 2, 400);
+                      ctx.fillText('Atas keberhasilan menyelesaikan seluruh 20 Modul Pembelajaran AI Interaktif,', canvas.width / 2, 400);
                       ctx.fillText('mengumpulkan seluruh Peti Karun Spesialis, dan meraih nilai kuis tertinggi.', canvas.width / 2, 430);
                       
                       ctx.fillStyle = '#64748b';

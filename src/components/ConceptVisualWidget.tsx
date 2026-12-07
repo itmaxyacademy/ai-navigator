@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Film, Pause, Play, Sliders, CheckSquare, Square } from 'lucide-react';
+import { Sparkles, Pause, Play, Sliders, CheckSquare, Square } from 'lucide-react';
 import { MODULE_VISUALS, VisualNodeItem } from '../data/moduleVisualData';
+import { MODULE_ANIMATION_SCENES } from '../data/moduleAnimationScenes';
+import { ModuleAnimationStage } from './ModuleAnimationStage';
 
 interface ConceptVisualWidgetProps {
   moduleId: number;
@@ -31,35 +33,46 @@ const TONE_MAP: Record<NonNullable<VisualNodeItem['tone']>, { bar: string; badge
 
 const TEMP_DISTRIBUTIONS: Record<string, { word: string; pct: number; bar: string }[]> = {
   '0.1': [
-    { word: 'terukur', pct: 72, bar: 'bg-emerald-500' },
-    { word: 'kreatif', pct: 16, bar: 'bg-[#FFB034]' },
-    { word: 'fokus', pct: 8, bar: 'bg-sky-500' },
-    { word: 'berani', pct: 4, bar: 'bg-violet-400' },
+    { word: 'terukur', pct: 92, bar: 'bg-emerald-500' },
+    { word: 'kreatif', pct: 5, bar: 'bg-[#FFB034]' },
+    { word: 'fokus', pct: 2, bar: 'bg-sky-500' },
+    { word: 'berani', pct: 1, bar: 'bg-violet-400' },
   ],
   '0.6': [
-    { word: 'terukur', pct: 48, bar: 'bg-emerald-500' },
-    { word: 'kreatif', pct: 26, bar: 'bg-[#FFB034]' },
-    { word: 'fokus', pct: 16, bar: 'bg-sky-500' },
-    { word: 'berani', pct: 10, bar: 'bg-violet-400' },
+    { word: 'terukur', pct: 55, bar: 'bg-emerald-500' },
+    { word: 'kreatif', pct: 25, bar: 'bg-[#FFB034]' },
+    { word: 'fokus', pct: 13, bar: 'bg-sky-500' },
+    { word: 'berani', pct: 7, bar: 'bg-violet-400' },
   ],
   '0.9': [
-    { word: 'terukur', pct: 34, bar: 'bg-emerald-500' },
-    { word: 'kreatif', pct: 28, bar: 'bg-[#FFB034]' },
-    { word: 'fokus', pct: 21, bar: 'bg-sky-500' },
-    { word: 'berani', pct: 17, bar: 'bg-violet-400' },
+    { word: 'terukur', pct: 32, bar: 'bg-emerald-500' },
+    { word: 'kreatif', pct: 27, bar: 'bg-[#FFB034]' },
+    { word: 'fokus', pct: 23, bar: 'bg-sky-500' },
+    { word: 'berani', pct: 18, bar: 'bg-violet-400' },
   ],
 };
 
 export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ moduleId }) => {
   const config = MODULE_VISUALS[moduleId];
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const animScene = MODULE_ANIMATION_SCENES[moduleId];
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const [isInView, setIsInView] = useState(true);
+  const [isPaused, setIsPaused] = useState(() =>
+    typeof window !== 'undefined'
+      ? Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+      : false
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [enabledLayerIds, setEnabledLayerIds] = useState<string[]>([]);
 
   useEffect(() => {
     setActiveIndex(0);
-    setIsPaused(false);
+    setActiveStep(0);
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    setIsPaused(prefersReduced);
     const defaultConfig = MODULE_VISUALS[moduleId];
     if (defaultConfig?.kind === 'layers' && defaultConfig.items.length > 0) {
       setEnabledLayerIds([defaultConfig.items[0].id]);
@@ -68,45 +81,40 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
     }
   }, [moduleId]);
 
-  // Pause background VP9 WebM decoding when scrolled out of viewport
+  // Pause pure-code animation timer when scrolled out of viewport
   useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid || typeof IntersectionObserver === 'undefined') return;
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      vid.pause();
-      setIsPaused(true);
-      return;
-    }
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting && !vid.paused) {
-          vid.pause();
-          setIsPaused(true);
-        }
+        setIsInView(entry.isIntersecting);
       },
       { threshold: 0.1 }
     );
-    obs.observe(vid);
+    obs.observe(el);
     return () => obs.disconnect();
   }, [moduleId]);
 
+  useEffect(() => {
+    if (isPaused || !isInView || !animScene || animScene.stepCount <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % animScene.stepCount);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [isPaused, isInView, animScene]);
+
   if (!config) return null;
 
-  const videoSrc = `${import.meta.env.BASE_URL}${config.webmFile}`;
   const activeItem = config.items[activeIndex] || config.items[0];
   const activeTone = TONE_MAP[activeItem?.tone || 'amber'];
 
   const togglePlayPause = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (vid.paused) {
-      vid.play().catch(() => {});
-      setIsPaused(false);
-    } else {
-      vid.pause();
-      setIsPaused(true);
-    }
+    setIsPaused((prev) => !prev);
+  };
+
+  const handleSelectStep = (idx: number) => {
+    setActiveStep(idx);
+    setIsPaused(true);
   };
 
   const toggleLayer = (id: string) => {
@@ -123,19 +131,22 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
 
   return (
     <section className="space-y-6" aria-label={`Ilustrasi dan eksplorasi visual modul ${moduleId}`}>
-      {/* 1. WEBM CONTEXTUAL ANIMATION CARD */}
-      <div className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 sm:p-6 space-y-4">
+      {/* 1. PURE-CODE CONTEXTUAL ANIMATION CARD */}
+      <div
+        ref={stageRef}
+        className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 sm:p-6 space-y-4"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-[#A94F00] dark:text-[#FFC15C] shrink-0">
-              <Film className="w-4 h-4" />
+              <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white truncate">
-                {config.webmTitle}
+                {config.animTitle}
               </h2>
               <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-                Ilustrasi visual bergerak (WebM)
+                Ilustrasi visual interaktif (React + SVG): klik kartu atau titik tahap untuk inspeksi
               </p>
             </div>
           </div>
@@ -150,26 +161,16 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
           </button>
         </div>
 
-        <div className="rounded-xl overflow-hidden border border-[#D7DEE7] dark:border-[#344154] bg-[#111722] aspect-video">
-          <video
-            key={videoSrc}
-            ref={videoRef}
-            src={videoSrc}
-            preload="metadata"
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls
-            onPlay={() => setIsPaused(false)}
-            onPause={() => setIsPaused(true)}
-            aria-label={config.webmTitle}
-            className="w-full h-full object-contain"
+        {animScene && (
+          <ModuleAnimationStage
+            scene={animScene}
+            activeStep={activeStep}
+            onSelectStep={handleSelectStep}
           />
-        </div>
+        )}
 
         <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
-          {config.webmCaption}
+          {config.animCaption}
         </p>
       </div>
 
@@ -216,8 +217,8 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
 
             <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] space-y-3">
               <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
-                <span className="text-[#475569] dark:text-[#C0CAD8] font-sans font-semibold mr-1">Token:</span>
-                {['Strategi', '·pemas', 'aran', '·UMKM', '·harus'].map((tk) => (
+                <span className="text-[#475569] dark:text-[#C0CAD8] font-sans font-semibold mr-1">Potongan kata:</span>
+                {['Strategi', 'pemasaran', 'UMKM', 'harus'].map((tk) => (
                   <span
                     key={tk}
                     className="px-2 py-0.5 rounded-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9]"

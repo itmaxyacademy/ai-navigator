@@ -1,7 +1,53 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Play, Pause, Sparkles } from 'lucide-react';
+import { Play, Pause, Sparkles } from 'lucide-react';
 import { DiagramNode, DiagramTone, getLessonDiagram } from '../data/lessonDiagrams';
 import { useTranslation } from '../i18n/translations';
+
+const FlowConnector: React.FC<{ active: boolean }> = ({ active }) => (
+  <div className="flex items-center justify-center shrink-0" aria-hidden="true">
+    {/* Desktop horizontal SVG connector */}
+    <svg viewBox="0 0 32 16" fill="none" className="hidden md:block w-7 h-4">
+      <circle cx="3" cy="8" r="2" fill={active ? '#FFB034' : '#94A3B8'} opacity={active ? 1 : 0.45} />
+      <line
+        x1="5"
+        y1="8"
+        x2="23"
+        y2="8"
+        stroke={active ? '#FFB034' : '#94A3B8'}
+        strokeOpacity={active ? 1 : 0.45}
+        strokeWidth={active ? 2.2 : 1.5}
+        strokeDasharray={active ? '4 2.5' : undefined}
+      >
+        {active && <animate attributeName="stroke-dashoffset" from="13" to="0" dur="0.9s" repeatCount="indefinite" />}
+      </line>
+      <polygon
+        points="30,8 22,3.5 22,12.5"
+        fill={active ? '#FFB034' : '#94A3B8'}
+        opacity={active ? 1 : 0.45}
+      />
+    </svg>
+    {/* Mobile vertical SVG connector */}
+    <svg viewBox="0 0 16 24" fill="none" className="md:hidden w-4 h-5">
+      <line
+        x1="8"
+        y1="2"
+        x2="8"
+        y2="16"
+        stroke={active ? '#FFB034' : '#94A3B8'}
+        strokeOpacity={active ? 1 : 0.45}
+        strokeWidth={active ? 2.2 : 1.5}
+        strokeDasharray={active ? '3.5 2.5' : undefined}
+      >
+        {active && <animate attributeName="stroke-dashoffset" from="12" to="0" dur="0.9s" repeatCount="indefinite" />}
+      </line>
+      <polygon
+        points="8,22 3.5,14.5 12.5,14.5"
+        fill={active ? '#FFB034' : '#94A3B8'}
+        opacity={active ? 1 : 0.45}
+      />
+    </svg>
+  </div>
+);
 
 interface LessonSectionDiagramProps {
   moduleId: number;
@@ -110,50 +156,74 @@ export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ modu
         </div>
 
         {cycleLength > 1 && (
-          <button
-            type="button"
-            onClick={() => setIsPlaying((p) => !p)}
-            className="min-h-[44px] px-3 py-2 rounded-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-xs font-semibold text-[#17212F] dark:text-[#F1F5F9] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
-          >
-            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-            <span>{isPlaying ? t('overview.diagramPause') : t('overview.diagramPlay')}</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:flex items-center gap-1" aria-hidden="true">
+              {Array.from({ length: cycleLength }, (_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => {
+                    setActiveIdx(idx);
+                    setIsPlaying(false);
+                  }}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeIdx
+                      ? 'w-4 bg-[#A94F00] dark:bg-[#FFB034]'
+                      : 'w-1.5 bg-[#D7DEE7] dark:bg-[#344154]'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsPlaying((p) => !p)}
+              className="min-h-[44px] px-3 py-2 rounded-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-xs font-semibold text-[#17212F] dark:text-[#F1F5F9] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span>{isPlaying ? t('overview.diagramPause') : t('overview.diagramPlay')}</span>
+            </button>
+          </div>
         )}
       </div>
 
       {spec.kind === 'flow' && (
-        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-1.5">
           {spec.steps.map((step, idx) => (
             <React.Fragment key={`${step.label}-${idx}`}>
               <div className="flex-1 min-w-0">{renderNodeCard(step, idx, true)}</div>
-              {idx < spec.steps.length - 1 && (
-                <div className="flex items-center justify-center shrink-0 text-[#A94F00] dark:text-[#FFC15C]">
-                  <ArrowRight
-                    className={`w-4 h-4 rotate-90 md:rotate-0 transition-transform duration-300 ${
-                      idx === activeIdx ? 'scale-125 opacity-100' : 'opacity-45'
-                    }`}
-                  />
-                </div>
-              )}
+              {idx < spec.steps.length - 1 && <FlowConnector active={idx === activeIdx} />}
             </React.Fragment>
           ))}
         </div>
       )}
 
       {spec.kind === 'pillars' && (
-        <div
-          className={`grid grid-cols-1 sm:grid-cols-2 ${
-            spec.items.length >= 5 ? 'lg:grid-cols-5' : spec.items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-          } gap-2.5`}
-        >
-          {spec.items.map((item, idx) => (
-            <div
-              key={`${item.label}-${idx}`}
-              className={idx === 0 ? 'sm:col-span-2 lg:col-span-1 rounded-xl ring-1 ring-[#FF8400]/35' : ''}
-            >
-              {renderNodeCard(item, idx, true)}
-            </div>
-          ))}
+        <div className="space-y-1.5">
+          {/* Unified structural header line linking pillars */}
+          <div className="hidden lg:flex items-center px-10" aria-hidden="true">
+            <div className="w-2 h-2 rounded-full bg-[#FFB034]" />
+            <div className="flex-1 h-px bg-gradient-to-r from-[#FFB034] via-[#94A3B8]/50 to-[#94A3B8]/40" />
+            <div className="w-2 h-2 rounded-full bg-[#94A3B8]/60" />
+          </div>
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 ${
+              spec.items.length >= 5 ? 'lg:grid-cols-5' : spec.items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+            } gap-2.5`}
+          >
+            {spec.items.map((item, idx) => (
+              <div key={`${item.label}-${idx}`} className="relative">
+                <div
+                  className={`hidden lg:block w-px h-2 mx-auto ${
+                    idx === activeIdx ? 'bg-[#FFB034]' : 'bg-[#D7DEE7] dark:bg-[#344154]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <div className={idx === 0 ? 'sm:col-span-2 lg:col-span-1 rounded-xl ring-1 ring-[#FF8400]/35' : ''}>
+                  {renderNodeCard(item, idx, true)}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -161,32 +231,35 @@ export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ modu
         <div
           className={`grid grid-cols-1 ${
             spec.columns.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
-          } gap-3`}
+          } gap-3 relative`}
         >
           {spec.columns.map((col, idx) => {
             const tone = NODE_TONES[col.tone];
             return (
               <div
                 key={`${col.heading}-${idx}`}
-                className="p-3.5 rounded-xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] space-y-2"
+                className="overflow-hidden rounded-xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154]"
               >
-                <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#D7DEE7] dark:border-[#344154]">
-                  <span className="text-xs font-bold text-[#17212F] dark:text-white">{col.heading}</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${tone.tag}`}>
-                    {col.badge}
-                  </span>
+                <div className={`h-1 w-full ${tone.dot}`} aria-hidden="true" />
+                <div className="p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#D7DEE7] dark:border-[#344154]">
+                    <span className="text-xs font-bold text-[#17212F] dark:text-white">{col.heading}</span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${tone.tag}`}>
+                      {col.badge}
+                    </span>
+                  </div>
+                  <ul className="space-y-1.5">
+                    {col.points.map((pt, pIdx) => (
+                      <li
+                        key={pIdx}
+                        className="font-reading flex items-start gap-2 text-[11.5px] sm:text-xs text-[#475569] dark:text-[#C0CAD8] leading-snug"
+                      >
+                        <span className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${tone.dot}`} />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-1.5">
-                  {col.points.map((pt, pIdx) => (
-                    <li
-                      key={pIdx}
-                      className="flex items-start gap-2 text-[11px] sm:text-xs text-[#475569] dark:text-[#C0CAD8] leading-snug"
-                    >
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${tone.dot}`} />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             );
           })}
@@ -240,13 +313,24 @@ export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ modu
       )}
 
       {spec.kind === 'quadrant' && (
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8]">
-            <span>{spec.yAxis}</span>
-            <span>{spec.xAxis}</span>
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono font-bold text-[#A94F00] dark:text-[#FFC15C]">
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden="true">↑</span>
+              <span>{spec.yAxis}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#475569] dark:text-[#C0CAD8]">
+              <span>{spec.xAxis}</span>
+              <span aria-hidden="true">→</span>
+            </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {spec.cells.map((cell, idx) => renderNodeCard(cell, idx, false))}
+          <div className="relative pl-3 pb-3 border-l-2 border-b-2 border-[#94A3B8]/60 dark:border-[#475569] rounded-bl-lg">
+            {/* Crosshair lines on tablet/desktop */}
+            <div className="hidden sm:block absolute inset-y-0 left-1/2 w-px border-l border-dashed border-[#CBD5E1] dark:border-[#344154] pointer-events-none" aria-hidden="true" />
+            <div className="hidden sm:block absolute inset-x-0 top-1/2 h-px border-t border-dashed border-[#CBD5E1] dark:border-[#344154] pointer-events-none" aria-hidden="true" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 relative">
+              {spec.cells.map((cell, idx) => renderNodeCard(cell, idx, false))}
+            </div>
           </div>
         </div>
       )}

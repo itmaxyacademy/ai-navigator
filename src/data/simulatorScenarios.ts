@@ -23,7 +23,7 @@ export interface ModuleMatrixConfig {
 }
 
 /** Modules focused on conceptual classification/decision case studies rather than a tool playground. */
-export const CASE_STUDY_MODULE_IDS = new Set([1, 3, 4, 5, 8]);
+export const CASE_STUDY_MODULE_IDS = new Set([1, 3, 4, 5, 8, 19, 20]);
 
 export function isCaseStudyModule(moduleId: number): boolean {
   return CASE_STUDY_MODULE_IDS.has(moduleId);
@@ -126,7 +126,7 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
             label: 'Aktifkan Grounding / Lampirkan PDF resmi + instruksi "katakan tidak tahu jika tidak ada"',
             isOptimal: true,
             outputPreview: 'Output Terverifikasi: Mengutip pasal persis dari dokumen PDF terlampir disertai kutipan sumber.',
-            feedback: 'Tepat (Calibrated Trust): Batas pengetahuan diatasi dengan sumber eksternal yang dapat diaudit.',
+            feedback: 'Tepat (Kepercayaan Terukur): Batas pengetahuan diatasi dengan memberi dokumen sumber yang bisa dicek.',
           },
         ],
       },
@@ -134,7 +134,7 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
         id: 'm3-s2',
         title: 'Skenario 2: Ringkas Laporan 80 Halaman + Ekstrak JSON Ketat',
         inputSummary: 'Prompt tunggal mengirim seluruh 80 halaman plus 8 aturan format sekaligus.',
-        questionPrompt: 'Bagaimana memitigasi tabrakan memori kerja (context window) dan keterarahan (steerability)?',
+        questionPrompt: 'Bagaimana mencegah obrolan penuh dan format instruksi berantakan?',
         options: [
           {
             id: 'a',
@@ -160,7 +160,7 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
         options: [
           {
             id: 'a',
-            label: 'Minta AI menulis rumus spreadsheet / skrip kalkulasi yang dijalankan mesin hitung deterministik',
+            label: 'Minta AI menulis rumus spreadsheet / kode hitungan yang dijalankan kalkulator program pasti',
             isOptimal: true,
             outputPreview: 'Output Terverifikasi: AI menghasilkan rumus Excel/Python yang dapat diaudit dan dihitung presisi.',
             feedback: 'Tepat: LLM unggul menyusun rumus logika, sedangkan perhitungan aritmetika presisi diserahkan ke kalkulator/kode.',
@@ -387,9 +387,9 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
         options: [
           {
             id: 'a',
-            label: 'Drive = Read-Only (folder proyek saja); Slack = Wajib Konfirmasi (Elicitation) sebelum mengirim pesan ke kanal',
+            label: 'Drive = Baca Saja (folder proyek terkait); Slack = Wajib Konfirmasi Manusia sebelum mengirim pesan',
             isOptimal: true,
-            outputPreview: 'Log Eksekusi: [READ] Drive/Proyek-A -> [PAUSE ELICITATION] Tampilkan draf pesan Slack -> Menunggu klik "Setujui Kirim" dari pengguna.',
+            outputPreview: 'Log Eksekusi: [BACA] Drive/Proyek-A -> [JEDA KONFIRMASI] Tampilkan draf pesan Slack -> Menunggu klik "Setujui Kirim" dari pengguna.',
             feedback: 'Tepat. Membatasi ruang lingkup folder baca dan mewajibkan konfirmasi sebelum mengirim pesan mencegah penyebaran draf yang salah.',
           },
           {
@@ -533,10 +533,10 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
         options: [
           {
             id: 'a',
-            label: 'Tim Kreatif -> Google Flow (atau Muse Video); Tim Software -> Google Antigravity IDE (atau Qwen-Coder via Hugging Face/vLLM)',
+            label: 'Tim Kreatif -> Google Flow (atau Muse Video); Tim Software -> Google Antigravity IDE (atau Qwen-Coder di server privat)',
             isOptimal: true,
             outputPreview: 'Pemetaan Tepat: Flow menangani video sinematik; Antigravity mengorkestrasi agen coding paralel; Muse AI untuk agen VM tugas web privat.',
-            feedback: 'Tepat. Setiap platform pada lanskap 2027 memiliki spesialisasi tugas yang jelas.',
+            feedback: 'Tepat. Setiap platform pada lanskap AI modern memiliki spesialisasi tugas yang jelas.',
           },
           {
             id: 'b',
@@ -544,6 +544,196 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
             isOptimal: false,
             outputPreview: 'Salah kaprah: all-MiniLM-L6-v2 di Hugging Face adalah model embedding vektor untuk pencarian RAG, bukan pembuat video atau agen coding.',
             feedback: 'Penting diperhatikan: angka unduhan tinggi di Hugging Face sering berasal dari model utilitas RAG seperti embedding, bukan model video.',
+          },
+        ],
+      },
+    ],
+  },
+  19: {
+    moduleId: 19,
+    labTitle: 'Lab Studi Kasus Kompendium 50 Kosakata AI',
+    labSubtitle: 'Terapkan 50 istilah Kompendium Maxy Academy untuk memilih solusi tepat di 4 situasi nyata berikut.',
+    scenarios: [
+      {
+        id: 'm19-s1',
+        title: 'Kasus 1: Skor Akurasi 99% Saat Latihan, Gagal Total di Dunia Nyata',
+        inputSummary: 'Tim melatih model prediksi kredit memakai Dataset lama lalu mengujinya dengan kumpulan data yang sama persis dengan Training Data.',
+        questionPrompt: 'Tahap pemisahan data mana yang dilanggar menurut Kompendium?',
+        options: [
+          {
+            id: 'a',
+            label: 'Melanggar pemisahan Validation Data & Test Data yang terisolasi dari Training Data',
+            isOptimal: true,
+            outputPreview: 'Diagnosis: Model hanya menghafal soal latihan. Test Data wajib dikunci terpisah agar Evaluasi Model sebelum Inference jujur.',
+            feedback: 'Tepat. Test Data ibarat soal ujian akhir yang tidak pernah dipakai saat belajar, sehingga kemampuan generalisasi model benar-benar teruji.',
+          },
+          {
+            id: 'b',
+            label: 'Kesalahan terjadi karena lupa menaikkan jumlah token di Text-to-Speech',
+            isOptimal: false,
+            outputPreview: 'Kurang tepat: Text-to-Speech mengubah teks menjadi suara, bukan alat audit kebocoran data evaluasi.',
+            feedback: 'Keliru. Evaluasi kinerja prediksi model bergantung pada pemisahan jujur antara Training, Validation, dan Test Data.',
+          },
+        ],
+      },
+      {
+        id: 'm19-s2',
+        title: 'Kasus 2: Menjawab Kebijakan Produk Terbaru Tanpa Mengarang Fakta',
+        inputSummary: 'Perusahaan punya 150 PDF katalog & garansi terbaru yang berubah tiap bulan dan ingin asisten menjawab akurat tanpa halusinasi.',
+        questionPrompt: 'Kombinasi kosakata Kompendium mana yang menjadi solusi utama?',
+        options: [
+          {
+            id: 'a',
+            label: 'Embedding + Vector Database + Retrieval-Augmented Generation (RAG)',
+            isOptimal: true,
+            outputPreview: 'Arsitektur Tepat: Dokumen diubah menjadi Embedding di Vector Database lalu ditarik oleh RAG sebelum LLM menyusun jawaban.',
+            feedback: 'Benar. RAG membuat LLM membuka dokumen referensi terkini terlebih dahulu alih-alih menebak dari memori lama.',
+          },
+          {
+            id: 'b',
+            label: 'Mematikan Prompt dan hanya memakai Unsupervised Learning tanpa dokumen',
+            isOptimal: false,
+            outputPreview: 'Tidak sesuai: Tanpa dokumen referensi, model tetap berisiko mengalami Hallucination.',
+            feedback: 'Kurang tepat. Unsupervised Learning berguna menemukan klaster pola alami, bukan memasok fakta katalog terbaru.',
+          },
+        ],
+      },
+      {
+        id: 'm19-s3',
+        title: 'Kasus 3: Membedakan Chatbot Biasa dengan AI Agent Otomatis',
+        inputSummary: 'Sebuah sistem menerima target "rekap omzet cabang", lalu memilih langkah memakai kalkulator, menarik database internal, dan menyusun draf email.',
+        questionPrompt: 'Konsep Kompendium mana yang paling tepat menggambarkan kemampuan tersebut?',
+        options: [
+          {
+            id: 'a',
+            label: 'AI Agent dengan Tool Use dalam batas akses yang ditetapkan',
+            isOptimal: true,
+            outputPreview: 'Tepat: AI Agent merencanakan langkah dan mengaktifkan Tool Use (kalkulator & akses data) sesuai batasan izin.',
+            feedback: 'Benar. Kemampuan AI Agent bergantung pada Tool Use dan batas keamanan yang diberikan pengelola.',
+          },
+          {
+            id: 'b',
+            label: 'Artificial General Intelligence (AGI) yang sudah memiliki kesadaran pribadi',
+            isOptimal: false,
+            outputPreview: 'Kurang tepat: AGI masih bersifat hipotetis dan AI modern tidak memiliki kesadaran atau emosi pribadi.',
+            feedback: 'Keliru. Sistem ini merupakan agen AI terarah untuk tugas spesifik (masih dalam lingkup Narrow + Tool Use), bukan AGI sadar diri.',
+          },
+        ],
+      },
+      {
+        id: 'm19-s4',
+        title: 'Kasus 4: Jawaban Lancar tetapi Salah ("Indonesia Memiliki 10 Bulan")',
+        inputSummary: 'Sebuah sistem AI menulis laporan meyakinkan yang menyisipkan angka dan klaim palsu tanpa rujukan.',
+        questionPrompt: 'Istilah masalah & pengaman utamanya dalam Kompendium adalah:',
+        options: [
+          {
+            id: 'a',
+            label: 'Hallucination -> atasi dengan verifikasi sumber tepercaya, Explainability & Human Oversight (Review/Stop)',
+            isOptimal: true,
+            outputPreview: 'Mitigasi Tepat: Periksa klaim ke sumber asli, telusuri faktor penentu (Explainability), dan tahan pengiriman lewat Human Oversight.',
+            feedback: 'Tepat sekali. Hallucination terdengar fasih namun keliru; Human Oversight memastikan kendali Review & Stop tetap di manusia.',
+          },
+          {
+            id: 'b',
+            label: 'Tokenization -> biarkan langsung tayang otomatis karena kalimatnya sudah rapi',
+            isOptimal: false,
+            outputPreview: 'Berisiko tinggi: Kefasihan bahasa LLM tidak menjamin kebenaran fakta.',
+            feedback: 'Keliru. Jawaban lancar tanpa bukti adalah ciri Hallucination yang wajib diaudit manusia.',
+          },
+        ],
+      },
+    ],
+  },
+  20: {
+    moduleId: 20,
+    labTitle: 'Lab Pemilihan 100+ AI Tools Lintas 20 Bidang',
+    labSubtitle: 'Pilih kombinasi AI Tool gratis/freemium dan pemeriksaan wajib yang paling tepat untuk 4 kasus kerja berikut.',
+    scenarios: [
+      {
+        id: 'm20-s1',
+        title: 'Kasus 1: Menyusun Tinjauan Pustaka Ilmiah & Verifikasi Sitasi',
+        inputSummary: 'Mahasiswa S2 atau peneliti butuh memetakan paper peer-reviewed, hubungan antar-penulis, dan ringkasan studi ilmiah tepercaya.',
+        questionPrompt: 'Kelompok AI Tools manakah yang paling tepat?',
+        options: [
+          {
+            id: 'a',
+            label: 'Consensus, Elicit, Semantic Scholar, atau ResearchRabbit (lalu tetap baca paper aslinya)',
+            isOptimal: true,
+            outputPreview: 'Pilihan Tepat: Tool Bidang 03 (Academic Research) memetakan studi ilmiah & jejaring sitasi untuk ditinjau ulang langsung pada paper aslinya.',
+            feedback: 'Tepat. AI mempercepat penelusuran literatur, tetapi pembacaan paper dan pemeriksaan kutipan tetap wajib.',
+          },
+          {
+            id: 'b',
+            label: 'Suno dan Midjourney/Ideogram karena bisa membuat lagu dan poster presentasi',
+            isOptimal: false,
+            outputPreview: 'Salah bidang: Suno adalah pembuat musik (Bidang 11) dan Ideogram adalah pembuat gambar (Bidang 08), bukan penelusur paper ilmiah.',
+            feedback: 'Kurang tepat. Sesuaikan alat dengan kategori pekerjaannya (Bidang 03 untuk Academic Research).',
+          },
+        ],
+      },
+      {
+        id: 'm20-s2',
+        title: 'Kasus 2: Merekam Rapat Daring Tim & Membuat Notulen Otomatis',
+        inputSummary: 'Tim proyek ingin memakai Fathom / tl;dv / Otter.ai untuk merangkum keputusan rapat bersama klien eksternal.',
+        questionPrompt: 'Prosedur apa yang wajib dipenuhi sebelum mengaktifkan alat notulen AI tersebut?',
+        options: [
+          {
+            id: 'a',
+            label: 'Memberi tahu dan memastikan seluruh peserta rapat menyetujui perekaman, serta mengecek batas menit paket gratis',
+            isOptimal: true,
+            outputPreview: 'Prosedur Aman: Transparansi izin rekam dipenuhi, privasi diskusi klien dihormati, dan kuota menit terpantau.',
+            feedback: 'Tepat. Bidang 10 & 15 menekankan persetujuan peserta sebelum merekam serta pengecekan dukungan bahasa dan batas menit.',
+          },
+          {
+            id: 'b',
+            label: 'Menjalankan bot perekam diam-diam tanpa memberi tahu peserta agar rapat terasa santai',
+            isOptimal: false,
+            outputPreview: 'Pelanggaran etika & privasi: Perekaman rapat wajib diketahui dan disetujui peserta.',
+            feedback: 'Keliru. Selalu minta persetujuan peserta rapat sebelum mengaktifkan transkripsi atau perekaman AI.',
+          },
+        ],
+      },
+      {
+        id: 'm20-s3',
+        title: 'Kasus 3: Membuat Lagu & Visual Kampanye Iklan Berbayar dari Tool Freemium',
+        inputSummary: 'Tim kreatif mencoba paket gratis Suno/Udio untuk musik latar dan Leonardo/Firefly untuk gambar iklan komersial perusahaan.',
+        questionPrompt: 'Pemeriksaan wajib apa yang harus dilakukan sebelum kampanye ditayangkan?',
+        options: [
+          {
+            id: 'a',
+            label: 'Memeriksa hak penggunaan, syarat lisensi komersial, serta watermark/resolusi pada tier yang dipakai',
+            isOptimal: true,
+            outputPreview: 'Audit Komersial Tepat: Banyak paket gratis hanya untuk pemakaian non-komersial atau menyertakan watermark; wajib cek syarat lisensi dulu.',
+            feedback: 'Tepat sekali. Bidang 07, 08, 09, dan 11 mewajibkan pengecekan hak komersial dan batas ekspor sebelum publikasi.',
+          },
+          {
+            id: 'b',
+            label: 'Langsung menayangkan iklan karena semua hasil generasi AI otomatis bebas hak cipta komersial tanpa syarat paket',
+            isOptimal: false,
+            outputPreview: 'Berisiko hukum/take-down: Ketentuan lisensi komersial berbeda antartier gratis dan berbayar.',
+            feedback: 'Kurang tepat. Banyak penyedia musik & gambar membatasi hak komersial pada paket gratis.',
+          },
+        ],
+      },
+      {
+        id: 'm20-s4',
+        title: 'Kasus 4: Kapan Harus Upgrade dari Paket Gratis ke Paket Berbayar?',
+        inputSummary: 'Seorang staf sudah mencoba paket gratis NotebookLM, Perplexity, dan Bolt.new untuk tugas mingguannya.',
+        questionPrompt: 'Kapan keputusan upgrade ke paket berbayar menjadi langkah yang paling masuk akal?',
+        options: [
+          {
+            id: 'a',
+            label: 'Setelah menguji di tugas nyata dan terbukti batas kuota, ekspor, lisensi, atau wilayah di paket gratis benar-benar menghambat',
+            isOptimal: true,
+            outputPreview: 'Keputusan Ekonomis Tepat: Pilih kebutuhan -> Uji gratis -> Verifikasi hasil -> Upgrade hanya jika batas paket menghambat pekerjaan.',
+            feedback: 'Tepat. Prinsip halaman penutup panduan mencegah langganan mubazir akibat ikut-ikutan tren.',
+          },
+          {
+            id: 'b',
+            label: 'Langsung berlangganan paket termahal semua aplikasi sebelum mencoba pekerjaan satu kali pun',
+            isOptimal: false,
+            outputPreview: 'Pemborosan biaya: Berlangganan sebelum menguji kecocokan pekerjaan berisiko menumpuk langganan tidak terpakai.',
+            feedback: 'Keliru. Selalu uji paket gratis dengan tugas nyata terlebih dahulu sebelum memutuskan upgrade.',
           },
         ],
       },

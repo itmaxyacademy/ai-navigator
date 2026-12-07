@@ -102,6 +102,11 @@ export const GeminiReplica: React.FC = () => {
   const [isDeepResearch, setIsDeepResearch] = useState(false);
   const [connectedWorkspaceApps, setConnectedWorkspaceApps] = useState<string[]>(['Google Drive', 'Google Docs']);
   const [activeToolDrawer, setActiveToolDrawer] = useState<'none' | 'gems' | 'apps'>('none');
+  const [toastNotice, setToastNotice] = useState<string | null>(null);
+  const showToastNotice = (msg: string) => {
+    setToastNotice(msg);
+    setTimeout(() => setToastNotice(null), 2600);
+  };
 
   // Modal State for Feature Explanations
   const [activeModal, setActiveModal] = useState<GeminiFeatureModalInfo | null>(null);
@@ -322,12 +327,21 @@ export const GeminiReplica: React.FC = () => {
     }
   };
 
-  const handleSendMessage = (e?: React.FormEvent) => {
+  const handleSendMessage = (
+    e?: React.FormEvent,
+    overrideText?: string,
+    opts?: { openCanvas?: boolean; deepResearch?: boolean }
+  ) => {
     if (e) e.preventDefault();
-    if (!inputValue.trim() || isGenerating) return;
+    const rawText = overrideText !== undefined ? overrideText : inputValue;
+    if (!rawText.trim() || isGenerating) return;
 
-    const userText = inputValue;
-    setInputValue('');
+    const userText = rawText.trim();
+    if (overrideText === undefined) setInputValue('');
+    const useCanvas = opts?.openCanvas ?? isCanvasOpen;
+    const useDeepResearch = opts?.deepResearch ?? isDeepResearch;
+    if (opts?.openCanvas) setIsCanvasOpen(true);
+    if (opts?.deepResearch) setIsDeepResearch(true);
 
     const newMsgId = Date.now().toString();
     setMessages((prev) => [...prev, { id: newMsgId, sender: 'user', text: userText }]);
@@ -337,15 +351,15 @@ export const GeminiReplica: React.FC = () => {
       let replyText = '';
       if (userText.toLowerCase().includes('drive') || userText.includes('@Drive') || userText.includes('@Google')) {
         replyText = `**[Connected Apps: ${connectedWorkspaceApps.join(', ') || 'Workspace'}]**\nSaya telah menelusuri berkas terkait di Google Drive Maxy Academy (**"SOP_Operasional_Q4.gdoc"** & **"Kurikulum_AI.pdf"**).\n\n• **Poin Utama**: Ditemukan 3 prosedur wajib serah terima dan panduan anonimisasi data pelanggan.\n• **Tindak Lanjut**: Buka panel **Canvas** di sebelah kanan jika Anda ingin menyunting langsung drafnya.`;
-      } else if (isDeepResearch || userText.toLowerCase().includes('deep research')) {
-        replyText = `**[Gemini Deep Research · 3 Langkah Selesai]**\n1. Merancang kueri riset terstruktur across 14 sumber web terpercaya.\n2. Membandingkan temuan adopsi AI di Asia Tenggara & regulasi lokal.\n3. **Kesimpulan Bersitasi**: Fokus utama organisasi pada 2026 adalah keamanan data (UU PDP), *Grounded AI*, dan otomatisasi *workflow* dengan pengawasan manusia. [Sumber 1, 4, 9]`;
+      } else if (useDeepResearch || userText.toLowerCase().includes('deep research')) {
+        replyText = `**[Gemini Deep Research · 3 Langkah Selesai]**\n1. Merancang kueri riset terstruktur across 14 sumber web terpercaya.\n2. Membandingkan temuan adopsi AI di Asia Tenggara & regulasi lokal.\n3. **Kesimpulan Bersitasi**: Fokus utama organisasi menuju 2028–2030 adalah keamanan data (UU PDP), *Grounded AI*, dan otomatisasi *workflow* dengan pengawasan manusia. [Sumber 1, 4, 9]`;
       } else if (userText.toLowerCase().includes('gambar') || userText.toLowerCase().includes('image')) {
         replyText = 'Menggunakan **Imagen 3**, konsep ilustrasi visual telah disiapkan sesuai deskripsi Anda dengan rasio 16:9 dan tata cahaya bersih.';
       } else {
         replyText = `Halo Maxy Academy! Sebagai **Gemini ${selectedModel}** (Persona aktif: **${activeGem}**), saya telah memproses instruksi: "${userText}".\n\n• **Apps Terhubung**: ${connectedWorkspaceApps.join(', ') || 'Belum ada'}\n• Anda bisa mengaktifkan **Canvas** di menu (+) untuk mengedit dokumen ini secara berdampingan.`;
       }
 
-      if (isCanvasOpen) {
+      if (useCanvas) {
         setCanvasContent(
           `# Hasil Iterasi Canvas (${activeGem})\n\nTopik: ${userText}\n\n- Ringkasan terstruktur siap disunting.\n- Gunakan tombol transformasi di atas panel Canvas untuk memoles panjang atau format tabel.`
         );
@@ -361,14 +375,17 @@ export const GeminiReplica: React.FC = () => {
         },
       ]);
       setIsGenerating(false);
-    }, 600);
+    }, 550);
   };
 
   return (
     <div className="relative w-full bg-[#131314] text-neutral-200 rounded-2xl border border-neutral-800 overflow-hidden shadow-lg flex flex-col font-sans select-none">
-      {/* ========================================================= */}
+      {toastNotice && (
+        <div className="absolute top-3 right-3 z-50 px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shadow-lg">
+          {toastNotice}
+        </div>
+      )}
       {/* TOP CONTROL BAR (View Mode Toggle & App Header) */}
-      {/* ========================================================= */}
       <div className="bg-[#1e1f20] border-b border-neutral-800/80 px-4 py-2.5 flex items-center justify-between text-xs text-neutral-400 z-10">
         <div className="flex items-center gap-2 flex-wrap max-w-full">
           {/* Gemini Spark Logo */}
@@ -406,17 +423,13 @@ export const GeminiReplica: React.FC = () => {
         </div>
       </div>
 
-      {/* ========================================================= */}
       {/* MAIN CONTAINER (DESKTOP / MOBILE CONTAINER) */}
-      {/* ========================================================= */}
       <div
         className={`relative w-full overflow-hidden transition-all duration-300 flex ${
           viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 rounded-3xl border-2 border-neutral-700 h-[620px] shadow-lg' : 'h-[620px]'
         }`}
       >
-        {/* ========================================================= */}
         {/* MOBILE HEADER (Only when viewMode === 'mobile') */}
-        {/* ========================================================= */}
         {viewMode === 'mobile' && (
           <div className="absolute top-0 left-0 right-0 h-13 bg-[#1e1f20] border-b border-neutral-800/80 px-3 flex items-center justify-between z-20">
             <div className="flex items-center gap-2 flex-wrap max-w-full">
@@ -459,9 +472,7 @@ export const GeminiReplica: React.FC = () => {
           </div>
         )}
 
-        {/* ========================================================= */}
         {/* SIDEBAR (DESKTOP PERSISTENT / MOBILE SLIDE-OUT) */}
-        {/* ========================================================= */}
         <aside
           className={`
             ${
@@ -644,9 +655,7 @@ export const GeminiReplica: React.FC = () => {
           />
         )}
 
-        {/* ========================================================= */}
         {/* MAIN CANVAS AREA */}
-        {/* ========================================================= */}
         <main className={`flex-1 bg-[#131314] flex flex-col relative overflow-hidden ${viewMode === 'mobile' ? 'pt-13' : ''}`}>
           {/* Top Left Sidebar Expand Toggle (Desktop Only when collapsed) */}
           {viewMode === 'desktop' && isSidebarCollapsed && (
@@ -784,35 +793,57 @@ export const GeminiReplica: React.FC = () => {
                   What's next, <span className="font-semibold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">Maxy Academy</span>?
                 </h1>
 
-                {/* Quick Suggestion Pills */}
-                <div className="flex flex-wrap justify-center gap-2 pt-2 text-xs">
-                  <button
-                    onClick={() => {
-                      setInputValue('@Drive Analisis draf kurikulum koding terbaru');
-                    }}
-                    className="px-3 py-2 rounded-xl bg-[#1e1f20] hover:bg-neutral-800 text-neutral-300 border border-neutral-800 transition-colors flex items-center gap-1.5 flex-wrap max-w-full"
-                  >
-                    <HardDrive className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>@Drive Kurikulum</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setInputValue('Buatkan gambar ilustrasi AI Tutor dengan Imagen 3');
-                    }}
-                    className="px-3 py-2 rounded-xl bg-[#1e1f20] hover:bg-neutral-800 text-neutral-300 border border-neutral-800 transition-colors flex items-center gap-1.5 flex-wrap max-w-full"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5 text-purple-400" />
-                    <span>Buat Gambar AI</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setInputValue('Lakukan Deep Research tentang tren AI 2026');
-                    }}
-                    className="px-3 py-2 rounded-xl bg-[#1e1f20] hover:bg-neutral-800 text-neutral-300 border border-neutral-800 transition-colors flex items-center gap-1.5 flex-wrap max-w-full"
-                  >
-                    <Brain className="w-3.5 h-3.5 text-violet-400" />
-                    <span>Deep Research</span>
-                  </button>
+                {/* Quick 1-Click Templates (Klik -> Langsung Jalan & Lihat Output) */}
+                <div className="space-y-2 pt-2">
+                  <p className="text-[11px] font-semibold text-neutral-400">
+                    Template Cepat (klik salah satu untuk langsung melihat respons &amp; fiturnya):
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-left">
+                    <button
+                      type="button"
+                      onClick={() => handleSendMessage(undefined, '@Google Drive rangkum SOP_Operasional_Q4 & Kurikulum_AI.pdf')}
+                      className="p-2.5 rounded-xl bg-[#1e1f20] hover:bg-neutral-800 text-neutral-200 border border-neutral-800 hover:border-emerald-500/60 transition-colors flex items-start gap-2 cursor-pointer"
+                    >
+                      <HardDrive className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">@Drive Kurikulum</span>
+                        <span className="text-[10px] text-neutral-400">Output: Ringkasan file Google Drive</span>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSendMessage(undefined, 'Susun kerangka SOP serah terima shift & tampilkan di Canvas', { openCanvas: true })}
+                      className="p-2.5 rounded-xl bg-[#1e1f20] hover:bg-neutral-800 text-neutral-200 border border-neutral-800 hover:border-cyan-500/60 transition-colors flex items-start gap-2 cursor-pointer"
+                    >
+                      <Layout className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">Draf SOP + Canvas</span>
+                        <span className="text-[10px] text-neutral-400">Output: Buka panel edit Canvas kanan</span>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSendMessage(undefined, 'Lakukan Deep Research tentang tren adopsi AI enterprise menuju 2028-2030', { deepResearch: true })}
+                      className="p-2.5 rounded-xl bg-[#1e1f20] hover:bg-neutral-800 text-neutral-200 border border-neutral-800 hover:border-violet-500/60 transition-colors flex items-start gap-2 cursor-pointer"
+                    >
+                      <Brain className="w-4 h-4 text-violet-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">Deep Research 2028-2030</span>
+                        <span className="text-[10px] text-neutral-400">Output: Laporan riset web bersitasi</span>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSendMessage(undefined, 'Buatkan konsep gambar poster AI Tutor Maxy dengan Imagen 3')}
+                      className="p-2.5 rounded-xl bg-[#1e1f20] hover:bg-neutral-800 text-neutral-200 border border-neutral-800 hover:border-purple-500/60 transition-colors flex items-start gap-2 cursor-pointer"
+                    >
+                      <ImageIcon className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">Buat Gambar (Imagen 3)</span>
+                        <span className="text-[10px] text-neutral-400">Output: Konsep visual kampanye 16:9</span>
+                      </div>
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
@@ -893,9 +924,7 @@ export const GeminiReplica: React.FC = () => {
           )}
           </div>
 
-          {/* ========================================================= */}
           {/* INPUT PROMPT BAR & TOOLS ("Ask Gemini") */}
-          {/* ========================================================= */}
           <div className="p-3 sm:p-4 z-10 bg-[#131314] border-t border-neutral-800/40">
             <form
               onSubmit={handleSendMessage}
@@ -1166,7 +1195,7 @@ export const GeminiReplica: React.FC = () => {
 
                   <button
                     onClick={() => {
-                      alert('Avatar profil diperbarui.');
+                      showToastNotice('Avatar profil Maxy Academy diperbarui.');
                       setIsSettingsMenuOpen(false);
                     }}
                     className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-neutral-800 transition-colors text-left flex-wrap max-w-full"
@@ -1177,7 +1206,7 @@ export const GeminiReplica: React.FC = () => {
 
                   <button
                     onClick={() => {
-                      alert('Batas penggunaan: Aktif.');
+                      showToastNotice('Batas penggunaan: Aktif (Workspace Sandbox).');
                       setIsSettingsMenuOpen(false);
                     }}
                     className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-neutral-800 transition-colors text-left flex-wrap max-w-full"
@@ -1199,7 +1228,7 @@ export const GeminiReplica: React.FC = () => {
 
                   <button
                     onClick={() => {
-                      alert('Tidak ada tautan publik.');
+                      showToastNotice('Belum ada tautan publik yang dibagikan.');
                       setIsSettingsMenuOpen(false);
                     }}
                     className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-neutral-800 transition-colors text-left flex-wrap max-w-full"
@@ -1285,7 +1314,7 @@ export const GeminiReplica: React.FC = () => {
 
                   <button
                     onClick={() => {
-                      alert('Terima kasih atas masukan Anda!');
+                      showToastNotice('Terima kasih! Masukan Anda dicatat.');
                       setIsSettingsMenuOpen(false);
                     }}
                     className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-neutral-800 transition-colors text-left flex-wrap max-w-full"
@@ -1296,7 +1325,7 @@ export const GeminiReplica: React.FC = () => {
 
                   <button
                     onClick={() => {
-                      alert('Pusat Bantuan Google Gemini');
+                      handleOpenModal('gems');
                       setIsSettingsMenuOpen(false);
                     }}
                     className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-neutral-800 transition-colors text-left"
@@ -1320,7 +1349,7 @@ export const GeminiReplica: React.FC = () => {
                   </div>
                   <button
                     onClick={() => {
-                      alert('Lokasi telah diperbarui ke Surabaya, East Java, Indonesia');
+                      showToastNotice('Lokasi diperbarui ke Surabaya, East Java, Indonesia.');
                       setIsSettingsMenuOpen(false);
                     }}
                     className="text-[10px] text-neutral-300 hover:underline pl-3.5 pt-0.5 font-medium block"
@@ -1334,9 +1363,7 @@ export const GeminiReplica: React.FC = () => {
         </main>
       </div>
 
-      {/* ========================================================= */}
       {/* EXPLANATORY FEATURE MODAL (Matching ChatGPT/Claude Modals) */}
-      {/* ========================================================= */}
       {activeModal && (
         <ReplicaModalShell
           onClose={() => setActiveModal(null)}

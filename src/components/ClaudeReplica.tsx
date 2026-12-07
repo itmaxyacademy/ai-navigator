@@ -403,9 +403,7 @@ export const ClaudeReplica: React.FC = () => {
       {/* Workspace Outer Container */}
       <div className={`relative flex ${viewMode === 'mobile' ? 'max-w-sm mx-auto my-4 border-x border-neutral-800 rounded-3xl overflow-hidden shadow-lg min-h-[560px]' : 'w-full min-h-[540px] lg:h-[580px] overflow-hidden'}`}>
         
-        {/* ========================================================= */}
         {/* DESKTOP / MOBILE SIDEBAR */}
-        {/* ========================================================= */}
         <aside className={`
           ${viewMode === 'mobile' 
             ? `absolute inset-y-0 left-0 z-40 w-72 bg-[#171717] border-r border-neutral-800 transform transition-transform duration-300 ease-in-out flex flex-col justify-between ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`
@@ -751,9 +749,7 @@ export const ClaudeReplica: React.FC = () => {
           />
         )}
 
-        {/* ========================================================= */}
         {/* MAIN CHAT WORKSPACE AREA */}
-        {/* ========================================================= */}
         <main className="flex-1 bg-[#1e1e1e] flex flex-col justify-between min-w-0 relative">
           
           {/* Header Top Bar */}
@@ -1151,38 +1147,57 @@ export const ClaudeReplica: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Quick Category Prompt Pills */}
-                <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-                  <button
-                    onClick={() => handleSendPrompt('Buatkan draf penulisan email profesional untuk mitra bisnis.')}
-                    className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
-                  >
-                    <FileText className="w-3.5 h-3.5 text-amber-400" /> Write
-                  </button>
-                  <button
-                    onClick={() => handleSendPrompt('Jelaskan konsep dasar Machine Learning dengan analogi sederhana.')}
-                    className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
-                  >
-                    <BookOpen className="w-3.5 h-3.5 text-sky-400" /> Learn
-                  </button>
-                  <button
-                    onClick={() => handleSendPrompt('Buatkan komponen button React dengan Tailwind CSS.')}
-                    className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
-                  >
-                    <span>&lt;/&gt;</span> Code
-                  </button>
-                  <button
-                    onClick={() => handleSendPrompt('Berikan tips manajemen waktu kerja harian.')}
-                    className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
-                  >
-                    <Lightbulb className="w-3.5 h-3.5 text-emerald-400" /> Life stuff
-                  </button>
-                  <button
-                    onClick={() => handleSendPrompt('Rekomendasikan ide proyek AI inovatif untuk portofolio.')}
-                    className="px-3 py-1.5 bg-[#262626] hover:bg-neutral-700 text-neutral-300 text-xs rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors flex-wrap max-w-full"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Claude&apos;s choice
-                  </button>
+                {/* Quick Category Prompt Templates */}
+                <div className="space-y-2 pt-2 text-left">
+                  <p className="text-[11px] font-semibold text-neutral-400 text-center">
+                    Template Cepat (klik untuk langsung jalankan &amp; lihat output Claude):
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleSendPrompt('Buatkan komponen tabel kalkulator ROI AI interaktif dengan React Tailwind.')}
+                      className="p-2.5 bg-[#262626] hover:bg-neutral-700 text-neutral-200 text-xs rounded-xl border border-neutral-700 hover:border-amber-500/60 flex items-start gap-2 transition-colors cursor-pointer text-left"
+                    >
+                      <Layers className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">Buat Dashboard React</span>
+                        <span className="text-[10px] text-neutral-400">Output: Buka panel Artifacts &amp; kode live</span>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSendPrompt('Audit draf SOP vendor [Vendor-A] pada Project UU PDP dan tandai risiko retensi data.')}
+                      className="p-2.5 bg-[#262626] hover:bg-neutral-700 text-neutral-200 text-xs rounded-xl border border-neutral-700 hover:border-emerald-500/60 flex items-start gap-2 transition-colors cursor-pointer text-left"
+                    >
+                      <FileText className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">Audit SOP + MCP Drive</span>
+                        <span className="text-[10px] text-neutral-400">Output: Tarik referensi Project &amp; MCP</span>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSendPrompt('Jalankan Extended Thinking untuk membandingkan 3 vendor AI secara objektif dan berisiko rendah.')}
+                      className="p-2.5 bg-[#262626] hover:bg-neutral-700 text-neutral-200 text-xs rounded-xl border border-neutral-700 hover:border-indigo-500/60 flex items-start gap-2 transition-colors cursor-pointer text-left"
+                    >
+                      <Cpu className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">Evaluasi Vendor (Thinking)</span>
+                        <span className="text-[10px] text-neutral-400">Output: Jejak langkah penalaran bertahap</span>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSendPrompt('Gunakan Skill HR untuk screening 5 CV [Kandidat-01..05] memakai format tabel kriteria.')}
+                      className="p-2.5 bg-[#262626] hover:bg-neutral-700 text-neutral-200 text-xs rounded-xl border border-neutral-700 hover:border-sky-500/60 flex items-start gap-2 transition-colors cursor-pointer text-left"
+                    >
+                      <Sparkles className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">HR Screening (Skill)</span>
+                        <span className="text-[10px] text-neutral-400">Output: Tabel shortlist terstandar</span>
+                      </div>
+                    </button>
+                  </div>
                 </div>
 
               </div>
@@ -1368,9 +1383,7 @@ export const ClaudeReplica: React.FC = () => {
         )}
       </div>
 
-      {/* ========================================================= */}
       {/* FEATURE EXPLANATION MODAL (CONTAINED & DRAGGABLE) */}
-      {/* ========================================================= */}
       {activeModal && (
         <ReplicaModalShell
           onClose={() => setActiveModal(null)}

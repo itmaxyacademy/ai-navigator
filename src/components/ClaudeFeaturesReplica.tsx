@@ -406,9 +406,7 @@ export default function InteractiveApp() {
         </div>
       )}
 
-      {/* ========================================================= */}
       {/* TAHAP 1: SIDEBAR UTAMA & NAVIGASI CLAUDE */}
-      {/* ========================================================= */}
       {activeStage === 'sidebar' && (
         <div className="flex-1 flex flex-col md:flex-row bg-[#1b1b1e] overflow-hidden">
           {/* Left Claude Sidebar */}
@@ -641,9 +639,7 @@ export default function InteractiveApp() {
         </div>
       )}
 
-      {/* ========================================================= */}
       {/* TAHAP 2: ARTIFACTS (GENERATOR KODE & PREVIEW) */}
-      {/* ========================================================= */}
       {activeStage === 'artifacts' && (
         <div className="flex-1 bg-[#18181b] flex flex-col overflow-y-auto">
           <header className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-[#141416]">
@@ -780,9 +776,7 @@ export default function InteractiveApp() {
         </div>
       )}
 
-      {/* ========================================================= */}
       {/* TAHAP 3: COWORK (RUANG KERJA AGENTIC OTONOM) */}
-      {/* ========================================================= */}
       {activeStage === 'cowork' && (
         <div className="flex-1 bg-[#f7f5f0] text-slate-900 flex flex-col overflow-y-auto relative">
           <div className="flex-1 max-w-4xl w-full mx-auto p-6 sm:p-10 flex flex-col justify-center space-y-6">
@@ -969,9 +963,7 @@ export default function InteractiveApp() {
         </div>
       )}
 
-      {/* ========================================================= */}
       {/* TAHAP 4: EXCEL & POWERPOINT EXTENSIONS */}
-      {/* ========================================================= */}
       {activeStage === 'office' && (
         <div className="flex-1 bg-[#121214] flex flex-col overflow-hidden">
           {/* Sub-tab Switcher Header */}

@@ -56,9 +56,32 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const page2Ref = useRef<HTMLDivElement>(null);
   const page3Ref = useRef<HTMLDivElement>(null);
   const page4Ref = useRef<HTMLDivElement>(null);
+  const previewAreaRef = useRef<HTMLDivElement>(null);
   const [certWidth, setCertWidth] = useState(850);
   const syncedKeyRef = useRef<string>('');
   useEscapeKey(isOpen, onClose);
+
+  React.useEffect(() => {
+    if (!isOpen || !isVerified) return;
+    const container = previewAreaRef.current;
+    if (!container) return;
+
+    const updateWidth = () => {
+      const nextWidth = container.getBoundingClientRect().width;
+      if (nextWidth > 0) {
+        setCertWidth(nextWidth);
+      }
+    };
+
+    updateWidth();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(updateWidth);
+      ro.observe(container);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, [isOpen, isVerified, activePageTab]);
 
   React.useEffect(() => {
     if (!isOpen) {
@@ -104,7 +127,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         capstone_url: progress.capstoneUrl || progress.capstoneSubmission?.capstoneUrl || '#',
         capstone_status: progress.capstoneStatus || 'approved',
         mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
-        completed_modules_count: (progress.completedModules || []).length || 18,
+        completed_modules_count: (progress.completedModules || []).length || 20,
       };
 
       // Fetch official database-backed certificate UUID & number once per modal open/certType/user
@@ -156,7 +179,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const isEligible = isCertificateEligible(progress);
 
   if (!isEligible) {
-    const targetTotal = hasTier2 ? 18 : 10;
+    const targetTotal = hasTier2 ? 20 : 10;
     const completedCount = (progress.completedModules || []).filter(id => id <= targetTotal).length;
     const remainingCount = Math.max(0, targetTotal - completedCount);
 
@@ -439,7 +462,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         capstone_url: progress.capstoneUrl || progress.capstoneSubmission?.capstoneUrl || '#',
         capstone_status: progress.capstoneStatus || 'approved',
         mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
-        completed_modules_count: (progress.completedModules || []).length || 18,
+        completed_modules_count: (progress.completedModules || []).length || 20,
       };
 
       const res = await issueCertificateApi(userName.trim(), userEmail.trim(), certType, extraData);
@@ -619,13 +642,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         {m.title}
         <span style={{ display: 'block', fontSize: '11px', color: '#475569', fontWeight: 500, marginTop: '1px' }}>{m.subtitle}</span>
       </td>
-      <td style={{ padding: '4px 8px', textAlign: 'center', fontWeight: 900, color: '#1d4ed8', borderLeft: '1px solid #cbd5e1', fontSize: '12.5px', width: '70px' }}>
+      <td style={{ padding: '4px 8px', textAlign: 'center', fontWeight: 700, color: '#0f172a', borderLeft: '1px solid #cbd5e1', fontSize: '12.5px', width: '70px' }}>
         1 JP
       </td>
-      <td style={{ padding: '4px 8px', textAlign: 'center', borderLeft: '1px solid #cbd5e1', width: '80px' }}>
-        <span style={{ padding: '2px 8px', backgroundColor: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontSize: '10.5px', fontWeight: 900, borderRadius: '4px' }}>
-          LULUS
-        </span>
+      <td style={{ padding: '4px 8px', textAlign: 'center', borderLeft: '1px solid #cbd5e1', width: '80px', fontWeight: 700, color: '#0f172a', fontSize: '11.5px', letterSpacing: '0.03em' }}>
+        LULUS
       </td>
     </tr>
   );
@@ -633,8 +654,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const totalPages = 1 + 1 + (part2Modules.length > 0 ? 1 : 0) + (part3Modules.length > 0 ? 1 : 0);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-start justify-center p-4 overflow-y-auto">
-      <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-4xl w-full p-6 sm:p-8 space-y-6 shadow-lg relative my-8 text-[#17212F] dark:text-[#F1F5F9]">
+    <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-start justify-center p-2 sm:p-4 overflow-y-auto">
+      <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-5xl w-full p-4 sm:p-8 space-y-6 shadow-lg relative my-4 sm:my-8 text-[#17212F] dark:text-[#F1F5F9]">
         {/* Close Button */}
         <button
           type="button"
@@ -961,9 +982,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
               )}
             </div>
 
-            <div id="printable-certificate-area" className="space-y-6 relative">
+            <div id="printable-certificate-area" ref={previewAreaRef} className="w-full space-y-6 relative">
 
-            {/* ============ HALAMAN 1: SERTIFIKAT ============ */}
+            {/* HALAMAN 1: SERTIFIKAT */}
             {(activePageTab === 1 || isDownloading) && (
               <div
                 ref={page1Ref}
@@ -1168,7 +1189,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
               </div>
             )}
 
-            {/* ============ HALAMAN 2: TRANSKRIP PART 1 (FULL-WIDTH 1-COLUMN TABLE) ============ */}
+            {/* HALAMAN 2: TRANSKRIP PART 1 (FULL-WIDTH 1-COLUMN TABLE) */}
             {(activePageTab === 2 || isDownloading) && (
               <div
                 ref={page2Ref}
@@ -1187,7 +1208,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
                     {/* Header */}
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
                       <img
                         src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
                         crossOrigin="anonymous"
@@ -1205,7 +1226,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                         </div>
                       </div>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
+                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
                       <div style={{ fontSize: '12px', fontWeight: 900, color: '#1e3a5f' }}>{userName || 'Siswa AI Navigator'}</div>
                       <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
                     </div>
@@ -1238,11 +1259,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                     <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
                         <div>* Total Beban Belajar: <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{displayModules.length} JP</strong> (1 JP = 45 menit pembelajaran terstruktur &amp; evaluasi).</div>
-                        <div>* Status Kelulusan: <strong style={{ color: '#047857' }}>100% LULUS TERVERIFIKASI</strong>.</div>
+                        <div>* Status Kelulusan: <strong style={{ color: '#0f172a' }}>100% LULUS TERVERIFIKASI</strong>.</div>
                         <div>* Masa Berlaku: <strong style={{ color: '#1e3a5f' }}>2 Tahun (s.d. {validUntilStr})</strong>.</div>
                         <div>* Verifikasi Keaslian: <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
                       </div>
-                      <div style={{ textAlign: 'right' }}>
+                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
                         <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? 'Memuat...' : '-'))}</div>
                         <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                       </div>
@@ -1253,7 +1274,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
               </div>
             )}
 
-            {/* ============ HALAMAN 3: TRANSKRIP PART 2 (FULL-WIDTH 1-COLUMN TABLE) ============ */}
+            {/* HALAMAN 3: TRANSKRIP PART 2 (FULL-WIDTH 1-COLUMN TABLE) */}
             {part2Modules.length > 0 && (activePageTab === 3 || isDownloading) && (
               <div
                 ref={page3Ref}
@@ -1272,7 +1293,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
                   {/* Header */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
                     <img
                       src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
                       crossOrigin="anonymous"
@@ -1290,7 +1311,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                         </div>
                       </div>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
+                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
                       <div style={{ fontSize: '12px', fontWeight: 900, color: '#1e3a5f' }}>{userName || 'Siswa AI Navigator'}</div>
                       <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
                     </div>
@@ -1323,12 +1344,12 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                     <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
                         <div>* Total Beban Belajar: <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{displayModules.length} JP</strong> (1 JP = 45 menit pembelajaran terstruktur &amp; evaluasi).</div>
-                        <div>* Status Kelulusan: <strong style={{ color: '#047857' }}>100% LULUS TERVERIFIKASI</strong>.</div>
+                        <div>* Status Kelulusan: <strong style={{ color: '#0f172a' }}>100% LULUS TERVERIFIKASI</strong>.</div>
                         <div>* Masa Berlaku: <strong style={{ color: '#1e3a5f' }}>2 Tahun (s.d. {validUntilStr})</strong>.</div>
                         <div>* Verifikasi Keaslian: <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
                       </div>
 
-                      <div style={{ textAlign: 'right' }}>
+                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
                         <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? 'Memuat...' : '-'))}</div>
                         <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                       </div>
@@ -1339,7 +1360,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
               </div>
             )}
 
-            {/* ============ HALAMAN 4: TRANSKRIP PART 3 (IF > 20 MODULES) ============ */}
+            {/* HALAMAN 4: TRANSKRIP PART 3 (IF > 20 MODULES) */}
             {part3Modules.length > 0 && (activePageTab === 4 || isDownloading) && (
               <div
                 ref={page4Ref}
@@ -1358,7 +1379,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
                   {/* Header */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
                     <img
                       src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
                       crossOrigin="anonymous"
@@ -1376,7 +1397,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                         </div>
                       </div>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
+                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
                       <div style={{ fontSize: '12px', fontWeight: 900, color: '#1e3a5f' }}>{userName || 'Siswa AI Navigator'}</div>
                       <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
                     </div>
@@ -1403,12 +1424,12 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
                       <div>* Total Beban Belajar: <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{displayModules.length} JP</strong> (1 JP = 45 menit pembelajaran terstruktur &amp; evaluasi).</div>
-                      <div>* Status Kelulusan: <strong style={{ color: '#047857' }}>100% LULUS TERVERIFIKASI</strong>.</div>
+                      <div>* Status Kelulusan: <strong style={{ color: '#0f172a' }}>100% LULUS TERVERIFIKASI</strong>.</div>
                       <div>* Masa Berlaku: <strong style={{ color: '#1e3a5f' }}>2 Tahun (s.d. {validUntilStr})</strong>.</div>
                       <div>* Verifikasi Keaslian: <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
                     </div>
 
-                    <div style={{ textAlign: 'right' }}>
+                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
                       <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? 'Memuat...' : '-'))}</div>
                       <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                     </div>

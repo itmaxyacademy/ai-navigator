@@ -61,6 +61,11 @@ export const GoogleFlowReplica: React.FC = () => {
   const [returnSilentVideos, setReturnSilentVideos] = useState(false);
   const [showTileDetails, setShowTileDetails] = useState(false);
   const [clearPromptOnSubmit, setClearPromptOnSubmit] = useState(true);
+  const [toastNotice, setToastNotice] = useState<string | null>(null);
+  const showToastNotice = (msg: string) => {
+    setToastNotice(msg);
+    setTimeout(() => setToastNotice(null), 2800);
+  };
 
   // Chat/Agent prompt state
   const [promptInput, setPromptInput] = useState('');
@@ -329,26 +334,33 @@ export const GoogleFlowReplica: React.FC = () => {
   };
 
   // Trigger prompt submit simulation
-  const handleSendPrompt = () => {
-    if (!promptInput.trim()) return;
+  const handleSendPrompt = (overridePrompt?: string) => {
+    const raw = overridePrompt !== undefined ? overridePrompt : promptInput;
+    if (!raw.trim()) return;
     setIsGenerating(true);
-    const newPrompt = promptInput;
-    setPromptInput('');
+    const newPrompt = raw.trim();
+    if (overridePrompt === undefined) setPromptInput('');
 
     setTimeout(() => {
       setChatMessages((prev) => [
         ...prev,
         {
           id: String(Date.now()),
-          text: `Pembuatan video baru berdasarkan instruksi "${newPrompt}" sudah dijadwalkan. Klip adegan Captain Maxy sedang dirender dalam antrean.`,
+          text: `Pembuatan video/aset (${videoModel}, rasio ${videoAspectRatio}) untuk "${newPrompt}" sudah dijadwalkan & masuk antrean render.`,
         }
       ]);
+      showToastNotice('Scene baru masuk antrean render Studio.');
       setIsGenerating(false);
-    }, 1200);
+    }, 650);
   };
 
   return (
     <div className="relative space-y-4">
+      {toastNotice && (
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow-lg border border-amber-300">
+          {toastNotice}
+        </div>
+      )}
       {/* Device Mode Toggle & Quick Help Banner */}
       <div className="bg-[#12151e] border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-3 flex-wrap max-w-full">
@@ -577,7 +589,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       <button
                         onClick={() => {
                           setShowMoreDropdown(false);
-                          alert('Maxy Academy Google Flow Changelog Versi 2.4 Active!');
+                          showToastNotice('Maxy Academy Google Flow Changelog Versi 2.4 Active.');
                         }}
                         className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
                       >
@@ -587,7 +599,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       <button
                         onClick={() => {
                           setShowMoreDropdown(false);
-                          alert('Membuka Flow TV Showcase!');
+                          showToastNotice('Pratinjau Flow TV Showcase dibuka di galeri.');
                         }}
                         className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
                       >
@@ -597,7 +609,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       <button
                         onClick={() => {
                           setShowMoreDropdown(false);
-                          alert('Google Flow Studio Powered by Gemini & Veo Models for Maxy Academy');
+                          showToastNotice('Google Flow Studio ditenagai model Gemini & Veo.');
                         }}
                         className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
                       >
@@ -617,7 +629,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       <button
                         onClick={() => {
                           setShowMoreDropdown(false);
-                          alert('Umpan balik telah dikirim ke tim Maxy Academy!');
+                          showToastNotice('Umpan balik dicatat ke tim Maxy Academy.');
                         }}
                         className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
                       >
@@ -627,7 +639,7 @@ export const GoogleFlowReplica: React.FC = () => {
                       <button
                         onClick={() => {
                           setShowMoreDropdown(false);
-                          alert('Privacy & Legal Notice Maxy Academy AI Studio');
+                          showToastNotice('Privacy & Legal Notice: Aset sandbox tidak disimpan publik.');
                         }}
                         className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
                       >
@@ -645,7 +657,7 @@ export const GoogleFlowReplica: React.FC = () => {
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
                   alt="Maxy Academy User"
                   className="w-7 h-7 rounded-full object-cover ring-2 ring-indigo-500/50 cursor-pointer"
-                  onClick={() => alert('Maxy Academy Profile Admin')}
+                  onClick={() => showToastNotice('Akun aktif: Maxy Academy Studio Admin')}
                 />
               </div>
             </div>
@@ -939,8 +951,25 @@ export const GoogleFlowReplica: React.FC = () => {
                 </div>
               </div>
 
-              {/* Bottom Prompt Input Area */}
+              {/* Bottom Prompt Input Area + 1-Click Scene Templates */}
               <div className="p-3 border-t border-slate-800/80 bg-[#12151e] space-y-2">
+                <div className="flex flex-wrap gap-1.5 text-[10px]">
+                  <span className="text-slate-400 self-center">Template:</span>
+                  <button
+                    type="button"
+                    onClick={() => handleSendPrompt('Scene 1: Captain Maxy di gudang logistik modern, kamera low-angle tracking 5 detik')}
+                    className="px-2 py-1 rounded-lg bg-[#1a1f2c] hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold cursor-pointer"
+                  >
+                    + Scene Gudang
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSendPrompt('Scene 2: Briefing Room transisi whip-pan rasio 9:16 untuk Reels')}
+                    className="px-2 py-1 rounded-lg bg-[#1a1f2c] hover:bg-slate-800 border border-slate-700 text-indigo-300 font-semibold cursor-pointer"
+                  >
+                    + Scene 9:16
+                  </button>
+                </div>
                 <div className="relative bg-[#1a1f2c] border border-slate-700/80 rounded-2xl p-2.5 space-y-2">
                   <textarea
                     rows={2}
@@ -982,7 +1011,7 @@ export const GoogleFlowReplica: React.FC = () => {
                     </div>
 
                     <button
-                      onClick={handleSendPrompt}
+                      onClick={() => handleSendPrompt()}
                       disabled={!promptInput.trim() || isGenerating}
                       className={`p-1.5 rounded-xl transition-all ${
                         promptInput.trim()
@@ -1384,7 +1413,7 @@ export const GoogleFlowReplica: React.FC = () => {
               {explanationModal.actionButtonText && (
                 <button
                   onClick={() => {
-                    alert(`Fitur "${explanationModal.title}" siap digunakan di Google Flow Maxy Academy!`);
+                    showToastNotice(`Fitur "${explanationModal.title}" aktif di simulator Google Flow.`);
                     setExplanationModal(null);
                   }}
                   className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold text-xs shadow-lg transition-all border border-blue-400/40"

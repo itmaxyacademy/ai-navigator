@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import {
-  Sparkles, Info, Check, ChevronLeft, ChevronRight, Target, Layers
+  Sparkles, Info, Check, ChevronDown, ChevronRight, Layers
 } from 'lucide-react';
 import { CourseModule } from '../types';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
@@ -58,8 +58,10 @@ const PRACTICE_MISSIONS: Record<number, string> = {
   14: 'Hubungkan server MCP/Connector di tab UI Claude, ChatGPT, atau Gemini, atur izin Read-Only vs Write, lalu uji Elicitation dan serangan Prompt Injection.',
   15: 'Susun metadata frontmatter dan SOP SKILL.md, lalu jalankan uji trigger positif/negatif dan lihat trace Progressive Loading.',
   16: 'Jelajahi Marketplace Claude/GPT/Gemini, periksa 3 lapisan Plugin (MCP + SKILL.md + UI), jalankan audit least privilege, dan uji /slash-command.',
-  17: 'Cocokkan kebutuhan privasi, video, biaya API, dan coding agen ke platform Lanskap AI 2027 (termasuk tab Google Flow Studio).',
+  17: 'Cocokkan kebutuhan privasi, video, biaya API, dan coding agen ke platform Lanskap AI & Proyeksi Ekosistem (termasuk tab Google Flow Studio).',
   18: 'Petakan 3 tugas rutin mingguan Anda, beri kontrol UU PDP/human-in-the-loop, dan ekspor Rencana Aksi 30-60-90 Hari.',
+  19: 'Uji pemahaman 50 kosakata MAXY AI Compendium melalui 4 studi kasus pemetaan Dataset split, RAG, AI Agent Tool Use, dan Human Oversight.',
+  20: 'Cocokkan 4 skenario pemilihan 100+ AI Tools (Edisi 2026) serta evaluasi kapan perlu upgrade dari paket gratis ke berbayar.',
 };
 
 export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> = ({
@@ -69,7 +71,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   completedCheckpoints,
   onCompleteCheckpoint,
 }) => {
-  const { t } = useTranslation();
+  const { language, t } = useTranslation();
   const replica = module.content.interactiveReplica;
   const replicaQuestion = getSectionCheckpointQuestion(module, 'replica');
   const practiceCheckpointId = `m${module.id}-replica-practice`;
@@ -77,12 +79,11 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
   const isCaseStudy = isCaseStudyModule(module.id);
 
-  const [rightTab, setRightTab] = useState<'features' | 'checkpoint'>('features');
-  const [hotspotPage, setHotspotPage] = useState(0);
   const [claudeViewTab, setClaudeViewTab] = useState<'workspace' | 'features'>('workspace');
   const [landscapeTab, setLandscapeTab] = useState<'selector' | 'flow'>('selector');
   const [extensionLabTab, setExtensionLabTab] = useState<'official' | 'matrix'>('official');
-  const HOTSPOTS_PER_PAGE = 3;
+  const conceptsRef = useRef<HTMLDivElement>(null);
+  const checkpointRef = useRef<HTMLDivElement>(null);
   const isCheckpointDone = completedCheckpoints?.includes(replicaQuestion.id) ?? false;
 
   const triggerPracticeVerified = () => {
@@ -108,8 +109,6 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   };
 
   useEffect(() => {
-    setHotspotPage(0);
-    setRightTab('features');
     setClaudeViewTab('workspace');
     setLandscapeTab('selector');
     setExtensionLabTab('official');
@@ -280,6 +279,11 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           <p className="text-sm text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
             {PRACTICE_MISSIONS[module.id] || replica.specialControls?.description}
           </p>
+          <p className="text-xs text-[#475569] dark:text-[#C0CAD8] pt-1">
+            {language === 'en'
+              ? `Bridging from Overview (${module.title}): complete the interactive mission below, review key concepts & finish the Checkpoint underneath to unlock Prompting Guide.`
+              : `Jembatan dari tahap Materi (${module.title}): jalankan misi praktik di ruang simulator penuh di bawah, lalu cocokkan Poin Konsep dan selesaikan Checkpoint di bagian bawah halaman.`}
+          </p>
         </div>
 
         <button
@@ -292,154 +296,146 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
         </button>
       </div>
 
-      {/* Main Interactive Workspace Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 space-y-4">
-          <React.Suspense fallback={<ReplicaLoadingFallback />}>
-            {renderSimulator()}
-          </React.Suspense>
+      {/* Full-Width Interactive Workspace */}
+      <div className="space-y-4">
+        <div className="px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8] flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-bold text-[#A94F00] dark:text-[#FFC15C]">
+              {language === 'en' ? 'Quick Guide:' : 'Cara Pakai:'}
+            </span>
+            <span>
+              {language === 'en'
+                ? '1) Test a template or control below -> 2) Inspect the live output -> 3) Review Key Points & finish Checkpoint below.'
+                : '1) Klik template atau skenario di bawah -> 2) Amati output penuh di layar -> 3) Cocokkan Poin Konsep & selesaikan Checkpoint di bawah.'}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => conceptsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-[11px] font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <Info className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
+              <span>{t('replica.conceptsTab')} ({replica.hotspots.length})</span>
+              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            {onCompleteCheckpoint && (
+              <button
+                type="button"
+                onClick={() => checkpointRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-[11px] font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <Sparkles className={`w-3.5 h-3.5 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} aria-hidden="true" />
+                <span>{t('replica.checkpointTab')}</span>
+                {isCheckpointDone && <Check className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" aria-hidden="true" />}
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Right Column: Feature Breakdown & Checkpoint */}
-        <div className="lg:col-span-4 space-y-4">
-          <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-5 space-y-4 shadow-xs">
-            {onCompleteCheckpoint ? (
-              <div className="grid grid-cols-2 gap-1.5 bg-[#F8FAFC] dark:bg-[#222D3D] p-1 rounded-2xl border border-[#D7DEE7] dark:border-[#344154]">
-                <button
-                  onClick={() => setRightTab('features')}
-                  className={`min-h-[44px] py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                    rightTab === 'features'
-                      ? 'bg-white dark:bg-[#1A2230] text-[#17212F] dark:text-[#F1F5F9] shadow-xs'
-                      : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
-                  }`}
-                >
-                  <Info className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
-                  <span>{t('replica.conceptsTab')} ({replica.hotspots.length})</span>
-                </button>
-                <button
-                  onClick={() => setRightTab('checkpoint')}
-                  className={`min-h-[44px] py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                    rightTab === 'checkpoint'
-                      ? 'bg-white dark:bg-[#1A2230] text-[#17212F] dark:text-[#F1F5F9] shadow-xs'
-                      : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
-                  }`}
-                >
-                  <Sparkles className={`w-3.5 h-3.5 shrink-0 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} />
-                  <span>{t('replica.checkpointTab')}</span>
-                  {isCheckpointDone && <Check className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />}
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center justify-between border-b border-[#D7DEE7] dark:border-[#344154] pb-3">
-                <h3 className="font-bold text-sm sm:text-base text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-2">
-                  <Info className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-                  {t('replica.keyPoints')}
-                </h3>
-                <span className="text-[11px] text-[#475569] dark:text-[#C0CAD8] font-mono font-bold">
-                  {replica.hotspots.length} {t('replica.pointsSuffix')}
-                </span>
-              </div>
-            )}
+        <React.Suspense fallback={<ReplicaLoadingFallback />}>
+          {renderSimulator()}
+        </React.Suspense>
+      </div>
 
-            {(rightTab === 'features' || !onCompleteCheckpoint) && (() => {
-              const totalPages = Math.max(1, Math.ceil(replica.hotspots.length / HOTSPOTS_PER_PAGE));
-              const safePage = Math.min(hotspotPage, totalPages - 1);
-              const pagedHotspots = replica.hotspots.slice(
-                safePage * HOTSPOTS_PER_PAGE,
-                (safePage + 1) * HOTSPOTS_PER_PAGE
-              );
+      {/* Key Concepts & Points Row (Full-Width Horizontal Grid Below Simulator) */}
+      <section
+        ref={conceptsRef}
+        aria-label={t('replica.keyPoints')}
+        className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-5 space-y-4 shadow-xs scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D7DEE7] dark:border-[#344154] pb-3">
+          <div>
+            <h3 className="font-bold text-sm sm:text-base text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-2">
+              <Info className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
+              <span>{t('replica.keyPoints')}</span>
+            </h3>
+            <p className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-0.5">
+              {language === 'en'
+                ? 'Compare what you tested in the simulator above with these core concepts:'
+                : 'Cocokkan hasil uji Anda pada simulator di atas dengan poin penting berikut:'}
+            </p>
+          </div>
+          <span className="text-[11px] text-[#475569] dark:text-[#C0CAD8] font-mono font-bold">
+            {replica.hotspots.length} {t('replica.pointsSuffix')}
+          </span>
+        </div>
 
-              return (
-                <div className="space-y-3">
-                  <div className="space-y-2.5">
-                    {pagedHotspots.map((hotspot) => (
-                      <div
-                        key={hotspot.id}
-                        className="bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-3.5 space-y-1.5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <h4 className="text-xs font-bold text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-1.5 min-w-0">
-                            <Sparkles className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
-                            <span className="truncate">{hotspot.title}</span>
-                          </h4>
-                          {hotspot.tag && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-[#1A2230] text-[#A94F00] dark:text-[#FFC15C] border border-[#D7DEE7] dark:border-[#344154] shrink-0">
-                              {hotspot.tag}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
-                          {hotspot.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {totalPages > 1 && (
-                    <div className="flex items-center justify-between pt-1">
-                      <button
-                        onClick={() => setHotspotPage((p) => Math.max(0, p - 1))}
-                        disabled={safePage === 0}
-                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-[#17212F] dark:text-[#F1F5F9] text-[11px] font-bold flex items-center gap-1 cursor-pointer"
-                      >
-                        <ChevronLeft className="w-3.5 h-3.5" />
-                        <span>{t('replica.prev')}</span>
-                      </button>
-
-                      <span className="text-[11px] font-mono font-bold text-[#475569] dark:text-[#C0CAD8]">
-                        {t('replica.page')} {safePage + 1} / {totalPages}
-                      </span>
-
-                      <button
-                        onClick={() => setHotspotPage((p) => Math.min(totalPages - 1, p + 1))}
-                        disabled={safePage >= totalPages - 1}
-                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-[#17212F] dark:text-[#F1F5F9] text-[11px] font-bold flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>{t('replica.next')}</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  )}
-
-                  {onCompleteCheckpoint && (
-                    <button
-                      onClick={() => setRightTab('checkpoint')}
-                      className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-300 dark:border-amber-700 text-[#8A4B00] dark:text-[#FFC15C] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <span>{t('replica.openCheckpoint')}</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
+        <div
+          className={`grid grid-cols-1 gap-3 ${
+            replica.hotspots.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'
+          }`}
+        >
+          {replica.hotspots.map((hotspot) => (
+            <div
+              key={hotspot.id}
+              className="bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-4 space-y-2 flex flex-col justify-between"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="text-xs sm:text-[13px] font-bold text-[#17212F] dark:text-[#F1F5F9] flex items-start gap-1.5 leading-snug">
+                    <Sparkles className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{hotspot.title}</span>
+                  </h4>
+                  {hotspot.tag && (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-[#1A2230] text-[#A94F00] dark:text-[#FFC15C] border border-[#D7DEE7] dark:border-[#344154] shrink-0">
+                      {hotspot.tag}
+                    </span>
                   )}
                 </div>
-              );
-            })()}
-
-            {onCompleteCheckpoint && rightTab === 'checkpoint' && (
-              <div className="pt-1">
-                <MiniQuizCheckpoint
-                  checkpointId={replicaQuestion.id}
-                  title={replicaQuestion.title}
-                  question={replicaQuestion}
-                  completedCheckpoints={completedCheckpoints}
-                  onCompleteCheckpoint={onCompleteCheckpoint}
-                />
+                <p className="text-xs text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
+                  {hotspot.description}
+                </p>
               </div>
-            )}
+            </div>
+          ))}
+        </div>
+      </section>
 
-            <button
-              onClick={onAdvanceToQuiz}
-              disabled={!canAdvance}
-              className="w-full min-h-[44px] py-3.5 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-400 dark:disabled:bg-slate-700 text-[#17212F] font-bold text-xs sm:text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <span>{t('replica.nextWorkGuide')}</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
-            {!canAdvance && (
-              <p className="text-xs text-[#8A4B00] dark:text-[#FFC15C] text-center">
+      {/* Checkpoint & Next Action Row */}
+      <div ref={checkpointRef} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch scroll-mt-24">
+        {onCompleteCheckpoint && (
+          <div className="lg:col-span-8 bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-5 shadow-xs">
+            <MiniQuizCheckpoint
+              checkpointId={replicaQuestion.id}
+              title={replicaQuestion.title}
+              question={replicaQuestion}
+              completedCheckpoints={completedCheckpoints}
+              onCompleteCheckpoint={onCompleteCheckpoint}
+            />
+          </div>
+        )}
+
+        <div
+          className={`${
+            onCompleteCheckpoint ? 'lg:col-span-4' : 'lg:col-span-12'
+          } bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-xs`}
+        >
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-[#475569] dark:text-[#C0CAD8] block">
+              {language === 'en' ? 'Next Step' : 'Langkah Selanjutnya'}
+            </span>
+            {canAdvance ? (
+              <p className="text-xs sm:text-sm text-[#13734D] dark:text-[#64D6A1] font-medium leading-relaxed">
+                {language === 'en'
+                  ? 'Practice verified. Continue to Prompting Guide for ready-to-use templates.'
+                  : 'Simulasi terverifikasi. Lanjut ke Panduan Prompting untuk aturan main & contoh template siap pakai.'}
+              </p>
+            ) : (
+              <p className="text-xs sm:text-sm text-[#8A4B00] dark:text-[#FFC15C] leading-relaxed">
                 {isCaseStudy ? t('replica.lockedCaseStudyHint') : t('replica.lockedHint')}
               </p>
             )}
           </div>
+
+          <button
+            onClick={onAdvanceToQuiz}
+            disabled={!canAdvance}
+            className="w-full min-h-[44px] py-3.5 px-5 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-400 dark:disabled:bg-slate-700 text-[#17212F] font-bold text-xs sm:text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <span>{t('replica.nextWorkGuide')}</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </div>

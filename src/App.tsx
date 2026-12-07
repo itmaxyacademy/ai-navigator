@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, Suspense, useRef } from 'react';
 import { MODULES_DATA } from './data/modulesData';
-import { UserProgress, CapstoneSubmission, UserTier } from './types';
+import { UserProgress, CapstoneSubmission, UserTier, UserLearningNote } from './types';
 import { Header } from './components/Header';
 import { LearningPathRoadmap } from './components/LearningPathRoadmap';
 import { ModuleView } from './components/ModuleView';
@@ -14,6 +14,8 @@ import { MilestoneCelebrationModal } from './components/MilestoneCelebrationModa
 const CertificateModal = React.lazy(() => import('./components/CertificateModal').then(m => ({ default: m.CertificateModal })));
 const CapstoneModal = React.lazy(() => import('./components/CapstoneModal').then(m => ({ default: m.CapstoneModal })));
 const UserProfileModal = React.lazy(() => import('./components/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
+const NotesModal = React.lazy(() => import('./components/NotesModal').then(m => ({ default: m.NotesModal })));
+const GlossaryModal = React.lazy(() => import('./components/GlossaryModal').then(m => ({ default: m.GlossaryModal })));
 
 import { useTierAccess } from './hooks/useTierAccess';
 import { BADGES_LIST } from './lib/achievementsData';
@@ -54,9 +56,9 @@ function resolveSubscriptionPayload(sub: Record<string, any> | undefined) {
   const hasTier1 = Boolean(hasTier2 || sub?.has_tier1 || rawTier === 'tier_1' || rawTier === 'tier1' || paidTiers.includes('tier1'));
   const userTier: UserTier = hasTier2 ? 'tier2' : hasTier1 ? 'tier1' : 'free';
   const resolvedPaidTiers: UserTier[] = paidTiers.length > 0 ? paidTiers : (hasTier2 ? ['tier1', 'tier2'] : hasTier1 ? ['tier1'] : []);
-  const tierCap = userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3;
+  const tierCap = userTier === 'tier2' ? 20 : userTier === 'tier1' ? 10 : 3;
   const maxAllowedModuleId = userTier === 'tier2'
-    ? 18
+    ? 20
     : sub?.max_allowed_module_id
     ? Math.min(tierCap, Number(sub.max_allowed_module_id))
     : tierCap;
@@ -194,7 +196,7 @@ export default function App() {
       }
     } catch (_) {}
 
-    return {
+    const baseProgress: UserProgress = {
       ...defaultProgress,
       ...parsed,
       completedModules: Array.isArray(parsed.completedModules)
@@ -208,7 +210,6 @@ export default function App() {
       streakDays: Number(parsed.streakDays) || 1,
       currentModuleId: Math.min(18, Math.max(1, Number(parsed.currentModuleId) || 1)),
       userTier: resolvedTier,
-      tier: resolvedTier,
       maxAllowedModuleId: resolvedMaxAllowed,
       paidTiers: resolvedPaidTiers as UserTier[],
       hasTier1: resolvedHasTier1,
@@ -227,6 +228,8 @@ export default function App() {
       assignedMentorName: parsed.assignedMentorName,
       assignedMentorId: parsed.assignedMentorId,
     };
+
+    return baseProgress;
   });
 
   const { canAccessModule } = useTierAccess(progress.userTier, progress.maxAllowedModuleId, progress.isExpired);
@@ -256,6 +259,10 @@ export default function App() {
   const [paymentVerifyStatus, setPaymentVerifyStatus] = useState<'success' | 'cancelled' | 'timeout' | null>(null);
   const [selectedCertType, setSelectedCertType] = useState<'capstone' | 'completion'>('capstone');
   const [userProfileModalOpen, setUserProfileModalOpen] = useState<boolean>(false);
+  const [notesModalOpen, setNotesModalOpen] = useState<boolean>(false);
+  const [notesInitialModuleId, setNotesInitialModuleId] = useState<number | null>(null);
+  const [glossaryOpen, setGlossaryOpen] = useState<boolean>(false);
+  const [glossaryInitialModuleId, setGlossaryInitialModuleId] = useState<number | null>(null);
   const [milestoneModalState, setMilestoneModalState] = useState<{ isOpen: boolean; tierCompleted: 'tier1' | 'tier2' }>({
     isOpen: false,
     tierCompleted: 'tier1',
@@ -598,6 +605,18 @@ export default function App() {
             }
           }
 
+          const noteMap = new Map<string, UserLearningNote>();
+          const prevNotes = Array.isArray(prev.learningNotes) ? prev.learningNotes : [];
+          const cloudNotes = Array.isArray(cloudData.learningNotes) ? cloudData.learningNotes : [];
+          [...prevNotes, ...cloudNotes].forEach((note) => {
+            if (!note || typeof note.id !== 'string') return;
+            const existing = noteMap.get(note.id);
+            if (!existing || new Date(note.updatedAt || 0).getTime() >= new Date(existing.updatedAt || 0).getTime()) {
+              noteMap.set(note.id, note);
+            }
+          });
+          const mergedLearningNotes = Array.from(noteMap.values());
+
           try {
             const cleanToStore = {
               ...prev,
@@ -606,6 +625,7 @@ export default function App() {
               completedCheckpoints: mergedCompletedCheckpoints,
               openedChests: mergedOpenedChests,
               moduleScores: mergedModuleScores,
+              learningNotes: mergedLearningNotes,
               xp: mergedXp,
               streakDays: mergedStreakDays,
               currentModuleId: mergedCurrentModuleId,
@@ -623,6 +643,7 @@ export default function App() {
             completedCheckpoints: mergedCompletedCheckpoints,
             openedChests: mergedOpenedChests,
             moduleScores: mergedModuleScores,
+            learningNotes: mergedLearningNotes,
             dailyXpHistory: mergedDailyXp,
             dailyMinutesHistory: mergedDailyMins,
             xp: mergedXp,
@@ -1265,6 +1286,7 @@ export default function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (invoiceModalOpen) setInvoiceModalOpen(false);
+      else if (notesModalOpen) setNotesModalOpen(false);
       else if (userProfileModalOpen) setUserProfileModalOpen(false);
       else if (expiredModalOpen) setExpiredModalOpen(false);
       else if (upgradeModalOpen) setUpgradeModalOpen(false);
@@ -1283,6 +1305,7 @@ export default function App() {
     expiredModalOpen,
     invoiceModalOpen,
     milestoneModalState.isOpen,
+    notesModalOpen,
     streakModalOpen,
     upgradeModalOpen,
     userProfileModalOpen,
@@ -1325,7 +1348,7 @@ export default function App() {
 
   const handleOpenCapstoneModal = useCallback(() => {
     const completedCount = (progress.completedModules || []).length;
-    const requiredCount = 18;
+    const requiredCount = 20;
     if (completedCount < requiredCount) {
       alert(`Pengumpulan Capstone Project Terkunci\n\nAnda harus menyelesaikan seluruh ${requiredCount} Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedCount}/${requiredCount} modul (${Math.round((completedCount / requiredCount) * 100)}%).`);
       return;
@@ -1336,6 +1359,56 @@ export default function App() {
 
   const handleOpenInvoiceModal = useCallback(() => setInvoiceModalOpen(true), []);
   const handleCloseInvoiceModal = useCallback(() => setInvoiceModalOpen(false), []);
+
+  const handleOpenNotes = useCallback((moduleId: number | null = null) => {
+    setNotesInitialModuleId(moduleId);
+    setNotesModalOpen(true);
+  }, []);
+  const handleCloseNotes = useCallback(() => setNotesModalOpen(false), []);
+
+  const handleOpenGlossary = useCallback((moduleId: number | null = null) => {
+    setGlossaryInitialModuleId(moduleId);
+    setGlossaryOpen(true);
+  }, []);
+  const handleCloseGlossary = useCallback(() => setGlossaryOpen(false), []);
+
+  const handleUpsertNote = useCallback((note: UserLearningNote) => {
+    setProgress((prev) => {
+      const current = Array.isArray(prev.learningNotes) ? prev.learningNotes : [];
+      const idx = current.findIndex((n) => n.id === note.id);
+      const nextNotes =
+        idx >= 0
+          ? current.map((n, i) => (i === idx ? note : n))
+          : [note, ...current];
+      return {
+        ...prev,
+        learningNotes: nextNotes,
+      };
+    });
+  }, []);
+
+  const handleDeleteNote = useCallback((noteId: string) => {
+    setProgress((prev) => {
+      const current = Array.isArray(prev.learningNotes) ? prev.learningNotes : [];
+      return {
+        ...prev,
+        learningNotes: current.map((n) =>
+          n.id === noteId ? { ...n, deleted: true, updatedAt: new Date().toISOString() } : n
+        ),
+      };
+    });
+  }, []);
+
+  const handleSyncNotesToDatabase = useCallback(async (): Promise<'cloud' | 'local' | 'error'> => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
+    if (!token) return 'local';
+    try {
+      const ok = await saveCloudProgress(token, progressRef.current as unknown as Record<string, unknown>);
+      return ok ? 'cloud' : 'error';
+    } catch {
+      return 'error';
+    }
+  }, []);
 
   const handleOpenUserProfile = useCallback(() => setUserProfileModalOpen(true), []);
   const handleCloseUserProfile = useCallback(() => {
@@ -1467,6 +1540,8 @@ export default function App() {
         onOpenUpgradeModal={handleOpenUpgradeModal}
         onOpenInvoice={handleOpenInvoiceModal}
         onOpenUserProfile={handleOpenUserProfile}
+        onOpenNotes={() => handleOpenNotes(null)}
+        onOpenGlossary={() => handleOpenGlossary(null)}
         allModulesCompleted={allModulesCompleted}
       />
 
@@ -1488,6 +1563,7 @@ export default function App() {
             onOpenUpgradeModal={handleOpenUpgradeModal}
             onOpenCapstoneModal={handleOpenCapstoneModal}
             onOpenCertificateModal={handleOpenCertificateModal}
+            onOpenGlossary={() => handleOpenGlossary(null)}
           />
         )}
 
@@ -1500,6 +1576,8 @@ export default function App() {
             onQuizComplete={handleQuizComplete}
             onNextModule={handleNextModule}
             onCompleteCheckpoint={handleCompleteCheckpoint}
+            onOpenNotes={(modId) => handleOpenNotes(modId)}
+            onOpenGlossary={(modId) => handleOpenGlossary(modId)}
           />
         )}
       </main>
@@ -1551,6 +1629,32 @@ export default function App() {
           onClose={handleCloseUserProfile}
           progress={progress}
           onSaveProfile={handleSaveProfile}
+        />
+      </Suspense>
+
+      {/* Rich-Text Learning Notes Modal */}
+      <Suspense fallback={null}>
+        <NotesModal
+          isOpen={notesModalOpen}
+          onClose={handleCloseNotes}
+          notes={progress.learningNotes || []}
+          modules={MODULES_DATA}
+          initialModuleId={notesInitialModuleId}
+          authorName={progress.userName || progress.certName}
+          onUpsertNote={handleUpsertNote}
+          onDeleteNote={handleDeleteNote}
+          onSyncDatabase={handleSyncNotesToDatabase}
+        />
+      </Suspense>
+
+      {/* AI Glossary Modal (All 18 Modules + Per-Module) */}
+      <Suspense fallback={null}>
+        <GlossaryModal
+          isOpen={glossaryOpen}
+          onClose={handleCloseGlossary}
+          modules={MODULES_DATA}
+          initialModuleId={glossaryInitialModuleId}
+          onSelectModule={handleSelectModule}
         />
       </Suspense>
 

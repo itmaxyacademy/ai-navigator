@@ -343,7 +343,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
               key={key}
               type="button"
               onClick={() => handleSwitchPlatform(key)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFB034] ${
                 platform === key
                   ? meta.accentPill
                   : 'bg-[#222D3D] text-slate-200 hover:bg-[#2D3B50]'
@@ -395,7 +395,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
                   type="text"
                   value={customUrl}
                   onChange={(e) => setCustomUrl(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-lg bg-[#111722] border border-[#344154] text-xs font-mono text-white focus:outline-none focus:border-[#FFB034]"
+                  className="w-full px-3 py-1.5 rounded-lg bg-[#111722] border border-[#344154] text-xs font-mono text-white focus:outline-none focus-visible:outline-2 focus-visible:outline-[#FFB034] focus:border-[#FFB034]"
                 />
                 <div className="flex justify-end gap-2">
                   <button

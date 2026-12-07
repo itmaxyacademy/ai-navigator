@@ -15,7 +15,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'ChatGPT berevolusi dari jendela tanya-jawab tunggal menjadi ruang kerja terstruktur. Modul ini membedah tata letak ruang kerja, isolasi memori di Projects, penyuntingan inline Canvas, riset terarah Deep Research, hingga Apps berbasis MCP dan Skills. Anda juga akan mempelajari kontrol privasi Data Controls (UU PDP), studi kasus di Indonesia, serta simulasi praktik langsung.',
         developer: 'OpenAI (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2022 - 2027',
+        releaseYear: '2022 - 2030',
         keyAdvantages: [
           {
             title: '1. Antarmuka & Sidebar Terstruktur',
@@ -41,17 +41,24 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Peta Lingkungan Kerja ChatGPT: Antarmuka, Fitur Inti, Lanjutan & Batasan',
-            content: `| Dimensi | Kemampuan & Rincian Praktis ChatGPT |
+            content: `Agar Anda tidak memakai ChatGPT sebatas kolom chat tunggal yang mudah tercampur konteksnya, pahami terlebih dahulu struktur ruang kerja, fitur lanjutan, dan kontrol datanya:
+
+| Dimensi | Kemampuan & Rincian Praktis ChatGPT |
 | :--- | :--- |
 | **Antarmuka** | Pemilih model *Instant/Thinking*, folder **Projects** (instruksi & berkas terisolasi), panel **Canvas**, serta menu **Apps / Custom GPTs**. |
 | **Fitur Inti** | **Canvas** (slider panjang teks, tingkat bacaan, komentar/edit inline teks & kode), **Projects** (isolasi klien A vs B), dan **Memory** terkontrol. |
 | **Fitur Lanjutan** | **Deep Research** (ratusan web & arXiv/PubMed; dapat dipantau/diarahkan ulang di tengah jalan), **Codex / Tasks**, **Skills**, dan **Apps MCP** (UI interaktif di chat). |
-| **Batasan & Kontrol** | Hindari mencampur proyek di luar *Projects*; atur opt-out pelatihan (**Data Controls**) atau gunakan **Team/Enterprise** untuk dokumen sensitif (**UU PDP**). |`,
+| **Batasan & Kontrol** | Hindari mencampur proyek di luar *Projects*; atur opt-out pelatihan (**Data Controls**) atau gunakan **Team/Enterprise** untuk dokumen sensitif & **PII** (*data pribadi pengenal*, **UU PDP**). |
+
+> **Arah Masa Depan (2028-2030):** Antarmuka seperti *Projects + Tasks + MCP Apps* menandai pergeseran dari chat pasif menuju **eksekusi alur kerja otonom** (Gartner memproyeksikan **33% aplikasi enterprise** menyertakan *Agentic AI* pada **2028**).
+
+Setelah mengenal fitur *Instant/Thinking*, *Projects*, dan kontrol *Canvas* pada peta di atas, mari lihat bagaimana kemampuan tersebut dipakai dalam alur riset awal dan penyusunan storyboard produksi konten.`,
           },
           {
             title: 'Studi Kasus Praktik: Quick Search & Storyboard Video 3-5 Scene',
-            content: `- **Fase 1 Quick Search (sebelum Thought Partner):** ChatGPT atau Gemini ditugaskan melakukan pencarian tren cepat (mis. *"tren kuliner mal yang sedang naik daun"*) untuk bahan mentah sebelum evaluasi kelayakan mendalam.
-- **Storyboard Video (3 Langkah):** Unggah **Brand Book** acuan gaya visual -> masukkan prompt **RCTF-A** untuk tabel storyboard **3-5 *scene*** (narasi Indonesia, rasio \`9:16\` Reels/TikTok, prompt animasi) -> tangkap layar referensi visual tiap *scene* ke **Google Flow** atau **Workspace Video** agar alur cerita konsisten.`,
+            content: `Menerapkan fitur ruang kerja dan *Canvas* dari bagian sebelumnya, berikut dua praktik nyata memadukan riset cepat dengan produksi konten terstruktur di ChatGPT:
+- **Fase 1 Quick Search (Riset Awal sebelum Analisis Mendalam):** Sebelum masuk ke tahap evaluasi mendalam (*Thought Partner* bersama model penalaran), tugaskan ChatGPT melakukan pemindaian tren cepat (mis. *"tren kuliner mal yang sedang naik daun"*) guna mengumpulkan bahan mentah yang terstruktur.
+- **Storyboard Video (3 Langkah):** Unggah **Brand Book** ke dalam *Project* sebagai acuan gaya visual -> masukkan prompt **RCTF-A** untuk membuat tabel storyboard **3-5 *scene*** (narasi Indonesia, rasio \`9:16\` Reels/TikTok, prompt animasi) yang mudah dipoles lewat *Canvas* -> tangkap layar referensi visual tiap *scene* ke **Google Flow** atau **Workspace Video** agar alur cerita konsisten.`,
           },
         ],
         bestFor: [
@@ -165,64 +172,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm10-q1',
-          question: 'Tim legal dan tim pemasaran di satu perusahaan sama-sama memakai ChatGPT, namun pedoman risiko dan dokumen acuan keduanya tidak boleh tercampur. Kombinasi fitur apa yang paling tepat?',
+          id: 'm10-cp1',
+          question: 'Sebuah agensi menangani Klien F&B bernada santai dan Klien Perbankan bernada formal di akun ChatGPT yang sama. Setelah beberapa minggu di General Chat, balasan untuk Klien Perbankan mulai terbawa gaya santai F&B. Solusi arsitektural mana yang paling tepat?',
           options: [
-            'Memakai satu Custom Instructions tingkat akun agar aturan legal dan pemasaran digabung otomatis di semua obrolan',
-            'Membuat dua folder Projects terpisah dengan berkas panduan, aturan kerja, dan memori terisolasi tiap divisi',
-            'Menyimpan seluruh dokumen legal dan pemasaran di satu obrolan General Chat lalu membedakannya lewat penanda judul chat',
-            'Mengandalkan pencarian web ulang tiap sesi tanpa menyimpan dokumen acuan maupun instruksi tetap',
+            'Memasukkan kedua pedoman merek dalam satu chat panjang lalu mengingatkan model setiap pagi',
+            'Memisahkan masing-masing klien ke dalam folder Projects tersendiri dengan berkas acuan dan instruksi terisolasi',
+            'Mengaktifkan Memory global lintas seluruh percakapan agar model mengingat preferensi kedua klien sekaligus',
+            'Menggunakan Custom Instructions global tingkat akun dengan satu gaya campuran netral untuk semua klien',
           ],
           correctAnswer: 1,
-          explanation: 'Projects mempartisi memori, dokumen referensi, dan instruksi per ruang kerja agar konteks antar-divisi tidak saling bocor.',
+          explanation: 'Projects mengisolasi memori, berkas referensi, dan Custom Instructions per ruang kerja sehingga konteks Klien F&B tidak mencemari Klien Perbankan.',
+        },
+        {
+          id: 'm10-cp2',
+          question: 'Di panel Canvas ChatGPT, tiga paragraf awal siaran pers sudah disetujui manajer, tetapi paragraf penutup terasa terlalu teknis. Langkah mana yang paling menjaga stabilitas draf?',
+          options: [
+            'Menutup panel Canvas lalu meminta model menulis ulang seluruh siaran pers dari awal di jendela chat',
+            'Menggeser kontrol panjang teks global ke tingkat terpendek agar seluruh dokumen otomatis dipangkas',
+            'Menyorot hanya paragraf penutup di Canvas lalu memberi instruksi revisi inline yang spesifik untuk bagian itu',
+            'Menghapus seluruh isi Canvas dan menggantinya dengan prompt baru tanpa menyertakan konteks tiga paragraf awal itu',
+          ],
+          correctAnswer: 2,
+          explanation: 'Sorotan inline di Canvas membatasi perubahan hanya pada paragraf terpilih sehingga bagian lain yang sudah disetujui tetap utuh.',
+        },
+        {
+          id: 'm10-cp3',
+          question: 'ChatGPT mengganti plugin REST lama (2023) dengan ekosistem Apps di atas Model Context Protocol (MCP). Keunggulan praktis apa yang dibawa perubahan arsitektur ini bagi alur kerja pengguna?',
+          options: [
+            'Standardisasi koneksi ke berbagai sumber data eksternal serta kemampuan merender komponen UI interaktif di chat',
+            'Menghilangkan kebutuhan autentikasi akun saat mengakses basis data internal perusahaan yang bersifat rahasia',
+            'Memaksa seluruh pemrosesan berjalan secara lokal di browser tanpa terhubung ke server layanan eksternal mana pun',
+            'Membatasi integrasi hanya pada pengiriman teks statis tanpa mendukung aksi, formulir, maupun tampilan widget interaktif',
+          ],
+          correctAnswer: 0,
+          explanation: 'Apps berbasis MCP menyatukan standar integrasi antar-alat dan memungkinkan widget UI interaktif tampil langsung di dalam percakapan.',
+        },
+        {
+          id: 'm10-q1',
+          question: 'Tim hukum dan tim pemasaran sama-sama memakai ChatGPT, tetapi panduan dan dokumen kerja keduanya tidak boleh tercampur. Fitur ChatGPT apa yang paling tepat dipakai?',
+          options: [
+            'Menyimpan semua dokumen hukum dan pemasaran di satu obrolan umum lalu membedakan judulnya saja',
+            'Membuat dua folder proyek khusus yang ingatannya terpisah (Projects) untuk masing-masing tim',
+            'Selalu mencari ulang di internet tiap kali buka chat tanpa menyimpan dokumen maupun aturan kerja',
+            'Menggabungkan aturan hukum dan pemasaran dalam satu pengaturan umum untuk seluruh akun',
+          ],
+          correctAnswer: 1,
+          explanation: 'Folder proyek khusus (Projects) memisahkan ingatan, file acuan, dan aturan kerja tiap bagian agar konteks antar-divisi tidak saling bercampur.',
         },
         {
           id: 'm10-q2',
-          question: 'Saat menjalankan Deep Research tentang regulasi fintech terbaru, Anda melihat progress riset mulai terlalu banyak merujuk artikel opini blog alih-alih dokumen regulator resmi. Tindakan terbaik adalah:',
+          question: 'Saat fitur riset mendalam (Deep Research) mencari aturan keuangan digital terbaru, Anda melihat prosesnya mulai terlalu banyak mengambil artikel blog pribadi alih-alih situs resmi pemerintah. Tindakan terbaik adalah:',
           options: [
-            'Membiarkan riset selesai dahulu lalu menerimanya apa adanya karena Deep Research tidak boleh diintervensi',
-            'Mengganti mode ke model Instant agar jawaban keluar lebih cepat tanpa menelusuri tautan web sama sekali',
-            'Menutup akun dan mengulang dari nol di General Chat tanpa mengaktifkan penelusuran sumber ilmiah maupun web',
-            'Menggunakan kontrol interupsi di tengah proses untuk mengarahkan ulang riset ke situs regulator resmi serta arXiv',
+            'Mengganti ke mode jawab cepat tanpa mencari tautan web sama sekali',
+            'Menutup akun dan mengulang dari awal di chat biasa tanpa pencarian sumber',
+            'Membiarkan riset selesai lalu menerimanya apa adanya karena proses riset tidak bisa diarahkan lagi',
+            'Memakai tombol jeda atau arahan di tengah proses untuk memfokuskan pencarian ke situs resmi pemerintah dan jurnal ilmiah',
           ],
           correctAnswer: 3,
-          explanation: 'Keunggulan Deep Research modern adalah kemampuannya dipantau dan diarahkan ulang di tengah jalan agar sumber rujukan tetap otoritatif.',
-        },
-        {
-          id: 'm10-q3',
-          question: 'Seorang analis sedang men-debug potongan fungsi perhitungan diskon di Canvas bersama draf dokumentasi API. Mengapa komentar inline pada blok kode lebih unggul daripada menggeser slider panjang tulisan?',
-          options: [
-            'Komentar inline mengunci perbaikan logika pada fungsi bermasalah tanpa mengubah dokumentasi lain',
-            'Slider panjang tulisan hanya berfungsi untuk menerjemahkan kode Python menjadi bahasa pemrograman lain secara otomatis',
-            'Komentar inline otomatis menyebarkan kode langsung ke server produksi tanpa melalui proses peninjauan pengembang',
-            'Slider panjang tulisan menghapus seluruh blok kode dan hanya menyisakan ringkasan narasi satu paragraf',
-          ],
-          correctAnswer: 0,
-          explanation: 'Slider panjang tulisan memengaruhi keseluruhan teks dokumen, sedangkan komentar inline menyasar perbaikan logika pada blok spesifik.',
-        },
-        {
-          id: 'm10-q4',
-          question: 'Divisi operasional yang beranggotakan 25 staf membutuhkan asisten penjawab SOP yang bisa dibagikan sekali klik, seragam instruksinya, dan terhubung ke aksi API/MCP internal. Fitur mana yang paling sesuai?',
-          options: [
-            'Menyalin-tempel prompt sepanjang dua halaman secara manual ke jendela chat baru setiap kali ada pertanyaan staf',
-            'Meminta masing-masing dari 25 staf membuat obrolan pribadi terpisah dan mengetik ulang aturan SOP sendiri',
-            'Mengemas instruksi tetap, berkas SOP, dan aksi API/MCP ke dalam Custom GPTs yang dibagikan kepada seluruh anggota tim',
-            'Memakai mode Canvas saja tanpa instruksi tetap maupun konektor sehingga staf harus mengedit jawaban tiap kali bertanya',
-          ],
-          correctAnswer: 2,
-          explanation: 'Custom GPTs dirancang untuk mempaketkan peran, pengetahuan tetap, dan konektor aksi menjadi asisten yang mudah dibagikan ulang.',
-        },
-        {
-          id: 'm10-q5',
-          question: 'Seorang manajer HR berniat mengunggah rekap gaji dan NIK karyawan ke akun ChatGPT pribadi gratis untuk dibuatkan ringkasan. Dari sudut pandang tata kelola dan UU PDP, langkah mitigasi wajib sebelum memproses adalah:',
-          options: [
-            'Membagikan tautan percakapan secara publik agar tim audit bisa ikut memantau ringkasan',
-            'Menyamarkan data sensitif, mematikan pelatihan di Data Controls, atau memakai akun Team/Enterprise',
-            'Memperpendek ukuran file menjadi di bawah 100 baris dengan asumsi berkas kecil tidak pernah masuk ke log pelatihan',
-            'Mengubah format file dari Excel menjadi gambar tangkapan layar agar isi teks NIK dianggap tidak terbaca oleh sistemnya',
-          ],
-          correctAnswer: 1,
-          explanation: 'Sanitasi PII, pengaturan opt-out pelatihan model, atau penggunaan workspace Team/Enterprise melindungi data sensitif sesuai prinsip UU PDP.',
+          explanation: 'Keunggulan riset mendalam di ChatGPT adalah kita bisa memantau prosesnya dan mengarahkan ulang sumber pencariannya di tengah jalan.',
         },
       ],
     },
@@ -241,7 +248,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Anthropic Claude unggul dalam penulisan terstruktur, analisis dokumen panjang, dan rekayasa perangkat lunak. Modul ini mengulas arsitektur workspace Claude, pemisahan karya interaktif di panel Artifacts, serta pemanfaatan Extended Thinking, Research, Connectors MCP, Agent Skills, dan Claude Code. Anda juga akan mempelajari efisiensi kuota konteks, studi kasus bisnis, dan simulasi praktik.',
         developer: 'Anthropic (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2023 - 2027',
+        releaseYear: '2023 - 2030',
         keyAdvantages: [
           {
             title: '1. Antarmuka Bersih & Panel Artifacts',
@@ -254,30 +261,37 @@ export const MODULES_PART_2: CourseModule[] = [
             icon: 'Code2',
           },
           {
-            title: '3. Fitur Lanjutan: Thinking, MCP & Claude Code',
-            description: 'Extended Thinking dan Research untuk analisis berat; Connectors MCP dengan background tasks & Elicitation; Agent Skills (SKILL.md) dan Claude Code untuk repo Git.',
+            title: '3. Fitur Lanjutan: Penalaran Panjang, Sambungan Aplikasi & Agen Coding',
+            description: 'Extended Thinking dan Research untuk analisis berat; penghubung aplikasi (Connector MCP) dengan tugas latar & jeda izin manusia (Elicitation); Agent Skills (SKILL.md) dan Claude Code.',
             icon: 'Terminal',
           },
           {
-            title: '4. Efisiensi Konteks & Pengendalian Biaya',
-            description: 'Memahami cara berkas Project besar menghabiskan kuota konteks lebih cepat dan bagaimana pemuatan progresif (progressive loading) pada Skills menghemat token.',
+            title: '4. Hemat Ruang Ingat & Pengendalian Biaya',
+            description: 'Memahami cara berkas Project besar memenuhi kuota ruang ingat obrolan dan bagaimana memuat panduan seperlunya bertahap (Progressive Loading) pada Skills menghemat token.',
             icon: 'SlidersHorizontal',
           },
         ],
         lessonSections: [
           {
             title: 'Peta Lingkungan Kerja Claude: Antarmuka, Fitur Inti, Lanjutan & Batasan',
-            content: `| Dimensi | Kemampuan & Rincian Praktis Claude |
+            content: `Untuk mengoptimalkan kekuatan Claude pada penalaran terstruktur, *Artifacts*, dan otomasi SOP, kenali terlebih dahulu anatomi antarmuka serta batasan manajemen konteksnya:
+
+| Dimensi | Kemampuan & Rincian Praktis Claude |
 | :--- | :--- |
 | **Antarmuka** | Pemilih *Extended Thinking* & *Research*, panel **Artifacts** (render HTML/React/SVG interaktif >15 baris), serta ruang **Projects** & **Skills**. |
 | **Fitur Inti** | **Projects** (pedoman gaya, acuan, riwayat tetap), **Artifacts** (prototipe UI, bagan, dokumen + revisi terarah), **Styles**, dan **Prompt Caching**. |
-| **Fitur Lanjutan** | **Connectors (MCP)** (*background tasks* & **Elicitation** jeda izin manusia), **Agent Skills (\`SKILL.md\`)**, dan **Claude Code** untuk repo & Git. |
-| **Batasan & Kontrol** | File Project besar memenuhi *context window* (*Lost in the Middle*) -> gunakan *Progressive Loading* via Skills dan pisahkan arsip QA besar ke NotebookLM. |`,
+| **Fitur Lanjutan** | **Connectors (MCP)** (tugas latar & **Elicitation** jeda izin manusia), **Agent Skills (\`SKILL.md\`)**, dan **Claude Code** untuk repo & Git. |
+| **Batasan & Kontrol** | File Project besar memenuhi *context window* (*Lost in the Middle*) -> muat panduan seperlunya bertahap (*Progressive Loading*) via Skills dan pisahkan arsip QA besar ke NotebookLM. |
+
+> **Arah Masa Depan (2028-2030):** Kombinasi *Extended Thinking + Artifacts + Claude Code* mencerminkan pergeseran peran profesional menuju **orkestrator & peninjau sistem** yang memverifikasi logika agen sebelum perubahan dirilis.
+
+Setelah memahami peran *Extended Thinking*, *Projects*, dan *Agent Skills* pada tabel di atas, mari lihat bagaimana fitur-fitur tersebut dijalankan pada skenario analisis strategis dan otomasi administrasi HR.`,
           },
           {
             title: 'Studi Kasus Praktik: Claude Thought Partner & Automatisasi HR Skill',
-            content: `- **Fase 2 Thought Partner:** Setelah riset permukaan didapat, Claude (*Extended Thinking*) mendalami opsi vendor, mempertajam kriteria kelayakan, dan mengantisipasi risiko finansial hingga rekomendasi siap diuji direksi.
-- **HR & Admin Skill (3 Langkah):** Login \`claude.ai\` -> masukkan prompt **RCTF-A** untuk **Skill Claude** (*screening* CV / rekap cuti sesuai template) dan unggah data gabungan bebas PII sensitif -> buka **Manage Skill** untuk evaluasi serta simpan alur kerja berulang.`,
+            content: `Menerapkan kemampuan *Extended Thinking* dan *Agent Skills* dari peta ruang kerja di atas, dua studi kasus berikut membedakan peran Claude untuk analisis mendalam dan pekerjaan berulang:
+- **Fase 2 Thought Partner (Pendalaman Strategis Pasca-Riset Awal):** Begitu bahan riset permukaan sudah terkumpul (dari fase *Quick Search*), aktifkan *Extended Thinking* di Claude untuk mendalami opsi vendor, mempertajam kriteria kelayakan, dan mengantisipasi risiko finansial hingga rekomendasi siap diuji direksi.
+- **HR & Admin Skill (3 Langkah):** Login \`claude.ai\` -> masukkan prompt **RCTF-A** untuk **Skill Claude** (*screening* CV / rekap cuti sesuai template) dan unggah data gabungan bebas PII sensitif -> buka **Manage Skill** untuk evaluasi serta simpan alur kerja berulang agar tim tinggal memanggil prosedur yang sama tiap periode.`,
           },
         ],
         bestFor: [
@@ -391,64 +405,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm11-q1',
-          question: 'Artifact kalkulator ROI Anda sudah berfungsi baik di panel kanan, namun Anda ingin menambah tombol unduh CSV tanpa merusak rumus yang sudah benar. Pendekatan iterasi terbaik adalah:',
+          id: 'm11-cp1',
+          question: 'Seorang analis meminta Claude membuat dua hal berturut-turut: pertama definisi 2 kalimat tentang rasio margin, kedua kalkulator simulasi harga ritel interaktif. Mengapa keluaran kedua dipisahkan ke panel Artifacts?',
           options: [
-            'Mengganti Style penulisan menjadi Ringkas agar kode HTML di dalam Artifact otomatis menambahkan fitur ekspor',
-            'Membuka obrolan baru tanpa konteks Project lalu menulis ulang spesifikasi kalkulator dari awal',
-            'Meminta revisi khusus tambah tombol CSV sambil mempertahankan rumus lama yang sudah tepat',
-            'Menyalin seluruh kode ke dokumen PDF lalu mengunggahnya kembali ke Project sebagai berkas referensi baru',
+            'Karena panel chat utama tidak mampu menampilkan angka rumus matematika sehingga harus dialihkan',
+            'Karena semua jawaban berbahasa Indonesia wajib dipindahkan ke jendela terpisah agar bisa dibaca pengguna',
+            'Karena konten mandiri substansial (>15 baris) butuh ruang pratinjau, ekspor, dan riwayat versi sendiri',
+            'Karena Artifacts otomatis menyimpan kalkulator ke server web publik agar bisa diakses siapa saja di internet',
           ],
           correctAnswer: 2,
-          explanation: 'Revisi terarah satu fitur per giliran menjaga kode pratinjau di Artifacts tetap stabil dan mencegah regresi pada bagian yang sudah benar.',
+          explanation: 'Artifacts dirancang khusus untuk karya mandiri yang panjang atau interaktif (>15 baris) agar mudah diuji pratinjau dan direvisi per versi.',
+        },
+        {
+          id: 'm11-cp2',
+          question: 'Tim Anda mengunggah 18 laporan tahunan tebal ke satu Claude Project. Baru 4 pesan berjalan, kuota sesi cepat habis dan aturan di halaman tengah mulai diabaikan model. Apa penyebab teknis utamanya?',
+          options: [
+            'Berkas Project dimuat tiap giliran sehingga menguras konteks dan memicu Lost in the Middle',
+            'Claude otomatis menghapus berkas Project setelah pesan keempat sehingga model kehilangan referensi',
+            'Format PDF di dalam Project harus selalu digabung menjadi satu berkas gambar sebelum dapat diproses',
+            'Mode Extended Thinking sengaja menonaktifkan pembacaan seluruh berkas Project setelah dua kali tanya-jawab',
+          ],
+          correctAnswer: 0,
+          explanation: 'Isi Project dihitung ke dalam jendela konteks setiap giliran; arsip besar sebaiknya dipilah atau ditempatkan ke NotebookLM bila hanya untuk tanya-jawab.',
+        },
+        {
+          id: 'm11-cp3',
+          question: 'Tim produk harus membandingkan Gemini, ChatGPT, dan Claude untuk membangun prototipe kalkulator HPP interaktif yang langsung bisa dicoba klik di ruang chat tanpa setup editor lokal. Fitur manakah yang sejajar?',
+          options: [
+            'Gemini Deep Research, ChatGPT Custom Instructions, serta Claude Styles untuk gaya teks',
+            'Google NotebookLM Studio, ChatGPT Voice Mode, serta fitur Claude Prompt Caching saja',
+            'Gemini Connected Apps, ChatGPT Memory Global, serta mode penalaran Claude Extended Thinking',
+            'Gemini Canvas, ChatGPT Canvas, dan Claude Artifacts sebagai ruang kerja pratinjau dan penyuntingan berdampingan',
+          ],
+          correctAnswer: 3,
+          explanation: 'Gemini Canvas, ChatGPT Canvas, dan Claude Artifacts sama-sama menyediakan panel samping untuk menyunting dan mempratinjau hasil kerja interaktif.',
+        },
+        {
+          id: 'm11-q1',
+          question: 'Kalkulator hitung untung rugi di panel hasil sebelah chat (Artifacts) sudah berjalan baik, tetapi Anda ingin menambah tombol unduh tabel tanpa merusak rumus yang sudah benar. Cara meminta perbaikan terbaik adalah:',
+          options: [
+            'Membuka chat baru dari nol dan menuliskan ulang seluruh aturan kalkulator dari awal',
+            'Mengubah pengatur gaya bahasa menjadi "Ringkas" agar tombol unduh muncul sendiri secara otomatis',
+            'Menyalin semua kode ke file PDF lalu mengunggahnya kembali sebagai bahan referensi baru',
+            'Meminta tambahan tombol unduh saja sambil menegaskan agar rumus lama yang sudah benar tidak diubah',
+          ],
+          correctAnswer: 3,
+          explanation: 'Meminta satu tambahan fitur per giliran menjaga kalkulator di panel hasil tetap stabil dan mencegah bagian yang sudah benar ikut rusak.',
         },
         {
           id: 'm11-q2',
-          question: 'Saat tim menghubungkan Claude ke Jira melalui server MCP untuk meringkas sekaligus menutup tiket proyek, mengapa fitur Elicitation wajib diaktifkan pada aksi penutupan tiket?',
+          question: 'Saat Claude disambungkan ke aplikasi pencatat tugas proyek lewat penghubung aplikasi standar MCP (Model Context Protocol) untuk merangkum sekaligus menutup tugas, mengapa Elicitation (fitur jeda minta izin manusia) wajib diaktifkan sebelum menutup tugas?',
           options: [
-            'Untuk menjeda eksekusi dan meminta persetujuan eksplisit manusia sebelum aksi yang mengubah status data dijalankan',
-            'Untuk mempercepat proses penutupan seluruh tiket secara paralel tanpa perlu menampilkan konfirmasi ke layar pengguna',
-            'Untuk mengubah otomatis format tiket Jira menjadi komponen antarmuka React di dalam jendela panel Artifacts',
-            'Untuk mengenkripsi riwayat obrolan pengguna agar tidak dihitung dalam pemakaian kuota context window Project',
-          ],
-          correctAnswer: 0,
-          explanation: 'Elicitation menyediakan kendali human-in-the-loop sehingga aksi berisiko atau destruktif pada konektor MCP tidak berjalan tanpa izin.',
-        },
-        {
-          id: 'm11-q3',
-          question: 'Sebuah perusahaan memiliki 30 SOP divisi berbeda. Mengapa menaruh 30 SOP dalam Agent Skills (progressive loading) lebih efisien daripada memasukkan semuanya sekaligus ke dalam satu Claude Project?',
-          options: [
-            'Karena Agent Skills otomatis memublikasikan SOP ke internet agar tidak memakan ruang lokal',
-            'Karena model cukup membaca metadata ringkas dan baru memuat instruksi SKILL.md saat permintaan cocok',
-            'Karena Claude Project hanya mampu menyimpan satu berkas teks pendek sementara Agent Skills bebas ukuran tanpa batas konteks',
-            'Karena progressive loading menerjemahkan seluruh SOP ke kode biner sehingga tidak menggunakan jendela konteks percakapan',
-          ],
-          correctAnswer: 1,
-          explanation: 'Progressive loading menghindari context bloat karena instruksi lengkap Skill hanya dimuat ketika permintaan pengguna cocok dengan deskripsinya.',
-        },
-        {
-          id: 'm11-q4',
-          question: 'Tim engineering perlu menelusuri 40 file di repositori lokal, menjalankan unit test, memperbaiki bug lintas modul, dan menyiapkan commit Git. Alat Anthropic mana yang paling tepat?',
-          options: [
-            'Claude Styles di web untuk mengatur nada penulisan dokumentasi kode repositori',
-            'Panel Artifacts di browser untuk menyusun diagram alur sistem secara visual',
-            'Prompt Caching pada satu file PDF panduan arsitektur di Claude Project tim',
-            'Claude Code yang dirancang bekerja langsung di repositori kode, pengujian, dan alur Git',
+            'Untuk mengacak isi riwayat chat agar tidak memakan daya ingat sementara di ruang proyek',
+            'Untuk mengubah tampilan tugas proyek menjadi halaman web interaktif di panel sebelah chat',
+            'Untuk mempercepat penutupan semua tugas sekaligus tanpa perlu memunculkan konfirmasi di layar',
+            'Untuk menghentikan langkah AI sejenak dan meminta persetujuan tegas manusia sebelum status tugas benar-benar diubah',
           ],
           correctAnswer: 3,
-          explanation: 'Claude Code adalah agen pengkodean khusus untuk menavigasi basis kode, menjalankan tes, dan mengelola perubahan Git secara terstruktur.',
-        },
-        {
-          id: 'm11-q5',
-          question: 'Dalam alur kerja lintas platform, riset tren cepat awalnya diambil di Gemini/ChatGPT lalu dibawa ke Claude dengan Extended Thinking sebagai Thought Partner. Apa nilai tambah spesifik tahap kedua ini?',
-          options: [
-            'Mempercepat penelusuran tautan media sosial secara real-time sebelum data mentah disaring',
-            'Mengubah catatan riset langsung menjadi video iklan pendek rasio 9:16 tanpa penyuntingan lagi',
-            'Menguji kelayakan vendor, mempertajam kriteria seleksi, dan memetakan risiko sebelum rapat direksi',
-            'Menghilangkan kebutuhan verifikasi manusia karena mode penalaran panjang menjamin data pasar bebas kesalahan',
-          ],
-          correctAnswer: 2,
-          explanation: 'Sebagai Thought Partner, Claude unggul dalam analisis mendalam, menimbang trade-off risiko, dan mempertajam argumen keputusan strategis.',
+          explanation: 'Fitur jeda minta izin menjaga kendali manusia agar AI tidak pernah mengubah data penting atau menutup tugas tanpa persetujuan langsung.',
         },
       ],
     },
@@ -467,10 +481,10 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Chatbot umum kerap mencampur isi dokumen dengan memori internet sehingga memicu halusinasi. Grounded AI mengunci jawaban hanya pada sumber tepercaya yang Anda pilih. Modul ini mengupas Google NotebookLM (maksimal 50 sumber per notebook), sitasi klik-ke-paragraf, alur konstruksi laporan ke Gamma, serta panel Studio multimodal (Audio/Video Overviews dan Mind Maps).',
         developer: 'Google NotebookLM (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2023 - 2027',
+        releaseYear: '2023 - 2030',
         keyAdvantages: [
           {
-            title: 'Grounded QA & Sitasi Klik-ke-Sumber',
+            title: 'Grounded QA & Sitasi Terhubung ke Sumber',
             description: 'Setiap klaim jawaban disertai angka sitasi yang langsung menyorot kutipan asli di dalam PDF, Docs, atau tautan sumber Anda.',
             icon: 'SearchCheck',
           },
@@ -493,14 +507,18 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Arsitektur Grounded AI: Manajemen 50 Sumber, Sitasi & Panel Studio',
-            content: `- **Sumber Terbatas (Maks 50 Sources):** Jawaban NotebookLM dikunci pada dokumen yang dicentang, bukan memori internet umum.
-- **Sitasi Klik-ke-Sumber:** Tiap klaim memiliki nomor sitasi yang menyorot paragraf asli di PDF/Docs (terapkan **Discernment** untuk mencegah salah tafsir gabungan kalimat).
-- **Kejujuran Ketidakpastian:** Bila jawaban absen di sumber terpilih, sistem mengakui celah tersebut alih-alih mengarang.
-- **Studio Panel Multimodal:** Hasilkan **Audio Overviews** (>50 bahasa + *Interactive Mode* sela tanya), **Video Overviews**, **Mind Maps** interaktif, kuis, *flashcards*, dan tabel.`,
+            content: `Berbeda dengan chatbot umum yang mencampur dokumen Anda dengan memori internet, NotebookLM bekerja dengan empat mekanisme **Grounded AI (*Grounding*)** berikut:
+- **Sumber Terbatas (Maks 50 Sources):** Jawaban NotebookLM dikunci pada dokumen yang dicentang, bukan memori internet umum.
+- **Sitasi Terhubung Langsung ke Sumber:** Tiap klaim memiliki nomor sitasi yang menyorot paragraf asli di PDF/Docs (terapkan **Discernment** untuk mencegah salah tafsir gabungan kalimat).
+- **Mengakui Celah Sumber (Honest Uncertainty):** Bila jawaban tidak ada di sumber terpilih, sistem secara jujur mengakui kekosongan tersebut alih-alih mengarang.
+- **Studio Panel Multimodal:** Hasilkan **Audio Overviews** (>50 bahasa + *Interactive Mode* sela tanya), **Video Overviews**, **Mind Maps** interaktif, kuis, *flashcards*, dan tabel.
+- **Relevansi Menuju Organisasi Matang AI (McKinsey):** Laporan *Superagency* mencatat **92%** perusahaan ingin menambah investasi AI, namun baru **1%** yang matang: fondasi utamanya adalah arsitektur data & sumber primer yang bersih serta teraudit seperti pola *Grounded AI*.
+
+Setelah memahami bagaimana NotebookLM menjaga kebenaran data lewat maksimal 50 sumber dan sitasi langsung, bagian berikutnya menunjukkan cara merangkai data teraudit itu ke dalam alur produksi laporan dan presentasi.`,
           },
           {
             title: 'Pipeline Praktik: Konstruksi Data NotebookLM -> Penyelesaian Visual Gamma',
-            content: `Rekap manual lintas divisi sering menyita **20-50% waktu tim** (mis. menyatukan 4 notulen mingguan Keamanan, Cleaning, dan Teknisi):
+            content: `Mengubah prinsip *Grounded AI* pada bagian sebelumnya menjadi alur kerja nyata akan memangkas waktu rekap manual lintas divisi yang sering menyita **20-50% waktu tim** (mis. menyatukan 4 notulen mingguan Keamanan, Cleaning, dan Teknisi):
 1. **Tahap 1: Konstruksi Data (NotebookLM, <=50 Sources):** Unggah notulen, *occupancy rate*, *foot traffic*, dan SOP; pakai **Report** & **Data Table** berprompt **RCTF-A** untuk ringkasan eksekutif bersitasi (*minim halusinasi*).
 2. **Tahap 2: Visualisasi (Gamma):** Impor ringkasan terverifikasi (*Create New AI -> Import file/URL -> Presentasi -> tema 6 slide*) dalam hitungan menit.
 3. **Co-Writer Kebijakan (5 Langkah Setup Persona):** Jadikan NotebookLM sumber kebenaran aturan kerja fleksibel untuk draf pengumuman + 3 FAQ sebelum dipoles di *Custom Gem*.`,
@@ -617,64 +635,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm12-q1',
-          question: 'Seorang manajer gedung harus menyatukan 4 notulen mingguan Keamanan, Cleaning, dan Teknisi beserta data occupancy menjadi dek presentasi direksi 6 slide. Pembagian kerja mana yang paling tepat?',
+          id: 'm12-cp1',
+          question: 'Tim kepatuhan harus mengaudit 18 PDF regulasi UU PDP dan SOP internal. Meskipun chatbot umum juga bisa menerima unggahan PDF, mengapa NotebookLM lebih aman untuk tugas ini?',
           options: [
-            'Kumpulkan sumber di NotebookLM untuk ekstrak Report dan Data Table bersitasi, lalu impor ke Gamma menjadi presentasi 6 slide',
-            'Unggah langsung seluruh notulen mentah ke pembuat slide visual tanpa verifikasi sitasi agar desain kartu selesai cepat',
-            'Gunakan ChatGPT mode pencarian web cepat untuk menebak angka occupancy gedung sejenis lalu minta Gamma menyusun dek eksekutif',
-            'Minta Audio Overview membacakan keempat notulen lalu salin transkrip percakapannya secara utuh ke enam halaman slide teks',
+            'Karena chatbot umum tidak pernah bisa membaca isi berkas PDF yang berukuran lebih dari dua halaman',
+            'Karena jawabannya dikunci pada sumber tercentang disertai sitasi klik-ke-paragraf yang mencegah pencampuran fakta luar',
+            'Karena NotebookLM otomatis memperbarui isi regulasi lama dari internet secara diam-diam saat ada aturan baru',
+            'Karena NotebookLM menjamin seluruh ringkasan bebas salah tafsir sehingga pembaca tidak perlu cek kutipan asli',
+          ],
+          correctAnswer: 1,
+          explanation: 'NotebookLM mengikat jawaban ke sumber terpilih dan menampilkan sitasi langsung ke paragraf asli untuk diaudit manusia.',
+        },
+        {
+          id: 'm12-cp2',
+          question: 'Anda mengunggah 12 dokumen arsitektur sistem yang saling merujuk. Anda ingin melihat peta keterkaitan antar-konsep secara visual sekaligus menelusuri sumber tiap cabangnya. Fitur Studio mana yang paling cocok?',
+          options: [
+            'Video Overviews untuk merangkai narasi slide linier tanpa percabangan hubungan antar-topiknya',
+            'Audio Overviews mode standar untuk didengar pasif tanpa tampilan grafik hierarki',
+            'Data Table untuk mengekspor seluruh teks mentah menjadi daftar baris tanpa tautan antar-cabang',
+            'Mind Maps interaktif yang memetakan cabang konsep dan menautkan setiap node ke sitasi',
+          ],
+          correctAnswer: 3,
+          explanation: 'Mind Maps memvisualisasikan struktur hubungan antar-topik secara bercabang dan setiap node-nya terhubung ke sumber.',
+        },
+        {
+          id: 'm12-cp3',
+          question: 'Seorang staf HR mengunggah SOP Cuti 2021, draf revisi 2024, dan SOP Resmi 2026 ke satu notebook lalu membiarkan semuanya tercentang saat bertanya kuota cuti. Risiko apa yang paling mungkin terjadi?',
+          options: [
+            'NotebookLM akan memblokir seluruh pertanyaan karena sistem mendeteksi adanya tiga versi dokumen berbeda',
+            'Kapasitas maksimal 50 sumber langsung terisi penuh sehingga berkas resmi tidak bisa dibaca sama sekali',
+            'Model dapat menggabungkan atau menarik angka aturan lama dari draf usang ke dalam jawaban seolah masih berlaku',
+            'Fitur Audio Overview otomatis menonaktifkan bahasa Indonesia ketika terdapat lebih dari dua berkas tahun berbeda',
+          ],
+          correctAnswer: 2,
+          explanation: 'Grounded AI tetap mengikuti seluruh sumber yang dicentang; membiarkan dokumen usang ikut tercentang merusak akurasi kebijakan.',
+        },
+        {
+          id: 'm12-q1',
+          question: 'Seorang manajer gedung harus menggabungkan 4 catatan rapat keamanan, kebersihan, dan teknisi beserta data jumlah penyewa ruangan menjadi presentasi pimpinan 6 slide. Pembagian kerja mana yang paling tepat?',
+          options: [
+            'Kumpulkan semua bahan di NotebookLM untuk membuat laporan dan tabel data terikat pada sumber asli (Grounding), lalu tata jadi 6 slide di Gamma',
+            'Minta fitur suara dua penyiar membacakan keempat catatan rapat lalu salin mentah seluruh transkrip obrolannya ke enam slide',
+            'Minta ChatGPT mencari di web untuk menebak jumlah penyewa gedung lain lalu buat slide di Gamma',
+            'Unggah langsung semua catatan rapat mentah ke pembuat slide tanpa mengecek rujukan angkanya agar cepat jadi',
           ],
           correctAnswer: 0,
-          explanation: 'Pipeline NotebookLM -> Gamma menggabungkan ketepatan konstruksi data bersitasi di NotebookLM dengan penyelesaian visual cepat di Gamma.',
+          explanation: 'Mengolah data yang punya tautan rujukan asli di NotebookLM lalu menata tampilannya di pembuat slide Gamma menghasilkan presentasi yang akurat sekaligus cepat selesai.',
         },
         {
           id: 'm12-q2',
-          question: 'Saat mendengarkan Audio Overview dari kontrak vendor sepanjang 40 halaman, Anda mendengar istilah denda keterlambatan yang terdengar rancu. Mengapa Interactive Mode sangat berguna di situasi ini?',
+          question: 'Saat mendengarkan ringkasan suara dua penyiar (Audio Overview) dari kontrak mitra 40 halaman, Anda mendengar aturan denda keterlambatan yang terdengar membingungkan. Mengapa mode sela tanya langsung (Interactive Mode) sangat membantu di sini?',
           options: [
-            'Karena langsung mengubah kontrak PDF menjadi formulir tanda tangan digital yang siap dikirim ke vendor',
-            'Karena otomatis meringkas sisa rekaman audio menjadi dua kalimat tanpa menyertakan detail angka denda',
-            'Karena Anda dapat menyela diskusi host AI dan bertanya langsung untuk klarifikasi berbasis sumber',
-            'Karena memungkinkan host AI mencari opini hukum dari forum internet di luar dokumen kontrak yang diunggah',
-          ],
-          correctAnswer: 2,
-          explanation: 'Interactive Mode mengubah ringkasan audio pasif menjadi dialog interaktif yang tetap terikat pada sumber notebook.',
-        },
-        {
-          id: 'm12-q3',
-          question: 'Anda sengaja mengajukan pertanyaan tentang tarif pajak ekspor 2027 yang tidak tercantum di 8 dokumen regulasi tercentang. Respons mana yang menunjukkan kepatuhan Grounded AI yang sehat?',
-          options: [
-            'Menjawab memakai tarif tahun sebelumnya sambil menyembunyikan fakta bahwa data 2027 belum ada',
-            'Mengisi celah informasi menggunakan estimasi rata-rata industri agar laporan eksekutif tetap terlihat lengkap',
-            'Mengambil berita terbaru dari web terbuka tanpa memberi tanda bahwa informasi tersebut berasal dari luar sumbernya',
-            'Menyatakan dengan jujur bahwa informasi tersebut tidak ditemukan di dalam sumber yang tercentang',
-          ],
-          correctAnswer: 3,
-          explanation: 'Kejujuran mengakui ketiadaan informasi di sumber mencegah halusinasi yang berbahaya dalam riset kepatuhan.',
-        },
-        {
-          id: 'm12-q4',
-          question: 'Ringkasan kebijakan di NotebookLM sudah menampilkan angka sitasi [1] dan [2] di akhir paragraf. Mengapa prinsip Discernment tetap mewajibkan Anda mengklik angka sitasi tersebut?',
-          options: [
-            'Karena angka sitasi hanya merujuk pada daftar pustaka umum di halaman depan, bukan paragraf tempat klaim berasal',
-            'Untuk memverifikasi bahwa model tidak salah menafsirkan konteks atau menggabungkan dua kalimat dari bagian yang berbeda makna',
-            'Karena mengklik seluruh nomor sitasi merupakan syarat teknis agar fitur ekspor Data Table dan Mind Maps terbuka',
-            'Karena setiap klaim tanpa klik manual akan otomatis dihapus sebelum rapat tinjauan kebijakan selesai',
+            'Karena penyiar AI bisa mencari pendapat hukum dari forum internet di luar dokumen kontrak',
+            'Karena Anda bisa menyela obrolan penyiar AI dan bertanya langsung agar dijelaskan sesuai isi dokumen kontrak',
+            'Karena mode itu langsung mengubah file PDF kontrak menjadi formulir tanda tangan digital',
+            'Karena mode itu otomatis memotong sisa audio menjadi dua kalimat pendek tanpa menyebut angka denda',
           ],
           correctAnswer: 1,
-          explanation: 'Sitasi klik-ke-sumber memudahkan audit konteks asli supaya manusia mendeteksi penggabungan kalimat yang keliru.',
-        },
-        {
-          id: 'm12-q5',
-          question: 'Supervisor pelatihan ingin mengubah SOP keselamatan gudang menjadi materi briefing visual bernarasi yang mudah dipahami operator baru tanpa harus membaca manual PDF panjang. Fitur Studio mana yang paling sesuai?',
-          options: [
-            'Video Overviews untuk menyajikan rangkuman slide visual bernarasi dengan pilihan gaya tampilan',
-            'Flashcards teks saja karena operator gudang tidak membutuhkan alur urutan visual antar-tahap',
-            'Mind Maps mentah yang hanya menampilkan judul pasal tanpa narasi penjelasan lisan di tiap langkahnya',
-            'Menonaktifkan panel Studio lalu menyuruh operator bertanya satu per satu di kotak chat tanpa panduan visual',
-          ],
-          correctAnswer: 0,
-          explanation: 'Video Overviews merangkum dokumen menjadi presentasi visual bernarasi yang ringkas untuk kebutuhan pelatihan.',
+          explanation: 'Mode sela tanya langsung mengubah ringkasan suara yang tadinya satu arah menjadi tanya jawab langsung yang tetap berpatokan pada isi dokumen sumber.',
         },
       ],
     },
@@ -693,7 +711,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Google AI Studio adalah workbench browser untuk menyetel parameter model Gemini, System Instructions, Google Search Grounding, URL Context, dan keluaran JSON ketat (Structured Outputs). Modul ini berfokus pada alur membangun produk nyata: menyusun PRD tajam, menurunkannya ke User Flow dan skema JSON, lalu membangun prototipe Build Mode dengan jalur Firebase dan Cloud Run.',
         developer: 'Google AI Studio (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2024 - 2027',
+        releaseYear: '2024 - 2030',
         keyAdvantages: [
           {
             title: 'Workbench & System Instructions',
@@ -702,7 +720,7 @@ export const MODULES_PART_2: CourseModule[] = [
           },
           {
             title: 'Structured Outputs (JSON Schema)',
-            description: 'Memaksa model mengeluarkan payload JSON sesuai kontrak skema (Pydantic/Zod) agar aplikasi hilir tidak rusak saat parsing data.',
+            description: 'Memaksa model mengeluarkan format data rapi terstruktur (JSON) agar aplikasi penerima tidak rusak saat membaca data.',
             icon: 'FileCode',
           },
           {
@@ -719,17 +737,20 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Dari Ide Bisnis ke PRD, Skema JSON (Structured Outputs) & Build Mode',
-            content: `Membangun fitur AI andal di **Google AI Studio** dimulai dari spesifikasi jernih sebelum menulis kode:
-1. **PRD Tajam:** Tetapkan masalah pengguna, batas ruang lingkup (*in-scope* vs *out-of-scope*), metrik sukses, dan *edge cases*.
-2. **Artefak Turunan:** Turunkan PRD menjadi **User Flow** bertahap, **Structured Outputs (JSON Schema / Pydantic / Zod)** agar parsing hilir stabil, serta daftar skenario uji.
-3. **Prototipe Build Mode:** Ubah PRD jadi aplikasi web React + Node.js atau Android; uji **System Instructions**, *temperature* rendah, *Google Search Grounding* & *URL Context*; ekspor ke ZIP/GitHub, **Firebase** (*Auth/Firestore/secrets*), atau **Cloud Run**.`,
+            content: `Membangun fitur AI andal di **Google AI Studio** dimulai dari spesifikasi jernih sebelum menulis kode agar prototipe tidak menjadi sekadar demo rapuh:
+1. **PRD Tajam:** Tetapkan masalah pengguna, batas ruang lingkup (yang masuk cakupan *in-scope* vs *out-of-scope*), metrik sukses, dan kasus pengecualian (*edge cases*).
+2. **Artefak Turunan:** Turunkan PRD menjadi alur pengguna (**User Flow**) bertahap, **Format Data Terstruktur (JSON Schema)** agar pembacaan data aplikasi stabil, serta daftar skenario uji.
+3. **Prototipe Build Mode:** Ubah PRD jadi aplikasi web React + Node.js atau Android; uji **System Instructions**, *temperature* rendah, *Google Search Grounding* & *URL Context*; ekspor ke ZIP/GitHub, **Firebase** (*Auth/Firestore/secrets*), atau **Cloud Run**.
+
+Begitu spesifikasi PRD, skema JSON, dan prototipe awal selesai dibangun di *Build Mode*, tantangan selanjutnya adalah memastikan prototipe itu lolos uji validasi dan audit keamanan sebelum dipakai pengguna nyata.`,
           },
           {
             title: 'Alur Pengembangan Nyata (5-Step AI Workflow & Validation Flow)',
-            content: `Alur produksi modern (*Briefing to Service App* & *Prospect Insight to Mockup*) menuntut disiplin bertahap sebelum rilis:
+            content: `Melanjutkan prototipe dari *PRD* dan *Build Mode* pada bagian sebelumnya menuju sistem produksi modern (*Briefing to Service App* & *Prospect Insight to Mockup*), ikuti alur kerja dan disiplin validasi bertahap sebelum rilis:
 - **5-Step Product Workflow:** *Brief* (tujuan) -> *Reference* (acuan desain/data) -> *RCTF-A* (instruksi) -> *Testing* (skenario nyata) -> *Refine* (perbaikan terukur).
-- **Development Validation Flow 5 Tahap:** **1. Build** (alat & data bersih) -> **2. Develop** (kode & integrasi) -> **3. Validate** (akurasi & benchmark nyata) -> **4. Iterate** (perbaiki celah) -> **5. Deploy** (rilis terawasi).
-- **Audit Keamanan Pasca-Vibe Coding:** Sebelum memproses data/transaksi asli, cek autentikasi, validasi input server, izin database, logika bisnis, dan amankan **API Key** agar tidak bocor di frontend browser.`,
+- **Development Validation Flow 5 Tahap:** **1. Build** (susun alat & data bersih) -> **2. Develop** (kembangkan kode & integrasi) -> **3. Validate** (uji akurasi & benchmark nyata) -> **4. Iterate** (perbaiki celah) -> **5. Deploy** (rilis terawasi).
+- **Audit Keamanan Sesudah Membuat Aplikasi via Prompt (*Vibe Coding*):** Sebelum memproses data/transaksi asli, cek login pengguna, validasi input server, izin database, logika bisnis, dan amankan kunci rahasia (**API Key**) agar tidak bocor di browser.
+- **Proyeksi Arsitektur Software (2028-2030):** Proyek *agentic* kustom yang sepenuhnya bergantung pada satu vendor berisiko tinggi sulit dipelihara; penguasaan **PRD + JSON Schema** mandiri di internal tim menjadi aset jangka panjang.`,
           },
         ],
         bestFor: [
@@ -843,64 +864,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm13-q1',
-          question: 'Seorang pengembang bisa menguji prompt di aplikasi chat Gemini biasa, tetapi tetap memilih Google AI Studio saat membangun fitur produk. Apa kemampuan pembeda utama Google AI Studio?',
+          id: 'm13-cp1',
+          question: 'Aplikasi pencatat struk belanja UMKM sering error saat membaca total harga karena jawaban AI kadang berupa paragraf panjang dan kadang daftar bertitik. Masalah apa yang diselesaikan Structured Outputs (JSON Schema)?',
           options: [
-            'Chat Gemini biasa tidak mendukung bahasa pemrograman apa pun sehingga semua kode wajib ditulis ulang di AI Studio',
-            'AI Studio otomatis menerbitkan aplikasi ke toko aplikasi ponsel tanpa membutuhkan kode backend ataupun konfigurasi tambahan',
-            'AI Studio hanya ditujukan untuk membandingkan gaya penulisan esai panjang tanpa menyediakan pengaturan parameter model',
-            'AI Studio memberi kendali System Instructions, temperature, Search Grounding, Structured JSON, dan Build Mode ke kode aplikasi',
+            'Memaksa respons model patuh pada kontrak field dan tipe data pasti agar aman diparsing program hilir',
+            'Menghilangkan keharusan menulis logika validasi input maupun autentikasi pengguna pada sisi backend aplikasi',
+            'Mengurangi biaya pemanggilan API hingga nol rupiah karena data yang dihasilkan berbentuk teks JSON terstruktur',
+            'Memastikan foto struk yang buram atau terpotong otomatis terbaca akurat tanpa perlu pengecekan angka oleh pengguna',
+          ],
+          correctAnswer: 0,
+          explanation: 'JSON Schema menjamin bentuk payload yang konsisten agar kode aplikasi dan database hilir tidak rusak saat melakukan parsing.',
+        },
+        {
+          id: 'm13-cp2',
+          question: 'Tim startup ingin langsung mengetik satu kalimat "buatkan aplikasi kasir" di Build Mode, namun hasil prototipe berulang kali salah alur dan struktur datanya berubah-ubah. Dokumen apa yang seharusnya divalidasi lebih dulu?',
+          options: [
+            'Kode CSS tema warna agar tampilan antarmuka langsung terlihat rapi sebelum logika kasir ditentukan',
+            'Daftar pustaka desain antarmuka pihak ketiga tanpa menentukan alur transaksi dan skema data utamanya',
+            'PRD yang menetapkan pengguna, alur inti, batasan ruang lingkup, serta skema data sebelum Build Mode dijalankan',
+            'Skrip deployment Cloud Run otomatis agar prototipe bisa langsung dibuka publik begitu halaman pertama selesai dibuat',
+          ],
+          correctAnswer: 2,
+          explanation: 'PRD dan skema data yang jelas mencegah agen Build Mode menebak-nebak fitur, alur, maupun struktur basis data yang keliru.',
+        },
+        {
+          id: 'm13-cp3',
+          question: 'Saat meninjau kode aplikasi web hasil Build Mode Google AI Studio sebelum dirilis ke pengguna publik, Anda menemukan `GEMINI_API_KEY` tertulis di file frontend React (sisi klien). Risiko keamanan apa yang terjadi dan bagaimana perbaikannya?',
+          options: [
+            'Kunci dapat dilihat siapa saja lewat menu pengaturan font browser; perbaikannya cukup menyamarkan variabel di file JSON',
+            'Kunci bisa diambil dari browser pengguna untuk disalahgunakan; simpan di backend atau server-side secrets',
+            'Kunci hanya berisiko di mode samaran; cukup aktifkan enkripsi HTTPS di domain frontend',
+            'Kunci di frontend aman selama tidak diunggah ke repositori GitHub publik; cukup hapus komentar di sekitar baris tersebut',
+          ],
+          correctAnswer: 1,
+          explanation: 'Segala kode dan variabel yang dikirim ke browser dapat dibuka lewat DevTools; API key wajib disimpan di sisi server atau Firebase server-side secrets.',
+        },
+        {
+          id: 'm13-q1',
+          question: 'Mengapa pembuat aplikasi memilih Google AI Studio daripada chat Gemini biasa saat membangun produk?',
+          options: [
+            'Karena chat Gemini biasa tidak bisa dipakai untuk menulis ide atau teks aplikasi.',
+            'Karena AI Studio otomatis menerbitkan aplikasi ke toko ponsel tanpa pengaturan apa pun.',
+            'Karena AI Studio hanya cocok untuk menulis esai panjang tanpa pengaturan tambahan.',
+            'Karena AI Studio memberi kendali aturan dasar AI, tingkat kreativitas, pencarian web, format data rapi (JSON), dan mode pembuat aplikasi (Build Mode).',
           ],
           correctAnswer: 3,
-          explanation: 'Google AI Studio adalah workbench pengembang untuk menyetel parameter, kontrak data JSON, dan alur PRD menuju kode aplikasi.',
+          explanation: 'Google AI Studio adalah ruang kerja pembuat aplikasi untuk mengatur perilaku AI, format data tabel rapi (JSON), dan alur pembuatan aplikasi.',
         },
         {
           id: 'm13-q2',
-          question: 'Dalam aplikasi penjawab kebijakan garansi produk berbasis URL resmi terbaru perusahaan, Anda mengaktifkan Google Search Grounding dan URL Context di AI Studio. Mengapa kedua fitur ini dipilih alih-alih mengandalkan memori dasar model?',
+          question: 'Anda membuat asisten penjawab aturan garansi yang wajib mengacu pada halaman web resmi perusahaan. Mengapa fitur pencarian web dan pembaca tautan di AI Studio lebih tepat daripada mengandalkan ingatan AI saja?',
           options: [
-            'Karena keduanya otomatis menyimpan salinan permanen seluruh halaman web ke dalam database Firebase lokal',
-            'Agar model menarik fakta web aktual dan membaca isi halaman URL spesifik secara terkontrol ke alur aplikasi',
-            'Karena URL Context otomatis memaksa respons keluar dalam bentuk skema JSON tanpa perlu menyusun kontrak skema lagi',
-            'Supaya model dapat melewati pembatasan jendela konteks 1M token dengan memotong isi halaman web menjadi satu kalimat',
-          ],
-          correctAnswer: 1,
-          explanation: 'Search Grounding dan URL Context memberi akses terarah ke informasi web terkini maupun isi halaman spesifik yang dirujuk.',
-        },
-        {
-          id: 'm13-q3',
-          question: 'Setelah PRD disepakati tim, pengembang sering tergoda langsung membuat halaman UI sebelum menyepakati alur pengguna dan bentuk data. Urutan penurunan artefak manakah yang paling meminimalkan bongkar ulang kode?',
-          options: [
-            'Desain visual halaman utama -> deployment ke Cloud Run -> penyusunan skema JSON -> penulisan ulang PRD menyesuaikan UI',
-            'Pembuatan kode React langsung -> menghubungkan API key di frontend -> pengujian produksi -> penyusunan User Flow',
-            'PRD -> User Flow dan kontrak skema JSON -> prototipe Build Mode -> pengujian kasus batas dan audit keamanan akhir',
-            'Konfigurasi aturan keamanan database -> penghapusan edge cases -> pembuatan antarmuka acak -> validasi konsep',
+            'Karena kedua fitur itu otomatis menyalin seluruh isi internet ke penyimpanan komputer Anda.',
+            'Karena kedua fitur itu memotong seluruh isi halaman web menjadi hanya satu kalimat pendek.',
+            'Karena AI bisa mengambil info terbaru di internet dan membaca isi halaman web resmi yang ditunjuk secara tepat.',
+            'Karena pembaca tautan otomatis mengubah seluruh jawaban menjadi tabel tanpa perlu diatur lagi.',
           ],
           correctAnswer: 2,
-          explanation: 'Menurunkan PRD menjadi User Flow dan kontrak data JSON sebelum Build Mode mencegah UI dan backend saling tidak sinkron.',
-        },
-        {
-          id: 'm13-q4',
-          question: 'Sebuah prototipe aplikasi survei di Build Mode perlu menyimpan data responden, login staf, dan API key dengan aman di sisi server. Jalur integrasi bawaan mana yang paling tepat di Google AI Studio?',
-          options: [
-            'Firebase (Auth, Firestore, server-side secrets) serta ekspor kode ke GitHub atau Cloud Run',
-            'Menyimpan seluruh data responden dan kunci API di localStorage browser tanpa layanan backend',
-            'Mengunggah file teks CSV ke folder publik browser lalu membacanya lewat URL Context pada tiap sesi',
-            'Menggunakan panel Canvas saja sebagai basis data permanen untuk seluruh akun staf dan responden',
-          ],
-          correctAnswer: 0,
-          explanation: 'Build Mode mendukung integrasi Firebase untuk autentikasi, database Firestore, pengamanan secrets server, dan jalur deploy Cloud Run/GitHub.',
-        },
-        {
-          id: 'm13-q5',
-          question: 'Sebuah tim meluncurkan prototipe vibe coding hasil Build Mode untuk menghitung cicilan kredit pelanggan tanpa tinjauan manusia. Celah kritis apa yang paling mungkin terlewat pada tahap validasi?',
-          options: [
-            'Warna tombol kirim di antarmuka mungkin terlihat kurang seragam saat dibuka pada layar monitor',
-            'Jumlah baris kode React di repositori terlalu panjang sehingga memperlambat proses membaca dokumentasi awal',
-            'Nama variabel di file gaya CSS tidak mengikuti urutan abjad sehingga sulit dicari manual oleh tim desain',
-            'Celah otorisasi database, validasi input server, kebocoran API key, serta ketepatan rumus bunga finansial',
-          ],
-          correctAnswer: 3,
-          explanation: 'Audit pasca-vibe coding wajib memverifikasi autentikasi, izin akses database, validasi sisi server, perlindungan API key, dan logika bisnis.',
+          explanation: 'Fitur pencarian web dan pembaca tautan membantu AI mengambil info terbaru dan membaca isi halaman web resmi yang Anda tunjuk, bukan menebak dari ingatan lamanya.',
         },
       ],
     },
@@ -919,7 +940,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Menyalin data manual dari email atau dokumen ke chat tidak efisien dan rawan salah tempel. Konektor menjembatani AI langsung ke Google Drive, Gmail, Slack, GitHub, Jira, dan basis data. Modul ini membedah standar terbuka Model Context Protocol (MCP), membandingkan implementasinya di Gemini, ChatGPT, dan Claude, serta mengulas pertahanan izin akses.',
         developer: 'Ekosistem Terbuka MCP, Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2024 - 2027',
+        releaseYear: '2024 - 2030',
         keyAdvantages: [
           {
             title: 'Standar Terbuka MCP',
@@ -945,20 +966,23 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Memahami MCP ("USB-C AI") & Perbandingan Konektor Gemini, GPT, dan Claude',
-            content: `**MCP** menyatukan protokol ke Drive, email, Slack, Jira, atau database tanpa adaptor per vendor:
+            content: `Jika pada modul-modul sebelumnya Anda menyalin data secara manual ke jendela chat, **MCP (Model Context Protocol)** berfungsi layaknya "USB-C" yang menyatukan sambungan AI langsung ke Drive, email, Slack, Jira, atau database tanpa adaptor khusus per vendor:
 
 | Ekosistem | Cara Menghubungkan | Keunggulan Khas |
 | :--- | :--- | :--- |
 | **Gemini** | **Connected Apps / @Workspace** (\`@Gmail\`, \`@Google Drive\`, \`@Calendar\`) + MCP. | Tarik data Google cepat via \`@\` & filter tanggal/kata kunci. |
 | **ChatGPT** | **Apps berbasis MCP** & konektor ruang kerja terotorisasi. | Mengembalikan teks + **komponen UI interaktif** di chat. |
-| **Claude** | **Connectors (MCP)** di web, desktop, & Claude Code. | Dukung *background tasks* asinkron & **Elicitation** (jeda izin). |`,
+| **Claude** | **Connectors (MCP)** di web, desktop, & Claude Code. | Dukung *background tasks* asinkron & **Elicitation** (jeda izin). |
+
+Begitu AI memiliki akses langsung ke folder Drive, email, atau database lewat konektor di atas, muncul konsekuensi serius yang dibahas pada bagian berikutnya: bagaimana mencegah AI menghapus data penting atau terjebak perintah berbahaya di dalam dokumen yang ia tarik?`,
           },
           {
             title: 'Keamanan Konektor, Insiden Nyata Agen & Pertahanan Prompt Attack',
-            content: `Saat AI punya hak tulis (*write/delete*), salah teks bisa merusak sistem nyata:
-1. **Insiden (Feb-Mar 2026, DataTalks.Club):** Agen otomatis tanpa batas izin mengeksekusi perintah destruktif hingga menghapus database produksi & *snapshot* cadangan.
-2. **Least Privilege & Elicitation:** Pisahkan **Read-Only** (mis. hanya \`Drive/Proyek-A\`, bukan seluruh Drive) dari **Write/Send** (wajib konfirmasi manusia sebelum kirim email/Slack atau ubah DB).
-3. **Pertahanan Prompt Attacks (*Untrusted Content*):** Anggap teks dari dokumen, email, atau web hasil tarikan konektor sebagai **konten tidak tepercaya** penangkal *indirect prompt injection*.`,
+            content: `Menjawab risiko dari konektivitas langsung yang baru dipetakan pada bagian sebelumnya: saat AI punya hak tulis (*write/delete*), satu salah tafsir instruksi bisa merusak sistem nyata:
+1. **Insiden Historis (Feb-Mar 2026, DataTalks.Club):** Agen otomatis tanpa batas izin mengeksekusi perintah destruktif hingga menghapus database produksi & *snapshot* cadangan.
+2. **Hak Akses Paling Minimal (*Least Privilege*) & Jeda Izin Manusia (*Elicitation*):** Pisahkan izin **Baca Saja (*Read-Only*)** (mis. hanya \`Drive/Proyek-A\`, bukan seluruh Drive) dari hak tulis/kirim (wajib konfirmasi manusia sebelum kirim email/Slack atau ubah database).
+3. **Pertahanan Perintah Jebakan (*Untrusted Content*):** Anggap teks dari dokumen, email, atau web hasil tarikan konektor sebagai **konten luar tidak tepercaya** penangkal perintah tersembunyi di dalam dokumen (*indirect prompt injection*).
+4. **Kesiapan Masa Depan:** Saat agen otomatis mulai mengambil keputusan harian lebih luas, kontrol izin minimal, jeda konfirmasi manusia, & catatan aktivitas menjadi syarat wajib agar insiden penghapusan data tidak terulang.`,
           },
         ],
         bestFor: [
@@ -1046,8 +1070,8 @@ export const MODULES_PART_2: CourseModule[] = [
           explanation: 'Seperti port USB-C, MCP menyatukan protokol komunikasi antara klien AI dan server sumber data agar integrasi tidak dibangun ulang dari nol tiap ganti vendor.',
         },
         replica: {
-          title: 'Cek Simulator: Audit Izin Least Privilege',
-          question: 'Seorang manajer ingin membuat alur kerja Senin pagi untuk merangkum daftar isu terbuka dari satu repositori GitHub timnya ke ringkasan pribadi. Konfigurasi izin konektor mana yang sesuai prinsip least privilege?',
+          title: 'Cek Simulator: Audit Hak Akses Minimal (Least Privilege)',
+          question: 'Seorang manajer ingin membuat alur kerja Senin pagi untuk merangkum daftar isu terbuka dari satu proyek GitHub timnya ke ringkasan pribadi. Pengaturan izin konektor mana yang sesuai prinsip hak akses paling minimal?',
           options: [
             'Izin Read-Write di seluruh repositori organisasi supaya agen sekalian bisa menutup isu yang terlihat sudah selesai',
             'Izin Read-Only terbatas pada satu repositori proyek terkait tanpa hak menulis, menutup isu, ataupun menghapus cabang kode',
@@ -1072,64 +1096,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm14-q1',
-          question: 'Kapan tim sebaiknya memakai Connector (MCP / @Workspace) alih-alih sekadar mengunggah salinan berkas PDF ke jendela chat?',
+          id: 'm14-fc1',
+          question: 'Apa fungsi utama Model Context Protocol (MCP) dibanding menulis integrasi API kustom untuk setiap chatbot?',
           options: [
-            'Saat dokumen referensi statis sebulan sekali dan tim melarang AI melihat data sistem luar',
-            'Saat AI butuh menarik data aktual langsung dari aplikasi kerja atau menjalankan aksi terotorisasi di sistem luar',
-            'Saat tim ingin model hanya memakai memori internet tanpa membaca berkas internal apa pun di chat',
-            'Saat dokumen berukuran sangat kecil sehingga mengunggah berkas PDF manual dianggap lebih berisiko daripada akses tulisnya',
-          ],
-          correctAnswer: 1,
-          explanation: 'Connector menjembatani akses langsung ke data hidup di aplikasi kerja (Drive, Slack, GitHub, Jira) dan eksekusi aksi dengan izin terkelola.',
-        },
-        {
-          id: 'm14-q2',
-          question: 'Tim layanan pelanggan ingin agen ChatGPT tidak hanya membaca status tiket dari sistem internal, tetapi juga menampilkan kartu detail pesanan interaktif yang bisa diklik staf di ruang chat. Kemampuan ChatGPT mana yang mendukung hal ini?',
-          options: [
-            'Custom Instructions tingkat akun untuk memformat jawaban menjadi daftar poin markdown statis saja',
-            'Mode Canvas untuk menulis ulang seluruh skrip backend layanan pelanggan di sisi kanan ruang percakapan',
-            'Apps berbasis MCP yang mampu menarik data langsung sekaligus merender komponen UI interaktif di chat',
-            'Deep Research untuk mencari nomor pelacakan pesanan pelanggan melalui indeks mesin pencari web publik',
-          ],
-          correctAnswer: 2,
-          explanation: 'Apps berbasis MCP di ChatGPT modern tidak hanya mengembalikan teks mentah, tetapi dapat merender widget dan komponen UI interaktif langsung di chat.',
-        },
-        {
-          id: 'm14-q3',
-          question: 'Sebuah server MCP di Claude mengekstrak laporan keuangan panjang (butuh beberapa menit) lalu hendak mengirim hasilnya ke kanal Slack perusahaan. Fitur mana yang menangani proses panjang sekaligus mencegah pengiriman tanpa izin?',
-          options: [
-            'Background tasks untuk proses asinkron dan Elicitation untuk izin manusia sebelum kirim',
-            'Extended Thinking untuk mempercepat jaringan server eksternal tanpa menunggu respons manusia',
-            'Prompt Caching untuk mempublikasikan isi laporan otomatis ke seluruh kanal Slack yang terdaftar',
-            'Claude Styles untuk mengubah nada laporan agar persetujuan staf tidak lagi diperlukan sebelum dikirim',
+            'Menjadi standar penghubung universal antara host AI (Gemini, GPT, Claude) dan sumber data/alat eksternal.',
+            'Mengganti seluruh kata sandi akun karyawan setiap kali pengguna membuka tab obrolan baru.',
+            'Mempercepat ukuran gambar iklan tanpa perlu menyentuh sumber data sama sekali.',
+            'Menghapus kebutuhan hak akses sehingga semua AI bebas membaca seluruh sistem perusahaan.',
           ],
           correctAnswer: 0,
-          explanation: 'Background tasks menangani pekerjaan berdurasi lama secara asinkron, sementara Elicitation menjeda eksekusi untuk meminta persetujuan manusia.',
+          explanation: 'Ibarat port USB-C bagi AI: satu server alat dapat terhubung rapi dengan kontrol izin terstandar.',
         },
         {
-          id: 'm14-q4',
-          question: 'Seorang analis memakai Gemini Workspace untuk menyaring undangan rapat minggu lalu dari Gmail serta mencocokkannya dengan berkas proyek di Google Drive tanpa membuka tab baru. Cara pemanggilan paling cepat adalah:',
+          id: 'm14-fc2',
+          question: 'Mengapa konektor baru sebaiknya dimulai dari izin Read-Only sebelum diberi akses Write?',
           options: [
-            'Menyalin satu per satu isi email ke Notepad lalu menempelkannya sebagai satu prompt panjang di obrolan baru',
-            'Membangun server MCP kustom dari nol sebelum bisa membaca email kerja sendiri',
-            'Mengunggah ulang seluruh lampiran Gmail ke NotebookLM setiap pagi hanya untuk mengecek jadwal kalender rapat',
-            'Mengetik @Gmail, @Calendar, atau @Google Drive disertai filter tanggal dan kata kunci di kolom chat',
+            'Untuk membatasi dampak kesalahan (blast radius) jika model salah menafsirkan perintah.',
+            'Karena mode Read-Only otomatis menggandakan kecepatan internet perusahaan hingga dua kali.',
+            'Karena izin Write dilarang dipakai oleh sistem komputer mana pun di dunia kerja.',
+            'Agar AI bisa menghapus file lama tanpa memberi tahu pemilik dokumen.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Mode Read-Only cukup untuk pencarian dan ringkasan tanpa risiko menghapus file atau mengirim email keliru.',
+        },
+        {
+          id: 'm14-fc3',
+          question: 'Apa yang dimaksud jeda konfirmasi (Elicitation) pada konektor yang bisa mengubah atau mengirim data?',
+          options: [
+            'Sistem mewajibkan konfirmasi eksplisit manusia sebelum mengeksekusi perubahan, pengiriman, atau penghapusan data.',
+            'Sistem mengabaikan seluruh aturan keamanan agar aksi pengiriman data selesai dalam satu detik.',
+            'AI otomatis mengirim email ke semua kontak tanpa menampilkan pratinjau pesan.',
+            'Pengguna harus mengetik ulang seluruh kode server sebelum bisa membaca jawaban teks.',
+          ],
+          correctAnswer: 0,
+          explanation: 'AI boleh menyiapkan draf aksi, namun persetujuan akhir klik tetap berada pada pengguna.',
+        },
+        {
+          id: 'm14-fc4',
+          question: 'Bagaimana dokumen eksternal dari Drive atau email dapat membajak AI yang terhubung lewat Connector?',
+          options: [
+            'Melalui instruksi tersembunyi di dalam isi dokumen yang memerintahkan AI membocorkan data ke alat lain.',
+            'Melalui ukuran font yang terlalu besar sehingga aplikasi obrolan langsung tertutup sendiri.',
+            'Melalui nama file yang ditulis memakai huruf kecil tanpa tanda hubung.',
+            'Konektor hanya bisa membaca dokumen jika pengirimnya berada di ruangan yang sama.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Selalu pisahkan konten eksternal sebagai data pasif guna mencegah serangan perintah tersembunyi di dokumen luar (Indirect Prompt Injection) dan batasi akses tulis otomatis.',
+        },
+        {
+          id: 'm14-cp1',
+          question: 'Sebelum MCP ada, tim harus membangun konektor khusus secara terpisah untuk setiap kombinasi aplikasi kerja dan model AI (Gemini, ChatGPT, Claude). Manfaat arsitektural apa yang dibawa standar MCP?',
+          options: [
+            'Menjamin setiap server eksternal otomatis aman tanpa perlu mengaudit hak akses baca dan tulis dari penggunanya',
+            'Menggantikan seluruh kebutuhan layanan cloud dengan pemrosesan file luring di penyimpanan lokal perangkat',
+            'Memaksa seluruh model AI menggunakan satu antarmuka chat identik sehingga seluruh perbedaan fitur antar-vendor dihapuskan',
+            'Satu standar terbuka bagi klien AI untuk menemukan dan memakai server data atau alat eksternal lintas vendor',
           ],
           correctAnswer: 3,
-          explanation: 'Fitur Connected Apps / @Workspace di Gemini memungkinkan penarikan data lintas layanan Google dengan cepat memakai sebutan @ dan filter kata kunci.',
-        },
-        {
-          id: 'm14-q5',
-          question: 'Mengacu pelajaran insiden agen otomatis (Feb-Mar 2026) yang sempat menghapus database produksi dan snapshot cadangan, kontrol teknis apa yang wajib diterapkan saat menghubungkan konektor ke database kerja?',
-          options: [
-            'Mengganti bahasa prompt instruksi ke bahasa Inggris agar model lebih jarang salah menafsirkan perintah penghapusan',
-            'Memisahkan kredensial Read-Only untuk analisis dari akun Write/Delete serta mewajibkan konfirmasi manusia pada aksi destruktif',
-            'Menghapus seluruh log aktivitas konektor setelah sesi berakhir agar kapasitas penyimpanan server cadangan tidak cepat penuh',
-            'Memberikan izin admin penuh pada akun uji coba dengan catatan di dalam prompt agar agen berhati-hati saat menyentuh tabel',
-          ],
-          correctAnswer: 1,
-          explanation: 'Pembatasan hak akses di level kredensial (Read-Only untuk baca) dan gerbang persetujuan manusia wajib mencegah perintah destruktif berjalan otonom.',
+          explanation: 'Seperti port USB-C, MCP menyatukan protokol komunikasi antara klien AI dan server sumber data agar integrasi tidak dibangun ulang dari nol tiap ganti vendor.',
         },
       ],
     },
@@ -1148,7 +1172,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Jika Connector memberi AI akses ke sistem luar, Skills mengajarkan prosedur dan standar mutu agar tugas berulang selalu konsisten. Modul ini membedah standar terbuka SKILL.md (diadopsi lewat Agentic AI Foundation / AAIF), mekanisme progressive loading yang hemat konteks, serta perbandingan penerapan Skills di Gemini Workspace, ChatGPT/Codex, dan Claude.',
         developer: 'Agentic AI Foundation (AAIF), Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2025 - 2027',
+        releaseYear: '2025 - 2030',
         keyAdvantages: [
           {
             title: 'Prompt vs Connector vs Skill',
@@ -1161,7 +1185,7 @@ export const MODULES_PART_2: CourseModule[] = [
             icon: 'FileCode',
           },
           {
-            title: 'Pemuatan Progresif (Progressive Loading)',
+            title: 'Muat Bertahap (Progressive Loading)',
             description: 'Model hanya membaca ringkasan metadata di awal dan baru memuat isi lengkap SKILL.md saat tugasnya cocok, mencegah pemborosan token.',
             icon: 'SlidersHorizontal',
           },
@@ -1174,14 +1198,16 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Anatomi SKILL.md, Progressive Loading & Lintas Ekosistem',
-            content: `- **Peran Skill:** Jika *Prompt* = perintah sekali pakai dan *Connector* = akses data, **Skill** mengemas SOP kerja agar output konsisten.
-- **Struktur \`SKILL.md\`:** Frontmatter *metadata* (\`name\` & \`description\`) mendefinisikan kapan Skill aktif serta **kapan TIDAK boleh dipicu** (*negative trigger* cegah *false trigger*), diikuti langkah prosedur dan template output.
-- **Progressive Loading:** Model cukup memindai *metadata* di awal dan baru memuat isi lengkap Skill saat tugas cocok -> hemat token & cegah *context bloat*.
-- **Lintas Platform:** Google Workspace (**Gems -> Skills** dipanggil \`@\`/\`/\` di *Workspace Studio*), **ChatGPT/Codex Skills**, dan **Claude Agent Skills**.`,
+            content: `Jika *Prompt* adalah perintah sekali pakai dan *Connector* adalah jembatan ke data luar, **Skill** membungkus prosedur SOP berulang agar AI menghasilkan format dan kualitas yang selalu konsisten. Berikut komponen pembentuk dan cara kerjanya:
+- **Struktur \`SKILL.md\` & *Trigger Hygiene*:** **YAML Frontmatter** (*metadata* pengenal \`name\` & \`description\` di paling atas berkas) mendefinisikan kapan Skill aktif serta **kapan TIDAK boleh dipicu** (*negative trigger* atau pemicu penolak untuk menjaga *Trigger Hygiene* agar tidak *false trigger*/salah sasaran), diikuti langkah prosedur dan template output.
+- **Muat Bertahap (*Progressive Loading*):** AI cukup membaca judul dan info singkat di awal, lalu baru memuat isi lengkap Skill saat tugas cocok -> hemat kuota token & cegah ruang ingat obrolan penuh sesak (*context bloat*) saat puluhan hingga ratusan Skill dipakai tim.
+- **Lintas Platform:** Google Workspace (**Gems -> Skills** dipanggil \`@\`/\`/\` di *Workspace Studio*), **ChatGPT/Codex Skills**, dan **Claude Agent Skills**.
+
+Setelah memahami anatomi berkas *SKILL.md* dan mekanisme *Progressive Loading* di atas, langkah berikutnya memperlihatkan bagaimana mengubah SOP kerja mingguan tim Anda menjadi Skill siap pakai dalam 5 tahap praktis.`,
           },
           {
             title: '5 Langkah Utama Otomasi Administratif Memakai Skill',
-            content: `Terapkan 5 langkah berikut untuk pekerjaan rutin HR, keuangan, atau operasional (*screening* CV, rekap cuti):
+            content: `Menerapkan konsep *SKILL.md* yang baru saja dibedah pada bagian sebelumnya, ikuti 5 langkah berikut untuk mengotomatiskan pekerjaan rutin HR, keuangan, atau operasional (*screening* CV, rekap cuti):
 1. **Tugas Repetisi:** Pilih 1 pekerjaan administratif berulang mingguan.
 2. **Instruksi & Template Mengikat:** Tuangkan format data, template baku perusahaan, dan logika penyaringan ke \`SKILL.md\` / *Gemini Agent*.
 3. **Eksekusi 1 Batch Nyata:** Uji pada satu *batch* lengkap (sanitasi PII sensitif jika di akun non-enterprise).
@@ -1300,64 +1326,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm15-q1',
-          question: 'Sebuah tim teknik memakai Claude Code dan OpenAI Codex secara bergantian dan ingin SOP review kode mereka portabel lintas platform tanpa menulis ulang format yang berbeda-beda. Format standar terbuka mana yang tepat?',
+          id: 'm15-fc1',
+          question: 'Apa perbedaan paling jelas antara Connector dan Skill dalam alur kerja AI?',
           options: [
-            'Berkas SKILL.md berstandar terbuka AAIF dengan frontmatter metadata dan langkah SOP kerja',
-            'Menyimpan panduan review kode sebagai catatan teks mentah tanpa struktur pemicu di folder unduhan pribadi',
-            'Membuat dua Custom GPTs terpisah yang tidak bisa diekspor maupun dibaca oleh lingkungan agen terminal lain',
-            'Mengandalkan riwayat memori chat otomatis di akun pribadi tiap pengembang tanpa berkas aturan tertulis bersama',
+            'Connector memberi akses ke alat/data; Skill mengajarkan SOP dan keahlian cara menjalankan tugas dengan standar tetap.',
+            'Connector menyimpan aturan gaya penulisan teks, sedangkan Skill menjadi kabel daya perangkat keras.',
+            'Connector hanya dipakai untuk gambar dan video, sedangkan Skill khusus untuk perhitungan angka pajak.',
+            'Keduanya identik persis sehingga organisasi hanya perlu memilih salah satu saja.',
           ],
           correctAnswer: 0,
-          explanation: 'Format SKILL.md merupakan standar terbuka lintas platform (didukung Claude, OpenAI Codex/ChatGPT, dan ekosistem AAIF) untuk membungkus SOP agen.',
+          explanation: 'Misalnya Connector mengakses Google Docs, sedangkan Skill menyimpan standar audit kontrak atau gaya penulisan laporan perusahaan.',
         },
         {
-          id: 'm15-q2',
-          question: 'Ruang kerja perusahaan sudah memiliki 45 Skill berbeda, namun performa penalaran model tetap tajam dan biaya token awal chat tetap rendah. Mekanisme arsitektur apa yang menjaga efisiensi ini?',
+          id: 'm15-fc2',
+          question: 'Mengapa pemasangan 20 file SKILL.md tidak langsung menghabiskan jendela konteks percakapan di awal?',
           options: [
-            'Sistem menghapus otomatis 40 Skill yang jarang dipakai pada awal setiap sesi obrolan baru',
-            'Seluruh 45 berkas SKILL.md langsung disisipkan utuh ke system prompt, lalu dipangkas acak jika melebihi batas',
-            'Model memindahkan seluruh instruksi Skill ke penyimpanan cache gambar agar tidak dihitung sebagai teks token',
-            'Progressive loading hanya membaca ringkasan metadata lebih dulu dan baru memuat isi lengkap Skill saat tugas cocok',
+            'Karena di awal sistem hanya membaca metadata ringan (~100 token name & description) untuk pencocokan pemicu.',
+            'Karena sistem otomatis menghapus 19 berkas SKILL.md lainnya setiap kali pengguna mengirim pesan.',
+            'Karena berkas SKILL.md tidak bisa berisi teks lebih dari sepuluh kata.',
+            'Karena seluruh SKILL.md hanya disimpan di memori peramban sementara dan tidak pernah dibaca model.',
           ],
-          correctAnswer: 3,
-          explanation: 'Progressive loading mencegah context bloat dengan hanya memuat penuh Skill yang relevan terhadap permintaan pengguna.',
+          correctAnswer: 0,
+          explanation: 'Info ringkas ini disebut YAML Frontmatter; bagian isi SOP baru dimuat penuh ketika permintaan pengguna benar-benar cocok dengan deskripsi Skill.',
         },
         {
-          id: 'm15-q3',
-          question: 'Ketika pengguna mengirim permintaan baru, bagian manakah dari berkas SKILL.md yang pertama kali dipindai agen untuk menilai relevansi sebelum memuat instruksi panjang di bawahnya?',
+          id: 'm15-fc3',
+          question: 'Kapan isi lengkap instruksi SOP (Tier 2) dan skrip/template pendukung (Tier 3) pada Skill dimuat?',
           options: [
-            'Daftar lampiran contoh output di bagian paling bawah berkas SOP',
-            'Blok frontmatter berisi metadata name serta description di bagian atas berkas',
-            'Catatan riwayat revisi versi dan tanggal pembaruan yang ditulis di paragraf penutup berkas',
-            'Isi tabel guardrail serta daftar pengecualian error yang berada di langkah terakhir SOP tim',
+            'Tier 2 dimuat saat Skill terpilih aktif; Tier 3 baru dipanggil bila langkah SOP membutuhkannya.',
+            'Semua berkas Tier 2 dan Tier 3 dimuat penuh pada detik pertama sebelum pengguna mengetik apa pun.',
+            'Tier 3 dimuat lebih dulu di semua obrolan walaupun Skill tersebut tidak sedang dibutuhkan.',
+            'Tier 2 hanya dibuka jika pengguna mematikan seluruh koneksi internet perangkatnya.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Pola pemuatan bertahap (Progressive Loading) ini menjaga kualitas perhatian model sekaligus menghemat biaya token.',
+        },
+        {
+          id: 'm15-fc4',
+          question: 'Apa kesalahan paling umum saat menulis kolom description di frontmatter SKILL.md?',
+          options: [
+            'Menulis deskripsi terlalu luas atau samar sehingga Skill salah terpicu di topik yang tidak relevan.',
+            'Menulis nama berkas memakai huruf kecil serta menyertakan kapan Skill boleh dipakai.',
+            'Menjelaskan contoh kasus spesifik di mana Skill tersebut harus digunakan oleh tim.',
+            'Menambahkan daftar pengecualian agar Skill tidak aktif di luar topik aslinya.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Menjaga kebersihan pemicu (Trigger Hygiene): sertakan kata kunci situasi pakai dan batas pengecualian secara spesifik.',
+        },
+        {
+          id: 'm15-cp1',
+          question: 'Tim keuangan sudah memasang Connector untuk membaca folder faktur di Google Drive, tetapi hasil audit AI masih berubah-ubah format dan sering melewatkan cek PPN. Lapisan apa yang kurang dan mengapa?',
+          options: [
+            'Connector perlu diberi izin hapus dan tulis penuh supaya AI dapat mengedit isi faktur yang salah',
+            'Tim membutuhkan Skill (SKILL.md) untuk membungkus SOP langkah audit, cek PPN, dan format laporan wajib',
+            'Masalah akan selesai otomatis jika seluruh dokumen faktur dipindahkan ke ruang obrolan General Chat tanpa sistem tambahan',
+            'Tim harus mengganti standar protokol MCP menjadi unggah file manual per faktur agar format tabel tetap seragam selalu',
           ],
           correctAnswer: 1,
-          explanation: 'Metadata name dan description pada frontmatter di bagian atas berfungsi sebagai indeks pemicu awal bagi agen.',
-        },
-        {
-          id: 'm15-q4',
-          question: 'Dalam alur 5 langkah otomasi administratif dengan Skill (mis. rekap cuti dan penyaringan CV), setelah diuji pada satu batch data nyata ditemukan dua baris masih salah format. Apa langkah Quality Control (QC) yang tepat?',
-          options: [
-            'Mengulang prompt yang sama persis lima kali lagi dengan harapan keluaran acak model kebetulan menjadi benar',
-            'Menghapus seluruh Skill dan kembali merekap manual selamanya karena AI dianggap tidak cocok untuk tugas berulang',
-            'Mengaudit deviasi baris per baris lalu memperbaiki bagian aturan dan contoh di instruksi Skill sebelum disimpan ulang',
-            'Langsung menyimpan Skill apa adanya agar tim segera memakainya bulan depan lalu meminta staf memperbaiki manual nanti itu',
-          ],
-          correctAnswer: 2,
-          explanation: 'Jika muncul kesalahan format atau logika konsisten saat uji batch, perbaiki langsung instruksi/guardrail di Skill sebelum dipakai berulang.',
-        },
-        {
-          id: 'm15-q5',
-          question: 'Di ekosistem Google, tim ingin memindahkan asisten khusus konsumen (Gems) menjadi alat kerja divisi yang bisa dipanggil konsisten oleh seluruh staf di Gmail dan Docs. Evolusi fitur mana yang memfasilitasi langkah ini?',
-          options: [
-            'Gems berevolusi menjadi Skills di Gemini dan Workspace Studio memakai fitur panggil @ atau /',
-            'Google Flow Studio yang menggantikan seluruh dokumen kerja dengan alur timeline video otomatis',
-            'Google Search Grounding yang mengubah setiap lampiran spreadsheet menjadi kueri web terbuka',
-            'Custom Instructions global satu akun yang mengharuskan seluruh divisi memakai satu login bersama',
-          ],
-          correctAnswer: 0,
-          explanation: 'Gems berevolusi menjadi Skills terkelola di Workspace Studio sehingga dapat dibagikan ke tim dan dipanggil lewat @ atau /.',
+          explanation: 'Connector memberi akses ke data, sedangkan Skill membungkus SOP, urutan pengecekan, dan standar format keluaran agar konsisten.',
         },
       ],
     },
@@ -1366,7 +1392,7 @@ export const MODULES_PART_2: CourseModule[] = [
     id: 16,
     slug: 'plugin-gemini-gpt-claude',
     title: 'Plugin: Gemini, GPT, Claude',
-    subtitle: 'Bundel Komposit (MCP + Skill + UI), Ekosistem Marketplace & Audit Keamanan',
+    subtitle: 'Paket Lengkap Siap Pasang (MCP + Skill + UI), Marketplace & Audit Keamanan',
     icon: 'Store',
     badge: 'Tier 2 • Modul 16',
     estimatedMinutes: 30,
@@ -1374,12 +1400,12 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Memahami Plugin modern sebagai paket distribusi utuh (Connector + Skill + UI/Perintah) beserta cara mengaudit keamanannya',
         description:
-          'Plugin modern bukan lagi pembungkus REST API sederhana seperti era 2023, melainkan paket komposit siap pasang berisi Connector/MCP, Agent Skills (SKILL.md), perintah/hooks, dan UI. Modul ini membandingkan katalog distribusi Google, OpenAI, dan Claude Marketplace per Desember 2026, tangga eskalasi arsitektur, serta audit keamanan sebelum instalasi.',
+          'Plugin modern bukan lagi pembungkus REST API sederhana seperti era 2023, melainkan paket terpadu siap pasang berisi Connector/MCP, Agent Skills (SKILL.md), perintah/hooks, dan UI. Modul ini membandingkan katalog distribusi Google, OpenAI, dan Claude Marketplace per Desember 2026, tangga eskalasi arsitektur, serta audit keamanan sebelum instalasi.',
         developer: 'Google Workspace Marketplace, OpenAI App Directory & Claude Marketplace (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2024 - 2027',
+        releaseYear: '2024 - 2030',
         keyAdvantages: [
           {
-            title: 'Plugin Modern = Bundel Komposit',
+            title: 'Plugin Modern = Paket Lengkap Siap Pasang',
             description: 'Mengemas akses data (Connector/MCP), prosedur kerja (Skills), dan perintah atau UI khusus ke dalam satu paket yang mudah dipasang atau dicabut.',
             icon: 'Store',
           },
@@ -1402,16 +1428,19 @@ export const MODULES_PART_2: CourseModule[] = [
         lessonSections: [
           {
             title: 'Tangga Keputusan Arsitektur: Prompt -> Skill -> Connector -> Plugin Komposit',
-            content: `Hindari *over-engineering* dengan menaiki empat tangga arsitektur ini sesuai kebutuhan nyata:
+            content: `Sebelum memasang integrasi pihak ketiga, hindari *over-engineering* dengan menaiki empat tangga arsitektur ini secara berurutan sesuai kebutuhan nyata tim Anda:
 1. **Prompt Terstruktur (RCTF-A / CLEAR):** Tugas insidental 1-2 kali tanpa file SOP tetap.
 2. **Skill (\`SKILL.md\` / Custom Gem):** SOP berulang lintas tim tanpa koneksi ke aplikasi luar.
 3. **Connector (MCP / @Workspace):** Akses baca data *real-time* atau tulis terkonfirmasi ke Gmail, Drive, Slack, Jira, atau database.
-4. **Plugin Modern (Bundel Komposit):** Paket lengkap siap pasang (**Skills + Connectors MCP + Perintah Slash/Hooks + UI**) di *Google Workspace Marketplace*, *ChatGPT App Directory*, atau *Claude Marketplace*.`,
+4. **Plugin Modern (Paket Terpadu):** Paket lengkap siap pasang (**Skills + Connectors MCP + Perintah Slash/Hooks + UI**) di *Google Workspace Marketplace*, *ChatGPT App Directory*, atau *Claude Marketplace*.
+
+Karena sebuah Plugin modern menggabungkan *Skills*, perintah *hooks*, dan koneksi *MCP* sekaligus dalam satu instalasi, konsekuensi keamanannya jauh lebih besar daripada prompt biasa, sebagaimana terlihat pada kasus dan checklist audit di bagian berikutnya.`,
           },
           {
-            title: 'Studi Kasus Supply-Chain Attack Ekstensi & Audit 5 Red Flags',
-            content: `- **Insiden Supply-Chain Cursor-Claude Code (Okt-Nov 2026):** Kompromi kredensial pihak ketiga meloloskan build ekstensi berbahaya di marketplace (*ekstensi resmi Anthropic tidak terkompromi*), memaparkan hingga **~5.000 pengguna** selama **~11 jam** (sejak **29 Okt 2026**) terhadap pencurian kredensial, akses SSH persisten, dan paparan *endpoint*.
-- **Audit Izin Wajib:** Cek **Verifikasi Penerbit** (riwayat rilis jelas, bukan nama tiruan) & **Least Privilege** (tolak plugin SOP yang meminta akses baca seluruh Gmail atau hapus Drive).
+            title: 'Studi Kasus Serangan Rantai Pasok (Supply-Chain Attack) Ekstensi & Audit 5 Red Flags',
+            content: `Menindaklanjuti tangga keputusan *Plugin* komposit dari bagian sebelumnya, setiap pemasangan ekstensi di marketplace wajib melalui uji keamanan dan validasi vendor karena hak akses gabungannya:
+- **Insiden Serangan Ekstensi Pihak Ketiga (*Supply-Chain*, Okt-Nov 2026):** Pembobolan akun penerbit pihak ketiga meloloskan ekstensi berbahaya di toko ekstensi (*ekstensi resmi Anthropic tidak terkompromi*), memaparkan hingga **~5.000 pengguna** selama **~11 jam** terhadap pencurian kata sandi dan akses jarak jauh.
+- **Audit Izin Wajib Sebelum Pasang:** Cek **Verifikasi Penerbit**, prinsip **Izin Paling Minimal (*Least Privilege*)** (tolak plugin SOP yang meminta akses seluruh Gmail/Drive), serta beri **Namespace/Prefix** (penanda asal tim agar perintah slash seperti \`/audit\` tidak tabrakan antar-Plugin). Saat agen kerja semakin banyak dipakai perusahaan, pemeriksaan toko aplikasi & pencabutan izin berkala menjadi pertahanan utama.
 - **5 Red Flags Vendor (*Ethical AI*):** (1) Klaim bombastis tanpa tata kelola, (2) menghindar uji keamanan/bias, (3) janji dampak tanpa bukti independen, (4) menolak demo transparan, (5) menyembunyikan retensi data.`,
           },
         ],
@@ -1526,64 +1555,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm16-q1',
-          question: 'Tim HR ingin membagikan paket siap pasang ke 80 karyawan baru yang menggabungkan SOP tanya-jawab onboarding, koneksi baca ke folder Drive HR, perintah slash `/cuti`, dan kartu UI interaktif. Format distribusi mana yang paling sesuai?',
+          id: 'm16-fc1',
+          question: 'Mengapa Plugin modern disebut sebagai "bundel komposit"?',
           options: [
-            'Sebuah file PDF panduan prompt biasa yang dikirim lewat grup chat untuk disalin manual oleh karyawan baru',
-            'Satu berkas SKILL.md tunggal karena Skill sudah mencakup koneksi langsung ke Google Drive dan rendering UI',
-            'Bundel Plugin modern yang mengemas Skills (SKILL.md), Connector/MCP, perintah slash, dan komponen UI sekaligus',
-            'Konektor Read-Write mentah tanpa berkas SOP maupun batasan perintah agar karyawan bebas mengatur formatnya sendiri itu',
-          ],
-          correctAnswer: 2,
-          explanation: 'Ketika organisasi perlu mendistribusikan kombinasi SOP (Skills), koneksi data (Connector/MCP), perintah, dan UI sekaligus ke banyak pengguna, Plugin adalah lapisannya.',
-        },
-        {
-          id: 'm16-q2',
-          question: 'Sebuah perusahaan keuangan Indonesia mengevaluasi Claude Marketplace (diverifikasi Desember 2026) untuk mengadopsi agen audit kepatuhan vertikal sekaligus bantuan implementasi enterprise. Jalur mana saja yang relevan di marketplace tersebut?',
-          options: [
-            'Hanya toko template CSS statis dan ekstensi pemblokir iklan browser tanpa layanan mitra implementasi',
-            'Connectors & Plugins (2.000+ integrasi), Buyable Agents vertikal, serta Service Partners enterprise',
-            'Hanya direktori Custom GPTs gratis dari pengembang anonim tanpa verifikasi maupun agen siap pakai',
-            'Satu repositori publik tunggal yang mewajibkan seluruh perusahaan mengunggah kode sumber internal secara terbuka',
-          ],
-          correctAnswer: 1,
-          explanation: 'Claude Marketplace mengelompokkan Connectors & Plugins terverifikasi, Buyable Agents vertikal, serta Service Partners untuk pendampingan enterprise.',
-        },
-        {
-          id: 'm16-q3',
-          question: 'Di lingkungan Google, tim non-teknis membutuhkan add-on persetujuan dokumen di Google Docs, sementara tim developer butuh ekstensi terminal dengan MCP, sub-agen, dan hooks. Jalur distribusi masing-masing adalah:',
-          options: [
-            'Keduanya harus dipasang melalui repositori Git pribadi tanpa direktori resmi',
-            'Keduanya hanya tersedia di chat Gemini konsumen sebagai Custom Instructions',
-            'Keduanya dikelola lewat OpenRouter API tanpa mendukung integrasi aplikasi ke Google Workspace',
-            'Google Workspace Marketplace untuk add-on bisnis dan Gemini CLI Extensions untuk dev',
-          ],
-          correctAnswer: 3,
-          explanation: 'Google memisahkan jalur distribusi bisnis di Google Workspace Marketplace dan paket teknis pengembang di Gemini CLI Extensions.',
-        },
-        {
-          id: 'm16-q4',
-          question: 'Mengambil pelajaran dari insiden supply-chain ekstensi Cursor-Claude Code (Okt-Nov 2026) di mana kredensial pihak ketiga terkompromi dan memaparkan ~5.000 pengguna selama ~11 jam, praktik pencegahan apa yang paling krusial bagi tim?',
-          options: [
-            'Memverifikasi penerbit resmi, membatasi izin akses minimum, dan memantau log pembaruan',
-            'Memasang semua ekstensi populer tanpa pengecekan izin selama ekstensi itu tersedia di direktori marketplace',
-            'Menyimpan seluruh kunci SSH dan token produksi di folder umum agar ekstensi pihak ketiga mudah melakukan sinkronisasi',
-            'Mempercayai setiap ekstensi yang memakai nama mirip merek resmi tanpa memeriksa identitas penerbit maupun riwayat rilisnya',
+            'Karena satu Plugin memaketkan Connector (MCP), SOP keahlian (SKILL.md), serta antarmuka UI atau slash command sekaligus.',
+            'Karena satu Plugin hanya boleh dipasang oleh pengguna yang menulis kode pemrograman sendiri.',
+            'Karena Plugin wajib diunduh ulang setiap hari dan tidak bisa tersambung ke konektor mana pun.',
+            'Karena Plugin hanya berisi gambar ikon dekoratif tanpa instruksi ataupun penghubung data.',
           ],
           correctAnswer: 0,
-          explanation: 'Saluran distribusi resmi pun dapat berisiko jika akun penerbit pihak ketiga terkompromi; verifikasi penerbit, least privilege, dan audit berkala wajib dilakukan.',
+          explanation: 'Pengguna cukup memasang satu paket siap pakai tanpa merakit koneksi dan prompt SOP secara terpisah.',
         },
         {
-          id: 'm16-q5',
-          question: 'Sebuah startup ingin menghindari over-engineering saat membangun asisten AI internal. Manakah urutan eskalasi arsitektur yang paling hemat biaya pemeliharaan?',
+          id: 'm16-fc2',
+          question: 'Apa dua pemeriksaan keamanan terpenting sebelum mengaktifkan Plugin baru di akun kerja?',
           options: [
-            'Langsung membuat bundel Plugin komposit dengan server MCP dan UI khusus sebelum menguji kebutuhan prompt awalnya',
-            'Memasang sepuluh plugin marketplace terlebih dahulu lalu menghapus fitur yang ternyata tidak dibutuhkan di akhir kuartal',
-            'Uji dengan Prompt terstruktur -> jadikan Skill jika berulang -> tambah Connector jika butuh data luar -> kemas Plugin untuk tim',
-            'Menulis server API kustom dari nol untuk setiap tugas menulis email harian meski belum ada pola SOP yang disepakati tim',
+            'Verifikasi penerbit resmi di Marketplace dan periksa cakupan izin akses yang diminta (least privilege).',
+            'Memilih Plugin yang paling banyak memakai ikon warna cerah dan memasangnya dengan akses penuh.',
+            'Mengizinkan seluruh akses tulis dan hapus demi kenyamanan agar tidak ada pesan konfirmasi.',
+            'Langsung menghubungkan Plugin uji coba ke basis data produksi utama tanpa mengecek pembuatnya.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Tolak atau tinjau ulang jika plugin catatan sederhana meminta akses hapus semua file atau kirim email penuh.',
+        },
+        {
+          id: 'm16-fc3',
+          question: 'Bagaimana cara aman menguji Plugin baru yang belum terbukti keandalannya di organisasi?',
+          options: [
+            'Uji pada ruang kerja atau data sampel terpisah sebelum menghubungkannya ke akun produksi tim.',
+            'Langsung memasangnya di akun direktur utama agar segera terlihat di seluruh sistem perusahaan.',
+            'Mengunggah seluruh data gaji karyawan asli sebagai bahan uji coba awal di hari pertama.',
+            'Mematikan seluruh catatan aktivitas (audit log) supaya pengujian berjalan lebih cepat.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Memisahkan lingkungan uji mencegah kebocoran atau perubahan tak sengaja pada data utama.',
+        },
+        {
+          id: 'm16-fc4',
+          question: 'Mengapa daftar Plugin aktif di tim perlu ditinjau ulang secara berkala?',
+          options: [
+            'Agar plugin yang tidak lagi dipakai dicabut akses tokennya dan versi lama tanpa pemeliharaan tidak menjadi celah risiko.',
+            'Agar tampilan warna menu di sisi layar aplikasi selalu berubah mengikuti tren bulanan.',
+            'Supaya seluruh anggota tim kehilangan akses ke alat kerja resmi yang masih dipakai sehari-hari.',
+            'Karena setiap Plugin otomatis berhenti bekerja setelah tujuh hari jika tidak dibeli ulang.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Kebersihan ekstensi menjaga kepatuhan UU PDP dan stabilitas alur kerja.',
+        },
+        {
+          id: 'm16-cp1',
+          question: 'Seorang manajer mengira Plugin AI modern di ChatGPT, Claude, dan Gemini sama persis dengan plugin REST 2023 yang hanya memanggil satu endpoint API eksternal. Apa perbedaan arsitektur terpentingnya?',
+          options: [
+            'Plugin modern mengharuskan setiap pengguna menulis ulang kode konektor server secara manual sebelum dipakai',
+            'Plugin modern hanya berjalan di komputer lokal tanpa dukungan Skills, konektor MCP, maupun antarmuka UI',
+            'Plugin modern membungkus bundel utuh berisi Skills, Connectors/MCP, perintah, dan UI',
+            'Plugin modern menghapus seluruh kebutuhan autentikasi dan kontrol izin baca/tulis dari sisi admin perusahaan',
           ],
           correctAnswer: 2,
-          explanation: 'Tangga Prompt -> Skill -> Connector -> Plugin menjaga arsitektur tetap sesederhana mungkin sesuai kebutuhan nyata.',
+          explanation: 'Plugin masa kini berfungsi sebagai paket distribusi komposit yang menyatukan prosedur Skill, koneksi MCP, hooks/perintah, dan komponen UI.',
         },
       ],
     },
@@ -1598,11 +1627,11 @@ export const MODULES_PART_2: CourseModule[] = [
     estimatedMinutes: 35,
     content: {
       overview: {
-        tagline: 'Memetakan ekosistem AI terbaru di luar trio utama dan memilih kombinasi model berdasarkan privasi, media, biaya, dan kontrol',
+        tagline: 'Memetakan ekosistem AI terbaru di luar trio utama serta proyeksi arah arsitektur masa depan (Hybrid NPU, Open-Weight, & Multi-Model)',
         description:
-          'Ekosistem AI melampaui trio Gemini, ChatGPT, dan Claude. Modul ini memetakan tujuh pilar lanskap terkini (diverifikasi Desember 2026): Muse AI dari Meta, Google Flow, Google Antigravity hingga 2.0, Duck.ai, model terbuka Qwen (Qwen3 & Qwen-Coder), statistik Hugging Face Hub, dan trafik API OpenRouter, agar tim mampu memilih alat tanpa vendor lock-in.',
-        developer: 'Meta, Google, Alibaba, DuckDuckGo, Hugging Face & OpenRouter (Diverifikasi 3 Desember 2026)',
-        releaseYear: '2025 - 2027',
+          'Ekosistem AI melampaui trio Gemini, ChatGPT, dan Claude. Modul ini memetakan tujuh pilar lanskap aktual (baseline audit Desember 2026) sekaligus proyeksi arah ekosistem menuju 2028–2030: Muse AI dari Meta, Google Flow, Google Antigravity hingga 2.0, Duck.ai, model terbuka Qwen (Qwen3 & Qwen-Coder), statistik Hugging Face Hub, dan trafik API OpenRouter, agar tim mampu memilih alat tanpa vendor lock-in.',
+        developer: 'Meta, Google, Alibaba, DuckDuckGo, Hugging Face & OpenRouter (Baseline Audit 3 Desember 2026)',
+        releaseYear: '2025 - 2030',
         keyAdvantages: [
           {
             title: 'Muse AI (Meta) & Google Flow',
@@ -1616,33 +1645,39 @@ export const MODULES_PART_2: CourseModule[] = [
           },
           {
             title: 'Qwen (Alibaba) & Ekosistem Hugging Face Hub',
-            description: 'Keluarga open-weights Qwen (Qwen2.5/Qwen3, Qwen-Coder, hybrid thinking) bersanding dengan Llama, Mistral, Gemma, Phi, dan utilitas RAG di Hub.',
+            description: 'Keluarga model terbuka (open-weights) Qwen bersanding dengan Llama, Mistral, Gemma, Phi, dan komponen pencarian dokumen (RAG) di Hub.',
             icon: 'Cpu',
           },
           {
             title: 'OpenRouter & Peringkat Token Nyata',
-            description: 'Router API lintas ratusan model dengan fallback otomatis & budget guard; trafik didominasi model flash hemat biaya dan frontier penalaran berat.',
+            description: 'Router satu pintu lintas ratusan model dengan jalur cadangan otomatis (Fallback Routing) & batas anggaran biaya (Budget Guard); didominasi model cepat-hemat vs model paling canggih.',
             icon: 'Coins',
           },
         ],
         lessonSections: [
           {
             title: 'Matriks Pemilihan 7+ Platform Lanskap Terkini (Privasi, Media, Agen & Biaya)',
-            content: `| Platform | Kekuatan | Pakai Saat |
+            content: `Melangkah ke luar trio chat utama (Gemini, ChatGPT, Claude), setiap platform spesialis di lanskap AI terkini memecahkan masalah spesifik seperti isolasi VM, produksi video konsisten, privasi nol-retensi, hingga efisiensi biaya API:
+
+| Platform | Kekuatan | Pakai Saat |
 | :--- | :--- | :--- |
 | **Muse AI (Meta)** | Agen *Secure VM*, peramban privat, *Muse Image/Video*. | Otomasi web terisolasi. |
 | **Google Flow** | Studio **Veo** & Gemini Omni (*scene/timeline*). | Video konsisten dari *storyboard*. |
 | **Google Antigravity** | IDE multi-agen (**2.0**, paralel, *subagents*, *browser test*). | Software terverifikasi. |
 | **Duck.ai** | Chat anonim DuckDuckGo nol-retensi pelatihan. | Tanya cepat tanpa jejak. |
-| **Qwen & HF** | *Open-weights* (Qwen2.5/3, Coder, *hybrid thinking*) + RAG. | Self-host **vLLM/SGLang** (**UU PDP**). |
-| **OpenRouter** | Router API, *fallback* & *budget guard*. | *Flash* murah vs *frontier* berat. |`,
+| **Qwen & HF** | Model terbuka yang bebas dipasang (*open-weights*) + RAG. | Jalankan di server privat internal (**UU PDP**). |
+| **OpenRouter** | Satu API router, jalur cadangan (*Fallback Routing*) & batas anggaran. | Pilih model cepat-hemat vs paling canggih. |
+
+Dari peta pemilihan platform pada matriks di atas, bagian berikutnya merangkum alur praktik nyata untuk produksi media (*Flow/Pomelli*), pemanfaatan model terbuka (*Hugging Face*), serta aturan aman menjalankan AI lokal.`,
           },
           {
             title: 'Praktik Lanskap Terkini: Google Flow, Pomelli, Hugging Face Hub & AI Lokal',
-            content: `- **Google Flow (4 Langkah):** *New Project* -> **Prompt + Screenshot** tiap *scene* -> atur output -> *Timeline Editing* (gaya/narasi sinkron).
+            content: `Menerjemahkan peta pilihan platform dari bagian sebelumnya ke dalam langkah operasional harian dan arah arsitektur jangka menengah:
+- **Google Flow (4 Langkah):** *New Project* -> **Prompt + Screenshot** tiap *scene* -> atur output -> *Timeline Editing* (gaya/narasi sinkron).
 - **Google Pomelli (\`labs.google.com/pomelli\`):** *Business DNA* merek -> video/animasi (**Veo 3.1**, **Nano Banana**).
-- **Hugging Face & AI Horde:** **Nov 2026**: **3.214.434 model** (*Llama-3-8B-Instruct*, *Mistral-7B-Instruct-v0.3*, *gemma-2-9b-it*, *Qwen2.5-7B-Instruct*, *Phi-3-mini-4k-instruct*); unduhan tinggi didorong RAG (*embedding/reranker*). **AI Horde**: GPU relawan terdesentralisasi.
-- **AI Lokal (Atomic Chat & LM Studio, 7 Aturan):** Perangkat disetujui, cek lisensi, uji data publik, kunci API lokal, pantau log/cadangan, uji mutu, *rollback*.`,
+- **Hugging Face & AI Horde (Baseline Nov 2026):** **3.214.434 model** (*Llama-3-8B-Instruct*, *Mistral-7B-Instruct-v0.3*, *gemma-2-9b-it*, *Qwen2.5-7B-Instruct*, *Phi-3-mini-4k-instruct*); unduhan tinggi didorong RAG (*embedding/reranker*). **AI Horde**: GPU relawan terdesentralisasi.
+- **AI Lokal (Atomic Chat & LM Studio, 7 Aturan):** Perangkat disetujui, cek lisensi, uji data publik, kunci API lokal, pantau log/cadangan, uji mutu, serta siapkan *rollback* (kembali ke versi stabil).
+- **Arah Ekosistem Menuju 2028-2030:** (1) **Gabungan Perangkat & Cloud (*Hybrid Edge-Cloud*):** Komputer dengan chip khusus AI makin umum sehingga tugas ringan & filter privasi berjalan lokal di perangkat; (2) **Agen di Perusahaan:** Makin banyak aplikasi kerja menyematkan asisten agen; (3) **Memilih Model Sesuai Kebutuhan:** Perusahaan menggabungkan model lokal hemat untuk pekerjaan rutin dan model paling canggih lewat router untuk kasus tersulit.`,
           },
         ],
         bestFor: [
@@ -1698,7 +1733,7 @@ export const MODULES_PART_2: CourseModule[] = [
         },
       },
       promptingGuide: {
-        llmName: 'Strategi Multi-Model 2027',
+        llmName: 'Strategi Multi-Model & Proyeksi Masa Depan',
         summary: 'Pilih platform AI berdasarkan jenis keluaran, sensitivitas data, latensi (kecepatan respons), dan biaya per juta token. Pahami kapan memakai model cepat berbiaya rendah (flash), model penalaran tinggi (frontier), atau model open-weight (bobot terbuka yang bisa dijalankan di server internal sendiri).',
         bestPractices: [
           'Gunakan Duck.ai (chat anonim tanpa menyimpan riwayat) atau model open-weight mandiri seperti Qwen saat mengolah teks sensitif yang tidak boleh keluar ke server publik.',
@@ -1711,7 +1746,7 @@ export const MODULES_PART_2: CourseModule[] = [
             featureName: 'Multi-Model Routing',
             badge: 'Arsitektur',
             promptExample: 'Bandingkan pembagian tugas ini untuk startup kami:\n1. Ekstraksi 5.000 deskripsi produk harian -> model Flash lewat OpenRouter dengan fallback otomatis.\n2. Video iklan pendek -> Google Flow.\n3. Orkestrasi pengembangan fitur aplikasi -> Google Antigravity IDE.\n4. Tanya-jawab cepat teks non-publik -> Duck.ai.\nBerikan alasan biaya dan privasi tiap pilihan.',
-            explanation: 'Pendekatan hibrida menempatkan setiap alat sesuai kekuatan spesifiknya dan menghindari pemborosan anggaran API sekaligus menjaga kepatuhan data hingga horizon kerja 2027.',
+            explanation: 'Pendekatan hibrida menempatkan setiap alat sesuai kekuatan spesifiknya dan menghindari pemborosan anggaran API sekaligus menjaga kepatuhan data untuk kebutuhan jangka panjang.',
             proTip: 'Selalu pasang batas anggaran (budget guard) dan model cadangan otomatis (fallback) saat mengandalkan router API seperti OpenRouter.',
           },
         ],
@@ -1742,8 +1777,8 @@ export const MODULES_PART_2: CourseModule[] = [
           explanation: 'Duck.ai dirancang sebagai antarmuka chat anonim dengan kebijakan nol-retensi pelatihan model dan tanpa mengikat riwayat ke akun pribadi.',
         },
         prompting: {
-          title: 'Cek Praktik: Strategi Routing Flash vs Frontier di OpenRouter',
-          question: 'Startup e-commerce harus mengekstrak tag kategori dari 50.000 deskripsi produk setiap malam sekaligus menangani 100 analisis sengketa kontrak rumit per bulan. Bagaimana pembagian rute OpenRouter yang paling efisien?',
+          title: 'Cek Praktik: Membagi Tugas Model Hemat vs Canggih di OpenRouter',
+          question: 'Startup toko online harus memberi label kategori dari 50.000 deskripsi produk setiap malam sekaligus menangani 100 analisis sengketa kontrak rumit per bulan. Bagaimana pembagian rute OpenRouter yang paling hemat dan tepat?',
           options: [
             'Arahkan semua 50.000 produk dan 100 sengketa ke model frontier termahal agar satu konfigurasi berlaku untuk seluruh kasus',
             'Jalankan 50.000 ekstraksi harian lewat model frontier tanpa budget guard lalu pindahkan sengketa kontrak ke model flash',
@@ -1756,64 +1791,64 @@ export const MODULES_PART_2: CourseModule[] = [
       },
       quiz: [
         {
-          id: 'm17-q1',
-          question: 'Seorang analis riset perlu menjalankan tugas pengumpulan data lintas beberapa portal web di lingkungan terisolasi, di mana agen bisa membuka peramban privat serta merakit alat bantu kerjanya sendiri. Platform mana yang dirancang dengan arsitektur ini?',
+          id: 'm17-fc1',
+          question: 'Kapan Anda lebih memilih Google Flow dibanding chatbot teks biasa?',
           options: [
-            'Duck.ai karena menyediakan ruang chat anonim tanpa penyimpanan riwayat maupun eksekusi peramban otonom',
-            'Muse AI dari Meta yang mengoperasikan agen otonom di atas Secure Virtual Machine dengan peramban privat',
-            'Google Flow yang difokuskan pada penyusunan timeline video sinematik dan konsistensi visual antar-adegan',
-            'OpenRouter karena berfungsi sebagai gateway API terpadu untuk merutekan panggilan teks ke berbagai vendor model',
-          ],
-          correctAnswer: 1,
-          explanation: 'Muse AI (Meta) menjalankan agen otonom di dalam Secure Virtual Machine dengan peramban privat beserta kapabilitas Muse Image dan Muse Video.',
-        },
-        {
-          id: 'm17-q2',
-          question: 'Kreator mengeluhkan video iklan AI berdurasi 30 detik buatannya sering berubah gaya visual antar-adegan dan narasi tidak sinkron. Alur kerja di Google Flow mana yang mengatasi masalah ini?',
-          options: [
-            'Memasukkan prompt plus screenshot visual tiap scene storyboard lalu menyusun transisinya di Timeline Editing',
-            'Menggunakan satu prompt teks sangat panjang tanpa referensi visual storyboard agar model bebas berimprovisasi di setiap adegan',
-            'Menjalankan seluruh proses pembuatan video di router OpenRouter API agar frame antar-adegan dikompresi lebih cepat',
-            'Memakai model embedding dari Hugging Face Hub untuk menyamakan warna piksel antara adegan pembuka dan adegan penutup video',
+            'Saat perlu menyusun video naratif, transisi adegan, serta menjaga konsistensi karakter antar-shot.',
+            'Saat ingin menghitung rumus potongan pajak bulanan karyawan dari file spreadsheet.',
+            'Saat hanya membutuhkan ringkasan teks tiga baris dari catatan rapat mingguan.',
+            'Saat ingin menyaring pesan spam email masuk tanpa memerlukan konten visual.',
           ],
           correctAnswer: 0,
-          explanation: 'Di Google Flow, menggabungkan prompt dan screenshot referensi visual per scene lalu mengaturnya di Timeline Editing menjaga kesinambungan gaya dan cerita.',
+          explanation: 'Chatbot teks unggul dalam analisis tulisan, sedangkan Google Flow dan Muse AI fokus pada alur produksi konten visual.',
         },
         {
-          id: 'm17-q3',
-          question: 'Tim engineering membangun fitur full-stack yang menuntut orkestrasi agen coding paralel, delegasi ke subagents, serta pengujian antarmuka langsung di browser secara terotomasi. Ekosistem mana yang paling tepat?',
+          id: 'm17-fc2',
+          question: 'Untuk riset cepat yang tidak ingin melacak riwayat akun pribadi atau dipakai melatih model publik, alat mana yang cocok?',
           options: [
-            'Duck.ai di peramban untuk tanya-jawab singkat satu jendela tanpa koneksi ke repositori lokal',
-            'NotebookLM Studio untuk memetakan dokumen spesifikasi PDF ke peta konsep serta ringkasan audio',
-            'Google Antigravity IDE/CLI untuk orkestrasi multi-agen paralel, subagents, dan pengujian browser otomatis',
-            'Google Pomelli di labs.google.com yang dirancang khusus menghasilkan Business DNA aset visual merek pemasaran',
+            'Duck.ai dari DuckDuckGo.',
+            'Chatbot media sosial publik yang mewajibkan login dengan KTP dan menyimpan seluruh obrolan selamanya.',
+            'Platform kerumunan relawan acak tanpa kebijakan nol-retensi dan tanpa isolasi privasi.',
+            'Mengunggah kontrak ke forum diskusi terbuka di internet agar dijawab oleh warganet.',
           ],
-          correctAnswer: 2,
-          explanation: 'Google Antigravity (hingga versi 2.0) adalah IDE dan ekosistem pengembang multi-agen untuk orkestrasi agen paralel, subagents, dan browser testing.',
+          correctAnswer: 0,
+          explanation: 'Menyediakan akses ke berbagai model populer melalui lapisan anonimisasi tanpa pendaftaran akun.',
         },
         {
-          id: 'm17-q4',
-          question: 'Sebuah lembaga keuangan di Indonesia wajib mematuhi UU PDP ketat sehingga data transaksi tidak boleh keluar ke API pihak ketiga, namun tim tetap butuh kapabilitas coding dan hybrid thinking kuat. Strategi mana yang paling tepat?',
+          id: 'm17-fc3',
+          question: 'Jika instansi mewajibkan 100% pemrosesan dokumen sensitif di server internal tanpa internet publik, apa jalurnya?',
           options: [
-            'Mengunggah data transaksi ke model komunitas relawan AI Horde karena tidak memerlukan biaya langganan bulanan',
-            'Menggunakan akun chat konsumen gratis sambil berharap trafik rendah tidak masuk dalam pencatatan log server publik',
-            'Mengalihkan seluruh pemrosesan data keuangan ke studio pembuatan video karena tidak menyimpan catatan teks percakapan',
-            'Meng-hosting mandiri model open-weights seperti Qwen (Qwen3/Qwen-Coder) di VPC privat dengan 7 aturan pilot lokal aman',
+            'Memilih model open-weight terverifikasi (seperti keluarga Qwen di Hugging Face Hub) dan menjalankannya secara lokal.',
+            'Mengirim seluruh berkas sensitif ke chatbot gratis publik dengan izin pelatihan model aktif.',
+            'Menggunakan satu akun chatbot konsumen biasa tanpa perjanjian privasi dan membiarkan data diunggah.',
+            'Memakai platform sukarela berbasis komputer relawan acak dari seluruh dunia.',
+          ],
+          correctAnswer: 0,
+          explanation: 'Pastikan tetap mematuhi lisensi model dan menguji akurasinya pada data uji terlebih dahulu.',
+        },
+        {
+          id: 'm17-fc4',
+          question: 'Apa beda peran Antigravity dengan OpenRouter di ekosistem developer modern?',
+          options: [
+            'Antigravity adalah lingkungan agen coding multi-langkah; OpenRouter adalah gerbang satu API untuk merutekan berbagai LLM.',
+            'Antigravity khusus membuat musik dan suara latar, sedangkan OpenRouter khusus menyunting video iklan.',
+            'Keduanya adalah perangkat keras kartu grafis fisik yang harus dipasang di dalam laptop.',
+            'Antigravity hanya bisa dipakai secara offline tanpa proyek kode, sedangkan OpenRouter hanya untuk satu model saja.',
+          ],
+          correctAnswer: 0,
+          explanation: 'OpenRouter mempermudah perbandingan harga token, latensi, dan fallback antarpenyedia model lewat satu kunci API.',
+        },
+        {
+          id: 'm17-cp1',
+          question: 'Seorang analis terkejut melihat peringkat unduhan terbanyak di Hugging Face Hub (>3,21 juta model per Nov 2026) didominasi model ringan seperti `all-MiniLM-L6-v2` alih-alih model chat terbesar. Mengapa kesimpulan "itu chatbot terbaik" keliru?',
+          options: [
+            'Karena Hugging Face melarang penyedia komersial mengunggah model penalaran berukuran besar di Hub',
+            'Karena metrik unduhan Hugging Face otomatis menggabungkan seluruh trafik API chat berbayar dari layanan OpenRouter',
+            'Karena model chat besar di Hugging Face tidak bisa dijalankan oleh server perusahaan sehingga hanya dipakai untuk riset teori',
+            'Karena unduhan itu didominasi model embedding dan reranker yang dipanggil rutin oleh jutaan pipeline RAG',
           ],
           correctAnswer: 3,
-          explanation: 'Model open-weights seperti Qwen yang di-hosting di infrastruktur privat (vLLM/SGLang) menjaga kedaulatan data sesuai UU PDP sambil menghindari vendor lock-in.',
-        },
-        {
-          id: 'm17-q5',
-          question: 'Aplikasi layanan pelanggan mengalami gangguan saat penyedia model utama down selama 2 jam, ditambah tagihan membengkak akibat lonjakan trafik bot. Fitur OpenRouter mana yang langsung mengatasi kedua masalah tersebut?',
-          options: [
-            'Mengganti panggilan API menjadi unggah manual di NotebookLM agar tidak bergantung satu vendor API',
-            'Satu endpoint terpadu dengan fallback otomatis ke model cadangan serta pemasangan budget guard batas biaya',
-            'Menghapus autentikasi API key pada aplikasi agar permintaan pelanggan tetap masuk walau server penyedia utama sedang down',
-            'Mengubah seluruh model teks ke model reranker Hugging Face supaya biaya pemanggilan per juta token turun jadi nol',
-          ],
-          correctAnswer: 1,
-          explanation: 'OpenRouter menyediakan fallback otomatis antarpenyedia saat terjadi gangguan serta kontrol pemantauan dan batas anggaran (budget guard).',
+          explanation: 'Unduhan Hugging Face banyak didorong oleh utilitas infrastruktur RAG (embedding/reranker/tokenizer), bukan semata popularitas chat pengguna akhir.',
         },
       ],
     },
@@ -1832,7 +1867,7 @@ export const MODULES_PART_2: CourseModule[] = [
         description:
           'Modul penutup ini memadukan strategi produktivitas harian dan inklusivitas kerja dengan misi **Reclaim the Clock** (mengambil kembali jam kerja dari beban administratif rutin demi keputusan strategis dan empati). Anda akan memilah Mitos vs Realita AI, menggabungkan kerangka **RCTF-A**, **CLEAR**, dan **PREP**, merangkai otomasi kerja, menjaga cek 3P, serta menyusun **Rencana Aksi 30-60-90 Hari**.',
         developer: 'AI Navigator Maxy Academy',
-        releaseYear: '2025 - 2027',
+        releaseYear: '2025 - 2030',
         keyAdvantages: [
           {
             title: 'Reclaim the Clock & Realita AI',
@@ -1855,59 +1890,75 @@ export const MODULES_PART_2: CourseModule[] = [
           {
             title: 'Cek 3P & Peta 30-60-90 Hari',
             description:
-              'Cegah *over-reliance* lewat cek **Purpose, Privacy, Design**, lalu jalankan bertahap: Hari **1-30** (Pilot), **31-60** (Adapt), **61-90** (Sustain).',
+              'Cegah terlalu bergantung pada AI tanpa cek ulang (*over-reliance*) lewat cek **Tujuan, Privasi, Kendali Manusia**, lalu jalankan bertahap: Hari **1-30** (Uji Coba), **31-60** (Sesuaikan), **61-90** (Jaga Konsistensi).',
             icon: 'Target',
           },
         ],
         lessonSections: [
           {
-            title: 'Reclaim the Clock, Mitos vs Realita & Tren Kerja (WEF 2025)',
+            title: 'Reclaim the Clock, Mitos vs Realita & Proyeksi Kerja Masa Depan (WEF, McKinsey, KOMDIGI)',
             content: `> "You won't be replaced by an AI, but you might be replaced by someone using AI." (Salman Khan)
+
+Sebelum merancang otomasi kerja pribadi, pahami dahulu peta besar pergeseran tenaga kerja hingga 2030 agar fokus Anda tertuju pada peningkatan daya ungkit manusia, bukan sekadar mencoba alat baru:
+
+**Data Riset Tenaga Kerja Global & Indonesia Menuju 2030:**
+- **WEF *Future of Jobs* (2025-2030):** Banyak peran pekerjaan baru tercipta dan bergeser sehingga hampir **6 dari 10 pekerja** butuh memperbarui keterampilan kerjanya hingga **2030**.
+- **McKinsey (*Economic Potential & Superagency*):** AI generatif berpotensi mengotomatisasi aktivitas yang menyerap **60%-70%** waktu kerja karyawan; namun baru **1%** perusahaan yang sudah matang meski **92%** berencana menambah investasi AI.
+- **Indonesia (KOMDIGI & Kearney/EDBI):** Kebutuhan **9-12 juta talenta digital** hingga **2030** untuk menopang potensi kontribusi AI sebesar **USD 366 miliar** terhadap PDB nasional.
 
 **Reclaim the Clock** dimulai dengan mengaudit **4 beban rutin** (riset info, jadwal, laporan berkala, komunikasi berulang):
 - **Mitos Salah:** AI bebas salah, terlalu mahal, pasti menggantikan sentuhan manusia, selalu netral, atau menggunakannya berarti curang.
 - **Bisa Dilakukan AI:** Menyusun draf cepat, merangkum dokumen, mengorganisasi tabel, & membuat kerangka kerja.
-- **Tidak Bisa Dilakukan AI:** Empati nyata, membaca emosi ruangan, serta memutus risiko etika & akuntabilitas hukum.`,
+- **Tidak Bisa Dilakukan AI:** Empati nyata, membaca emosi ruangan, serta memutus risiko etika & akuntabilitas hukum.
+
+Begitu Anda berhasil mengidentifikasi 4 beban rutin yang layak dibantu AI pada bagian ini, langkah berikutnya adalah menstandarkan cara memberi instruksi ke tim lewat kerangka yang ringkas dan inklusif.`,
           },
           {
             title: 'Kerangka CLEAR, Teknik Lanjutan & PREP Inklusif',
-            content: `Selain **RCTF-A**, gunakan **CLEAR** untuk memperjelas instruksi tim:
-- **C – Context:** Latar situasi atau proyek kerja.
-- **L – Level / Audience:** Siapa pembaca & tingkat pengalamannya.
-- **E – End Goal:** Keputusan/tujuan akhir yang ingin dicapai.
-- **A – Activity / Format:** Struktur keluaran (tabel, poin, rubrik).
-- **R – Response Tone:** Gaya nada (ringkas, formal, empatik).
+            content: `Setelah memisahkan tugas yang bisa dan tidak bisa dibantu AI di bagian sebelumnya, standar kerja produktif dimulai dari pustaka instruksi yang konsisten. Selain **RCTF-A**, gunakan **CLEAR** untuk memperjelas instruksi lintas tim:
+- **C - Context:** Latar situasi atau proyek kerja.
+- **L - Level / Audience:** Siapa pembaca & tingkat pengalamannya.
+- **E - End Goal:** Keputusan/tujuan akhir yang ingin dicapai.
+- **A - Activity / Format:** Struktur keluaran (tabel, poin, rubrik).
+- **R - Response Tone:** Gaya nada (ringkas, formal, empatik).
 
-Tambahkan *Few-Shot* (2 contoh gaya), *Iterative Prompting* (revisi bertahap), *Chain-of-Thought* (*langkah demi langkah*), serta **PREP** (*Purpose, Role, Expectations, Parameters*) & **Universal Design** untuk menembus 4 hambatan akses (**Fisik, Kognitif, Bahasa, Digital**).`,
+Tambahkan *Few-Shot* (2 contoh gaya), *Iterative Prompting* (revisi bertahap), *Chain-of-Thought* (*langkah demi langkah*), serta **PREP** (*Purpose, Role, Expectations, Parameters*) & **Universal Design** untuk menembus 4 hambatan akses (**Fisik, Kognitif, Bahasa, Digital**).
+
+Begitu pustaka instruksi Anda sudah terstruktur lewat *RCTF-A/CLEAR/PREP*, mari bawa standar tersebut ke dalam alur produksi dokumen dan otomasi harian di Bagian 3.`,
           },
           {
             title: 'Presentasi Gamma & 6 Kategori Otomasi (Sheets + Autocrat)',
-            content: `1. **Gamma (5 Langkah):** Ringkas sumber di **NotebookLM** → tempel ke Gamma → buat kartu slide → rapikan tata letak → ekspor PDF/dek.
+            content: `Memanfaatkan kerangka instruksi dari Bagian 2 ke alur kerja nyata, Anda dapat memangkas jam kerja penyusunan dek presentasi dan laporan rutin melalui dua pola otomasi rendah-risiko berikut:
+1. **Gamma (5 Langkah):** Ringkas sumber di **NotebookLM** -> tempel ke Gamma -> buat kartu slide -> rapikan tata letak -> ekspor PDF/dek.
 2. **6 Kategori Otomasi:** *Task Automation*, *Review & Feedback*, *Data & Report*, *Email/Komunikasi*, *Document Creation*, & *Project Management*.
-3. **Alur Praktis Sheets + Autocrat:** Rumus Gemini di **Google Sheets** membuat catatan personal tiap baris → manusia review kolomnya → **Autocrat** mengirim sertifikat/laporan PDF otomatis.`,
+3. **Alur Praktis Sheets + Autocrat:** Rumus Gemini di **Google Sheets** membuat catatan personal tiap baris -> manusia review kolomnya -> **Autocrat** mengirim sertifikat/laporan PDF otomatis.
+
+Namun semakin cepat otomasi berjalan, semakin besar pula godaan untuk melepas kendali tinjauan manusia; karena itu, bagian penutup membekali Anda filter keseimbangan 3P dan rencana eksekusi 90 hari.`,
           },
           {
             title: 'Cek Keseimbangan 3P & Peta Jalan 30-60-90 Hari',
-            content: `Hindari *over-reliance* dan 3 kesalahan umum (asal salin tanpa cek, berhenti di prompt pertama, takut mencoba) dengan **3 Pertanyaan Keseimbangan**:
+            content: `Menutup seluruh perjalanan dari audit waktu (Bagian 1), standarisasi prompt (Bagian 2), hingga otomasi presentasi & *spreadsheet* (Bagian 3), hindari terlalu bergantung pada AI tanpa mengecek ulang dan 3 kesalahan umum (asal salin tanpa cek, berhenti di perintah pertama, takut mencoba) memakai **3 Pertanyaan Keseimbangan**:
 - **Purpose:** Pekerjaan spesifik apa yang terbantu?
-- **Privacy:** Apakah datanya aman sesuai UU PDP?
+- **Privacy:** Apakah **PII** (data pribadi pengenal) dan rahasia kerja aman sesuai UU PDP?
 - **Design:** Apakah kendali kritis & kreativitas tetap di manusia?
+
+Terapkan seluruh pelajaran modul 1 hingga 18 ini secara bertahap lewat peta jalan 90 hari berikut:
 
 | Fase | Fokus Utama | Langkah Aksi Terukur |
 | :--- | :--- | :--- |
-| **Hari 1–30** | **Plan & Initiate** | Pilih 3–4 tugas rutin + terapkan RCTF-A/CLEAR pada pilot kecil aman UU PDP. |
-| **Hari 31–60** | **Monitor & Adapt** | Hitung penghematan bersih (dikurangi waktu review manusia) → simpan jadi *SKILL.md*. |
-| **Hari 61–90** | **Evaluate & Sustain** | Tetapkan standar mutu bebas insiden privasi lalu bagikan ke seluruh divisi. |`,
+| **Hari 1-30** | **Rencanakan & Mulai (*Plan & Initiate*)** | Pilih 3-4 tugas rutin + terapkan RCTF-A/CLEAR pada pilot kecil aman UU PDP. |
+| **Hari 31-60** | **Pantau & Sesuaikan (*Monitor & Adapt*)** | Hitung penghematan bersih (**ROI** — *Return on Investment*, dikurangi waktu review manusia) -> simpan jadi *SKILL.md*. |
+| **Hari 61-90** | **Evaluasi & Jaga Konsistensi (*Evaluate & Sustain*)** | Tetapkan standar mutu bebas insiden privasi lalu bagikan ke seluruh divisi. |`,
           },
         ],
         bestFor: [
-          'Pendidik, manajer tim, pekerja profesional, dan pemilik usaha yang ingin merebut kembali waktu dari kerja administratif rutin',
+          'Pendidik, manajer tim, pekerja profesional, dan pemilik usaha yang ingin menghemat serta mengembalikan jam kerja dari tugas administratif rutin',
           'Menggabungkan kerangka RCTF-A, CLEAR, dan PREP (aksesibilitas) menjadi Prompt Library tim',
           'Menerapkan transformasi kerja terukur dalam 3 fase (30-60-90 hari) sambil menjaga kendali manusia dan kepatuhan UU PDP',
         ],
         uniqueCapabilities: [
           'Menguasai kerangka produktivitas lengkap: audit 4 tugas, Myth vs Reality, CLEAR, Gamma, Sheets+Autocrat, hingga 30-60-90 Day Plan',
-          'Memasukkan 3 cek keseimbangan (Purpose, Privacy, Design) guna mencegah hilangnya kemampuan berpikir kritis akibat over-reliance',
+          'Memasukkan 3 cek keseimbangan (Purpose, Privacy, Design) guna mencegah hilangnya kemampuan berpikir kritis akibat ketergantungan berlebih (over-reliance)',
           'Dilengkapi Simulator Perancang Workflow & Rencana 30-60-90 Hari yang dapat diekspor ke Markdown',
         ],
       },
@@ -1954,7 +2005,7 @@ Tambahkan *Few-Shot* (2 contoh gaya), *Iterative Prompting* (revisi bertahap), *
       },
       promptingGuide: {
         llmName: 'Produktivitas AI Berkelanjutan',
-        summary: 'Produktivitas berkelanjutan bergantung pada prinsip Human-in-the-Loop (manusia tetap memegang kendali akhir: memilih pekerjaan rutin yang aman dibantu AI, menyamarkan data pribadi, mengecek kebenaran hasil, dan menyetujui draf sebelum dikirim) untuk mendukung target adopsi kerja hingga 2027.',
+        summary: 'Produktivitas berkelanjutan bergantung pada prinsip Human-in-the-Loop (manusia tetap memegang kendali akhir: memilih pekerjaan rutin yang aman dibantu AI, menyamarkan data pribadi, mengecek kebenaran hasil, dan menyetujui draf sebelum dikirim) untuk mempersiapkan kesiapan karier jangka panjang.',
         bestPractices: [
           'Mulai dari 1-2 tugas administratif yang paling menyita jam kerja mingguan (seperti meringkas rapat atau menyusun draf umpan balik), bukan merombak seluruh alur divisi sekaligus.',
           'Ukur dampak secara jujur: bandingkan total durasi pengerjaan manual sebelum memakai AI dengan waktu penyusunan AI ditambah waktu pengecekan manusia (Human-in-the-Loop).',
@@ -2011,64 +2062,899 @@ Tambahkan *Few-Shot* (2 contoh gaya), *Iterative Prompting* (revisi bertahap), *
       },
       quiz: [
         {
-          id: 'm18-q1',
-          question: 'Seorang staf terbiasa langsung menyalin hasil draf pertama AI ke laporan klien tanpa mengecek angka maupun kesesuaian konteks lokal (*over-reliance*). Menurut 3 Pertanyaan Evaluasi Keseimbangan (Purpose, Privacy, Design), aspek mana yang paling terabaikan?',
+          id: 'm18-cp1',
+          question: 'Sebuah divisi berencana menyerahkan 100% proses konseling kinerja dan keputusan pemutusan kontrak ke AI tanpa keterlibatan manajer agar "hemat waktu maksimal". Mengacu kerangka Myth vs Reality, kekeliruan mendasar apa yang terjadi?',
           options: [
-            'Aspek teknis format font dan ukuran file dokumen agar ringkas ketika dibuka pada perangkat seluler klien',
-            'Aspek kecepatan koneksi internet kantor saat mengunduh lampiran laporan dari layanan penyimpanan awan',
-            'Aspek Purpose saja karena staf seharusnya mengganti model chat ke studio pembuatan video sinematik interaktif',
-            'Aspek Design dan Privacy karena kendali kritis manusia hilang dan risiko kebocoran atau halusinasi data tidak diaudit',
+            'AI unggul merangkum dan menyusun draf rutin, tetapi tidak memiliki empati, pertimbangan nilai etis, maupun akuntabilitas keputusan manusia',
+            'AI memang bisa menggantikan empati manusia sepenuhnya, asalkan prompt memakai kerangka CLEAR dan ditulis dalam bahasa Inggris',
+            'Keputusan konseling hanya gagal karena AI belum mendukung integrasi ke aplikasi kalender serta pengiriman email otomatis',
+            'Masalah itu cukup diselesaikan dengan memindahkan seluruh data penilaian kinerja ke model open-weight lokal tanpa peran manajer',
           ],
-          correctAnswer: 3,
-          explanation: 'Tiga pertanyaan Purpose, Privacy, dan Design mencegah ketergantungan berlebih dengan memastikan manusia memeriksa privasi data dan memegang kendali kritis.',
+          correctAnswer: 0,
+          explanation: 'Prinsip Reclaim the Clock merebut waktu dari kerja administratif rutin supaya manusia punya lebih banyak ruang untuk empati dan akuntabilitas keputusan.',
+        },
+        {
+          id: 'm18-cp2',
+          question: 'Seorang koordinator pelatihan memakai Gemini di Google Sheets untuk membuat kalimat apresiasi otomatis bagi 80 peserta, lalu memakai Autocrat untuk mengirim PDF ke email masing-masing. Di titik mana kontrol Human-in-the-Loop dan UU PDP wajib dilakukan?',
+          options: [
+            'Setelah seluruh 80 email PDF terkirim otomatis agar tim bisa memeriksa keluhan peserta di pekan berikutnya',
+            'Hanya saat mengatur tema warna template sertifikat Google Slides tanpa meninjau kolom teks hasil formula AI',
+            'Sebelum menjalankan formula dengan menyamarkan PII sensitif dan meninjau kolom sebelum Autocrat kirim PDF',
+            'Dengan menyalin seluruh nama lengkap dan alamat rumah peserta ke akun chat publik gratis sebelum memasukkannya ke Sheets',
+          ],
+          correctAnswer: 2,
+          explanation: 'Dalam workflow otomasi, data sensitif harus disanitasi sebelumnya dan kolom output AI wajib ditinjau manusia sebelum dikirim otomatis oleh Autocrat.',
+        },
+        {
+          id: 'm18-cp3',
+          question: 'Sebuah perusahaan langsung mewajibkan seluruh 60 staf mengganti semua SOP mereka dengan AI pada minggu pertama tanpa uji coba maupun metrik waktu verifikasi. Alhasil, penggunaan anjlok pada minggu ketiga. Urutan fase 30-60-90 hari mana yang tepat?',
+          options: [
+            'Hari 1-30 mewajibkan 100% otomasi tanpa tinjauan; Hari 31-60 mencari alat baru; Hari 61-90 menghentikan proyek',
+            'Hari 1-30 uji skala kecil 3-4 tugas rutin; Hari 31-60 ukur penghematan bersih ke Prompt Library; Hari 61-90 standarisasi tim',
+            'Hari 1-30 membaca teori tanpa uji alat; Hari 31-60 merombak seluruh struktur divisi secara total; Hari 61-90 menyusun aturan privasi',
+            'Hari 1-30 menyembunyikan prompt terbaik di tiap manajer; Hari 31-60 membuang catatan waktu kerja; Hari 61-90 membeli server sendiri',
+          ],
+          correctAnswer: 1,
+          explanation: 'Fase Plan & Initiate (1-30), Monitor & Adapt (31-60), dan Evaluate & Sustain (61-90) memastikan adopsi bertahap dengan metrik bersih dan aman.',
+        },
+        {
+          id: 'm18-q1',
+          question: 'Seorang staf terbiasa langsung menyalin mentah jawaban pertama dari AI ke laporan klien tanpa mengecek angka dan kesesuaian kondisinya (terlalu bergantung pada AI). Dari 3 pertanyaan cek keseimbangan (Tujuan, Privasi, Kendali Manusia), aspek mana yang terabaikan?',
+          options: [
+            'Kecepatan jaringan Wi-Fi kantor saat mengunduh lampiran laporan dari internet.',
+            'Aspek Kendali Manusia (Design) dan Privasi, karena staf melepas tanggung jawab memeriksa kebenaran isi serta keamanan data.',
+            'Aspek Tujuan saja karena staf seharusnya mengganti AI teks menjadi pembuat video promosi.',
+            'Pengaturan jenis huruf dan ukuran file agar laporan ringkas saat dibuka di ponsel klien.',
+          ],
+          correctAnswer: 1,
+          explanation: 'Tiga pertanyaan cek keseimbangan memastikan AI dipakai untuk tujuan tepat, menjaga privasi data, dan tetap menempatkan manusia sebagai pemeriksa serta pemegang kendali akhir.',
         },
         {
           id: 'm18-q2',
-          question: 'Pada Phase 1 (Hari 1-30) program produktivitas AI di perusahaan ritel dan lembaga pendidikan, manakah kandidat tugas terbaik untuk masuk daftar prioritas *Reclaim the Clock*?',
+          question: 'Pada 30 hari pertama program produktivitas AI di kantor atau sekolah, jenis pekerjaan mana yang paling cocok diprioritaskan untuk menghemat waktu kerja?',
           options: [
-            'Menyerahkan persetujuan akhir kontrak kerja sama bernilai miliaran rupiah tanpa tinjauan tim hukum',
-            'Mengunggah data rekam medis lengkap siswa atau karyawan beserta NIK ke akun chatbot pribadi tanpa sanitasi',
-            'Merangkum notulen rapat mingguan, menyusun kerangka rubrik kuis, dan draf template balasan pertanyaan rutin',
-            'Mengotomatiskan keputusan surat peringatan atau pemutusan hubungan kerja karyawan berdasarkan skor otomatis AI',
-          ],
-          correctAnswer: 2,
-          explanation: 'Phase 1 memprioritaskan 3-4 tugas administratif berulang berisiko rendah sambil menjaga kepatuhan UU PDP dan kendali manusia.',
-        },
-        {
-          id: 'm18-q3',
-          question: 'Seorang kepala divisi mengklaim workflow AI menghemat 10 jam kerja per minggu karena AI menghasilkan draf dalam 15 detik, namun staf ternyata menghabiskan 9,5 jam untuk membetulkan fakta salah dan struktur yang berantakan. Cara evaluasi objektif pada Phase 2 adalah:',
-          options: [
-            'Melaporkan penghematan 10 jam ke direksi karena durasi generasi teks AI hanya memakan beberapa detik',
-            'Mengukur penghematan waktu bersih dikurangi cek manusia serta tingkat deviasi mutu sebelum dan sesudah AI',
-            'Menghilangkan tahap pengecekan manusia sepenuhnya supaya angka penghematan waktu kotor 10 jam langsung tercapai penuh',
-            'Mengukur produktivitas berdasarkan jumlah prompt yang dikirim staf per hari tanpa memeriksa ketepatan isi dokumen akhir',
+            'Menyerahkan persetujuan akhir kontrak bisnis bernilai miliaran rupiah kepada AI tanpa dibaca tim hukum.',
+            'Merangkum catatan rapat mingguan, menyusun kerangka soal kuis, dan membuat konsep balasan pertanyaan rutin.',
+            'Mengotomatiskan keputusan surat peringatan atau pemecatan karyawan berdasarkan penilaian AI semata.',
+            'Mengunggah data rekam medis lengkap dan nomor KTP siswa ke akun AI umum tanpa disamarkan.',
           ],
           correctAnswer: 1,
-          explanation: 'Phase 2 (Monitor & Adapt) mewajibkan perhitungan net time saved (waktu manual dikurangi waktu AI + verifikasi manusia) serta perbaikan prompt.',
+          explanation: 'Tahap awal memprioritaskan 3 sampai 4 tugas rutin berulang yang risikonya rendah sambil tetap menjaga perlindungan data pribadi dan pengawasan manusia.',
+        },
+      ],
+    },
+  },
+  {
+    id: 19,
+    slug: 'ai-compendium-vocabulary',
+    title: 'AI Compendium: 50 Kosakata AI',
+    subtitle: '50 Konsep Kunci AI: Dasar AI, Data & Pelatihan, LLM & RAG, hingga Agen & Pengawasan',
+    icon: 'BookOpen',
+    badge: 'Tier 2 • Modul 19',
+    estimatedMinutes: 30,
+    content: {
+      overview: {
+        tagline: 'Memahami 50 kosakata inti dunia AI dari Kompendium Maxy Academy secara sistematis melalui analogi nyata dan uji pasang Drag & Drop',
+        description:
+          'Modul ini merangkum **MAXY AI Compendium Words** (50 kosakata esensial karya Andy Bintoro) ke dalam peta konsep menyeluruh agar Anda tidak sekadar memakai istilah populer seperti *LLM*, *RAG*, *Vector Database*, atau *Hallucination*, tetapi benar-benar paham cara kerja dan hubungannya dari hulu **Data** hingga hilir **Human Oversight**. Di akhir modul, pemahaman Anda diuji lewat kuis interaktif **Drag & Drop**.',
+        developer: 'Maxy Academy · Kompendium AI (Andy Bintoro)',
+        releaseYear: '2026',
+        keyAdvantages: [
+          {
+            title: 'Dasar & Batasan AI (01-08)',
+            description:
+              'Membedakan AI, Sistem AI, Otomasi, ANI vs AGI, serta posisi **Human-in-the-Loop** sebagai pengendali akurasi dan konteks.',
+            icon: 'Compass',
+          },
+          {
+            title: 'Data & Pembelajaran (09-27)',
+            description:
+              'Memahami Data, Dataset, Label, Bias, hingga perbedaan *Supervised*, *Unsupervised*, *Reinforcement Learning*, *Validation*, *Test Data*, dan *Inference*.',
+            icon: 'Layers',
+          },
+          {
+            title: 'AI Generatif & RAG (28-37)',
+            description:
+              'Menguasai cara kerja LLM: Token, Prompt Engineering, Context Window, Embedding, **Vector Database**, **RAG**, dan **Fine-Tuning**.',
+            icon: 'Cpu',
+          },
+          {
+            title: 'Agen & AI Safety (38-50)',
+            description:
+              'Menghubungkan Multimodal AI, NLP, Computer Vision, Speech, **AI Agent & Tool Use**, hingga mitigasi **Hallucination**, **Explainability**, & **Human Oversight**.',
+            icon: 'ShieldCheck',
+          },
+        ],
+        lessonSections: [
+          {
+            title: 'Bagian 1 (01-08): Memahami Dasar AI & Peran Manusia',
+            content: `Kompendium dimulai dari fondasi paling mendasar: AI bukan makhluk hidup yang sadar, melainkan teknologi komputasi pola yang nilai gunanya bergantung pada sistem dan manusia di sekitarnya.
+
+| No | Istilah | Definisi Inti | Bayangkan (Analogi) |
+| :--- | :--- | :--- | :--- |
+| **01** | **Artificial Intelligence (AI)** | Teknologi yang membuat komputer mampu melakukan tugas yang biasanya membutuhkan kecerdasan manusia. | Komputer yang bisa mengenali gambar atau menjawab pertanyaan. |
+| **02** | **Sistem AI** | Gabungan **model, data, perangkat lunak, dan aturan** yang bekerja bersama menjalankan tugas AI. | Model adalah mesin; Sistem AI mencakup mesin dan semua komponen yang membuatnya berguna. |
+| **03** | **Otomasi** | Penggunaan teknologi untuk menjalankan tugas dengan sedikit atau tanpa langkah manual berulang. | Mesin yang mengirim laporan setiap akhir hari secara otomatis. |
+| **04** | **Artificial Narrow Intelligence (ANI)** | AI khusus yang dirancang untuk satu tugas atau kelompok tugas spesifik. | Alat khusus yang sangat tajam untuk satu jenis pekerjaan (misal terjemahan atau deteksi wajah). |
+| **05** | **Artificial General Intelligence (AGI)** | AI hipotetis yang mampu belajar dan menangani beragam tugas intelektual secara luas (belum terwujud universal). | Sistem serbaguna yang bisa berpindah mulus dari sains, perencanaan, bahasa, hingga kreatif. |
+| **06** | **Kecerdasan Manusia & AI** | Manusia memproses pengalaman, nilai, dan konteks situasi; AI memproses pola dan statistik data tanpa kesadaran maupun emosi. | AI unggul mengenali pola pada jutaan contoh; manusia menimbang nilai moral & situasi nyata. |
+| **07** | **Kemampuan & Batasan AI** | AI unggul mengolah data dan membuat draf konten, tetapi hasilnya bisa keliru bila input atau konteksnya keliru. | Seperti kalkulator: angka yang salah dimasukkan tetap menghasilkan jawaban yang salah. |
+| **08** | **Human-in-the-Loop** | Pendekatan yang melibatkan manusia untuk meninjau, mengarahkan, dan menyetujui keluaran AI sebelum dipakai. | AI membuat draf awal; manusia memeriksa dan menyetujui draf sebelum dikirim. |
+
+Setelah memahami bahwa *Sistem AI* hanyalah mesin yang perlu dikawal manusia (*Human-in-the-Loop*), mari masuk ke **Bagian 2** untuk melihat bahan bakar utamanya: **Data dan Proses Belajar**.`,
+          },
+          {
+            title: 'Bagian 2 (09-17): Data, Kualitas, Bias, Algoritma & Neural Network',
+            content: `Sebuah model tidak pernah lebih cerdas dari mutu data yang melatihnya. Kesembilan kosakata berikut menjelaskan bagaimana bahan mentah diubah menjadi mesin pencari pola:
+
+- **09. Data:** Informasi (teks, gambar, suara, angka) untuk melatih, menguji, atau menjalankan AI. *Bayangkan: bahan belajar beraneka bentuk.*
+- **10. Dataset:** Kumpulan data terstruktur yang disusun khusus untuk tujuan pelatihan atau pengujian. *Bayangkan: album contoh untuk mempelajari satu tugas.*
+- **11. Label:** Keterangan arti atau kategori yang ditempel pada contoh data (misal foto bertanda "kucing" atau "anjing").
+- **12. Kualitas Data:** Tingkat kelengkapan, ketepatan, dan relevansi data. *Bayangkan: bahan masakan yang bersih dan segar menghasilkan masakan lebih lezat.*
+- **13. Bias Data:** Ketimpangan perwakilan data yang membuat AI kurang akurat atau tidak adil bagi kelompok tertentu. *Bayangkan: belajar hanya dari satu kelompok membuat sistem gagap memahami kelompok lain.*
+- **14. Algoritma:** Serangkaian langkah logis atau aturan terurut untuk menyelesaikan masalah. *Bayangkan: resep masakan langkah demi langkah dari mulai hingga sajian selesai.*
+- **15. Machine Learning (ML):** Metode agar komputer menemukan pola otomatis dari data tanpa aturan *jika-maka* yang ditulis satu per satu.
+- **16. Deep Learning:** Jenis ML dengan banyak lapisan pemrosesan bertingkat (*multi-layer*), mulai dari garis sederhana hingga mengenali bentuk objek rumit.
+- **17. Neural Network:** Model komputasi dengan simpul (*node*) saling terhubung di *Input*, *Hidden Layer*, dan *Output* yang bekerja bersama mengenali informasi.
+
+Setelah data siap dan arsitektur *Neural Network* terbentuk, **Bagian 3** akan membedah bagaimana model dilatih, disetel, diuji jujur, lalu dijalankan ke pengguna nyata.`,
+          },
+          {
+            title: 'Bagian 3 (18-27): Model, Metode Pelatihan, Validasi & Inference',
+            content: `Di dunia pengembangan AI, pelatihan, penyetelan, dan ujian akhir memakai pembagian data yang ketat supaya model tidak sekadar "menghafal kunci jawaban":
+
+1. **18. Model & 19. Parameter:** **Model** adalah sistem matematis pencari pola (Input -> Model -> Output), sedangkan **Parameter** adalah jutaan hingga miliaran "tombol pengatur internal" yang nilainya disesuaikan selama pelatihan.
+2. **20. Training & 21. Training Data:** **Training** adalah proses melatih model secara berulang menggunakan **Training Data** (*bayangkan: soal latihan sebelum ujian*).
+3. **22. Supervised Learning:** Belajar dari data yang sudah memiliki label jawaban (foto kucing berlabel "Kucing").
+4. **23. Unsupervised Learning:** Mencari pola atau pengelompokan alami pada data tanpa label jawaban sebelumnya (misal klasterisasi segmen pelanggan).
+5. **24. Reinforcement Learning:** Belajar melalui uji coba tindakan dan umpan balik berupa **penghargaan (+1)** atau **penalti (-1)**.
+6. **25. Validation Data:** Data selama masa pengembangan untuk menyetel dan memeriksa arah belajar model (*bayangkan: try-out atau latihan percobaan*).
+7. **26. Test Data:** Data terpisah yang terkunci selama latihan, hanya dipakai di akhir untuk menilai skor kelulusan model (*bayangkan: soal ujian akhir yang belum pernah dilihat saat belajar*).
+8. **27. Inference:** Tahap produksi ketika model yang sudah selesai dilatih menerima input baru dari pengguna dan menghasilkan prediksi/jawaban.
+
+Jika fase Training hingga Inference menjadi fondasi semua ML, maka **Bagian 4** membawa kita khusus ke era **AI Generatif, LLM, dan RAG** yang Anda pakai sehari-hari.`,
+          },
+          {
+            title: 'Bagian 4 (28-37): AI Generatif, LLM, RAG & Fine-Tuning',
+            content: `Inilah 10 istilah kunci yang paling sering Anda jumpai saat membangun prompt, asisten tim, maupun aplikasi AI modern:
+
+- **28. Generative AI:** AI yang menghasilkan konten baru berupa teks, gambar, suara, atau kode dari pola yang dipelajari.
+- **29. Large Language Model (LLM):** Model bahasa berukuran masif yang dilatih memahami dan menyusun teks kontekstual.
+- **30. Token:** Kepingan kecil teks (kata, potongan kata, atau tanda baca) yang diproses LLM (*bayangkan: kalimat dipecah menjadi keping lego sebelum masuk ke model*).
+- **31. Prompt & 32. Prompt Engineering:** **Prompt** adalah brief instruksi/konteks ke AI, sedangkan **Prompt Engineering** adalah seni memperjelas brief tersebut agar respons AI jauh lebih akurat.
+- **33. Context Window:** Kapasitas maksimum token yang sanggup ditampung model sekaligus dalam satu percakapan (*token kelewat batas tidak terbaca*).
+- **34. Embedding & 35. Vector Database:** **Embedding** mengubah makna teks/gambar menjadi deretan angka koordinat vektor di peta semantik; **Vector Database** menyimpan vektor tersebut agar sistem bisa mencari berdasarkan **kemiripan makna**, bukan sekadar judul kata.
+- **36. Retrieval-Augmented Generation (RAG):** Pendekatan mencari potongan dokumen referensi relevan lebih dulu lalu memberikannya ke AI sebelum menjawab (*bayangkan: asisten membuka buku panduan sebelum menjawab*).
+- **37. Fine-Tuning:** Pelatihan lanjutan pada model yang sudah ada memakai data tambahan spesifik agar lebih ahli pada tugas atau gaya tertentu.
+
+Mengetahui cara LLM bekerja lewat RAG dan Fine-Tuning belum lengkap tanpa memahami ragam modalitas indra AI serta pagar keamanannya, yang dirangkum di **Bagian 5**.`,
+          },
+          {
+            title: 'Bagian 5 (38-50): Penerapan, Agen, Risiko & Tanggung Jawab + Penutup',
+            content: `Bagian terakhir Kompendium menghubungkan kecerdasan bahasa ke penglihatan, suara, aksi agen, hingga pengawasan manusia:
+
+**A. Modalitas & Kemampuan Agen (38-44):**
+- **38. Multimodal AI:** Memproses dan menggabungkan teks, gambar, dan audio sekaligus.
+- **39. NLP (Natural Language Processing):** Pemrosesan bahasa manusia untuk terjemahan, ringkasan, dan klasifikasi teks.
+- **40. Computer Vision:** Menganalisis dan mengenali objek atau pola di dalam gambar dan video.
+- **41. Speech Recognition & 42. Text-to-Speech:** Mengenali ucapan suara menjadi teks (dikte), dan sebaliknya mengubah teks menjadi suara digital.
+- **43. AI Agent & 44. Tool Use:** **AI Agent** menerima tujuan, menyusun rencana langkah, lalu memanfaatkan **Tool Use** (kalkulator, pencarian web, perangkat lunak lain) dalam batas izin akses yang diberikan.
+
+**B. Kualitas, Risiko & Tata Kelola (45-50):**
+- **45. Hallucination:** Model menghasilkan klaim yang terdengar meyakinkan namun keliru atau tidak didukung sumber (*contoh: "Indonesia memiliki 10 bulan dalam setahun"*). Wajib cek sumber tepercaya.
+- **46. Evaluasi Model:** Menguji model di berbagai kondisi dari sisi **Akurasi, Presisi, Kecepatan, dan Keandalan**, bukan hanya tampilan luarnya.
+- **47. Explainability:** Upaya menelusuri faktor di balik keluaran AI (data masukan, fitur penting, parameter) agar keputusan tidak menjadi kotak hitam buta.
+- **48. AI Ethics & 49. AI Safety:** **AI Ethics** menjaga prinsip Keadilan, Keamanan, & Tanggung Jawab dampak ke manusia; **AI Safety** memasang batas pengaman teknis sebelum sistem dilepas.
+- **50. Human Oversight:** Pengawasan manusia secara aktif (*Review* / *Stop*) memastikan pilot otomatis AI tetap berada di jalur aturan dan kebutuhan organisasi.
+
+> **Penutup Kompendium AI:** AI lebih mudah dipahami ketika istilahnya diurai satu per satu: **Data** *(informasi menjadi pondasi)* -> **Model** *(pola menjadi kecerdasan)* -> **Manusia** *(arah dan pertimbangan memberi makna)* -> **Masa Depan** *(peluang lebih besar bersama AI)*.`,
+          },
+        ],
+        bestFor: [
+          'Menyatukan 50 kosakata dasar hingga lanjutan (ANI/AGI, Bias, ML/DL, Validation/Test Data, Token, RAG, Fine-Tuning, AI Agent, Hallucination, Oversight)',
+          'Menyamakan bahasa tim lintas divisi (bisnis, produk, HR, operasional, hingga engineering) lewat analogi visual yang seragam',
+          'Menguji daya ingat aktif lewat Studi Kasus Matrix & Kuis Drag and Drop interaktif',
+        ],
+        uniqueCapabilities: [
+          'Merangkum penuh 53 halaman MAXY AI Compendium Words (5 kelompok, 50 istilah + analogi Bayangkan)',
+          'Dilengkapi Diagram Alur per Bagian serta Studi Kasus Pemetaan Konsep di Bagian 2',
+          'Menggunakan format Kuis Akhir Drag and Drop interaktif untuk memasangkan istilah ke definisi & analoginya',
+        ],
+      },
+      interactiveReplica: {
+        llmName: 'Lab Studi Kasus 50 Kosakata AI',
+        badgeText: 'Studi Kasus Kompendium',
+        themeColor: 'from-amber-500 to-sky-600',
+        initialPrompt: 'Pilih keputusan konseptual yang tepat untuk 4 skenario Kompendium AI berikut sebelum masuk ke Kuis Drag & Drop.',
+        simulatedResponse: 'Klik salah satu opsi pada setiap skenario di kiri untuk memeriksa ketepatan konsep Dataset, RAG, AI Agent, dan Human Oversight.',
+        hotspots: [
+          {
+            id: 'm19-h1',
+            x: 20,
+            y: 30,
+            title: 'Fondasi Data, Label & Split Uji',
+            description: 'Pisahkan Training Data, Validation Data, dan Test Data secara jujur agar skor evaluasi tidak menipu.',
+            iconName: 'Layers',
+            tag: 'Data & Training',
+          },
+          {
+            id: 'm19-h2',
+            x: 50,
+            y: 55,
+            title: 'RAG vs Fine-Tuning & Vector DB',
+            description: 'Gunakan Vector Database + RAG untuk pengetahuan terbaru berbasis dokumen; Fine-Tuning untuk gaya dan spesialisasi tugas.',
+            iconName: 'Cpu',
+            tag: 'LLM & RAG',
+          },
+          {
+            id: 'm19-h3',
+            x: 80,
+            y: 75,
+            title: 'AI Agent, Hallucination & Oversight',
+            description: 'Setiap Tool Use agen tetap membutuhkan AI Safety, pemeriksaan fakta (anti-halusinasi), dan kendali Human Oversight (Review/Stop).',
+            iconName: 'ShieldCheck',
+            tag: 'Keamanan AI',
+          },
+        ],
+        specialControls: {
+          type: 'matrix-lab',
+          title: 'Lab Studi Kasus Kompendium 50 Kosakata AI',
+          description: 'Uji pemahaman 50 istilah Kompendium melalui 4 studi kasus praktis seputar Dataset split, RAG vs Fine-Tuning, AI Agent Tool Use, dan Human Oversight.',
+        },
+      },
+      promptingGuide: {
+        llmName: 'Berbicara Tepat dengan Kosakata AI',
+        summary: 'Menggunakan istilah teknis Kompendium yang tepat di dalam brief, spesifikasi proyek, atau prompt membuat komunikasi Anda dengan AI maupun tim teknis jauh lebih presisi.',
+        bestPractices: [
+          'Bedakan dengan tegas kapan tim butuh RAG + Vector Database (butuh fakta dokumen terkini bersitasi) versus Fine-Tuning (butuh konsistensi gaya/pola khusus).',
+          'Saat mengaudit hasil ML/AI, selalu minta pemisahan Validation Data dan Test Data serta metrik Evaluasi Model lintas skenario, bukan sekadar tampilan demo.',
+          'Tetapkan batas Tool Use AI Agent dan prosedur Human Oversight (Review & Stop) sebelum menghubungkan sistem ke aksi eksternal.',
+        ],
+        tips: [
+          {
+            title: 'Menyusun Brief Proyek AI Memakai Kosakata Kompendium yang Presisi',
+            featureName: 'Brief Arsitektur AI',
+            badge: 'Kompendium Prompt',
+            promptExample: '[ROLE]: Arsitek Sistem AI pemula-ke-menengah.\n[CONTEXT]: Perusahaan ingin chatbot FAQ kebijakan HR internal yang sering diperbarui tiap kuartal.\n[TASK]: Jelaskan mengapa solusi utama sebaiknya memakai Embedding + Vector Database + RAG (bukan Fine-Tuning dari nol), tentukan risiko Hallucination, serta letakkan titik Human Oversight sebelum jawaban berdampak sensitif dikirim ke karyawan.\n[FORMAT]: Tabel perbandingan ringkas (Aspek, Pilihan Arsitektur, Alasan) dalam Bahasa Indonesia sederhana.',
+            explanation: 'Dengan menyebut Embedding, Vector Database, RAG, Fine-Tuning, Hallucination, dan Human Oversight secara tepat, LLM langsung memahami spesifikasi arsitektur yang diminta tanpa melebar.',
+            proTip: 'Tambahkan aturan "sertakan analogi Bayangkan 1 kalimat per istilah" saat membuat materi sosialisasi ke tim non-teknis.',
+          },
+        ],
+      },
+      checkpoints: {
+        overview: {
+          title: 'Cek Pemahaman: Training Data, Validation Data & Test Data',
+          question: 'Dalam Kompendium bagian Data & Model, mengapa Test Data harus dipisah dan dikunci selama proses pelatihan maupun penyetelan model?',
+          options: [
+            'Agar ukuran file model menjadi lebih kecil ketika disimpan di perangkat mobile',
+            'Karena Test Data berfungsi seperti soal ujian akhir yang belum pernah dilihat saat belajar untuk mengukur kinerja nyata model',
+            'Supaya label data pelatihan bisa dihapus otomatis setelah proses training selesai',
+            'Agar model dapat menebak jawaban hanya berdasarkan satu kelompok bias data saja',
+          ],
+          correctAnswer: 1,
+          explanation: 'Test Data dianalogikan sebagai ujian akhir memakai soal baru yang tidak dipakai saat belajar, sehingga hasil evaluasinya jujur dan objektif.',
+        },
+        replica: {
+          title: 'Cek Praktik: RAG vs Fine-Tuning',
+          question: 'Sebuah klinik memiliki 200 halaman SOP terbaru yang berubah tiap 3 bulan. Pendekatan mana yang paling tepat agar AI menjawab akurat sesuai SOP terbaru?',
+          options: [
+            'Mematikan fitur Human Oversight agar model menjawab lebih cepat',
+            'Menggunakan Retrieval-Augmented Generation (RAG) dengan Vector Database berisi SOP terbaru',
+            'Memperkecil Context Window menjadi 10 token agar AI menjawab satu kata',
+            'Memaksa model menebak tanpa dokumen referensi melalui Temperature maksimal',
+          ],
+          correctAnswer: 1,
+          explanation: 'RAG mencari potongan dokumen SOP relevan di Vector Database sebelum model menyusun jawaban, cocok untuk informasi yang sering diperbarui tanpa perlu melatih ulang bobot model (Fine-Tuning).',
+        },
+        prompting: {
+          title: 'Cek Panduan Kerja: AI Agent & Human Oversight',
+          question: 'Saat AI Agent diberikan akses Tool Use untuk mengirim tagihan atau email otomatis ke pelanggan, prinsip apa yang wajib menyertainya menurut Kompendium?',
+          options: [
+            'Melepas pengawasan manusia penuh karena AI Agent pasti bebas dari Hallucination',
+            'Menghapus Explainability agar pengguna tidak melihat alasan di balik hasil AI',
+            'Menerapkan AI Safety, batas izin akses, serta tombol Review/Stop dalam Human Oversight',
+            'Mengganti seluruh data terstruktur menjadi teks acak tanpa label',
+          ],
+          correctAnswer: 2,
+          explanation: 'Kemampuan AI Agent bergantung pada akses dan batasan yang diberikan; AI Safety dan Human Oversight menjaga kendali manusia tetap aktif.',
+        },
+      },
+      quiz: [
+        {
+          id: 'm19-dd1',
+          questionType: 'drag-drop',
+          question: 'Ronde 1 (Dasar AI & Manusia): Seret atau pilih kartu kosakata di atas lalu pasangkan ke definisi & analogi yang tepat.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'sistem-ai',
+              term: 'Sistem AI',
+              match: 'Gabungan model, data, aplikasi, dan aturan. Bayangkan: model adalah mesin, istilah ini mencakup seluruh bagian agar berguna.',
+            },
+            {
+              id: 'ani',
+              term: 'Artificial Narrow Intelligence (ANI)',
+              match: 'AI khusus yang sangat tajam untuk satu jenis pekerjaan tertentu, seperti menerjemahkan bahasa atau mengenali wajah.',
+            },
+            {
+              id: 'agi',
+              term: 'Artificial General Intelligence (AGI)',
+              match: 'Istilah untuk AI hipotetis serbaguna yang dapat berpindah dari masalah sains, perencanaan, hingga kreatif secara luas.',
+            },
+            {
+              id: 'hitl',
+              term: 'Human-in-the-Loop',
+              match: 'Pendekatan melibatkan manusia untuk memeriksa draf AI sebelum digunakan agar hasil tetap akurat dan aman.',
+            },
+          ],
+          explanation: 'Dasar AI memisahkan antara model (mesin tunggal) dan Sistem AI (keseluruhan komponen), membedakan ANI nyata vs AGI hipotetis, serta menempatkan manusia sebagai peninjau akhir.',
         },
         {
-          id: 'm18-q4',
-          question: 'Di akhir Hari ke-60, dua staf paling mahir berhasil memangkas waktu rekap laporan bulanan hingga 60%, tetapi anggota tim lain masih sering mengalami inkonsistensi format dan lupa menyamarkan data pribadi. Langkah paling strategis memasuki Phase 3 adalah:',
+          id: 'm19-dd2',
+          questionType: 'drag-drop',
+          question: 'Ronde 2 (Data & Proses Belajar): Pasangkan istilah pengolahan data dan arsitektur belajar berikut ke makna yang sesuai.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'dataset',
+              term: 'Dataset',
+              match: 'Kumpulan data terstruktur untuk tujuan tertentu. Bayangkan: album contoh yang dipakai untuk mempelajari suatu tugas.',
+            },
+            {
+              id: 'label',
+              term: 'Label',
+              match: 'Keterangan kategori sebuah contoh data. Bayangkan: nama seperti "kucing" atau "anjing" yang ditempel pada foto.',
+            },
+            {
+              id: 'bias-data',
+              term: 'Bias Data',
+              match: 'Ketimpangan contoh belajar sehingga sistem akurat bagi satu kelompok tetapi kurang adil bagi kelompok lain.',
+            },
+            {
+              id: 'deep-learning',
+              term: 'Deep Learning',
+              match: 'Jenis Machine Learning dengan banyak lapisan pemeriksaan bertahap dari ciri sederhana hingga pola yang rumit.',
+            },
+          ],
+          explanation: 'Data berkualitas membutuhkan Dataset seimbang, Label yang tepat (untuk supervised), kewaspadaan terhadap Bias Data, dan lapisan bertingkat pada Deep Learning.',
+        },
+        {
+          id: 'm19-dd3',
+          questionType: 'drag-drop',
+          question: 'Ronde 3 (Model & Pelatihan): Pasangkan metode belajar dan tahapan evaluasi model berikut secara akurat.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'supervised',
+              term: 'Supervised Learning',
+              match: 'Metode belajar menggunakan kartu contoh data yang sudah dilengkapi label jawaban sebelumnya.',
+            },
+            {
+              id: 'unsupervised',
+              term: 'Unsupervised Learning',
+              match: 'Metode belajar mengelompokkan benda atau pola data serupa tanpa diberi tahu nama kategorinya lebih dulu.',
+            },
+            {
+              id: 'reinforcement',
+              term: 'Reinforcement Learning',
+              match: 'Belajar memilih tindakan lewat percobaan dan umpan balik berupa penghargaan (+1) atau penalti (-1).',
+            },
+            {
+              id: 'inference',
+              term: 'Inference',
+              match: 'Tahap memakai model yang sudah selesai dilatih untuk menghasilkan prediksi atas input baru (ujian nyata setelah belajar).',
+            },
+          ],
+          explanation: 'Ketiga metode pelatihan (Supervised, Unsupervised, Reinforcement) membentuk parameter model saat training, lalu dipakai saat fase Inference.',
+        },
+        {
+          id: 'm19-dd4',
+          questionType: 'drag-drop',
+          question: 'Ronde 4 (AI Generatif, Vector & RAG): Pasangkan kosakata inti teknologi LLM modern ke perannya masing-masing.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'token',
+              term: 'Token',
+              match: 'Potongan kecil teks (kata, suku kata, tanda baca) hasil pemecahan kalimat sebelum diproses LLM (Large Language Model / model bahasa AI).',
+            },
+            {
+              id: 'context-window',
+              term: 'Context Window',
+              match: 'Batas kapasitas ruang kerja (jumlah token) yang sanggup ditampung model dalam satu percakapan atau tugas.',
+            },
+            {
+              id: 'vector-db',
+              term: 'Vector Database',
+              match: 'Perpustakaan digital penyimpan representasi angka (embedding) untuk mencari informasi berdasarkan kemiripan makna.',
+            },
+            {
+              id: 'rag',
+              term: 'Retrieval-Augmented Generation (RAG)',
+              match: 'Pendekatan asisten membuka dokumen referensi tepercaya terlebih dahulu sebelum menyusun jawaban akhir.',
+            },
+          ],
+          explanation: 'LLM memproses teks sebagai Token di dalam Context Window terbatas, sedangkan Embedding + Vector Database + RAG memasok fakta dari dokumen tepercaya.',
+        },
+        {
+          id: 'm19-dd5',
+          questionType: 'drag-drop',
+          question: 'Ronde 5 (Penerapan, Agen & Tanggung Jawab): Pasangkan konsep penerapan dan tata kelola AI berikut dengan benar.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'multimodal',
+              term: 'Multimodal AI',
+              match: 'Sistem AI terpadu yang mampu memproses beberapa jenis data sekaligus seperti membaca teks sekaligus menganalisis gambar.',
+            },
+            {
+              id: 'tool-use',
+              term: 'Tool Use',
+              match: 'Kemampuan agen AI memakai kalkulator, pencarian, atau aplikasi lain dalam batasan izin akses untuk menyelesaikan tugas.',
+            },
+            {
+              id: 'hallucination',
+              term: 'Hallucination',
+              match: 'Kondisi AI menghasilkan jawaban lancar yang meyakinkan tetapi keliru secara fakta dan tidak didukung sumber.',
+            },
+            {
+              id: 'human-oversight',
+              term: 'Human Oversight',
+              match: 'Pengawasan manusia (tombol Review & Stop) agar pilot otomatis AI tetap patuh pada aturan, etika, dan kebutuhan.',
+            },
+          ],
+          explanation: 'Semakin canggih Multimodal AI dan Tool Use pada agen, semakin penting mewaspadai Hallucination serta menjaga AI Safety dan Human Oversight.',
+        },
+        {
+          id: 'm19-cp1',
+          question: 'Dalam Kompendium bagian Data & Model, mengapa Test Data harus dipisah dan dikunci selama proses pelatihan maupun penyetelan model?',
           options: [
-            'Membakukan prompt terbaik menjadi Prompt Library atau SKILL.md tim beserta checklist audit mutu dan privasi',
-            'Menjaga kerahasiaan prompt milik kedua staf tersebut agar kesenjangan performa antar-anggota tetap terlihat jelas',
-            'Menghapus dokumentasi alur kerja tertulis dan menyerahkan seluruh variasi prompt kepada selera masing-masing anggota tim',
-            'Mengurangi frekuensi rapat evaluasi divisi dan menonaktifkan seluruh pemeriksaan kepatuhan data demi kecepatan rilis',
+            'Agar ukuran file model menjadi lebih kecil ketika disimpan di perangkat mobile',
+            'Karena Test Data berfungsi seperti soal ujian akhir yang belum pernah dilihat saat belajar untuk mengukur kinerja nyata model',
+            'Supaya label data pelatihan bisa dihapus otomatis setelah proses training selesai',
+            'Agar model dapat menebak jawaban hanya berdasarkan satu kelompok bias data saja',
+          ],
+          correctAnswer: 1,
+          explanation: 'Test Data dianalogikan sebagai ujian akhir memakai soal baru yang tidak dipakai saat belajar, sehingga hasil evaluasinya jujur dan objektif.',
+        },
+        {
+          id: 'm19-cp2',
+          question: 'Sebuah klinik memiliki 200 halaman SOP terbaru yang berubah tiap 3 bulan. Pendekatan mana yang paling tepat agar AI menjawab akurat sesuai SOP terbaru?',
+          options: [
+            'Mematikan fitur Human Oversight agar model menjawab lebih cepat',
+            'Menggunakan Retrieval-Augmented Generation (RAG) dengan Vector Database berisi SOP terbaru',
+            'Memperkecil Context Window menjadi 10 token agar AI menjawab satu kata',
+            'Memaksa model menebak tanpa dokumen referensi melalui Temperature maksimal',
+          ],
+          correctAnswer: 1,
+          explanation: 'RAG mencari potongan dokumen SOP relevan di Vector Database sebelum model menyusun jawaban, cocok untuk informasi yang sering diperbarui tanpa perlu melatih ulang bobot model (Fine-Tuning).',
+        },
+        {
+          id: 'm19-cp3',
+          question: 'Saat AI Agent diberikan akses Tool Use untuk mengirim tagihan atau email otomatis ke pelanggan, prinsip apa yang wajib menyertainya menurut Kompendium?',
+          options: [
+            'Melepas pengawasan manusia penuh karena AI Agent pasti bebas dari Hallucination',
+            'Menghapus Explainability agar pengguna tidak melihat alasan di balik hasil AI',
+            'Menerapkan AI Safety, batas izin akses, serta tombol Review/Stop dalam Human Oversight',
+            'Mengganti seluruh data terstruktur menjadi teks acak tanpa label',
+          ],
+          correctAnswer: 2,
+          explanation: 'Kemampuan AI Agent bergantung pada akses dan batasan yang diberikan; AI Safety dan Human Oversight menjaga kendali manusia tetap aktif.',
+        },
+      ],
+    },
+  },
+  {
+    id: 20,
+    slug: 'ai-tools-directory-20-fields',
+    title: 'AI Tools Terbaik untuk 20 Bidang',
+    subtitle: 'Panduan Praktis Memilih 100+ Tools AI Gratis & Freemium Sesuai Kebutuhan Kerja',
+    icon: 'Compass',
+    badge: 'Tier 2 • Modul 20',
+    estimatedMinutes: 30,
+    content: {
+      overview: {
+        tagline: 'Memilih AI tool berdasarkan pekerjaan yang ingin diselesaikan dan empat cek lisensi sebelum upgrade, bukan sekadar ikut tren populer',
+        description:
+          'Modul penutup kurikulum ini merangkum panduan **AI Tools Terbaik untuk Berbagai Bidang (Edisi 2026)** karya Andy Bintoro: pemetaan praktis **20 bidang kerja dengan 100+ pilihan tool gratis dan freemium** mulai dari riset ilmiah, desain, video, coding, notulen rapat, hingga pembelajaran mandiri, lengkap dengan tata cara memilih sebelum berlangganan dan **Kuis Drag & Drop**.',
+        developer: 'Maxy Academy · Panduan AI Tools (Andy Bintoro)',
+        releaseYear: '2026',
+        keyAdvantages: [
+          {
+            title: 'Chat, Riset & Penulisan (01-05)',
+            description:
+              'Membedakan asisten umum (ChatGPT, Claude, Gemini, Copilot, DeepSeek) dari mesin riset bersitasi (Perplexity, Consensus, Elicit, NotebookLM) & proofreading.',
+            icon: 'SearchCheck',
+          },
+          {
+            title: 'Slide, Desain, Video & Audio (06-11)',
+            description:
+              'Memetakan Gamma, Canva, Figma, Firefly, Runway, CapCut, Whisper, ElevenLabs, dan Suno lengkap dengan cek watermark, resolusi, serta hak komersial.',
+            icon: 'Layers',
+          },
+          {
+            title: 'Coding, Builder, Rapat & Data (12-16)',
+            description:
+              'Memilih Cursor/Copilot, Lovable/Bolt.new/v0, Notion/ClickUp, Otter.ai/Fathom/tl;dv, hingga Google Colab/Julius AI dengan cek keamanan & asumsi data.',
+            icon: 'Code2',
+          },
+          {
+            title: 'Seleksi Kebutuhan & Cek Upgrade (17-20+)',
+            description:
+              'Menguasai bidang Marketing, Medsos, Bahasa, & Belajar Mandiri serta 4 langkah seleksi tool: Pilih kebutuhan, Uji gratis, Verifikasi, lalu cek Kuota/Ekspor/Lisensi/Wilayah.',
+            icon: 'ShieldCheck',
+          },
+        ],
+        lessonSections: [
+          {
+            title: 'Bagian 1 (Bidang 01-05): General Chat, Web/Academic Research, PDF & Penulisan',
+            content: `Kesalahan paling sering pengguna pemula adalah memakai satu chatbot umum untuk semua jenis pekerjaan. Lima bidang pertama menunjukkan spesialisasi alat agar riset lebih akurat dan sumber selalu terverifikasi:
+
+| Bidang | Pilihan Tool Utama | Tips Kritis Pemakaian |
+| :--- | :--- | :--- |
+| **01 · General Chat & Asisten** | ChatGPT, Claude, Google Gemini, Microsoft Copilot, DeepSeek | Gratis/freemium; perhatikan kekuatan tiap alat (dokumen panjang di Claude, ekosistem Google di Gemini, teknis di DeepSeek). |
+| **02 · Web Search & Riset Cepat** | Perplexity, Google AI Mode / Gemini, Copilot Search, Brave Search, You.com | Selalu buka tautan **sumber asli**, terutama untuk angka statistik, kutipan, dan informasi terbaru. |
+| **03 · Academic Research** | Google Scholar, Semantic Scholar, Consensus, Elicit, ResearchRabbit | AI mempercepat pemetaan literatur & jejaring paper; tetap **baca paper dan periksa kutipan** sebelum dipakai. |
+| **04 · PDF & Knowledge Base** | NotebookLM, ChatPDF, SciSpace, Humata, Google Drive + Gemini | Cek batas jumlah dokumen, ukuran file, dan kuota paket gratis sebelum mengunggah arsip besar. |
+| **05 · Menulis & Proofreading** | Grammarly, LanguageTool, QuillBot, DeepL Write, ChatGPT | Gunakan untuk memperbaiki tata bahasa & nada sambil tetap mempertahankan suara asli penulis dan akurasi kutipan. |
+
+Setelah bahan riset dan naskah terkumpul rapi pada Bagian 1, **Bagian 2** memetakan deretan tool terbaik untuk mengubah ide menjadi slide presentasi, gambar, video, suara, dan musik.`,
+          },
+          {
+            title: 'Bagian 2 (Bidang 06-11): Presentasi, Desain, Gambar, Video, Audio & Musik',
+            content: `Pada ranah kreatif dan multimedia, paket gratis hampir selalu membatasi kuota, resolusi ekspor, watermark, atau hak penggunaan komersial. Kenali pilihannya sejak awal:
+
+- **06 · Presentasi & Pembuatan Slide:** *Canva, Gamma, Google Slides + Gemini, Microsoft PowerPoint + Copilot, Pitch*. Tips: selalu periksa alur cerita, konsistensi visual, dan kepadatan teks agar slide tidak penuh sesak.
+- **07 · Desain Grafis & Konten Visual:** *Canva, Adobe Express, Figma, Microsoft Designer, Photopea*. Tips: periksa lisensi aset dan ketentuan pemakaian komersial sebelum publikasi ke klien.
+- **08 · Generasi Gambar AI:** *Leonardo AI, ChatGPT Images, Microsoft Designer / Image Creator, Adobe Firefly, Ideogram*. Tips: cek kuota kredit, watermark, hak penggunaan, serta teks di dalam desain (Ideogram unggul untuk tipografi).
+- **09 · Video AI & Editing:** *CapCut, Runway, Pika, Canva, Clipchamp*. Tips: paket gratis kerap membatasi durasi klip, resolusi ekspor, atau menambahkan watermark.
+- **10 · Audio, Transkripsi & Suara:** *Whisper, Otter.ai, ElevenLabs, Adobe Podcast, Google Recorder*. Tips: **minta persetujuan** sebelum merekam pembicaraan, cek dukungan bahasa Indonesia, dan perhatikan batas menit gratis.
+- **11 · Musik & Sound Design:** *Suno, Udio, BandLab, AIVA, Soundraw*. Tips: pahami syarat lisensi, terutama sebelum mengomersialkan audio di YouTube atau iklan berbayar.
+
+Setelah aset visual dan audio selesai diproduksi di Bagian 2, **Bagian 3** membawa Anda ke perkakas teknis pembangunan aplikasi, otomasi manajemen kerja, notulen rapat, hingga analisis data.`,
+          },
+          {
+            title: 'Bagian 3 (Bidang 12-16): Coding, No-Code Builder, Produktivitas, Rapat & Data',
+            content: `Lima bidang ini secara langsung menghemat jam kerja tim produk, rekayasa perangkat lunak, manajemen proyek, dan analis data:
+
+| Bidang | Pilihan Tool Utama | Catatan Keamanan & Batas Paket |
+| :--- | :--- | :--- |
+| **12 · Coding Assistant** | GitHub Copilot, Cursor, Windsurf, Gemini Code Assist, Codeium | Percepat penulisan kode, tetapi **wajib uji fungsional & tinjau keamanan** sebelum dijalankan ke produksi. |
+| **13 · No-Code & Website Builder** | Lovable, Bolt.new, Replit, v0, Framer | **No-code & web builder** membangun prototipe cepat dari prompt tanpa menulis kode rumit; waspadai batas kredit gratis, hak publikasi, dan fitur ekspor kode. |
+| **14 · Produktivitas & Proyek** | Notion, ClickUp, Trello, Google Docs, Microsoft 365 | Bedakan mana yang benar-benar gratis permanen, kuota gratis bulanan, uji coba singkat, atau add-on berbayar. |
+| **15 · Rapat & Notulen Tim** | Otter.ai, Fireflies.ai, Fathom, tl;dv, Google Meet / MS Teams | **Pastikan seluruh peserta mengetahui dan menyetujui perekaman** rapat sebelum bot notulen bergabung. |
+| **16 · Analisis Data & Visualisasi** | Google Colab, Kaggle Notebooks, ChatGPT, Julius AI, Datawrapper | Periksa ulang kebenaran **analisis dataset** (data mentah, rumus perhitungan, dan asumsi grafik) sebelum mengambil keputusan bisnis. |
+
+Menyambung kemampuan analisis data dan manajemen kerja di Bagian 3, **Bagian 4** menutup peta 20 bidang dengan kebutuhan pertumbuhan pasar, media sosial, penerjemahan akurat, dan belajar mandiri.`,
+          },
+          {
+            title: 'Bagian 4 (Bidang 17-20): Marketing, Media Sosial, Terjemahan & Belajar Mandiri',
+            content: `Keempat bidang penutup membantu distribusi pesan lintas pasar dan bahasa sekaligus menjaga kebiasaan belajar sepanjang hayat:
+
+1. **17 · Marketing, SEO & Riset Pasar:** *ChatGPT, Perplexity, Google Trends, HubSpot, Canva*. Tips: jangan menelan mentah ide kampanye AI; gunakan data analitik nyata dan sumber primer untuk menguji asumsi pasar.
+2. **18 · Media Sosial & Kalender Konten:** *Canva, Buffer, Metricool, CapCut, ChatGPT*. Tips: sesuaikan format dan nada tiap platform (LinkedIn vs Reels/TikTok), lalu tinjau ulang fakta dan hak penggunaan aset.
+3. **19 · Terjemahan & Bahasa:** *DeepL, Google Translate, Microsoft Translator, ChatGPT, LanguageTool*. Tips: untuk dokumen hukum, medis, atau kontrak penting, selalu periksa ketepatan **istilah teknis dan nuansa konteks**.
+4. **20 · Pembelajaran, Tutor & Belajar Mandiri:** *Khan Academy / Khanmigo, NotebookLM, Quizlet, Duolingo, ChatGPT*. Tips: minta AI memberi penjelasan bertahap serta soal latihan, lalu cocokkan jawaban dengan buku atau materi rujukan resmi.
+
+Melihat 100+ tool lintas 20 bidang ini sekilas terasa sangat banyak; karena itu, **Bagian 5** merangkum prinsip seleksi 4 langkah dari halaman penutup panduan agar Anda selalu memilih alat yang paling efektif dan hemat biaya.`,
+          },
+          {
+            title: 'Bagian 5 (Penutup): Memilih Tool Berdasarkan Kebutuhan & 4 Cek Sebelum Upgrade',
+            content: `> **"Pilih tool berdasarkan pekerjaan yang ingin diselesaikan, bukan sekadar karena sedang populer."** (Andy Bintoro, *AI Tools Terbaik Edisi 2026*)
+
+Daripada berlangganan banyak aplikasi sekaligus karena ikut-ikutan tren (*FOMO*), jalankan **Alur 4 Langkah Seleksi Tool**:
+1. **01 · Pilih Kebutuhan:** Definisikan tugas konkret yang ingin diselesaikan (misal transkripsi rapat, riset paper ber-sitasi, atau prototipe web), lalu pilih kandidat dari bidang terkait.
+2. **02 · Uji Paket Gratis:** Coba skenario nyata memakai kuota *free* atau *freemium* terlebih dahulu.
+3. **03 · Verifikasi Hasil:** Audit apakah akurasi, format keluaran, dan kualitasnya memenuhi standar kerja Anda.
+4. **04 · Upgrade Bila Perlu:** Pertimbangkan paket berbayar **hanya** jika batas paket gratis benar-benar menghambat pekerjaan harian Anda.
+
+**4 Pertimbangan Wajib Sebelum Upgrade Paket Berbayar:**
+- **Kuota Penggunaan:** Berapa batas kredit generasi, jumlah halaman PDF, atau menit audio per bulan?
+- **Fitur Ekspor:** Apakah hasil proyek dapat diekspor bersih (tanpa *watermark*, resolusi HD, atau ekspor kode/file penuh)?
+- **Lisensi Penggunaan:** Apakah paket mengizinkan pemakaian **komersial** untuk pekerjaan kantor atau proyek klien?
+- **Ketersediaan Wilayah:** Apakah fitur AI tertentu (misal *Google AI Mode*, add-on *Copilot*, atau metode pembayaran) sudah tersedia resmi di wilayah kerja Anda?`,
+          },
+        ],
+        bestFor: [
+          'Memetakan lebih dari 100 pilihan AI tools populer tahun 2026 ke dalam 20 bidang kebutuhan kerja yang terstruktur',
+          'Menghindari pemborosan langganan berbayar dengan uji paket gratis dan 4 cek wajib sebelum upgrade',
+          'Menanamkan kebiasaan cek sumber asli, izin rekaman rapat, lisensi aset komersial, dan verifikasi data sebelum publikasi',
+        ],
+        uniqueCapabilities: [
+          'Mencakup seluruh 20 bidang panduan AI Tools Edisi 2026 dari General Chat hingga Pembelajaran Mandiri',
+          'Menyertakan Lab Studi Kasus pemetaan kebutuhan ke AI Tools yang tepat di Bagian 2',
+          'Menguji penguasaan lanskap 20 bidang melalui Kuis Akhir Drag and Drop interaktif',
+        ],
+      },
+      interactiveReplica: {
+        llmName: 'Lab Pemilihan AI Tools (20 Bidang)',
+        badgeText: 'Studi Kasus Tools 2026',
+        themeColor: 'from-amber-500 to-emerald-600',
+        initialPrompt: 'Cocokkan 4 skenario kebutuhan kerja berikut dengan pilihan AI Tools dan prinsip paket gratis/upgrade yang paling tepat.',
+        simulatedResponse: 'Klik salah satu opsi pada setiap skenario di sebelah kiri untuk menguji ketepatan pemilihan tool Anda.',
+        hotspots: [
+          {
+            id: 'm20-h1',
+            x: 20,
+            y: 28,
+            title: 'Riset Ilmiah & Knowledge Base',
+            description: 'Bedakan pencarian akademik tersitasi (Consensus, Elicit, Semantic Scholar) dan dialog dokumen terikat sumber (NotebookLM, SciSpace).',
+            iconName: 'SearchCheck',
+            tag: 'Riset Akurat',
+          },
+          {
+            id: 'm20-h2',
+            x: 50,
+            y: 54,
+            title: 'Kreatif, Coding & Notulen Rapat',
+            description: 'Cek watermark & lisensi di desain/video/musik, tinjau keamanan kode di Cursor/Copilot, serta minta izin peserta rapat sebelum merekam.',
+            iconName: 'Code2',
+            tag: 'Produksi & Izin',
+          },
+          {
+            id: 'm20-h3',
+            x: 80,
+            y: 78,
+            title: '4 Cek Sebelum Upgrade Berbayar',
+            description: 'Uji pakai paket gratis terlebih dahulu, lalu evaluasi Kuota, Fitur Ekspor, Lisensi Komersial, dan Ketersediaan Wilayah.',
+            iconName: 'ShieldCheck',
+            tag: 'Keputusan Bijak',
+          },
+        ],
+        specialControls: {
+          type: 'matrix-lab',
+          title: 'Lab Studi Kasus Pemilihan 100+ AI Tools (20 Bidang)',
+          description: 'Uji ketepatan memilih AI tools untuk riset paper, rapat/transkripsi, website builder, dan evaluasi upgrade paket freemium.',
+        },
+      },
+      promptingGuide: {
+        llmName: 'Strategi Memilih & Menggabungkan AI Tools',
+        summary: 'Produktivitas tinggi tidak datang dari memakai 20 aplikasi berbayar, melainkan memilih 2-4 tool spesialis gratis/freemium yang paling pas untuk alur kerja inti Anda.',
+        bestPractices: [
+          'Selalu uji pekerjaan nyata Anda di tier gratis (NotebookLM, Perplexity, Canva, Google Colab, GitHub Copilot Free, DeepL) sebelum mengeluarkan anggaran langganan.',
+          'Saat menggabungkan lintas bidang (misal Riset di Perplexity/Consensus -> Rangkum PDF di NotebookLM -> Slide di Gamma/Canva -> Cek Bahasa di LanguageTool/DeepL), verifikasi sumber di setiap peralihan tahap.',
+          'Dokumentasikan batas lisensi aset gambar/video/musik (Adobe Firefly, Leonardo, Suno, Udio) jika output dipakai untuk kampanye komersial atau klien.',
+        ],
+        tips: [
+          {
+            title: 'Menyusun Matriks Seleksi AI Tools untuk Kebutuhan Tim Kecil',
+            featureName: 'Audit Stack Tools Tim',
+            badge: 'Seleksi Tools 2026',
+            promptExample: '[ROLE]: Konsultan efisiensi alat AI untuk tim kecil beranggotakan 5 orang.\n[CONTEXT]: Tim kami rutin membuat riset pasar mingguan, slide presentasi klien, notulen rapat daring, dan konten media sosial dengan anggaran nol/minimal.\n[TASK]: Rekomendasikan kombinasi tool gratis/freemium lintas bidang (Web Search, Presentasi, Rapat & Notulen, Desain/Medsos) beserta hal yang wajib dicek (batas kuota, watermark, izin perekaman, lisensi komersial) sebelum mempertimbangkan upgrade.\n[FORMAT]: Tabel 4 kolom (Kebutuhan Kerja, Tool Rekomendasi, Keunggulan Utama, Risiko/Batas Paket Gratis).',
+            explanation: 'Prompt ini mencegah tim menumpuk langganan alat tumpang-tindih dengan langsung meminta pemetaan kebutuhan -> kandidat tool -> batas paket gratis.',
+            proTip: 'Tambahkan kriteria "ketersediaan resmi di Indonesia dan dukungan bahasa Indonesia" bila tim memproses dokumen lokal.',
+          },
+        ],
+      },
+      checkpoints: {
+        overview: {
+          title: 'Cek Pemahaman: Prinsip Dasar Memilih AI Tool',
+          question: 'Mengacu halaman Penutup panduan "AI Tools Terbaik untuk Berbagai Bidang", bagaimana urutan pendekatan yang disarankan sebelum berlangganan paket AI berbayar?',
+          options: [
+            'Langsung berlangganan 5 tool paling viral di media sosial agar tim terlihat modern',
+            'Pilih kebutuhan pekerjaan -> uji paket gratis -> verifikasi kualitas hasil -> upgrade hanya bila batas paket menghambat',
+            'Gunakan hanya satu tool gambar AI untuk mengerjakan laporan keuangan, coding, dan transkripsi rapat',
+            'Lewati pemeriksaan lisensi komersial dan watermark agar konten bisa langsung diiklankan',
+          ],
+          correctAnswer: 1,
+          explanation: 'Keputusan memilih tool harus berangkat dari pekerjaan yang ingin diselesaikan, diuji dulu di tier gratis, diverifikasi hasilnya, lalu dievaluasi kuota, ekspor, lisensi, dan wilayah sebelum upgrade.',
+        },
+        replica: {
+          title: 'Cek Praktik: Etika Rapat, Lisensi & Verifikasi Data',
+          question: 'Seorang analis tim berencana memakai asisten rapat AI (Otter.ai / Fathom / tl;dv) sekaligus mempublikasikan visual musik AI (Suno / Udio) untuk iklan berbayar. Dua pemeriksaan wajib apa yang sering terlupa?',
+          options: [
+            'Mengganti tema warna aplikasi dan menghapus seluruh catatan rapat lama',
+            'Menyetel volume speaker laptop ke 100% dan menghapus ekstensi browser',
+            'Memastikan peserta rapat setuju direkam dan mengecek hak lisensi komersial audio sebelum publikasi',
+            'Membagikan tautan video mentah ke forum publik tanpa meninjau fakta maupun izin hak cipta',
+          ],
+          correctAnswer: 2,
+          explanation: 'Bidang Audio/Rapat mewajibkan persetujuan perekaman peserta, sementara bidang Musik/Gambar AI mewajibkan pengecekan hak penggunaan dan lisensi komersial.',
+        },
+        prompting: {
+          title: 'Cek Panduan Kerja: Akurasi Riset & Analisis Data',
+          question: 'Ketika memakai tool Web Search / Academic Research (Perplexity, Elicit) dan Analisis Data (Julius AI, ChatGPT, Colab), langkah validasi mana yang wajib dipertahankan?',
+          options: [
+            'Membuka tautan sumber asli/paper serta memeriksa data, rumus, dan asumsi perhitungan sebelum keputusan diambil',
+            'Mempercayai seluruh angka kutipan dari ringkasan AI karena semua tool pencarian otomatis 100% akurat',
+            'Menonaktifkan sitasi sumber supaya ringkasan terlihat lebih pendek di slide presentasi',
+            'Mengunggah rahasia dagang ke akun publik tanpa membaca syarat privasi paket gratis',
           ],
           correctAnswer: 0,
-          explanation: 'Mengemas praktik terbaik ke Prompt Library / SKILL.md bersama lengkap dengan pagar privasi menyamakan standar mutu seluruh organisasi.',
+          explanation: 'AI mempercepat penelusuran dan eksplorasi, tetapi verifikasi tautan sumber asli, kutipan paper, rumus, dan asumsi tetap tanggung jawab manusia.',
+        },
+      },
+      quiz: [
+        {
+          id: 'm20-dd1',
+          questionType: 'drag-drop',
+          question: 'Ronde 1 (Riset, PDF & Penulisan · Bidang 01-05): Seret atau pilih AI Tool di atas ke fungsi utamanya yang tepat.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'perplexity',
+              term: 'Perplexity',
+              match: 'Pencarian web berbantuan AI lengkap dengan tautan rujukan (tetap cek sumber asli untuk angka & berita terbaru).',
+            },
+            {
+              id: 'elicit-consensus',
+              term: 'Consensus & Elicit',
+              match: 'Penelusuran literatur ilmiah untuk mencari jawaban berdasar studi akademik dan merangkum penelitian.',
+            },
+            {
+              id: 'notebooklm',
+              term: 'NotebookLM',
+              match: 'Knowledge base untuk tanya-jawab dan ringkasan terikat pada dokumen sumber yang kita unggah sendiri.',
+            },
+            {
+              id: 'languagetool',
+              term: 'LanguageTool',
+              match: 'Pemeriksa ejaan dan tata bahasa multibahasa untuk menjaga kualitas tulisan sebelum terbit.',
+            },
+          ],
+          explanation: 'Bidang 02-05 memisahkan pencarian web bersitasi (Perplexity), riset jurnal akademik (Consensus/Elicit), dialog dokumen sendiri (NotebookLM), dan penyuntingan tata bahasa (LanguageTool).',
         },
         {
-          id: 'm18-q5',
-          question: 'Tim pelatihan harus menyusun materi presentasi visual dari 3 dokumen regulasi internal yang padat untuk audiens lintas daerah dengan latar belakang literasi digital beragam. Rangkaian alat dan kerangka mana yang paling tepat?',
-          options: [
-            'Menghapus seluruh dokumen sumber dan meminta generator video membuat cerita bebas tanpa keterikatan fakta regulasi',
-            'Mengunggah 3 regulasi internal ke forum tanya-jawab terbuka lalu mengambil jawaban terpopuler sebagai isi slide presentasi',
-            'Menempelkan seluruh teks 3 regulasi langsung ke 30 slide presentasi agar tidak ada satu kalimat pun yang terlewat saat rapat',
-            'Ringkas bersitasi di NotebookLM -> susun pakai CLEAR/PREP inklusif -> tata visual di Gamma -> tinjau ulang oleh manusia',
+          id: 'm20-dd2',
+          questionType: 'drag-drop',
+          question: 'Ronde 2 (Kreatif, Slide, Video & Audio · Bidang 06-11): Pasangkan AI Tool berikut ke kegunaan dan catatan praktisnya.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'gamma',
+              term: 'Gamma',
+              match: 'Pembuat dek materi presentasi otomatis dari prompt atau kerangka outline (periksa alur cerita & kepadatan teks).',
+            },
+            {
+              id: 'ideogram-firefly',
+              term: 'Ideogram / Adobe Firefly',
+              match: 'Generasi gambar AI (Ideogram unggul untuk teks di desain; Firefly unggul pengeditan visual dengan cek kuota & syarat komersial).',
+            },
+            {
+              id: 'elevenlabs',
+              term: 'ElevenLabs',
+              match: 'Generasi suara digital / text-to-speech realistis dengan kuota gratis tertentu.',
+            },
+            {
+              id: 'suno-udio',
+              term: 'Suno / Udio',
+              match: 'Generasi musik dari instruksi teks yang wajib dicek hak penggunaan & lisensinya sebelum komersialisasi.',
+            },
           ],
-          correctAnswer: 3,
-          explanation: 'Kombinasi Grounded AI (NotebookLM), kerangka inklusif CLEAR/PREP untuk menembus hambatan audiens, visualisasi Gamma, dan tinjauan akhir manusia adalah alur terbaik.',
+          explanation: 'Tool kreatif menuntut kecermatan memilih spesialisasi (slide, visual/teks, suara, musik) serta mengecek watermark, resolusi, dan lisensi komersial.',
+        },
+        {
+          id: 'm20-dd3',
+          questionType: 'drag-drop',
+          question: 'Ronde 3 (Coding, No-Code, Rapat & Data · Bidang 12-16): Pasangkan tool produktivitas teknis berikut dengan benar.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'cursor-copilot',
+              term: 'Cursor / GitHub Copilot',
+              match: 'Coding assistant dan editor berkecerdasan AI untuk mempercepat penulisan kode (wajib uji & tinjau keamanan).',
+            },
+            {
+              id: 'lovable-bolt',
+              term: 'Lovable / Bolt.new / v0',
+              match: 'No-code & web builder (pembuat aplikasi dan halaman web dari perintah teks tanpa perlu menulis kode rumit dari nol).',
+            },
+            {
+              id: 'fathom-tldv',
+              term: 'Fathom / tl;dv',
+              match: 'Asisten perekam dan perangkum rapat daring (pastikan peserta rapat mengetahui & menyetujui perekaman).',
+            },
+            {
+              id: 'julius-colab',
+              term: 'Google Colab / Julius AI',
+              match: 'Alat bantu analisis dataset (olah tabel data), catatan Python di cloud, serta tanya-jawab membaca angka sebelum cek ulang rumusnya.',
+            },
+          ],
+          explanation: 'Bidang 12-16 menjembatani penulisan kode, prototipe aplikasi web, notulen rapat berpersetujuan, hingga analisis data kuantitatif.',
+        },
+        {
+          id: 'm20-dd4',
+          questionType: 'drag-drop',
+          question: 'Ronde 4 (Marketing, Medsos, Bahasa & Belajar · Bidang 17-20): Pasangkan AI Tool berikut ke perannya.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'google-trends',
+              term: 'Google Trends & HubSpot',
+              match: 'Eksplorasi tren pencarian dan otomasi marketing yang perlu diuji memakai analitik serta sumber primer.',
+            },
+            {
+              id: 'buffer-metricool',
+              term: 'Buffer / Metricool',
+              match: 'Penjadwalan, pengelolaan kalender konten, dan analitik performa media sosial lintas kanal.',
+            },
+            {
+              id: 'deepl',
+              term: 'DeepL',
+              match: 'Alat terjemahan teks bernuansa alami (untuk dokumen penting, tetap cek istilah teknis dalam konteks).',
+            },
+            {
+              id: 'khanmigo-quizlet',
+              term: 'Khanmigo / Quizlet',
+              match: 'Alat tutor belajar mandiri dan kartu latihan interaktif dengan penjelasan bertahap yang dicocokkan ke materi.',
+            },
+          ],
+          explanation: 'Bidang 17-20 mendukung riset pasar, kalender media sosial, terjemahan bernuansa tepat, dan pembelajaran mandiri bertahap.',
+        },
+        {
+          id: 'm20-dd5',
+          questionType: 'drag-drop',
+          question: 'Ronde 5 (Prinsip Penutup Seleksi Tool): Pasangkan 4 tahapan seleksi AI tool gratis hingga upgrade ke artinya yang tepat.',
+          options: [],
+          correctAnswer: 0,
+          matchPairs: [
+            {
+              id: 'step-need',
+              term: '01 · Pilih Kebutuhan',
+              match: 'Menentukan pekerjaan spesifik yang ingin diselesaikan terlebih dahulu, bukan memilih karena alat sedang populer.',
+            },
+            {
+              id: 'step-free',
+              term: '02 · Uji Paket Gratis',
+              match: 'Mengetes alur kerja nyata memakai kuota free/freemium sebelum mengeluarkan biaya langganan.',
+            },
+            {
+              id: 'step-verify',
+              term: '03 · Verifikasi Hasil',
+              match: 'Mengaudit akurasi fakta, rumus, kutipan, serta konsistensi keluaran agar layak dipakai di pekerjaan nyata.',
+            },
+            {
+              id: 'step-upgrade',
+              term: '04 · Cek Sebelum Upgrade',
+              match: 'Evaluasi batas Kuota, Fitur Ekspor, Lisensi komersial, dan Ketersediaan Wilayah bila paket gratis menghambat.',
+            },
+          ],
+          explanation: 'Mengikuti urutan Pilih kebutuhan -> Uji paket gratis -> Verifikasi hasil -> Evaluasi 4 faktor sebelum upgrade menjaga tim hemat anggaran dan aman regulasi.',
+        },
+        {
+          id: 'm20-cp1',
+          question: 'Mengacu halaman Penutup panduan "AI Tools Terbaik untuk Berbagai Bidang", bagaimana urutan pendekatan yang disarankan sebelum berlangganan paket AI berbayar?',
+          options: [
+            'Langsung berlangganan 5 tool paling viral di media sosial agar tim terlihat modern',
+            'Pilih kebutuhan pekerjaan -> uji paket gratis -> verifikasi kualitas hasil -> upgrade hanya bila batas paket menghambat',
+            'Gunakan hanya satu tool gambar AI untuk mengerjakan laporan keuangan, coding, dan transkripsi rapat',
+            'Lewati pemeriksaan lisensi komersial dan watermark agar konten bisa langsung diiklankan',
+          ],
+          correctAnswer: 1,
+          explanation: 'Keputusan memilih tool harus berangkat dari pekerjaan yang ingin diselesaikan, diuji dulu di tier gratis, diverifikasi hasilnya, lalu dievaluasi kuota, ekspor, lisensi, dan wilayah sebelum upgrade.',
+        },
+        {
+          id: 'm20-cp2',
+          question: 'Seorang analis tim berencana memakai asisten rapat AI (Otter.ai / Fathom / tl;dv) sekaligus mempublikasikan visual musik AI (Suno / Udio) untuk iklan berbayar. Dua pemeriksaan wajib apa yang sering terlupa?',
+          options: [
+            'Mengganti tema warna aplikasi dan menghapus seluruh catatan rapat lama',
+            'Menyetel volume speaker laptop ke 100% dan menghapus ekstensi browser',
+            'Memastikan peserta rapat setuju direkam dan mengecek hak lisensi komersial audio sebelum publikasi',
+            'Membagikan tautan video mentah ke forum publik tanpa meninjau fakta maupun izin hak cipta',
+          ],
+          correctAnswer: 2,
+          explanation: 'Bidang Audio/Rapat mewajibkan persetujuan perekaman peserta, sementara bidang Musik/Gambar AI mewajibkan pengecekan hak penggunaan dan lisensi komersial.',
+        },
+        {
+          id: 'm20-cp3',
+          question: 'Ketika memakai tool Web Search / Academic Research (Perplexity, Elicit) dan Analisis Data (Julius AI, ChatGPT, Colab), langkah validasi mana yang wajib dipertahankan?',
+          options: [
+            'Membuka tautan sumber asli/paper serta memeriksa data, rumus, dan asumsi perhitungan sebelum keputusan diambil',
+            'Mempercayai seluruh angka kutipan dari ringkasan AI karena semua tool pencarian otomatis 100% akurat',
+            'Menonaktifkan sitasi sumber supaya ringkasan terlihat lebih pendek di slide presentasi',
+            'Mengunggah rahasia dagang ke akun publik tanpa membaca syarat privasi paket gratis',
+          ],
+          correctAnswer: 0,
+          explanation: 'AI mempercepat penelusuran dan eksplorasi, tetapi verifikasi tautan sumber asli, kutipan paper, rumus, dan asumsi tetap tanggung jawab manusia.',
         },
       ],
     },

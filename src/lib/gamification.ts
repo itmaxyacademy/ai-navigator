@@ -126,8 +126,8 @@ export function isCertificateEligible(progress: { completedModules?: number[]; u
   const hasTier1 = Boolean(progress?.hasTier1 || progress?.paidTiers?.includes('tier1') || userTier === 'tier1' || hasTier2);
 
   if (hasTier2) {
-    // Tier 2 requires 100% completion of ALL 18 modules (Modul 1 through Modul 18)
-    const requiredModules = Array.from({ length: 18 }, (_, i) => i + 1);
+    // Tier 2 requires 100% completion of ALL 20 modules (Modul 1 through Modul 20)
+    const requiredModules = Array.from({ length: 20 }, (_, i) => i + 1);
     return requiredModules.every((id) => completed.includes(id));
   } else if (hasTier1) {
     // Tier 1 requires 100% completion of ALL 10 modules (Modul 1 through Modul 10)

@@ -22,7 +22,11 @@ export const antiCopyHandlers = {
   onContextMenu: (e: React.MouseEvent) => {
     if (!isEditableTarget(e.target)) e.preventDefault();
   },
-  onDragStart: (e: React.DragEvent) => e.preventDefault(),
+  onDragStart: (e: React.DragEvent) => {
+    if (!(e.target instanceof HTMLElement && e.target.closest('[data-allow-drag="true"]'))) {
+      e.preventDefault();
+    }
+  },
   onKeyDown: (e: React.KeyboardEvent) => {
     if (!isEditableTarget(e.target) && isBlockedShortcut(e)) {
       e.preventDefault();

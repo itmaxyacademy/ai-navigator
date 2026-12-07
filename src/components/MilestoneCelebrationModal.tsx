@@ -73,7 +73,7 @@ const MilestoneCelebrationModalComponent: React.FC<MilestoneCelebrationModalProp
 
           <p className="text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8] leading-relaxed max-w-md mx-auto">
             {isTier2
-              ? 'Selamat! Anda telah menyelesaikan seluruh 18 Modul Kurikulum Master AI Navigator dengan sempurna. Dokumen sertifikat digital dan transkrip akademik Anda siap diterbitkan.'
+              ? 'Selamat! Anda telah menyelesaikan seluruh 20 Modul Kurikulum Master AI Navigator dengan sempurna. Dokumen sertifikat digital dan transkrip akademik Anda siap diterbitkan.'
               : 'Selamat! Anda berhasil menyelesaikan 10 Modul Tingkat Fundamental. Anda telah resmi memenuhi syarat penerbitan Sertifikat Tier 1 AI Navigator.'}
           </p>
         </div>
@@ -87,7 +87,7 @@ const MilestoneCelebrationModalComponent: React.FC<MilestoneCelebrationModalProp
           <div className="space-y-1.5 text-[11px]">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
-              <span>{isTier2 ? '18 Modul Lengkap (Tier 1 + Tier 2 Master)' : '10 Modul Lengkap (Tier 1 Fundamental)'}</span>
+              <span>{isTier2 ? '20 Modul Lengkap (Tier 1 + Tier 2 Master)' : '10 Modul Lengkap (Tier 1 Fundamental)'}</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />

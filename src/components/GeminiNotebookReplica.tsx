@@ -139,6 +139,17 @@ export const GeminiNotebookReplica: React.FC = () => {
   // Audio Player State
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [activeAudioTitle, setActiveAudioTitle] = useState('Membongkar "Human Capital": Dari Teori ke Eksekusi Maxy Academy');
+  const [toastNotice, setToastNotice] = useState<string | null>(null);
+  const [studioOutputPreview, setStudioOutputPreview] = useState<{ title: string; badge: string; body: string } | null>(null);
+  const [isAddingNote, setIsAddingNote] = useState(false);
+  const [newNoteTitle, setNewNoteTitle] = useState('');
+  const [inlineSourceType, setInlineSourceType] = useState<'upload' | 'url' | 'copied' | null>(null);
+  const [inlineSourceInput, setInlineSourceInput] = useState('');
+
+  const showToastNotice = (msg: string) => {
+    setToastNotice(msg);
+    setTimeout(() => setToastNotice(null), 3000);
+  };
 
   // Studio Artifacts List
   const [studioArtifacts, setStudioArtifacts] = useState([
@@ -409,44 +420,88 @@ export const GeminiNotebookReplica: React.FC = () => {
   const handleModalAction = (actionKey?: string) => {
     if (!actionKey) return;
     setExplanationModal(null);
+
+    const createStudioPreview = (title: string, badge: string, body: string) => {
+      const checkedCount = sources.filter(s => s.checked).length;
+      setStudioArtifacts(prev => [
+        { id: Date.now().toString(), type: 'note', title, timeAgo: `Baru saja · ${checkedCount} sumber` },
+        ...prev,
+      ]);
+      setStudioOutputPreview({ title, badge, body });
+      showToastNotice(`Output "${title}" dibuat di Studio.`);
+    };
+
     switch (actionKey) {
       case 'play-audio':
         setIsPlayingAudio(true);
         setActiveAudioTitle('Membongkar "Human Capital": Dari Teori ke Eksekusi Maxy Academy');
+        showToastNotice('Memutar Audio Overview (Interactive Mode siap).');
         break;
       case 'generate-slide-deck':
-        alert('Slide Deck presentasi otomatis dari 13 sumber berhasil digenerasi!');
+        createStudioPreview(
+          'Slide Deck: Transformasi Human Capital 2045',
+          'Slide Deck (6 Slide)',
+          'Slide 1: Ringkasan Eksekutif & Target Talenta 2045 [Sumber 1, 13]\nSlide 2: Recurve Strategy & Kolaborasi AI [Sumber 6]\nSlide 3: Penyelarasan SKKNI & Sertifikasi Digital [Sumber 8, 9]\nSlide 4: Matriks KPI Berbasis Data [Sumber 2, 7]\nSlide 5: Peta Jalan 90 Hari Tim HR\nSlide 6: Risiko Privasi & Mitigasi UU PDP'
+        );
         break;
       case 'generate-video':
-        alert('Video Overview & Skrip Narasi berhasil diproses!');
+        createStudioPreview(
+          'Video Overview & Skrip Narasi',
+          'Video Brief (3 Scene)',
+          'Scene 1 (00:00-00:25): Masalah kesenjangan talenta digital [Sumber 13]\nScene 2 (00:25-01:10): Solusi SKKNI + AI Recurve [Sumber 6, 9]\nScene 3 (01:10-01:45): Evaluasi KPI berbasis data [Sumber 2]'
+        );
         break;
       case 'generate-mindmap':
-        alert('Mind Map cabang konsep Human Capital berhasil dibuat!');
+        createStudioPreview(
+          'Mind Map: Peta Konsep Human Capital',
+          'Peta Konsep Interaktif',
+          'Inti: Human Capital 2045\n├─ Pilar 1: AI & Leadership -> Recurve Strategy [Sumber 1, 6]\n├─ Pilar 2: Standar Kompetensi -> SKKNI MSDM [Sumber 8, 9]\n└─ Pilar 3: Pengukuran -> Data-Driven KPI [Sumber 2, 7]'
+        );
         break;
       case 'generate-reports':
-        alert('Laporan Eksekutif Maxy Academy berhasil disusun!');
+        createStudioPreview(
+          'Laporan Eksekutif Maxy Academy',
+          'Briefing Document',
+          'Ringkasan 1 halaman teraudit dari sumber tercentang: memadukan upskilling AI, sertifikasi SKKNI, dan evaluasi KPI triwulanan dengan risiko halusinasi minimal.'
+        );
         break;
       case 'generate-flashcards':
-        alert('Kartu Flashcard Hafalan Konsep berhasil dibuat!');
+        createStudioPreview(
+          'Flashcard Hafalan Konsep SDM Digital',
+          '5 Kartu Q&A',
+          'Kartu 1: Apa itu Recurve Strategy? -> Memadukan AI dan kepemimpinan adaptif [Sumber 6].\nKartu 2: Peran SKKNI 2020-149? -> Standar acuan kompetensi SDM nasional [Sumber 9].'
+        );
         break;
       case 'generate-quiz':
-        alert('Soal Kuis Pilihan Ganda berhasil digenerasi!');
+        createStudioPreview(
+          'Kuis Pilihan Ganda Grounded AI',
+          '3 Soal Uji Pemahaman',
+          'Soal 1 (Sumber 8-9): Mengapa penyelarasan kurikulum dengan SKKNI penting?\nSoal 2 (Sumber 2): Apa syarat evaluasi kinerja berbasis data?'
+        );
         break;
       case 'generate-infographic':
-        alert('Infografis Ringkasan Transformasi Talent 2045 berhasil dibuat!');
+        createStudioPreview(
+          'Infografis Transformasi Talent 2045',
+          'Visual Statistik',
+          'Blok Statistik: 3 Pilar Utama (Recurve AI, SKKNI, Data-Driven KPI) tersusun siap ekspor ke Gamma/Canva.'
+        );
         break;
       case 'generate-datatable':
-        alert('Tabel Data Terstruktur & Matriks KPI berhasil diekstrak!');
+        createStudioPreview(
+          'Tabel Matriks KPI Pengembangan Talent',
+          'Data Table',
+          '| Dimensi | Target 2028-2030 | Rujukan |\n| Adopsi AI | 100% tim HR paham RCTF-A | Sumber 1 |\n| Sertifikasi | Berbasis SKKNI 149 | Sumber 9 |\n| Analitik | Dasbor KPI triwulan | Sumber 2 |'
+        );
         break;
       case 'do-copy':
         navigator.clipboard?.writeText(window.location.href)?.catch(() => {});
-        alert('Tautan Notebook Maxy Academy berhasil disalin ke clipboard!');
+        showToastNotice('Tautan Notebook disalin ke clipboard.');
         break;
       case 'do-share':
-        alert('Menu Bagikan Akses Notebook Maxy Academy terbuka!');
+        showToastNotice('Akses berbagi Notebook disetel ke Kolaborator Internal.');
         break;
       case 'do-analytics':
-        alert('Menampilkan dasbor analitik dan statistik sitasi notebook!');
+        showToastNotice(`Statistik: ${sources.filter(s => s.checked).length} sumber aktif, 5 sitasi utama diverifikasi.`);
         break;
       case 'do-settings':
         setActiveModal('customize-exp');
@@ -468,10 +523,11 @@ export const GeminiNotebookReplica: React.FC = () => {
   };
 
   // Send Message in Chat
-  const handleSendMessage = () => {
-    if (!chatInput.trim() || isGenerating) return;
-    const userText = chatInput.trim();
-    setChatInput('');
+  const handleSendMessage = (overridePrompt?: string) => {
+    const raw = overridePrompt !== undefined ? overridePrompt : chatInput;
+    if (!raw.trim() || isGenerating) return;
+    const userText = raw.trim();
+    if (overridePrompt === undefined) setChatInput('');
 
     const userMsg = {
       id: Date.now().toString(),
@@ -484,10 +540,20 @@ export const GeminiNotebookReplica: React.FC = () => {
 
     setTimeout(() => {
       const activeCount = sources.filter(s => s.checked).length;
-      let aiText = `Berdasarkan ${activeCount} sumber dokumen yang Anda aktifkan:\n\n Mengenai "${userText}", analisis dokumen Maxy Academy menunjukkan bahwa penerapan strategi ini membutuhkan koordinasi lintas divisi, evaluasi berbasis matriks KPI digital, serta peningkatan kompetensi hardskill & softskill secara terukur.`;
-      
-      if (chatGoal === 'Learning Guide') {
- aiText += `\n\n **Panduan Belajar**: Coba pertimbangkan kuis interaktif atau modul simulasi untuk menguji pemahaman tim mengenai topik ini.`;
+      const isOutOfScope = /harga bitcoin|kripto|cuaca|resep/i.test(userText);
+      let aiText = '';
+      let citations: string[] = [];
+
+      if (activeCount === 0) {
+        aiText = 'Tidak ada sumber yang dicentang di panel kiri. Centang minimal 1 dokumen agar NotebookLM bisa menjawab berdasarkan fakta sumber.';
+      } else if (isOutOfScope) {
+        aiText = `**Data tidak tersedia di dalam ${activeCount} sumber yang dicentang.** NotebookLM dikunci secara ketat (*Grounded AI*) sehingga menolak menjawab topik di luar dokumen referensi agar bebas halusinasi.`;
+      } else {
+        aiText = `Berdasarkan ${activeCount} sumber dokumen yang Anda aktifkan:\n\nMengenai "${userText}", analisis dokumen Maxy Academy menunjukkan bahwa penerapan strategi ini membutuhkan koordinasi lintas divisi, evaluasi berbasis matriks KPI digital, serta peningkatan kompetensi hardskill & softskill selaras SKKNI secara terukur [Sumber 1, 3, 6].`;
+        if (chatGoal === 'Learning Guide') {
+          aiText += `\n\n**Panduan Belajar**: Coba klik kartu **Quiz** atau **Mind Map** di panel Studio kanan untuk menguji pemahaman tim mengenai topik ini.`;
+        }
+        citations = ['Sumber 1', 'Sumber 3', 'Sumber 6'];
       }
 
       const aiMsg = {
@@ -495,12 +561,12 @@ export const GeminiNotebookReplica: React.FC = () => {
         sender: 'gemini' as const,
         text: aiText,
         sourcesCount: activeCount,
-        citations: ['Sumber 1', 'Sumber 3', 'Sumber 6'],
+        citations,
       };
 
       setChatMessages(prev => [...prev, aiMsg]);
       setIsGenerating(false);
-    }, 1000);
+    }, 600);
   };
 
   const filteredSources = sources.filter(s =>
@@ -511,6 +577,11 @@ export const GeminiNotebookReplica: React.FC = () => {
 
   return (
     <div className="relative space-y-4">
+      {toastNotice && (
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow-lg border border-amber-300">
+          {toastNotice}
+        </div>
+      )}
       {/* Device View Mode Switcher Header */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3 flex-wrap max-w-full">
@@ -557,9 +628,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         </div>
       </div>
 
-      {/* ========================================================================= */}
       {/* MAIN NOTEBOOK APPLICATION FRAME                                           */}
-      {/* ========================================================================= */}
       <div className="relative rounded-3xl border border-slate-800 bg-[#12151c] text-slate-100 overflow-hidden shadow-lg font-sans min-h-[680px]">
         {/* TOP BAR / NAVIGATION HEADER (Matching Screenshots) */}
         <div className="bg-[#1a1e28] border-b border-slate-800/80 px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-2">
@@ -703,14 +772,10 @@ export const GeminiNotebookReplica: React.FC = () => {
           </div>
         )}
 
-        {/* ========================================================================= */}
         {/* MAIN 3-COLUMN CONTENT GRID (Desktop View or Mobile Tab Switch)             */}
-        {/* ========================================================================= */}
         <div className={`grid grid-cols-1 ${viewMode === 'desktop' ? 'lg:grid-cols-12' : ''} min-h-[600px] text-xs divide-y lg:divide-y-0 lg:divide-x divide-slate-800/80`}>
           
-          {/* ----------------------------------------------------------------------- */}
           {/* COLUMN 1: SOURCES PANEL (Matching Image 1 & 5)                          */}
-          {/* ----------------------------------------------------------------------- */}
           {(viewMode === 'desktop' || mobileTab === 'sources') && (
             <div className={`${viewMode === 'desktop' ? 'lg:col-span-3 min-w-0' : 'w-full'} bg-[#151922] p-4 flex flex-col justify-between space-y-4`}>
               <div className="space-y-3">
@@ -837,9 +902,7 @@ export const GeminiNotebookReplica: React.FC = () => {
             </div>
           )}
 
-          {/* ----------------------------------------------------------------------- */}
           {/* COLUMN 2: CHAT PANEL (Matching Image 1, 2, 6)                            */}
-          {/* ----------------------------------------------------------------------- */}
           {(viewMode === 'desktop' || mobileTab === 'chat') && (
             <div className={`${viewMode === 'desktop' ? 'lg:col-span-6 min-w-0' : 'w-full'} bg-[#12151d] p-4 sm:p-5 flex flex-col justify-between space-y-4`}>
               {/* Chat Header Controls */}
@@ -959,8 +1022,50 @@ export const GeminiNotebookReplica: React.FC = () => {
                 )}
               </div>
 
+              {/* Quick 1-Click Grounded Prompts + Studio Output Preview */}
+              {studioOutputPreview && (
+                <div className="p-3.5 rounded-2xl bg-indigo-950/50 border border-indigo-500/50 space-y-2 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 font-mono text-[10px] font-bold">
+                        {studioOutputPreview.badge}
+                      </span>
+                      <span className="font-bold text-white">{studioOutputPreview.title}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setStudioOutputPreview(null)}
+                      className="text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <pre className="whitespace-pre-wrap font-sans text-[11px] text-slate-200 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 leading-relaxed">
+                    {studioOutputPreview.body}
+                  </pre>
+                </div>
+              )}
+
               {/* Chat Input Bottom Bar (Matching Screenshots) */}
-              <div className="relative pt-2">
+              <div className="relative pt-2 space-y-2">
+                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  <span className="text-slate-400 self-center mr-1">Coba cepat:</span>
+                  <button
+                    type="button"
+                    onClick={() => handleSendMessage('Rangkum strategi KPI & penyelarasan SKKNI dari sumber tercentang')}
+                    className="px-2.5 py-1 rounded-lg bg-[#181c27] hover:bg-slate-800 border border-slate-700 text-blue-300 font-semibold cursor-pointer"
+                  >
+                    + Ringkas KPI + Sitasi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSendMessage('Berapa harga Bitcoin hari ini?')}
+                    className="px-2.5 py-1 rounded-lg bg-[#181c27] hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold cursor-pointer"
+                  >
+                    + Uji Soal Luar Sumber (Anti-Halusinasi)
+                  </button>
+                </div>
+
                 <div className="bg-[#181c27] border border-slate-800 rounded-2xl p-3 space-y-2">
                   <textarea
                     value={chatInput}
@@ -971,7 +1076,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                         handleSendMessage();
                       }
                     }}
-                    placeholder="Start typing..."
+                    placeholder="Ajukan pertanyaan berbasis sumber tercentang..."
                     className="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md text-xs resize-none h-12"
                   />
 
@@ -982,9 +1087,9 @@ export const GeminiNotebookReplica: React.FC = () => {
                     </div>
 
                     <button
-                      onClick={handleSendMessage}
+                      onClick={() => handleSendMessage()}
                       disabled={!chatInput.trim() || isGenerating}
-                      className="p-2 bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 text-white rounded-xl transition-all shadow-md shrink-0"
+                      className="p-2 bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 text-white rounded-xl transition-all shadow-md shrink-0 cursor-pointer"
                     >
                       <Send className="w-4 h-4" />
                     </button>
@@ -997,9 +1102,7 @@ export const GeminiNotebookReplica: React.FC = () => {
             </div>
           )}
 
-          {/* ----------------------------------------------------------------------- */}
           {/* COLUMN 3: STUDIO PANEL (Matching Image 1 & 5)                            */}
-          {/* ----------------------------------------------------------------------- */}
           {(viewMode === 'desktop' || mobileTab === 'studio') && (
             <div className={`${viewMode === 'desktop' ? 'lg:col-span-3 min-w-0' : 'w-full'} bg-[#151922] p-4 flex flex-col justify-between space-y-4`}>
               <div className="space-y-4">
@@ -1247,32 +1350,62 @@ export const GeminiNotebookReplica: React.FC = () => {
                 </div>
               </div>
 
-              {/* Floating Add Note Button */}
+              {/* Floating Add Note Button / Inline Form */}
               <div className="pt-2">
-                <button
-                  onClick={() => {
-                    const title = prompt('Masukkan judul catatan baru untuk Maxy Academy:');
-                    if (title) {
+                {isAddingNote ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!newNoteTitle.trim()) return;
                       setStudioArtifacts(prev => [
-                        { id: Date.now().toString(), type: 'note', title, timeAgo: 'Baru saja' },
+                        { id: Date.now().toString(), type: 'note', title: newNoteTitle.trim(), timeAgo: 'Baru saja' },
                         ...prev,
                       ]);
-                    }
-                  }}
-                  className="w-full py-2.5 rounded-full bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition-all"
-                >
-                  <Plus className="w-4 h-4 text-slate-950" />
-                  <span>Add note</span>
-                </button>
+                      showToastNotice(`Catatan "${newNoteTitle.trim()}" ditambahkan ke Studio.`);
+                      setNewNoteTitle('');
+                      setIsAddingNote(false);
+                    }}
+                    className="p-2.5 rounded-2xl bg-[#181d28] border border-slate-700 space-y-2"
+                  >
+                    <input
+                      type="text"
+                      value={newNoteTitle}
+                      onChange={(e) => setNewNoteTitle(e.target.value)}
+                      placeholder="Judul catatan baru..."
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none"
+                    />
+                    <div className="flex justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => { setIsAddingNote(false); setNewNoteTitle(''); }}
+                        className="px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-3 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        Simpan
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <button
+                    onClick={() => setIsAddingNote(true)}
+                    className="w-full py-2.5 rounded-full bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4 text-slate-950" />
+                    <span>Add note</span>
+                  </button>
+                )}
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* ========================================================================= */}
       {/* MODAL 1: CONFIGURE CHAT MODAL (Matching Image 2 & 6)                     */}
-      {/* ========================================================================= */}
       <AnimatePresence>
         {activeModal === 'configure-chat' && (
           <ReplicaModalShell
@@ -1358,9 +1491,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* ========================================================================= */}
       {/* MODAL 2: CUSTOMIZE EXPERIENCE MODAL (Matching Image 3 & 8)               */}
-      {/* ========================================================================= */}
       <AnimatePresence>
         {activeModal === 'customize-exp' && (
           <ReplicaModalShell
@@ -1385,7 +1516,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                   <Upload className="w-8 h-8 text-slate-400 mx-auto" />
                   <button
                     type="button"
-                    onClick={() => alert('Unggah gambar banner dinonaktifkan pada mode simulasi sandbox. Anda tetap dapat mengubah judul dan ringkasan notebook di bawah.')}
+                    onClick={() => showToastNotice('Banner sampul bawaan Maxy Academy aktif pada mode simulasi.')}
                     className="px-4 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-600"
                   >
                     Upload banner
@@ -1445,9 +1576,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* ========================================================================= */}
       {/* MODAL 3: ADD SOURCES MODAL (Matching Image 4 & 7)                        */}
-      {/* ========================================================================= */}
       <AnimatePresence>
         {activeModal === 'add-sources' && (
           <ReplicaModalShell
@@ -1493,64 +1622,88 @@ export const GeminiNotebookReplica: React.FC = () => {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
                   <button
-                    onClick={() => {
-                      const name = prompt('Nama dokumen PDF/DOC baru:');
-                      if (name) {
-                        setSources(prev => [
-                          { id: Date.now(), title: `${name}.pdf`, type: 'PDF', checked: true },
-                          ...prev,
-                        ]);
-                        setActiveModal(null);
-                      }
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5"
+                    onClick={() => { setInlineSourceType('upload'); setInlineSourceInput('SOP_Audit_Vendor_2028.pdf'); }}
+                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5 text-blue-400" />
                     <span>Upload files</span>
                   </button>
 
                   <button
-                    onClick={() => {
-                      const url = prompt('Masukkan URL Website / YouTube:');
-                      if (url) {
-                        setSources(prev => [
-                          { id: Date.now(), title: `Web: ${url}`, type: 'DOC', checked: true },
-                          ...prev,
-                        ]);
-                        setActiveModal(null);
-                      }
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5"
+                    onClick={() => { setInlineSourceType('url'); setInlineSourceInput('https://komdigi.go.id/peta-jalan-ai'); }}
+                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Globe className="w-3.5 h-3.5 text-rose-400" />
                     <span>Websites</span>
                   </button>
 
                   <button
-                    onClick={() => alert('Menghubungkan ke Google Drive Maxy Academy...')}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5"
+                    onClick={() => {
+                      setSources(prev => [
+                        { id: Date.now(), title: 'Drive: Notulen_Operasional_Q4.gdoc', type: 'DOC', checked: true },
+                        ...prev,
+                      ]);
+                      showToastNotice('Sumber Google Drive ditambahkan & dicentang.');
+                      setActiveModal(null);
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <HardDrive className="w-3.5 h-3.5 text-amber-400" />
                     <span>Drive</span>
                   </button>
 
                   <button
-                    onClick={() => {
-                      const text = prompt('Tempel teks acuan baru:');
-                      if (text) {
-                        setSources(prev => [
-                          { id: Date.now(), title: `Catatan Teks: ${text.slice(0, 20)}...`, type: 'DOC', checked: true },
-                          ...prev,
-                        ]);
-                        setActiveModal(null);
-                      }
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5"
+                    onClick={() => { setInlineSourceType('copied'); setInlineSourceInput('Ringkasan kebijakan privasi UU PDP internal.'); }}
+                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Copied text</span>
                   </button>
                 </div>
+
+                {inlineSourceType && (
+                  <div className="mt-3 p-3 rounded-xl bg-slate-950 border border-blue-500/40 text-left space-y-2">
+                    <label className="text-[11px] font-bold text-blue-300 block">
+                      {inlineSourceType === 'upload' ? 'Nama berkas PDF/DOC:' : inlineSourceType === 'url' ? 'URL Website / YouTube:' : 'Tempel teks acuan:'}
+                    </label>
+                    <input
+                      type="text"
+                      value={inlineSourceInput}
+                      onChange={(e) => setInlineSourceInput(e.target.value)}
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none"
+                    />
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setInlineSourceType(null)}
+                        className="px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!inlineSourceInput.trim()) return;
+                          const label = inlineSourceType === 'url'
+                            ? `Web: ${inlineSourceInput.trim()}`
+                            : inlineSourceType === 'copied'
+                            ? `Teks: ${inlineSourceInput.trim().slice(0, 28)}...`
+                            : inlineSourceInput.trim();
+                          setSources(prev => [
+                            { id: Date.now(), title: label, type: inlineSourceType === 'upload' ? 'PDF' : 'DOC', checked: true },
+                            ...prev,
+                          ]);
+                          showToastNotice(`Sumber "${label}" berhasil ditambahkan!`);
+                          setInlineSourceType(null);
+                          setActiveModal(null);
+                        }}
+                        className="px-3 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        Tambahkan ke Sumber
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Progress Bar Limit */}
@@ -1570,9 +1723,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* ========================================================================= */}
       {/* FEATURE EXPLANATION MODAL (ChatGPT Simulator Style)                       */}
-      {/* ========================================================================= */}
       <AnimatePresence>
         {explanationModal && (
           <ReplicaModalShell

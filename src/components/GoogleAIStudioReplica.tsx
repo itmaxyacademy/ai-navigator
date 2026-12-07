@@ -535,9 +535,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
 
         {/* Main Content Area */}
         <main className="flex-1 bg-slate-100 dark:bg-slate-950 flex flex-col overflow-y-auto">
-          {/* ========================================================= */}
           {/* VIEW 1: TAHAP 1 - PLAYGROUND (Main Prompting Screen)       */}
-          {/* ========================================================= */}
           {activeTab === 'playground' && (
             <div className="flex-1 flex flex-col lg:flex-row min-h-0 relative">
               {/* Mobile Tab Switcher */}
@@ -610,6 +608,53 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                     >
                       <MoreVertical className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Quick 1-Click Scenario Templates */}
+                <div className="space-y-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    Template Cepat (klik langsung untuk uji &amp; lihat output)
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const p = 'Ekstrak data nomor faktur, tanggal, nama vendor, dan total tagihan ke format JSON Schema ketat.';
+                        setPlaygroundPrompt(p);
+                        setToolsState((s) => ({ ...s, structuredOutputs: true }));
+                        handleRunPrompt(p, false);
+                      }}
+                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-left text-xs transition-colors cursor-pointer"
+                    >
+                      <span className="font-bold text-slate-900 dark:text-white block">1. Ekstrak Faktur (JSON)</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">Output: JSON terstruktur di Playground</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const p = 'Buat PRD aplikasi dasbor pelaporan pengeluaran UMKM beserta User Flow dan langsung bangun di Build Mode.';
+                        setPlaygroundPrompt(p);
+                        handleRunPrompt(p, true);
+                      }}
+                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 text-left text-xs transition-colors cursor-pointer"
+                    >
+                      <span className="font-bold text-slate-900 dark:text-white block">2. PRD -&gt; Build Mode App</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">Output: Buka Live Preview &amp; Kode</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const p = 'Riset ketentuan terbaru pelindungan data pribadi (UU PDP) untuk sistem AI perusahaan dengan Google Search Grounding.';
+                        setPlaygroundPrompt(p);
+                        setToolsState((s) => ({ ...s, groundingSearch: true }));
+                        handleRunPrompt(p, false);
+                      }}
+                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 text-left text-xs transition-colors cursor-pointer"
+                    >
+                      <span className="font-bold text-slate-900 dark:text-white block">3. Cek Regulasi (Grounding)</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">Output: Jawaban tersitasi Search</span>
                     </button>
                   </div>
                 </div>
@@ -1220,9 +1265,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
           </div>
         )}
 
-          {/* ========================================================= */}
           {/* VIEW 2: TAHAP 2 - BUILD WORKSPACE (App Development Canvas) */}
-          {/* ========================================================= */}
           {activeTab === 'build_workspace' && (
             <div className="flex-1 flex flex-col min-h-0">
               {/* Workspace Top Header Bar */}
@@ -1574,9 +1617,7 @@ export const MaxyAINavigator = () => {
             </div>
           )}
 
-          {/* ========================================================= */}
           {/* VIEW 3: MY APPS PAGE                                       */}
-          {/* ========================================================= */}
           {activeTab === 'my_apps' && (
             <div className="p-6 space-y-6 max-w-5xl mx-auto w-full">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -1644,9 +1685,7 @@ export const MaxyAINavigator = () => {
             </div>
           )}
 
-          {/* ========================================================= */}
           {/* VIEW 4: COMMUNITY GALLERY PAGE                            */}
-          {/* ========================================================= */}
           {activeTab === 'gallery' && (
             <div className="p-6 space-y-6 max-w-5xl mx-auto w-full">
               <div className="space-y-2 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -1720,9 +1759,7 @@ export const MaxyAINavigator = () => {
             </div>
           )}
 
-          {/* ========================================================= */}
           {/* VIEW 5: DASHBOARD > API KEYS PAGE                          */}
-          {/* ========================================================= */}
           {activeTab === 'dashboard' && (
             <div className="p-6 space-y-6 max-w-5xl mx-auto w-full">
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
