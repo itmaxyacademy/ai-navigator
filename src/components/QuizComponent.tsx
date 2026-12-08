@@ -29,7 +29,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   quizLength = 10,
 }) => {
   const { t } = useTranslation();
-  const quizStorageKey = `ai_navigator_quiz_session_v2_m${module.id}`;
+  const quizStorageKey = `ai_navigator_quiz_session_v${module.id >= 19 ? 4 : 2}_m${module.id}`;
   const [quizQuestions, setQuizQuestions] = useState<BankQuestion[]>([]);
   const [bankPoolSize, setBankPoolSize] = useState<number>(15);
   const [preparedForModuleId, setPreparedForModuleId] = useState<number | null>(null);
@@ -76,7 +76,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       let pool: BankQuestion[] = [];
 
       if (bankModule && bankModule.questions.length > 0) {
-        pool = bankModule.questions;
+        pool = bankModule.questions as BankQuestion[];
       } else {
         pool = (module.content.quiz || []).map((q) => {
           if (q.questionType === 'drag-drop' && q.matchPairs?.length) {
@@ -101,8 +101,9 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       }
 
       setBankPoolSize(pool.length);
-      const shuffledPool = shuffleArray(pool);
-      const selected = shuffledPool.slice(0, Math.min(quizLength, shuffledPool.length));
+      const dragQuestions = pool.filter((q) => q.questionType === 'drag-drop');
+      const mcQuestions = shuffleArray(pool.filter((q) => q.questionType !== 'drag-drop'));
+      const selected = [...dragQuestions, ...mcQuestions].slice(0, Math.min(quizLength, pool.length));
       const preparedQuestions = selected.map((q) => ({
         ...q,
         options: shuffleArray(q.options),
@@ -339,7 +340,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-xs font-bold text-[#17212F] dark:text-white">
-                          Kartu Kosakata ({placedCount}/{totalSlots} terpasang)
+                          Kartu Pilihan ({placedCount}/{totalSlots} terpasang)
                         </p>
                         <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
                           Seret kartu ke kotak tujuan di bawah, atau klik kartu lalu klik kotak tujuan.
@@ -393,7 +394,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                       </div>
                     ) : (
                       <p className="text-xs font-semibold text-[#13734D] dark:text-[#64D6A1] py-1">
-                        Semua kartu kosakata pada ronde ini telah ditempatkan. Anda masih dapat memindahkan kartu atau klik tombol lepas (X) untuk menukar.
+                        Semua kartu pada ronde ini telah ditempatkan. Anda masih dapat memindahkan kartu atau klik tombol lepas (X) untuk menukar.
                       </p>
                     )}
                   </div>
@@ -458,6 +459,9 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                                     e.dataTransfer.setData('text/plain', placedCard.id);
                                     e.dataTransfer.effectAllowed = 'move';
                                     setSelectedDragCardId(placedCard.id);
+                                  }}
+                                  onDragEnd={() => {
+                                    setDragOverSlotId(null);
                                   }}
                                   onClick={() => {
                                     if (selectedDragCardId && selectedDragCardId !== placedCard.id) {

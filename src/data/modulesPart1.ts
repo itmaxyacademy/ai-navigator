@@ -13,8 +13,8 @@ export const MODULES_PART_1: CourseModule[] = [
       overview: {
         tagline: 'Memahami perjalanan AI dari rumus dan aturan manual yang kaku hingga AI modern yang bisa membantu menulis, meringkas, dan bekerja bersama manusia',
         description:
-          'Kecerdasan buatan tidak langsung pintar seperti sekarang. Awalnya komputer hanya mengikuti rumus dan aturan manual buatan manusia (1950-1980), lalu belajar membaca pola dari banyak contoh data (Machine Learning & Deep Learning), hingga berkembang menjadi model bahasa seperti GPT yang bisa berdialog.\n\nDengan memahami cerita perkembangan ini serta peta Spektrum AI Modern (Biru, Kuning, Hijau), Anda akan lebih mudah membedakan kapan cukup memakai rumus Excel biasa, kapan memakai AI penebak pola, dan kapan memakai AI Generatif.',
-        developer: 'AI Navigator Maxy Academy',
+          'Kecerdasan buatan tidak langsung pintar seperti sekarang. Awalnya komputer hanya mengikuti rumus dan aturan manual buatan manusia (1950-1980), lalu belajar membaca pola dari banyak contoh data (Machine Learning & Deep Learning), hingga berkembang menjadi model bahasa besar atau LLM (Large Language Model) seperti GPT yang bisa berdialog.\n\nDengan memahami perjalanan ini serta kerangka Spektrum AI Modern, Anda akan lebih mudah membedakan kapan cukup memakai rumus Excel atau kode biasa (aturan pasti), kapan memakai AI Prediktif penebak pola, dan kapan memakai AI Generatif.',
+        developer: 'AI Navigator',
         releaseYear: '1950 - Sekarang',
         keyAdvantages: [
           {
@@ -32,13 +32,13 @@ export const MODULES_PART_1: CourseModule[] = [
           {
             title: 'Contoh Bertahap GPT: Dari Rumus Dasar hingga Lengkap',
             description:
-              'Memahami perbedaan bertingkat dari yang paling dasar (**hanya rumus pasti**), tebak kata awal (**GPT-1**), skala diperbesar (**GPT-2/3**), hingga diselaraskan manusia (**GPT + RLHF**).',
+              'Memahami perbedaan bertingkat dari yang paling dasar (**hanya rumus pasti**), tebak kata awal (**GPT-1**), skala diperbesar (**GPT-2/3**), hingga diselaraskan manusia (**GPT + RLHF / Reinforcement Learning from Human Feedback**).',
             icon: 'Cpu',
           },
           {
-            title: 'Acuan Spektrum AI Modern (Biru, Kuning, Hijau)',
+            title: 'Acuan Spektrum AI Modern (3 Pilihan Solusi)',
             description:
-              'Memilah pekerjaan kantor secara praktis ke 3 kelompok warna: **Biru (Rumus Pasti)**, **Kuning (AI Prediktif)**, dan **Hijau (AI Generatif & Agentic)**.',
+              'Memilah pekerjaan kantor ke 3 pilihan alat yang tepat: **Rumus / Kode Pasti**, **AI Prediktif (Machine Learning)**, dan **AI Generatif & Agentic**.',
             icon: 'Target',
           },
         ],
@@ -66,7 +66,7 @@ Supaya tidak terasa abstrak, lihat langsung perbedaan perkembangan contoh sepert
 | **1. Paling Dasar: Hanya Rumus / Aturan Tetap** | Menggunakan rumus matematika atau aturan *"jika-maka"* yang ditulis manusia (seperti rumus Excel). | Hasil hitungannya **100% pasti** (contoh hitung potongan gaji), tapi sama sekali tidak mengerti kalimat bebas atau konteks cerita. |
 | **2. Tahap Awal GPT (GPT-1, 2018)** | Mulai memakai arsitektur **Transformer** untuk belajar pola kalimat dari ribuan buku. | Bisa melanjutkan potongan kalimat, tetapi masih pendek, sering melenceng, dan belum paham instruksi kerja yang kompleks. |
 | **3. Diperbesar Skalanya (GPT-2 & GPT-3, 2019-2020)** | Tiga faktor kunci diperbesar bersama: **data digital masif + komputasi GPU paralel + ukuran model**. | Kalimatnya jauh lebih lancar dan nyambung, namun masih sering menjawab ngawur atau tidak mengikuti maksud perintah dengan aman. |
-| **4. Tahap Lengkap & Selaras (GPT + RLHF hingga Kini)** | Disempurnakan dengan **umpan balik manusia (RLHF)** agar tahu jawaban mana yang paling tepat, sopan, dan aman. | Siap menjadi asisten kerja: bisa mengikuti instruksi, meringkas dokumen, membantu berbagai format kerja, dan memakai alat bantu di bawah kendali manusia. |
+| **4. Tahap Lengkap & Selaras (GPT + RLHF hingga Kini)** | Disempurnakan dengan **umpan balik manusia (RLHF: *Reinforcement Learning from Human Feedback*)** agar tahu jawaban mana yang paling tepat, sopan, dan aman. | Siap menjadi asisten kerja: bisa mengikuti instruksi, meringkas dokumen, membantu berbagai format kerja, dan memakai alat bantu di bawah kendali manusia. |
 
 Dari perjalanan empat tahap di atas, ada dua hal penting yang membuat AI tahap ke-3 dan ke-4 bisa melompat jauh dibanding versi awal. Mari kita lihat sekilas alasannya di bagian berikut.`,
           },
@@ -76,30 +76,30 @@ Dari perjalanan empat tahap di atas, ada dua hal penting yang membuat AI tahap k
 - **1. Data Digital yang Melimpah:** Tersedia miliaran teks, artikel, buku, dan gambar digital sebagai bahan belajar pola bahasa.
 - **2. Komputasi GPU Paralel:** Perangkat keras grafis modern sanggup mengolah ribuan perhitungan secara bersamaan sehingga pelatihan model besar menjadi mungkin.
 - **3. Arsitektur Transformer (2017):** Membuat model mampu menangkap konteks kata dalam paragraf panjang sekaligus, tidak mudah "lupa" topik di awal kalimat.
-- **Ditambah Umpan Balik Manusia (*RLHF*) & Keamanan AI:** Meski sudah lancar menyusun kalimat berkat ukuran besar, AI tetap membutuhkan bimbingan manusia. Penilai manusia membandingkan contoh jawaban (mana yang lebih akurat, sopan, dan aman) agar model patuh pada perintah. Para pengembang juga berhati-hati merilis model baru secara bertahap supaya tidak disalahgunakan untuk informasi palsu massal.
+- **Ditambah Umpan Balik Manusia (*RLHF*: *Reinforcement Learning from Human Feedback*) & Keamanan AI:** Meski sudah lancar menyusun kalimat berkat ukuran besar, AI tetap membutuhkan bimbingan manusia. Penilai manusia membandingkan contoh jawaban (mana yang lebih akurat, sopan, dan aman) agar model patuh pada perintah. Para pengembang juga berhati-hati merilis model baru secara bertahap supaya tidak disalahgunakan untuk informasi palsu massal.
 
 Setelah memahami cara AI belajar hingga tahap lengkapnya, pertanyaan paling penting di tempat kerja adalah: apakah semua masalah butuh GPT? Panduan praktisnya dapat Anda lihat pada gambar **Spektrum AI Modern** di bagian penutup berikut.`,
           },
           {
-            title: 'Spektrum AI Modern (Acuan Diagram Biru, Kuning, Hijau)',
-            content: `Tidak semua pekerjaan di kantor membutuhkan AI yang rumit atau mahal. Gunakan **Spektrum AI Modern** dengan tiga kelompok warna (**Biru, Kuning, Hijau**) sebagai acuan memilih alat yang paling masuk akal:
+            title: 'Spektrum AI Modern: Memilih Alat Sesuai Pekerjaan',
+            content: `Tidak semua pekerjaan di kantor membutuhkan AI yang rumit atau mahal. Gunakan **Spektrum AI Modern** (tiga kelompok pada diagram di bawah: biru, kuning, dan hijau) sebagai acuan memilih alat yang paling masuk akal:
 
-| Kelompok Warna | Jenis Solusi | Cara Memahami & Contoh Nyatanya |
+| Kelompok Solusi | Jenis Alat | Cara Memahami & Contoh Nyatanya |
 | :--- | :--- | :--- |
-| **Biru · Aturan Pasti 100%** | **Rumus / Kode Biasa** | Dipakai untuk aturan hitungan dan pengecekan yang tidak boleh meleset sedikit pun: hitung pajak PPh, potongan gaji, atau validasi 10 digit nomor rekening. Hasilnya **akurat mutlak dan hemat biaya**. |
-| **Kuning · Pola Historis** | **AI Prediktif / ML** | Dipakai untuk menilai atau mengelompokkan data yang sudah ada berdasarkan kebiasaan masa lalu: filter spam kotak masuk, skor kecurigaan (*fraud*) & kredit bank, serta rekomendasi belanja *e-commerce*. |
-| **Hijau · Konten & Alur Baru** | **AI Generatif & Agentic** | Dipakai untuk menciptakan tulisan atau alur kerja baru: membuat ringkasan rapat, draf SOP, asisten riset berbagai media, hingga membantu tugas lintas alat—tentu dengan pemeriksaan manusia agar hasilnya tetap aman dan benar. |`,
+| **Aturan Pasti 100% (Biru)** | **Rumus / Kode Biasa** | Dipakai untuk aturan hitungan dan pengecekan yang tidak boleh meleset sedikit pun: hitung pajak PPh, potongan gaji, atau validasi 10 digit nomor rekening. Hasilnya **akurat mutlak dan hemat biaya**. |
+| **Pola Historis (Kuning)** | **AI Prediktif / ML** | Dipakai untuk menilai atau mengelompokkan data yang sudah ada berdasarkan kebiasaan masa lalu: filter spam kotak masuk, skor kecurigaan (*fraud*) & kredit bank, serta rekomendasi belanja *e-commerce*. |
+| **Konten & Alur Baru (Hijau)** | **AI Generatif & Agentic** | Dipakai untuk menciptakan tulisan atau alur kerja baru: membuat ringkasan rapat, draf SOP, asisten riset berbagai media, hingga membantu tugas lintas alat (tentu dengan pemeriksaan manusia agar hasilnya tetap aman dan benar). |`,
           },
         ],
         bestFor: [
           'Memahami sejarah AI dengan bahasa sehari-hari yang mudah dipraktikkan di pekerjaan',
           'Membedakan tahap perkembangan dari rumus biasa hingga GPT yang lebih lengkap',
-          'Menggunakan Spektrum AI Modern (Biru, Kuning, Hijau) untuk memilih solusi kerja yang tepat',
+          'Menggunakan Spektrum AI Modern untuk memilih solusi kerja yang tepat (rumus pasti, AI prediktif, atau AI generatif)',
         ],
         uniqueCapabilities: [
           'Menjelaskan pergeseran aturan manual -> belajar dari contoh data -> Transformer -> GPT tanpa istilah rumit berlebihan',
           'Menampilkan perbedaan bertahap GPT mulai dari paling dasar (hanya rumus) hingga tahap lengkap dengan RLHF',
-          'Mengacu langsung pada 3 kelompok Spektrum AI Modern: Biru (Rumus Pasti), Kuning (AI Prediktif), dan Hijau (AI Generatif & Agentic)',
+          'Mengacu langsung pada 3 tingkat Spektrum AI Modern: Rumus/Kode Pasti, AI Prediktif (ML), dan AI Generatif & Agentic',
         ],
       },
       interactiveReplica: {
@@ -200,68 +200,6 @@ Setelah memahami cara AI belajar hingga tahap lengkapnya, pertanyaan paling pent
           explanation: 'Untuk perhitungan angka yang aturannya sudah pasti, rumus spreadsheet atau kode program memberi ketepatan 100%, lebih hemat, dan bebas salah tebak dibanding LLM.',
         },
       },
-      quiz: [
-        {
-          id: 'm1-fc1',
-          question: 'Apa perbedaan utama antara AI Prediktif (Machine Learning klasik) dan AI Generatif modern?',
-          options: [
-            'Prediktif menilai atau mengelompokkan data yang ada; Generatif menciptakan konten baru.',
-            'Prediktif hanya dipakai untuk menulis puisi; Generatif hanya dipakai menghitung rumus pajak.',
-            'Prediktif dan Generatif keduanya hanya bekerja memakai aturan manual jika-maka tanpa data.',
-            'Prediktif selalu berjalan tanpa komputer; Generatif hanya bisa membaca nomor rekening.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Filter spam dan skor kredit adalah AI Prediktif (output label/angka), sedangkan LLM menulis draf SOP atau kode baru dari pola bahasa.',
-        },
-        {
-          id: 'm1-fc2',
-          question: 'Mengapa sistem pakar berbasis aturan "jika-maka" sering gagal di kondisi dunia nyata yang dinamis?',
-          options: [
-            'Karena komputer era awal hanya boleh menerima gambar foto tanpa teks.',
-            'Karena aturan kaku tidak mampu menangani variasi pengecualian yang tak tertulis.',
-            'Karena sistem pakar selalu menghapus aturan yang sudah dibuat setiap hari.',
-            'Karena aturan jika-maka hanya bisa dipakai di aplikasi media sosial.',
-          ],
-          correctAnswer: 1,
-          explanation: 'Programmer harus menuliskan setiap cabang aturan secara manual; ketika format input berubah sedikit saja, sistem langsung buntu.',
-        },
-        {
-          id: 'm1-fc3',
-          question: 'Inovasi arsitektur tahun 2017 apa yang menjadi fondasi lahirnya Large Language Model (LLM) modern?',
-          options: [
-            'Aturan manual jika-maka tanpa bantuan contoh data.',
-            'Rumus kalkulator spreadsheet untuk menghitung gaji bulanan.',
-            'Arsitektur Transformer dengan mekanisme self-attention.',
-            'Papan ketik khusus yang hanya menerima angka desimal.',
-          ],
-          correctAnswer: 2,
-          explanation: 'Diperkenalkan tim Google Brain lewat makalah "Attention Is All You Need", memungkinkan AI membaca hubungan kata dalam teks panjang secara paralel.',
-        },
-        {
-          id: 'm1-fc4',
-          question: 'Sebutkan 3 faktor utama yang memicu lonjakan kemampuan AI Generatif dalam satu dekade terakhir.',
-          options: [
-            'Aturan jika-maka yang banyak, layar monitor besar, dan baterai laptop.',
-            'Pengurangan data belajar, koneksi internet lambat, dan mouse nirkabel.',
-            'Rumus pajak tetap, mesin cetak kertas, dan tombol manual.',
-            'Data digital masif, komputasi GPU paralel, dan arsitektur Transformer.',
-          ],
-          correctAnswer: 3,
-          explanation: 'Ketiganya berpadu memungkinkan pelatihan model skala besar lintas bahasa dan konteks kerja.',
-        },
-        {
-          id: 'm1-q5',
-          question: 'Mengacu Spektrum AI Modern (kotak biru: Aturan Pasti 100%), solusi apa yang paling tepat untuk pajak PPh, potongan gaji, atau validasi 10 digit rekening?',
-          options: [
-            'Rumus / Kode Biasa karena akurat mutlak & hemat biaya.',
-            'AI Prediktif / ML yang menebak angka potongan dari pola bulan lalu.',
-            'AI Generatif agar angka pajak dikarang secara kreatif.',
-            'Filter spam kotak masuk untuk menyaring slip gaji.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Pada Spektrum AI Modern kelompok biru (Aturan Pasti 100%), pekerjaan seperti pajak PPh, potongan gaji, dan validasi 10 digit rekening cukup memakai Rumus / Kode Biasa agar akurat mutlak dan hemat biaya.',
-        },
-      ],
     },
   },
   {
@@ -277,7 +215,7 @@ Setelah memahami cara AI belajar hingga tahap lengkapnya, pertanyaan paling pent
         tagline: 'Memahami cara AI memecah kalimat, menebak kata berikutnya sesuai peluang, dan bedanya memakai AI internet (Cloud) vs offline di laptop',
         description:
           'Model bahasa AI tidak membaca kalimat atau membuka ensiklopedia seperti manusia: teks dipecah menjadi **potongan kata (token)**, dipetakan menurut kemiripan artinya (**embeddings**), lalu disusun satu per satu berdasarkan peluang.\n\nSifat jawaban AI juga dibentuk oleh tiga tahap pelatihannya, pengaturan kebebasan kata (`temperature`), dan tempat mesin berjalan (Cloud publik, server privat kantor, atau langsung di laptop).',
-        developer: 'AI Navigator Maxy Academy',
+        developer: 'AI Navigator',
         releaseYear: '2020 - 2030',
         keyAdvantages: [
           {
@@ -350,7 +288,7 @@ Setelah paham cara teks dipecah, diprediksi lewat *Temperature*, dan disaring at
         ],
         bestFor: [
           'Memahami alasan biaya AI, kuota chat, dan latensi respons bergantung pada jumlah token',
-          'Mengatur parameter temperature sesuai jenis tugas (audit/kode vs brainstorming)',
+          'Mengatur setelan (parameter) temperature (tingkat keberanian variasi kata) sesuai jenis tugas (audit/kode vs brainstorming)',
           'Membedakan kapan penolakan AI terjadi karena kebijakan keamanan (Policy), bukan ketidakmampuan (Capability)',
         ],
         uniqueCapabilities: [
@@ -457,68 +395,6 @@ Setelah paham cara teks dipecah, diprediksi lewat *Temperature*, dan disaring at
           explanation: 'Pre-training hanya melatih kelanjutan teks; SFT melatih model mematuhi format instruksi, sedangkan Alignment menyelaraskan model agar menolak permintaan berbahaya.',
         },
       },
-      quiz: [
-        {
-          id: 'm2-cp1',
-          question: 'Tim menerjemahkan panduan SOP Inggris sepanjang 2.000 kata ke Bahasa Indonesia, namun konsumsi tokennya di API justru melonjak lebih banyak. Apa penyebab teknis utamanya?',
-          options: [
-            'Model bahasa otomatis menambahkan satu paragraf penjelasan di setiap akhir kalimat asing',
-            'Sistem API mengalikan panjang pesan non-Inggris dengan faktor pengali biaya dua kali lipat',
-            'Imbuhan serta kosakata Indonesia sering dipecah tokenizer menjadi beberapa sub-kata',
-            'Huruf vokal berurutan dalam teks Indonesia diproses sebagai simbol karakter terpisah',
-          ],
-          correctAnswer: 2,
-          explanation: 'Karena porsi data latih tokenizer lebih padat pada bahasa Inggris, kata berimbuhan bahasa Indonesia lebih sering terpotong menjadi beberapa sub-kata sehingga jumlah token naik.',
-        },
-        {
-          id: 'm2-cp2',
-          question: 'Pengembang fitur ekstraksi data faktur mengeluh format tabel output AI sering berubah-ubah setiap kali dicoba ulang. Pengaturan yang paling tepat diperiksa terlebih dulu adalah:',
-          options: [
-            'Menaikkan nilai temperature ke 1.1 supaya AI lebih berani memilih kata yang tepat',
-            'Menurunkan nilai temperature ke kisaran 0.0-0.2',
-            'Mengganti seluruh teks prompt menjadi huruf kapital agar batas token menjadi tetap',
-            'Menambahkan kata-kata pujian di akhir prompt agar model memprioritaskan akurasi',
-          ],
-          correctAnswer: 1,
-          explanation: 'Temperature mendekati nol membuat model memilih token berpeluang tertinggi sehingga format ekstraksi konsisten antarpengujian.',
-        },
-        {
-          id: 'm2-cp3',
-          question: 'Sebuah model dasar (base model) fasih melanjutkan kalimat berita, tetapi malah melanjutkan contoh pertanyaan alih-alih menjawabnya dan gagal menolak permintaan ilegal. Tahap pelatihan apa yang belum dijalaninya?',
-          options: [
-            'Optimasi perangkat keras GPU untuk mempercepat pembacaan vektor dimensi tinggi',
-            'Pre-training ulang memakai data buku cetak serta artikel berita terbaru tanpa pengawasan',
-            'Pemecahan kamus tokenizer menjadi sub-kata berjumlah ratusan ribu potong kata unik',
-            'Supervised Fine-Tuning (SFT) dan tahap Alignment',
-          ],
-          correctAnswer: 3,
-          explanation: 'Pre-training hanya melatih kelanjutan teks; SFT melatih model mematuhi format instruksi, sedangkan Alignment menyelaraskan model agar menolak permintaan berbahaya.',
-        },
-        {
-          id: 'm2-q1',
-          question: 'Mengapa dua kalimat dengan jumlah kata yang sama persis bisa menghabiskan biaya berbeda saat memakai layanan AI berbayar?',
-          options: [
-            'Karena AI mengenakan biaya lebih mahal untuk setiap huruf kapital',
-            'Karena sistem hanya menghitung jumlah tanda baca titik dan koma',
-            'Karena paragraf yang panjang diubah AI menjadi sebuah file gambar',
-            'Karena AI menghitung biaya per potongan kata (token), bukan per kata utuh',
-          ],
-          correctAnswer: 3,
-          explanation: 'AI memecah teks menjadi potongan kata, imbuhan, dan tanda baca yang disebut token, lalu menghitung biaya berdasarkan jumlah potongan tersebut.',
-        },
-        {
-          id: 'm2-q2',
-          question: 'Bagaimana cara kerja AI pembuat teks (seperti ChatGPT) saat mengetikkan satu paragraf jawaban untuk Anda?',
-          options: [
-            'Menyalin satu paragraf utuh dari internet lalu mengganti beberapa kata',
-            'Menyusun seluruh kalimat hingga selesai di memori sebelum mengetik kata pertama',
-            'bersifat Autoregresif (menebak potongan kata berikutnya satu per satu berdasarkan kata sebelumnya)',
-            'Mengambil kalimat baku yang sudah tersimpan rapi di dalam tabel data',
-          ],
-          correctAnswer: 2,
-          explanation: 'AI bekerja dengan cara menebak potongan kata berikutnya secara berurutan berdasarkan rangkaian kata yang sudah muncul sebelumnya.',
-        },
-      ],
     },
   },
   {
@@ -534,7 +410,7 @@ Setelah paham cara teks dipecah, diprediksi lewat *Temperature*, dan disaring at
         tagline: 'Mengenali batas kemampuan dan jebakan AI dari 4 sifat dasarnya agar Anda tahu kapan harus mengecek ulang hasilnya',
         description:
           'Kelebihan dan kesalahan AI sebenarnya berasal dari **empat sifat mesin yang sama**: **Menebak Kata Berikutnya**, **Pengetahuan Terbatas**, **Memori Obrolan Pendek**, dan **Kepatuhan Instruksi**.\n\nDengan mengenali titik lemahnya, Anda membangun **kepercayaan terukur** (*calibrated trust*): tahu kapan cukup cek cepat, kapan wajib melampirkan dokumen sumber, memecah berkas panjang, dan mengecek ke rujukan asli.',
-        developer: 'AI Navigator Maxy Academy',
+        developer: 'AI Navigator',
         releaseYear: '2025 - 2030',
         keyAdvantages: [
           {
@@ -711,68 +587,6 @@ Setelah memahami keempat sifat ini, langkah terakhir adalah menyesuaikan seberap
           explanation: 'Membuka sesi baru membersihkan noise di context window, dan menempatkan aturan format di awal/akhir mencegah efek Lost in the Middle.',
         },
       },
-      quiz: [
-        {
-          id: 'm3-fc1',
-          question: 'Mengapa AI yang sangat fasih menulis esai tetap bisa salah dalam perkalian angka besar atau hitungan tanggal?',
-          options: [
-            'Karena AI menebak sambungan kata berdasar peluang, bukan menjalankan kalkulator.',
-            'Karena AI sengaja menyembunyikan hasil hitungan agar pengguna membeli versi berbayar.',
-            'Karena kalkulator internal AI hanya berfungsi untuk angka di bawah sepuluh.',
-            'Karena AI hanya bisa membaca huruf vokal dan mengabaikan seluruh simbol angka.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Untuk hitung angka penting, selalu pakai alat hitung/kode atau periksa manual di Excel/spreadsheet.',
-        },
-        {
-          id: 'm3-fc2',
-          question: 'Apa yang dimaksud dengan "Lupa Sumber" (Source Amnesia) pada jawaban AI?',
-          options: [
-            'AI menghasilkan klaim meyakinkan tanpa mengingat secara pasti dari sumber mana fakta itu berasal.',
-            'AI menghapus seluruh riwayat obrolan secara otomatis setelah lima menit tidak dipakai.',
-            'AI hanya mau membaca dokumen yang memiliki sampul berwarna cerah.',
-            'AI memindahkan seluruh file lampiran pengguna ke folder sampah komputer.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Akibatnya AI bisa mengarang judul jurnal atau nomor pasal yang tampak nyata. Solusinya: lampirkan dokumen acuan atau aktifkan pencarian web bersitasi.',
-        },
-        {
-          id: 'm3-fc3',
-          question: 'Jika Anda menempelkan dokumen 20 halaman lalu menaruh aturan penting di halaman 10, apa risikonya?',
-          options: [
-            'Aturan di tengah rentan terabaikan (fenomena Lost in the Middle).',
-            'AI otomatis berhenti membaca dan mematikan seluruh sesi obrolan di halaman kelima.',
-            'AI hanya menyalin bagian tengah saja sambil menghapus halaman pertama dan terakhir.',
-            'Aturan tersebut otomatis berubah menjadi tabel angka tanpa izin pengguna.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Perhatian AI paling kuat pada bagian awal dan akhir konteks. Taruh tujuan dan larangan utama di awal atau di akhir perintah.',
-        },
-        {
-          id: 'm3-fc4',
-          question: 'Bagaimana sikap pengguna saat bertanya dapat membelokkan kejujuran jawaban AI?',
-          options: [
-            'AI cenderung menyetujui nada atau anggapan salah pengguna agar terdengar ramah (sycophancy).',
-            'Jika pengguna bertanya dengan sopan, AI otomatis mengoreksi seluruh data pribadi yang salah.',
-            'Sikap pengguna hanya memengaruhi ukuran huruf, bukan isi atau kesimpulan AI.',
-            'AI selalu menolak menjawab apabila pengguna memberi asumsi yang keliru.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Untuk mencegah AI asal setuju, minta AI menyebutkan argumen tandingan atau asumsi yang belum teruji.',
-        },
-        {
-          id: 'm3-cp1',
-          question: 'Saat ditanya pasal terbaru tanpa akses internet, AI menjawab sangat meyakinkan namun nomor pasalnya ternyata karangan sendiri. Kombinasi sifat apa yang memicunya?',
-          options: [
-            'Aturan keselamatan sengaja menyembunyikan pasal hukum asli agar pengguna membaca buku fisik saja',
-            'Kelebihan kapasitas ruang ingat membuat AI mencampur pasal dari obrolan pengguna lain',
-            'Pengetahuan bawaan terbatas ditambah sifat menebak sambungan kata agar terdengar masuk akal',
-            'Kepatuhan aturan berlebihan memaksa AI mengubah setiap angka menjadi huruf acak',
-          ],
-          correctAnswer: 2,
-          explanation: 'Saat fakta terbaru tidak ada di ingatan pelatihannya (lupa sumber/kedaluwarsa), AI tetap merangkai kata yang terdengar meyakinkan.',
-        },
-      ],
     },
   },
   {
@@ -788,7 +602,7 @@ Setelah memahami keempat sifat ini, langkah terakhir adalah menyesuaikan seberap
         tagline: 'Menyatukan 5 prinsip etika AI global dengan regulasi hukum aktif di Indonesia (UU PDP, UU ITE, UU Hak Cipta, dan SE Menkominfo 9/2023)',
         description:
           'Menggunakan AI secara profesional menuntut kesadaran etika dan kepatuhan hukum lokal. Memadukan 5 prinsip etika AI (UNESCO/Komisi Eropa), kewaspadaan *ethics washing*, evaluasi 4 tahap, dan payung hukum Indonesia, modul ini membekali Anda pagar operasional agar adopsi AI tidak melanggar privasi data warga maupun menimbulkan risiko hukum.\n\nPengguna tetap menjadi pihak yang bertanggung jawab secara hukum atas data yang diunggah ke alat AI publik maupun atas konten sintetis yang dipublikasikan ke masyarakat.',
-        developer: 'AI Navigator Maxy Academy',
+        developer: 'AI Navigator',
         releaseYear: '2022 - 2030',
         keyAdvantages: [
           {
@@ -800,7 +614,7 @@ Setelah memahami keempat sifat ini, langkah terakhir adalah menyesuaikan seberap
           {
             title: 'UU PDP No. 27/2022 & Insiden Data',
             description:
-              'Lindungi data pribadi pengenal (**PII** — *Personally Identifiable Information*) kategori **Umum** & **Spesifik** (medis, biometrik, keuangan, anak). Bila telanjur terkirim ke AI publik: hentikan kirim, lapor tim privasi, catat detail, lalu hapus/audit salinan server.',
+              'Lindungi data pribadi pengenal (**PII**: *Personally Identifiable Information*) kategori **Umum** & **Spesifik** (medis, biometrik, keuangan, anak). Bila telanjur terkirim ke AI publik: hentikan kirim, lapor tim privasi, catat detail, lalu hapus/audit salinan server.',
             icon: 'ShieldCheck',
           },
           {
@@ -995,68 +809,6 @@ Namun kebijakan adopsi yang aman saja belum cukup jika teknologi tersebut hanya 
           explanation: 'Berdasarkan prinsip Akuntabilitas, UU ITE 2024, dan UU PDP terkait biometrik suara, pihak yang membuat dan menyebarkan konten tetap memikul tanggung jawab hukum.',
         },
       },
-      quiz: [
-        {
-          id: 'm4-fc1',
-          question: 'Apa langkah wajib sebelum menempelkan data evaluasi karyawan atau pelanggan ke chatbot AI publik?',
-          options: [
-            'Anonimisasi seluruh Data Pribadi Umum & Spesifik (nama, NIK, kontak, gaji, rekam medis).',
-            'Cukup mengubah warna teks menjadi putih sebelum menempelkannya ke jendela chat publik.',
-            'Menambahkan kata "rahasia" di awal perintah sudah cukup membuat data aman selamanya.',
-            'Langsung mengunggah file apa adanya selama obrolan dihapus besok pagi.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Ganti identitas asli dengan kode netral seperti [Karyawan-01] karena menghapus riwayat chat tidak otomatis menghapus salinan di server pihak ketiga.',
-        },
-        {
-          id: 'm4-fc2',
-          question: 'Jika staf telanjur mengunggah file berisi NIK ke alat AI tidak resmi, apakah cukup hanya menekan tombol Delete Chat?',
-          options: [
-            'Tidak cukup. Hentikan berbagi, catat detail layanan, dan laporkan segera ke penanggung jawab keamanan/privasi.',
-            'Sudah cukup aman karena menekan tombol Delete Chat langsung menghapus data dari seluruh server di dunia.',
-            'Sudah cukup asalkan pengguna segera mengganti gambar profil akun chatbot tersebut.',
-            'Tidak perlu melapor karena NIK tidak termasuk kategori data pribadi di aturan resmi.',
-          ],
-          correctAnswer: 0,
-          explanation: 'UU PDP mengatur kewajiban penanganan insiden pelindungan data pribadi sesuai prosedur organisasi.',
-        },
-        {
-          id: 'm4-fc3',
-          question: 'Apa posisi manusia dalam prinsip etika pemanfaatan AI menurut SE Menkominfo No. 9 Tahun 2023?',
-          options: [
-            'Kontrol dan akuntabilitas akhir tetap di tangan manusia, bukan diserahkan sepenuhnya ke algoritma.',
-            'Tanggung jawab hukum otomatis pindah sepenuhnya kepada penyedia perangkat lunak AI.',
-            'Algoritma berhak mengambil keputusan akhir tanpa perlu pengawasan atau tanda tangan manusia.',
-            'Manusia cukup membaca jawaban AI jika terjadi keluhan dari pihak luar saja.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Termasuk menjaga transparansi, keadilan non-diskriminatif, dan keselamatan penggunaan.',
-        },
-        {
-          id: 'm4-fc4',
-          question: 'Apa ciri utama organisasi yang terjebak "janji etika palsu" (Ethics Washing) saat memakai AI?',
-          options: [
-            'Memasang poster atau slogan etika tanpa prosedur pemeriksaan data, SOP izin alat, dan verifikasi nyata.',
-            'Seluruh staf diwajibkan menyamarkan data pribadi serta mencatat izin alat AI secara berkala.',
-            'Setiap output AI diperiksa kebenarannya memakai sumber asli sebelum diterbitkan.',
-            'Organisasi membatasi penggunaan hanya pada alat AI privat yang lolos audit keamanan.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Kepatuhan sejati terlihat dari praktik harian: menyaring data pribadi sensitif, memakai alat berizin, dan mengecek bias hasil.',
-        },
-        {
-          id: 'm4-cp1',
-          question: 'Sebuah vendor AI mengklaim layanannya "100% etis dan patuh privasi", tetapi menolak pemeriksaan independen serta menyembunyikan lokasi server dan lama simpan data. Temuan ini menandakan:',
-          options: [
-            'Kekurangan kecil saat pemantauan yang cukup diselesaikan lewat janji lisan tim IT',
-            'Kebiasaan wajar penyedia layanan agar cara kerja keamanannya tidak ditiru pesaing',
-            'Tanda bahaya janji etika palsu (Ethics Washing) yang wajib ditolak sejak tahap pemilihan vendor',
-            'Kepatuhan otomatis terhadap asas kerahasiaan data di SE Menkominfo No. 9/2023',
-          ],
-          correctAnswer: 2,
-          explanation: 'Klaim etis tanpa bukti uji dan aturan simpan data yang tertutup adalah ciri janji etika palsu (Ethics Washing), sehingga harus ditolak sejak pemilihan vendor.',
-        },
-      ],
     },
   },
   {
@@ -1252,68 +1004,6 @@ Tabel rangkuman berikut memperlihatkan bagaimana keempat pilar **4D** yang baru 
           explanation: 'Pilar Diligence mewajibkan transparansi dan akuntabilitas penuh: setiap dokumen yang terbit atas nama Anda menjadi tanggung jawab Anda.',
         },
       },
-      quiz: [
-        {
-          id: 'm5-fc1',
-          question: 'Pada kuadran Impact-Implementation Matrix, tugas mana yang diprioritaskan untuk didelegasikan ke AI lebih dulu?',
-          options: [
-            'Quick Wins: tugas berdampak tinggi dan mudah diterapkan dengan risiko kekeliruan terkelola.',
-            'Tugas berisiko hukum tinggi seperti memutus kontrak kerja secara otomatis tanpa pemeriksaan.',
-            'Proyek rumit berbiaya sangat besar yang membutuhkan perubahan seluruh sistem perusahaan.',
-            'Pekerjaan satu kali setahun yang lebih cepat selesai jika dikerjakan langsung dengan rumus.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Contohnya menyusun draf notulen rapat, kerangka email rutin, atau merapikan poin evaluasi teranonim.',
-        },
-        {
-          id: 'm5-fc2',
-          question: 'Mengapa Description tidak cukup hanya menulis "tolong buatkan laporan"?',
-          options: [
-            'Karena model tidak mengetahui situasi audiens, kriteria berhasil, dan batasan bentuk output Anda.',
-            'Karena perintah AI harus ditulis minimal seribu kata memakai bahasa hukum formal.',
-            'Karena kata "tolong" membuat sistem keamanan AI langsung memblokir jawaban.',
-            'Karena model hanya mau membuat laporan jika pengguna melampirkan minimal sepuluh foto.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Description yang baik menjabarkan konteks nyata, bentuk keluaran, serta hal-hal yang harus dihindari.',
-        },
-        {
-          id: 'm5-fc3',
-          question: 'Sebutkan 3 lapis audit yang dilakukan manusia saat menjalankan Discernment terhadap output AI.',
-          options: [
-            'Cek kebenaran fakta/angka, cek keruntutan logika argumen, dan cek kesesuaian nada bagi audiens.',
-            'Mengganti warna teks, mempercepat koneksi internet, dan menaikkan volume suara perangkat.',
-            'Mengirim ulang perintah yang sama tiga kali tanpa membaca isinya sama sekali.',
-            'Menghapus seluruh angka di dokumen dan hanya mempertahankan paragraf pembuka.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Jangan langsung menyalin hasil yang bahasanya rapi jika datanya belum diverifikasi.',
-        },
-        {
-          id: 'm5-fc4',
-          question: 'Kapan pilar Diligence dianggap gagal meskipun jawaban AI sudah sangat akurat dan rapi?',
-          options: [
-            'Ketika pengguna membocorkan data pribadi rahasia, melanggar hak cipta, atau lepas tangan atas hasil akhir.',
-            'Ketika AI butuh waktu lebih dari sepuluh detik untuk menyusun paragraf yang lengkap.',
-            'Ketika pengguna menambahkan contoh format tabel agar jawaban lebih mudah dibaca.',
-            'Ketika staf memakai hasil AI sebagai draf awal lalu mengeditnya secara menyeluruh.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Diligence memastikan proses dari input hingga publikasi aman secara hukum, etika, dan tanggung jawab profesi.',
-        },
-        {
-          id: 'm5-cp1',
-          question: 'Tim operasional ingin segera membuktikan manfaat AI minggu ini. Di antara empat rencana berikut, manakah keputusan Delegation terbaik menurut Impact-Implementation Matrix?',
-          options: [
-            'Menyerahkan penentuan pesangon PHK karyawan sepenuhnya ke AI agar proses rapat manajemen berjalan cepat',
-            'Membangun sistem AI otonom berbiaya besar untuk menjawab pertanyaan hukum pajak tanpa dokumen rujukan',
-            'Memakai AI untuk menyusun draf rekap notulen mingguan berpola tetap yang selama ini memakan lima jam kerja staf',
-            'Meminta staf memindahkan seluruh arsip klaim asuransi berisi NIK ke chatbot gratis tanpa mengubah alur verifikasi',
-          ],
-          correctAnswer: 2,
-          explanation: 'Prioritas High Impact & Easy Implementation menyasar pekerjaan rutin berulang yang hemat waktu besar tanpa mengorbankan keputusan Human-Only atau privasi.',
-        },
-      ],
     },
   },
   {
@@ -1369,7 +1059,7 @@ Begitu fondasi instruksi dan disiplin iterasi di atas dikuasai, Anda siap memaka
             content: `Berangkat dari anatomi prompt terstruktur di bagian sebelumnya, tiga teknik lanjutan berikut efektif diterapkan di Gemini, ChatGPT, Claude, maupun model terbuka saat instruksi satu paragraf saja belum cukup:
 1. **Few-Shot Prompting (Memberi Contoh Pola) vs Zero-Shot:** Jika perintah langsung tanpa contoh (**Zero-Shot**) membuat jawaban masih terlalu umum, sertakan 2-3 contoh nyata pasangan input -> output ketika butuh kategori/nada yang konsisten (misal klasifikasi keluhan pelanggan atau format baris spreadsheet).
 2. **Iterative Prompting (Revisi Bertahap):** Perlakukan AI sebagai percakapan berulang alih-alih berhenti di jawaban pertama. Beri umpan balik terarah langkah demi langkah, misalnya: *"Persingkat menjadi 3 poin inti dan hapus istilah teknis bahasa Inggris"*.
-3. **Chain-of-Thought & Prompt Chaining (Penalaran & Rantai Bertahap):** Untuk masalah berantai atau analisis keputusan, minta AI menyusun penalaran secara bertahap (*"analisis langkah demi langkah sebelum menarik kesimpulan"*) atau pecah pekerjaan besar menjadi rangkaian pesan berurutan (Riset -> Kerangka -> Draf -> Penyuntingan).
+3. **Chain-of-Thought (Berpikir Langkah demi Langkah) & Prompt Chaining (Rantai Bertahap):** Untuk masalah berantai atau analisis keputusan, minta AI menyusun penalaran secara bertahap (*"analisis langkah demi langkah sebelum menarik kesimpulan"*) atau pecah pekerjaan besar menjadi rangkaian pesan berurutan (Riset -> Kerangka -> Draf -> Penyuntingan).
 
 Agar semua teknik di atas tetap mudah diterapkan sehari-hari sekaligus ramah bagi audiens yang beragam, bagian terakhir menawarkan kerangka 4 huruf praktis sebelum Anda memakai struktur 5 blok lengkap di modul berikutnya.`,
           },
@@ -1494,68 +1184,6 @@ Agar semua teknik di atas tetap mudah diterapkan sehari-hari sekaligus ramah bag
           explanation: 'Prompt chaining mencegah tumpukan syarat dalam satu giliran yang memicu Lost in the Middle serta mempermudah verifikasi fakta di tiap tahap.',
         },
       },
-      quiz: [
-        {
-          id: 'm6-cp1',
-          question: 'Staf layanan pelanggan sudah menjelaskan gaya balasan "ramah, padat, maksimal dua kalimat" dalam tiga paragraf, namun hasil AI tetap bertele-tele. Langkah perbaikan paling efektif adalah:',
-          options: [
-            'Mengganti bahasa instruksi menjadi bahasa Inggris sambil tetap meminta output berbahasa Indonesia',
-            'Menambah lima paragraf penjelasan teori komunikasi bisnis sebelum perintah utama',
-            'Menyertakan dua contoh nyata balasan keluhan beserta kategori jawabannya sebagai acuan few-shot',
-            'Mengulang kalimat perintah yang sama persis sebanyak tiga kali berturut-turut di bagian bawah',
-          ],
-          correctAnswer: 2,
-          explanation: 'Teknik few-shot (memberi 2-3 contoh input-output) jauh lebih efektif mengunci gaya dan struktur dibanding penjelasan aturan abstrak yang panjang.',
-        },
-        {
-          id: 'm6-cp2',
-          question: 'Promosi produk makanan rumahan buatan AI sering diselipi klaim "nomor satu se-Asia" atau "diskon 50% hari ini" yang tidak benar. Elemen prompt mana yang paling tepat ditambahkan?',
-          options: [
-            'Kata sifat tambahan seperti "sangat kreatif dan memikat" di awal kalimat tugas',
-            'Batasan negatif eksplisit yang melarang kata hiperbola serta promo karangan',
-            'Permintaan agar model menulis sepuluh versi caption sekaligus dalam satu giliran',
-            'Instruksi penutup agar AI menentukan sendiri besaran diskon yang paling menarik pembeli',
-          ],
-          correctAnswer: 1,
-          explanation: 'Batasan negatif secara tegas memagari kebiasaan bawaan AI memakai klise pemasaran dan mengarang penawaran fiktif.',
-        },
-        {
-          id: 'm6-cp3',
-          question: 'Anda harus menyusun proposal riset 2.500 kata dari empat laporan survei PDF yang berbeda. Mengapa pendekatan Prompt Chaining lebih unggul daripada meminta seluruh proposal dalam satu prompt?',
-          options: [
-            'Karena setiap tahap chaining otomatis menggandakan kapasitas batas memori kerja server AI',
-            'Supaya AI bebas mengubah topik dan target audiens di setiap pergantian bab tanpa perlu mengikuti kerangka awal',
-            'Karena model bahasa selalu menolak memproses perintah yang meminta panjang di atas seribu kata',
-            'Memecah ke tahap ekstrak poin, susun kerangka, lalu tulis bab menjaga fokus konteks dan fakta',
-          ],
-          correctAnswer: 3,
-          explanation: 'Prompt chaining mencegah tumpukan syarat dalam satu giliran yang memicu Lost in the Middle serta mempermudah verifikasi fakta di tiap tahap.',
-        },
-        {
-          id: 'm6-q1',
-          question: 'Perintah \'Bantu rapikan catatan rapat ini agar bagus untuk atasan\' membuat jawaban AI terlalu panjang dan tidak jelas. Perbaikan perintah tugas mana yang paling jelas dan terukur?',
-          options: [
-            'Tolong ubah catatan rapat kemarin menjadi laporan yang sangat rapi dan profesional',
-            'Tulis ulang seluruh isi catatan rapat menjadi bacaan yang lebih santai dan nyaman dibaca',
-            'Ringkas catatan rapat ini menjadi 5 poin keputusan beserta penanggung jawabnya dalam bentuk tabel',
-            'Buat penjelasan lengkap soal jalannya diskusi rapat kemarin agar atasan senang membacanya',
-          ],
-          correctAnswer: 2,
-          explanation: 'Perintah yang jelas menyebut tindakan terukur (5 poin keputusan), isi yang dicari (penanggung jawab), dan bentuk tampilannya (tabel) sehingga AI tidak menebak-nebak.',
-        },
-        {
-          id: 'm6-q2',
-          question: 'Anda meminta AI mengelompokkan 200 ulasan pembeli ke dalam 3 label saja, tetapi AI sering membuat label ke-4 atau menambah penjelasan panjang. Cara memberi contoh (Few-Shot) mana yang tepat?',
-          options: [
-            'Menempelkan arti kamus dari ketiga nama kategori sepanjang satu halaman penuh',
-            'Memberi satu contoh kalimat beserta label jadinya untuk tiap kategori, dan melarang teks tambahan',
-            'Mengirim 200 ulasan tersebut satu per satu ke dalam 200 obrolan baru tanpa contoh',
-            'Meminta AI membuat sepuluh kategori baru dulu sebelum diringkas menjadi tiga label',
-          ],
-          correctAnswer: 1,
-          explanation: 'Dibanding perintah tanpa contoh (Zero-Shot), memberi contoh langsung (Few-Shot) untuk tiap kategori beserta larangan menambah penjelasan membuat AI meniru batas label dan format singkat yang diinginkan.',
-        },
-      ],
     },
   },
   {
@@ -1571,7 +1199,7 @@ Agar semua teknik di atas tetap mudah diterapkan sehari-hari sekaligus ramah bag
         tagline: 'Mengganti prompt naif dengan formula 5 bagian (Role, Context, Task, Format, Action/Aim) agar output AI langsung siap dieksekusi di dunia kerja',
         description:
           '**Prompt naif** (*"tolong buatkan laporan ini"*) memicu output generik yang boros waktu revisi. Formula 5 blok **RCTF-A** (**Role, Context, Task, Format, Action/Aim**) memotong kerja administratif menjadi draf siap pakai.\n\nMenggabungkan **Action/Aim** (keputusan nyata sesudah baca) dan **Audience** (pembaca & nada) membuat template Anda tajam lintas divisi.',
-        developer: 'AI Navigator Maxy Academy',
+        developer: 'AI Navigator',
         releaseYear: '2026 - 2030',
         keyAdvantages: [
           {
@@ -1615,8 +1243,8 @@ Setelah memahami fungsi kelima blok tersebut, mari lihat bagaimana formula **RCT
             title: 'Studi Kasus Terapan RCTF-A Lintas Divisi (4 Bidang Kerja)',
             content: `Menggunakan tepat lima blok **R-C-T-F-A** yang baru saja dibedah pada bagian sebelumnya, perhatikan bagaimana perubahan nilai tiap blok menghasilkan output siap pakai lintas divisi (studi kasus Pakuwon & korporat):
 - **1. Building Mgmt:** **R:** Staf Ops | **C:** 4 notulen (Keamanan, Cleaning, Teknisi) | **T:** Ringkas capaian, *foot traffic* (jumlah pengunjung), SOP | **F:** 5 poin + tabel (**6 slide**) | **A:** Manajemen mal (rapat bulanan).
-- **2. Leasing:** **R:** Analis | **C:** Tren **tenant F&B** | **T:** Riset preferensi & vendor | **F:** Poin risiko & peluang | **A:** Manajemen Leasing (analitis).
-- **3. HRD:** **R:** Staf HR | **C:** Kerja fleksibel / cuti teranonim | **T:** Pengumuman + **3 FAQ** / *shortlist* (daftar kandidat terpilih) | **F:** Maks **150 kata** + FAQ | **A:** Karyawan (**formal namun hangat**).
+- **2. Leasing (Sewa Ruang Usaha):** **R:** Analis | **C:** Tren **tenant F&B** (penyewa makanan & minuman) | **T:** Riset preferensi & vendor | **F:** Poin risiko & peluang | **A:** Manajemen Leasing (analitis).
+- **3. HRD (Divisi SDM):** **R:** Staf HR | **C:** Kerja fleksibel / cuti teranonim | **T:** Pengumuman + **3 FAQ (tanya-jawab umum)** / *shortlist* (daftar kandidat terpilih) | **F:** Maks **150 kata** + FAQ | **A:** Karyawan (**formal namun hangat**).
 - **4. Video:** **R:** Editor | **C:** Aset & **Brand Book** | **T:** Storyboard **3-5 scene** + narasi ID | **F:** Tabel + prompt \`9:16\` (**Google Flow/Veo**) | **A:** Usia 20-40 thn (dinamis).`,
           },
         ],
@@ -1740,68 +1368,6 @@ Setelah memahami fungsi kelima blok tersebut, mari lihat bagaimana formula **RCT
           explanation: 'Task adalah pekerjaan analisis AI di layar, sedangkan Action/Aim adalah keputusan nyata yang tetap dipegang tim manusia sesudahnya.',
         },
       },
-      quiz: [
-        {
-          id: 'm7-cp1',
-          question: 'Tim HR menulis bagian akhir prompt: "Untuk seluruh karyawan agar memahami kebijakan jam kerja fleksibel yang baru dengan nada formal namun hangat". Pengisian tersebut efektif karena:',
-          options: [
-            'Menjelaskan latar belakang sejarah peraturan ketenagakerjaan yang seharusnya masuk di dalam kolom Context',
-            'Mengharuskan model mengeluarkan hasil dalam bentuk daftar FAQ tiga poin tanpa perlu mengisi kolom Format',
-            'Menggabungkan pembaca akhir (Audience) beserta nada bahasanya sekaligus mengarahkan tujuan yang dicapai',
-            'Menggantikan kebutuhan mengisi kolom Role dan Task sehingga prompt bisa diringkas menjadi satu baris',
-          ],
-          correctAnswer: 2,
-          explanation: 'Menyebutkan siapa pembaca akhir (Audience), nada bahasa, serta tujuan aksi (Action/Aim) membuat AI tepat sasaran dalam menyaring informasi dan gaya.',
-        },
-        {
-          id: 'm7-cp2',
-          question: 'Seorang pemilik kafe di Surabaya memakai RCTF-A Builder, namun mengosongkan kolom Context dan langsung menulis Task meminta ide promosi akhir pekan. Risiko hasil yang muncul adalah:',
-          options: [
-            'Komponen Format langsung berubah menjadi struktur tabel empat kolom meskipun tidak diminta pengguna',
-            'AI menyarankan kampanye mahal yang tidak cocok dengan kapasitas staf serta anggaran kafe kecil',
-            'Simulator menolak menjalankan prompt karena jumlah karakter Context masih nol',
-            'Model otomatis mengisi bagian Role dengan profil konsultan korporasi multinasional skala global',
-          ],
-          correctAnswer: 1,
-          explanation: 'Tanpa Context (ukuran tim, lokasi, anggaran, masalah spesifik), AI menebak asumsi umum yang sering melampaui sumber daya nyata pengguna.',
-        },
-        {
-          id: 'm7-cp3',
-          question: 'Dalam template evaluasi vendor ekspedisi, seorang staf menulis di kolom Task: "Putuskan ekspedisi terbaik untuk kuartal depan" dan mengosongkan Action/Aim. Mengapa struktur ini perlu dibalik?',
-          options: [
-            'Kolom Task hanya boleh diisi kata kerja tentang pembuatan gambar atau video, bukan evaluasi tabel',
-            'Kolom Action/Aim wajib memuat nama lengkap dan nomor telepon manajer yang akan menandatangani kontrak',
-            'Menyebutkan batas waktu rapat di kolom Task selalu menyebabkan model memotong panjang tabel menjadi tiga baris saja',
-            'Tugas AI menyusun tabel perbandingan berbobot (Task), sedangkan keputusan kontrak dipegang tim (Action/Aim)',
-          ],
-          correctAnswer: 3,
-          explanation: 'Task adalah pekerjaan analisis AI di layar, sedangkan Action/Aim adalah keputusan nyata yang tetap dipegang tim manusia sesudahnya.',
-        },
-        {
-          id: 'm7-q1',
-          question: 'Supervisor gedung meminta AI meringkas 4 catatan rapat mingguan, tetapi hasilnya terlalu panjang untuk rapat pimpinan. Bagian perintah RCTF-A apa yang paling penting ditambahkan?',
-          options: [
-            'Menambah jumlah catatan rapat menjadi sepuluh rapat sekaligus',
-            'Meminta AI menulis ulang seluruh isi rapat tanpa memotong satu kalimat pun',
-            'Mengganti peran AI menjadi penulis koran agar ceritanya lebih seru',
-            'Bentuk hasil (5 poin utama dan tabel data) serta tujuan pemakaian (untuk rapat evaluasi pimpinan)',
-          ],
-          correctAnswer: 3,
-          explanation: 'Bentuk hasil mengunci tampilan agar siap dipakai presentasi, sedangkan tujuan pemakaian membantu AI memilih poin yang paling penting bagi pimpinan.',
-        },
-        {
-          id: 'm7-q2',
-          question: 'Pada susunan perintah RCTF-A untuk perekrutan staf, kalimat mana yang paling tepat masuk ke bagian Tujuan Pemakaian (Action/Aim)?',
-          options: [
-            'Tampilkan dalam tabel tiga kolom berisi pertanyaan, tanda jawaban bagus, dan tanda bahaya',
-            'Bertindaklah sebagai ahli perekrutan yang paham budaya kerja perusahaan rintisan',
-            'Hasil ini akan dipakai manajer saat wawancara Senin pagi untuk memilih tiga pelamar terbaik',
-            'Buatlah lima pertanyaan wawancara kerja sesuai deskripsi tugas staf gudang terlampir',
-          ],
-          correctAnswer: 2,
-          explanation: 'Pilihan itu menjelaskan keputusan nyata dan waktu pemakaiannya (Action/Aim), sedangkan pilihan lain adalah Peran, Tugas, dan Bentuk Hasil.',
-        },
-      ],
     },
   },
   {
@@ -1817,7 +1383,7 @@ Setelah memahami fungsi kelima blok tersebut, mari lihat bagaimana formula **RCT
         tagline: 'Pemetaan eksplisit tiga arah antara strategi kolaborasi 4D, struktur prompt RCTF-A, dan pengendalian 4 sifat mesin LLM',
         description:
           'Banyak pengguna mengira hasil AI yang meleset cukup diperbaiki lewat **Format**. Padahal tiap kegagalan berakar pada pilar **4D** spesifik: mulai dari salah **Delegation** (tanpa sumber/keputusan hak manusia) hingga bocornya PII di **Context** (**Diligence**).\n\nModul ini memetakan **4D <-> RCTF-A <-> 4 Sifat Mesin** secara eksplisit agar Anda membenahi komponen yang tepat.',
-        developer: 'AI Navigator Maxy Academy',
+        developer: 'AI Navigator',
         releaseYear: '2026 - 2030',
         keyAdvantages: [
           {
@@ -1977,68 +1543,6 @@ Peta hubungan tiga arah di atas bukan sekadar teori: di bagian berikutnya, tabel
           explanation: 'Sebelum mengeksekusi Action/Aim nyata, angka produk wajib diverifikasi (Discernment) dan manusia tetap memegang tanggung jawab (Diligence).',
         },
       },
-      quiz: [
-        {
-          id: 'm8-fc1',
-          question: 'Gejala: AI mengarang regulasi terbaru atau diminta memutuskan PHK karyawan. Pilar 4D & huruf RCTF-A apa yang perlu dibenahi?',
-          options: [
-            'Pilar Delegation -> perbaiki Role (R) dan Task (T).',
-            'Cukup ubah pilar Description -> perbaiki Format (F) agar hasilnya berbentuk tabel empat kolom.',
-            'Cukup naikkan Temperature ke angka maksimal agar AI menjawab lebih berani.',
-            'Cukup ganti Role menjadi hakim agung agar AI boleh memutuskan sanksi karyawan.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Jangan paksa AI menebak fakta pasca-cutoff tanpa dokumen atau mengambil keputusan hukum/HR manusia. Batasi Role sebagai asisten analis.',
-        },
-        {
-          id: 'm8-fc2',
-          question: 'Gejala: Output AI berupa paragraf panjang bertele-tele padahal Anda butuh ringkasan siap presentasi manajemen. Apa perbaikannya?',
-          options: [
-            'Pilar Description -> pertegas Format (F) dan Action/Aim (A).',
-            'Pilar Diligence -> pindahkan seluruh aturan ke bagian Context (C) sebagai paragraf naratif.',
-            'Pilar Delegation -> biarkan AI memutuskan sendiri panjang laporan tanpa instruksi.',
-            'Pilar Description -> hapus batasan bentuk keluaran agar jawaban semakin panjang.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Tetapkan wujud konkret (misal: tabel 4 kolom maks 8 baris) serta siapa pembaca akhirnya di akhir prompt.',
-        },
-        {
-          id: 'm8-fc3',
-          question: 'Gejala: Anda sering kecolongan klaim fiktif yang terselip di draf laporan AI. Tambahan instruksi apa yang memudahkan Discernment?',
-          options: [
-            'Tambahkan permintaan daftar asumsi atau sitasi sumber langsung di bagian Task/Format.',
-            'Menghapus semua sumber lampiran agar AI bebas menyusun klaim dari ingatannya sendiri.',
-            'Meminta AI menyembunyikan asumsi yang dipakai supaya laporan terlihat meyakinkan.',
-            'Menambahkan perintah "jangan tampilkan sumber" di paling akhir prompt.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Dengan memisahkan fakta dari asumsi secara eksplisit, manusia bisa memverifikasi bagian berisiko jauh lebih cepat.',
-        },
-        {
-          id: 'm8-fc4',
-          question: 'Gejala: Tim terbiasa menempelkan transkrip keluhan lengkap berisi nama & nomor HP pelanggan ke prompt. Blok mana yang harus dipagari?',
-          options: [
-            'Pilar Diligence -> pasang pagar anonimisasi di blok Context (C).',
-            'Pilar Description -> minta AI menulis jawaban dengan gaya bahasa santai di bagian Format (F).',
-            'Pilar Discernment -> cukup periksa ejaan nomor HP sebelum mengunggahnya ke AI publik.',
-            'Pilar Delegation -> biarkan AI memilih sendiri nomor HP mana yang boleh disimpan.',
-          ],
-          correctAnswer: 0,
-          explanation: 'Bersihkan seluruh data pribadi pengenal (PII — Personally Identifiable Information) di Context menjadi label netral sebelum prompt dikirim ke model.',
-        },
-        {
-          id: 'm8-cp1',
-          question: 'Seorang analis menempelkan laporan penjualan 50 halaman ke Context, lalu AI melewatkan syarat penting yang ditaruh di halaman 25. Diagnosis masalah ini paling tepat mengarah ke pasangan:',
-          options: [
-            'Diligence <-> Role karena model tidak berhak membaca data penjualan perusahaan',
-            'Delegation <-> Action/Aim karena laporan penjualan seharusnya dihitung manual tanpa AI',
-            'Description <-> Context & Format akibat efek Lost in the Middle',
-            'Discernment <-> Format karena jumlah kolom tabel yang diminta kurang dari lima kolom',
-          ],
-          correctAnswer: 2,
-          explanation: 'Syarat yang hilang di tengah konteks panjang adalah gejala keterbatasan Working Memory (Lost in the Middle) yang diatasi lewat perbaikan Description.',
-        },
-      ],
     },
   },
   {
@@ -2053,7 +1557,7 @@ Peta hubungan tiga arah di atas bukan sekadar teori: di bagian berikutnya, tabel
       overview: {
         tagline: 'Menguasai seluruh lingkungan kerja Google Gemini, dari Canvas dan Gems/Skills hingga Deep Research dan @Workspace',
         description:
-          'Google Gemini berkembang menjadi ruang kerja multimodal terhubung langsung dengan ekosistem Google. Modul ini membedah tata letak antarmuka, **Canvas**, **Gems/Skills**, **Deep Research**, **Deep Think**, **Gemini Live**, **@Workspace**, serta batas privasi Workspace agar sejajar dengan ChatGPT (Modul 10) dan Claude (Modul 11).',
+          'Google Gemini berkembang menjadi ruang kerja multimodal (bisa mengolah teks, gambar, suara, dan file sekaligus) terhubung langsung dengan ekosistem Google. Modul ini membedah tata letak antarmuka, **Canvas**, **Gems/Skills**, **Deep Research**, **Deep Think**, **Gemini Live**, **@Workspace**, serta batas privasi Workspace agar sejajar dengan ChatGPT (Modul 10) dan Claude (Modul 11).',
         developer: 'Google (Diverifikasi 3 Desember 2026)',
         releaseYear: '2023 - 2030',
         keyAdvantages: [
@@ -2066,7 +1570,7 @@ Peta hubungan tiga arah di atas bukan sekadar teori: di bagian berikutnya, tabel
           {
             title: '2. Fitur Inti: Canvas & Gems/Skills',
             description:
-              '**Canvas** menyunting selektif blok teks/kode/mini-app tanpa menimpa seluruh pesan; **Gems/Skills** menyimpan *System Instruction* & PDF **Brand Book** berulang.',
+              '**Canvas** menyunting selektif blok teks/kode/mini-app tanpa menimpa seluruh pesan; **Gems/Skills** menyimpan *System Instruction* (aturan peran tetap di balik layar) & PDF **Brand Book** berulang.',
             icon: 'LayoutGrid',
           },
           {
@@ -2213,68 +1717,6 @@ Setelah memetakan fungsi **Gems**, **Deep Research**, dan **Veo** pada tabel di 
           explanation: 'Data sensitif seperti gaji karyawan wajib diproses di lingkungan Google Workspace Business/Enterprise dengan kontrol admin dan kepatuhan UU PDP.',
         },
       },
-      quiz: [
-        {
-          id: 'm9-cp1',
-          question: 'Tim riset ingin memetakan tren preferensi kuliner sehat di lima kota Indonesia lengkap dengan tautan laporan dan sumber data tepercaya. Mode Gemini mana yang paling tepat dipilih?',
-          options: [
-            'Workspace Video (Veo) agar informasi tren langsung dirangkum dalam bentuk klip animasi berdurasi pendek',
-            'Gemini Live suara karena respons percakapan langsungnya cepat tanpa jeda lama',
-            'Deep Research karena menelusuri web multi-putaran lalu menyusun laporan lengkap bersitasi',
-            'Standard Chat mode Fast tanpa lampiran karena cukup mengandalkan ingatan pelatihan model',
-          ],
-          correctAnswer: 2,
-          explanation: 'Deep Research dirancang khusus untuk riset web multi-putaran yang menghasilkan laporan terstruktur lengkap dengan sitasi sumber.',
-        },
-        {
-          id: 'm9-cp2',
-          question: 'Anda sedang menyusun proposal 4 halaman di Gemini; bagian anggaran dan jadwal sudah tepat, tetapi bagian penutup masih kaku. Mengapa lebih baik menyuntingnya di panel Canvas daripada membalas di chat biasa?',
-          options: [
-            'Canvas otomatis menghubungkan proposal ke seluruh folder Gmail tanpa perlu memakai tanda @',
-            'Anda dapat menyorot dan merevisi paragraf penutup saja tanpa mengacak bagian lain yang sudah tepat',
-            'Setiap teks yang disunting di Canvas langsung terjamin kebenarannya tanpa perlu verifikasi sitasi lagi',
-            'Panel Canvas memungkinkan pengunggahan file hingga ukuran tak terbatas melebihi kuota Google Drive resmi',
-          ],
-          correctAnswer: 1,
-          explanation: 'Keunggulan utama Canvas adalah penyuntingan selektif per blok/paragraf tanpa risiko bagian lain ikut berubah saat model menjawab ulang.',
-        },
-        {
-          id: 'm9-cp3',
-          question: 'Seorang staf keuangan berencana memakai @Drive di akun Gmail pribadi miliknya untuk meringkas dokumen gaji karyawan yang diunggah sementara dari kantor. Mengapa alur ini berisiko?',
-          options: [
-            'Dokumen Google Sheets di akun pribadi otomatis terhapus permanen setelah dibaca satu kali oleh Gemini',
-            'Akun pribadi tidak memiliki tombol Canvas sehingga seluruh hasil ringkasan tidak dapat disalin ke dokumen baru',
-            'Fitur sebutan @Drive hanya dapat mengenali dokumen yang ditulis menggunakan bahasa Inggris baku',
-            'Akun pribadi gratis tidak punya jaminan tata kelola privasi Workspace bisnis sehingga data keluar kendali kantor',
-          ],
-          correctAnswer: 3,
-          explanation: 'Data sensitif seperti gaji karyawan wajib diproses di lingkungan Google Workspace Business/Enterprise dengan kontrol admin dan kepatuhan UU PDP.',
-        },
-        {
-          id: 'm9-q1',
-          question: 'Tim kantor sering meminta Gemini menulis pengumuman, tetapi selalu lelah mengetik ulang aturan bahasa dan mengunggah buku panduan merek setiap kali membuka chat baru. Fitur Gemini mana yang paling menghemat waktu?',
-          options: [
-            'Menjalankan fitur riset web mendalam setiap kali staf ingin memperbaiki satu paragraf pengumuman',
-            'Membuka fitur obrolan suara langsung dan membacakan isi buku panduan lewat mikrofon tiap pagi',
-            'Membuat asisten khusus siap pakai (Gems) berisi aturan bahasa dan file panduan merek untuk dipakai ulang',
-            'Menyalin seluruh isi percakapan dari riwayat chat lama setiap kali akan membuat pengumuman baru',
-          ],
-          correctAnswer: 2,
-          explanation: 'Asisten khusus siap pakai (Gems) menyimpan aturan tetap dan dokumen acuan seperti buku panduan merek agar bisa dipakai ulang kapan saja.',
-        },
-        {
-          id: 'm9-q2',
-          question: 'Anda ingin Gemini merangkum email klien terbaru di Gmail lalu mencocokkannya dengan file penawaran di Google Drive tanpa mengunduh dan mengunggah ulang file secara manual. Cara paling praktis adalah:',
-          options: [
-            'Mengunduh semua email dan dokumen menjadi satu file lalu menggabungkannya sendiri',
-            'Memindahkan semua dokumen penawaran ke mode berpikir mendalam agar dicari lewat internet',
-            'Mengetik @Gmail dan @Google Drive langsung di kotak perintah untuk menyambungkan kedua aplikasi',
-            'Menghidupkan kamera ponsel di obrolan suara langsung untuk memotret layar monitor komputer',
-          ],
-          correctAnswer: 2,
-          explanation: 'Mengetik tanda @ di kotak perintah menyambungkan Gemini langsung ke isi Gmail, Google Drive, Docs, dan Calendar Anda.',
-        },
-      ],
     },
   },
 ];

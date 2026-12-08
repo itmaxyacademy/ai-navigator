@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Play, Pause, Sparkles } from 'lucide-react';
+import { Play, Pause, Layers } from 'lucide-react';
 import { DiagramNode, DiagramTone, getLessonDiagram } from '../data/lessonDiagrams';
 import { useTranslation } from '../i18n/translations';
 
@@ -51,7 +51,8 @@ const FlowConnector: React.FC<{ active: boolean }> = ({ active }) => (
 
 interface LessonSectionDiagramProps {
   moduleId: number;
-  sectionIndex: number;
+  sectionIndex?: number;
+  diagramKey?: string;
 }
 
 const NODE_TONES: Record<DiagramTone, { active: string; tag: string; dot: string }> = {
@@ -77,9 +78,9 @@ const NODE_TONES: Record<DiagramTone, { active: string; tag: string; dot: string
   },
 };
 
-export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ moduleId, sectionIndex }) => {
+export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ moduleId, sectionIndex = 0, diagramKey }) => {
   const { t } = useTranslation();
-  const spec = getLessonDiagram(moduleId, sectionIndex);
+  const spec = getLessonDiagram(diagramKey ?? moduleId, sectionIndex);
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(() =>
     typeof window !== 'undefined' ? !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches : false
@@ -130,7 +131,7 @@ export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ modu
           )}
           <span
             className={`w-2 h-2 rounded-full shrink-0 ${tone.dot} ${
-              isActive ? 'animate-pulse ring-4 ring-amber-400/20' : 'opacity-60'
+              isActive ? 'ring-3 ring-amber-400/25' : 'opacity-50'
             }`}
           />
         </div>
@@ -149,7 +150,7 @@ export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ modu
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#17212F] dark:text-white">
-            <Sparkles className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+            <Layers className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
             <span>{spec.title}</span>
           </div>
           <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">{spec.caption}</p>
@@ -288,7 +289,7 @@ export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ modu
                 strokeLinecap="round"
               />
               <circle cx="65" cy="33" r="6" fill="#10B981" />
-              <circle cx="290" cy="110" r="6" fill="#F43F5E" className="animate-pulse" />
+              <circle cx="290" cy="110" r="6" fill="#F43F5E" />
               <circle cx="465" cy="34" r="6" fill="#10B981" />
               <circle cx="548" cy="118" r="5" fill="#F59E0B" />
               <text x="52" y="18" fill="#64D6A1" fontSize="11" fontWeight="bold">Awal Tinggi</text>

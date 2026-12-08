@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Copy, Check } from 'lucide-react';
 import { CourseModule } from '../types';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
+import { LessonSectionDiagram } from './LessonSectionDiagram';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { useTranslation } from '../i18n/translations';
 
@@ -43,7 +44,7 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
     <article className="space-y-10 text-[#17212F] dark:text-[#F1F5F9]">
       {/* Editorial Header */}
       <header className="space-y-3 pb-8 border-b border-[#D7DEE7] dark:border-[#344154]">
-        <p className="font-mono text-xs font-bold text-[#A94F00] dark:text-[#FFC15C] uppercase tracking-wider">
+        <p className="text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C]">
           {t('guide.partLabel')}
         </p>
         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#17212F] dark:text-white">
@@ -114,6 +115,11 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
               : 'Menerapkan prinsip-prinsip pada Bagian 01 ke dalam skenario kerja dan template siap salin:'}
           </p>
         </div>
+
+        <LessonSectionDiagram
+          moduleId={module.id}
+          diagramKey={`guide-${module.id}`}
+        />
 
         <div className="space-y-6">
           {guide.tips.map((tip, index) => (
@@ -189,7 +195,7 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
             </div>
             <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] pl-9">
               {language === 'en'
-                ? `Verify your grasp of these templates to unlock the Final Quiz for ${module.title}.`
+                ? `Verify your grasp of these templates to start the Final Quiz for ${module.title}.`
                 : `Pastikan pola penggunaan prompt di atas sudah dipahami untuk membuka Kuis Akhir ${module.title}.`}
             </p>
           </div>

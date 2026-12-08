@@ -162,7 +162,6 @@ export const ClaudeFeaturesReplica: React.FC = () => {
 }`
   });
 
-  // Handle Generate / Revise Artifact via Gemini API
   const handleGenerateArtifact = async (isRevision = false) => {
     const promptToSubmit = isRevision ? artifactRevisionPrompt : artifactPrompt;
     if (!promptToSubmit.trim() || isLoading) return;
@@ -231,7 +230,6 @@ export default function InteractiveApp() {
  { title: 'Send a message', icon: ' ', prompt: 'Draft a progress update message to the Maxy Academy lead instructor team.' },
   ];
 
-  // Handle Cowork Execution with Gemini API
   const handleRunCowork = async () => {
     if (!coworkPrompt.trim() || coworkRunning) return;
 
@@ -288,12 +286,10 @@ export default function InteractiveApp() {
     }
   ]);
 
-  // Handle editing table cell
   const handleUpdateStudent = (id: number, field: keyof StudentData, value: any) => {
     setStudentData(prev => prev.map(s => s.id === id ? { ...s, [field]: value } : s));
   };
 
-  // Handle adding new student row
   const handleAddStudentRow = () => {
     const newId = Date.now();
     setStudentData(prev => [
@@ -303,7 +299,6 @@ export default function InteractiveApp() {
     showToast('Baris data baru ditambahkan ke tabel Excel!');
   };
 
-  // Handle Office Submit to Gemini API
   const handleOfficeSubmit = async (customPrompt?: string) => {
     const promptToSend = customPrompt || officeInput;
     if (!promptToSend.trim() || isLoading) return;
@@ -713,7 +708,7 @@ export default function InteractiveApp() {
                     onChange={(e) => setArtifactRevisionPrompt(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleGenerateArtifact(true)}
                     placeholder="Misal: Tambahkan tombol eksport PDF atau ganti tema menjadi dark luxury..."
-                    className="flex-1 bg-[#141416] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-amber-500 min-w-0"
+                    className="flex-1 bg-[#141416] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-amber-500 focus-visible:ring-1 focus-visible:ring-amber-500 min-w-0"
                   />
                   <button
                     onClick={() => handleGenerateArtifact(true)}
@@ -751,7 +746,7 @@ export default function InteractiveApp() {
                     onChange={(e) => setArtifactPrompt(e.target.value)}
                     rows={4}
                     placeholder="Contoh: Buatkan komponen React kalkulator nilai siswa dengan antarmuka visual Tailwind..."
-                    className="w-full bg-[#141416] border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-amber-500 resize-none"
+                    className="w-full bg-[#141416] border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-amber-500 focus-visible:ring-1 focus-visible:ring-amber-500 resize-none"
                   />
                 </div>
 
@@ -920,7 +915,7 @@ export default function InteractiveApp() {
                     type="text"
                     value={selectedFolder}
                     onChange={(e) => setSelectedFolder(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-amber-600"
+                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-amber-600 focus-visible:ring-1 focus-visible:ring-amber-600"
                   />
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
@@ -1144,7 +1139,7 @@ export default function InteractiveApp() {
                     if (e.key === 'Enter') handleOfficeSubmit();
                   }}
                   placeholder={`Minta Claude bantu di ${officeApp}...`}
-                  className="w-full bg-[#121214] border border-slate-800 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-[#121214] border border-slate-800 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-500 focus-visible:ring-1 focus-visible:ring-amber-500"
                 />
                 <button
                   onClick={() => handleOfficeSubmit()}

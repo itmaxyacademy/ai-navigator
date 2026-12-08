@@ -4,7 +4,6 @@ import {
   RotateCw, Check, AlertCircle, HelpCircle, ChevronLeft, ChevronRight, 
   Shuffle, Layers, Award, RefreshCw
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 
 interface ConceptFlashcardsWidgetProps {
   onAwardXp?: (amount: number, label: string) => void;
@@ -19,6 +18,7 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const [isDebounced, setIsDebounced] = useState<boolean>(false);
+  const [confirmReset, setConfirmReset] = useState<boolean>(false);
 
   // Confidence state stored in localStorage { [cardId]: ConfidenceLevel }
   const [confidenceMap, setConfidenceMap] = useState<Record<string, ConfidenceLevel>>(() => {
@@ -139,13 +139,12 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
   };
 
   const handleResetConfidence = () => {
-    if (window.confirm('Reset semua riwayat tingkat pemahaman flashcard?')) {
-      setConfidenceMap({});
-      try {
-        localStorage.removeItem('ai_navigator_flashcards_confidence_v1');
-      } catch (e) {
-        console.error(e);
-      }
+    setConfidenceMap({});
+    setConfirmReset(false);
+    try {
+      localStorage.removeItem('ai_navigator_flashcards_confidence_v1');
+    } catch (e) {
+      console.error(e);
     }
   };
 
@@ -212,15 +211,10 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
             </button>
           </div>
         ) : (
-        <AnimatePresence mode="wait">
-          <motion.div
+          <div
             key={`${currentCard.id}-${selectedCategory}`}
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.15 }}
             onClick={() => !isDebounced && setIsFlipped(!isFlipped)}
-            className={`w-full min-h-[250px] p-5 rounded-2xl border cursor-pointer select-none transition-all duration-300 relative flex flex-col justify-between shadow-lg ${
+            className={`animate-fadeIn w-full min-h-[250px] p-5 rounded-2xl border cursor-pointer select-none transition-all duration-300 relative flex flex-col justify-between shadow-lg ${
               isFlipped
                 ? 'bg-white dark:bg-slate-900 border-amber-400 text-slate-900 dark:text-white'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-amber-400 text-slate-900 dark:text-white'
@@ -355,8 +349,7 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
                 <span>Klik untuk Balik Kartu</span>
               </div>
             )}
-          </motion.div>
-        </AnimatePresence>
+          </div>
         )}
       </div>
 
@@ -386,13 +379,34 @@ export const ConceptFlashcardsWidget: React.FC<ConceptFlashcardsWidgetProps> = R
           </button>
         </div>
 
-        <button
-          onClick={handleResetConfidence}
-          className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
-        >
-          <RefreshCw className="w-3 h-3" />
-          <span>Reset Status</span>
-        </button>
+        {confirmReset ? (
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Reset riwayat?</span>
+            <button
+              type="button"
+              onClick={handleResetConfidence}
+              className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold cursor-pointer"
+            >
+              Ya, Reset
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmReset(false)}
+              className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold cursor-pointer"
+            >
+              Batal
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmReset(true)}
+            className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
+          >
+            <RefreshCw className="w-3 h-3" />
+            <span>Reset Status</span>
+          </button>
+        )}
       </div>
     </div>
   );

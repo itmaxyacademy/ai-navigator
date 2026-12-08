@@ -552,7 +552,7 @@ export const MATRIX_LAB_CONFIGS: Record<number, ModuleMatrixConfig> = {
   19: {
     moduleId: 19,
     labTitle: 'Lab Studi Kasus Kompendium 50 Kosakata AI',
-    labSubtitle: 'Terapkan 50 istilah Kompendium Maxy Academy untuk memilih solusi tepat di 4 situasi nyata berikut.',
+    labSubtitle: 'Terapkan 50 istilah Kompendium AI untuk memilih solusi tepat di 4 situasi nyata berikut.',
     scenarios: [
       {
         id: 'm19-s1',

@@ -1168,7 +1168,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     modules: [18],
   },
 
-  // Modul 19 (MAXY AI Compendium: 50 Kosakata AI)
+  // Modul 19 (AI Compendium: 50 Kosakata AI)
   {
     id: 'compendium-ani-agi',
     term: 'ANI vs AGI',
@@ -1312,7 +1312,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aka: 'Data Pribadi Pengenal',
     category: 'Etika, Privasi & Strategi',
     definition:
-      'Segala informasi yang dapat mengidentifikasi seseorang secara langsung maupun tidak langsung—seperti nama lengkap, NIK/KTP, nomor HP, alamat rumah, gaji, atau rekam medis—yang wajib disamarkan sebelum masuk ke AI publik.',
+      'Segala informasi yang dapat mengidentifikasi seseorang secara langsung maupun tidak langsung, seperti nama lengkap, NIK/KTP, nomor HP, alamat rumah, gaji, atau rekam medis, yang wajib disamarkan sebelum masuk ke AI publik.',
     modules: [4, 5, 8, 9, 10, 11, 18],
   },
   {

@@ -370,7 +370,7 @@ export const ClaudeReplica: React.FC = () => {
       {/* Top Controls: Switch View Mode & Quick Info Banner */}
       <div className="bg-[#1f1f1f] border-b border-neutral-800 px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 flex-wrap max-w-full">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
           <span className="font-semibold text-neutral-200">Claude Interactive Simulator</span>
           <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-mono">
             Anthropic UI Replica
@@ -455,38 +455,44 @@ export const ClaudeReplica: React.FC = () => {
 
             {/* Primary Action List */}
             <div className="space-y-0.5 text-xs">
-              <div
-                onClick={() => {
-                  setMessages([]);
-                  if (viewMode === 'mobile') setIsMobileSidebarOpen(false);
-                }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800/80 transition-colors font-medium text-left group cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5 flex-wrap max-w-full">
-                  <Plus className="w-4 h-4 text-neutral-400 group-hover:text-amber-400" />
-                  <span>New chat</span>
-                </div>
+              <div className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-200 hover:bg-neutral-800/80 transition-colors font-medium">
                 <button
-                  onClick={(e) => { e.stopPropagation(); handleOpenModal('new-chat'); }}
-                  className="opacity-0 group-hover:opacity-100 text-amber-400 hover:scale-110 transition-all"
+                  type="button"
+                  onClick={() => {
+                    setMessages([]);
+                    if (viewMode === 'mobile') setIsMobileSidebarOpen(false);
+                  }}
+                  className="flex-1 flex items-center gap-2.5 text-left cursor-pointer"
                 >
-                  <HelpCircle className="w-3 h-3" />
+                  <Plus className="w-4 h-4 text-neutral-400" />
+                  <span>New chat</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Info fitur New chat"
+                  onClick={() => handleOpenModal('new-chat')}
+                  className="p-1 text-amber-400/80 hover:text-amber-300 focus-visible:text-amber-300 transition-colors cursor-pointer"
+                >
+                  <HelpCircle className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div
-                onClick={() => handleOpenModal('chats')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-left group cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5 flex-wrap max-w-full">
+              <div className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors">
+                <button
+                  type="button"
+                  onClick={() => handleOpenModal('chats')}
+                  className="flex-1 flex items-center gap-2.5 text-left cursor-pointer"
+                >
                   <MessageSquare className="w-4 h-4 text-neutral-400" />
                   <span>Chats</span>
-                </div>
+                </button>
                 <button
-                  onClick={(e) => { e.stopPropagation(); handleOpenModal('chats'); }}
-                  className="opacity-0 group-hover:opacity-100 text-amber-400"
+                  type="button"
+                  aria-label="Info fitur Chats"
+                  onClick={() => handleOpenModal('chats')}
+                  className="p-1 text-amber-400/80 hover:text-amber-300 focus-visible:text-amber-300 transition-colors cursor-pointer"
                 >
-                  <HelpCircle className="w-3 h-3" />
+                  <HelpCircle className="w-3.5 h-3.5" />
                 </button>
               </div>
 
@@ -563,19 +569,22 @@ export const ClaudeReplica: React.FC = () => {
               <div className="px-3 text-[11px] font-medium text-neutral-500 uppercase tracking-wider mb-1">
                 Products
               </div>
-              <div
-                onClick={() => handleOpenModal('design')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-xs text-left group cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5 flex-wrap max-w-full">
+              <div className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-300 hover:bg-neutral-800/80 transition-colors text-xs">
+                <button
+                  type="button"
+                  onClick={() => handleOpenModal('design')}
+                  className="flex-1 flex items-center gap-2.5 text-left cursor-pointer"
+                >
                   <Palette className="w-4 h-4 text-neutral-400" />
                   <span>Design</span>
-                </div>
+                </button>
                 <button
-                  onClick={(e) => { e.stopPropagation(); handleOpenModal('design'); }}
-                  className="opacity-0 group-hover:opacity-100 text-amber-400"
+                  type="button"
+                  aria-label="Info fitur Design"
+                  onClick={() => handleOpenModal('design')}
+                  className="p-1 text-amber-400/80 hover:text-amber-300 focus-visible:text-amber-300 transition-colors cursor-pointer"
                 >
-                  <HelpCircle className="w-3 h-3" />
+                  <HelpCircle className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -946,7 +955,7 @@ export const ClaudeReplica: React.FC = () => {
                   />
 
                   {/* Active indicator dot */}
-                  <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                  <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-emerald-500" />
 
                   {/* Bottom Bar Inside Input Box */}
                   <div className="flex items-center justify-between pt-2 border-t border-neutral-700/50 relative">

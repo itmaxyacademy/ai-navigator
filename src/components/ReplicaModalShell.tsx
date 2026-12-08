@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GripHorizontal } from 'lucide-react';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 interface ReplicaModalShellProps {
   onClose: () => void;
@@ -25,13 +26,7 @@ export const ReplicaModalShell: React.FC<ReplicaModalShellProps> = ({
   const [isDragging, setIsDragging] = useState(false);
   const dragStartRef = useRef<{ pointerX: number; pointerY: number; startX: number; startY: number } | null>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  useEscapeKey(true, onClose);
 
   useEffect(() => {
     if (!isDragging) return;

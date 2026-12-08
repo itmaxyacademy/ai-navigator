@@ -6,55 +6,137 @@ interface FormattedOutputProps {
 }
 
 /**
- * Parse inline markdown tokens (**bold**, __bold__, *italic*, `code`)
- * into clean React nodes without leaving raw asterisk markers visible.
+ * Find the matching closing delimiter (`**` or `__`), skipping inline code spans
+ * and nested single-* italic spans so `**bold (*italic*)**` and `**3-5 *scene***` parse cleanly.
  */
-function renderInlineTokens(line: string): React.ReactNode[] {
-  const tokenRegex = /(\*\*[^*\n]+?\*\*|__[^_\n]+?__|`[^`\n]+?`|\*(?!\s)[^*\n]+?(?<!\s)\*)/g;
+function findClosingDoubleMarker(line: string, startAfterOpen: number, marker: '**' | '__'): number {
+  let inSingleStar = false;
+  let j = startAfterOpen;
+
+  while (j < line.length) {
+    if (line[j] === '`') {
+      const codeEnd = line.indexOf('`', j + 1);
+      if (codeEnd !== -1) {
+        j = codeEnd + 1;
+        continue;
+      }
+    }
+
+    if (line.startsWith(marker, j)) {
+      if (marker === '**' && inSingleStar && line[j + 2] === '*') {
+        return j + 1;
+      }
+      return j;
+    }
+
+    if (marker === '**' && line[j] === '*') {
+      if (!inSingleStar && j + 1 < line.length && !/\s/.test(line[j + 1])) {
+        inSingleStar = true;
+      } else if (inSingleStar && j > startAfterOpen && !/\s/.test(line[j - 1])) {
+        inSingleStar = false;
+      }
+    }
+
+    j++;
+  }
+
+  return -1;
+}
+
+/**
+ * Parse inline markdown tokens (**bold**, __bold__, *italic*, `code`),
+ * supporting nested formatting without leaving raw asterisk markers visible.
+ */
+function renderInlineTokens(line: string, keyPrefix = 't'): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
+  let plainStart = 0;
+  let i = 0;
   let key = 0;
 
-  while ((match = tokenRegex.exec(line)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(line.slice(lastIndex, match.index));
+  const flushPlain = (end: number) => {
+    if (end > plainStart) {
+      nodes.push(line.slice(plainStart, end));
+    }
+  };
+
+  while (i < line.length) {
+    if (line[i] === '`') {
+      const codeEnd = line.indexOf('`', i + 1);
+      if (codeEnd !== -1 && codeEnd > i + 1) {
+        flushPlain(i);
+        nodes.push(
+          <code
+            key={`${keyPrefix}-${key++}`}
+            className="px-1.5 py-0.5 rounded-md bg-[#F1F5F9] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-mono text-[0.86em] font-medium"
+          >
+            {line.slice(i + 1, codeEnd)}
+          </code>
+        );
+        i = codeEnd + 1;
+        plainStart = i;
+        continue;
+      }
     }
 
-    const token = match[0];
-    if (
-      (token.startsWith('**') && token.endsWith('**')) ||
-      (token.startsWith('__') && token.endsWith('__'))
-    ) {
-      nodes.push(
-        <strong key={key++} className="font-semibold text-[#17212F] dark:text-[#F8FAFC]">
-          {token.slice(2, -2)}
-        </strong>
-      );
-    } else if (token.startsWith('`') && token.endsWith('`')) {
-      nodes.push(
-        <code
-          key={key++}
-          className="px-1.5 py-0.5 rounded-md bg-[#F1F5F9] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-mono text-[0.86em] font-medium"
-        >
-          {token.slice(1, -1)}
-        </code>
-      );
-    } else if (token.startsWith('*') && token.endsWith('*')) {
-      nodes.push(
-        <em key={key++} className="italic">
-          {token.slice(1, -1)}
-        </em>
-      );
+    if (line.startsWith('**', i) || line.startsWith('__', i)) {
+      const marker = line.slice(i, i + 2) as '**' | '__';
+      const closeIdx = findClosingDoubleMarker(line, i + 2, marker);
+      if (closeIdx > i + 2) {
+        flushPlain(i);
+        const inner = line.slice(i + 2, closeIdx);
+        const childKey = `${keyPrefix}-${key++}`;
+        nodes.push(
+          <strong key={childKey} className="font-semibold text-[#17212F] dark:text-[#F8FAFC]">
+            {renderInlineTokens(inner, childKey)}
+          </strong>
+        );
+        i = closeIdx + 2;
+        plainStart = i;
+        continue;
+      }
     }
 
-    lastIndex = tokenRegex.lastIndex;
+    if (line[i] === '*' && line[i + 1] !== '*' && i + 1 < line.length && !/\s/.test(line[i + 1])) {
+      let j = i + 1;
+      let closeIdx = -1;
+      while (j < line.length) {
+        if (line[j] === '`') {
+          const codeEnd = line.indexOf('`', j + 1);
+          if (codeEnd !== -1) {
+            j = codeEnd + 1;
+            continue;
+          }
+        }
+        if (line[j] === '*' && line[j + 1] !== '*' && !/\s/.test(line[j - 1])) {
+          closeIdx = j;
+          break;
+        }
+        if (line.startsWith('**', j)) {
+          j += 2;
+          continue;
+        }
+        j++;
+      }
+
+      if (closeIdx > i + 1) {
+        flushPlain(i);
+        const inner = line.slice(i + 1, closeIdx);
+        const childKey = `${keyPrefix}-${key++}`;
+        nodes.push(
+          <em key={childKey} className="italic">
+            {renderInlineTokens(inner, childKey)}
+          </em>
+        );
+        i = closeIdx + 1;
+        plainStart = i;
+        continue;
+      }
+    }
+
+    i++;
   }
 
-  if (lastIndex < line.length) {
-    nodes.push(line.slice(lastIndex));
-  }
-
+  flushPlain(line.length);
   return nodes;
 }
 

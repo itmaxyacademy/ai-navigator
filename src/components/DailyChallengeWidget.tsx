@@ -6,7 +6,6 @@ import {
   Flame, CheckCircle2, XCircle, Sparkles, 
   HelpCircle, ArrowRight, Clock, ShieldCheck
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 
 interface DailyChallengeWidgetProps {
@@ -392,10 +391,8 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
 
             {/* Explanation Box */}
             {(selectedOptionIdx !== null || showReviewMode) && (
-              <motion.div
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 text-xs text-amber-900 dark:text-amber-200 space-y-1"
+              <div
+                className="animate-fadeIn mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 text-xs text-amber-900 dark:text-amber-200 space-y-1"
               >
                 <div className="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -404,7 +401,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
                 <p className="leading-relaxed text-xs text-slate-700 dark:text-slate-300 break-words">
                   {currentQuestion.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '')}
                 </p>
-              </motion.div>
+              </div>
             )}
           </div>
 

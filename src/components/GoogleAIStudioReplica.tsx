@@ -800,7 +800,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                               <IconComp className="w-4 h-4" />
                             </div>
                             {isSelected && (
-                              <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping" />
+                              <span className="w-2 h-2 rounded-full bg-blue-400" />
                             )}
                           </div>
                           <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100 mb-1">{card.title}</h4>
@@ -1048,7 +1048,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       setSelectedModel(e.target.value);
                       showToast(`Model diubah ke ${e.target.value}`);
                     }}
-                    className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 focus:border-blue-500 focus:outline-none"
+                    className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
                     <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
                     <option value="gemini-3-pro">Gemini 3 Pro</option>
@@ -1070,7 +1070,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     onChange={(e) => setSystemInstruction(e.target.value)}
                     placeholder="Optional tone and style instructions for the model..."
                     rows={3}
-                    className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 focus:border-blue-500 focus:outline-none resize-none leading-relaxed"
+                    className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 resize-none leading-relaxed"
                   />
                   <p className="text-[10px] text-slate-600 dark:text-slate-400">
                     Atur peran khusus (seperti "Senior Software Architect") sebelum prompt diproses.
@@ -1288,7 +1288,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     <input
                       value={workspaceAppTitle}
                       onChange={(e) => setWorkspaceAppTitle(e.target.value)}
-                      className="bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none border-b border-transparent focus:border-blue-500 px-1"
+                      className="bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded border-b border-transparent focus:border-blue-500 px-1"
                     />
                   </div>
                 </div>

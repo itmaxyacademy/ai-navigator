@@ -110,7 +110,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
         {/* Header Actions (hidden on print) */}
         <div className="no-print flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
           <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-bold text-sm">
-            <FileText className="w-4 h-4 text-amber-500" />
+            <FileText className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
             <span>Kwitansi / Invoice Pembayaran Digital</span>
           </div>
           <div className="flex items-center gap-2">
@@ -149,7 +149,7 @@ const PaymentInvoiceModalComponent: React.FC<PaymentInvoiceModalProps> = ({
                   />
                   <div>
                     <h2 className="font-black text-lg text-slate-900 dark:text-white leading-tight">MAXY ACADEMY</h2>
-                    <p className="text-xs text-amber-500 font-semibold">AI Navigator Digital Learning Platform</p>
+                    <p className="text-xs text-[#A94F00] dark:text-[#FFC15C] font-semibold">AI Navigator Digital Learning Platform</p>
                   </div>
                 </div>
 

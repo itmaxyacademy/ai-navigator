@@ -8,6 +8,7 @@ import {
 import confetti from 'canvas-confetti';
 import { CourseModule, UserProgress } from '../types';
 import { useTierAccess } from '../hooks/useTierAccess';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 import { calculateRemainingTimeMinutes, getUserLevelInfo, normalizeModuleScore } from '../lib/gamification';
 import { Language, translate } from '../i18n/translations';
 
@@ -38,7 +39,7 @@ interface LearningPathRoadmapProps {
 }
 
 // Kelompok 5 modul utama
-export interface GroupData {
+interface GroupData {
   id: number;
   title: string;
   subtitle: string;
@@ -50,7 +51,7 @@ export interface GroupData {
   iconName: string;
 }
 
-export const PATH_GROUPS: GroupData[] = [
+const PATH_GROUPS: GroupData[] = [
   {
     id: 1,
     title: "KELOMPOK 1: Fondasi & Batasan AI",
@@ -109,7 +110,7 @@ export const PATH_GROUPS: GroupData[] = [
 ];
 
 // Data peti harta karun milestone
-export interface TreasureChestData {
+interface TreasureChestData {
   id: number;
   afterModuleId: number;
   title: string;
@@ -125,7 +126,7 @@ export interface TreasureChestData {
   };
 }
 
-export const TREASURE_CHESTS: TreasureChestData[] = [
+const TREASURE_CHESTS: TreasureChestData[] = [
   {
     id: 1,
     afterModuleId: 3,
@@ -243,14 +244,14 @@ export const TREASURE_CHESTS: TreasureChestData[] = [
 ];
 
 // Data milestone sertifikat & pencapaian
-export interface CheckpointMilestone {
+interface CheckpointMilestone {
   afterModuleId: number;
   title: string;
   levelBadge: string;
   message: string;
 }
 
-export const CHECKPOINT_MILESTONES: CheckpointMilestone[] = [
+const CHECKPOINT_MILESTONES: CheckpointMilestone[] = [
   {
     afterModuleId: 3,
     title: "Level Up: Fondasi & Batasan AI Selesai",
@@ -370,19 +371,18 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
   const [activeCheckpoint, setActiveCheckpoint] = useState<CheckpointMilestone | null>(null);
   const [showGraduationModal, setShowGraduationModal] = useState<boolean>(false);
+  const [certDownloadedNotice, setCertDownloadedNotice] = useState<boolean>(false);
   const [lockedTooltip, setLockedTooltip] = useState<string | null>(null);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+  useEscapeKey(
+    Boolean(selectedNodeModule || unboxedChest || activeCheckpoint || showGraduationModal),
+    () => {
       if (selectedNodeModule) setSelectedNodeModule(null);
       else if (unboxedChest) setUnboxedChest(null);
       else if (activeCheckpoint) setActiveCheckpoint(null);
       else if (showGraduationModal) setShowGraduationModal(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeCheckpoint, selectedNodeModule, showGraduationModal, unboxedChest]);
+    }
+  );
 
   const activeNodeRef = useRef<HTMLDivElement | null>(null);
   const certBannerRef = useRef<HTMLDivElement | null>(null);
@@ -1600,12 +1600,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
               </div>
 
               {/* Action Buttons */}
+              {certDownloadedNotice && (
+                <p className="text-xs font-semibold text-[#13734D] dark:text-[#64D6A1] text-center">
+                  Sertifikat Digital berhasil diunduh dalam format PNG.
+                </p>
+              )}
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => {
-                    alert('Sertifikat Digital berhasil diunduh dalam format PNG!');
-                    
                     const canvas = document.createElement('canvas');
                     canvas.width = 800;
                     canvas.height = 600;
@@ -1653,6 +1656,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       document.body.appendChild(link);
                       link.click();
                       document.body.removeChild(link);
+                      setCertDownloadedNotice(true);
                     }
                   }}
                   className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"

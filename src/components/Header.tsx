@@ -4,6 +4,7 @@ import { UserProgress } from '../types';
 import { getUserLevelInfo } from '../lib/gamification';
 import { Tooltip } from './Tooltip';
 import { Language, translate } from '../i18n/translations';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 const DailyChallengeWidget = React.lazy(() => import('./DailyChallengeWidget').then(m => ({ default: m.DailyChallengeWidget })));
 const ConceptFlashcardsWidget = React.lazy(() => import('./ConceptFlashcardsWidget').then(m => ({ default: m.ConceptFlashcardsWidget })));
@@ -57,20 +58,15 @@ const HeaderComponent: React.FC<HeaderProps> = ({
   const userTier = progress.userTier || 'free';
  const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
 
+ useEscapeKey(practiceOpen, () => setPracticeOpen(false));
+
  useEffect(() => {
    if (!practiceOpen) return;
    const closeWhenOutside = (event: PointerEvent) => {
      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setPracticeOpen(false);
    };
-   const closeOnEscape = (event: KeyboardEvent) => {
-     if (event.key === 'Escape') setPracticeOpen(false);
-   };
    document.addEventListener('pointerdown', closeWhenOutside);
-   window.addEventListener('keydown', closeOnEscape);
-   return () => {
-     document.removeEventListener('pointerdown', closeWhenOutside);
-     window.removeEventListener('keydown', closeOnEscape);
-   };
+   return () => document.removeEventListener('pointerdown', closeWhenOutside);
  }, [practiceOpen]);
 
   return (

@@ -21,6 +21,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
   const [phone, setPhone] = useState(progress.userPhone || '');
   const [institution, setInstitution] = useState(progress.userInstitution || '');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   React.useEffect(() => {
     if (isOpen) {
@@ -28,6 +29,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
       setEmail(progress.userEmail || '');
       setPhone(progress.userPhone || '');
       setInstitution(progress.userInstitution || '');
+      setFormError(null);
     }
   }, [isOpen, progress.userName, progress.userEmail, progress.userPhone, progress.userInstitution]);
 
@@ -37,8 +39,9 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     if (!name.trim() || !email.trim() || !phone.trim() || !institution.trim()) {
-      alert('Mohon isi seluruh data (Nama, Email, Nomor Telepon, dan Asal Instansi).');
+      setFormError('Mohon isi seluruh data (Nama, Email, Nomor Telepon, dan Asal Instansi).');
       return;
     }
 
@@ -151,6 +154,12 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
             </div>
           </div>
 
+          {formError && (
+            <p role="alert" className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-500/40 text-[#B42335] dark:text-[#FDA4AF] text-xs font-semibold">
+              {formError}
+            </p>
+          )}
+
           <button
             type="submit"
             disabled={isSubmitting}
@@ -161,8 +170,8 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
           </button>
         </form>
 
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+        <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#475569] dark:text-[#C0CAD8] pt-1 border-t border-slate-100 dark:border-slate-800">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
           <span>Data Anda aman &amp; digunakan untuk akreditasi sertifikat</span>
         </div>
       </div>

@@ -1,6 +1,6 @@
 const API_BASE = (import.meta as unknown as { env?: { VITE_MAXY_API_URL?: string } }).env?.VITE_MAXY_API_URL || 'https://api.maxy.academy/api/v1';
 
-export async function refreshAccessToken(): Promise<string | null> {
+async function refreshAccessToken(): Promise<string | null> {
   try {
     const refreshToken = localStorage.getItem('maxy_refresh_token');
     if (!refreshToken) return null;

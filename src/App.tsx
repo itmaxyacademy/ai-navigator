@@ -18,10 +18,11 @@ const NotesModal = React.lazy(() => import('./components/NotesModal').then(m => 
 const GlossaryModal = React.lazy(() => import('./components/GlossaryModal').then(m => ({ default: m.GlossaryModal })));
 
 import { useTierAccess } from './hooks/useTierAccess';
+import { useEscapeKey } from './hooks/useEscapeKey';
 import { BADGES_LIST } from './lib/achievementsData';
 import { FloatingXpNotification, FloatingXpItem } from './components/FloatingXpNotification';
 import { getLocalDateString, getDaysDifference, isCertificateEligible, normalizeModuleScore, normalizeModuleScores } from './lib/gamification';
-import { Compass, Sparkles, Clock, Lock, Award, X } from 'lucide-react';
+import { Compass, CheckCircle2, Clock, Lock, Award, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Language, LanguageContext, translate } from './i18n/translations';
 
@@ -39,13 +40,6 @@ const defaultProgress: UserProgress = {
   streakDays: 1,
   unlockedBadges: [],
 };
-
-const isLocalDevEnv = typeof window !== 'undefined' && (
-  window.location.hostname === 'localhost' ||
-  window.location.hostname === '127.0.0.1' ||
-  window.location.hostname.startsWith('192.168.') ||
-  window.location.hostname.startsWith('10.')
-);
 
 function resolveSubscriptionPayload(sub: Record<string, any> | undefined) {
   const rawTier = String(sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free')).toLowerCase();
@@ -180,7 +174,7 @@ export default function App() {
       : cachedHasTier1 || cachedTier === 'tier1'
       ? 'tier1'
       : 'free';
-    const resolvedMaxAllowed = resolvedTier === 'tier2' ? 18 : (resolvedTier === 'tier1' ? 10 : 3);
+    const resolvedMaxAllowed = resolvedTier === 'tier2' ? MODULES_DATA.length : (resolvedTier === 'tier1' ? 10 : 3);
     const resolvedHasTier1 = resolvedTier === 'tier1' || resolvedTier === 'tier2';
     const resolvedHasTier2 = resolvedTier === 'tier2';
     const resolvedPaidTiers = resolvedTier === 'tier2' ? ['tier1', 'tier2'] : (resolvedTier === 'tier1' ? ['tier1'] : []);
@@ -200,7 +194,7 @@ export default function App() {
       ...defaultProgress,
       ...parsed,
       completedModules: Array.isArray(parsed.completedModules)
-        ? parsed.completedModules.filter((id: number) => id >= 1 && id <= 18)
+        ? parsed.completedModules.filter((id: number) => id >= 1 && id <= MODULES_DATA.length)
         : [],
       openedChests: initialOpenedChests,
       completedCheckpoints: Array.isArray(parsed.completedCheckpoints) ? parsed.completedCheckpoints : [],
@@ -208,7 +202,7 @@ export default function App() {
       moduleScores: normalizeModuleScores(parsed.moduleScores),
       xp: Number(parsed.xp) || 0,
       streakDays: Number(parsed.streakDays) || 1,
-      currentModuleId: Math.min(18, Math.max(1, Number(parsed.currentModuleId) || 1)),
+      currentModuleId: Math.min(MODULES_DATA.length, Math.max(1, Number(parsed.currentModuleId) || 1)),
       userTier: resolvedTier,
       maxAllowedModuleId: resolvedMaxAllowed,
       paidTiers: resolvedPaidTiers as UserTier[],
@@ -247,6 +241,13 @@ export default function App() {
   const [invoiceModalOpen, setInvoiceModalOpen] = useState(false);
   const [activeInvoiceOrderId, setActiveInvoiceOrderId] = useState<string | null>(null);
   const [isCloudProgressLoaded, setIsCloudProgressLoaded] = useState<boolean>(false);
+  const isLocalDevEnv =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.hostname.startsWith('192.168.') ||
+      window.location.hostname.startsWith('10.'));
+
   const [isAuthValidating, setIsAuthValidating] = useState<boolean>(() => {
     if (isLocalDevEnv) return false;
     return true;
@@ -254,7 +255,6 @@ export default function App() {
   const [isPaymentLoading, setIsPaymentLoading] = useState<boolean>(false);
   const [paymentLoadingTier, setPaymentLoadingTier] = useState<'tier1' | 'tier2' | null>(null);
   const [cmsPackages, setCmsPackages] = useState<Record<string, { price: number; fake_price: number; name?: string }>>({});
-  // State untuk verifikasi pembayaran setelah kembali dari Xendit
   const [isVerifyingPayment, setIsVerifyingPayment] = useState<boolean>(false);
   const [paymentVerifyStatus, setPaymentVerifyStatus] = useState<'success' | 'cancelled' | 'timeout' | null>(null);
   const [selectedCertType, setSelectedCertType] = useState<'capstone' | 'completion'>('capstone');
@@ -263,6 +263,7 @@ export default function App() {
   const [notesInitialModuleId, setNotesInitialModuleId] = useState<number | null>(null);
   const [glossaryOpen, setGlossaryOpen] = useState<boolean>(false);
   const [glossaryInitialModuleId, setGlossaryInitialModuleId] = useState<number | null>(null);
+  const [appNotice, setAppNotice] = useState<{ title: string; message: string } | null>(null);
   const [milestoneModalState, setMilestoneModalState] = useState<{ isOpen: boolean; tierCompleted: 'tier1' | 'tier2' }>({
     isOpen: false,
     tierCompleted: 'tier1',
@@ -859,7 +860,6 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [progress]);
 
-  // Handle module selection from roadmap
   const handleSelectModule = useCallback((moduleId: number) => {
     if (progress.isExpired && progress.userTier !== 'free') {
       setExpiredModalOpen(true);
@@ -875,7 +875,10 @@ export default function App() {
       progress.completedModules.includes(moduleId) ||
       progress.completedModules.includes(moduleId - 1);
     if (!isUnlocked) {
-      alert(`Selesaikan kuis Modul ${moduleId - 1} terlebih dahulu sebelum membuka Modul ${moduleId}.`);
+      setAppNotice({
+        title: `Modul ${moduleId} Belum Terbuka`,
+        message: `Selesaikan kuis Modul ${moduleId - 1} terlebih dahulu sebelum membuka Modul ${moduleId}.`,
+      });
       return;
     }
     setSelectedModuleId(moduleId);
@@ -901,7 +904,6 @@ export default function App() {
     }));
   }, []);
 
-  // Handle General XP Awarding (e.g. from Learning Tips, Daily Challenges)
   const handleAwardXp = useCallback((amount: number, label: string) => {
     const todayStr = getLocalDateString();
     setProgress((prev) => {
@@ -929,7 +931,6 @@ export default function App() {
     }
   }, []);
 
-  // Handle section switching inside a module (overview, replica, prompting, quiz)
   const handleSectionChange = useCallback((section: 'overview' | 'replica' | 'prompting' | 'quiz') => {
     setProgress((prev) => (
       prev.activeSection === section
@@ -938,7 +939,6 @@ export default function App() {
     ));
   }, []);
 
-  // Handle quiz completion with full XP & Streak calculation logic
   const handleQuizComplete = (moduleId: number, score: number) => {
     const isAlreadyCompleted = progress.completedModules.includes(moduleId);
     let addedXp = isAlreadyCompleted ? 20 : 100;
@@ -1061,7 +1061,6 @@ export default function App() {
     addFloatingXp(xpBonus, 'Checkpoint Mid-Module', 'xp_new');
   };
 
-  // Handle Tier Upgrade Selection via Payment API Checkout (Xendit Invoice or Free Voucher Giveaway)
   const handleUpgradeTier = async (selectedTier: 'tier1' | 'tier2', voucherCode?: string, customAmount?: number) => {
     setIsPaymentLoading(true);
     setPaymentLoadingTier(selectedTier);
@@ -1156,17 +1155,22 @@ export default function App() {
         return;
       }
 
-      alert(res?.message || res?.error || 'Gagal membuat halaman pembayaran. Silakan coba lagi.');
+      setAppNotice({
+        title: 'Pembayaran Belum Berhasil',
+        message: res?.message || res?.error || 'Gagal membuat halaman pembayaran. Silakan coba lagi.',
+      });
     } catch (err) {
       console.error('Payment checkout error:', err);
-      alert('Terjadi kesalahan saat memproses transaksi.');
+      setAppNotice({
+        title: 'Terjadi Kesalahan Transaksi',
+        message: 'Terjadi kesalahan saat memproses transaksi. Silakan coba lagi beberapa saat.',
+      });
     } finally {
       setIsPaymentLoading(false);
       setPaymentLoadingTier(null);
     }
   };
 
-  // Handle Capstone Submission
   const handleSubmitCapstone = useCallback((submission: CapstoneSubmission) => {
     setProgress((prev) => {
       const next = {
@@ -1247,7 +1251,7 @@ export default function App() {
   const handleNextModule = () => {
     if (!selectedModuleId) return;
     const userTier = progress.userTier || 'free';
-    const maxModuleForTier = progress.maxAllowedModuleId || (userTier === 'tier2' ? 18 : userTier === 'tier1' ? 10 : 3);
+    const maxModuleForTier = progress.maxAllowedModuleId || (userTier === 'tier2' ? MODULES_DATA.length : userTier === 'tier1' ? 10 : 3);
     const completedCount = progress.completedModules.filter((id) => id <= maxModuleForTier).length;
     const hasCapstoneSubmitted = Boolean(progress.capstoneSubmission || (progress.capstoneTitle && progress.capstoneUrl));
     const nextId = selectedModuleId + 1;
@@ -1281,35 +1285,33 @@ export default function App() {
   // Sertifikat hanya aktif jika user 100% menyelesaikan seluruh modul (Tier 1: Modul 1-10, Tier 2: Modul 1-18)
   const allModulesCompleted = isCertificateEligible(progress);
 
-  // Close topmost app-level modal on Escape (Antislop R-32)
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (invoiceModalOpen) setInvoiceModalOpen(false);
-      else if (notesModalOpen) setNotesModalOpen(false);
-      else if (userProfileModalOpen) setUserProfileModalOpen(false);
-      else if (expiredModalOpen) setExpiredModalOpen(false);
-      else if (upgradeModalOpen) setUpgradeModalOpen(false);
-      else if (capstoneModalOpen) setCapstoneModalOpen(false);
-      else if (certificateOpen) setCertificateOpen(false);
-      else if (milestoneModalState.isOpen) setMilestoneModalState((prev) => ({ ...prev, isOpen: false }));
-      else if (streakModalOpen) setStreakModalOpen(false);
-      else if (achievementsOpen) setAchievementsOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [
-    achievementsOpen,
-    capstoneModalOpen,
-    certificateOpen,
-    expiredModalOpen,
-    invoiceModalOpen,
-    milestoneModalState.isOpen,
-    notesModalOpen,
-    streakModalOpen,
-    upgradeModalOpen,
-    userProfileModalOpen,
-  ]);
+  const hasTopmostModal = Boolean(
+    appNotice ||
+    invoiceModalOpen ||
+    notesModalOpen ||
+    userProfileModalOpen ||
+    expiredModalOpen ||
+    upgradeModalOpen ||
+    capstoneModalOpen ||
+    certificateOpen ||
+    milestoneModalState.isOpen ||
+    streakModalOpen ||
+    achievementsOpen
+  );
+
+  useEscapeKey(hasTopmostModal, () => {
+    if (appNotice) setAppNotice(null);
+    else if (invoiceModalOpen) setInvoiceModalOpen(false);
+    else if (notesModalOpen) setNotesModalOpen(false);
+    else if (userProfileModalOpen) setUserProfileModalOpen(false);
+    else if (expiredModalOpen) setExpiredModalOpen(false);
+    else if (upgradeModalOpen) setUpgradeModalOpen(false);
+    else if (capstoneModalOpen) setCapstoneModalOpen(false);
+    else if (certificateOpen) setCertificateOpen(false);
+    else if (milestoneModalState.isOpen) setMilestoneModalState((prev) => ({ ...prev, isOpen: false }));
+    else if (streakModalOpen) setStreakModalOpen(false);
+    else if (achievementsOpen) setAchievementsOpen(false);
+  });
 
   const handleOpenCertificateSection = useCallback(() => {
     setActiveTab('path');
@@ -1350,7 +1352,10 @@ export default function App() {
     const completedCount = (progress.completedModules || []).length;
     const requiredCount = 20;
     if (completedCount < requiredCount) {
-      alert(`Pengumpulan Capstone Project Terkunci\n\nAnda harus menyelesaikan seluruh ${requiredCount} Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedCount}/${requiredCount} modul (${Math.round((completedCount / requiredCount) * 100)}%).`);
+      setAppNotice({
+        title: 'Pengumpulan Capstone Project Terkunci',
+        message: `Selesaikan seluruh ${requiredCount} modul pembelajaran (100%) terlebih dahulu. Progres Anda saat ini: ${completedCount}/${requiredCount} modul (${Math.round((completedCount / requiredCount) * 100)}%).`,
+      });
       return;
     }
     setCapstoneModalOpen(true);
@@ -1505,7 +1510,7 @@ export default function App() {
           theme === 'light' ? 'bg-[#F5F6F7] text-[#17212F]' : 'bg-[#111722] text-[#F1F5F9]'
         }`}>
           <div className="mb-5 w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center">
-            <Sparkles className="w-7 h-7 text-[#A94F00] dark:text-[#FFC15C]" />
+            <Compass className="w-7 h-7 text-[#A94F00] dark:text-[#FFC15C]" />
           </div>
           <div className="text-center space-y-1.5 max-w-xs">
             <h3 className="text-sm font-bold text-[#17212F] dark:text-white">
@@ -1783,7 +1788,7 @@ export default function App() {
       {paymentVerifyStatus === 'success' && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[201]">
           <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-emerald-700 text-white shadow-lg max-w-md border border-emerald-600">
-            <Sparkles className="w-5 h-5 text-emerald-200 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-200 shrink-0" />
             <div className="flex-1">
               <p className="font-bold text-sm">Pembayaran Berhasil Dikonfirmasi</p>
               <p className="text-xs text-emerald-100 mt-0.5">Akses modul Anda sudah aktif. Selamat belajar.</p>
@@ -1822,6 +1827,38 @@ export default function App() {
               <p className="text-xs text-amber-100 mt-0.5">
                 Konfirmasi sedang dikirim oleh Xendit. Silakan muat ulang halaman dalam 1-2 menit jika status belum aktif.
               </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {appNotice && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="app-notice-title"
+          aria-describedby="app-notice-desc"
+          className="fixed inset-0 z-[260] flex items-center justify-center p-4 bg-[#17212F]/70 animate-fadeIn"
+          onClick={() => setAppNotice(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 shadow-xl space-y-4"
+          >
+            <h3 id="app-notice-title" className="text-base font-bold text-[#17212F] dark:text-white">
+              {appNotice.title}
+            </h3>
+            <p id="app-notice-desc" className="text-sm text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
+              {appNotice.message}
+            </p>
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setAppNotice(null)}
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold transition-colors cursor-pointer"
+              >
+                Mengerti
+              </button>
             </div>
           </div>
         </div>

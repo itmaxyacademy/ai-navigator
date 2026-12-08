@@ -112,7 +112,7 @@ export interface ModuleSectionContent {
     };
   };
   promptingGuide?: PromptingGuide;
-  quiz: QuizQuestion[];
+  quiz?: QuizQuestion[];
   checkpoints?: Record<'overview' | 'replica' | 'prompting', Omit<QuizQuestion, 'id'> & { title: string }>;
 }
 

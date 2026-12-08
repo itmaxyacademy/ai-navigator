@@ -4,7 +4,6 @@ import {
   Flame, Sparkles, AlertTriangle, CheckCircle2, RefreshCw, 
   Target, BarChart3, HelpCircle, ArrowRight, Zap, BookOpen, Lock
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import { normalizeModuleScore } from '../lib/gamification';
 
 interface KnowledgeHeatmapProps {
@@ -47,7 +46,7 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
   // Process data for each module
   const heatmapData: HeatmapNode[] = modules.map((m) => {
     const isCompleted = progress.completedModules.includes(m.id);
-    const quizCount = Math.max(m.content.quiz?.length || 5, 10);
+    const quizCount = 10;
     const rawScore = normalizeModuleScore(progress.moduleScores[m.id]);
     
     let score = 0;
@@ -323,16 +322,11 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
       )}
 
       {/* Detail Modal / Quick Action Popup when cell clicked */}
-      <AnimatePresence>
-        {selectedHeatmapNode && (
-          <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-center justify-center p-4">
-            <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.16 }}
-              className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 max-w-md w-full shadow-lg space-y-5 relative"
-            >
+      {selectedHeatmapNode && (
+        <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-center justify-center p-4">
+          <div
+            className="animate-fadeIn bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] p-6 max-w-md w-full shadow-lg space-y-5 relative"
+          >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
@@ -418,10 +412,9 @@ export const KnowledgeHeatmap: React.FC<KnowledgeHeatmapProps> = ({
                   </button>
                 )}
               </div>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 };

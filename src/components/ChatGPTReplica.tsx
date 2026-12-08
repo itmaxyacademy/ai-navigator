@@ -1122,7 +1122,7 @@ export const ChatGPTReplica: React.FC = () => {
                 <textarea
                   value={canvasDraft}
                   onChange={(e) => setCanvasDraft(e.target.value)}
-                  className="flex-1 min-h-[220px] w-full p-3 rounded-xl bg-[#212121] border border-neutral-800 text-[11px] font-mono text-neutral-200 focus:outline-none focus:border-emerald-500 resize-none"
+                  className="flex-1 min-h-[220px] w-full p-3 rounded-xl bg-[#212121] border border-neutral-800 text-[11px] font-mono text-neutral-200 focus:outline-none focus:border-emerald-500 focus-visible:ring-1 focus-visible:ring-emerald-400 resize-none"
                 />
               </aside>
             )}

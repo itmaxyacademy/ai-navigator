@@ -6,7 +6,6 @@ import {
   Info, Download, BookOpen, Tv, ShieldAlert, FileText, Check, Layers, Sliders,
   FolderPlus, UserPlus, Clapperboard, RefreshCw, Volume2, ArrowRight
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import { ReplicaModalShell } from './ReplicaModalShell';
 
 interface ModalExplanationData {
@@ -121,7 +120,7 @@ export const GoogleFlowReplica: React.FC = () => {
       badge: 'Video Studio',
       description: 'Menampilkan seluruh hasil animasi video berdurasi 5-10 detik yang dihasilkan oleh model Omni Flash dan Veo dari petunjuk teks atau sampel gambar.',
       keyFeatures: [
-        'Pemutaran pratinjau langsung dengan efek gerak seamless',
+        'Pemutaran pratinjau langsung dengan efek gerak mulus',
         'Kontrol suara bawaan (sound on hover) dan pengaturan kecepatan pemutaran',
         'Siap diunduh untuk kebutuhan pembuatan iklan, Reels, dan modul Maxy Academy'
       ],
@@ -441,7 +440,7 @@ export const GoogleFlowReplica: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Search media..."
-                  className="w-full bg-[#1c212e] border border-slate-800/80 rounded-xl pl-9 pr-9 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[#1c212e] border border-slate-800/80 rounded-xl pl-9 pr-9 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-400"
                 />
                 <button
                   onClick={() => setShowFilterModal(true)}
@@ -466,14 +465,10 @@ export const GoogleFlowReplica: React.FC = () => {
                 </button>
 
                 {/* Create Dropdown Menu (Image 2 & Image 8) */}
-                <AnimatePresence>
-                  {showCreateDropdown && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                      className="absolute right-0 top-10 w-48 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5"
-                    >
+                {showCreateDropdown && (
+                  <div
+                    className="animate-fadeIn absolute right-0 top-10 w-48 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5"
+                  >
                       <button
                         onClick={() => {
                           setShowCreateDropdown(false);
@@ -514,9 +509,8 @@ export const GoogleFlowReplica: React.FC = () => {
                         <Clapperboard className="w-4 h-4 text-purple-400" />
                         <span>Create Scene</span>
                       </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  </div>
+                )}
               </div>
 
               {/* Help Button */}
@@ -548,14 +542,10 @@ export const GoogleFlowReplica: React.FC = () => {
                 </button>
 
                 {/* More Options Dropdown Menu (Image 4 & Image 9) */}
-                <AnimatePresence>
-                  {showMoreDropdown && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                      className="absolute right-0 top-10 w-52 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5 text-xs"
-                    >
+                {showMoreDropdown && (
+                  <div
+                    className="animate-fadeIn absolute right-0 top-10 w-52 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5 text-xs"
+                  >
                       <button
                         onClick={() => {
                           setShowMoreDropdown(false);
@@ -646,9 +636,8 @@ export const GoogleFlowReplica: React.FC = () => {
                         <ShieldAlert className="w-3.5 h-3.5 text-slate-400" />
                         <span>Privacy Notice</span>
                       </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  </div>
+                )}
               </div>
 
               {/* User Profile Avatar - Maxy Academy */}
@@ -743,7 +732,7 @@ export const GoogleFlowReplica: React.FC = () => {
                   <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
                     <Play className="w-3.5 h-3.5 fill-white" />
                   </div>
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/85 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                     <span className="font-bold text-amber-300 block">Adegan 1: Gudang Logistik</span>
                     <span>Whip-pan kamera dari tumpukan kardus.</span>
                   </div>
@@ -810,7 +799,7 @@ export const GoogleFlowReplica: React.FC = () => {
                   </div>
                   <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60">
                     <span className="font-bold text-blue-300 block">Briefing Room Command</span>
-                    <span className="text-[9px] text-slate-400">Seamless Whip-pan Transition</span>
+                    <span className="text-[9px] text-slate-400">Transisi Whip-pan Halus</span>
                   </div>
                 </div>
 
@@ -850,7 +839,7 @@ export const GoogleFlowReplica: React.FC = () => {
                     <LayoutGrid className="w-4 h-4" />
                   </span>
                   <span className="font-bold text-xs text-white break-words whitespace-normal leading-snug">
-                    Seamless Character Ani...
+                    Animasi Karakter Mulus...
                   </span>
                 </div>
                 <div className="flex items-center gap-1 shrink-0 flex-wrap max-w-full">
@@ -1032,8 +1021,7 @@ export const GoogleFlowReplica: React.FC = () => {
       </div>
 
       {/* MODAL 1: AGENT SETTINGS MODAL (Image 5 & Image 7) */}
-      <AnimatePresence>
-        {showSettingsModal && (
+      {showSettingsModal && (
           <ReplicaModalShell
             onClose={() => setShowSettingsModal(false)}
             maxWidthClass="max-w-md"
@@ -1157,7 +1145,7 @@ export const GoogleFlowReplica: React.FC = () => {
                   <select
                     value={imageModel}
                     onChange={(e) => setImageModel(e.target.value)}
-                    className="w-full bg-[#12151e] border border-slate-800 rounded-2xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 font-semibold"
+                    className="w-full bg-[#12151e] border border-slate-800 rounded-2xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-400 font-semibold"
                   >
  <option value="Nano Banana 2"> Nano Banana 2</option>
  <option value="Imagen 3 High-Res"> Imagen 3 High-Res</option>
@@ -1215,7 +1203,7 @@ export const GoogleFlowReplica: React.FC = () => {
                   <select
                     value={videoModel}
                     onChange={(e) => setVideoModel(e.target.value)}
-                    className="w-full bg-[#12151e] border border-slate-800 rounded-2xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 font-semibold"
+                    className="w-full bg-[#12151e] border border-slate-800 rounded-2xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-400 font-semibold"
                   >
                     <option value="Omni Flash">Omni Flash (High Frame Rate)</option>
                     <option value="Veo 2 Cinematic">Veo 2 Cinematic AI</option>
@@ -1234,12 +1222,10 @@ export const GoogleFlowReplica: React.FC = () => {
                 </button>
               </div>
           </ReplicaModalShell>
-        )}
-      </AnimatePresence>
+      )}
 
       {/* MODAL 2: FILTER & VIEW MODE MODAL (Image 3) */}
-      <AnimatePresence>
-        {showFilterModal && (
+      {showFilterModal && (
           <ReplicaModalShell
             onClose={() => setShowFilterModal(false)}
             maxWidthClass="max-w-sm"
@@ -1356,12 +1342,10 @@ export const GoogleFlowReplica: React.FC = () => {
                 Terapkan Filter
               </button>
           </ReplicaModalShell>
-        )}
-      </AnimatePresence>
+      )}
 
       {/* MODAL 3: EXPLANATION MODAL */}
-      <AnimatePresence>
-        {explanationModal && (
+      {explanationModal && (
           <ReplicaModalShell
             onClose={() => setExplanationModal(null)}
             cardClassName="bg-[#181c28] border border-slate-700 rounded-3xl p-6 space-y-5 text-slate-100"
@@ -1429,8 +1413,7 @@ export const GoogleFlowReplica: React.FC = () => {
                 Tutup
               </button>
           </ReplicaModalShell>
-        )}
-      </AnimatePresence>
+      )}
 
     </div>
   );

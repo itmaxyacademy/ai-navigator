@@ -83,7 +83,7 @@ export function getNotePlainStats(html: string): { words: number; chars: number;
 /**
  * Convert sanitized note HTML into clean Markdown.
  */
-export function htmlToMarkdown(html: string): string {
+function htmlToMarkdown(html: string): string {
   if (!html || typeof DOMParser === 'undefined') return '';
   const doc = new DOMParser().parseFromString(html, 'text/html');
 

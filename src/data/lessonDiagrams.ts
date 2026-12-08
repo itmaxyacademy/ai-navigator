@@ -87,7 +87,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
   '1-3': {
     kind: 'compare',
     title: 'Spektrum AI Modern: Pilih Solusi Sesuai Pekerjaan',
-    caption: 'Acuan 3 kelompok (Biru, Kuning, Hijau) agar tidak memakai AI mahal untuk pekerjaan rumus biasa.',
+    caption: 'Acuan 3 kelompok solusi (Rumus Pasti, AI Prediktif, AI Generatif) agar tidak memakai AI mahal untuk pekerjaan hitungan biasa.',
     columns: [
       { heading: 'Aturan Pasti 100%', badge: 'Rumus / Kode Biasa', tone: 'sky', points: ['Pajak PPh & potongan gaji', 'Validasi 10 digit rekening', 'Akurat mutlak & hemat biaya'] },
       { heading: 'Pola Historis', badge: 'AI Prediktif / ML', tone: 'amber', points: ['Filter spam kotak masuk', 'Skor fraud & kredit bank', 'Rekomendasi e-commerce'] },
@@ -108,12 +108,12 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
   },
   '2-1': {
     kind: 'flow',
-    title: 'Siklus Autoregresif & Efek Temperature',
-    caption: 'LLM menebak satu token lalu menempelkannya kembali untuk menebak token berikutnya.',
+    title: 'Siklus Autoregresif (Tebak Kata Berurutan) & Efek Temperature',
+    caption: 'LLM (model bahasa AI) menebak satu token lalu menempelkannya kembali untuk menebak token berikutnya.',
     steps: [
       { label: 'Baca Seluruh Konteks', sub: 'Hitung peluang kandidat kata', tag: 'Langkah 1', tone: 'sky' },
-      { label: 'Filter Temperature', sub: '0.1 fokus ketat | 0.9 ide luas', tag: 'Sampling', tone: 'amber' },
-      { label: 'Tambah 1 Token & Ulangi', sub: 'Kalimat tersusun kata demi kata', tag: 'Autoregresif', tone: 'emerald' },
+      { label: 'Filter Temperature', sub: '0.1 fokus ketat | 0.9 ide luas (variasi kata)', tag: 'Sampling', tone: 'amber' },
+      { label: 'Tambah 1 Token & Ulangi', sub: 'Kalimat tersusun kata demi kata (autoregresif)', tag: 'Autoregresif', tone: 'emerald' },
     ],
   },
   '2-2': {
@@ -121,9 +121,9 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     title: 'Corong 3 Tahap Pelatihan Model Bahasa',
     caption: 'Mengapa model dasar berubah menjadi asisten yang paham aturan dan berani menolak pelanggaran.',
     steps: [
-      { label: '1. Pre-Training', sub: 'Belajar pola tata bahasa triliunan kata', tag: 'Pengetahuan', tone: 'sky' },
-      { label: '2. SFT (Instruksi)', sub: 'Dilatih format tanya-jawab terarah', tag: 'Kepatuhan', tone: 'amber' },
-      { label: '3. Alignment (RLHF/Policy)', sub: 'Aman, santun, hindari sycophancy', tag: 'Keselamatan', tone: 'emerald' },
+      { label: '1. Pre-Training (Latih Dasar)', sub: 'Belajar pola tata bahasa dari triliunan kata', tag: 'Pengetahuan', tone: 'sky' },
+      { label: '2. SFT (Latih Tanya-Jawab)', sub: 'Supervised Fine-Tuning: patuh format instruksi', tag: 'Kepatuhan', tone: 'amber' },
+      { label: '3. Alignment (RLHF / Penyelarasan)', sub: 'Aman, santun, hindari sycophancy (asal setuju)', tag: 'Keselamatan', tone: 'emerald' },
     ],
   },
   '2-3': {
@@ -132,8 +132,8 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     caption: 'Pilih lokasi pemrosesan data sesuai regulasi privasi instansi Anda.',
     columns: [
       { heading: 'Public Cloud AI', badge: 'Cepat & Praktis', tone: 'amber', points: ['Server vendor (Gemini/GPT)', 'Jangan masukkan data sensitif', 'Cocok draf non-rahasia'] },
-      { heading: 'Private AI / VPC', badge: 'Kontrol Organisasi', tone: 'sky', points: ['Server internal/cloud privat', 'Tidak dipakai melatih model publik', 'Cocok dokumen operasional'] },
-      { heading: 'On-Device AI (NPU)', badge: 'Lokal & Privat 100%', tone: 'emerald', points: ['LM Studio / Atomic Chat', 'Data 0% keluar perangkat', 'Chip NPU hemat daya'] },
+      { heading: 'Private AI / VPC (Cloud Privat)', badge: 'Kontrol Organisasi', tone: 'sky', points: ['Server internal/Virtual Private Cloud', 'Tidak dipakai melatih model publik', 'Cocok dokumen operasional'] },
+      { heading: 'On-Device AI (NPU Lokal)', badge: 'Lokal & Privat 100%', tone: 'emerald', points: ['LM Studio / Atomic Chat', 'Data 0% keluar perangkat', 'Chip NPU (pemroses AI lokal) hemat daya'] },
     ],
   },
 
@@ -408,7 +408,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
       { label: 'Claude Projects', sub: 'Knowledge Base terstruktur per proyek', tag: 'Konteks Bersih', tone: 'sky' },
       { label: 'Artifacts Live', sub: 'Render HTML, diagram SVG & React langsung', tag: 'Pratinjau UI', tone: 'amber' },
       { label: 'Tag XML (<rules>)', sub: 'Pisahkan instruksi dari isi dokumen mentah', tag: 'Anti-Injection', tone: 'rose' },
-      { label: 'Styles & Prompt Cache', sub: 'Nada konsisten + hemat biaya konteks berulang', tag: 'Efisiensi', tone: 'emerald' },
+      { label: 'Styles & Prompt Cache', sub: 'Nada konsisten + simpan konteks berulang agar hemat', tag: 'Efisiensi', tone: 'emerald' },
     ],
   },
   '11-1': {
@@ -460,7 +460,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     caption: 'Jangan pernah menaruh kunci rahasia API di kode browser client-side.',
     columns: [
       { heading: 'Frontend (Browser User)', badge: 'Publik & Terbuka', tone: 'rose', points: ['Semua kode bisa diintip user', 'DILARANG taruh API Key / Secret', 'Cukup kirim request ke backend aman'] },
-      { heading: 'Backend Server / Cloud', badge: 'Privat & Terkunci', tone: 'emerald', points: ['Simpan GEMINI_API_KEY aman', 'Terapkan validasi & rate limit', 'Gunakan Search Grounding sesuai butuh'] },
+      { heading: 'Backend Server / Cloud', badge: 'Privat & Terkunci', tone: 'emerald', points: ['Simpan GEMINI_API_KEY (kunci rahasia) aman', 'Terapkan validasi & rate limit (batas permintaan)', 'Gunakan Search Grounding sesuai butuh'] },
     ],
   },
 
@@ -498,10 +498,10 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
   },
   '15-1': {
     kind: 'compare',
-    title: 'Merancang Deskripsi Trigger Positif vs Negatif di YAML',
+    title: 'Merancang Deskripsi Trigger Positif vs Negatif di YAML (Setelan Metadata)',
     caption: 'Deskripsi frontmatter menentukan kapan Skill aktif dan kapan wajib diam.',
     columns: [
-      { heading: 'Trigger Positif (Kapan Aktif)', badge: 'Harus Terpanggil', tone: 'emerald', points: ['Cantumkan kata kunci tugas spesifik', 'Contoh: "Rekap faktur pajak CSV"', 'Uji dengan 3 variasi kalimat user'] },
+      { heading: 'Trigger Positif (Kapan Aktif)', badge: 'Harus Terpanggil', tone: 'emerald', points: ['Cantumkan kata kunci tugas spesifik', 'Contoh: "Rekap faktur pajak CSV (tabel teks)"', 'Uji dengan 3 variasi kalimat user'] },
       { heading: 'Negative Trigger (Kapan Diam)', badge: 'Cegah False Trigger', tone: 'rose', points: ['Cantumkan pengecualian eksplisit', 'Contoh: "JANGAN aktif untuk chat umum"', 'Cegah Skill membajak topik lain'] },
     ],
   },
@@ -592,7 +592,7 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     ],
   },
 
-  // Module 19: MAXY AI Compendium (5 sections covering 50 AI Terms)
+  // Module 19: AI Compendium (5 sections covering 50 AI Terms)
   '19-0': {
     kind: 'compare',
     title: 'Pilar Dasar AI (01-08): ANI vs AGI & Kendali Manusia',
@@ -637,8 +637,8 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
     title: 'Peta Besar Kompendium: Data -> Model -> Manusia -> Masa Depan (38-50)',
     caption: 'Rantai penerapan Multimodal AI & Agent yang wajib dikawal AI Safety & Human Oversight.',
     steps: [
-      { label: 'Multimodal & AI Agent', sub: 'NLP, Vision, Speech + Tool Use sesuai izin', tag: 'Aksi Agen', tone: 'sky' },
-      { label: 'Evaluasi & Anti-Hallucination', sub: 'Uji akurasi, cek sumber & telusuri Explainability', tag: 'Verifikasi', tone: 'amber' },
+      { label: 'Multimodal & AI Agent', sub: 'NLP (bahasa), Vision (gambar), Speech (suara) + Tool Use', tag: 'Aksi Agen', tone: 'sky' },
+      { label: 'Evaluasi & Anti-Hallucination', sub: 'Uji akurasi, cek sumber & telusuri Explainability (alasan output)', tag: 'Verifikasi', tone: 'amber' },
       { label: 'AI Ethics, Safety & Oversight', sub: 'Keadilan, pagar pengaman & tombol Review/Stop manusia', tag: 'Tanggung Jawab', tone: 'emerald' },
     ],
   },
@@ -692,8 +692,286 @@ export const LESSON_DIAGRAMS: Record<string, LessonDiagramSpec> = {
       { label: '04 · 4 Cek Sebelum Upgrade', sub: 'Tinjau Kuota, Fitur Ekspor, Lisensi & Wilayah', tag: 'Keputusan Tepat', tone: 'emerald' },
     ],
   },
+
+  // Practice Lab (Tab 2) visual decision anchors for the 7 case-study modules
+  'practice-1': {
+    kind: 'compare',
+    title: 'Peta Keputusan Kasus: Rumus vs Prediktif vs Generatif',
+    caption: 'Gunakan acuan cepat ini saat menilai setiap kasus pada simulasi di bawah.',
+    columns: [
+      { heading: 'Aturan Pasti', badge: 'Rumus / Kode', tone: 'sky', points: ['Hitung pajak, gaji, validasi digit', 'Logika tetap 100% deterministik'] },
+      { heading: 'Pola Data Lama', badge: 'AI Prediktif / ML', tone: 'amber', points: ['Filter spam, skor fraud, rekomendasi', 'Output berupa label atau angka skor'] },
+      { heading: 'Konten Baru', badge: 'AI Generatif', tone: 'emerald', points: ['Draf SOP, ringkasan, dialog bahasa', 'Butuh review manusia sebelum terbit'] },
+    ],
+  },
+  'practice-3': {
+    kind: 'pillars',
+    title: 'Radar Cek Limitasi LLM Saat Latihan Kasus',
+    caption: 'Identifikasi sumber kegagalan AI dari 4 akar sifat mesinnya sebelum menentukan solusi.',
+    items: [
+      { label: 'Cutoff & Amnesia', sub: 'Tanggal latih usang & tanpa tautan sumber asli', tag: 'Fakta', tone: 'rose' },
+      { label: 'Context Cliff', sub: 'Tengah dokumen panjang (>30%) sering terlewat', tag: 'Memori', tone: 'amber' },
+      { label: 'Sycophancy', sub: 'Cenderung ikut setuju pada asumsi salah user', tag: 'Bias Setuju', tone: 'sky' },
+      { label: 'Prompt Injection', sub: 'Teks luar menyamar jadi perintah sistem', tag: 'Keamanan', tone: 'rose' },
+    ],
+  },
+  'practice-4': {
+    kind: 'flow',
+    title: 'Alur Triase Data Sebelum Masuk AI (UU PDP & ITE)',
+    caption: 'Pisahkan data publik, data pribadi yang harus disamarkan, dan rahasia yang dilarang keluar.',
+    steps: [
+      { label: 'Data Publik', sub: 'Materi umum non-rahasia aman di Cloud AI', tag: 'Jalur Hijau', tone: 'emerald' },
+      { label: 'PII (NIK, Gaji, HP)', sub: 'Ganti jadi kode samaran [Staf-01] sebelum kirim', tag: 'Sanitasi Wajib', tone: 'amber' },
+      { label: 'Rahasia Ketat / Kredensial', sub: 'Password, API key & data sensitif -> Tolak / Lokal', tag: 'Blokir Cloud', tone: 'rose' },
+    ],
+  },
+  'practice-5': {
+    kind: 'pillars',
+    title: '4 Pilar Kendali Kerja 4D Framework',
+    caption: 'Cocokkan setiap skenario praktik dengan pilar 4D yang menjadi titik penentunya.',
+    items: [
+      { label: 'D1 · Delegation', sub: 'Memilah tugas layak AI vs wajib dipegang manusia', tag: 'Pembagian', tone: 'sky' },
+      { label: 'D2 · Description', sub: 'Menulis instruksi, konteks, & format yang jernih', tag: 'Instruksi', tone: 'amber' },
+      { label: 'D3 · Discernment', sub: 'Menguji fakta, logika & celah halusinasi hasil AI', tag: 'Verifikasi', tone: 'emerald' },
+      { label: 'D4 · Diligence', sub: 'Menjaga privasi, etika, lisensi & tanggung jawab', tag: 'Tata Kelola', tone: 'rose' },
+    ],
+  },
+  'practice-8': {
+    kind: 'flow',
+    title: 'Alur Diagnosis: Pilar 4D Bocor -> Perbaiki Blok RCTF-A',
+    caption: 'Telusuri gejala kesalahan output ke akar pilar 4D, lalu betulkan blok RCTF-A yang tepat.',
+    steps: [
+      { label: '1. Deteksi Gejala', sub: 'AI mengarang fakta, salah format, atau bocor PII', tag: 'Diagnosa 4D', tone: 'rose' },
+      { label: '2. Bidik Blok RCTF-A', sub: 'Ubah Role/Task (D1), Context/Format/Aim (D2-D4)', tag: 'Perbaikan', tone: 'amber' },
+      { label: '3. Validasi Ulang', sub: 'Pastikan hasil bebas halusinasi & siap dipakai', tag: 'Siap Kerja', tone: 'emerald' },
+    ],
+  },
+  'practice-19': {
+    kind: 'flow',
+    title: 'Peta Keputusan 50 Kosakata Kompendium',
+    caption: 'Hubungkan keputusan data uji, arsitektur RAG/Fine-Tuning, dan kendali agen di kasus bawah.',
+    steps: [
+      { label: 'Train / Val / Test Split', sub: 'Kunci Test Data agar evaluasi jujur tanpa bocor', tag: 'Data & Uji', tone: 'sky' },
+      { label: 'RAG vs Fine-Tuning', sub: 'RAG untuk fakta dokumen terbaru; FT untuk gaya', tag: 'Arsitektur', tone: 'amber' },
+      { label: 'Agent + Human Oversight', sub: 'Batasi Tool Use dengan izin Review & Stop', tag: 'Keamanan', tone: 'emerald' },
+    ],
+  },
+  'practice-20': {
+    kind: 'flow',
+    title: 'Alur Seleksi Tool: Kebutuhan -> Uji Gratis -> Cek Upgrade',
+    caption: 'Gunakan 4 langkah seleksi ini saat menyelesaikan skenario kasus pemilihan AI tools.',
+    steps: [
+      { label: '01 · Pilih Kebutuhan', sub: 'Cocokkan tugas ke 20 bidang spesialisasi tool', tag: 'Fokus Tugas', tone: 'sky' },
+      { label: '02-03 · Uji Gratis & Audit', sub: 'Tes kuota free lalu cek sumber, izin rapat & kode', tag: 'Verifikasi', tone: 'amber' },
+      { label: '04 · Cek 4 Syarat Upgrade', sub: 'Evaluasi Kuota, Ekspor, Lisensi Komersial & Wilayah', tag: 'Keputusan', tone: 'emerald' },
+    ],
+  },
+
+  // Prompting & Work Guide (Tab 3) visual blueprints for all 20 modules
+  'guide-1': {
+    kind: 'flow',
+    title: 'Pola Evaluasi Produk AI Sebelum Memakai',
+    caption: 'Pilah kebutuhan masalah sebelum memilih aturan pasti, ML prediktif, atau AI generatif.',
+    steps: [
+      { label: '1. Cek Sifat Masalah', sub: 'Butuh hitung pasti, skor pola, atau draf teks?', tag: 'Diagnosa', tone: 'sky' },
+      { label: '2. Pilih Kelas Solusi', sub: 'Rumus Excel/kode, ML klasik, atau LLM modern', tag: 'Tepat Guna', tone: 'amber' },
+      { label: '3. Tetapkan Kontrol Manusia', sub: 'Pastikan ada data uji & titik review hasil', tag: 'Anti-Hype', tone: 'emerald' },
+    ],
+  },
+  'guide-2': {
+    kind: 'compare',
+    title: 'Panduan Cepat Temperature & Efisiensi Token',
+    caption: 'Sesuaikan Temperature dengan jenis tugas serta ringkas prompt untuk menghemat kuota token.',
+    columns: [
+      { heading: 'Temperature Rendah (0.0 - 0.2)', badge: 'Presisi & Data', tone: 'sky', points: ['Ekstrak faktur, tabel, atau format JSON', 'Jawaban konsisten & minim variasi kata'] },
+      { heading: 'Temperature Tinggi (0.7 - 1.0)', badge: 'Eksplorasi Ide', tone: 'amber', points: ['Brainstorming judul, slogan, sudut pandang', 'Padatkan prompt tanpa basa-basi agar hemat token'] },
+    ],
+  },
+  'guide-3': {
+    kind: 'flow',
+    title: 'Formula Calibrated Grounding Anti-Halusinasi',
+    caption: 'Pasang pagar sumber dan klausul ketidakpastian agar AI tidak mengarang jawaban.',
+    steps: [
+      { label: '1. Kunci Sumber Resmi', sub: 'Lampirkan PDF/teks rujukan di awal prompt', tag: 'Grounding', tone: 'sky' },
+      { label: '2. Tambah Klausul Jujur', sub: '"Jawab tidak ditemukan jika absen dari sumber"', tag: 'Anti-Tebak', tone: 'amber' },
+      { label: '3. Verifikasi Fakta Kritis', sub: 'Cek ulang angka, pasal UU & tautan eksternal', tag: 'Akurat', tone: 'emerald' },
+    ],
+  },
+  'guide-4': {
+    kind: 'flow',
+    title: 'Protokol Anonimisasi PII Sebelum Prompting',
+    caption: 'Samarkan identitas pribadi dan rahasia perusahaan sesuai UU PDP sebelum mengirim ke Cloud AI.',
+    steps: [
+      { label: '1. Deteksi Data Sensitif', sub: 'Tandai NIK, gaji, alamat, kontak & nomor rekening', tag: 'Identifikasi', tone: 'rose' },
+      { label: '2. Ganti Kode Samaran', sub: 'Ubah jadi [Karyawan-01], [Vendor-A], [Nominal-X]', tag: 'Sanitasi', tone: 'amber' },
+      { label: '3. Olah & Kembalikan Lokal', sub: 'Proses draf di AI lalu isi identitas asli secara offline', tag: 'Patuh UU PDP', tone: 'emerald' },
+    ],
+  },
+  'guide-5': {
+    kind: 'flow',
+    title: 'Checklist Kerja 30 Detik Berbasis 4D',
+    caption: 'Jalankan audit cepat dari Delegasi hingga Diligence sebelum mengirim output AI ke atasan/klien.',
+    steps: [
+      { label: 'Delegation & Description', sub: 'Tugas layak AI & brief konteks/format jelas', tag: 'Sebelum Kirim', tone: 'sky' },
+      { label: 'Discernment (Cek Fakta)', sub: 'Audit angka, logika & asumsi di hasil draf', tag: 'Sesudah Output', tone: 'amber' },
+      { label: 'Diligence (Tanggung Jawab)', sub: 'Bebas bocor PII & siap dipertanggungjawabkan', tag: 'Finalisasi', tone: 'emerald' },
+    ],
+  },
+  'guide-6': {
+    kind: 'flow',
+    title: 'Anatomi Effective Prompting (Few-Shot + Guardrail)',
+    caption: 'Gabungkan target audiens, 2-3 contoh pola (Few-Shot), dan larangan negatif agar hasil seragam.',
+    steps: [
+      { label: '1. Audiens & Tujuan', sub: 'Tetapkan siapa pembaca & ukuran panjang output', tag: 'Arah Jelas', tone: 'sky' },
+      { label: '2. Beri 2-3 Contoh (Few-Shot)', sub: 'Tunjukkan pola Input -> Kategori yang diinginkan', tag: 'Kunci Pola', tone: 'amber' },
+      { label: '3. Tambah Larangan Negatif', sub: 'Batasi kata/asumsi terlarang -> output konsisten', tag: 'Siap Pakai', tone: 'emerald' },
+    ],
+  },
+  'guide-7': {
+    kind: 'pillars',
+    title: 'Struktur 5 Blok Formula Lengkap RCTF-A',
+    caption: 'Susun prompt kerja profesional secara berurutan dari Role hingga Aim agar minim revisi.',
+    items: [
+      { label: 'R · Role & C · Context', sub: 'Peran ahli + situasi & batasan data kerja', tag: 'Fondasi', tone: 'sky' },
+      { label: 'T · Task', sub: 'Kata kerja perintah spesifik & langkah evaluasi', tag: 'Aksi Inti', tone: 'amber' },
+      { label: 'F · Format', sub: 'Bentuk tabel/JSON/poin & batas panjang', tag: 'Struktur', tone: 'emerald' },
+      { label: 'A · Aim', sub: 'Tujuan akhir & standar keputusan yang disasar', tag: 'Target Mutu', tone: 'amber' },
+    ],
+  },
+  'guide-8': {
+    kind: 'flow',
+    title: 'SOP Perbaikan Prompt Berisiko Tinggi (4D + RCTF-A)',
+    caption: 'Ubah perintah yang terlalu berisiko ("ambil keputusan") menjadi perintah bantu analisis.',
+    steps: [
+      { label: '1. Cek Batas Delegation', sub: 'Hindari menyuruh AI memutus kontrak/skor mutlak', tag: 'Audit D1', tone: 'rose' },
+      { label: '2. Revisi Task & Format', sub: 'Minta matriks bukti + skor draf + catatan risiko', tag: 'Ubah RCTF-A', tone: 'amber' },
+      { label: '3. Keputusan Tetap di Manusia', sub: 'Manajer/tim meninjau bukti sebelum memutuskan', tag: 'Human Control', tone: 'emerald' },
+    ],
+  },
+  'guide-9': {
+    kind: 'flow',
+    title: 'Alur Kerja Google Gemini: Deep Research -> Canvas',
+    caption: 'Gabungkan riset bersitasi, data @Drive, dan penyuntingan split-view di Canvas.',
+    steps: [
+      { label: '1. Deep Research', sub: 'Kumpulkan temuan pasar & tautan sumber resmi', tag: 'Riset Web', tone: 'sky' },
+      { label: '2. Tarik @Drive / Docs', sub: 'Padukan referensi internal tanpa copy-paste manual', tag: 'Workspace', tone: 'amber' },
+      { label: '3. Poles di Canvas', sub: 'Revisi bagian proposal langsung lalu ekspor ke Docs', tag: 'Kolaborasi', tone: 'emerald' },
+    ],
+  },
+  'guide-10': {
+    kind: 'compare',
+    title: 'Pemisahan Ruang Kerja & Privasi di ChatGPT',
+    caption: 'Gunakan Projects untuk memisahkan klien/divisi dan pilih mode chat sesuai sensitivitas data.',
+    columns: [
+      { heading: 'Projects + Custom Instructions', badge: 'Kerja Berkelanjutan', tone: 'emerald', points: ['1 Project = 1 Klien/Proyek terisolasi', 'Simpan file referensi & aturan nada tetap', 'Gunakan Canvas untuk revisi paragraf/kode'] },
+      { heading: 'Temporary Chat & Kontrol Memori', badge: 'Data Sensitif', tone: 'amber', points: ['Pakai Temporary Chat untuk topik lepas sensitif', 'Matikan opsi latihan model pada pengaturan data', 'Tetap sanitasi PII sebelum mengunggah file'] },
+    ],
+  },
+  'guide-11': {
+    kind: 'flow',
+    title: 'Alur Projects + Artifacts pada Anthropic Claude',
+    caption: 'Muat dokumen konteks besar di Project, atur Style, lalu bangun hasil interaktif di Artifacts.',
+    steps: [
+      { label: '1. Siapkan Project 200K+', sub: 'Unggah panduan data & instruksi gaya (Style)', tag: 'Konteks Utuh', tone: 'amber' },
+      { label: '2. Aktifkan Extended Thinking', sub: 'Validasi alur analisis angka sebelum merender UI', tag: 'Penalaran', tone: 'sky' },
+      { label: '3. Render di Artifacts', sub: 'Tinjau komponen/dasbor interaktif di panel kanan', tag: 'Live Preview', tone: 'emerald' },
+    ],
+  },
+  'guide-12': {
+    kind: 'flow',
+    title: 'Alur Audit Dokumen Terikat Sumber (NotebookLM)',
+    caption: 'Bandingkan versi kebijakan secara akurat dengan sitasi klik langsung ke kutipan asli.',
+    steps: [
+      { label: '1. Unggah Sumber Saja', sub: 'Masukkan SOP Lama, SOP Baru & regulasi terkait', tag: 'Sumber Terkunci', tone: 'sky' },
+      { label: '2. Tanya Perbandingan', sub: 'Minta tabel perbedaan pasal + aturan jawab tak tahu', tag: 'Grounded Query', tone: 'amber' },
+      { label: '3. Klik Sitasi [1] [2]', sub: 'Verifikasi kutipan halaman asli lalu simpan Note', tag: 'Terverifikasi', tone: 'emerald' },
+    ],
+  },
+  'guide-13': {
+    kind: 'flow',
+    title: 'Alur Blueprint: AI Studio -> PRD -> Structured Output',
+    caption: 'Turunkan ide fitur menjadi PRD jelas dan skema JSON ketat sebelum Build Mode.',
+    steps: [
+      { label: '1. System Instructions + Temp 0.1', sub: 'Kunci peran arsitek & stabilitas jawaban', tag: 'Workbench', tone: 'sky' },
+      { label: '2. Susun PRD Terstruktur', sub: 'Definisikan User Flow, batasan Scope & kriteria lulus', tag: 'Blueprint', tone: 'amber' },
+      { label: '3. Kunci Skema JSON & Build', sub: 'Ekspor format JSON siap API -> prototipe web', tag: 'Produksi', tone: 'emerald' },
+    ],
+  },
+  'guide-14': {
+    kind: 'flow',
+    title: 'Pola Koneksi MCP Aman (Least Privilege + Elicitation)',
+    caption: 'Batasi ruang lingkup baca terlebih dahulu dan wajibkan jeda izin sebelum aksi tulis.',
+    steps: [
+      { label: '1. Scope Folder Read-Only', sub: 'Izinkan baca folder proyek spesifik, bukan seluruh akun', tag: 'Least Privilege', tone: 'sky' },
+      { label: '2. Isolasi Konten Luar', sub: 'Tolak perintah tersembunyi dari isi email/dokumen', tag: 'Anti-Injection', tone: 'rose' },
+      { label: '3. Jeda Konfirmasi (Write)', sub: 'Wajib persetujuan manusia sebelum kirim/ubah data', tag: 'Elicitation', tone: 'emerald' },
+    ],
+  },
+  'guide-15': {
+    kind: 'flow',
+    title: 'Pola Penulisan SKILL.md yang Hemat & Tajam',
+    caption: 'Optimalkan frontmatter YAML agar Skill terpanggil tepat tanpa salah sasaran (Trigger Hygiene).',
+    steps: [
+      { label: '1. Frontmatter + Negative Trigger', sub: 'Tulis kapan Skill aktif & kapan TIDAK boleh aktif', tag: 'Tier 1 (~100 Token)', tone: 'emerald' },
+      { label: '2. Body SOP Langkah Jelas', sub: 'Tulis prosedur ringkas + format output konsisten', tag: 'Tier 2 (On-Demand)', tone: 'amber' },
+      { label: '3. Lampirkan Template/Skrip', sub: 'Panggil aset pendukung hanya saat tugas dieksekusi', tag: 'Tier 3 (Eksekusi)', tone: 'sky' },
+    ],
+  },
+  'guide-16': {
+    kind: 'pillars',
+    title: 'Checklist Tata Kelola 4 Poin Sebelum Pasang Plugin',
+    caption: 'Audit penerbit, izin akses, tabrakan perintah, dan isolasi akun sebelum menyetujui plugin tim.',
+    items: [
+      { label: '1. Verifikasi Penerbit', sub: 'Pastikan sumber resmi & reputasi developer teraudit', tag: 'Supply-Chain', tone: 'sky' },
+      { label: '2. Cek Least Privilege', sub: 'Tolak plugin yang meminta akses penuh Gmail/Drive', tag: 'Izin Minimal', tone: 'rose' },
+      { label: '3. Atur Namespace', sub: 'Gunakan prefix perintah agar /slash tidak bentrok', tag: 'Organisasi', tone: 'amber' },
+      { label: '4. Uji Sandbox & Review', sub: 'Tes di akun terpisah lalu audit izin secara berkala', tag: 'Governance', tone: 'emerald' },
+    ],
+  },
+  'guide-17': {
+    kind: 'flow',
+    title: 'Strategi Stack Multi-Model Hemat Biaya & Bebas Lock-In',
+    caption: 'Padukan model open-weight privat, router API fallback, dan alat spesialis sesuai tugas.',
+    steps: [
+      { label: '1. Pisahkan Jalur Tugas', sub: 'Rutin/sensitif -> Open-Weight (Qwen); kompleks -> Router', tag: 'Efisiensi', tone: 'sky' },
+      { label: '2. Pasang Fallback & Budget', sub: 'OpenRouter cegah downtime & batasi biaya bulanan', tag: 'Resiliensi', tone: 'amber' },
+      { label: '3. Alat Spesialis + Audit', sub: 'Google Flow/Muse untuk visual, Duck.ai untuk cepat anonim', tag: 'Fleksibel', tone: 'emerald' },
+    ],
+  },
+  'guide-18': {
+    kind: 'flow',
+    title: 'Alur Produktivitas Harian Human-in-the-Loop',
+    caption: 'Biarkan AI menyiapkan draf di tabel/dokumen, lalu manusia memeriksa nada dan fakta sebelum kirim.',
+    steps: [
+      { label: '1. Input Tersanitasi', sub: 'Siapkan kolom metrik tanpa PII sensitif di Sheets', tag: 'Aman UU PDP', tone: 'sky' },
+      { label: '2. AI Susun Draf Massal', sub: 'Hasilkan draf masukan terstruktur per baris', tag: '70% Hemat Waktu', tone: 'amber' },
+      { label: '3. Review Manusia -> Ekspor', sub: 'Staf cek nada & akurasi sebelum Autocrat kirim PDF', tag: '30% Kendali Mutu', tone: 'emerald' },
+    ],
+  },
+  'guide-19': {
+    kind: 'flow',
+    title: 'Struktur Brief Proyek Menggunakan Kosakata Kompendium',
+    caption: 'Gunakan istilah presisi agar tim teknis & AI memahami arsitektur, evaluasi, dan kontrolnya.',
+    steps: [
+      { label: '1. Data & Evaluasi', sub: 'Tetapkan Dataset, Validation/Test Split & metrik akurasi', tag: 'Hulu Data', tone: 'sky' },
+      { label: '2. Arsitektur Jawaban', sub: 'Pilih Embedding + Vector DB + RAG atau Fine-Tuning', tag: 'Desain LLM', tone: 'amber' },
+      { label: '3. Safety & Oversight', sub: 'Antisipasi Hallucination & tetapkan titik Review/Stop', tag: 'Tata Kelola', tone: 'emerald' },
+    ],
+  },
+  'guide-20': {
+    kind: 'flow',
+    title: 'Alur Audit Stack 2-4 Tool Spesialis Tanpa FOMO',
+    caption: 'Gabungkan 2-4 tool gratis/freemium terbaik per alur kerja sambil menjaga cek sumber & lisensi.',
+    steps: [
+      { label: '1. Riset -> Dokumen', sub: 'Perplexity/Consensus (cek sitasi) -> NotebookLM', tag: 'Akurasi', tone: 'sky' },
+      { label: '2. Produksi -> Bahasa', sub: 'Gamma/Canva/Cursor -> LanguageTool/DeepL', tag: 'Eksekusi', tone: 'amber' },
+      { label: '3. Audit Paket Gratis', sub: 'Cek watermark, izin rekam rapat, lisensi & kuota', tag: 'Hemat Anggaran', tone: 'emerald' },
+    ],
+  },
 };
 
-export function getLessonDiagram(moduleId: number, sectionIndex: number): LessonDiagramSpec | undefined {
-  return LESSON_DIAGRAMS[`${moduleId}-${sectionIndex}`];
+export function getLessonDiagram(keyOrModuleId: number | string, sectionIndex = 0): LessonDiagramSpec | undefined {
+  return typeof keyOrModuleId === 'string'
+    ? LESSON_DIAGRAMS[keyOrModuleId]
+    : LESSON_DIAGRAMS[`${keyOrModuleId}-${sectionIndex}`];
 }

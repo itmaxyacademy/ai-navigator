@@ -2540,7 +2540,7 @@
             }
           ],
           "correctOptionId": "a",
-          "explanation": "Bersihkan seluruh data pribadi pengenal (PII — Personally Identifiable Information) di Context menjadi label netral sebelum prompt dikirim ke model."
+          "explanation": "Bersihkan seluruh data pribadi pengenal (PII: Personally Identifiable Information) di Context menjadi label netral sebelum prompt dikirim ke model."
         },
         {
           "id": "m8-cp1",
@@ -6465,6 +6465,968 @@
           ],
           "correctOptionId": "a",
           "explanation": "Prinsip desain menyeluruh (Universal Design) dan kerangka PREP memastikan materi disajikan dalam beberapa bentuk agar bisa diakses oleh beragam latar belakang peserta."
+        }
+      ]
+    },
+    {
+      "moduleId": 19,
+      "moduleName": "Modul 19: AI Compendium: 50 Kosakata AI",
+      "questions": [
+        {
+          "id": "m19-dd1",
+          "questionType": "drag-drop",
+          "question": "Ronde 1 (Dasar AI & Manusia): Seret atau pilih kartu berikut lalu pasangkan ke definisi & analogi yang tepat.",
+          "options": [
+            {
+              "id": "sistem-ai",
+              "text": "Sistem AI"
+            },
+            {
+              "id": "ani",
+              "text": "Artificial Narrow Intelligence (ANI)"
+            },
+            {
+              "id": "agi",
+              "text": "Artificial General Intelligence (AGI)"
+            },
+            {
+              "id": "hitl",
+              "text": "Human-in-the-Loop"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "sistem-ai",
+              "term": "Sistem AI",
+              "match": "Gabungan model, data, aplikasi, dan aturan. Bayangkan: model adalah mesin, istilah ini mencakup seluruh bagian agar berguna."
+            },
+            {
+              "id": "ani",
+              "term": "Artificial Narrow Intelligence (ANI)",
+              "match": "AI khusus yang sangat tajam untuk satu jenis pekerjaan tertentu, seperti menerjemahkan bahasa atau mengenali wajah."
+            },
+            {
+              "id": "agi",
+              "term": "Artificial General Intelligence (AGI)",
+              "match": "Istilah untuk AI hipotetis serbaguna yang dapat berpindah dari masalah sains, perencanaan, hingga kreatif secara luas."
+            },
+            {
+              "id": "hitl",
+              "term": "Human-in-the-Loop",
+              "match": "Pendekatan melibatkan manusia untuk memeriksa draf AI sebelum digunakan agar hasil tetap akurat dan aman."
+            }
+          ],
+          "explanation": "Dasar AI memisahkan antara model (mesin tunggal) dan Sistem AI (keseluruhan komponen), membedakan ANI nyata vs AGI hipotetis, serta menempatkan manusia sebagai peninjau akhir."
+        },
+        {
+          "id": "m19-dd2",
+          "questionType": "drag-drop",
+          "question": "Ronde 2 (Data & Proses Belajar): Pasangkan istilah pengolahan data dan arsitektur belajar berikut ke makna yang sesuai.",
+          "options": [
+            {
+              "id": "dataset",
+              "text": "Dataset"
+            },
+            {
+              "id": "label",
+              "text": "Label"
+            },
+            {
+              "id": "bias-data",
+              "text": "Bias Data"
+            },
+            {
+              "id": "deep-learning",
+              "text": "Deep Learning"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "dataset",
+              "term": "Dataset",
+              "match": "Kumpulan data terstruktur untuk tujuan tertentu. Bayangkan: album contoh yang dipakai untuk mempelajari suatu tugas."
+            },
+            {
+              "id": "label",
+              "term": "Label",
+              "match": "Keterangan kategori sebuah contoh data. Bayangkan: nama seperti \"kucing\" atau \"anjing\" yang ditempel pada foto."
+            },
+            {
+              "id": "bias-data",
+              "term": "Bias Data",
+              "match": "Ketimpangan contoh belajar sehingga sistem akurat bagi satu kelompok tetapi kurang adil bagi kelompok lain."
+            },
+            {
+              "id": "deep-learning",
+              "term": "Deep Learning",
+              "match": "Jenis Machine Learning dengan banyak lapisan pemeriksaan bertahap dari ciri sederhana hingga pola yang rumit."
+            }
+          ],
+          "explanation": "Data berkualitas membutuhkan Dataset seimbang, Label yang tepat (untuk supervised), kewaspadaan terhadap Bias Data, dan lapisan bertingkat pada Deep Learning."
+        },
+        {
+          "id": "m19-dd3",
+          "questionType": "drag-drop",
+          "question": "Ronde 3 (Model & Pelatihan): Pasangkan metode belajar dan tahapan evaluasi model berikut secara akurat.",
+          "options": [
+            {
+              "id": "supervised",
+              "text": "Supervised Learning"
+            },
+            {
+              "id": "unsupervised",
+              "text": "Unsupervised Learning"
+            },
+            {
+              "id": "reinforcement",
+              "text": "Reinforcement Learning"
+            },
+            {
+              "id": "inference",
+              "text": "Inference"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "supervised",
+              "term": "Supervised Learning",
+              "match": "Metode belajar menggunakan kartu contoh data yang sudah dilengkapi label jawaban sebelumnya."
+            },
+            {
+              "id": "unsupervised",
+              "term": "Unsupervised Learning",
+              "match": "Metode belajar mengelompokkan benda atau pola data serupa tanpa diberi tahu nama kategorinya lebih dulu."
+            },
+            {
+              "id": "reinforcement",
+              "term": "Reinforcement Learning",
+              "match": "Belajar memilih tindakan lewat percobaan dan umpan balik berupa penghargaan (+1) atau penalti (-1)."
+            },
+            {
+              "id": "inference",
+              "term": "Inference",
+              "match": "Tahap memakai model yang sudah selesai dilatih untuk menghasilkan prediksi atas input baru (ujian nyata setelah belajar)."
+            }
+          ],
+          "explanation": "Ketiga metode pelatihan (Supervised, Unsupervised, Reinforcement) membentuk parameter model saat training, lalu dipakai saat fase Inference."
+        },
+        {
+          "id": "m19-dd4",
+          "questionType": "drag-drop",
+          "question": "Ronde 4 (AI Generatif, Vector & RAG): Pasangkan kosakata inti teknologi LLM modern ke perannya masing-masing.",
+          "options": [
+            {
+              "id": "token",
+              "text": "Token"
+            },
+            {
+              "id": "context-window",
+              "text": "Context Window"
+            },
+            {
+              "id": "vector-db",
+              "text": "Vector Database"
+            },
+            {
+              "id": "rag",
+              "text": "Retrieval-Augmented Generation (RAG)"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "token",
+              "term": "Token",
+              "match": "Potongan kecil teks (kata, suku kata, tanda baca) hasil pemecahan kalimat sebelum diproses LLM (Large Language Model / model bahasa AI)."
+            },
+            {
+              "id": "context-window",
+              "term": "Context Window",
+              "match": "Batas kapasitas ruang kerja (jumlah token) yang sanggup ditampung model dalam satu percakapan atau tugas."
+            },
+            {
+              "id": "vector-db",
+              "term": "Vector Database",
+              "match": "Perpustakaan digital penyimpan representasi angka (embedding) untuk mencari informasi berdasarkan kemiripan makna."
+            },
+            {
+              "id": "rag",
+              "term": "Retrieval-Augmented Generation (RAG)",
+              "match": "Pendekatan asisten membuka dokumen referensi tepercaya terlebih dahulu sebelum menyusun jawaban akhir."
+            }
+          ],
+          "explanation": "LLM memproses teks sebagai Token di dalam Context Window terbatas, sedangkan Embedding + Vector Database + RAG memasok fakta dari dokumen tepercaya."
+        },
+        {
+          "id": "m19-dd5",
+          "questionType": "drag-drop",
+          "question": "Ronde 5 (Penerapan, Agen & Tanggung Jawab): Pasangkan konsep penerapan dan tata kelola AI berikut dengan benar.",
+          "options": [
+            {
+              "id": "multimodal",
+              "text": "Multimodal AI"
+            },
+            {
+              "id": "tool-use",
+              "text": "Tool Use"
+            },
+            {
+              "id": "hallucination",
+              "text": "Hallucination"
+            },
+            {
+              "id": "human-oversight",
+              "text": "Human Oversight"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "multimodal",
+              "term": "Multimodal AI",
+              "match": "Sistem AI terpadu yang mampu memproses beberapa jenis data sekaligus seperti membaca teks sekaligus menganalisis gambar."
+            },
+            {
+              "id": "tool-use",
+              "term": "Tool Use",
+              "match": "Kemampuan agen AI memakai kalkulator, pencarian, atau aplikasi lain dalam batasan izin akses untuk menyelesaikan tugas."
+            },
+            {
+              "id": "hallucination",
+              "term": "Hallucination",
+              "match": "Kondisi AI menghasilkan jawaban lancar yang meyakinkan tetapi keliru secara fakta dan tidak didukung sumber."
+            },
+            {
+              "id": "human-oversight",
+              "term": "Human Oversight",
+              "match": "Pengawasan manusia (tombol Review & Stop) agar pilot otomatis AI tetap patuh pada aturan, etika, dan kebutuhan."
+            }
+          ],
+          "explanation": "Semakin canggih Multimodal AI dan Tool Use pada agen, semakin penting mewaspadai Hallucination serta menjaga AI Safety dan Human Oversight."
+        },
+        {
+          "id": "m19-cp1",
+          "question": "Dalam Kompendium bagian Data & Model, mengapa Test Data harus dipisah dan dikunci selama proses pelatihan maupun penyetelan model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Agar ukuran file model menjadi lebih kecil ketika disimpan di perangkat mobile"
+            },
+            {
+              "id": "b",
+              "text": "Karena Test Data berfungsi seperti soal ujian akhir yang belum pernah dilihat saat belajar untuk mengukur kinerja nyata model"
+            },
+            {
+              "id": "c",
+              "text": "Supaya label data pelatihan bisa dihapus otomatis setelah proses training selesai"
+            },
+            {
+              "id": "d",
+              "text": "Agar model dapat menebak jawaban hanya berdasarkan satu kelompok bias data saja"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Test Data dianalogikan sebagai ujian akhir memakai soal baru yang tidak dipakai saat belajar, sehingga hasil evaluasinya jujur dan objektif."
+        },
+        {
+          "id": "m19-cp2",
+          "question": "Sebuah klinik memiliki 200 halaman SOP terbaru yang berubah tiap 3 bulan. Pendekatan mana yang paling tepat agar AI menjawab akurat sesuai SOP terbaru?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mematikan fitur Human Oversight agar model menjawab lebih cepat"
+            },
+            {
+              "id": "b",
+              "text": "Menggunakan Retrieval-Augmented Generation (RAG) dengan Vector Database berisi SOP terbaru"
+            },
+            {
+              "id": "c",
+              "text": "Memperkecil Context Window menjadi 10 token agar AI menjawab satu kata"
+            },
+            {
+              "id": "d",
+              "text": "Memaksa model menebak tanpa dokumen referensi melalui Temperature maksimal"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "RAG mencari potongan dokumen SOP relevan di Vector Database sebelum model menyusun jawaban, cocok untuk informasi yang sering diperbarui tanpa perlu melatih ulang bobot model (Fine-Tuning)."
+        },
+        {
+          "id": "m19-cp3",
+          "question": "Saat AI Agent diberikan akses Tool Use untuk mengirim tagihan atau email otomatis ke pelanggan, prinsip apa yang wajib menyertainya menurut Kompendium?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Melepas pengawasan manusia penuh karena AI Agent pasti bebas dari Hallucination"
+            },
+            {
+              "id": "b",
+              "text": "Menghapus Explainability agar pengguna tidak melihat alasan di balik hasil AI"
+            },
+            {
+              "id": "c",
+              "text": "Menerapkan AI Safety, batas izin akses, serta tombol Review/Stop dalam Human Oversight"
+            },
+            {
+              "id": "d",
+              "text": "Mengganti seluruh data terstruktur menjadi teks acak tanpa label"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Kemampuan AI Agent bergantung pada akses dan batasan yang diberikan; AI Safety dan Human Oversight menjaga kendali manusia tetap aktif."
+        },
+        {
+          "id": "m19-q9",
+          "question": "Tim HR melatih model penyaring pelamar kerja hanya memakai data historis karyawan dari satu kota besar saja. Akibatnya, pelamar berkualitas dari daerah lain sering mendapat skor rendah. Masalah Kompendium apa yang sedang terjadi?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bias Data, karena ketimpangan perwakilan contoh belajar membuat sistem kurang adil bagi kelompok yang kurang terwakili."
+            },
+            {
+              "id": "b",
+              "text": "Token Overflow, karena nama kota di luar daerah terlalu panjang untuk diproses model."
+            },
+            {
+              "id": "c",
+              "text": "Text-to-Speech Drift, karena CV pelamar tidak diubah menjadi rekaman suara terlebih dahulu."
+            },
+            {
+              "id": "d",
+              "text": "Otomasi Penuh, karena sistem menolak menyimpan data tanpa koneksi internet."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Bias Data terjadi ketika contoh data pelatihan tidak seimbang atau hanya mewakili satu kelompok tertentu sehingga hasilnya tidak adil bagi kelompok lain."
+        },
+        {
+          "id": "m19-q10",
+          "question": "Dalam pembagian data pelatihan model AI, apa perbedaan fungsi Validation Data dibandingkan Training Data dan Test Data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Validation Data adalah data publik yang langsung dipakai oleh pelanggan setelah sistem dirilis."
+            },
+            {
+              "id": "b",
+              "text": "Validation Data dipakai selama pengembangan untuk menyetel dan mengecek arah belajar model (seperti try-out), bukan sebagai soal latihan utama maupun ujian akhir."
+            },
+            {
+              "id": "c",
+              "text": "Validation Data hanya berisi daftar password pengguna yang disembunyikan dari tim pengembang."
+            },
+            {
+              "id": "d",
+              "text": "Validation Data dipakai untuk menghapus seluruh Label dari dataset supaya berubah menjadi Unsupervised Learning."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Training Data adalah soal latihan, Validation Data adalah try-out untuk menyetel parameter selama pengembangan, sedangkan Test Data dikunci untuk ujian akhir."
+        },
+        {
+          "id": "m19-q11",
+          "question": "Sebuah aplikasi pencarian kebijakan perusahaan tetap bisa menemukan pasal tentang \"cuti melahirkan\" meskipun pengguna mengetik kata kunci \"izin persalinan\" yang katanya berbeda. Pasangan teknologi Kompendium mana yang memungkinkan pencarian berdasarkan kemiripan makna ini?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speech Recognition dan Text-to-Speech yang membacakan isi dokumen keras-keras."
+            },
+            {
+              "id": "b",
+              "text": "Artificial Narrow Intelligence (ANI) yang menebak nomor halaman secara acak."
+            },
+            {
+              "id": "c",
+              "text": "Embedding (mengubah makna teks menjadi angka vektor) yang disimpan dan dicari lewat Vector Database."
+            },
+            {
+              "id": "d",
+              "text": "Reinforcement Learning yang memberi penalti setiap kali kata kunci tidak sama persis."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Embedding mengubah makna teks menjadi koordinat vektor di peta semantik, lalu Vector Database mencari potongan teks dengan kemiripan makna terdekat."
+        },
+        {
+          "id": "m19-q12",
+          "question": "Kapan tim sebaiknya memilih Fine-Tuning dibanding hanya mengandalkan RAG (Retrieval-Augmented Generation)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ketika isi aturan berubah setiap minggu dan jawaban harus selalu mengutip nomor halaman dokumen terbaru."
+            },
+            {
+              "id": "b",
+              "text": "Ketika tim ingin melatih lanjutan model agar konsisten mengikuti gaya bahasa, format khusus, atau pola tugas spesifik."
+            },
+            {
+              "id": "c",
+              "text": "Ketika tim sama sekali tidak memiliki data contoh maupun anggaran pelatihan ulang model."
+            },
+            {
+              "id": "d",
+              "text": "Ketika tim ingin memperkecil Context Window supaya model melupakan instruksi pengguna."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Fine-Tuning melatih lanjutan bobot model dengan contoh khusus agar mahir pada gaya atau tugas tertentu, sedangkan RAG lebih cocok untuk fakta dokumen yang sering berubah."
+        },
+        {
+          "id": "m19-q13",
+          "question": "Sebuah bank menolak memakai model persetujuan kredit berbentuk \"kotak hitam\" karena tim audit dan nasabah berhak mengetahui faktor apa saja yang memengaruhi skor keputusan. Konsep Kompendium mana yang sedang ditegakkan bank tersebut?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Context Window, yakni memperbesar jumlah token pada pesan penolakan kredit."
+            },
+            {
+              "id": "b",
+              "text": "Hallucination, yakni membiarkan AI mengarang alasan penolakan yang terdengar sopan."
+            },
+            {
+              "id": "c",
+              "text": "Unsupervised Learning, yakni menghapus seluruh riwayat transaksi nasabah."
+            },
+            {
+              "id": "d",
+              "text": "Explainability, yaitu menelusuri faktor masukan dan parameter di balik keluaran AI agar keputusan dapat dijelaskan."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Explainability membantu manusia menelusuri data masukan dan faktor penting yang memengaruhi keluaran AI sehingga sistem tidak menjadi kotak hitam yang tak bisa dipertanggungjawabkan."
+        },
+        {
+          "id": "m19-q14",
+          "question": "Dalam Kompendium bagian Evaluasi Model, aspek apa saja yang harus diuji sebelum sistem AI layak diandalkan di pekerjaan nyata?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hanya keindahan tampilan antarmuka dan animasi tombol saat demo di depan pimpinan."
+            },
+            {
+              "id": "b",
+              "text": "Panjang jawaban yang selalu melebihi 1.000 kata agar terlihat meyakinkan."
+            },
+            {
+              "id": "c",
+              "text": "Akurasi, presisi, kecepatan, dan keandalan model di berbagai kondisi uji."
+            },
+            {
+              "id": "d",
+              "text": "Jumlah istilah teknis berbahasa Inggris yang berhasil dipakai di dalam prompt."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Evaluasi Model menguji kinerja nyata AI di berbagai skenario dari sisi Akurasi, Presisi, Kecepatan, dan Keandalan, bukan sekadar tampilan luarnya."
+        },
+        {
+          "id": "m19-q15",
+          "question": "Apa perbedaan mendasar antara Computer Vision, NLP (Natural Language Processing), dan Speech Recognition dalam kelompok Modalitas AI?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Computer Vision menganalisis gambar/video, NLP memproses bahasa teks manusia, dan Speech Recognition mengubah ucapan suara menjadi teks."
+            },
+            {
+              "id": "b",
+              "text": "Ketiganya adalah istilah lain untuk Vector Database yang menyimpan tabel keuangan Excel."
+            },
+            {
+              "id": "c",
+              "text": "Computer Vision khusus memblokir prompt injection, sedangkan NLP dan Speech Recognition hanya untuk desain poster."
+            },
+            {
+              "id": "d",
+              "text": "Speech Recognition hanya bekerja pada foto cetak, sementara Computer Vision khusus menghitung potongan pajak."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Masing-masing modalitas menangani indra berbeda: Computer Vision untuk gambar/video, NLP untuk teks bahasa, dan Speech Recognition untuk suara menjadi teks."
+        }
+      ]
+    },
+    {
+      "moduleId": 20,
+      "moduleName": "Modul 20: AI Tools Terbaik untuk 20 Bidang",
+      "questions": [
+        {
+          "id": "m20-dd1",
+          "questionType": "drag-drop",
+          "question": "Ronde 1 (Riset, PDF & Penulisan): Seret atau pilih kartu AI Tool berikut lalu pasangkan ke fungsi utamanya yang tepat.",
+          "options": [
+            {
+              "id": "perplexity",
+              "text": "Perplexity"
+            },
+            {
+              "id": "elicit-consensus",
+              "text": "Consensus & Elicit"
+            },
+            {
+              "id": "notebooklm",
+              "text": "NotebookLM"
+            },
+            {
+              "id": "languagetool",
+              "text": "LanguageTool"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "perplexity",
+              "term": "Perplexity",
+              "match": "Pencarian web berbantuan AI lengkap dengan tautan rujukan (tetap cek sumber asli untuk angka & berita terbaru)."
+            },
+            {
+              "id": "elicit-consensus",
+              "term": "Consensus & Elicit",
+              "match": "Penelusuran literatur ilmiah untuk mencari jawaban berdasar studi akademik dan merangkum penelitian."
+            },
+            {
+              "id": "notebooklm",
+              "term": "NotebookLM",
+              "match": "Knowledge base untuk tanya-jawab dan ringkasan terikat pada dokumen sumber yang kita unggah sendiri."
+            },
+            {
+              "id": "languagetool",
+              "term": "LanguageTool",
+              "match": "Pemeriksa ejaan dan tata bahasa multibahasa untuk menjaga kualitas tulisan sebelum terbit."
+            }
+          ],
+          "explanation": "Bidang 02-05 memisahkan pencarian web bersitasi (Perplexity), riset jurnal akademik (Consensus/Elicit), dialog dokumen sendiri (NotebookLM), dan penyuntingan tata bahasa (LanguageTool)."
+        },
+        {
+          "id": "m20-dd2",
+          "questionType": "drag-drop",
+          "question": "Ronde 2 (Kreatif, Slide, Video & Audio): Pasangkan setiap AI Tool berikut ke kegunaan dan catatan praktisnya.",
+          "options": [
+            {
+              "id": "gamma",
+              "text": "Gamma"
+            },
+            {
+              "id": "ideogram-firefly",
+              "text": "Ideogram / Adobe Firefly"
+            },
+            {
+              "id": "elevenlabs",
+              "text": "ElevenLabs"
+            },
+            {
+              "id": "suno-udio",
+              "text": "Suno / Udio"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "gamma",
+              "term": "Gamma",
+              "match": "Pembuat dek materi presentasi otomatis dari prompt atau kerangka outline (periksa alur cerita & kepadatan teks)."
+            },
+            {
+              "id": "ideogram-firefly",
+              "term": "Ideogram / Adobe Firefly",
+              "match": "Generasi gambar AI (Ideogram unggul untuk teks di desain; Firefly unggul pengeditan visual dengan cek kuota & syarat komersial)."
+            },
+            {
+              "id": "elevenlabs",
+              "term": "ElevenLabs",
+              "match": "Generasi suara digital / text-to-speech realistis dengan kuota gratis tertentu."
+            },
+            {
+              "id": "suno-udio",
+              "term": "Suno / Udio",
+              "match": "Generasi musik dari instruksi teks yang wajib dicek hak penggunaan & lisensinya sebelum komersialisasi."
+            }
+          ],
+          "explanation": "Tool kreatif menuntut kecermatan memilih spesialisasi (slide, visual/teks, suara, musik) serta mengecek watermark, resolusi, dan lisensi komersial."
+        },
+        {
+          "id": "m20-dd3",
+          "questionType": "drag-drop",
+          "question": "Ronde 3 (Coding, No-Code, Rapat & Data): Pasangkan setiap tool produktivitas teknis berikut ke peran yang benar.",
+          "options": [
+            {
+              "id": "cursor-copilot",
+              "text": "Cursor / GitHub Copilot"
+            },
+            {
+              "id": "lovable-bolt",
+              "text": "Lovable / Bolt.new / v0"
+            },
+            {
+              "id": "fathom-tldv",
+              "text": "Fathom / tl;dv"
+            },
+            {
+              "id": "julius-colab",
+              "text": "Google Colab / Julius AI"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "cursor-copilot",
+              "term": "Cursor / GitHub Copilot",
+              "match": "Coding assistant dan editor berkecerdasan AI untuk mempercepat penulisan kode (wajib uji & tinjau keamanan)."
+            },
+            {
+              "id": "lovable-bolt",
+              "term": "Lovable / Bolt.new / v0",
+              "match": "No-code & web builder (pembuat aplikasi dan halaman web dari perintah teks tanpa perlu menulis kode rumit dari nol)."
+            },
+            {
+              "id": "fathom-tldv",
+              "term": "Fathom / tl;dv",
+              "match": "Asisten perekam dan perangkum rapat daring (pastikan peserta rapat mengetahui & menyetujui perekaman)."
+            },
+            {
+              "id": "julius-colab",
+              "term": "Google Colab / Julius AI",
+              "match": "Alat bantu analisis dataset (olah tabel data), catatan Python di cloud, serta tanya-jawab membaca angka sebelum cek ulang rumusnya."
+            }
+          ],
+          "explanation": "Bidang 12-16 menjembatani penulisan kode, prototipe aplikasi web, notulen rapat berpersetujuan, hingga analisis data kuantitatif."
+        },
+        {
+          "id": "m20-dd4",
+          "questionType": "drag-drop",
+          "question": "Ronde 4 (Marketing, Media Sosial, Bahasa & Belajar): Pasangkan setiap AI Tool berikut ke perannya.",
+          "options": [
+            {
+              "id": "google-trends",
+              "text": "Google Trends & HubSpot"
+            },
+            {
+              "id": "buffer-metricool",
+              "text": "Buffer / Metricool"
+            },
+            {
+              "id": "deepl",
+              "text": "DeepL"
+            },
+            {
+              "id": "khanmigo-quizlet",
+              "text": "Khanmigo / Quizlet"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "google-trends",
+              "term": "Google Trends & HubSpot",
+              "match": "Eksplorasi tren pencarian dan otomasi marketing yang perlu diuji memakai analitik serta sumber primer."
+            },
+            {
+              "id": "buffer-metricool",
+              "term": "Buffer / Metricool",
+              "match": "Penjadwalan, pengelolaan kalender konten, dan analitik performa media sosial lintas kanal."
+            },
+            {
+              "id": "deepl",
+              "term": "DeepL",
+              "match": "Alat terjemahan teks bernuansa alami (untuk dokumen penting, tetap cek istilah teknis dalam konteks)."
+            },
+            {
+              "id": "khanmigo-quizlet",
+              "term": "Khanmigo / Quizlet",
+              "match": "Alat tutor belajar mandiri dan kartu latihan interaktif dengan penjelasan bertahap yang dicocokkan ke materi."
+            }
+          ],
+          "explanation": "Bidang 17-20 mendukung riset pasar, kalender media sosial, terjemahan bernuansa tepat, dan pembelajaran mandiri bertahap."
+        },
+        {
+          "id": "m20-dd5",
+          "questionType": "drag-drop",
+          "question": "Ronde 5 (Prinsip Penutup Seleksi Tool): Pasangkan 4 tahapan seleksi AI tool gratis hingga upgrade ke artinya yang tepat.",
+          "options": [
+            {
+              "id": "step-need",
+              "text": "01 · Pilih Kebutuhan"
+            },
+            {
+              "id": "step-free",
+              "text": "02 · Uji Paket Gratis"
+            },
+            {
+              "id": "step-verify",
+              "text": "03 · Verifikasi Hasil"
+            },
+            {
+              "id": "step-upgrade",
+              "text": "04 · Cek Sebelum Upgrade"
+            }
+          ],
+          "correctOptionId": "drag-drop",
+          "matchPairs": [
+            {
+              "id": "step-need",
+              "term": "01 · Pilih Kebutuhan",
+              "match": "Menentukan pekerjaan spesifik yang ingin diselesaikan terlebih dahulu, bukan memilih karena alat sedang populer."
+            },
+            {
+              "id": "step-free",
+              "term": "02 · Uji Paket Gratis",
+              "match": "Mengetes alur kerja nyata memakai kuota free/freemium sebelum mengeluarkan biaya langganan."
+            },
+            {
+              "id": "step-verify",
+              "term": "03 · Verifikasi Hasil",
+              "match": "Mengaudit akurasi fakta, rumus, kutipan, serta konsistensi keluaran agar layak dipakai di pekerjaan nyata."
+            },
+            {
+              "id": "step-upgrade",
+              "term": "04 · Cek Sebelum Upgrade",
+              "match": "Evaluasi batas Kuota, Fitur Ekspor, Lisensi komersial, dan Ketersediaan Wilayah bila paket gratis menghambat."
+            }
+          ],
+          "explanation": "Mengikuti urutan Pilih kebutuhan -> Uji paket gratis -> Verifikasi hasil -> Evaluasi 4 faktor sebelum upgrade menjaga tim hemat anggaran dan aman regulasi."
+        },
+        {
+          "id": "m20-cp1",
+          "question": "Mengacu halaman Penutup panduan \"AI Tools Terbaik untuk Berbagai Bidang\", bagaimana urutan pendekatan yang disarankan sebelum berlangganan paket AI berbayar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Langsung berlangganan 5 tool paling viral di media sosial agar tim terlihat modern"
+            },
+            {
+              "id": "b",
+              "text": "Pilih kebutuhan pekerjaan -> uji paket gratis -> verifikasi kualitas hasil -> upgrade hanya bila batas paket menghambat"
+            },
+            {
+              "id": "c",
+              "text": "Gunakan hanya satu tool gambar AI untuk mengerjakan laporan keuangan, coding, dan transkripsi rapat"
+            },
+            {
+              "id": "d",
+              "text": "Lewati pemeriksaan lisensi komersial dan watermark agar konten bisa langsung diiklankan"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Keputusan memilih tool harus berangkat dari pekerjaan yang ingin diselesaikan, diuji dulu di tier gratis, diverifikasi hasilnya, lalu dievaluasi kuota, ekspor, lisensi, dan wilayah sebelum upgrade."
+        },
+        {
+          "id": "m20-cp2",
+          "question": "Seorang analis tim berencana memakai asisten rapat AI (Otter.ai / Fathom / tl;dv) sekaligus mempublikasikan visual musik AI (Suno / Udio) untuk iklan berbayar. Dua pemeriksaan wajib apa yang sering terlupa?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mengganti tema warna aplikasi dan menghapus seluruh catatan rapat lama"
+            },
+            {
+              "id": "b",
+              "text": "Menyetel volume speaker laptop ke 100% dan menghapus ekstensi browser"
+            },
+            {
+              "id": "c",
+              "text": "Memastikan peserta rapat setuju direkam dan mengecek hak lisensi komersial audio sebelum publikasi"
+            },
+            {
+              "id": "d",
+              "text": "Membagikan tautan video mentah ke forum publik tanpa meninjau fakta maupun izin hak cipta"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Bidang Audio/Rapat mewajibkan persetujuan perekaman peserta, sementara bidang Musik/Gambar AI mewajibkan pengecekan hak penggunaan dan lisensi komersial."
+        },
+        {
+          "id": "m20-cp3",
+          "question": "Ketika memakai tool Web Search / Academic Research (Perplexity, Elicit) dan Analisis Data (Julius AI, ChatGPT, Colab), langkah validasi mana yang wajib dipertahankan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Membuka tautan sumber asli/paper serta memeriksa data, rumus, dan asumsi perhitungan sebelum keputusan diambil"
+            },
+            {
+              "id": "b",
+              "text": "Mempercayai seluruh angka kutipan dari ringkasan AI karena semua tool pencarian otomatis 100% akurat"
+            },
+            {
+              "id": "c",
+              "text": "Menonaktifkan sitasi sumber supaya ringkasan terlihat lebih pendek di slide presentasi"
+            },
+            {
+              "id": "d",
+              "text": "Mengunggah rahasia dagang ke akun publik tanpa membaca syarat privasi paket gratis"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "AI mempercepat penelusuran dan eksplorasi, tetapi verifikasi tautan sumber asli, kutipan paper, rumus, dan asumsi tetap tanggung jawab manusia."
+        },
+        {
+          "id": "m20-q9",
+          "question": "Tim produk hanya memiliki anggaran nol rupiah, tetapi perlu membuat prototipe halaman web cepat dari perintah teks lalu berencana memindahkan kodenya ke repositori tim. Sebelum memilih tool No-Code & Website Builder (Lovable, Bolt.new, Replit, v0, Framer) paket gratis, hal apa yang paling krusial diperiksa?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Warna logo aplikasi pembuat website agar serasi dengan tema presentasi kantor."
+            },
+            {
+              "id": "b",
+              "text": "Batas kredit gratis, hak publikasi proyek, serta apakah paket gratis mengizinkan fitur ekspor kode penuh."
+            },
+            {
+              "id": "c",
+              "text": "Apakah aplikasi tersebut juga menyediakan fitur pembuatan lagu latar iklan otomatis."
+            },
+            {
+              "id": "d",
+              "text": "Apakah seluruh kode yang dihasilkan AI dijamin bebas celah keamanan tanpa perlu diuji lagi."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Pada Bidang 13 (No-Code & Website Builder), tim harus mewaspadai batas kredit gratis, hak publikasi, dan ketersediaan fitur ekspor kode sebelum bergantung penuh pada satu platform."
+        },
+        {
+          "id": "m20-q10",
+          "question": "Desainer UMKM ingin membuat poster promosi berisi teks promo \"DISKON 50% HARI INI\" memakai generator gambar AI gratis. Berdasarkan panduan Bidang 08 (Generasi Gambar AI), tool mana yang unggul untuk tipografi teks di dalam gambar dan cek apa yang wajib dilakukan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Memakai Ideogram yang unggul untuk teks di desain, lalu mengecek kuota kredit, watermark, dan hak penggunaan komersial."
+            },
+            {
+              "id": "b",
+              "text": "Memakai tool transkripsi suara Otter.ai agar teks promo otomatis berubah menjadi poster cetak."
+            },
+            {
+              "id": "c",
+              "text": "Memakai gambar dari paket uji coba ber-watermark lalu langsung memasangnya ke iklan berbayar."
+            },
+            {
+              "id": "d",
+              "text": "Mengabaikan lisensi komersial karena semua gambar buatan AI otomatis bebas hak pakai untuk iklan."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Bidang 08 mencatat Ideogram unggul untuk teks di dalam desain, dan setiap hasil dari tool gambar AI perlu dicek kuota kredit, watermark, serta hak penggunaan komersialnya."
+        },
+        {
+          "id": "m20-q11",
+          "question": "Seorang staf hukum menerjemahkan kontrak kerja sama internasional ke Bahasa Indonesia menggunakan DeepL atau Google Translate. Sikap kerja mana yang sesuai dengan panduan Bidang 19 (Terjemahan & Bahasa)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Langsung menandatangani dokumen hasil terjemahan karena DeepL sudah menjamin 100% keabsahan hukum."
+            },
+            {
+              "id": "b",
+              "text": "Memeriksa ulang ketepatan istilah teknis hukum dan nuansa konteks kalimat sebelum dokumen disahkan."
+            },
+            {
+              "id": "c",
+              "text": "Mengganti alat terjemahan dengan CapCut supaya kontrak berubah menjadi video presentasi."
+            },
+            {
+              "id": "d",
+              "text": "Menghapus istilah hukum berbahasa asing agar kontrak menjadi lebih singkat dibaca."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Untuk dokumen sensitif seperti hukum, medis, atau kontrak penting, hasil terjemahan AI wajib diperiksa kembali ketepatan istilah teknis dan nuansa konteksnya."
+        },
+        {
+          "id": "m20-q12",
+          "question": "Tim Anda sudah mencoba versi gratis sebuah aplikasi AI video (CapCut / Runway / Pika) dan mempertimbangkan upgrade ke paket berbayar. Mengacu bagian penutup Modul 20, empat faktor apa yang wajib dievaluasi sebelum berlangganan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Popularitas di media sosial, jumlah pengikut pembuatnya, warna antarmuka, dan kecepatan animasi loading."
+            },
+            {
+              "id": "b",
+              "text": "Jumlah halaman PDF maksimal, dukungan rumus Python, izin merekam rapat, dan jumlah stiker emoji."
+            },
+            {
+              "id": "c",
+              "text": "Kuota penggunaan, fitur ekspor (resolusi & bebas watermark), lisensi komersial, serta ketersediaan layanan di wilayah kerja."
+            },
+            {
+              "id": "d",
+              "text": "Harga paket termahal, bonus kaos komunitas, jumlah prompt bawaan, dan ukuran installer desktop."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Empat pertimbangan wajib sebelum upgrade adalah Kuota Penggunaan, Fitur Ekspor, Lisensi Penggunaan Komersial, dan Ketersediaan Wilayah."
+        },
+        {
+          "id": "m20-q13",
+          "question": "Seorang pengembang memakai GitHub Copilot dan Cursor untuk mempercepat pembuatan fitur pembayaran di aplikasi perusahaan. Kewajiban apa yang tetap berlaku pada Bidang 12 (Coding Assistant)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Langsung mendorong kode hasil saran AI ke server produksi agar waktu rilis lebih cepat."
+            },
+            {
+              "id": "b",
+              "text": "Menghapus seluruh pengujian otomatis karena kode dari editor AI sudah bebas bug."
+            },
+            {
+              "id": "c",
+              "text": "Tetap melakukan uji fungsional dan meninjau celah keamanan kode sebelum dijalankan ke produksi."
+            },
+            {
+              "id": "d",
+              "text": "Memindahkan seluruh kode pembayaran ke alat desain Canva agar lebih mudah dilihat klien."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Coding assistant mempercepat penulisan kode, namun pengembang wajib melakukan uji fungsional dan audit keamanan sebelum kode masuk ke lingkungan produksi."
+        },
+        {
+          "id": "m20-q14",
+          "question": "Seorang mahasiswa atau karyawan ingin mendalami materi akuntansi secara mandiri memakai Khanmigo, Quizlet, atau ChatGPT (Bidang 20). Cara belajar mana yang paling sehat dan efektif?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Meminta AI menjelaskan konsep secara bertahap dan memberi soal latihan, lalu mencocokkan jawabannya dengan buku atau materi rujukan resmi."
+            },
+            {
+              "id": "b",
+              "text": "Meminta AI langsung mengerjakan seluruh tugas ujian tanpa membaca penjelasannya sama sekali."
+            },
+            {
+              "id": "c",
+              "text": "Menghindari soal latihan dan hanya membaca rangkuman 2 kalimat setiap akhir semester."
+            },
+            {
+              "id": "d",
+              "text": "Memakai hasil ringkasan AI sebagai satu-satunya sumber kebenaran tanpa memeriksa buku ajar."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Pada Bidang 20 (Pembelajaran, Tutor & Belajar Mandiri), AI paling efektif dipakai sebagai tutor bertahap dan pembuat latihan yang tetap dicocokkan dengan materi rujukan resmi."
+        },
+        {
+          "id": "m20-q15",
+          "question": "Mengapa Modul 20 membedakan ChatGPT/Claude/Gemini (Bidang 01) dari Consensus/Elicit (Bidang 03) dan NotebookLM (Bidang 04), alih-alih menyarankan satu aplikasi untuk semua kebutuhan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Karena chatbot umum gratis tidak boleh dibuka pada jam kerja kantor."
+            },
+            {
+              "id": "b",
+              "text": "Karena tiap bidang punya spesialisasi (seperti pencarian jurnal ilmiah bersitasi atau dialog terikat dokumen unggahan sendiri) sehingga memilih sesuai tugas memberi hasil lebih akurat dan hemat biaya."
+            },
+            {
+              "id": "c",
+              "text": "Karena pengguna wajib berlangganan seluruh 100+ aplikasi sekaligus agar pekerjaannya dianggap sah."
+            },
+            {
+              "id": "d",
+              "text": "Karena NotebookLM hanya dapat mengolah file musik MP3, sedangkan Consensus hanya untuk desain poster."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Prinsip utama panduan AI Tools adalah memilih alat berdasarkan pekerjaan yang ingin diselesaikan, memanfaatkan kekuatan spesialis tiap tool di tier gratis/freemium sebelum mempertimbangkan upgrade."
         }
       ]
     }

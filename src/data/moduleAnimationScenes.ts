@@ -583,7 +583,7 @@ export const MODULE_ANIMATION_SCENES: Record<number, ModuleAnimationScene> = {
     kind: 'three-column-flow',
     moduleId: 14,
     title: 'Connector: Gemini, GPT, Claude',
-    subtitle: 'Standar MCP, Izin Baca/Tulis, dan Guardrail Elicitation',
+    subtitle: 'Standar MCP (Model Context Protocol), Izin Baca/Tulis, dan Guardrail Elicitation (Jeda Izin Manusia)',
     footer: 'Prinsip least privilege: berikan akses Read-Only lebih dulu; wajibkan konfirmasi untuk aksi Write.',
     stepCount: 3,
     variant: 'mcp',
@@ -676,9 +676,9 @@ export const MODULE_ANIMATION_SCENES: Record<number, ModuleAnimationScene> = {
     nodes: [
       { title: 'Google Flow & Muse AI', desc: 'Produksi video, adegan sinematik & aset kreatif', tone: 'rose' },
       { title: 'Duck.ai', desc: 'Obrolan multi-model anonim berfokus privasi tinggi', tone: 'emerald' },
-      { title: 'Qwen & Hugging Face', desc: 'Model open-weight & hub komunitas riset global', tone: 'sky' },
+      { title: 'Qwen & Hugging Face', desc: 'Model open-weight (bobot terbuka bisa pasang lokal) & hub komunitas riset', tone: 'sky' },
       { title: 'Google Antigravity', desc: 'Lingkungan agen coding & otomasi tugas multi-step', tone: 'amber' },
-      { title: 'OpenRouter', desc: 'Satu API router untuk ratusan model dengan benchmark biaya', tone: 'violet' },
+      { title: 'OpenRouter', desc: 'Satu API router untuk ratusan model dengan benchmark (uji patokan) biaya', tone: 'violet' },
     ],
   },
   18: {
@@ -715,15 +715,15 @@ export const MODULE_ANIMATION_SCENES: Record<number, ModuleAnimationScene> = {
   19: {
     kind: 'env-grid',
     moduleId: 19,
-    title: 'Peta 50 Kosakata MAXY AI Compendium',
+    title: 'Peta 50 Kosakata AI Compendium',
     subtitle: 'Menyatukan Bahasa Dasar AI, Data & Model, LLM/RAG, hingga AI Safety',
     footer: 'Alur Kompendium: Data menjadi pondasi -> Model mengenali pola -> Manusia memberi arah & makna.',
     stepCount: 4,
     boxes: [
-      { title: '1. Dasar AI & Manusia (01-08)', tag: 'FONDASI', desc: 'Sistem AI, Otomasi, ANI vs AGI, batasan kalkulator pola & Human-in-the-Loop.', tone: 'sky' },
-      { title: '2. Data, ML & Evaluasi (09-27)', tag: 'PROSES BELAJAR', desc: 'Dataset berlabel, Bias Data, Neural Network, Training/Validation/Test & Inference.', tone: 'amber' },
-      { title: '3. LLM, Vector DB & RAG (28-37)', tag: 'GENERATIF', desc: 'Token, Context Window, Embedding, pencarian makna Vector DB & Fine-Tuning.', tone: 'emerald' },
-      { title: '4. Agen, Safety & Oversight (38-50)', tag: 'TATA KELOLA', desc: 'Multimodal, Tool Use, antisipasi Hallucination, Explainability & tombol Review/Stop.', tone: 'violet' },
+      { title: '1. Dasar AI & Manusia (01-08)', tag: 'FONDASI', desc: 'Sistem AI, Otomasi, ANI (AI khusus 1 tugas) vs AGI (AI serbaguna hipotetis) & Human-in-the-Loop.', tone: 'sky' },
+      { title: '2. Data, ML & Evaluasi (09-27)', tag: 'PROSES BELAJAR', desc: 'Dataset berlabel, Bias Data, Neural Network, Training/Validation/Test & Inference (pakai nyata).', tone: 'amber' },
+      { title: '3. LLM, Vector DB & RAG (28-37)', tag: 'GENERATIF', desc: 'Token, Context Window, Embedding (peta makna), Vector DB & Fine-Tuning (latih ulang khusus).', tone: 'emerald' },
+      { title: '4. Agen, Safety & Oversight (38-50)', tag: 'TATA KELOLA', desc: 'Multimodal, Tool Use, antisipasi Hallucination (karangan palsu), Explainability & Review/Stop.', tone: 'violet' },
     ],
   },
   20: {

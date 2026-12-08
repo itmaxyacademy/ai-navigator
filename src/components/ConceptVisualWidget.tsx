@@ -1,8 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Sparkles, Pause, Play, Sliders, CheckSquare, Square } from 'lucide-react';
+import { Film, Layers, Pause, Play, Sliders, CheckSquare, Square } from 'lucide-react';
 import { MODULE_VISUALS, VisualNodeItem } from '../data/moduleVisualData';
 import { MODULE_ANIMATION_SCENES } from '../data/moduleAnimationScenes';
 import { ModuleAnimationStage } from './ModuleAnimationStage';
+
+const WEBM_MODULE_IDS = new Set([1, 2, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
 interface ConceptVisualWidgetProps {
   moduleId: number;
@@ -55,24 +60,25 @@ const TEMP_DISTRIBUTIONS: Record<string, { word: string; pct: number; bar: strin
 export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ moduleId }) => {
   const config = MODULE_VISUALS[moduleId];
   const animScene = MODULE_ANIMATION_SCENES[moduleId];
+  const webmUrl = WEBM_MODULE_IDS.has(moduleId)
+    ? `${import.meta.env.BASE_URL}illustrations/m${String(moduleId).padStart(2, '0')}.webm`
+    : null;
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [stageMode, setStageMode] = useState<'diagram' | 'video'>('diagram');
   const [activeStep, setActiveStep] = useState(0);
   const [isInView, setIsInView] = useState(true);
-  const [isPaused, setIsPaused] = useState(() =>
-    typeof window !== 'undefined'
-      ? Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-      : false
-  );
+  const [isPaused, setIsPaused] = useState(prefersReducedMotion);
   const [activeIndex, setActiveIndex] = useState(0);
   const [enabledLayerIds, setEnabledLayerIds] = useState<string[]>([]);
 
   useEffect(() => {
     setActiveIndex(0);
     setActiveStep(0);
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-    setIsPaused(prefersReduced);
+    setVideoFailed(false);
+    setStageMode('diagram');
+    setIsPaused(prefersReducedMotion());
     const defaultConfig = MODULE_VISUALS[moduleId];
     if (defaultConfig?.kind === 'layers' && defaultConfig.items.length > 0) {
       setEnabledLayerIds([defaultConfig.items[0].id]);
@@ -95,13 +101,26 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
     return () => obs.disconnect();
   }, [moduleId]);
 
+  const hasWebm = Boolean(webmUrl && !videoFailed);
+  const showWebm = hasWebm && stageMode === 'video';
+
   useEffect(() => {
+    if (showWebm) {
+      const video = videoRef.current;
+      if (!video) return;
+      if (isPaused || !isInView) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+      return;
+    }
     if (isPaused || !isInView || !animScene || animScene.stepCount <= 1) return;
     const timer = window.setInterval(() => {
       setActiveStep((prev) => (prev + 1) % animScene.stepCount);
     }, 1800);
     return () => window.clearInterval(timer);
-  }, [isPaused, isInView, animScene]);
+  }, [isPaused, isInView, animScene, showWebm]);
 
   if (!config) return null;
 
@@ -139,34 +158,91 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-[#A94F00] dark:text-[#FFC15C] shrink-0">
-              <Sparkles className="w-4 h-4" />
+              {showWebm ? <Film className="w-4 h-4" /> : <Layers className="w-4 h-4" />}
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white truncate">
                 {config.animTitle}
               </h2>
               <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-                Ilustrasi visual interaktif (React + SVG): klik kartu atau titik tahap untuk inspeksi
+                {showWebm
+                  ? 'Ilustrasi animasi ringkas (WebM): amati alur konsep di bawah sebelum eksplorasi interaktif'
+                  : 'Ilustrasi visual interaktif (React + SVG): klik kartu atau titik tahap untuk inspeksi'}
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={togglePlayPause}
-            className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-            <span>{isPaused ? 'Putar' : 'Jeda'}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {hasWebm && (
+              <div
+                role="group"
+                aria-label="Mode tampilan ilustrasi"
+                className="inline-flex items-center rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] p-0.5"
+              >
+                <button
+                  type="button"
+                  aria-pressed={stageMode === 'diagram'}
+                  onClick={() => setStageMode('diagram')}
+                  className={`min-h-[40px] px-3 rounded-md text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    stageMode === 'diagram'
+                      ? 'bg-[#FFB034] text-[#17212F]'
+                      : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Diagram</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={stageMode === 'video'}
+                  onClick={() => setStageMode('video')}
+                  className={`min-h-[40px] px-3 rounded-md text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    stageMode === 'video'
+                      ? 'bg-[#FFB034] text-[#17212F]'
+                      : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
+                  }`}
+                >
+                  <Film className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Video</span>
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={togglePlayPause}
+              className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+              <span>{isPaused ? 'Putar' : 'Jeda'}</span>
+            </button>
+          </div>
         </div>
 
-        {animScene && (
-          <ModuleAnimationStage
-            scene={animScene}
-            activeStep={activeStep}
-            onSelectStep={handleSelectStep}
-          />
+        {showWebm && webmUrl ? (
+          <div className="rounded-xl overflow-hidden border border-[#D7DEE7] dark:border-[#344154] bg-[#111827]">
+            <video
+              ref={videoRef}
+              src={webmUrl}
+              autoPlay={!isPaused}
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              onClick={togglePlayPause}
+              onError={() => setVideoFailed(true)}
+              aria-label={config.animTitle}
+              className="w-full h-auto block cursor-pointer"
+            />
+          </div>
+        ) : (
+          animScene && (
+            <ModuleAnimationStage
+              scene={animScene}
+              activeStep={activeStep}
+              onSelectStep={handleSelectStep}
+            />
+          )
         )}
 
         <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">

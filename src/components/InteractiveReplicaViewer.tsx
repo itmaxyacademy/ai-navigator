@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import {
-  Sparkles, Info, Check, ChevronDown, ChevronRight, Layers
+  Bookmark, CheckCircle2, Info, Check, ChevronDown, ChevronRight, Layers, Loader2
 } from 'lucide-react';
 import { CourseModule } from '../types';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
+import { LessonSectionDiagram } from './LessonSectionDiagram';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
@@ -26,7 +27,7 @@ const GoogleFlowReplica = React.lazy(() => import('./GoogleFlowReplica').then((m
 const ReplicaLoadingFallback = () => (
   <div className="p-8 rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-center flex flex-col items-center justify-center min-h-[320px] shadow-sm">
     <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-3">
-      <Sparkles className="w-5 h-5 text-[#A94F00] dark:text-[#FFC15C] animate-spin" />
+      <Loader2 className="w-5 h-5 text-[#A94F00] dark:text-[#FFC15C] animate-spin" />
     </div>
     <p className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">Memuat Simulator Interaktif...</p>
     <p className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-1">Menyiapkan ruang praktik modul</p>
@@ -60,7 +61,7 @@ const PRACTICE_MISSIONS: Record<number, string> = {
   16: 'Jelajahi Marketplace Claude/GPT/Gemini, periksa 3 lapisan Plugin (MCP + SKILL.md + UI), jalankan audit least privilege, dan uji /slash-command.',
   17: 'Cocokkan kebutuhan privasi, video, biaya API, dan coding agen ke platform Lanskap AI & Proyeksi Ekosistem (termasuk tab Google Flow Studio).',
   18: 'Petakan 3 tugas rutin mingguan Anda, beri kontrol UU PDP/human-in-the-loop, dan ekspor Rencana Aksi 30-60-90 Hari.',
-  19: 'Uji pemahaman 50 kosakata MAXY AI Compendium melalui 4 studi kasus pemetaan Dataset split, RAG, AI Agent Tool Use, dan Human Oversight.',
+  19: 'Uji pemahaman 50 kosakata AI Compendium melalui 4 studi kasus pemetaan Dataset split, RAG, AI Agent Tool Use, dan Human Oversight.',
   20: 'Cocokkan 4 skenario pemilihan 100+ AI Tools (Edisi 2026) serta evaluasi kapan perlu upgrade dari paket gratis ke berbayar.',
 };
 
@@ -176,44 +177,14 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
         return wrapReplicaInteraction(<GoogleAIStudioReplica />);
       case 'matrix-lab':
       default:
-        if (module.id === 14 || module.id === 16) {
+        if (isCaseStudy) {
           return (
-            <div className="space-y-3">
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setExtensionLabTab('official')}
-                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                    extensionLabTab === 'official'
-                      ? 'bg-[#FFB034] border-amber-500 text-[#17212F]'
-                      : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
-                  }`}
-                >
-                  {module.id === 14
-                    ? 'Simulasi Resmi UI: Cara Sambungkan MCP'
-                    : 'Simulasi Marketplace & Audit Plugin'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setExtensionLabTab('matrix')}
-                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                    extensionLabTab === 'matrix'
-                      ? 'bg-[#FFB034] border-amber-500 text-[#17212F]'
-                      : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
-                  }`}
-                >
-                  Latihan Skenario Keputusan (Matrix Lab)
-                </button>
-              </div>
-              {extensionLabTab === 'official' ? (
-                module.id === 14 ? (
-                  <McpConnectorLab onInteract={triggerPracticeVerified} />
-                ) : (
-                  <PluginMarketplaceLab onInteract={triggerPracticeVerified} />
-                )
-              ) : (
-                <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
-              )}
+            <div className="space-y-4">
+              <LessonSectionDiagram
+                moduleId={module.id}
+                diagramKey={`practice-${module.id}`}
+              />
+              <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
             </div>
           );
         }
@@ -253,7 +224,45 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             </div>
           );
         }
-        return <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />;
+        return (
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setExtensionLabTab('official')}
+                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
+                  extensionLabTab === 'official'
+                    ? 'bg-[#FFB034] border-amber-500 text-[#17212F]'
+                    : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+                }`}
+              >
+                {module.id === 14
+                  ? 'Simulasi Resmi UI: Cara Sambungkan MCP'
+                  : 'Simulasi Marketplace & Audit Plugin'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setExtensionLabTab('matrix')}
+                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
+                  extensionLabTab === 'matrix'
+                    ? 'bg-[#FFB034] border-amber-500 text-[#17212F]'
+                    : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+                }`}
+              >
+                Latihan Skenario Keputusan (Matrix Lab)
+              </button>
+            </div>
+            {extensionLabTab === 'official' ? (
+              module.id === 14 ? (
+                <McpConnectorLab onInteract={triggerPracticeVerified} />
+              ) : (
+                <PluginMarketplaceLab onInteract={triggerPracticeVerified} />
+              )
+            ) : (
+              <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
+            )}
+          </div>
+        );
     }
   };
 
@@ -325,7 +334,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 onClick={() => checkpointRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                 className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-[11px] font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Sparkles className={`w-3.5 h-3.5 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} aria-hidden="true" />
+                <CheckCircle2 className={`w-3.5 h-3.5 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} aria-hidden="true" />
                 <span>{t('replica.checkpointTab')}</span>
                 {isCheckpointDone && <Check className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" aria-hidden="true" />}
               </button>
@@ -374,11 +383,11 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
               <div className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="text-xs sm:text-[13px] font-bold text-[#17212F] dark:text-[#F1F5F9] flex items-start gap-1.5 leading-snug">
-                    <Sparkles className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0 mt-0.5" aria-hidden="true" />
+                    <Bookmark className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{hotspot.title}</span>
                   </h4>
                   {hotspot.tag && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-[#1A2230] text-[#A94F00] dark:text-[#FFC15C] border border-[#D7DEE7] dark:border-[#344154] shrink-0">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-[#1A2230] text-[#A94F00] dark:text-[#FFC15C] border border-[#D7DEE7] dark:border-[#344154] shrink-0">
                       {hotspot.tag}
                     </span>
                   )}

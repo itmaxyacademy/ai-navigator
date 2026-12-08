@@ -49,6 +49,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const [certNumber, setCertNumber] = useState<string>('');
   const [verifyUrl, setVerifyUrl] = useState<string>('https://maxy.academy/verifier');
   const [isIssuing, setIsIssuing] = useState<boolean>(false);
+  const [verifyError, setVerifyError] = useState<string | null>(null);
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
   const [activePageTab, setActivePageTab] = useState<number>(1);
 
@@ -86,6 +87,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   React.useEffect(() => {
     if (!isOpen) {
       syncedKeyRef.current = '';
+      setVerifyError(null);
       return;
     }
     const uName = (progress as any)?.userName || progress?.certName || progress?.capstoneSubmission?.name || '';
@@ -201,15 +203,15 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
           <div>
             <h3 className="font-black text-xl text-slate-900 dark:text-white">Sertifikat Kelulusan Terkunci</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Sertifikat resmi hanya dapat diterbitkan apabila Anda telah menyelesaikan <strong className="text-amber-500">100% seluruh modul</strong> pembelajaran.
+            <p className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-2 leading-relaxed">
+              Sertifikat resmi hanya dapat diterbitkan apabila Anda telah menyelesaikan <strong className="text-[#A94F00] dark:text-[#FFC15C]">100% seluruh modul</strong> pembelajaran.
             </p>
           </div>
 
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs space-y-2 text-left">
             <div className="flex justify-between font-bold text-slate-700 dark:text-slate-300">
               <span>Status Paket:</span>
-              <span className="text-amber-500 uppercase">{hasTier2 ? 'Tier 2 VIP Master' : userTier === 'tier1' ? 'Tier 1 Basic' : 'Free Trial'}</span>
+              <span className="text-[#A94F00] dark:text-[#FFC15C] uppercase">{hasTier2 ? 'Tier 2 VIP Master' : userTier === 'tier1' ? 'Tier 1 Basic' : 'Free Trial'}</span>
             </div>
             <div className="flex justify-between text-slate-600 dark:text-slate-400">
               <span>Syarat Kelulusan:</span>
@@ -217,7 +219,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             </div>
             <div className="flex justify-between text-slate-600 dark:text-slate-400">
               <span>Modul Diselesaikan:</span>
-              <span className="font-mono text-emerald-500 font-bold">{completedCount} / {targetTotal} Modul</span>
+              <span className="font-mono text-[#13734D] dark:text-[#64D6A1] font-bold">{completedCount} / {targetTotal} Modul</span>
             </div>
             <div className="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden mt-1">
               <div
@@ -421,26 +423,28 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
   const handleVerifyCert = async (e: React.FormEvent) => {
     e.preventDefault();
+    setVerifyError(null);
     if (!userName.trim()) {
-      alert('Mohon isi Nama Lengkap untuk verifikasi sertifikat!');
+      setVerifyError('Mohon isi Nama Lengkap untuk verifikasi sertifikat.');
       return;
     }
     if (!userEmail.trim()) {
-      alert('Mohon isi Alamat Email untuk verifikasi sertifikat!');
+      setVerifyError('Mohon isi Alamat Email untuk verifikasi sertifikat.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail.trim())) {
-      alert('Format email tidak valid. Mohon periksa kembali.');
+      setVerifyError('Format email tidak valid. Mohon periksa kembali.');
       return;
     }
 
     // Validation for CAAI Capstone Certificate: requires Capstone Project & Mentor Approval
     if (hasTier2 && certType === 'capstone') {
       if (!hasCapstone) {
- alert('Penerbitan Sertifikat Resmi CAAI memerlukan pengumpulan Capstone Project (Judul & Link Project). Silakan isi formulir Capstone terlebih dahulu.');
         if (onOpenCapstone) {
           onClose();
           onOpenCapstone();
+        } else {
+          setVerifyError('Penerbitan Sertifikat Resmi CAAI memerlukan pengumpulan Capstone Project (Judul & Link Project).');
         }
         return;
       }
@@ -450,12 +454,13 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
           : progress.capstoneStatus === 'in_review'
           ? 'Sedang Direview Mentor'
           : 'Menunggu Approval Mentor';
- alert('Penerbitan Sertifikat Resmi CAAI memerlukan persetujuan (Approval) Capstone Project oleh Mentor Pembimbing. Status saat ini: ' + statusMsg + '. Silakan tunggu hingga Mentor menyetujui hasil proyek Anda di CMS atau cek catatan revisi.');
+        setVerifyError('Penerbitan Sertifikat Resmi CAAI memerlukan persetujuan Capstone Project oleh Mentor. Status saat ini: ' + statusMsg + '.');
         return;
       }
     }
 
     setIsIssuing(true);
+    let canVerify = true;
     try {
       const extraData = {
         capstone_title: progress.capstoneTitle || progress.capstoneSubmission?.title || null,
@@ -492,9 +497,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         }
       } else {
         if (res.error) {
-          alert('Peringatan: ' + res.error);
-        }
-        if (onSaveCertDetails) {
+          setVerifyError('Peringatan: ' + res.error);
+          canVerify = false;
+        } else if (onSaveCertDetails) {
           onSaveCertDetails(userName.trim(), userEmail.trim(), userPhone.trim(), userInstitution.trim(), undefined, undefined, certType);
         }
       }
@@ -502,7 +507,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
       console.error('Cert issuance error:', err);
     } finally {
       setIsIssuing(false);
-      setIsVerified(true);
+      if (canVerify) setIsVerified(true);
     }
   };
 
@@ -609,24 +614,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
       pdf.save(`Sertifikat_AI_Navigator_${safeName}.pdf`);
     } catch (err) {
-      console.warn('html-to-image PDF error, attempting html2canvas fallback:', err);
-      try {
-        const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
-          import('html2canvas'),
-          import('jspdf'),
-        ]);
-
-        const canvas1 = await html2canvas(p1, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', logging: false });
-        const canvas2 = await html2canvas(p2, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', logging: false });
-        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-        pdf.addImage(canvas1.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 297, 210);
-        pdf.addPage();
-        pdf.addImage(canvas2.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 297, 210);
-        pdf.save(`Sertifikat_AI_Navigator_${safeName}.pdf`);
-      } catch (fallbackErr) {
-        console.error('All client PDF engines failed, triggering print dialog:', fallbackErr);
-        window.print();
-      }
+      console.warn('html-to-image PDF error, triggering print dialog:', err);
+      window.print();
     } finally {
       setIsDownloading(false);
     }
@@ -686,7 +675,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
               <div className="space-y-1.5 text-left">
                 <label className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-amber-500" />
+                    <User className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" />
                     <span>Nama Lengkap Siswa</span>
                   </div>
                   <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
@@ -716,7 +705,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
               <div className="space-y-1.5">
                 <label className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
                   <span>Nomor WhatsApp / Telepon</span>
                 </label>
                 <input
@@ -724,14 +713,14 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   required
                   value={userPhone}
                   onChange={(e) => setUserPhone(e.target.value)}
-                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 font-bold shadow-xs transition-all placeholder:text-slate-400"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] focus:border-[#A94F00] font-bold shadow-xs transition-all placeholder:text-slate-500"
                   placeholder="08123456789"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-xs">
-                  <Compass className="w-3.5 h-3.5 text-sky-500" />
+                  <Compass className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                   <span>Asal Instansi / Universitas / Perusahaan</span>
                 </label>
                 <input
@@ -739,7 +728,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   required
                   value={userInstitution}
                   onChange={(e) => setUserInstitution(e.target.value)}
-                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 font-bold shadow-xs transition-all placeholder:text-slate-400"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] focus:border-[#A94F00] font-bold shadow-xs transition-all placeholder:text-slate-500"
                   placeholder="e.g. Universitas Indonesia / Maxy Academy"
                 />
               </div>
@@ -881,6 +870,13 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 </div>
               )}
 
+              {verifyError && (
+                <div role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-500/40 text-[#B42335] dark:text-[#FDA4AF] text-xs font-semibold flex items-start gap-2 text-left">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{verifyError}</span>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={isIssuing || (hasTier2 && certType === 'capstone' && progress.capstoneStatus !== 'approved')}
@@ -907,8 +903,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 mt-8 sm:mt-2 pr-10 sm:pr-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Sertifikat Terverifikasi
+                <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-[#13734D] dark:text-[#64D6A1] border border-emerald-200 dark:border-emerald-500/40 text-[11px] font-bold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" /> Sertifikat Terverifikasi
                 </span>
               </div>
 

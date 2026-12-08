@@ -104,7 +104,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
     }
 
     if (!isProgress100) {
-      alert(`Pengumpulan Capstone Project Terkunci.\n\nAnda harus menyelesaikan seluruh 20 Modul Pembelajaran (100%) terlebih dahulu sebelum dapat mengumpulkan tugas Capstone.\n\nProgres belajar Anda saat ini: ${completedModulesCount}/20 modul.`);
+      setErrors({ submit: `Pengumpulan Capstone Project terkunci. Selesaikan seluruh 20 modul (${completedModulesCount}/20 selesai).` });
       return;
     }
 
@@ -449,7 +449,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                   onClick={onClose}
                   className="w-full py-3.5 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Lock className="w-4 h-4 text-amber-500" />
+                  <Lock className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
                   <span>Tuntaskan 20 Modul (100%) untuk Membuka Pengumpulan Capstone</span>
                 </button>
               ) : (

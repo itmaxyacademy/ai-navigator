@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CourseModule, UserProgress } from '../types';
 import { ModuleOverview } from './ModuleOverview';
 import { InteractiveReplicaViewer } from './InteractiveReplicaViewer';
@@ -7,8 +7,9 @@ import { QuizComponent } from './QuizComponent';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useTranslation } from '../i18n/translations';
-import { ArrowLeft, BookOpen, CheckCircle2, Lock, NotebookPen } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BookOpen, CheckCircle2, Lock, NotebookPen, X } from 'lucide-react';
 
 interface ModuleViewProps {
   module: CourseModule;
@@ -33,7 +34,9 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   onOpenNotes,
   onOpenGlossary,
 }) => {
-  const { t } = useTranslation();
+  const { language, t } = useTranslation();
+  const [pendingLeaveTarget, setPendingLeaveTarget] = useState<'path' | 'overview' | 'replica' | 'prompting' | null>(null);
+  useEscapeKey(Boolean(pendingLeaveTarget), () => setPendingLeaveTarget(null));
   const activeSection = progress.activeSection || 'overview';
   const isCompleted = progress.completedModules.includes(module.id);
   const completedCheckpoints = progress.completedCheckpoints || [];
@@ -50,7 +53,8 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
       isCheckpointComplete(`m${module.id}-replica-practice`) &&
       isCheckpointComplete(getSectionCheckpointQuestion(module, 'replica').id));
   const canAdvanceToQuiz =
-    isCompleted || (canAdvanceToPrompting && isCheckpointComplete(getSectionCheckpointQuestion(module, 'prompting').id));
+    isCompleted ||
+    (canAdvanceToPrompting && isCheckpointComplete(getSectionCheckpointQuestion(module, 'prompting').id));
 
   const visibleSection =
     activeSection === 'quiz' && !canAdvanceToQuiz
@@ -72,26 +76,30 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
       (section === 'prompting' && canAdvanceToPrompting) ||
       (section === 'quiz' && canAdvanceToQuiz);
     if (!allowed) return;
-    if (
-      visibleSection === 'quiz' &&
-      section !== 'quiz' &&
-      !isCompleted &&
-      !window.confirm(t('module.leaveQuizConfirm'))
-    ) {
+    if (visibleSection === 'quiz' && section !== 'quiz' && !isCompleted) {
+      setPendingLeaveTarget(section);
       return;
     }
     onSectionChange(section);
   };
 
   const handleBackToPath = () => {
-    if (
-      visibleSection === 'quiz' &&
-      !isCompleted &&
-      !window.confirm(t('module.leaveQuizConfirm'))
-    ) {
+    if (visibleSection === 'quiz' && !isCompleted) {
+      setPendingLeaveTarget('path');
       return;
     }
     onBackToPath();
+  };
+
+  const handleConfirmLeaveQuiz = () => {
+    const target = pendingLeaveTarget;
+    setPendingLeaveTarget(null);
+    if (!target) return;
+    if (target === 'path') {
+      onBackToPath();
+    } else {
+      onSectionChange(target);
+    }
   };
 
   const isCaseStudy = isCaseStudyModule(module.id);
@@ -210,6 +218,62 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
           />
         )}
       </div>
+
+      {pendingLeaveTarget && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="leave-quiz-title"
+          aria-describedby="leave-quiz-desc"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70"
+          onClick={() => setPendingLeaveTarget(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-6 shadow-xl space-y-5 text-[#17212F] dark:text-[#F1F5F9]"
+          >
+            <button
+              type="button"
+              aria-label={language === 'en' ? 'Close dialog' : 'Tutup dialog'}
+              onClick={() => setPendingLeaveTarget(null)}
+              className="absolute top-3.5 right-3.5 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-start gap-3.5 pr-8">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-[#A94F00] dark:text-[#FFC15C] flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div className="space-y-1.5">
+                <h3 id="leave-quiz-title" className="text-base font-bold text-[#17212F] dark:text-white">
+                  {language === 'en' ? 'Leave Quiz Session?' : 'Keluar dari Sesi Kuis?'}
+                </h3>
+                <p id="leave-quiz-desc" className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
+                  {t('module.leaveQuizConfirm')}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingLeaveTarget(null)}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white transition-colors cursor-pointer"
+              >
+                {language === 'en' ? 'Stay in Quiz' : 'Lanjutkan Kuis'}
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmLeaveQuiz}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-xs font-bold text-[#17212F] transition-colors cursor-pointer"
+              >
+                {language === 'en' ? 'Yes, Leave Quiz' : 'Ya, Keluar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

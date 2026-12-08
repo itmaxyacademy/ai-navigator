@@ -501,7 +501,7 @@ app.post("/api/mistral-vibe-chat", async (req, res) => {
       modeInstruction = "MODE CHAT (Quick Reasoning & Discussion): Fokus pada diskusi cepat, penalaran konseptual, dan ide-ide strategis secara responsif.";
     }
 
-    const systemPrompt = `Kamu adalah Mistral Vibe — AI Agent mandiri tingkat lanjut untuk tugas-tugas jangka panjang (long-horizon tasks).
+    const systemPrompt = `Kamu adalah Mistral Vibe, AI Agent mandiri tingkat lanjut untuk tugas-tugas jangka panjang (long-horizon tasks).
 ${modeInstruction}
 ${projectCtx}
 ${appCtx}
@@ -643,7 +643,7 @@ app.post("/api/claude-features-studio", async (req, res) => {
 
     if (stage === 'nav') {
       // Stage 1: General Chat / Navigation
-      const systemPrompt = `Kamu adalah Claude 3.7 Sonnet — asisten AI canggih dari Anthropic.
+      const systemPrompt = `Kamu adalah Claude 3.7 Sonnet, asisten AI canggih dari Anthropic.
 Berikan balasan yang terstruktur, alami, langsung pada intinya, dan sangat berguna.
 Jawab dengan Bahasa Indonesia.`;
 
@@ -721,7 +721,7 @@ Sediakan keluaran terstruktur dengan format:
     else if (stage === 'cowork') {
       // Stage 3: Cowork Autonomous Agent
       const folderCtx = context?.folderName ? `Folder Terhubung: "${context.folderName}"` : "Folder Terhubung: Tidak ada";
-      const systemPrompt = `Kamu adalah Claude Cowork Agent — Agen AI Otonom untuk alur kerja jangka panjang.
+      const systemPrompt = `Kamu adalah Claude Cowork Agent, Agen AI Otonom untuk alur kerja jangka panjang.
 ${folderCtx}
 
 Pengguna meminta eksekusi tugas otonom: "${prompt}"
@@ -830,7 +830,7 @@ app.post("/api/kimi-ai-studio", async (req, res) => {
       const projectCtx = project && project !== 'Pilih proyek' ? `[Proyek: ${project}] ` : '';
       const featureCtx = feature ? `[Mode Fitur: ${feature}] ` : '';
       
-      const systemPrompt = `Kamu adalah Kimi K2.5 — Asisten AI Canggih dari Moonshot AI.
+      const systemPrompt = `Kamu adalah Kimi K2.5, Asisten AI Canggih dari Moonshot AI.
 ${projectCtx}${featureCtx}[Level Penalaran: ${modeText}]
 Jawab pertanyaan pengguna dengan jelas, cepat, akurat, dan dalam Bahasa Indonesia.`;
 
@@ -919,7 +919,7 @@ Format keluaran:
       // Stage 3: Kimi Code
       const isCli = type === 'cli';
       const systemPrompt = isCli
-        ? `Kamu adalah Kimi Code CLI (Model K2.7 Code) — asisten CLI terminal untuk software engineering.
+        ? `Kamu adalah Kimi Code CLI (Model K2.7 Code), asisten CLI terminal untuk software engineering.
 Perintah pengguna: "${reqPrompt}"
 
 Berikan balasan seolah-olah output terminal CLI sungguhan (bersih, informatif, monospaced style, dengan simbol prompt 'moonshot@KimiCode 🚀'). Jawab ringkas dalam Bahasa Indonesia/Inggris teknis.`
@@ -946,7 +946,7 @@ Berikan penjelasan ringkas, analisis sintaks, dan saran perbaikan kode dalam Bah
 
     else if (stage === 'claw') {
       // Stage 4: Kimi Claw / OpenClaw
-      const systemPrompt = `Kamu adalah OpenClaw — asisten AI otonom pribadi dengan kepribadian ramah, suportif, dan memori jangka panjang, dikonfigurasi dengan Kimi K2.6 Thinking.
+      const systemPrompt = `Kamu adalah OpenClaw, asisten AI otonom pribadi dengan kepribadian ramah, suportif, dan memori jangka panjang, dikonfigurasi dengan Kimi K2.6 Thinking.
 Pengguna menyapa/mengirim pesan: "${reqPrompt}"
 
 Berikan tanggapan yang hangat, cerdas, dan siap membantu dalam Bahasa Indonesia.`;

@@ -5,56 +5,95 @@ interface TokenPlaygroundSimulatorProps {
   onInteract?: () => void;
 }
 
+interface TokenWordGroup {
+  word: string;
+  pieces: string[];
+  isPunctuation?: boolean;
+}
+
 const PRESETS = [
   {
-    label: 'Indonesia (Operasional)',
+    id: 'id-office',
+    label: 'Kalimat Kantor (Indonesia)',
     text: 'Tim operasional UMKM perlu menyusun laporan penjualan mingguan secara konsisten.',
   },
   {
-    label: 'English (Equivalent)',
+    id: 'en-equiv',
+    label: 'Versi Inggris (Lebih Hemat Token)',
     text: 'The SME operations team needs to prepare a weekly sales report consistently.',
   },
   {
-    label: 'Ekstraksi Data',
-    text: 'Ekstrak tanggal transaksi, nama vendor, dan total tagihan ke format JSON.',
+    id: 'id-affix',
+    label: 'Kata Berimbuhan Panjang',
+    text: 'Kami mempertanggungjawabkan pelaporan keuangan bulanan secara transparan.',
   },
 ];
 
-// Deterministic educational sub-word approximation showing how Indonesian affixes split into extra tokens.
-function tokenizeEducational(input: string): string[] {
-  const cleaned = input.trim();
-  if (!cleaned) return [];
-  const words = cleaned.split(/(\s+|[.,!?;:()"])/).filter((p) => p.length > 0 && !/^\s+$/.test(p));
-  const tokens: string[] = [];
+// Explicit natural splits for common Indonesian/English showcase words so learners see sensible sub-word pieces.
+const NATURAL_SPLITS: Record<string, string[]> = {
+  operasional: ['operasi', 'onal'],
+  menyusun: ['me', 'nyusun'],
+  penjualan: ['pen', 'jual', 'an'],
+  mingguan: ['minggu', 'an'],
+  konsisten: ['kon', 'sisten'],
+  mempertanggungjawabkan: ['mem', 'per', 'tanggung', 'jawab', 'kan'],
+  pelaporan: ['pe', 'lapor', 'an'],
+  keuangan: ['ke', 'uang', 'an'],
+  bulanan: ['bulan', 'an'],
+  transparan: ['trans', 'paran'],
+  operations: ['oper', 'ations'],
+  consistently: ['consist', 'ently'],
+};
 
-  for (const w of words) {
-    if (/^[.,!?;:()"]$/.test(w)) {
-      tokens.push(w);
-      continue;
+function splitWordToPieces(rawWord: string): string[] {
+  const lower = rawWord.toLowerCase();
+  if (NATURAL_SPLITS[lower]) {
+    // Preserve original casing on the first piece if capitalized
+    const base = NATURAL_SPLITS[lower];
+    if (rawWord[0] !== lower[0]) {
+      return [rawWord[0] + base[0].slice(1), ...base.slice(1)];
     }
-    const lower = w.toLowerCase();
-    // Split common Indonesian prefixes/suffixes or long words into sub-word pieces
-    const prefixMatch = lower.match(/^(meng|meny|mem|men|ber|ter|per|pen|pem|di|ke|se)(.{3,})$/);
-    if (prefixMatch && w.length >= 7) {
-      const p1 = w.slice(0, prefixMatch[1].length);
-      const rest = w.slice(prefixMatch[1].length);
-      const suffixMatch = rest.match(/^(.{3,})(kan|an|nya|lah|i)$/);
-      if (suffixMatch) {
-        tokens.push(p1, suffixMatch[1], suffixMatch[2]);
-      } else {
-        tokens.push(p1, rest);
-      }
-    } else if (w.length > 8) {
-      const mid = Math.ceil(w.length / 2);
-      tokens.push(w.slice(0, mid), w.slice(mid));
-    } else {
-      tokens.push(w);
-    }
+    return base;
   }
-  return tokens;
+
+  const prefixMatch = lower.match(/^(meng|meny|mem|men|ber|ter|per|pen|pem|di|ke|se)(.{4,})$/);
+  if (prefixMatch && rawWord.length >= 7) {
+    const p1 = rawWord.slice(0, prefixMatch[1].length);
+    const rest = rawWord.slice(prefixMatch[1].length);
+    const suffixMatch = rest.match(/^(.{3,})(kan|an|nya|lah|i)$/i);
+    if (suffixMatch) {
+      return [p1, suffixMatch[1], suffixMatch[2]];
+    }
+    return [p1, rest];
+  }
+
+  const suffixOnly = rawWord.match(/^(.{4,})(kan|nya|lah|tion|ment|ing|ly)$/i);
+  if (suffixOnly && rawWord.length >= 8) {
+    return [suffixOnly[1], suffixOnly[2]];
+  }
+
+  if (rawWord.length > 9) {
+    const mid = Math.ceil(rawWord.length / 2);
+    return [rawWord.slice(0, mid), rawWord.slice(mid)];
+  }
+
+  return [rawWord];
 }
 
-const TOKEN_COLORS = [
+function tokenizeIntoGroups(input: string): TokenWordGroup[] {
+  const cleaned = input.trim();
+  if (!cleaned) return [];
+  const parts = cleaned.split(/(\s+|[.,!?;:()"])/).filter((p) => p.length > 0 && !/^\s+$/.test(p));
+
+  return parts.map((part) => {
+    if (/^[.,!?;:()"]$/.test(part)) {
+      return { word: part, pieces: [part], isPunctuation: true };
+    }
+    return { word: part, pieces: splitWordToPieces(part) };
+  });
+}
+
+const PIECE_COLORS = [
   'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-700',
   'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-700',
   'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-700',
@@ -66,13 +105,26 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
   const [temperature, setTemperature] = useState(0.2);
   const [sampleSeed, setSampleSeed] = useState(0);
 
-  const tokens = useMemo(() => tokenizeEducational(text), [text]);
-  const englishCounterpartTokens = useMemo(
-    () => tokenizeEducational(PRESETS[1].text),
+  const groups = useMemo(() => tokenizeIntoGroups(text), [text]);
+  const wordCount = useMemo(() => groups.filter((g) => !g.isPunctuation).length, [groups]);
+  const tokenCount = useMemo(() => groups.reduce((acc, g) => acc + g.pieces.length, 0), [groups]);
+  const splitWordsCount = useMemo(
+    () => groups.filter((g) => !g.isPunctuation && g.pieces.length > 1).length,
+    [groups]
+  );
+
+  const idBaselineCount = useMemo(
+    () => tokenizeIntoGroups(PRESETS[0].text).reduce((acc, g) => acc + g.pieces.length, 0),
+    []
+  );
+  const enBaselineCount = useMemo(
+    () => tokenizeIntoGroups(PRESETS[1].text).reduce((acc, g) => acc + g.pieces.length, 0),
     []
   );
 
-  const isEnglishInput = /\b(the|needs|weekly|sales|report|consistently|extract|invoice)\b/i.test(text);
+  const isPresetIdOffice = text.trim() === PRESETS[0].text;
+  const isPresetEnEquiv = text.trim() === PRESETS[1].text;
+  const isEnglishInput = /\b(the|needs|weekly|sales|report|consistently|operations|prepare)\b/i.test(text);
 
   const candidates = useMemo(() => {
     const lowTemp = temperature <= 0.3;
@@ -80,126 +132,169 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
     if (isEnglishInput) {
       return [
         {
-          token: ' so',
+          token: 'so',
           prob: lowTemp ? 68 : highTemp ? 36 : 52,
-          continuation: 'so inventory and cashflow decisions can be audited every Friday.',
-          tone: 'Lurus & faktual',
+          continuation: 'so inventory and cashflow decisions stay accurate every Friday.',
+          tone: 'Lurus & pasti (aman untuk laporan)',
         },
         {
-          token: ' before',
+          token: 'before',
           prob: lowTemp ? 22 : highTemp ? 33 : 29,
-          continuation: 'before the monthly evaluation meeting begins with the business owner.',
-          tone: 'Terjadwal & prosedural',
+          continuation: 'before the monthly evaluation meeting begins with the owner.',
+          tone: 'Terjadwal & rapi',
         },
         {
-          token: ' like',
+          token: 'like',
           prob: lowTemp ? 10 : highTemp ? 31 : 19,
           continuation: 'like a steady compass keeping the business ship on course.',
-          tone: 'Kreatif & metaforis',
+          tone: 'Kreatif & kiasan',
         },
       ];
     }
     return [
       {
-        token: ' agar',
+        token: 'agar',
         prob: lowTemp ? 68 : highTemp ? 36 : 52,
-        continuation: 'agar keputusan stok dan arus kas lebih mudah diaudit setiap Jumat.',
-        tone: 'Langsung & faktual',
+        continuation: 'agar stok dan arus kas mudah diperiksa setiap hari Jumat.',
+        tone: 'Lurus & pasti (aman untuk laporan)',
       },
       {
-        token: ' sebelum',
+        token: 'sebelum',
         prob: lowTemp ? 22 : highTemp ? 33 : 29,
         continuation: 'sebelum rapat evaluasi bulanan dimulai bersama pemilik usaha.',
-        tone: 'Terjadwal & prosedural',
+        tone: 'Terjadwal & rapi',
       },
       {
-        token: ' layaknya',
+        token: 'layaknya',
         prob: lowTemp ? 10 : highTemp ? 31 : 19,
         continuation: 'layaknya kompas navigasi yang menjaga arah kapal bisnis tetap stabil.',
-        tone: 'Kreatif & metaforis',
+        tone: 'Kreatif & kiasan',
       },
     ];
   }, [temperature, isEnglishInput]);
 
   const activeCandidate = candidates[sampleSeed % candidates.length];
   const recommendedCandidate = temperature <= 0.3 ? candidates[0] : activeCandidate;
+  const cleanPrefix = text.trim().replace(/[.!?]+$/, '');
+
+  let globalPieceIdx = 0;
 
   return (
     <div className="rounded-2xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] overflow-hidden shadow-sm">
-      <div className="px-5 py-3.5 bg-[#F8FAFC] dark:bg-[#222D3D] border-b border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Cpu className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-          <span className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">
-            Token &amp; Next-Token Prediction Playground
-          </span>
+      <div className="px-5 py-4 bg-[#F8FAFC] dark:bg-[#222D3D] border-b border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <Cpu className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
+            <span className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">
+              Simulasi Potongan Kata (Token) &amp; Cara AI Menebak Kata
+            </span>
+          </div>
+          <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
+            <strong>Tujuan Latihan:</strong> Pahami bagaimana kalimat input Anda dipecah jadi kepingan token (penentu kuota) lalu ditebak kelanjutannya menjadi output AI.
+          </p>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]">
-          {tokens.length} token terdeteksi
+        <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9] tabular-nums shrink-0">
+          {wordCount} kata → {tokenCount} token
         </span>
       </div>
 
       <div className="p-5 space-y-5">
         <div className="flex flex-wrap gap-2">
-          {PRESETS.map((preset) => (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => {
-                setText(preset.text);
-                onInteract?.();
-              }}
-              className="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-amber-50 dark:hover:bg-amber-950/40 text-[#17212F] dark:text-[#F1F5F9] border border-[#D7DEE7] dark:border-[#344154] cursor-pointer transition-colors"
-            >
-              {preset.label}
-            </button>
-          ))}
+          {PRESETS.map((preset) => {
+            const isActive = text.trim() === preset.text;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => {
+                  setText(preset.text);
+                  onInteract?.();
+                }}
+                className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                  isActive
+                    ? 'bg-[#FFB034] border-amber-500 text-[#17212F]'
+                    : 'bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-amber-50 dark:hover:bg-amber-950/40 text-[#17212F] dark:text-[#F1F5F9] border-[#D7DEE7] dark:border-[#344154]'
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="space-y-2">
           <label htmlFor="token-input" className="block text-xs font-bold text-[#17212F] dark:text-[#F1F5F9]">
-            Teks Input (ubah untuk melihat pemecahan token):
+            1. Input Anda (ketik atau ubah kalimat di sini):
           </label>
           <textarea
             id="token-input"
-            rows={3}
+            rows={2}
             value={text}
             onChange={(e) => {
               setText(e.target.value);
               onInteract?.();
             }}
-            placeholder="Ketik kalimat bahasa Indonesia atau Inggris..."
+            placeholder="Coba ketik kata panjang berimbuhan, misalnya: mempertanggungjawabkan..."
             className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#111722] p-3 text-sm text-[#17212F] dark:text-[#F1F5F9] focus:outline-none focus:ring-2 focus:ring-[#A94F00] dark:focus:ring-[#FFC15C]"
           />
         </div>
 
-        {/* Token blocks visualization */}
+        {/* Word-grouped Token blocks */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold text-[#17212F] dark:text-[#F1F5F9]">Pecahan Blok Token:</span>
+            <span className="font-bold text-[#17212F] dark:text-[#F1F5F9]">
+              2. Cara AI Memecah Input ({splitWordsCount} kata terpecah jadi lebih dari 1 keping):
+            </span>
             <span className="text-[#475569] dark:text-[#C0CAD8] flex items-center gap-1">
-              <Languages className="w-3.5 h-3.5" />
-              {isEnglishInput
-                ? `Setara Indonesia: ${tokenizeEducational(PRESETS[0].text).length} token`
-                : `Setara Inggris: ${englishCounterpartTokens.length} token (makin sedikit token = kuota lebih hemat)`}
+              <Languages className="w-3.5 h-3.5 shrink-0" />
+              {isPresetIdOffice
+                ? `Versi Inggris kalimat ini cuma ${enBaselineCount} token (lebih hemat)`
+                : isPresetEnEquiv
+                ? `Versi Indonesia kalimat ini butuh ${idBaselineCount} token`
+                : wordCount > 0
+                ? `Rata-rata ${(tokenCount / wordCount).toFixed(1)} token per kata`
+                : '0 token'}
             </span>
           </div>
-          <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-            AI tidak membaca per kata utuh, melainkan memotong kata berimbuhan menjadi beberapa potongan kecil (token) seperti warna di bawah.
-          </p>
-          {tokens.length === 0 ? (
+
+          {groups.length === 0 ? (
             <p className="p-3 rounded-lg border border-dashed border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8]">
-              Ketik minimal satu kata di atas untuk melihat blok tokennya.
+              Ketik minimal satu kata di atas untuk melihat kepingan tokennya.
             </p>
           ) : (
-            <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#111722] border border-[#D7DEE7] dark:border-[#344154]">
-              {tokens.map((tok, idx) => (
-                <span
-                  key={`${tok}-${idx}`}
-                  className={`px-2 py-1 rounded text-xs font-mono border ${TOKEN_COLORS[idx % TOKEN_COLORS.length]}`}
-                >
-                  {tok}
-                </span>
-              ))}
+            <div className="flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#111722] border border-[#D7DEE7] dark:border-[#344154]">
+              {groups.map((grp, gIdx) => {
+                const isSplit = !grp.isPunctuation && grp.pieces.length > 1;
+                return (
+                  <div
+                    key={`${grp.word}-${gIdx}`}
+                    title={isSplit ? `"${grp.word}" dipecah menjadi ${grp.pieces.length} token` : grp.word}
+                    className={`inline-flex items-center gap-0.5 ${
+                      isSplit
+                        ? 'p-1 rounded-lg bg-white dark:bg-[#1A2230] border border-dashed border-[#94A3B8] dark:border-[#475569]'
+                        : ''
+                    }`}
+                  >
+                    {grp.pieces.map((piece, pIdx) => {
+                      const colorClass = PIECE_COLORS[globalPieceIdx % PIECE_COLORS.length];
+                      globalPieceIdx++;
+                      return (
+                        <span
+                          key={`${piece}-${pIdx}`}
+                          className={`px-2 py-0.5 rounded text-xs font-mono border ${colorClass}`}
+                        >
+                          {piece}
+                        </span>
+                      );
+                    })}
+                    {isSplit && (
+                      <span className="text-[10px] font-bold text-[#A94F00] dark:text-[#FFC15C] px-1 tabular-nums">
+                        ×{grp.pieces.length}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
@@ -207,20 +302,25 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
         {/* Temperature slider */}
         <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="temp-slider" className="text-xs font-bold text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-1.5">
-              <Sliders className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-              Temperature Sampling: <span className="font-mono">{temperature.toFixed(1)}</span>
-            </label>
+            <div>
+              <label htmlFor="temp-slider" className="text-xs font-bold text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-1.5">
+                <Sliders className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
+                Seberapa Berani AI Memilih Kata? (Temperature: <span className="font-mono">{temperature.toFixed(1)}</span>)
+              </label>
+              <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8] mt-0.5">
+                Geser ke kiri untuk jawaban pasti dan rapi; geser ke kanan jika ingin ide yang lebih beragam.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => {
                 setSampleSeed((prev) => prev + 1);
                 onInteract?.();
               }}
-              className="min-h-[44px] px-3 py-1.5 rounded-lg bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              Simulasikan Sampling Ulang
+              Coba Acak Pilihan Kata
             </button>
           </div>
           <input
@@ -237,16 +337,36 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
             className="w-full accent-[#A94F00] dark:accent-[#FFC15C] cursor-pointer"
           />
           <div className="flex justify-between text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-            <span>0.1 (Konsisten / Data &amp; Kode)</span>
-            <span>0.7 (Seimbang)</span>
-            <span>1.2 (Beragam / Ide Kreatif)</span>
+            <span>0.1 · Main Aman (Data &amp; Fakta)</span>
+            <span>0.7 · Seimbang</span>
+            <span>1.2 · Kreatif (Cari Ide Baru)</span>
           </div>
         </div>
 
-        {/* Probability candidates */}
-        <div className="space-y-2.5">
+        {/* Output preview + Probability candidates */}
+        <div className="space-y-3">
+          {cleanPrefix && (
+            <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-[#A94F00]/40 dark:border-[#FFB034]/40 space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                  3. Output Kalimat AI (Kata Terpilih: &quot;{recommendedCandidate.token}&quot;)
+                </span>
+                <span className="text-[11px] font-semibold text-[#475569] dark:text-[#C0CAD8]">
+                  Temperature {temperature.toFixed(1)} · Peluang {recommendedCandidate.prob}%
+                </span>
+              </div>
+              <p className="text-sm font-medium text-[#17212F] dark:text-white leading-relaxed">
+                <span>{cleanPrefix} </span>
+                <span className="px-1.5 py-0.5 rounded bg-[#FFB034] text-[#17212F] font-bold">
+                  {recommendedCandidate.token}
+                </span>
+                <span> {recommendedCandidate.continuation.replace(new RegExp(`^${recommendedCandidate.token}\\s*`), '')}</span>
+              </p>
+            </div>
+          )}
+
           <div className="text-xs font-bold text-[#17212F] dark:text-[#F1F5F9]">
-            Kandidat Token Berikutnya &amp; Peluangnya:
+            Perbandingan Peluang Kata yang Dipertimbangkan AI:
           </div>
           <div className="space-y-2">
             {candidates.map((cand) => {
@@ -262,9 +382,9 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="font-mono font-bold text-[#17212F] dark:text-[#F1F5F9]">
-                      "{cand.token.trim()}" <span className="font-sans font-normal text-[#475569] dark:text-[#C0CAD8]">({cand.tone})</span>
+                      "{cand.token}" <span className="font-sans font-normal text-[#475569] dark:text-[#C0CAD8]">({cand.tone})</span>
                     </span>
-                    <span className="font-mono font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                    <span className="font-mono font-bold text-[#A94F00] dark:text-[#FFC15C] tabular-nums">
                       {cand.prob}%
                     </span>
                   </div>
@@ -274,23 +394,25 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
                       style={{ width: `${cand.prob}%` }}
                     />
                   </div>
-                  <p className="text-[#475569] dark:text-[#C0CAD8]">
-                    Kelanjutan simulasi: <span className="text-[#17212F] dark:text-[#F1F5F9]">{text.trim()} {cand.continuation}</span>
-                  </p>
+                  {cleanPrefix && (
+                    <p className="text-[#475569] dark:text-[#C0CAD8]">
+                      Contoh kalimat: <span className="text-[#17212F] dark:text-[#F1F5F9]">{cleanPrefix} {cand.continuation}</span>
+                    </p>
+                  )}
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* Educational feedback */}
-        <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-950 dark:text-emerald-200">
-          <strong>Umpan balik:</strong>{' '}
+        {/* Practical takeaway */}
+        <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed">
+          <strong>Intinya buat kerja harian:</strong>{' '}
           {temperature <= 0.3
-            ? 'Pada temperature rendah, token berpeluang tertinggi mendominasi sehingga hasil antarpercobaan stabil dan cocok untuk ekstraksi data atau kode.'
+            ? 'Pada mode Main Aman (0.1–0.3), AI hampir selalu memilih kata paling pasti (#1) sehingga cocok untuk merapikan tabel, faktur, atau format JSON. Ingat juga, kalimat berimbuhan panjang memakai lebih banyak token sehingga cepat memakan kuota.'
             : temperature >= 0.9
-            ? 'Pada temperature tinggi, peluang antar kandidat lebih merata sehingga muncul pilihan kata metaforis atau kreatif, namun berisiko melenceng dari fakta.'
-            : 'Temperature sedang menyeimbangkan kejelasan dan variasi kalimat. Perhatikan juga bagaimana imbuhan bahasa Indonesia memecah kata menjadi token tambahan.'}
+            ? 'Pada mode Kreatif (0.9+), peluang tiap kata hampir setara sehingga AI berani mencoba gaya bahasa baru, bagus untuk ide slogan, tetapi jangan dipakai untuk hitung angka atau fakta hukum.'
+            : 'Mode Seimbang (0.4–0.8) pas untuk email dan draf tulisan harian. Semakin ringkas kalimat Anda, semakin hemat token dan semakin fokus ingatan AI.'}
         </div>
       </div>
     </div>

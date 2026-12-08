@@ -196,7 +196,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
         {/* Header */}
         <div className="text-center space-y-2 max-w-2xl mx-auto pt-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb034]/20 border border-[#ffb034]/40 text-slate-900 dark:text-amber-300 text-xs font-bold">
-            <Lock className="w-4 h-4 text-amber-500" />
+            <Lock className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
             <span>
               {targetModuleId
                 ? (currentTier === 'free' ? `Modul ${targetModuleId} Terkunci (Batas Free Trial)` : `Modul ${targetModuleId} Terkunci (Batas Paket)`)
@@ -224,7 +224,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
         {/* Voucher Claim Section */}
         <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 max-w-xl mx-auto w-full">
           <div className="flex items-center gap-2 mb-2 text-xs font-bold text-slate-800 dark:text-amber-300">
-            <Tag className="w-4 h-4 text-amber-500" />
+            <Tag className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
             <span>Punya Kode Voucher / Promo? Klaim Di Sini</span>
           </div>
           <div className="flex gap-2">

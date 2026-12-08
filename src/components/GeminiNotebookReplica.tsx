@@ -38,7 +38,6 @@ import {
   Square,
   ArrowRight
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import { FormattedOutput } from './FormattedOutput';
 import { ReplicaModalShell } from './ReplicaModalShell';
 
@@ -637,7 +636,7 @@ export const GeminiNotebookReplica: React.FC = () => {
             {/* Gemini Spiral Logo */}
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 via-indigo-500 to-cyan-400 p-0.5 flex items-center justify-center shadow-md shrink-0">
               <div className="w-full h-full bg-slate-950 rounded-full flex items-center justify-center">
-                <BrainCircuit className="w-4 h-4 text-cyan-300 animate-pulse" />
+                <BrainCircuit className="w-4 h-4 text-cyan-300" />
               </div>
             </div>
             
@@ -1082,7 +1081,7 @@ export const GeminiNotebookReplica: React.FC = () => {
 
                   <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-xs">
                     <div className="flex items-center gap-2 text-slate-400 flex-wrap max-w-full">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       <span className="text-[11px] font-mono">{activeSourcesCount} sources active</span>
                     </div>
 
@@ -1372,7 +1371,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                       value={newNoteTitle}
                       onChange={(e) => setNewNoteTitle(e.target.value)}
                       placeholder="Judul catatan baru..."
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     />
                     <div className="flex justify-end gap-1.5">
                       <button
@@ -1405,9 +1404,8 @@ export const GeminiNotebookReplica: React.FC = () => {
         </div>
       </div>
 
-      {/* MODAL 1: CONFIGURE CHAT MODAL (Matching Image 2 & 6)                     */}
-      <AnimatePresence>
-        {activeModal === 'configure-chat' && (
+      {/* MODAL 1: CONFIGURE CHAT MODAL (Matching Image 2 & 6) */}
+      {activeModal === 'configure-chat' && (
           <ReplicaModalShell
             onClose={() => setActiveModal(null)}
             cardClassName="bg-[#181c26] border border-slate-700/80 rounded-3xl p-6 text-slate-100 space-y-5"
@@ -1488,12 +1486,10 @@ export const GeminiNotebookReplica: React.FC = () => {
                 </button>
               </div>
           </ReplicaModalShell>
-        )}
-      </AnimatePresence>
+      )}
 
-      {/* MODAL 2: CUSTOMIZE EXPERIENCE MODAL (Matching Image 3 & 8)               */}
-      <AnimatePresence>
-        {activeModal === 'customize-exp' && (
+      {/* MODAL 2: CUSTOMIZE EXPERIENCE MODAL (Matching Image 3 & 8) */}
+      {activeModal === 'customize-exp' && (
           <ReplicaModalShell
             onClose={() => setActiveModal(null)}
             cardClassName="bg-[#181c26] border border-slate-700/80 rounded-3xl p-6 text-slate-100 space-y-5"
@@ -1531,7 +1527,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                   type="text"
                   value={notebookTitle}
                   onChange={(e) => setNotebookTitle(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-bold"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500 font-bold"
                 />
               </div>
 
@@ -1559,7 +1555,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                   <textarea
                     value={customSummaryText}
                     onChange={(e) => setCustomSummaryText(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-blue-500 h-20"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500 h-20"
                   />
                 )}
               </div>
@@ -1573,12 +1569,10 @@ export const GeminiNotebookReplica: React.FC = () => {
                 </button>
               </div>
           </ReplicaModalShell>
-        )}
-      </AnimatePresence>
+      )}
 
-      {/* MODAL 3: ADD SOURCES MODAL (Matching Image 4 & 7)                        */}
-      <AnimatePresence>
-        {activeModal === 'add-sources' && (
+      {/* MODAL 3: ADD SOURCES MODAL (Matching Image 4 & 7) */}
+      {activeModal === 'add-sources' && (
           <ReplicaModalShell
             onClose={() => setActiveModal(null)}
             cardClassName="bg-[#181c26] border border-slate-700/80 rounded-3xl p-6 text-slate-100 space-y-5"
@@ -1670,7 +1664,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                       type="text"
                       value={inlineSourceInput}
                       onChange={(e) => setInlineSourceInput(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     />
                     <div className="flex justify-end gap-2">
                       <button
@@ -1720,12 +1714,10 @@ export const GeminiNotebookReplica: React.FC = () => {
                 </div>
               </div>
           </ReplicaModalShell>
-        )}
-      </AnimatePresence>
+      )}
 
-      {/* FEATURE EXPLANATION MODAL (ChatGPT Simulator Style)                       */}
-      <AnimatePresence>
-        {explanationModal && (
+      {/* FEATURE EXPLANATION MODAL (ChatGPT Simulator Style) */}
+      {explanationModal && (
           <ReplicaModalShell
             onClose={() => setExplanationModal(null)}
             cardClassName="bg-[#181c26] border border-blue-500/40 rounded-3xl p-6 text-slate-100 space-y-4"
@@ -1786,8 +1778,7 @@ export const GeminiNotebookReplica: React.FC = () => {
                 Tutup
               </button>
           </ReplicaModalShell>
-        )}
-      </AnimatePresence>
+      )}
     </div>
   );
 };

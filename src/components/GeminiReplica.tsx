@@ -918,7 +918,7 @@ export const GeminiReplica: React.FC = () => {
               <textarea
                 value={canvasContent}
                 onChange={(e) => setCanvasContent(e.target.value)}
-                className="flex-1 min-h-[220px] w-full p-3 rounded-xl bg-[#131314] border border-neutral-800 text-[11px] font-mono text-neutral-200 focus:outline-none focus:border-cyan-500 resize-none"
+                className="flex-1 min-h-[220px] w-full p-3 rounded-xl bg-[#131314] border border-neutral-800 text-[11px] font-mono text-neutral-200 focus:outline-none focus:border-cyan-500 focus-visible:ring-1 focus-visible:ring-cyan-400 resize-none"
               />
             </aside>
           )}
@@ -1028,7 +1028,7 @@ export const GeminiReplica: React.FC = () => {
               {/* Right Input Controls */}
               <div className="flex items-center gap-1.5 relative flex-wrap max-w-full">
                 {/* Status Dot */}
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse hidden sm:inline-block" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 hidden sm:inline-block" />
 
                 {/* Model Dropdown Trigger */}
                 <div className="relative">
