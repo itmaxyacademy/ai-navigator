@@ -29,12 +29,15 @@ export interface BankQuestionOption {
   text: string;
 }
 
+export type QuestionSource = 'lesson' | 'visual' | 'flashcard' | 'practice' | 'guide';
+
 export interface BankQuestion {
   id: string;
   question: string;
   options: BankQuestionOption[];
   correctOptionId: string;
   explanation: string;
+  source?: QuestionSource;
   questionType?: 'multiple-choice' | 'drag-drop';
   matchPairs?: DragDropMatchPair[];
 }

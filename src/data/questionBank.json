@@ -6,6 +6,7 @@
       "questions": [
         {
           "id": "m1-fc1",
+          "source": "flashcard",
           "question": "Apa perbedaan utama antara AI Prediktif (Machine Learning klasik) dan AI Generatif modern?",
           "options": [
             {
@@ -30,6 +31,7 @@
         },
         {
           "id": "m1-fc2",
+          "source": "flashcard",
           "question": "Mengapa sistem pakar berbasis aturan \"jika-maka\" sering gagal di kondisi dunia nyata yang dinamis?",
           "options": [
             {
@@ -54,6 +56,7 @@
         },
         {
           "id": "m1-fc3",
+          "source": "flashcard",
           "question": "Inovasi arsitektur tahun 2017 apa yang menjadi fondasi lahirnya Large Language Model (LLM) modern?",
           "options": [
             {
@@ -78,6 +81,7 @@
         },
         {
           "id": "m1-fc4",
+          "source": "flashcard",
           "question": "Sebutkan 3 faktor utama yang memicu lonjakan kemampuan AI Generatif dalam satu dekade terakhir.",
           "options": [
             {
@@ -102,6 +106,7 @@
         },
         {
           "id": "m1-q5",
+          "source": "visual",
           "question": "Mengacu Spektrum AI Modern (kotak biru: Aturan Pasti 100%), solusi apa yang paling tepat untuk pajak PPh, potongan gaji, atau validasi 10 digit rekening?",
           "options": [
             {
@@ -126,6 +131,7 @@
         },
         {
           "id": "m1-q6",
+          "source": "visual",
           "question": "Mengacu Spektrum AI Modern (kotak kuning: Pola Historis), manakah contoh penerapan AI Prediktif / ML yang tepat?",
           "options": [
             {
@@ -150,6 +156,7 @@
         },
         {
           "id": "m1-q7",
+          "source": "visual",
           "question": "Mengacu Spektrum AI Modern (kotak hijau: Konten & Alur Baru), manakah contoh penerapan AI Generatif & Agentic yang tepat?",
           "options": [
             {
@@ -174,6 +181,7 @@
         },
         {
           "id": "m1-q8",
+          "source": "lesson",
           "question": "Dalam perkembangan contoh seperti GPT mulai dari paling dasar hingga tahap yang lebih lengkap, manakah urutan yang benar?",
           "options": [
             {
@@ -198,6 +206,7 @@
         },
         {
           "id": "m1-q9",
+          "source": "lesson",
           "question": "Apa yang dimaksud dengan AI Winter dalam sejarah perkembangan AI?",
           "options": [
             {
@@ -222,6 +231,7 @@
         },
         {
           "id": "m1-q10",
+          "source": "lesson",
           "question": "Mengapa model AI tahap lanjut seperti GPT disempurnakan menggunakan umpan balik manusia (RLHF)?",
           "options": [
             {
@@ -243,6 +253,131 @@
           ],
           "correctOptionId": "a",
           "explanation": "Penilai manusia membandingkan dua contoh jawaban (A vs B) supaya model belajar menghasilkan jawaban yang lebih selaras dengan kebutuhan dan aman dipakai."
+        },
+        {
+          "id": "m1-cp1",
+          "source": "practice",
+          "question": "Pada latihan studi kasus Modul 1, sistem email memindai pesan masuk dan memindahkan promosi mencurigakan ke folder Spam berdasarkan pola historis. Fitur ini termasuk kategori:",
+          "options": [
+            {
+              "id": "a",
+              "text": "AI Prediktif / Klasifikasi Klasik, karena menilai data masuk ke dalam label tetap."
+            },
+            {
+              "id": "b",
+              "text": "AI Generatif, karena sistem menulis ulang seluruh isi email pelanggan baru."
+            },
+            {
+              "id": "c",
+              "text": "Sistem pakar aturan statis yang wajib diketik satu per satu untuk tiap alamat pengirim."
+            },
+            {
+              "id": "d",
+              "text": "Otomasi agen otonom yang membuat akun email baru secara otomatis."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Filter spam mengklasifikasi data yang sudah ada ke dalam label tetap (Spam atau Bukan Spam) berdasar pola historis, bukan menciptakan konten baru."
+        },
+        {
+          "id": "m1-cp2",
+          "source": "practice",
+          "question": "Staf layanan pelanggan memasukkan poin kronologi singkat, lalu sistem menyusun draf email balasan empatik 2 paragraf. Pada latihan Modul 1, fitur ini termasuk:",
+          "options": [
+            {
+              "id": "a",
+              "text": "AI Prediktif klasik yang hanya mengeluarkan label angka nol atau satu."
+            },
+            {
+              "id": "b",
+              "text": "AI Generatif (LLM berbasis Transformer) karena menghasilkan rangkaian kalimat baru sesuai konteks."
+            },
+            {
+              "id": "c",
+              "text": "Rumus spreadsheet biasa untuk menghitung rata-rata jumlah keluhan bulanan."
+            },
+            {
+              "id": "d",
+              "text": "Filter spam yang hanya memindahkan email masuk tanpa menyusun teks."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Menyusun kalimat balasan baru dari poin instruksi adalah kemampuan utama AI Generatif berbasis arsitektur Transformer."
+        },
+        {
+          "id": "m1-cp3",
+          "source": "practice",
+          "question": "Aplikasi dompet digital dan bank otomatis memberi skor risiko penipuan (fraud) pada transaksi pukul 02.00 dini hari di luar kota sesuai pola belanja pemilik rekening. Mesin ini tergolong:",
+          "options": [
+            {
+              "id": "a",
+              "text": "AI Generatif yang mengarang berita fiksi tentang transaksi nasabah."
+            },
+            {
+              "id": "b",
+              "text": "Generator gambar poster promosi produk perbankan."
+            },
+            {
+              "id": "c",
+              "text": "AI Prediktif / Klasifikasi Risiko yang menghitung probabilitas anomali dari pola historis."
+            },
+            {
+              "id": "d",
+              "text": "Alat pengolah kata untuk mengetik laporan tahunan bank."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Deteksi fraud menghitung peluang anomali dari riwayat pola transaksi sebelumnya, sehingga masuk kategori AI Prediktif / Klasifikasi."
+        },
+        {
+          "id": "m1-q11",
+          "source": "guide",
+          "question": "Mengacu Panduan Kerja Modul 1 saat mengaudit fitur produk AI, bagaimana cara paling hemat dan akurat menangani aturan batas diskon harga yang sudah 100% pasti?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Menulis rumus spreadsheet atau kode logika biasa, bukan memakai AI Generatif."
+            },
+            {
+              "id": "b",
+              "text": "Meminta LLM menebak besaran diskon secara kreatif di setiap transaksi."
+            },
+            {
+              "id": "c",
+              "text": "Melatih model Deep Learning baru dari nol hanya untuk mengecek angka diskon."
+            },
+            {
+              "id": "d",
+              "text": "Mengirim seluruh daftar harga ke chatbot publik agar dijawab acak."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Jika aturan keputusan sudah 100% pasti (seperti batas diskon harga atau tarif pajak), rumus spreadsheet atau kode biasa jauh lebih akurat dan hemat."
+        },
+        {
+          "id": "m1-q12",
+          "source": "guide",
+          "question": "Sesuai Panduan Kerja Modul 1, sikap apa yang wajib dimiliki ketika melihat vendor menawarkan produk dengan klaim \"AI serba bisa\"?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Langsung membeli tanpa bertanya karena label AI menjamin bebas kesalahan."
+            },
+            {
+              "id": "b",
+              "text": "Memastikan apakah sistem memprediksi data lama atau membuat konten baru, serta memeriksa data, batasan, dan titik kontrol manusia."
+            },
+            {
+              "id": "c",
+              "text": "Menyerahkan seluruh keputusan bisnis dan keuangan ke sistem tanpa pengawasan staf."
+            },
+            {
+              "id": "d",
+              "text": "Mengabaikan kebutuhan kerja tim dan memilih alat hanya berdasar tren media sosial."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Panduan Modul 1 menekankan agar kita membedakan klasifikasi vs generasi, mewaspadai klaim berlebihan (seperti pelajaran dari AI Winter), dan mengecek batasan serta kontrol manusia."
         }
       ]
     },

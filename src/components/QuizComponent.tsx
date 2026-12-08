@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, RotateCcw, ShieldAlert, GripVertical, X } from 'lucide-react';
-import { CourseModule, BankQuestion } from '../types';
+import { CourseModule, BankQuestion, QuestionSource } from '../types';
 import { useTranslation } from '../i18n/translations';
 import { antiCopyHandlers, useAntiCopyGuard } from '../lib/antiCopy';
 
@@ -22,6 +22,49 @@ function shuffleArray<T>(array: T[]): T[] {
   return newArr;
 }
 
+function inferQuestionSource(q: BankQuestion): QuestionSource {
+  if (q.source) return q.source;
+  if (/-fc\d+$/i.test(q.id)) return 'flashcard';
+  if (/-cp\d+$/i.test(q.id) || /-dd\d+$/i.test(q.id)) return 'practice';
+  if (/spektrum|diagram|alur|peta|infografis/i.test(q.question)) return 'visual';
+  return 'lesson';
+}
+
+/**
+ * Draw up to `targetCount` questions balanced across available module sources
+ * (lesson, visual, flashcard, practice, guide) while keeping drag-drop rounds first.
+ */
+function selectBalancedQuestions(pool: BankQuestion[], quizLength: number): BankQuestion[] {
+  const limit = Math.min(quizLength, pool.length);
+  const dragQuestions = pool.filter((q) => q.questionType === 'drag-drop');
+  const mcRemaining = Math.max(0, limit - dragQuestions.length);
+
+  const buckets = new Map<QuestionSource, BankQuestion[]>();
+  for (const q of pool.filter((item) => item.questionType !== 'drag-drop')) {
+    const src = inferQuestionSource(q);
+    const list = buckets.get(src) || [];
+    list.push(q);
+    buckets.set(src, list);
+  }
+
+  const orderedQueues = shuffleArray(Array.from(buckets.values())).map((items) => shuffleArray(items));
+  const mcSelected: BankQuestion[] = [];
+  while (mcSelected.length < mcRemaining) {
+    let pickedAny = false;
+    for (const queue of orderedQueues) {
+      if (mcSelected.length >= mcRemaining) break;
+      const nextItem = queue.shift();
+      if (nextItem) {
+        mcSelected.push(nextItem);
+        pickedAny = true;
+      }
+    }
+    if (!pickedAny) break;
+  }
+
+  return [...dragQuestions, ...shuffleArray(mcSelected)].slice(0, limit);
+}
+
 export const QuizComponent: React.FC<QuizComponentProps> = ({
   module,
   onQuizComplete,
@@ -29,7 +72,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   quizLength = 10,
 }) => {
   const { t } = useTranslation();
-  const quizStorageKey = `ai_navigator_quiz_session_v${module.id >= 19 ? 4 : 2}_m${module.id}`;
+  const quizStorageKey = `ai_navigator_quiz_session_v5_m${module.id}`;
   const [quizQuestions, setQuizQuestions] = useState<BankQuestion[]>([]);
   const [bankPoolSize, setBankPoolSize] = useState<number>(15);
   const [preparedForModuleId, setPreparedForModuleId] = useState<number | null>(null);
@@ -101,9 +144,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       }
 
       setBankPoolSize(pool.length);
-      const dragQuestions = pool.filter((q) => q.questionType === 'drag-drop');
-      const mcQuestions = shuffleArray(pool.filter((q) => q.questionType !== 'drag-drop'));
-      const selected = [...dragQuestions, ...mcQuestions].slice(0, Math.min(quizLength, pool.length));
+      const selected = selectBalancedQuestions(pool, quizLength);
       const preparedQuestions = selected.map((q) => ({
         ...q,
         options: shuffleArray(q.options),
