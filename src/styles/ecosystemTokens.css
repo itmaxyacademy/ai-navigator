@@ -1,0 +1,181 @@
+/* Token CSS turunan langsung dari /design/<ekosistem>/DESIGN.md (2026-12-08) */
+
+:root {
+  --color-on-brand-action: #17212f;
+}
+
+.mission-target-ring {
+  outline: 2px solid var(--color-brand-action) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255, 176, 52, 0.25) !important;
+  transition: box-shadow 0.2s ease, outline 0.2s ease;
+}
+
+.brand-simulator :is(button, a, input, textarea, select, [role="tab"], [role="radio"]):focus-visible {
+  outline: 2px solid var(--color-brand-action);
+  outline-offset: 2px;
+}
+
+.theme-claude,
+.theme-claude-projects {
+  --cds-page-bg: #191919;
+  --cds-sidebar-bg: #1f1f1f;
+  --cds-nested-bg: #111111;
+  --cds-editor-canvas: #181818;
+  --cds-composer-bg: #303030;
+  --cds-tooltip-bg: #0b0b0b;
+  --cds-bg-neutral: rgba(255, 255, 255, 0.05);
+  --cds-bg-neutral-hover: rgba(255, 255, 255, 0.08);
+  --cds-segmented-thumb: rgba(255, 255, 255, 0.1);
+  --cds-text-primary: rgba(255, 255, 255, 0.93);
+  --cds-text-secondary: rgba(255, 255, 255, 0.65);
+  --cds-text-muted: rgba(255, 255, 255, 0.56);
+  --cds-clay: #d97757;
+  --cds-fill-brand: #ba5b3c;
+  --cds-fill-accent: #257de0;
+  --cds-text-accent: #6aabf1;
+  --cds-text-pro: #a89af0;
+  --cds-bg-pro: rgba(120, 94, 232, 0.14);
+  --cds-success: #53c556;
+  --cds-warning: #e49c06;
+  --cds-danger: #f49090;
+  --cds-border-subtle: rgba(255, 255, 255, 0.08);
+  --cds-border-line: rgba(255, 255, 255, 0.14);
+  --cds-border-strong: rgba(255, 255, 255, 0.24);
+  --cds-shadow-composer: 0 4px 20px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --cds-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --cds-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --cds-font-voice: Georgia, 'Times New Roman', serif;
+  --cds-font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+.theme-gemini {
+  --gem-page-bg: #0f0f0f;
+  --gem-sidebar-bg: #1e1f20;
+  --gem-surface: #171717;
+  --gem-surface-elevated: #222327;
+  --gem-switcher-bg: #282a2c;
+  --gem-slider-bg: #333537;
+  --gem-chip-bg: #303030;
+  --gem-text-primary: #e3e3e3;
+  --gem-text-secondary: #c4c7c5;
+  --gem-text-muted: #ababab;
+  --gem-tonal-bg: rgba(209, 225, 255, 0.12);
+  --gem-tonal-text: #c2e7ff;
+  --gem-accent-link: #a8c7fa;
+  --gem-accent-surface: #d3e3fd;
+  --gem-success: #80da88;
+  --gem-warning: #fdd663;
+  --gem-divider: #444746;
+  --gem-shadow-composer: 0 0 20px 0 rgba(0, 0, 0, 0.4);
+  --gem-font-sans: 'Plus Jakarta Sans', 'Inter', Roboto, Arial, sans-serif;
+  --gem-font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+.theme-chatgpt {
+  --gpt-page-bg: #000000;
+  --gpt-sidebar-bg: #000000;
+  --gpt-composer-bg: #1b1b1b;
+  --gpt-surface-elevated: #212121;
+  --gpt-surface-soft: #303030;
+  --gpt-hover: rgba(255, 255, 255, 0.1);
+  --gpt-text-primary: #ededed;
+  --gpt-text-secondary: #cdcdcd;
+  --gpt-text-muted: #afafaf;
+  --gpt-accent: #2c67c5;
+  --gpt-accent-text: #63a8f8;
+  --gpt-border: rgba(255, 255, 255, 0.15);
+  --gpt-error: #f87171;
+  --gpt-success: #4ade80;
+  --gpt-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --gpt-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+.theme-notebooklm {
+  --nlm-page-bg: #0f0f0f;
+  --nlm-surface: #1b1e23;
+  --nlm-surface-container: #22262b;
+  --nlm-surface-elevated: #303030;
+  --nlm-text-primary: #e6e6e6;
+  --nlm-text-secondary: #b8bcc2;
+  --nlm-accent: #a8c7fa;
+  --nlm-accent-container: #0842a0;
+  --nlm-accent-on-container: #d3e3fd;
+  --nlm-outline: #5c5f5e;
+  --nlm-success: #80da88;
+  --nlm-error: #f28b82;
+  --nlm-font-sans: 'Plus Jakarta Sans', 'Inter', Roboto, sans-serif;
+}
+
+.theme-aistudio {
+  --ais-surface: #191919;
+  --ais-container: #1f1f1f;
+  --ais-container-high: #252525;
+  --ais-container-highest: #2a2a2a;
+  --ais-btn: #323232;
+  --ais-btn-hover: #424242;
+  --ais-outline-var: #2e2e2e;
+  --ais-outline: #404040;
+  --ais-text: #d4d4d4;
+  --ais-text-on-btn: #fcfcfc;
+  --ais-text-muted: #a3a3a3;
+  --ais-link: #87a9ff;
+  --ais-accent: #0842a0;
+  --ais-accent-hover: #1a56b8;
+  --ais-success: #64d6a1;
+  --ais-warning: #fdd663;
+  --ais-font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ais-font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+.theme-flow {
+  --flow-page-bg: #161718;
+  --flow-tile-bg: #1f2022;
+  --flow-empty-tile: #2e2f31;
+  --flow-text-primary: #ffffff;
+  --flow-text-secondary: rgba(255, 255, 255, 0.82);
+  --flow-text-muted: rgba(255, 255, 255, 0.65);
+  --flow-cta-bg: #ffffff;
+  --flow-cta-text: #000000;
+  --flow-blue: #1a73e8;
+  --flow-danger: #fe6e6e;
+  --flow-success: #4ade80;
+  --flow-border: rgba(255, 255, 255, 0.14);
+  --flow-font-sans: 'Plus Jakarta Sans', 'Inter', Roboto, sans-serif;
+}
+
+.theme-muse {
+  --muse-page: #0f0f10;
+  --muse-rail: #141415;
+  --muse-panel: #181819;
+  --muse-bubble: #1f1f20;
+  --muse-raised: #2a2a2c;
+  --muse-border: rgba(255, 255, 255, 0.1);
+  --muse-text: #ffffff;
+  --muse-text-secondary: rgba(255, 255, 255, 0.72);
+  --muse-text-muted: rgba(255, 255, 255, 0.55);
+  --muse-user-bubble: #7ed321;
+  --muse-on-user-bubble: #0f0f10;
+  --muse-connected: #4cd964;
+  --muse-accent-blue: #4b93ff;
+  --muse-warning: #ffb800;
+  --muse-danger: #fa4758;
+  --muse-font: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+.theme-ecosystems {
+  --muse-bg: #181819;
+  --muse-surface: #1f1f20;
+  --muse-accent: #4b93ff;
+  --qwen-bg: #ffffff;
+  --qwen-btn: #222222;
+  --agy-text: #121317;
+  --agy-blue: #1a73e8;
+  --duck-bg: #161616;
+  --duck-ctrl: rgba(255, 255, 255, 0.12);
+  --hf-bg: #0b0f19;
+  --hf-text: #e2e8f0;
+  --or-bg: #03080a;
+  --or-text: #fcfcfe;
+  --or-lime: #c8ff00;
+}

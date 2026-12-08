@@ -1,1420 +1,1207 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  LayoutGrid, Image as ImageIcon, Video, User, Film, Upload, Wand2, Trash2,
-  PanelLeftClose, Search, SlidersHorizontal, Plus, HelpCircle, Settings, MoreVertical,
-  ChevronLeft, X, Edit3, ThumbsUp, ThumbsDown, Copy, Flag, Send, Play, Sparkles,
-  Info, Download, BookOpen, Tv, ShieldAlert, FileText, Check, Layers, Sliders,
-  FolderPlus, UserPlus, Clapperboard, RefreshCw, Volume2, ArrowRight
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowUp,
+  ArrowDown,
+  Clapperboard,
+  Coins,
+  Download,
+  Film,
+  FolderPlus,
+  Image as ImageIcon,
+  Layers,
+  Menu,
+  Monitor,
+  MoreHorizontal,
+  PanelLeftClose,
+  Play,
+  Plus,
+  Scissors,
+  Search,
+  Settings,
+  Smartphone,
+  Sparkles,
+  Trash2,
+  Upload,
+  UserCheck,
+  Wand2,
 } from 'lucide-react';
-import { ReplicaModalShell } from './ReplicaModalShell';
 
-interface ModalExplanationData {
+type SidebarNav =
+  | 'Semua media'
+  | 'Gambar'
+  | 'Video'
+  | 'Karakter'
+  | 'Adegan'
+  | 'Upload'
+  | 'Koleksi'
+  | 'Alat'
+  | 'Sampah';
+
+type AspectRatio = '21:9' | '16:9' | '4:3' | '9:16' | '1:1';
+
+interface FlowMediaItem {
+  id: string;
+  projectId: string;
   title: string;
-  category: string;
-  badge: string;
-  description: string;
-  keyFeatures: string[];
-  howToUse: string;
-  actionButtonText?: string;
-  actionKey?: string;
+  prompt: string;
+  kind: 'Gambar' | 'Video' | 'Karakter' | 'Upload';
+  resolution: '360p' | '1080p';
+  aspectRatio: AspectRatio;
+  model: string;
+  durationSec: number;
+  inTrash?: boolean;
 }
 
+interface FlowSceneClip {
+  clipId: string;
+  mediaId: string;
+  title: string;
+  aspectRatio: AspectRatio;
+  originalSec: number;
+  trimStart: number;
+  trimEnd: number;
+}
+
+interface FlowProject {
+  id: string;
+  title: string;
+  updatedAt: string;
+}
+
+const INITIAL_PROJECTS: FlowProject[] = [
+  { id: 'proj-01', title: 'Kampanye Katalog Produk Lokal', updatedAt: 'Diperbarui hari ini' },
+  { id: 'proj-02', title: 'Teaser Modul Belajar AI Navigator', updatedAt: 'Diperbarui kemarin' },
+];
+
+const INITIAL_MEDIA: FlowMediaItem[] = [
+  {
+    id: 'm-1',
+    projectId: 'proj-01',
+    title: 'Klip Pembuka Studio Kopi',
+    prompt: 'Slow dolly shot meja kayu hangat dengan cangkir espresso pagi hari',
+    kind: 'Video',
+    resolution: '1080p',
+    aspectRatio: '16:9',
+    model: 'Omni Flash',
+    durationSec: 6,
+  },
+  {
+    id: 'm-2',
+    projectId: 'proj-01',
+    title: 'Visual Kemasan Ramah Lingkungan',
+    prompt: 'Foto produk minimalis di atas batu travertine dengan cahaya alami',
+    kind: 'Gambar',
+    resolution: '1080p',
+    aspectRatio: '16:9',
+    model: 'Nano Banana 2',
+    durationSec: 5,
+  },
+  {
+    id: 'm-3',
+    projectId: 'proj-01',
+    title: 'Karakter Pembawa Acara Studio',
+    prompt: 'Referensi karakter netral dengan blazer kasual untuk konsistensi adegan',
+    kind: 'Karakter',
+    resolution: '360p',
+    aspectRatio: '9:16',
+    model: 'Character Seed',
+    durationSec: 5,
+  },
+];
+
+const MODEL_COSTS: Record<string, number> = {
+  'Omni Flash (Video · 20 kredit)': 20,
+  'Veo Fast (Video · 40 kredit)': 40,
+  'Imagen Studio (Gambar · 5 kredit)': 5,
+};
+
 export const GoogleFlowReplica: React.FC = () => {
-  // Device layout state: desktop vs mobile
-  const [deviceMode, setDeviceMode] = useState<'desktop' | 'mobile'>(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return 'mobile';
-    }
-    return 'desktop';
-  });
+  const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
+  const [surface, setSurface] = useState<'hub' | 'workspace'>('workspace');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [activeNav, setActiveNav] = useState<SidebarNav>('Semua media');
 
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      setDeviceMode('mobile');
-    }
-  }, []);
-  
-  // Navigation active tab
-  const [activeSidebarTab, setActiveSidebarTab] = useState<string>('All Media');
-  
-  // Modals and dropdown states
-  const [showCreateDropdown, setShowCreateDropdown] = useState(false);
-  const [showMoreDropdown, setShowMoreDropdown] = useState(false);
-  const [showSettingsModal, setShowSettingsModal] = useState(false);
-  const [showFilterModal, setShowFilterModal] = useState(false);
-  const [explanationModal, setExplanationModal] = useState<ModalExplanationData | null>(null);
+  const [projects, setProjects] = useState<FlowProject[]>(INITIAL_PROJECTS);
+  const [activeProjectId, setActiveProjectId] = useState<string>('proj-01');
+  const [editingTitle, setEditingTitle] = useState(false);
 
-  // Settings State inside Agent Settings
-  const [confirmBeforeGenerating, setConfirmBeforeGenerating] = useState<'Always' | 'Never'>('Always');
-  const [imageAspectRatio, setImageAspectRatio] = useState<string>('16:9');
-  const [imageBatchCount, setImageBatchCount] = useState<string>('x2');
-  const [imageModel, setImageModel] = useState<string>('Nano Banana 2');
-  const [videoAspectRatio, setVideoAspectRatio] = useState<string>('16:9');
-  const [videoBatchCount, setVideoBatchCount] = useState<string>('x1');
-  const [videoModel, setVideoModel] = useState<string>('Omni Flash');
+  const [sortOrder, setSortOrder] = useState<'Terbaru' | 'Nama A-Z'>('Terbaru');
+  const [hubNotice, setHubNotice] = useState<string | null>(null);
+  const [credits, setCredits] = useState<number>(60);
+  const [regionBlockedSim, setRegionBlockedSim] = useState(false);
 
-  // Filter / View Mode state
-  const [viewMode, setViewMode] = useState<'Grid' | 'Batch'>('Grid');
-  const [gridSize, setGridSize] = useState<'S' | 'M' | 'L'>('L');
-  const [soundOnHover, setSoundOnHover] = useState(false);
-  const [returnSilentVideos, setReturnSilentVideos] = useState(false);
-  const [showTileDetails, setShowTileDetails] = useState(false);
-  const [clearPromptOnSubmit, setClearPromptOnSubmit] = useState(true);
-  const [toastNotice, setToastNotice] = useState<string | null>(null);
-  const showToastNotice = (msg: string) => {
-    setToastNotice(msg);
-    setTimeout(() => setToastNotice(null), 2800);
-  };
-
-  // Chat/Agent prompt state
-  const [promptInput, setPromptInput] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [messageFeedback, setMessageFeedback] = useState<'up' | 'down' | 'copied' | 'flagged' | null>(null);
-  const [chatMessages, setChatMessages] = useState<Array<{ id: string; text: string; time?: string }>>([
+  const [mediaItems, setMediaItems] = useState<FlowMediaItem[]>(INITIAL_MEDIA);
+  const [sceneClips, setSceneClips] = useState<FlowSceneClip[]>([
     {
-      id: '1',
-      text: 'Video animasi Captain Maxy sudah dijadwalkan dan menunggu dalam antrean. Tanyakan statusnya kapan saja.',
+      clipId: 'sc-1',
+      mediaId: 'm-1',
+      title: 'Klip Pembuka Studio Kopi',
+      aspectRatio: '16:9',
+      originalSec: 6,
+      trimStart: 0,
+      trimEnd: 6,
     },
-    {
-      id: '2',
-      text: 'Video animasi Captain Maxy di Briefing Room sudah dijadwalkan. Klip ini menyambung dari adegan gudang logistik dengan gerakan kamera whip-pan.',
-    },
-    {
-      id: '3',
-      text: 'Video ini sekarang sedang dalam antrean. Anda bisa mengecek statusnya kembali dalam beberapa menit!',
-    }
   ]);
 
-  // Comprehensive Dictionary of Feature Explanation Modals
-  const featureExplanations: Record<string, ModalExplanationData> = {
-    // Sidebar items
-    'All Media': {
-      title: 'All Media (Semua Berkas Media)',
-      category: 'Galeri Utama',
-      badge: 'Media Library',
-      description: 'Menampilkan seluruh aset media dalam proyek Google Flow Anda, termasuk gambar hasil generasi, skrip video, karakter AI, dan berkas yang Anda unggah.',
-      keyFeatures: [
-        'Tampilan terpadu dari seluruh aset gambar dan video generasi AI',
-        'Pencarian dan penyaringan instan berdasarkan nama atau tipe berkas',
-        'Akses cepat ke detail prompt dan benih (seed) konsistensi karakter'
-      ],
-      howToUse: 'Klik "All Media" di sidebar kiri untuk meninjau seluruh koleksi visual proyek Captain Maxy Maxy Academy.',
- actionButtonText: ' Buka Koleksi All Media'
-    },
-    'Images': {
-      title: 'Images (Galeri Gambar Generasi)',
-      category: 'Aset Visual',
-      badge: 'Image Studio',
-      description: 'Menyaring galeri hanya untuk menampilkan hasil reka gambar resolusi tinggi yang digenerasi oleh model AI (seperti Nano Banana 2 & Imagen 3).',
-      keyFeatures: [
-        'Koleksi gambar tunggal dan variasi batch (1x - 4x)',
-        'Dukungan berbagai aspek rasio (16:9, 4:3, 1:1, 3:4, 9:16)',
-        'Ekspor instan dan konversi langsung dari gambar ke animasi video'
-      ],
-      howToUse: 'Pilih "Images" untuk melihat hasil gambar diam karakter Captain Maxy dan latar belakang logistik.',
- actionButtonText: ' ️ Lihat Galeri Gambar'
-    },
-    'Videos': {
-      title: 'Videos (Galeri Video & Animasi)',
-      category: 'Aset Multimedia',
-      badge: 'Video Studio',
-      description: 'Menampilkan seluruh hasil animasi video berdurasi 5-10 detik yang dihasilkan oleh model Omni Flash dan Veo dari petunjuk teks atau sampel gambar.',
-      keyFeatures: [
-        'Pemutaran pratinjau langsung dengan efek gerak mulus',
-        'Kontrol suara bawaan (sound on hover) dan pengaturan kecepatan pemutaran',
-        'Siap diunduh untuk kebutuhan pembuatan iklan, Reels, dan modul Maxy Academy'
-      ],
-      howToUse: 'Klik "Videos" untuk meninjau klip video animasi Captain Maxy yang telah digenerasi.',
- actionButtonText: ' Putar Koleksi Video'
-    },
-    'Characters': {
-      title: 'Characters (Karakter Konsisten AI)',
-      category: 'Consistency Engine',
-      badge: 'AI Character Anchor',
-      description: 'Pusat pengelolaan karakter AI (seperti Captain Maxy) agar wajah, pakaian, dan proporsi tubuhnya tetap konsisten di berbagai adegan gambar dan video.',
-      keyFeatures: [
-        'Penyimpanan referensi wajah dan busana karakter (Character Seed)',
-        'Pemanggilan nama karakter langsung di dalam prompt (misal: "Captain Maxy di gudang")',
-        'Pengaturan ekspresi emosi dan sudut kamera per adegan'
-      ],
-      howToUse: 'Gunakan tab "Characters" untuk mendaftarkan dan mengelola karakter utama riset Maxy Academy.',
- actionButtonText: ' Kelola Karakter AI'
-    },
-    'Scenes': {
-      title: 'Scenes (Penyusun Adegan & Storyboard)',
-      category: 'Storyboard Studio',
-      badge: 'Scene Director',
-      description: 'Fitur untuk merangkai beberapa klip video dan gambar menjadi urutan adegan (storyboard) linier sebelum diekspor menjadi video utuh.',
-      keyFeatures: [
-        'Pengaturan urutan kronologis adegan dari awal hingga akhir',
-        'Gerakan kamera transisi (whip-pan, zoom-in, pan-left) antar adegan',
-        'Penyelarasan suasana pencahayaan dan gaya visual antar klip'
-      ],
-      howToUse: 'Klik "Scenes" untuk menyusun alur cerita video animasi Captain Maxy.',
- actionButtonText: ' ️ Buka Director Scenes'
-    },
-    'Uploads': {
-      title: 'Uploads (Unggah Berkas Referensi)',
-      category: 'Data Source',
-      badge: 'External Media',
-      description: 'Tempat menyimpan berkas foto, gambar sketsa, atau logo Maxy Academy yang diunggah dari komputer/HP untuk dijadikan acuan gaya oleh AI.',
-      keyFeatures: [
-        'Dukungan format JPG, PNG, WEBP, dan MP4 hingga 100MB',
-        'Gunakan berkas unggahan sebagai Image-to-Video atau Style Reference',
-        'Penyimpanan aman di cloud Google Flow'
-      ],
-      howToUse: 'Klik "Uploads" untuk menambahkan logo Maxy Academy atau referensi visual kustom.',
- actionButtonText: ' Unggah Berkas Baru'
-    },
-    'Tools': {
-      title: 'Tools (Alat Pengeditan Lanjutan)',
-      category: 'AI Suite',
-      badge: 'Editing Suite',
-      description: 'Akses ke perkakas kecerdasan buatan lanjutan seperti Upscaling 4K, Background Removal, Inpainting, Outpainting, dan Audio Synthesizer.',
-      keyFeatures: [
-        'Upscale resolusi gambar dan video secara instan',
-        'Penghapus latar belakang otomatis dan ganti adegan',
-        'Sintesis suara narator untuk klip video animation'
-      ],
-      howToUse: 'Pilih "Tools" untuk memproses efek visual lanjutan pada adegan yang sudah dibuat.',
- actionButtonText: ' ️ Buka Tools AI'
-    },
-    'Trash': {
-      title: 'Trash (Keranjang Sampah)',
-      category: 'Storage Management',
-      badge: 'Recycle Bin',
-      description: 'Tempat penyimpanan sementara untuk berkas gambar atau video yang dihapus. Berkas dapat dipulihkan kembali sebelum dihapus permanen dalam 30 hari.',
-      keyFeatures: [
-        'Pemulihan berkas instan dengan 1 klik',
-        'Pembersihan otomatis berkas kedaluwarsa setelah 30 hari',
-        'Manajemen kapasitas penyimpanan proyek'
-      ],
-      howToUse: 'Buka "Trash" jika Anda tidak sengaja menghapus klip adegan Captain Maxy.',
- actionButtonText: ' ️ Buka Trash'
-    },
+  const [prompt, setPrompt] = useState('');
+  const [attachedMaterial, setAttachedMaterial] = useState<string | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [aspectRatio, setAspectRatio] = useState<AspectRatio>('16:9');
+  const [selectedModel, setSelectedModel] = useState<string>('Omni Flash (Video · 20 kredit)');
+  const [resolution, setResolution] = useState<'360p' | '1080p'>('1080p');
+  const [flowAgentOn, setFlowAgentOn] = useState(true);
 
-    // Create dropdown items
-    'Upload media': {
-      title: 'Upload Media (Unggah Berkas Baru)',
-      category: 'Create Action',
-      badge: '+ Menu',
-      description: 'Mengunggah gambar atau video dari perangkat lokal Anda untuk digunakan sebagai bahan prompt atau acuan gaya dalam proyek Google Flow.',
-      keyFeatures: [
-        'Mendukung drag-and-drop berkas langsung ke layar simulator',
-        'Mengubah foto nyata menjadi animasi karakter AI',
-        'Proses impor cepat dengan dukungan cloud storage'
-      ],
-      howToUse: 'Pilih opsi ini dari menu "+" untuk mengunggah bahan visual baru.',
- actionButtonText: ' ️ Unggah Berkas'
-    },
-    'Create Collection': {
-      title: 'Create Collection (Buat Bundel Koleksi)',
-      category: 'Create Action',
-      badge: '+ Menu',
-      description: 'Mengelompokkan klip video dan gambar terkait ke dalam satu bundel koleksi (seperti album "Gabungan" adegan gudang logistik).',
-      keyFeatures: [
-        'Pengorganisasian aset berdasarkan topik atau kampanye',
-        'Ekspor sekaligus seluruh isi koleksi dalam 1 file ZIP',
-        'Kemudahan berbagi dengan tim kerja Maxy Academy'
-      ],
-      howToUse: 'Gunakan opsi ini untuk membuat grup koleksi adegan baru.',
- actionButtonText: ' Buat Koleksi Baru'
-    },
-    'Create Character': {
-      title: 'Create Character (Daftarkan Karakter Baru)',
-      category: 'Create Action',
-      badge: '+ Menu',
-      description: 'Mendaftarkan persona karakter baru ke dalam database AI Google Flow dengan menetapkan nama, referensi wajah, dan deskripsi pakaian.',
-      keyFeatures: [
-        'Proses pendaftaran karakter presisi tinggi',
-        'Menjamin konsistensi fitur wajah di ratusan variasi adegan',
-        'Memudahkan pembuatan seri animasi edukasi Maxy Academy'
-      ],
-      howToUse: 'Klik opsi ini untuk mendaftarkan karakter seperti "Captain Maxy" atau instruktur baru.',
- actionButtonText: ' Buat Karakter'
-    },
-    'Create Scene': {
-      title: 'Create Scene (Rancang Adegan Video)',
-      category: 'Create Action',
-      badge: '+ Menu',
-      description: 'Membuka editor penyusun adegan untuk merencanakan pergerakan kamera, deskripsi suasana (prompt), dan latar musik.',
-      keyFeatures: [
-        'Dukungan prompt sinematik terstruktur',
-        'Pemilihan pergerakan kamera (Pan, Tilt, Zoom, Dolly, Whip-pan)',
-        'Pengeset durasi animasi (5s - 10s)'
-      ],
-      howToUse: 'Pilih "Create Scene" untuk mulai menyusun skrip visual baru.',
- actionButtonText: ' Buat Adegan Video'
-    },
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [openMoreId, setOpenMoreId] = useState<string | null>(null);
+  const [scenePreviewPlaying, setScenePreviewPlaying] = useState(false);
+  const [exportNotice, setExportNotice] = useState<string | null>(null);
+  const [errorNotice, setErrorNotice] = useState<string | null>(null);
 
-    // Agent Settings Items
-    'Confirm before generating': {
-      title: 'Confirm Before Generating (Konfirmasi Sebelum Generasi)',
-      category: 'Agent Setting',
-      badge: 'Credits Protection',
-      description: 'Pengaturan keamanan yang menentukan apakah Agent AI harus meminta persetujuan Anda sebelum mulai memproses pembuatan media yang mengonsumsi kuota credits.',
-      keyFeatures: [
-        'Opsi "Always": Meminta konfirmasi di chat sebelum memotong kredit generasi',
-        'Opsi "Never": Otomatis langsung memproses prompt tanpa henti untuk efisiensi tinggi',
-        'Mencegah pemborosan kuota pada pembuatan video berdurasi panjang'
-      ],
-      howToUse: 'Atur ke "Always" jika Anda ingin memeriksa estimasi waktu sebelum video dibuat.',
- actionButtonText: ' ️ Atur Konfirmasi'
-    },
-    'Image generation default': {
-      title: 'Image Generation Default (Pengaturan Default Gambar)',
-      category: 'Agent Setting',
-      badge: 'Visual Model',
-      description: 'Menentukan rasio aspek (16:9, 4:3, 1:1, 3:4, 9:16), jumlah variasi hasil sekaligus (1x, x2, x3, x4), dan jenis model image generator.',
-      keyFeatures: [
- 'Pilihan model unggulan: Nano Banana 2 & Imagen 3',
-        'Variasi rasio sesuai platform target (16:9 Youtube, 9:16 TikTok/Reels)',
-        'Mode generasi simultan hingga 4 variasi gambar per prompt'
-      ],
-      howToUse: 'Sesuaikan rasio aspek ke 16:9 untuk presentasi atau 9:16 untuk konten ponsel.',
- actionButtonText: ' ️ Simpan Setting Gambar'
-    },
-    'Video generation default': {
-      title: 'Video Generation Default (Pengaturan Default Video)',
-      category: 'Agent Setting',
-      badge: 'Video Model',
-      description: 'Konfigurasi bawaan untuk pembuatan video animasi AI, mencakup pilihan rasio aspek, jumlah klip per prompt, dan mesin utama video (Omni Flash).',
-      keyFeatures: [
-        'Model Omni Flash: Generasi animasi cepat dengan pergerakan fisika alami',
-        'Pergerakan kamera otomatis dan pencahayaan dinamis',
-        'Pilihan output landscape (16:9) atau portrait (9:16)'
-      ],
-      howToUse: 'Pilih Omni Flash dan rasio 16:9 untuk kualitas sinematik terbaik.',
- actionButtonText: ' ️ Simpan Setting Video'
-    },
+  const activeProject = projects.find((p) => p.id === activeProjectId) || projects[0];
+  const generationCost = MODEL_COSTS[selectedModel] ?? 20;
 
-    // View Mode & Filter
-    'View Mode Settings': {
-      title: 'View Mode & Filter Gallery (Pengaturan Tampilan Galeri)',
-      category: 'Interface Filter',
-      badge: 'Layout Control',
-      description: 'Modal pengaturan tata letak galeri Google Flow. Mengatur mode Grid/Batch, ukuran ubin (S/M/L), efek audio saat kursor diarahkan, serta detail prompt.',
-      keyFeatures: [
-        'Modus "Grid" untuk lanskap visual luas vs "Batch" untuk bundel proyek',
-        'Fitur "Sound on hover" untuk mendengarkan audio klip saat kursor diarahkan',
-        'Pengaturan "Clear prompt on submit" untuk kemudahan pembaruan prompt'
-      ],
-      howToUse: 'Klik ikon filter di samping kolom pencarian atas untuk mengatur kenyamanan tampilan galeri.',
- actionButtonText: ' ️ Terapkan Pengaturan Tampilan'
-    },
+  const filteredMedia = useMemo(() => {
+    return mediaItems.filter((item) => {
+      if (item.projectId !== activeProjectId) return false;
+      if (activeNav === 'Sampah') return Boolean(item.inTrash);
+      if (item.inTrash) return false;
+      if (activeNav === 'Gambar') return item.kind === 'Gambar';
+      if (activeNav === 'Video') return item.kind === 'Video';
+      if (activeNav === 'Karakter') return item.kind === 'Karakter';
+      if (activeNav === 'Upload') return item.kind === 'Upload';
+      return true;
+    }).filter((item) => {
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase();
+      return item.title.toLowerCase().includes(q) || item.prompt.toLowerCase().includes(q);
+    });
+  }, [mediaItems, activeProjectId, activeNav, searchQuery]);
 
-    // More Options Menu Items
-    'Download Project': {
-      title: 'Download Project (Unduh Seluruh Proyek)',
-      category: 'More Options',
-      badge: '⋮ Menu',
-      description: 'Mengekspor seluruh aset gambar, video, dan berkas skrip proyek "Captain Maxy 04" ke dalam satu arsip ZIP siap pakai.',
-      keyFeatures: [
-        'Unduh file resolusi penuh tanpa kompresi berlebihan',
-        'Termasuk file metadata prompt dan informasi seed karakter',
-        'Sangat efisien untuk pengarsipan tim Maxy Academy'
-      ],
-      howToUse: 'Pilih dari menu "⋮" di pojok kanan atas untuk mengunduh proyek.',
- actionButtonText: ' Unduh Proyek ZIP'
-    },
-    'Flow Help Center': {
-      title: 'Flow Help Center & TV (Pusat Bantuan & Tutorial)',
-      category: 'More Options',
-      badge: '⋮ Menu',
-      description: 'Akses ke dokumentasi resmi, panduan langkah demi langkah, video tutorial Flow TV, dan informasi pembaruan versi (changelog).',
-      keyFeatures: [
-        'Panduan lengkap teknik prompting video AI sinematik',
-        'Video contoh dari pakar pembuat film AI internasional',
-        'Saluran umpan balik langsung ke pengembang Google Flow'
-      ],
-      howToUse: 'Klik untuk membaca tips dan panduan resmi pembuatan animasi AI.',
- actionButtonText: ' Buka Help Center'
-    }
+  const handleCreateProject = () => {
+    const idx = projects.length + 1;
+    const newId = `proj-0${idx}-${Date.now().toString(36).slice(-3)}`;
+    const newProj: FlowProject = {
+      id: newId,
+      title: `Proyek Flow #${idx}`,
+      updatedAt: 'Baru dibuat',
+    };
+    setProjects((prev) => [newProj, ...prev]);
+    setActiveProjectId(newId);
+    setActiveNav('Semua media');
+    setSurface('workspace');
+    setErrorNotice(null);
+    setExportNotice(null);
   };
 
-  // Trigger prompt submit simulation
-  const handleSendPrompt = (overridePrompt?: string) => {
-    const raw = overridePrompt !== undefined ? overridePrompt : promptInput;
-    if (!raw.trim()) return;
+  const handleGenerate = () => {
+    if (!prompt.trim() || isGenerating) return;
+    setErrorNotice(null);
+    setExportNotice(null);
+
+    if (regionBlockedSim) {
+      setErrorNotice('Layanan Google Flow belum tersedia pada simulasi wilayah ini ([VERIFIED-DOCS]).');
+      return;
+    }
+
+    if (credits < generationCost) {
+      setErrorNotice(
+        `Kuota kredit tidak mencukupi (butuh ${generationCost} kredit, tersisa ${credits}). Gunakan simulasi isi ulang kredit di Setelan.`
+      );
+      return;
+    }
+
     setIsGenerating(true);
-    const newPrompt = raw.trim();
-    if (overridePrompt === undefined) setPromptInput('');
+    const snapshotPrompt = prompt.trim();
+    const isImage = selectedModel.startsWith('Imagen');
 
     setTimeout(() => {
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          id: String(Date.now()),
-          text: `Pembuatan video/aset (${videoModel}, rasio ${videoAspectRatio}) untuk "${newPrompt}" sudah dijadwalkan & masuk antrean render.`,
-        }
-      ]);
-      showToastNotice('Scene baru masuk antrean render Studio.');
+      setCredits((c) => Math.max(0, c - generationCost));
+      const newMedia: FlowMediaItem = {
+        id: `m-${Date.now().toString(36)}`,
+        projectId: activeProjectId,
+        title: snapshotPrompt.slice(0, 34) + (snapshotPrompt.length > 34 ? '…' : ''),
+        prompt: attachedMaterial ? `[Bahan: ${attachedMaterial}] ${snapshotPrompt}` : snapshotPrompt,
+        kind: isImage ? 'Gambar' : 'Video',
+        resolution,
+        aspectRatio,
+        model: selectedModel.split(' (')[0],
+        durationSec: isImage ? 4 : 6,
+      };
+      setMediaItems((prev) => [newMedia, ...prev]);
+      setPrompt('');
       setIsGenerating(false);
+      if (activeNav === 'Sampah' || activeNav === 'Adegan') {
+        setActiveNav('Semua media');
+      }
     }, 650);
   };
 
+  const handleAddToScene = (item: FlowMediaItem) => {
+    setSceneClips((prev) => [
+      ...prev,
+      {
+        clipId: `sc-${Date.now().toString(36)}-${prev.length}`,
+        mediaId: item.id,
+        title: item.title,
+        aspectRatio: item.aspectRatio,
+        originalSec: item.durationSec,
+        trimStart: 0,
+        trimEnd: item.durationSec,
+      },
+    ]);
+    setOpenMoreId(null);
+    setActiveNav('Adegan');
+    setExportNotice(`"${item.title}" ditambahkan ke timeline Adegan (Scenebuilder).`);
+  };
+
+  const handleMoveClip = (index: number, dir: -1 | 1) => {
+    const target = index + dir;
+    if (target < 0 || target >= sceneClips.length) return;
+    setSceneClips((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(index, 1);
+      next.splice(target, 0, moved);
+      return next;
+    });
+  };
+
+  const handleTrimClip = (clipId: string, deltaEnd: number) => {
+    setSceneClips((prev) =>
+      prev.map((c) => {
+        if (c.clipId !== clipId) return c;
+        const nextEnd = Math.max(c.trimStart + 2, Math.min(c.originalSec, c.trimEnd + deltaEnd));
+        return { ...c, trimEnd: nextEnd };
+      })
+    );
+  };
+
+  const handleExportScene = () => {
+    if (sceneClips.length === 0) return;
+    const totalSec = sceneClips.reduce((acc, c) => acc + (c.trimEnd - c.trimStart), 0);
+    setExportNotice(
+      `Ekspor MP4 gabungan (${sceneClips.length} klip · ${totalSec} detik) siap diunduh: 0 kredit dipotong saat ekspor ([VERIFIED-DOCS]).`
+    );
+  };
+
+  const sidebarItems: Array<{ label: SidebarNav; icon: React.ReactNode }> = [
+    { label: 'Semua media', icon: <Layers className="w-4 h-4" /> },
+    { label: 'Gambar', icon: <ImageIcon className="w-4 h-4" /> },
+    { label: 'Video', icon: <Film className="w-4 h-4" /> },
+    { label: 'Karakter', icon: <UserCheck className="w-4 h-4" /> },
+    { label: 'Adegan', icon: <Clapperboard className="w-4 h-4" /> },
+    { label: 'Upload', icon: <Upload className="w-4 h-4" /> },
+    { label: 'Koleksi', icon: <FolderPlus className="w-4 h-4" /> },
+    { label: 'Alat', icon: <Wand2 className="w-4 h-4" /> },
+    { label: 'Sampah', icon: <Trash2 className="w-4 h-4" /> },
+  ];
+
+  const aspectBoxClass = (ratio: AspectRatio) => {
+    if (ratio === '9:16') return 'aspect-[9/16] max-h-[160px] mx-auto';
+    if (ratio === '1:1') return 'aspect-square max-h-[150px] mx-auto';
+    if (ratio === '4:3') return 'aspect-[4/3]';
+    if (ratio === '21:9') return 'aspect-[21/9]';
+    return 'aspect-video';
+  };
+
   return (
-    <div className="relative space-y-4">
-      {toastNotice && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow-lg border border-amber-300">
-          {toastNotice}
-        </div>
-      )}
-      {/* Device Mode Toggle & Quick Help Banner */}
-      <div className="bg-[#12151e] border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
-        <div className="flex items-center gap-3 flex-wrap max-w-full">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg shadow-indigo-500/20">
-            <Film className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2 flex-wrap max-w-full">
-              Google Flow Interactive Replica
-              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                Studio Mode
-              </span>
-            </h2>
-            <p className="text-xs text-slate-400">
-              Uji pengalaman Studio Google Flow resmi untuk proyek animasi <span className="text-amber-300 font-semibold">Maxy Academy</span>. Klik setiap tombol untuk penjelasan modal!
-            </p>
-          </div>
+    <div className="space-y-2">
+      {/* Control strip di luar kanvas Flow */}
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs"
+        style={{
+          backgroundColor: 'var(--color-surface-raised)',
+          borderColor: 'var(--color-border)',
+          color: 'var(--color-text)',
+        }}
+      >
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-bold">Google Flow (`flow.google.com`)</span>
+          <span
+            className="text-[10px] px-2 py-0.5 rounded-full border font-semibold"
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+              color: 'var(--color-text-muted)',
+            }}
+          >
+            [VERIFIED-LIVE + DOCS] 2026-12-08
+          </span>
         </div>
 
-        {/* View Switcher: Desktop vs Mobile */}
-        <div className="flex items-center gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800 shrink-0 flex-wrap max-w-full">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
-            onClick={() => setDeviceMode('desktop')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-              deviceMode === 'desktop'
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            type="button"
+            onClick={() => setSurface('hub')}
+            className="min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg border text-xs font-semibold cursor-pointer"
+            style={
+              surface === 'hub'
+                ? {
+                    backgroundColor: 'var(--color-brand-action)',
+                    borderColor: 'var(--color-brand-action)',
+                    color: 'var(--color-on-brand-action)',
+                  }
+                : {
+                    backgroundColor: 'var(--color-surface)',
+                    borderColor: 'var(--color-border)',
+                    color: 'var(--color-text)',
+                  }
+            }
           >
- Desktop View
+            Beranda Proyek
           </button>
           <button
-            onClick={() => setDeviceMode('mobile')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-              deviceMode === 'mobile'
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            type="button"
+            onClick={() => setSurface('workspace')}
+            className="min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg border text-xs font-semibold cursor-pointer"
+            style={
+              surface === 'workspace'
+                ? {
+                    backgroundColor: 'var(--color-brand-action)',
+                    borderColor: 'var(--color-brand-action)',
+                    color: 'var(--color-on-brand-action)',
+                  }
+                : {
+                    backgroundColor: 'var(--color-surface)',
+                    borderColor: 'var(--color-border)',
+                    color: 'var(--color-text)',
+                  }
+            }
           >
- Mobile View
+            Workspace `/project`
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewport((v) => (v === 'desktop' ? 'mobile' : 'desktop'))}
+            className="min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg border text-xs font-semibold flex items-center gap-1 cursor-pointer"
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+              color: 'var(--color-text)',
+            }}
+          >
+            {viewport === 'desktop' ? <Monitor className="w-3.5 h-3.5" /> : <Smartphone className="w-3.5 h-3.5" />}
+            <span>{viewport === 'desktop' ? '1440px' : '390px'}</span>
           </button>
         </div>
       </div>
 
-      {/* REPLICA WRAPPER CONTAINER */}
-      <div className={`mx-auto transition-all duration-300 ${deviceMode === 'mobile' ? 'max-w-sm border-8 border-slate-900 rounded-[36px] shadow-lg bg-black p-1' : 'w-full'}`}>
-        <div className="bg-[#0b0d14] text-slate-100 rounded-2xl border border-slate-800/80 overflow-hidden min-h-[640px] flex flex-col font-sans relative">
-          
-          {/* TOP HEADER BAR */}
-          <div className="bg-[#12151e]/90 border-b border-slate-800/80 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0">
-            {/* Left: Back & Title */}
-            <div className="flex items-center gap-2 shrink-0 flex-wrap max-w-full">
-              <button 
-                onClick={() => setExplanationModal(featureExplanations['All Media'])}
-                className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
-                title="Kembali ke Dashboard Proyek"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
-              <div className="flex items-center gap-1.5 flex-wrap max-w-full">
-                <span className="font-bold text-white text-xs sm:text-sm tracking-wide">
-                  Captain Maxy 04
-                </span>
-                <button 
-                  onClick={() => setShowMoreDropdown(!showMoreDropdown)}
-                  className="p-1 text-slate-400 hover:text-white rounded"
-                >
-                  <MoreVertical className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Middle: Search Bar with Filter/View Mode Button */}
-            <div className="w-full sm:flex-1 sm:max-w-md mx-0 sm:mx-2 mt-2 sm:mt-0 order-last sm:order-none min-w-0">
-              <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 absolute left-3 text-slate-400 pointer-events-none" />
-                <input
-                  type="text"
-                  placeholder="Search media..."
-                  className="w-full bg-[#1c212e] border border-slate-800/80 rounded-xl pl-9 pr-9 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-400"
-                />
-                <button
-                  onClick={() => setShowFilterModal(true)}
-                  className="absolute right-2 p-1 text-slate-400 hover:text-amber-300 rounded hover:bg-slate-800/60"
-                  title="View Mode & Filter Settings"
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Right: Actions Top Bar */}
-            <div className="flex items-center gap-1 sm:gap-2 shrink-0 flex-wrap max-w-full">
-              {/* Add Media / Create button */}
-              <div className="relative">
-                <button
-                  onClick={() => setShowCreateDropdown(!showCreateDropdown)}
-                  className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition-colors flex items-center justify-center"
-                  title="Create Media, Collection, Character"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-
-                {/* Create Dropdown Menu (Image 2 & Image 8) */}
-                {showCreateDropdown && (
-                  <div
-                    className="animate-fadeIn absolute right-0 top-10 w-48 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5"
-                  >
-                      <button
-                        onClick={() => {
-                          setShowCreateDropdown(false);
-                          setExplanationModal(featureExplanations['Upload media']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <Upload className="w-4 h-4 text-blue-400" />
-                        <span>Upload media</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowCreateDropdown(false);
-                          setExplanationModal(featureExplanations['Create Collection']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <FolderPlus className="w-4 h-4 text-amber-400" />
-                        <span>Create Collection</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowCreateDropdown(false);
-                          setExplanationModal(featureExplanations['Create Character']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <UserPlus className="w-4 h-4 text-emerald-400" />
-                        <span>Create Character</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowCreateDropdown(false);
-                          setExplanationModal(featureExplanations['Create Scene']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <Clapperboard className="w-4 h-4 text-purple-400" />
-                        <span>Create Scene</span>
-                      </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Help Button */}
-              <button
-                onClick={() => setExplanationModal(featureExplanations['Flow Help Center'])}
-                className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition-colors"
-                title="Help & Flow Center"
-              >
-                <HelpCircle className="w-4 h-4" />
-              </button>
-
-              {/* Agent Settings Button */}
-              <button
-                onClick={() => setShowSettingsModal(true)}
-                className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition-colors"
-                title="Agent Settings"
-              >
-                <Settings className="w-4 h-4" />
-              </button>
-
-              {/* More Vertical Options */}
-              <div className="relative">
-                <button
-                  onClick={() => setShowMoreDropdown(!showMoreDropdown)}
-                  className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition-colors"
-                  title="More Options"
-                >
-                  <MoreVertical className="w-4 h-4" />
-                </button>
-
-                {/* More Options Dropdown Menu (Image 4 & Image 9) */}
-                {showMoreDropdown && (
-                  <div
-                    className="animate-fadeIn absolute right-0 top-10 w-52 bg-[#181c28] border border-slate-700 rounded-2xl shadow-lg p-1.5 z-50 space-y-0.5 text-xs"
-                  >
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          setExplanationModal(featureExplanations['Download Project']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <Download className="w-3.5 h-3.5 text-blue-400" />
-                        <span>Download Project</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          setExplanationModal(featureExplanations['Flow Help Center']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Product Help</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          setExplanationModal(featureExplanations['Flow Help Center']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Flow Help Center</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          showToastNotice('Maxy Academy Google Flow Changelog Versi 2.4 Active.');
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <FileText className="w-3.5 h-3.5 text-purple-400" />
-                        <span>View all changelogs</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          showToastNotice('Pratinjau Flow TV Showcase dibuka di galeri.');
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <Tv className="w-3.5 h-3.5 text-rose-400" />
-                        <span>Flow TV</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          showToastNotice('Google Flow Studio ditenagai model Gemini & Veo.');
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <Info className="w-3.5 h-3.5 text-cyan-400" />
-                        <span>About Flow</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          setExplanationModal(featureExplanations['Flow Help Center']);
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <Play className="w-3.5 h-3.5 text-indigo-400" />
-                        <span>Learn Flow</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          showToastNotice('Umpan balik dicatat ke tim Maxy Academy.');
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                        <span>Send app feedback</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowMoreDropdown(false);
-                          showToastNotice('Privacy & Legal Notice: Aset sandbox tidak disimpan publik.');
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-white flex items-center gap-2.5 transition-colors flex-wrap max-w-full"
-                      >
-                        <ShieldAlert className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Privacy Notice</span>
-                      </button>
-                  </div>
-                )}
-              </div>
-
-              {/* User Profile Avatar - Maxy Academy */}
-              <div className="relative">
-                <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-                  alt="Maxy Academy User"
-                  className="w-7 h-7 rounded-full object-cover ring-2 ring-indigo-500/50 cursor-pointer"
-                  onClick={() => showToastNotice('Akun aktif: Maxy Academy Studio Admin')}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* MAIN BODY WORKSPACE */}
-          <div className="flex-1 flex overflow-hidden relative min-w-0">
-            
-            {/* LEFT NAVIGATION SIDEBAR (Desktop & Mobile Drawer) */}
-            <div className={`${deviceMode === 'mobile' ? 'w-14 border-r border-slate-800/80 bg-[#0d1017]' : 'w-48 border-r border-slate-800/80 bg-[#0d1017] hidden md:flex'} flex-col justify-between py-3 shrink-0`}>
-              {/* Navigation List */}
-              <div className="space-y-1 px-2">
-                {[
-                  { name: 'All Media', icon: LayoutGrid, count: 6 },
-                  { name: 'Images', icon: ImageIcon, count: 4 },
-                  { name: 'Videos', icon: Video, count: 2 },
-                  { name: 'Characters', icon: User, count: 1 },
-                  { name: 'Scenes', icon: Film, count: 3 },
-                  { name: 'Uploads', icon: Upload, count: 0 },
-                  { name: 'Tools', icon: Wand2 },
-                  { name: 'Trash', icon: Trash2 },
-                ].map((item) => {
-                  const IconComp = item.icon;
-                  const isActive = activeSidebarTab === item.name;
-                  return (
+      {/* Replika Kanvas Google Flow */}
+      <div
+        className={`theme-flow rounded-2xl overflow-hidden border mx-auto transition-all ${
+          viewport === 'mobile' ? 'max-w-[390px]' : 'w-full'
+        }`}
+        style={{
+          backgroundColor: 'var(--flow-page-bg)',
+          borderColor: 'var(--flow-border)',
+          color: 'var(--flow-text-primary)',
+          fontFamily: 'var(--flow-font-sans)',
+        }}
+      >
+        {surface === 'hub' ? (
+          <div className="p-4 sm:p-5 space-y-4 min-h-[480px]">
+            {/* Hub Header */}
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b"
+              style={{ borderColor: 'var(--flow-border)' }}
+            >
+              <div className="flex items-center gap-3 text-xs">
+                <span className="font-bold text-sm">Google Flow</span>
+                {viewport === 'desktop' && (
+                  <>
                     <button
-                      key={item.name}
-                      onClick={() => {
-                        setActiveSidebarTab(item.name);
-                        if (featureExplanations[item.name]) {
-                          setExplanationModal(featureExplanations[item.name]);
-                        }
-                      }}
-                      className={`w-full text-left px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all ${
-                        isActive
-                          ? 'bg-[#1e2436] text-white border border-slate-700/60 shadow-sm'
-                          : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
-                      }`}
-                      title={item.name}
+                      type="button"
+                      onClick={() => setHubNotice('Flow Music: studio generasi audio/musik latar untuk adegan video Flow.')}
+                      className="cursor-pointer"
+                      style={{ color: 'var(--flow-text-muted)' }}
                     >
-                      <div className="flex items-center gap-2.5 truncate flex-wrap max-w-full">
-                        <IconComp className={`w-4 h-4 shrink-0 ${isActive ? 'text-blue-400' : 'text-slate-400'}`} />
-                        {deviceMode === 'desktop' && <span>{item.name}</span>}
-                      </div>
-                      {deviceMode === 'desktop' && item.count !== undefined && (
-                        <span className="text-[10px] text-slate-400 font-mono">
-                          {item.count}
-                        </span>
-                      )}
+                      Flow Music
                     </button>
-                  );
-                })}
+                    <button
+                      type="button"
+                      onClick={() => setHubNotice('Flow TV: galeri inspirasi karya kreator Google Flow.')}
+                      className="cursor-pointer"
+                      style={{ color: 'var(--flow-text-muted)' }}
+                    >
+                      Flow TV
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHubNotice('Bantuan produk: panduan kredit, resolusi 360p/1080p, dan Scenebuilder.')}
+                      className="cursor-pointer"
+                      style={{ color: 'var(--flow-text-muted)' }}
+                    >
+                      Bantuan produk
+                    </button>
+                  </>
+                )}
               </div>
-
-              {/* Sidebar Bottom Notice */}
-              {deviceMode === 'desktop' && (
-                <div className="px-3 pt-3 border-t border-slate-800/60 space-y-2">
-                  <button
-                    onClick={() => setExplanationModal(featureExplanations['All Media'])}
-                    className="w-full text-left text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-800/50 flex-wrap max-w-full"
-                  >
-                    <PanelLeftClose className="w-4 h-4" />
-                    <span>Collapse</span>
-                  </button>
-                  <p className="text-[10px] text-slate-400 leading-tight px-1">
-                    Google Flow can make mistakes, so double check it
-                  </p>
-                </div>
-              )}
+              <div className="flex items-center gap-2">
+                <span
+                  className="text-[11px] px-2.5 py-1 rounded-full border flex items-center gap-1"
+                  style={{
+                    backgroundColor: 'var(--flow-tile-bg)',
+                    borderColor: 'var(--flow-border)',
+                    color: 'var(--flow-text-secondary)',
+                  }}
+                >
+                  <Coins className="w-3 h-3" />
+                  <span>{credits} Kredit</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCreateProject}
+                  className="min-h-[44px] sm:min-h-[36px] px-3.5 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--flow-cta-bg)',
+                    color: 'var(--flow-cta-text)',
+                  }}
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Project baru</span>
+                </button>
+              </div>
             </div>
 
-            {/* CENTER GALLERY GRID (Image 1 reference) */}
-            <div className="flex-1 bg-[#0b0d14] p-3 sm:p-4 overflow-y-auto space-y-4 min-w-0">
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                
-                {/* Tile 1: Warehouse pallets with boxes (Portrait Video) */}
-                <div className="relative group rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-900 aspect-[9/16] max-h-[260px] sm:max-h-[320px] min-w-0">
-                  <img
-                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80"
-                    alt="Warehouse Pallets"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                  </div>
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/85 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                    <span className="font-bold text-amber-300 block">Adegan 1: Gudang Logistik</span>
-                    <span>Whip-pan kamera dari tumpukan kardus.</span>
-                  </div>
+            {/* Promo Banner */}
+            <div
+              className="p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs"
+              style={{
+                backgroundColor: 'var(--flow-tile-bg)',
+                borderColor: 'var(--flow-border)',
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 shrink-0" style={{ color: 'var(--flow-blue)' }} />
+                <div>
+                  <span className="font-bold block">Introducing Gemini Omni 1.2 Flash</span>
+                  <span className="text-[11px]" style={{ color: 'var(--flow-text-muted)' }}>
+                    Membutuhkan akun Google + kuota kredit (wilayah didukung [VERIFIED-DOCS]).
+                  </span>
                 </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSurface('workspace')}
+                className="min-h-[44px] sm:min-h-[32px] px-3 rounded-full text-[11px] font-bold cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--flow-blue)',
+                  color: 'var(--flow-text-primary)',
+                }}
+              >
+                Try it now!
+              </button>
+            </div>
 
-                {/* Tile 2: Gabungan Collection Card (City/Monas with Indonesia Flags) */}
-                <div className="relative group rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-900 aspect-[9/16] max-h-[260px] sm:max-h-[320px] flex flex-col justify-between p-3 min-w-0">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-slate-900/60 to-transparent z-10" />
-                  <img
-                    src="https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=600&q=80"
-                    alt="Jakarta Skyline Monas"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                  <div className="relative z-20 flex items-center justify-between">
-                    <span className="p-1.5 rounded-lg bg-black/60 text-white">
-                      <Film className="w-4 h-4" />
-                    </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                      Gabungan Proyek
-                    </span>
-                  </div>
+            {hubNotice && (
+              <div
+                className="p-2.5 rounded-xl border text-xs"
+                style={{
+                  backgroundColor: 'var(--flow-tile-bg)',
+                  borderColor: 'var(--flow-blue)',
+                  color: 'var(--flow-text-primary)',
+                }}
+              >
+                {hubNotice}
+              </div>
+            )}
 
-                  <div className="relative z-20 space-y-2">
-                    <span className="text-xs font-bold text-white block">Gabungan</span>
-                    <div className="flex items-center gap-1.5 flex-wrap max-w-full">
-                      <div className="w-12 h-8 rounded-lg overflow-hidden border border-slate-700">
-                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=100&q=80" alt="thumb1" className="w-full h-full object-cover" />
-                      </div>
-                      <div className="w-12 h-8 rounded-lg overflow-hidden border border-slate-700">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="thumb2" className="w-full h-full object-cover" />
-                      </div>
-                      <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-amber-300">
-                        +1
-                      </div>
+            {/* Urutkan project + grid */}
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold" style={{ color: 'var(--flow-text-secondary)' }}>
+                Daftar Proyek ({projects.length})
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setSortOrder((s) => (s === 'Terbaru' ? 'Nama A-Z' : 'Terbaru'))
+                }
+                className="text-[11px] px-2.5 py-1 rounded-lg border cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--flow-tile-bg)',
+                  borderColor: 'var(--flow-border)',
+                  color: 'var(--flow-text-secondary)',
+                }}
+              >
+                Urutkan project: {sortOrder}
+              </button>
+            </div>
+
+            <div className={`grid gap-3 ${viewport === 'mobile' ? 'grid-cols-1' : 'grid-cols-2'}`}>
+              {(sortOrder === 'Nama A-Z'
+                ? [...projects].sort((a, b) => a.title.localeCompare(b.title))
+                : projects
+              ).map((proj) => (
+                <div
+                  key={proj.id}
+                  className="rounded-xl border overflow-hidden flex flex-col"
+                  style={{
+                    backgroundColor: 'var(--flow-tile-bg)',
+                    borderColor: 'var(--flow-border)',
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveProjectId(proj.id);
+                      setSurface('workspace');
+                    }}
+                    className="aspect-video w-full flex items-center justify-center border-b cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--flow-empty-tile)',
+                      borderColor: 'var(--flow-border)',
+                      color: 'var(--flow-text-muted)',
+                    }}
+                  >
+                    <Film className="w-6 h-6" />
+                  </button>
+                  <div className="p-3 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveProjectId(proj.id);
+                          setSurface('workspace');
+                        }}
+                        className="font-bold text-left block cursor-pointer"
+                        style={{ color: 'var(--flow-text-primary)' }}
+                      >
+                        {proj.title}
+                      </button>
+                      <span className="text-[11px]" style={{ color: 'var(--flow-text-muted)' }}>
+                        {proj.updatedAt}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label={`Hapus project ${proj.title}`}
+                        onClick={() =>
+                          setProjects((prev) => (prev.length > 1 ? prev.filter((p) => p.id !== proj.id) : prev))
+                        }
+                        className="p-1.5 rounded-lg border cursor-pointer"
+                        style={{
+                          borderColor: 'var(--flow-border)',
+                          color: 'var(--flow-text-muted)',
+                        }}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   </div>
                 </div>
-
-                {/* Tile 3: Captain Maxy in warehouse with boxes */}
-                <div className="relative group rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-900 aspect-[9/16] max-h-[260px] sm:max-h-[320px] min-w-0">
-                  <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
-                    alt="Captain Maxy Character"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col min-h-[540px]">
+            {/* Workspace Top Bar */}
+            <div
+              className="px-3.5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 text-xs"
+              style={{ borderColor: 'var(--flow-border)' }}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen((o) => !o)}
+                  aria-label={sidebarOpen ? 'Ciutkan Navigasi project' : 'Buka Navigasi project'}
+                  className="p-1.5 rounded-lg border cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--flow-tile-bg)',
+                    borderColor: 'var(--flow-border)',
+                    color: 'var(--flow-text-secondary)',
+                  }}
+                >
+                  {sidebarOpen ? <PanelLeftClose className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSurface('hub')}
+                  className="px-2.5 py-1 rounded-full border text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--flow-tile-bg)',
+                    borderColor: 'var(--flow-border)',
+                    color: 'var(--flow-text-secondary)',
+                  }}
+                >
+                  <ArrowLeft className="w-3 h-3" />
+                  <span>Beranda</span>
+                </button>
+                {editingTitle ? (
+                  <input
+                    aria-label="Edit judul project"
+                    type="text"
+                    value={activeProject.title}
+                    onChange={(e) =>
+                      setProjects((prev) =>
+                        prev.map((p) => (p.id === activeProject.id ? { ...p, title: e.target.value } : p))
+                      )
+                    }
+                    onBlur={() => setEditingTitle(false)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') setEditingTitle(false);
+                    }}
+                    className="px-2 py-1 rounded border text-xs font-bold"
+                    style={{
+                      backgroundColor: 'var(--flow-tile-bg)',
+                      borderColor: 'var(--flow-blue)',
+                      color: 'var(--flow-text-primary)',
+                    }}
+                    autoFocus
                   />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                  </div>
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60">
-                    <span className="font-bold text-emerald-300 block">Captain Maxy (Logistics)</span>
-                    <span className="text-[9px] text-slate-400">Character Anchor Active</span>
-                  </div>
-                </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setEditingTitle(true)}
+                    title="Edit judul project"
+                    className="font-bold truncate max-w-[180px] sm:max-w-[260px] cursor-pointer text-left"
+                    style={{ color: 'var(--flow-text-primary)' }}
+                  >
+                    {activeProject.title}
+                  </button>
+                )}
+              </div>
 
-                {/* Tile 4: Captain Maxy in High-Tech Briefing Room */}
-                <div className="relative group rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-900 aspect-[9/16] max-h-[260px] sm:max-h-[320px] min-w-0">
-                  <img
-                    src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80"
-                    alt="Captain Maxy Briefing Room"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
-                    <Play className="w-3.5 h-3.5 fill-white" />
+              <div className="flex flex-wrap items-center gap-1.5">
+                {viewport === 'desktop' && (
+                  <div
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border"
+                    style={{
+                      backgroundColor: 'var(--flow-tile-bg)',
+                      borderColor: 'var(--flow-border)',
+                    }}
+                  >
+                    <Search className="w-3.5 h-3.5" style={{ color: 'var(--flow-text-muted)' }} />
+                    <input
+                      aria-label="Telusuri media proyek"
+                      type="text"
+                      placeholder="Telusuri"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="bg-transparent text-[11px] w-24"
+                      style={{ color: 'var(--flow-text-primary)' }}
+                    />
                   </div>
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 p-2 rounded-xl text-[10px] text-slate-200 border border-slate-800/60">
-                    <span className="font-bold text-blue-300 block">Briefing Room Command</span>
-                    <span className="text-[9px] text-slate-400">Transisi Whip-pan Halus</span>
-                  </div>
-                </div>
-
-                {/* Tile 5: Captain Maxy Portrait Close-up */}
-                <div className="relative group rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-900 aspect-[9/16] max-h-[260px] sm:max-h-[320px] min-w-0">
-                  <img
-                    src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80"
-                    alt="Captain Maxy Close-up"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                  </div>
-                </div>
-
-                {/* Tile 6: Monas City View */}
-                <div className="relative group rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-900 aspect-[9/16] max-h-[260px] sm:max-h-[320px] min-w-0">
-                  <img
-                    src="https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=600&q=80"
-                    alt="Monas Landscape"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-2 left-2 p-1.5 rounded-full bg-black/60 text-white">
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                  </div>
-                </div>
-
+                )}
+                <button
+                  type="button"
+                  onClick={() => setCredits((c) => (c === 0 ? 100 : 0))}
+                  title="Simulasikan kredit habis atau isi ulang"
+                  className="min-h-[44px] sm:min-h-[30px] px-2.5 rounded-full border text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--flow-tile-bg)',
+                    borderColor: credits === 0 ? 'var(--flow-danger)' : 'var(--flow-border)',
+                    color: credits === 0 ? 'var(--flow-danger)' : 'var(--flow-text-secondary)',
+                  }}
+                >
+                  <Coins className="w-3 h-3" />
+                  <span>{credits} kredit</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRegionBlockedSim((r) => !r)}
+                  className="min-h-[44px] sm:min-h-[30px] px-2.5 rounded-full border text-[11px] cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--flow-tile-bg)',
+                    borderColor: regionBlockedSim ? 'var(--flow-danger)' : 'var(--flow-border)',
+                    color: regionBlockedSim ? 'var(--flow-danger)' : 'var(--flow-text-muted)',
+                  }}
+                >
+                  <Settings className="w-3 h-3 inline mr-1" />
+                  {regionBlockedSim ? 'Wilayah Terbatas' : 'Setelan'}
+                </button>
               </div>
             </div>
 
-            {/* RIGHT AGENT CHAT PANEL (Matches Image 1 & Image 6) */}
-            <div className={`${deviceMode === 'mobile' ? 'hidden' : 'w-80 border-l border-slate-800/80 bg-[#0f121a]'} flex flex-col justify-between shrink-0 z-10`}>
-              {/* Agent Panel Header */}
-              <div className="p-3 border-b border-slate-800/80 flex items-center justify-between">
-                <div className="flex items-center gap-2 overflow-hidden flex-wrap max-w-full">
-                  <span className="p-1 rounded text-slate-400">
-                    <LayoutGrid className="w-4 h-4" />
-                  </span>
-                  <span className="font-bold text-xs text-white break-words whitespace-normal leading-snug">
-                    Animasi Karakter Mulus...
-                  </span>
-                </div>
-                <div className="flex items-center gap-1 shrink-0 flex-wrap max-w-full">
-                  <button
-                    type="button"
-                    title="Muat draf prompt contoh"
-                    onClick={() => setPromptInput('Lanjutkan animasi Captain Maxy dengan sudut kamera low-angle di gudang logistik')}
-                    className="p-1 text-slate-400 hover:text-white rounded"
-                  >
-                    <Edit3 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title="Bersihkan draf prompt"
-                    onClick={() => setPromptInput('')}
-                    className="p-1 text-slate-400 hover:text-white rounded"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
+            {/* Body: Sidebar + Grid/Scenebuilder */}
+            <div className="flex-1 flex flex-col sm:flex-row min-h-0">
+              {sidebarOpen && (
+                <nav
+                  aria-label="Navigasi project"
+                  className={`border-b sm:border-b-0 sm:border-r p-2.5 flex sm:flex-col gap-1 overflow-x-auto ${
+                    viewport === 'mobile' ? 'w-full' : 'sm:w-[212px] shrink-0'
+                  }`}
+                  style={{ borderColor: 'var(--flow-border)' }}
+                >
+                  {sidebarItems.map((item) => {
+                    const active = activeNav === item.label;
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => setActiveNav(item.label)}
+                        className="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2 whitespace-nowrap cursor-pointer text-left"
+                        style={
+                          active
+                            ? {
+                                backgroundColor: 'var(--flow-empty-tile)',
+                                color: 'var(--flow-text-primary)',
+                              }
+                            : {
+                                backgroundColor: 'transparent',
+                                color: 'var(--flow-text-secondary)',
+                              }
+                        }
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </nav>
+              )}
 
-              {/* Chat Message Stream */}
-              <div className="p-3 flex-1 overflow-y-auto space-y-3 text-xs leading-relaxed min-w-0">
-                {/* Generated Media Thumbnail */}
-                <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 aspect-video relative group">
-                  <img
-                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80"
-                    alt="Thumbnail"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                    <Play className="w-8 h-8 text-white fill-white/80" />
-                  </div>
-                </div>
+              {/* Center Work Area */}
+              <div className="flex-1 p-4 flex flex-col justify-between gap-4 min-w-0">
+                <div className="space-y-3">
+                  {errorNotice && (
+                    <div
+                      role="alert"
+                      className="p-3 rounded-xl border text-xs font-medium"
+                      style={{
+                        backgroundColor: 'var(--flow-tile-bg)',
+                        borderColor: 'var(--flow-danger)',
+                        color: 'var(--flow-danger)',
+                      }}
+                    >
+                      {errorNotice}
+                    </div>
+                  )}
 
-                {/* Messages */}
-                {chatMessages.map((msg) => (
-                  <div key={msg.id} className="bg-[#181c28] p-3 rounded-2xl border border-slate-800/80 text-slate-200 text-[11px] leading-relaxed space-y-1">
-                    <p>{msg.text}</p>
-                  </div>
-                ))}
+                  {exportNotice && (
+                    <div
+                      className="p-3 rounded-xl border text-xs font-medium"
+                      style={{
+                        backgroundColor: 'var(--flow-tile-bg)',
+                        borderColor: 'var(--flow-success)',
+                        color: 'var(--flow-success)',
+                      }}
+                    >
+                      {exportNotice}
+                    </div>
+                  )}
 
-                {isGenerating && (
-                  <div className="p-3 bg-indigo-950/40 border border-indigo-800/40 rounded-xl text-[11px] text-indigo-300 flex items-center gap-2 flex-wrap max-w-full">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-400" />
-                    <span>Agent Omni Flash sedang merender adegan...</span>
-                  </div>
-                )}
+                  {activeNav === 'Adegan' ? (
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h4 className="text-sm font-bold">Adegan (Scenebuilder)</h4>
+                          <p className="text-[11px]" style={{ color: 'var(--flow-text-muted)' }}>
+                            Susun urutan klip, pangkas durasi (trim), pratinjau, lalu ekspor MP4 tanpa kredit tambahan.
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setScenePreviewPlaying((p) => !p)}
+                            disabled={sceneClips.length === 0}
+                            className="min-h-[44px] sm:min-h-[34px] px-3 rounded-full border text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            style={{
+                              backgroundColor: 'var(--flow-tile-bg)',
+                              borderColor: 'var(--flow-border)',
+                              color: 'var(--flow-text-primary)',
+                            }}
+                          >
+                            <Play className="w-3.5 h-3.5" />
+                            <span>{scenePreviewPlaying ? 'Jeda Pratinjau' : 'Putar Rangkaian'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleExportScene}
+                            disabled={sceneClips.length === 0}
+                            className="min-h-[44px] sm:min-h-[34px] px-3.5 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            style={{
+                              backgroundColor: 'var(--flow-cta-bg)',
+                              color: 'var(--flow-cta-text)',
+                            }}
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>Ekspor MP4</span>
+                          </button>
+                        </div>
+                      </div>
 
-                {/* Message Feedback Action Bar */}
-                <div className="flex items-center gap-3 text-slate-400 pt-1 px-1 flex-wrap max-w-full">
-                  <button
-                    type="button"
-                    title="Suka respons ini"
-                    onClick={() => setMessageFeedback((prev) => (prev === 'up' ? null : 'up'))}
-                    className={messageFeedback === 'up' ? 'text-emerald-400' : 'hover:text-white'}
-                  >
-                    <ThumbsUp className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title="Beri masukan kurang sesuai"
-                    onClick={() => setMessageFeedback((prev) => (prev === 'down' ? null : 'down'))}
-                    className={messageFeedback === 'down' ? 'text-amber-400' : 'hover:text-white'}
-                  >
-                    <ThumbsDown className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title="Salin status antrean"
-                    onClick={() => {
-                      const lastMsg = chatMessages[chatMessages.length - 1]?.text || '';
-                      navigator.clipboard?.writeText(lastMsg)?.catch(() => {});
-                      setMessageFeedback('copied');
-                      setTimeout(() => setMessageFeedback((prev) => (prev === 'copied' ? null : prev)), 1800);
-                    }}
-                    className={messageFeedback === 'copied' ? 'text-emerald-400' : 'hover:text-white'}
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title="Laporkan output"
-                    onClick={() => setMessageFeedback((prev) => (prev === 'flagged' ? null : 'flagged'))}
-                    className={messageFeedback === 'flagged' ? 'text-rose-400' : 'hover:text-white'}
-                  >
-                    <Flag className="w-3.5 h-3.5" />
-                  </button>
-                  {messageFeedback && (
-                    <span className="text-[10px] text-slate-400">
-                      {messageFeedback === 'up' && 'Umpan balik positif dicatat'}
-                      {messageFeedback === 'down' && 'Masukan dicatat untuk iterasi berikutnya'}
-                      {messageFeedback === 'copied' && 'Teks status disalin'}
-                      {messageFeedback === 'flagged' && 'Laporan ditandai'}
-                    </span>
+                      {scenePreviewPlaying && sceneClips.length > 0 && (
+                        <div
+                          className="p-4 rounded-xl border text-xs flex items-center justify-between"
+                          style={{
+                            backgroundColor: 'var(--flow-empty-tile)',
+                            borderColor: 'var(--flow-blue)',
+                          }}
+                        >
+                          <span>
+                            Memutar berurutan: {sceneClips.map((c) => `${c.title} (${c.trimEnd - c.trimStart}d)`).join(' -> ')}
+                          </span>
+                        </div>
+                      )}
+
+                      {sceneClips.length === 0 ? (
+                        <div
+                          className="p-6 rounded-xl border text-center text-xs"
+                          style={{
+                            backgroundColor: 'var(--flow-tile-bg)',
+                            borderColor: 'var(--flow-border)',
+                            color: 'var(--flow-text-muted)',
+                          }}
+                        >
+                          Timeline Adegan kosong. Pilih &quot;More -&gt; Add to Scene&quot; dari kartu media untuk menyusun video.
+                        </div>
+                      ) : (
+                        <div className="space-y-2">
+                          {sceneClips.map((clip, idx) => (
+                            <div
+                              key={clip.clipId}
+                              className="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs"
+                              style={{
+                                backgroundColor: 'var(--flow-tile-bg)',
+                                borderColor: 'var(--flow-border)',
+                              }}
+                            >
+                              <div>
+                                <span className="font-bold block">
+                                  #{idx + 1} · {clip.title}
+                                </span>
+                                <span className="text-[11px]" style={{ color: 'var(--flow-text-muted)' }}>
+                                  Durasi aktif: {clip.trimStart}d – {clip.trimEnd}d (dari {clip.originalSec}d) · {clip.aspectRatio}
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-1">
+                                <button
+                                  type="button"
+                                  aria-label={`Pangkas -1 detik ${clip.title}`}
+                                  onClick={() => handleTrimClip(clip.clipId, -1)}
+                                  className="px-2 py-1 rounded-lg border text-[11px] flex items-center gap-1 cursor-pointer"
+                                  style={{
+                                    borderColor: 'var(--flow-border)',
+                                    color: 'var(--flow-text-secondary)',
+                                  }}
+                                >
+                                  <Scissors className="w-3 h-3" />
+                                  <span>Trim -1d</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={`Pindah ke atas ${clip.title}`}
+                                  onClick={() => handleMoveClip(idx, -1)}
+                                  disabled={idx === 0}
+                                  className="p-1.5 rounded-lg border cursor-pointer disabled:opacity-40"
+                                  style={{ borderColor: 'var(--flow-border)' }}
+                                >
+                                  <ArrowUp className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={`Pindah ke bawah ${clip.title}`}
+                                  onClick={() => handleMoveClip(idx, 1)}
+                                  disabled={idx === sceneClips.length - 1}
+                                  className="p-1.5 rounded-lg border cursor-pointer disabled:opacity-40"
+                                  style={{ borderColor: 'var(--flow-border)' }}
+                                >
+                                  <ArrowDown className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold">{activeNav}</span>
+                        <span className="text-[11px]" style={{ color: 'var(--flow-text-muted)' }}>
+                          {filteredMedia.length} item
+                        </span>
+                      </div>
+
+                      {isGenerating && (
+                        <div
+                          className="p-4 rounded-xl border text-xs flex items-center justify-between"
+                          style={{
+                            backgroundColor: 'var(--flow-tile-bg)',
+                            borderColor: 'var(--flow-blue)',
+                          }}
+                        >
+                          <span>Membuat media baru dengan {selectedModel.split(' (')[0]} ({aspectRatio})...</span>
+                          <span style={{ color: 'var(--flow-blue)' }}>Loading</span>
+                        </div>
+                      )}
+
+                      {filteredMedia.length === 0 ? (
+                        <div
+                          className="p-8 rounded-xl border text-center text-xs space-y-2"
+                          style={{
+                            backgroundColor: 'var(--flow-empty-tile)',
+                            borderColor: 'var(--flow-border)',
+                            color: 'var(--flow-text-muted)',
+                          }}
+                        >
+                          <p>Belum ada media pada kategori {activeNav}.</p>
+                          <p className="text-[11px]">
+                            Ketik prompt di bawah lalu klik &quot;Mulai pembuatan&quot; untuk membuat aset pertama.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className={`grid gap-3 ${viewport === 'mobile' ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                          {filteredMedia.map((item) => (
+                            <div
+                              key={item.id}
+                              className="rounded-xl border overflow-hidden relative"
+                              style={{
+                                backgroundColor: 'var(--flow-tile-bg)',
+                                borderColor: 'var(--flow-border)',
+                              }}
+                            >
+                              <div
+                                className={`${aspectBoxClass(item.aspectRatio)} p-3 flex flex-col justify-between border-b`}
+                                style={{
+                                  backgroundColor: 'var(--flow-empty-tile)',
+                                  borderColor: 'var(--flow-border)',
+                                }}
+                              >
+                                <div className="flex items-center justify-between text-[10px]">
+                                  <span
+                                    className="px-2 py-0.5 rounded-full border font-semibold"
+                                    style={{
+                                      backgroundColor: 'var(--flow-page-bg)',
+                                      borderColor: 'var(--flow-border)',
+                                    }}
+                                  >
+                                    {item.resolution}
+                                  </span>
+                                  <span style={{ color: 'var(--flow-text-secondary)' }}>
+                                    {item.aspectRatio} · {item.kind}
+                                  </span>
+                                </div>
+                                <div className="text-[11px] font-medium line-clamp-2" style={{ color: 'var(--flow-text-secondary)' }}>
+                                  {item.prompt}
+                                </div>
+                              </div>
+
+                              <div className="p-2.5 flex items-center justify-between gap-2 text-xs">
+                                <span className="font-semibold truncate">{item.title}</span>
+                                <div className="relative">
+                                  <button
+                                    type="button"
+                                    aria-label={`More opsi untuk ${item.title}`}
+                                    onClick={() => setOpenMoreId((id) => (id === item.id ? null : item.id))}
+                                    className="p-1.5 rounded-lg border cursor-pointer"
+                                    style={{
+                                      borderColor: 'var(--flow-border)',
+                                      color: 'var(--flow-text-secondary)',
+                                    }}
+                                  >
+                                    <MoreHorizontal className="w-3.5 h-3.5" />
+                                  </button>
+                                  {openMoreId === item.id && (
+                                    <div
+                                      className="absolute right-0 bottom-8 z-10 w-44 rounded-xl border p-1.5 shadow-lg space-y-1 text-[11px]"
+                                      style={{
+                                        backgroundColor: 'var(--flow-page-bg)',
+                                        borderColor: 'var(--flow-border)',
+                                      }}
+                                    >
+                                      <button
+                                        type="button"
+                                        onClick={() => handleAddToScene(item)}
+                                        className="w-full text-left px-2.5 py-1.5 rounded-lg cursor-pointer font-semibold"
+                                        style={{ color: 'var(--flow-text-primary)' }}
+                                      >
+                                        Add to Scene (Adegan)
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setMediaItems((prev) =>
+                                            prev.map((m) => (m.id === item.id ? { ...m, inTrash: !m.inTrash } : m))
+                                          );
+                                          setOpenMoreId(null);
+                                        }}
+                                        className="w-full text-left px-2.5 py-1.5 rounded-lg cursor-pointer"
+                                        style={{ color: 'var(--flow-danger)' }}
+                                      >
+                                        {item.inTrash ? 'Pulihkan dari Sampah' : 'Pindahkan ke Sampah'}
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
-              </div>
 
-              {/* Bottom Prompt Input Area + 1-Click Scene Templates */}
-              <div className="p-3 border-t border-slate-800/80 bg-[#12151e] space-y-2">
-                <div className="flex flex-wrap gap-1.5 text-[10px]">
-                  <span className="text-slate-400 self-center">Template:</span>
-                  <button
-                    type="button"
-                    onClick={() => handleSendPrompt('Scene 1: Captain Maxy di gudang logistik modern, kamera low-angle tracking 5 detik')}
-                    className="px-2 py-1 rounded-lg bg-[#1a1f2c] hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold cursor-pointer"
-                  >
-                    + Scene Gudang
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSendPrompt('Scene 2: Briefing Room transisi whip-pan rasio 9:16 untuk Reels')}
-                    className="px-2 py-1 rounded-lg bg-[#1a1f2c] hover:bg-slate-800 border border-slate-700 text-indigo-300 font-semibold cursor-pointer"
-                  >
-                    + Scene 9:16
-                  </button>
-                </div>
-                <div className="relative bg-[#1a1f2c] border border-slate-700/80 rounded-2xl p-2.5 space-y-2">
+                {/* Bottom Prompt Bar */}
+                <div
+                  className="rounded-2xl border p-3 space-y-2.5 relative"
+                  style={{
+                    backgroundColor: 'var(--flow-tile-bg)',
+                    borderColor: 'var(--flow-border)',
+                  }}
+                >
+                  {settingsOpen && (
+                    <div
+                      className="p-3 rounded-xl border grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]"
+                      style={{
+                        backgroundColor: 'var(--flow-page-bg)',
+                        borderColor: 'var(--flow-border)',
+                      }}
+                    >
+                      <div>
+                        <label className="block font-bold mb-1" style={{ color: 'var(--flow-text-secondary)' }}>
+                          Rasio Aspek
+                        </label>
+                        <select
+                          aria-label="Pilih rasio aspek"
+                          value={aspectRatio}
+                          onChange={(e) => setAspectRatio(e.target.value as AspectRatio)}
+                          className="w-full rounded-lg border px-2 py-1"
+                          style={{
+                            backgroundColor: 'var(--flow-tile-bg)',
+                            borderColor: 'var(--flow-border)',
+                            color: 'var(--flow-text-primary)',
+                          }}
+                        >
+                          <option value="21:9">21:9</option>
+                          <option value="16:9">16:9</option>
+                          <option value="4:3">4:3</option>
+                          <option value="9:16">9:16</option>
+                          <option value="1:1">1:1</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block font-bold mb-1" style={{ color: 'var(--flow-text-secondary)' }}>
+                          Model &amp; Biaya Kredit
+                        </label>
+                        <select
+                          aria-label="Pilih model Flow"
+                          value={selectedModel}
+                          onChange={(e) => setSelectedModel(e.target.value)}
+                          className="w-full rounded-lg border px-2 py-1"
+                          style={{
+                            backgroundColor: 'var(--flow-tile-bg)',
+                            borderColor: 'var(--flow-border)',
+                            color: 'var(--flow-text-primary)',
+                          }}
+                        >
+                          {Object.keys(MODEL_COSTS).map((m) => (
+                            <option key={m} value={m}>
+                              {m}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block font-bold mb-1" style={{ color: 'var(--flow-text-secondary)' }}>
+                          Resolusi
+                        </label>
+                        <select
+                          aria-label="Pilih resolusi"
+                          value={resolution}
+                          onChange={(e) => setResolution(e.target.value as '360p' | '1080p')}
+                          className="w-full rounded-lg border px-2 py-1"
+                          style={{
+                            backgroundColor: 'var(--flow-tile-bg)',
+                            borderColor: 'var(--flow-border)',
+                            color: 'var(--flow-text-primary)',
+                          }}
+                        >
+                          <option value="360p">360p</option>
+                          <option value="1080p">1080p</option>
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
+                  {attachedMaterial && (
+                    <div className="flex items-center justify-between text-[11px] px-2.5 py-1 rounded-lg border" style={{ borderColor: 'var(--flow-border)' }}>
+                      <span>Bahan terlampir: {attachedMaterial}</span>
+                      <button
+                        type="button"
+                        onClick={() => setAttachedMaterial(null)}
+                        className="cursor-pointer"
+                        style={{ color: 'var(--flow-danger)' }}
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  )}
+
                   <textarea
+                    aria-label="Apa yang ingin Anda buat?"
                     rows={2}
-                    value={promptInput}
-                    onChange={(e) => setPromptInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault();
-                        handleSendPrompt();
-                      }
-                    }}
-                    placeholder="What do you want to create?"
-                    className="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/70 rounded-md resize-none"
+                    placeholder="Apa yang ingin Anda buat?"
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
+                    className="w-full bg-transparent resize-none text-xs"
+                    style={{ color: 'var(--flow-text-primary)' }}
                   />
 
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-800/60">
-                    <div className="flex items-center gap-1 text-slate-400 flex-wrap max-w-full">
-                      <button 
-                        onClick={() => setShowCreateDropdown(!showCreateDropdown)}
-                        className="p-1 hover:text-white rounded"
-                        title="Add reference file"
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setAttachedMaterial((m) => (m ? null : 'Referensi Karakter Studio'))
+                        }
+                        className="min-h-[44px] sm:min-h-[32px] px-2.5 rounded-full border cursor-pointer"
+                        style={{
+                          backgroundColor: 'var(--flow-page-bg)',
+                          borderColor: 'var(--flow-border)',
+                          color: 'var(--flow-text-secondary)',
+                        }}
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        + Tambahkan bahan ke kotak perintah
                       </button>
-                      <button 
-                        onClick={() => setShowSettingsModal(true)}
-                        className="p-1 hover:text-white rounded"
-                        title="Prompt script editor"
+                      <button
+                        type="button"
+                        onClick={() => setSettingsOpen((s) => !s)}
+                        className="min-h-[44px] sm:min-h-[32px] px-2.5 rounded-full border cursor-pointer"
+                        style={{
+                          backgroundColor: 'var(--flow-page-bg)',
+                          borderColor: settingsOpen ? 'var(--flow-blue)' : 'var(--flow-border)',
+                          color: 'var(--flow-text-secondary)',
+                        }}
                       >
-                        <Edit3 className="w-3.5 h-3.5" />
+                        Pemicu setelan ({aspectRatio} · {resolution})
                       </button>
-                      <button 
-                        onClick={() => setShowFilterModal(true)}
-                        className="p-1 hover:text-white rounded"
-                        title="Generation parameters"
+                      <button
+                        type="button"
+                        onClick={() => setFlowAgentOn((a) => !a)}
+                        className="min-h-[44px] sm:min-h-[32px] px-2.5 rounded-full border cursor-pointer"
+                        style={{
+                          backgroundColor: 'var(--flow-page-bg)',
+                          borderColor: flowAgentOn ? 'var(--flow-blue)' : 'var(--flow-border)',
+                          color: flowAgentOn ? 'var(--flow-text-primary)' : 'var(--flow-text-muted)',
+                        }}
                       >
-                        <Sliders className="w-3.5 h-3.5" />
+                        Agen Flow: {flowAgentOn ? 'Aktif' : 'Nonaktif'}
                       </button>
                     </div>
 
                     <button
-                      onClick={() => handleSendPrompt()}
-                      disabled={!promptInput.trim() || isGenerating}
-                      className={`p-1.5 rounded-xl transition-all ${
-                        promptInput.trim()
-                          ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-md'
-                          : 'bg-slate-800 text-slate-600'
-                      }`}
+                      type="button"
+                      disabled={!prompt.trim() || isGenerating}
+                      onClick={handleGenerate}
+                      className="min-h-[44px] sm:min-h-[36px] px-4 rounded-full text-xs font-bold cursor-pointer disabled:opacity-40"
+                      style={{
+                        backgroundColor: 'var(--flow-cta-bg)',
+                        color: 'var(--flow-cta-text)',
+                      }}
                     >
-                      <Send className="w-3.5 h-3.5" />
+                      Mulai pembuatan ({generationCost} kredit)
                     </button>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
-
-        </div>
+        )}
       </div>
-
-      {/* MODAL 1: AGENT SETTINGS MODAL (Image 5 & Image 7) */}
-      {showSettingsModal && (
-          <ReplicaModalShell
-            onClose={() => setShowSettingsModal(false)}
-            maxWidthClass="max-w-md"
-            cardClassName="bg-[#181c28] border border-slate-700 rounded-3xl overflow-hidden text-slate-100 flex flex-col p-2"
-          >
-              {/* Header */}
-              <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                <button
-                  onClick={() => setShowSettingsModal(false)}
-                  className="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white flex-wrap max-w-full"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span>Agent settings</span>
-                </button>
-                <button
-                  onClick={() => setShowSettingsModal(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Scrollable Settings Form */}
-              <div className="p-5 space-y-6 overflow-y-auto text-xs">
-                
-                {/* Section 1: Confirm before generating */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-200">Confirm before generating</span>
-                    <button
-                      onClick={() => setExplanationModal(featureExplanations['Confirm before generating'])}
-                      className="text-amber-400 hover:underline text-[10px] flex items-center gap-1 flex-wrap max-w-full"
-                    >
-                      <Info className="w-3 h-3" /> Info
-                    </button>
-                  </div>
-
-                  <div className="bg-[#12151e] p-3 rounded-2xl border border-slate-800 space-y-3">
-                    <label className="flex items-start gap-3 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="confirm"
-                        checked={confirmBeforeGenerating === 'Always'}
-                        onChange={() => setConfirmBeforeGenerating('Always')}
-                        className="mt-0.5 accent-blue-500"
-                      />
-                      <div>
-                        <span className="font-bold text-white block">Always</span>
-                        <span className="text-[11px] text-slate-400 leading-snug block">
-                          Agent will ask for confirmation before generating media.
-                        </span>
-                      </div>
-                    </label>
-
-                    <label className="flex items-start gap-3 cursor-pointer border-t border-slate-800/80 pt-2.5">
-                      <input
-                        type="radio"
-                        name="confirm"
-                        checked={confirmBeforeGenerating === 'Never'}
-                        onChange={() => setConfirmBeforeGenerating('Never')}
-                        className="mt-0.5 accent-blue-500"
-                      />
-                      <div>
-                        <span className="font-bold text-white block">Never</span>
-                        <span className="text-[11px] text-slate-400 leading-snug block">
-                          Agent will generate media and spend credits automatically.
-                        </span>
-                      </div>
-                    </label>
-                  </div>
-                </div>
-
-                {/* Section 2: Image generation default */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-200">Image generation default</span>
-                    <button
-                      onClick={() => setExplanationModal(featureExplanations['Image generation default'])}
-                      className="text-amber-400 hover:underline text-[10px] flex items-center gap-1 flex-wrap max-w-full"
-                    >
-                      <Info className="w-3 h-3" /> Info
-                    </button>
-                  </div>
-
-                  {/* Aspect Ratio Selector */}
-                  <div className="grid grid-cols-5 gap-1.5 bg-[#12151e] p-1.5 rounded-2xl border border-slate-800">
-                    {['16:9', '4:3', '1:1', '3:4', '9:16'].map((ratio) => (
-                      <button
-                        key={ratio}
-                        onClick={() => setImageAspectRatio(ratio)}
-                        className={`py-2 rounded-xl text-[11px] font-bold transition-all flex flex-col items-center gap-1 ${
-                          imageAspectRatio === ratio
-                            ? 'bg-slate-800 text-white border border-slate-700 shadow'
-                            : 'text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
-                        <div className="w-4 h-2.5 border border-current rounded-sm" />
-                        <span>{ratio}</span>
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Batch Selector */}
-                  <div className="grid grid-cols-4 gap-1.5 bg-[#12151e] p-1.5 rounded-2xl border border-slate-800">
-                    {['1x', 'x2', 'x3', 'x4'].map((batch) => (
-                      <button
-                        key={batch}
-                        onClick={() => setImageBatchCount(batch)}
-                        className={`py-1.5 rounded-xl text-xs font-bold transition-all ${
-                          imageBatchCount === batch
-                            ? 'bg-slate-800 text-white border border-slate-700'
-                            : 'text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
-                        {batch}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Model Dropdown */}
-                  <select
-                    value={imageModel}
-                    onChange={(e) => setImageModel(e.target.value)}
-                    className="w-full bg-[#12151e] border border-slate-800 rounded-2xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-400 font-semibold"
-                  >
- <option value="Nano Banana 2"> Nano Banana 2</option>
- <option value="Imagen 3 High-Res"> Imagen 3 High-Res</option>
-                  </select>
-                </div>
-
-                {/* Section 3: Video generation default */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-200">Video generation default</span>
-                    <button
-                      onClick={() => setExplanationModal(featureExplanations['Video generation default'])}
-                      className="text-amber-400 hover:underline text-[10px] flex items-center gap-1 flex-wrap max-w-full"
-                    >
-                      <Info className="w-3 h-3" /> Info
-                    </button>
-                  </div>
-
-                  {/* Aspect Ratio Selector */}
-                  <div className="grid grid-cols-2 gap-2 bg-[#12151e] p-1.5 rounded-2xl border border-slate-800">
-                    {['16:9', '9:16'].map((ratio) => (
-                      <button
-                        key={ratio}
-                        onClick={() => setVideoAspectRatio(ratio)}
-                        className={`py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
-                          videoAspectRatio === ratio
-                            ? 'bg-slate-800 text-white border border-slate-700'
-                            : 'text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
-                        <div className="w-4 h-2.5 border border-current rounded-sm" />
-                        <span>{ratio}</span>
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Batch Selector */}
-                  <div className="grid grid-cols-4 gap-1.5 bg-[#12151e] p-1.5 rounded-2xl border border-slate-800">
-                    {['1x', 'x2', 'x3', 'x4'].map((batch) => (
-                      <button
-                        key={batch}
-                        onClick={() => setVideoBatchCount(batch)}
-                        className={`py-1.5 rounded-xl text-xs font-bold transition-all ${
-                          videoBatchCount === batch
-                            ? 'bg-slate-800 text-white border border-slate-700'
-                            : 'text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
-                        {batch}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Model Dropdown */}
-                  <select
-                    value={videoModel}
-                    onChange={(e) => setVideoModel(e.target.value)}
-                    className="w-full bg-[#12151e] border border-slate-800 rounded-2xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-400 font-semibold"
-                  >
-                    <option value="Omni Flash">Omni Flash (High Frame Rate)</option>
-                    <option value="Veo 2 Cinematic">Veo 2 Cinematic AI</option>
-                  </select>
-                </div>
-
-              </div>
-
-              {/* Bottom Action */}
-              <div className="p-4 border-t border-slate-800 bg-[#12151e]">
-                <button
-                  onClick={() => setShowSettingsModal(false)}
-                  className="w-full py-3 rounded-2xl bg-white hover:bg-slate-200 text-black font-extrabold text-xs shadow-lg transition-all cursor-pointer"
-                >
-                  Save
-                </button>
-              </div>
-          </ReplicaModalShell>
-      )}
-
-      {/* MODAL 2: FILTER & VIEW MODE MODAL (Image 3) */}
-      {showFilterModal && (
-          <ReplicaModalShell
-            onClose={() => setShowFilterModal(false)}
-            maxWidthClass="max-w-sm"
-            cardClassName="bg-[#181c28] border border-slate-700 rounded-3xl p-5 space-y-5 text-slate-100 text-xs"
-          >
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="font-bold text-sm text-white flex items-center gap-2 flex-wrap max-w-full">
-                  <SlidersHorizontal className="w-4 h-4 text-amber-400" /> View Mode & Filter
-                </span>
-                <button
-                  onClick={() => setShowFilterModal(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-white"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* View Mode */}
-              <div className="space-y-2">
-                <span className="text-slate-400 font-medium block">View Mode</span>
-                <div className="grid grid-cols-2 gap-2 bg-[#12151e] p-1.5 rounded-2xl border border-slate-800">
-                  <button
-                    onClick={() => setViewMode('Grid')}
-                    className={`py-2 rounded-xl font-bold flex items-center justify-center gap-2 ${
-                      viewMode === 'Grid' ? 'bg-slate-800 text-white' : 'text-slate-400'
-                    }`}
-                  >
-                    <LayoutGrid className="w-4 h-4" /> Grid
-                  </button>
-                  <button
-                    onClick={() => setViewMode('Batch')}
-                    className={`py-2 rounded-xl font-bold flex items-center justify-center gap-2 ${
-                      viewMode === 'Batch' ? 'bg-slate-800 text-white' : 'text-slate-400'
-                    }`}
-                  >
-                    <Layers className="w-4 h-4" /> Batch
-                  </button>
-                </div>
-              </div>
-
-              {/* Grid Size */}
-              <div className="space-y-2">
-                <span className="text-slate-400 font-medium block">Grid Size</span>
-                <div className="grid grid-cols-3 gap-2 bg-[#12151e] p-1.5 rounded-2xl border border-slate-800 font-bold">
-                  {(['S', 'M', 'L'] as const).map((size) => (
-                    <button
-                      key={size}
-                      onClick={() => setGridSize(size)}
-                      className={`py-2 rounded-xl ${
-                        gridSize === size ? 'bg-slate-800 text-white' : 'text-slate-400'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Toggle Switches */}
-              <div className="space-y-3 pt-2 border-t border-slate-800/80">
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Sound on hover</span>
-                  <button
-                    onClick={() => setSoundOnHover(!soundOnHover)}
-                    className={`px-3 py-1 rounded-xl font-bold transition-colors ${
-                      soundOnHover ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400'
-                    }`}
-                  >
-                    {soundOnHover ? 'On' : 'Off'}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Return silent videos</span>
-                  <button
-                    onClick={() => setReturnSilentVideos(!returnSilentVideos)}
-                    className={`px-3 py-1 rounded-xl font-bold transition-colors ${
-                      returnSilentVideos ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400'
-                    }`}
-                  >
-                    {returnSilentVideos ? 'On' : 'Off'}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Show tile details</span>
-                  <button
-                    onClick={() => setShowTileDetails(!showTileDetails)}
-                    className={`px-3 py-1 rounded-xl font-bold transition-colors ${
-                      showTileDetails ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400'
-                    }`}
-                  >
-                    {showTileDetails ? 'On' : 'Off'}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Clear prompt on submit</span>
-                  <button
-                    onClick={() => setClearPromptOnSubmit(!clearPromptOnSubmit)}
-                    className={`px-3 py-1 rounded-xl font-bold transition-colors ${
-                      clearPromptOnSubmit ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400'
-                    }`}
-                  >
-                    {clearPromptOnSubmit ? 'On' : 'Off'}
-                  </button>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setShowFilterModal(false)}
-                className="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold cursor-pointer"
-              >
-                Terapkan Filter
-              </button>
-          </ReplicaModalShell>
-      )}
-
-      {/* MODAL 3: EXPLANATION MODAL */}
-      {explanationModal && (
-          <ReplicaModalShell
-            onClose={() => setExplanationModal(null)}
-            cardClassName="bg-[#181c28] border border-slate-700 rounded-3xl p-6 space-y-5 text-slate-100"
-          >
-              <div className="flex items-start justify-between border-b border-slate-800 pb-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap max-w-full">
-                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wide">
-                      {explanationModal.badge}
-                    </span>
-                    <span className="text-xs text-slate-400">{explanationModal.category}</span>
-                  </div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2 flex-wrap max-w-full">
-                    <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                    {explanationModal.title}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setExplanationModal(null)}
-                  className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed bg-[#12151e] p-3.5 rounded-2xl border border-slate-800">
-                {explanationModal.description}
-              </p>
-
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold text-amber-300 flex items-center gap-1.5 flex-wrap max-w-full">
-                  <Check className="w-4 h-4 text-emerald-400" /> Keunggulan Utama Fitur:
-                </h4>
-                <ul className="space-y-1.5 text-xs text-slate-300">
-                  {explanationModal.keyFeatures.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="p-3 bg-indigo-950/40 border border-indigo-800/40 rounded-2xl space-y-1 text-xs">
- <span className="font-bold text-indigo-300 block"> Panduan Penggunaan Maxy Academy:</span>
-                <p className="text-slate-300">{explanationModal.howToUse}</p>
-              </div>
-
-              {explanationModal.actionButtonText && (
-                <button
-                  onClick={() => {
-                    showToastNotice(`Fitur "${explanationModal.title}" aktif di simulator Google Flow.`);
-                    setExplanationModal(null);
-                  }}
-                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold text-xs shadow-lg transition-all border border-blue-400/40"
-                >
-                  {explanationModal.actionButtonText}
-                </button>
-              )}
-
-              <button
-                onClick={() => setExplanationModal(null)}
-                className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-all border border-slate-700 cursor-pointer"
-              >
-                Tutup
-              </button>
-          </ReplicaModalShell>
-      )}
-
     </div>
   );
 };

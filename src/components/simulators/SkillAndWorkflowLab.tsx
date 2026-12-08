@@ -1,13 +1,34 @@
 import React, { useMemo, useState } from 'react';
-import { Wand2, CheckCircle2, AlertTriangle, Calendar, Copy, Check, Play } from 'lucide-react';
+import { Wand2, CheckCircle2, AlertTriangle, Calendar, Copy, Check, Play, FolderTree } from 'lucide-react';
+import { PlatformEntryShell, EntryPlatform } from './PlatformEntryShell';
 
 interface SkillAndWorkflowLabProps {
   mode: 'skill-builder' | 'productivity-planner';
   onInteract?: () => void;
 }
 
+type SkillPlatform = 'Claude Code / Claude' | 'ChatGPT / OpenAI Codex' | 'Gemini CLI';
+
+const PLATFORM_PATHS: Record<SkillPlatform, { global: string; project: string; invoke: string }> = {
+  'Claude Code / Claude': {
+    global: '~/.claude/skills/<skill-name>/SKILL.md',
+    project: '.claude/skills/<skill-name>/SKILL.md',
+    invoke: 'Otomatis via semantic match description, atau eksplisit dengan /<skill-name> [VERIFIED-DOCS]',
+  },
+  'ChatGPT / OpenAI Codex': {
+    global: '~/.codex/skills/<skill-name>/SKILL.md',
+    project: '.agents/skills/<skill-name>/SKILL.md',
+    invoke: 'Auto-discovery standar terbuka Agent Skills saat prompt cocok dengan description [VERIFIED-DOCS]',
+  },
+  'Gemini CLI': {
+    global: '~/.gemini/skills/<skill-name>/SKILL.md',
+    project: '.gemini/skills/<skill-name>/SKILL.md (fallback: .agents/skills/)',
+    invoke: 'Progressive disclosure otomatis dari Tier 1 metadata saat sesi Gemini CLI berjalan [VERIFIED-DOCS]',
+  },
+};
+
 export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, onInteract }) => {
-  // Modul 15: SKILL.md Builder & Trigger Tester
+  // Modul 15: SKILL.md Builder & Trigger Tester ([VERIFIED-DOCS] agentskills.io, Claude Code, Codex, Gemini CLI)
   const [skillName, setSkillName] = useState('audit-invoice');
   const [skillDesc, setSkillDesc] = useState(
     'Periksa kelengkapan komponen faktur vendor (nomor, NPWP/identitas, nominal, jatuh tempo) menjadi tabel audit. Gunakan saat pengguna mengunggah data faktur atau meminta cek tagihan; jangan gunakan untuk menulis artikel pemasaran.'
@@ -15,8 +36,11 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
   const [skillSteps, setSkillSteps] = useState(
     '1. Ekstrak nomor faktur, tanggal, nama vendor samaran, dan total tagihan.\n2. Tandai jika salah satu field kosong.\n3. Sajikan dalam tabel ringkas dan tunggu konfirmasi manusia sebelum pembayaran.'
   );
-  const [targetPlatform, setTargetPlatform] = useState<'Gemini Workspace' | 'ChatGPT / Codex' | 'Claude Agent Skills'>('Claude Agent Skills');
-  const [positivePrompt, setPositivePrompt] = useState('Tolong cek 3 tagihan vendor bulan November ini apakah sudah lengkap datanya.');
+  const [includeTier3Assets, setIncludeTier3Assets] = useState(true);
+  const [targetPlatform, setTargetPlatform] = useState<SkillPlatform>('Claude Code / Claude');
+  const [positivePrompt, setPositivePrompt] = useState(
+    'Tolong cek 3 tagihan vendor bulan November ini apakah sudah lengkap datanya.'
+  );
   const [negativePrompt, setNegativePrompt] = useState('Buatkan 5 ide judul artikel blog tentang kopi arabika.');
   const [triggerTested, setTriggerTested] = useState(false);
 
@@ -24,14 +48,34 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
   const [tasks, setTasks] = useState([
     { name: 'Ringkas notulen rapat mingguan', hoursPerWeek: 3, hasSensitiveData: false, tool: 'NotebookLM + Canvas' },
     { name: 'Susun draf umpan balik peserta/klien', hoursPerWeek: 4, hasSensitiveData: true, tool: 'RCTF-A (Anonim) + Claude' },
-    { name: 'Siapkan bahan kuis & slide materi', hoursPerWeek: 3, hasSensitiveData: false, tool: 'Gemini Workspace Skills' },
+    { name: 'Siapkan bahan kuis & slide materi', hoursPerWeek: 3, hasSensitiveData: false, tool: 'Agent Skills + Gemini' },
   ]);
   const [copied, setCopied] = useState(false);
 
+  const normalizedSlug = useMemo(
+    () => skillName.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'custom-skill',
+    [skillName]
+  );
+
+  const frontmatterValidation = useMemo(() => {
+    const trimmed = skillName.trim();
+    const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(trimmed) && trimmed.length > 0 && trimmed.length <= 64;
+    const lengthOk = trimmed.length > 0 && trimmed.length <= 64;
+    const descOk = skillDesc.trim().length >= 24 && /gunakan|saat|when|untuk|cek|audit/i.test(skillDesc);
+    return {
+      validSlug,
+      lengthOk,
+      descOk,
+      isValid: validSlug && descOk,
+    };
+  }, [skillName, skillDesc]);
+
   const skillMarkdown = useMemo(() => {
-    const cleanName = skillName.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-') || 'custom-skill';
-    return `---\nname: ${cleanName}\ndescription: "${skillDesc.trim()}"\n---\n\n# ${cleanName}\n\n## Prosedur Eksekusi\n${skillSteps.trim()}\n`;
-  }, [skillName, skillDesc, skillSteps]);
+    const tier3Section = includeTier3Assets
+      ? `\n\n## Sumber Daya Opsional (Tier 3)\n- \`scripts/validate_fields.py\`: validasi format kolom faktur\n- \`references/audit_checklist.md\`: daftar kriteria kelengkapan\n- \`assets/report_template.md\`: format tabel keluaran`
+      : '';
+    return `---\nname: ${normalizedSlug}\ndescription: "${skillDesc.trim()}"\n---\n\n# ${normalizedSlug}\n\n## Prosedur Eksekusi\n${skillSteps.trim()}${tier3Section}\n`;
+  }, [normalizedSlug, skillDesc, skillSteps, includeTier3Assets]);
 
   const skillEvaluation = useMemo(() => {
     const descLower = skillDesc.toLowerCase();
@@ -45,22 +89,24 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
       return keywords.filter((kw) => pLower.includes(kw)).length;
     };
 
-    const hasExclusion = /jangan gunakan|bukan untuk|kecuali/i.test(skillDesc);
+    const hasExclusion = /jangan gunakan|bukan untuk|kecuali|do not use/i.test(skillDesc);
     const posHits = matchScore(positivePrompt);
     const negHits = matchScore(negativePrompt);
     const posTriggered = posHits >= 1;
     const negTriggered = !hasExclusion && negHits >= 1;
+    const discoveryTokens = Math.max(30, Math.min(100, Math.round((normalizedSlug.length + skillDesc.trim().length) / 4)));
 
-    return { posTriggered, negTriggered, hasExclusion, posHits };
-  }, [skillDesc, positivePrompt, negativePrompt]);
+    return { posTriggered, negTriggered, hasExclusion, posHits, negHits, discoveryTokens };
+  }, [skillDesc, positivePrompt, negativePrompt, normalizedSlug]);
 
   const plannerOutput = useMemo(() => {
     const totalHours = tasks.reduce((acc, t) => acc + t.hoursPerWeek, 0);
     const sensitiveCount = tasks.filter((t) => t.hasSensitiveData).length;
     const estimatedSaved = (totalHours * 0.4).toFixed(1);
 
-    return `# Rencana Aksi Produktivitas AI (30-60-90 Hari)\n\n` +
-      `## Audit Tugas Mingguan (${totalHours} jam/minggu -> estimasi hemat ~${estimatedSaved} jam/minggu setelah verifikasi)\n` +
+    return (
+      `# Rencana Aksi Produktivitas AI (30-60-90 Hari)\n\n` +
+      `## Audit Tugas Mingguan (${totalHours} jam/minggu -> estimasi ilustrasi hemat ~${estimatedSaved} jam/minggu setelah verifikasi [CONTOH SIMULASI])\n` +
       tasks
         .map(
           (t, i) =>
@@ -78,7 +124,8 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
         sensitiveCount > 0 ? 'Terapkan aturan anonimisasi PII pada tugas yang mengandung data pribadi.' : ''
       }\n` +
       `- **Phase 2: Monitor & Adapt (Hari 31-60):** Pantau akurasi output dan ubah template paling berhasil menjadi Prompt Library / SKILL.md tim.\n` +
-      `- **Phase 3: Evaluate & Sustain (Hari 61-90):** Evaluasi penghematan jam kerja bersih, nol insiden data, dan jadikan kebiasaan berkelanjutan.`;
+      `- **Phase 3: Evaluate & Sustain (Hari 61-90):** Evaluasi penghematan jam kerja bersih, nol insiden data, dan jadikan kebiasaan berkelanjutan.`
+    );
   }, [tasks]);
 
   const handleCopyText = (content: string) => {
@@ -88,93 +135,254 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
   };
 
   if (mode === 'skill-builder') {
+    const platformMeta = PLATFORM_PATHS[targetPlatform];
+    const renderPath = (template: string) => template.replace('<skill-name>', normalizedSlug);
+    const entryPlatform: EntryPlatform =
+      targetPlatform === 'Claude Code / Claude'
+        ? 'claude'
+        : targetPlatform === 'ChatGPT / OpenAI Codex'
+        ? 'chatgpt'
+        : 'gemini';
+
     return (
-      <div className="rounded-2xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] overflow-hidden shadow-sm">
-        <div className="px-5 py-3.5 bg-[#F8FAFC] dark:bg-[#222D3D] border-b border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2">
+      <div
+        className="rounded-2xl overflow-hidden shadow-sm border"
+        style={{
+          backgroundColor: 'var(--color-surface)',
+          borderColor: 'var(--color-border)',
+          color: 'var(--color-text)',
+        }}
+      >
+        <div
+          className="px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2"
+          style={{
+            backgroundColor: 'var(--color-surface-raised)',
+            borderColor: 'var(--color-border)',
+          }}
+        >
           <div className="flex items-center gap-2">
-            <Wand2 className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-            <span className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">SKILL.md Builder &amp; Trigger Tester</span>
+            <Wand2 className="w-4 h-4" style={{ color: 'var(--color-brand)' }} />
+            <span className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>
+              SKILL.md Builder &amp; Trigger Tester
+            </span>
+            <span
+              className="text-[10px] font-semibold px-2 py-0.5 rounded-full border"
+              style={{
+                backgroundColor: 'var(--color-surface)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-text-muted)',
+              }}
+            >
+              agentskills.io [VERIFIED-DOCS]
+            </span>
           </div>
           <select
             aria-label="Target platform Skill"
             value={targetPlatform}
             onChange={(e) => {
-              setTargetPlatform(e.target.value as typeof targetPlatform);
+              setTargetPlatform(e.target.value as SkillPlatform);
               onInteract?.();
             }}
-            className="min-h-[36px] px-2.5 py-1 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#111722] text-xs font-semibold text-[#17212F] dark:text-[#F1F5F9]"
+            className="min-h-[44px] sm:min-h-[36px] px-2.5 py-1 rounded-lg border text-xs font-semibold"
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+              color: 'var(--color-text)',
+            }}
           >
-            <option>Claude Agent Skills</option>
-            <option>ChatGPT / Codex</option>
-            <option>Gemini Workspace</option>
+            <option value="Claude Code / Claude">Claude Code / Claude</option>
+            <option value="ChatGPT / OpenAI Codex">ChatGPT / OpenAI Codex</option>
+            <option value="Gemini CLI">Gemini CLI</option>
           </select>
         </div>
 
         <div className="p-5 space-y-4 text-xs">
+          <PlatformEntryShell platform={entryPlatform} goal="skills" onUnlock={onInteract}>
+          <div
+            className={`${
+              entryPlatform === 'claude'
+                ? 'theme-claude'
+                : entryPlatform === 'chatgpt'
+                ? 'theme-chatgpt'
+                : 'theme-aistudio'
+            } p-4 rounded-2xl border space-y-4`}
+            style={{
+              backgroundColor:
+                entryPlatform === 'claude'
+                  ? 'var(--cds-page-bg)'
+                  : entryPlatform === 'chatgpt'
+                  ? 'var(--gpt-page-bg)'
+                  : 'var(--ais-surface)',
+              borderColor:
+                entryPlatform === 'claude'
+                  ? 'var(--cds-border-line)'
+                  : entryPlatform === 'chatgpt'
+                  ? 'var(--gpt-border)'
+                  : 'var(--ais-outline)',
+              color:
+                entryPlatform === 'claude'
+                  ? 'var(--cds-text-primary)'
+                  : entryPlatform === 'chatgpt'
+                  ? 'var(--gpt-text-primary)'
+                  : 'var(--ais-text-on-btn)',
+            }}
+          >
+          {entryPlatform === 'chatgpt' && (
+            <div
+              className="p-2.5 rounded-xl border text-[11px]"
+              style={{
+                backgroundColor: 'var(--gpt-composer-bg)',
+                borderColor: 'var(--gpt-border)',
+                color: 'var(--gpt-text-secondary)',
+              }}
+            >
+              <strong>ChatGPT Web (`chatgpt.com/skills`):</strong> pada akun Gratis tampil <em>&quot;Skills tidak tersedia untuk akun ini&quot;</em> <code>[VERIFIED-LIVE]</code>; pembuatan <code>SKILL.md</code> dijalankan di <strong>Codex CLI</strong> (<code>~/.codex/skills/</code>).
+            </div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label htmlFor="skill-name" className="font-bold text-[#17212F] dark:text-[#F1F5F9]">Nama Skill (slug)</label>
+              <label htmlFor="skill-name" className="font-bold block" style={{ color: 'var(--color-text)' }}>
+                Frontmatter `name` (huruf kecil, angka, tanda hubung, maks 64)
+              </label>
               <input
                 id="skill-name"
                 type="text"
                 value={skillName}
-                onChange={(e) => { setSkillName(e.target.value); onInteract?.(); }}
-                className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#111722] p-2.5 text-[#17212F] dark:text-[#F1F5F9]"
+                onChange={(e) => {
+                  setSkillName(e.target.value);
+                  onInteract?.();
+                }}
+                className="w-full rounded-lg border p-2.5 font-mono"
+                style={{
+                  backgroundColor: 'var(--color-surface-raised)',
+                  borderColor: frontmatterValidation.validSlug ? 'var(--color-border)' : 'var(--color-warning)',
+                  color: 'var(--color-text)',
+                }}
               />
+              {!frontmatterValidation.validSlug && (
+                <p className="text-[11px] font-medium" style={{ color: 'var(--color-warning)' }}>
+                  Gunakan huruf kecil, angka, atau `-` (maks 64 karakter). Pratinjau dinormalkan menjadi `{normalizedSlug}`.
+                </p>
+              )}
             </div>
+
             <div className="space-y-1">
-              <span className="font-bold text-[#17212F] dark:text-[#F1F5F9] block">Cara Pemanggilan di {targetPlatform}</span>
-              <div className="p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]">
-                {targetPlatform === 'Gemini Workspace'
-                  ? `Ketik @${skillName} atau /${skillName} di Docs, Gmail, atau Workspace Studio`
-                  : 'Dimuat otomatis secara progresif saat deskripsi cocok dengan permintaan'}
+              <span className="font-bold flex items-center gap-1.5" style={{ color: 'var(--color-text)' }}>
+                <FolderTree className="w-3.5 h-3.5" style={{ color: 'var(--color-brand)' }} />
+                <span>Lokasi Resmi di {targetPlatform}</span>
+              </span>
+              <div
+                className="p-2.5 rounded-lg border space-y-1"
+                style={{
+                  backgroundColor: 'var(--color-surface-raised)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-text-muted)',
+                }}
+              >
+                <div className="font-mono text-[11px]" style={{ color: 'var(--color-text)' }}>
+                  User: {renderPath(platformMeta.global)}
+                </div>
+                <div className="font-mono text-[11px]" style={{ color: 'var(--color-text)' }}>
+                  Project: {renderPath(platformMeta.project)}
+                </div>
+                <div className="text-[11px]">{platformMeta.invoke}</div>
               </div>
             </div>
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="skill-desc" className="font-bold text-[#17212F] dark:text-[#F1F5F9]">
-              Deskripsi Pemicu (kapan aktif dan kapan tidak boleh aktif)
+            <label htmlFor="skill-desc" className="font-bold block" style={{ color: 'var(--color-text)' }}>
+              Frontmatter `description` (fungsi skill, kondisi pemicu, dan pengecualian)
             </label>
             <textarea
               id="skill-desc"
               rows={2}
               value={skillDesc}
-              onChange={(e) => { setSkillDesc(e.target.value); onInteract?.(); }}
-              className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#111722] p-2.5 text-[#17212F] dark:text-[#F1F5F9]"
+              onChange={(e) => {
+                setSkillDesc(e.target.value);
+                onInteract?.();
+              }}
+              className="w-full rounded-lg border p-2.5"
+              style={{
+                backgroundColor: 'var(--color-surface-raised)',
+                borderColor: frontmatterValidation.descOk ? 'var(--color-border)' : 'var(--color-warning)',
+                color: 'var(--color-text)',
+              }}
             />
+            {!frontmatterValidation.descOk && (
+              <p className="text-[11px] font-medium" style={{ color: 'var(--color-warning)' }}>
+                Tambahkan deskripsi minimal 24 karakter yang menjelaskan kapan agen harus memicu skill (`Gunakan saat...`).
+              </p>
+            )}
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="skill-steps" className="font-bold text-[#17212F] dark:text-[#F1F5F9]">Langkah Prosedur SOP</label>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="skill-steps" className="font-bold" style={{ color: 'var(--color-text)' }}>
+                Body Markdown: Instruksi Prosedur SOP
+              </label>
+              <label className="inline-flex items-center gap-1.5 cursor-pointer select-none" style={{ color: 'var(--color-text-muted)' }}>
+                <input
+                  type="checkbox"
+                  checked={includeTier3Assets}
+                  onChange={(e) => {
+                    setIncludeTier3Assets(e.target.checked);
+                    onInteract?.();
+                  }}
+                />
+                <span>Sertakan referensi `scripts/`, `references/`, `assets/` (Tier 3)</span>
+              </label>
+            </div>
             <textarea
               id="skill-steps"
               rows={3}
               value={skillSteps}
-              onChange={(e) => { setSkillSteps(e.target.value); onInteract?.(); }}
-              className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#111722] p-2.5 text-[#17212F] dark:text-[#F1F5F9]"
+              onChange={(e) => {
+                setSkillSteps(e.target.value);
+                onInteract?.();
+              }}
+              className="w-full rounded-lg border p-2.5"
+              style={{
+                backgroundColor: 'var(--color-surface-raised)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-text)',
+              }}
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="space-y-1">
-              <label htmlFor="pos-prompt" className="font-bold text-emerald-800 dark:text-emerald-300">Prompt Uji Positif (Harus Terpicu)</label>
+              <label htmlFor="pos-prompt" className="font-bold block" style={{ color: 'var(--color-success)' }}>
+                Prompt Uji Positif (Harus Memuat Tier 2)
+              </label>
               <input
                 id="pos-prompt"
                 type="text"
                 value={positivePrompt}
                 onChange={(e) => setPositivePrompt(e.target.value)}
-                className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#111722] p-2.5 text-[#17212F] dark:text-[#F1F5F9]"
+                className="w-full rounded-lg border p-2.5"
+                style={{
+                  backgroundColor: 'var(--color-surface-raised)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-text)',
+                }}
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="neg-prompt" className="font-bold text-rose-800 dark:text-rose-300">Prompt Uji Negatif (Tidak Boleh Terpicu)</label>
+              <label htmlFor="neg-prompt" className="font-bold block" style={{ color: 'var(--color-error)' }}>
+                Prompt Uji Negatif (Harus Tetap Metadata Only)
+              </label>
               <input
                 id="neg-prompt"
                 type="text"
                 value={negativePrompt}
                 onChange={(e) => setNegativePrompt(e.target.value)}
-                className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#111722] p-2.5 text-[#17212F] dark:text-[#F1F5F9]"
+                className="w-full rounded-lg border p-2.5"
+                style={{
+                  backgroundColor: 'var(--color-surface-raised)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-text)',
+                }}
               />
             </div>
           </div>
@@ -186,7 +394,11 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                 setTriggerTested(true);
                 onInteract?.();
               }}
-              className="min-h-[44px] px-4 py-2 rounded-lg bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-lg font-bold flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--color-brand-action)',
+                color: 'var(--color-on-brand-action)',
+              }}
             >
               <Play className="w-3.5 h-3.5" />
               <span>Jalankan Uji Trigger</span>
@@ -194,88 +406,235 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
             <button
               type="button"
               onClick={() => handleCopyText(skillMarkdown)}
-              className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] font-semibold text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border font-semibold flex items-center gap-1.5 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--color-surface-raised)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-text)',
+              }}
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? (
+                <Check className="w-3.5 h-3.5" style={{ color: 'var(--color-success)' }} />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
               <span>{copied ? 'Tersalin' : 'Salin SKILL.md'}</span>
             </button>
           </div>
 
           {triggerTested && (
             <div className="space-y-3">
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#111722] border border-[#D7DEE7] dark:border-[#344154] space-y-2">
+              <div
+                className="p-3.5 rounded-xl border space-y-2"
+                style={{
+                  backgroundColor: 'var(--color-surface-raised)',
+                  borderColor: 'var(--color-border)',
+                }}
+              >
                 <div className="flex items-center gap-2">
                   {skillEvaluation.posTriggered ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: 'var(--color-success)' }} />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                    <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: 'var(--color-warning)' }} />
                   )}
                   <span>
-                    Prompt Positif: <strong>{skillEvaluation.posTriggered ? 'TERPICU TEPAT' : 'GAGAL TERPICU'}</strong> ({skillEvaluation.posHits} kata kunci cocok)
+                    Prompt Positif:{' '}
+                    <strong>{skillEvaluation.posTriggered ? 'Loaded Tier 2 (TERPICU TEPAT)' : 'GAGAL TERPICU'}</strong>{' '}
+                    ({skillEvaluation.posHits} kata kunci cocok)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   {!skillEvaluation.negTriggered ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: 'var(--color-success)' }} />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                    <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: 'var(--color-error)' }} />
                   )}
                   <span>
-                    Prompt Negatif: <strong>{!skillEvaluation.negTriggered ? 'TIDAK TERPICU (AMAN)' : 'FALSE TRIGGER'}</strong>{' '}
-                    {!skillEvaluation.hasExclusion && '(Tambahkan klausul pengecualian "jangan gunakan untuk..." di deskripsi)'}
+                    Prompt Negatif:{' '}
+                    <strong>{!skillEvaluation.negTriggered ? 'Metadata Only / Skipped (AMAN)' : 'FALSE TRIGGER'}</strong>{' '}
+                    {!skillEvaluation.hasExclusion &&
+                      '(Tambahkan klausul pengecualian "jangan gunakan untuk..." di description)'}
                   </span>
                 </div>
               </div>
 
-              {/* Official Host Progressive Loading UI Trace */}
-              <div className="p-4 rounded-xl bg-[#111722] border border-[#344154] text-slate-100 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#FFC15C]">
-                  <span>Simulasi Eksekusi di {targetPlatform} (Progressive Loading)</span>
-                  <span className="font-mono text-emerald-300">~95 token awal</span>
+              {/* Progressive Disclosure 3-Tahap ([VERIFIED-DOCS]) */}
+              <div
+                className="theme-aistudio p-4 rounded-xl border space-y-2.5"
+                style={{
+                  backgroundColor: 'var(--ais-surface)',
+                  borderColor: 'var(--ais-outline)',
+                  color: 'var(--ais-text)',
+                }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+                  <span style={{ color: 'var(--ais-warning)' }}>
+                    Progressive Disclosure 3-Tahap di {targetPlatform}
+                  </span>
+                  <span className="font-mono" style={{ color: 'var(--ais-success)' }}>
+                    Tier 1: ~{skillEvaluation.discoveryTokens} token awal (hemat konteks)
+                  </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-                  <div className="p-2.5 rounded-lg bg-[#1A2230] border border-emerald-500/40">
-                    <span className="font-bold text-emerald-300 block">1. Tier 1 Metadata</span>
-                    <span className="text-slate-300">Memindai name: "{skillName}" &amp; description.</span>
+                  <div
+                    className="p-2.5 rounded-lg border"
+                    style={{
+                      backgroundColor: 'var(--ais-container)',
+                      borderColor: 'var(--ais-success)',
+                    }}
+                  >
+                    <span className="font-bold block" style={{ color: 'var(--ais-success)' }}>
+                      1. Tier 1: Discovery (Startup)
+                    </span>
+                    <span style={{ color: 'var(--ais-text-muted)' }}>
+                      Memuat frontmatter `name: {normalizedSlug}` &amp; `description` ke system prompt.
+                    </span>
                   </div>
-                  <div className={`p-2.5 rounded-lg border ${skillEvaluation.posTriggered ? 'bg-[#1A2230] border-[#FFB034]' : 'bg-[#1A2230]/50 border-[#344154] opacity-60'}`}>
-                    <span className="font-bold text-[#FFC15C] block">2. Tier 2 SOP Body</span>
-                    <span className="text-slate-300">{skillEvaluation.posTriggered ? 'Kecocokan terdeteksi -> memuat SOP penuh!' : 'Tidak dimuat (hemat token).'}</span>
+                  <div
+                    className="p-2.5 rounded-lg border"
+                    style={{
+                      backgroundColor: 'var(--ais-container)',
+                      borderColor: skillEvaluation.posTriggered ? 'var(--ais-warning)' : 'var(--ais-outline)',
+                      opacity: skillEvaluation.posTriggered ? 1 : 0.6,
+                    }}
+                  >
+                    <span className="font-bold block" style={{ color: 'var(--ais-warning)' }}>
+                      2. Tier 2: Activation (On-Demand)
+                    </span>
+                    <span style={{ color: 'var(--ais-text-muted)' }}>
+                      {skillEvaluation.posTriggered
+                        ? 'Prompt positif cocok -> isi penuh SKILL.md dimuat ke konteks.'
+                        : 'Tidak cocok -> isi penuh dilewati (Skipped).'}
+                    </span>
                   </div>
-                  <div className={`p-2.5 rounded-lg border ${skillEvaluation.posTriggered ? 'bg-[#1A2230] border-sky-400/50' : 'bg-[#1A2230]/50 border-[#344154] opacity-60'}`}>
-                    <span className="font-bold text-sky-300 block">3. Output Sesuai Skill</span>
-                    <span className="text-slate-300">{skillEvaluation.posTriggered ? 'Menjalankan langkah SOP #1-#3 terstruktur.' : 'Menjawab sebagai chat reguler.'}</span>
+                  <div
+                    className="p-2.5 rounded-lg border"
+                    style={{
+                      backgroundColor: 'var(--ais-container)',
+                      borderColor:
+                        skillEvaluation.posTriggered && includeTier3Assets ? 'var(--ais-link)' : 'var(--ais-outline)',
+                      opacity: skillEvaluation.posTriggered ? 1 : 0.6,
+                    }}
+                  >
+                    <span className="font-bold block" style={{ color: 'var(--ais-link)' }}>
+                      3. Tier 3: Execution (Conditional)
+                    </span>
+                    <span style={{ color: 'var(--ais-text-muted)' }}>
+                      {skillEvaluation.posTriggered && includeTier3Assets
+                        ? 'Membuka scripts/, references/, atau assets/ sesuai kebutuhan langkah.'
+                        : 'File pendukung belum dibuka atau tidak disertakan.'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contoh Output Nyata: Dengan Skill vs Chat Biasa */}
+              <div
+                className="p-3.5 rounded-xl border space-y-2 text-[11px]"
+                style={{
+                  backgroundColor: 'var(--color-surface-raised)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-text)',
+                }}
+              >
+                <div className="font-bold">Contoh Output Nyata di {targetPlatform}</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div
+                    className="p-2.5 rounded-lg border space-y-1"
+                    style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-success)' }}
+                  >
+                    <div className="font-bold" style={{ color: 'var(--color-success)' }}>
+                      Prompt Positif (Skill `{normalizedSlug}` Aktif)
+                    </div>
+                    <pre className="whitespace-pre-wrap font-mono text-[10px] leading-relaxed">
+{skillEvaluation.posTriggered
+  ? `| No Faktur | Vendor   | Total      | Status     |\n|-----------|----------|------------|------------|\n| INV-101   | Vendor A | Rp 4,5 jt  | Lengkap    |\n| INV-102   | Vendor B | Rp 2,1 jt  | NPWP kosong|\n\n[Menunggu konfirmasi manusia sebelum pembayaran]`
+  : 'Skill belum terpicu: sesuaikan kata kunci pada description.'}
+                    </pre>
+                  </div>
+                  <div
+                    className="p-2.5 rounded-lg border space-y-1"
+                    style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
+                  >
+                    <div className="font-bold" style={{ color: 'var(--color-text-muted)' }}>
+                      Prompt Negatif (Skill Dilewati / Hemat Token)
+                    </div>
+                    <div className="text-[11px]" style={{ color: 'var(--color-text-muted)' }}>
+                      {!skillEvaluation.negTriggered
+                        ? 'Menjawab langsung sebagai obrolan biasa (contoh: 5 ide judul artikel kopi arabika) tanpa memuat isi SOP audit faktur.'
+                        : 'PERINGATAN: False trigger! Skill audit faktur ikut termuat pada topik kopi.'}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           )}
 
-          <div className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#111722] border border-[#D7DEE7] dark:border-[#344154]">
-            <div className="text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8] mb-1">Pratinjau File SKILL.md:</div>
-            <pre className="whitespace-pre-wrap font-mono text-[11px] text-[#17212F] dark:text-[#F1F5F9]">{skillMarkdown}</pre>
+          <div
+            className="theme-aistudio p-3.5 rounded-xl border"
+            style={{
+              backgroundColor: 'var(--ais-surface)',
+              borderColor: 'var(--ais-outline)',
+              color: 'var(--ais-text)',
+            }}
+          >
+            <div className="text-[11px] font-bold mb-1.5" style={{ color: 'var(--ais-text-muted)' }}>
+              Pratinjau File `{renderPath(platformMeta.project)}`:
+            </div>
+            <pre
+              className="whitespace-pre-wrap text-[11px] leading-relaxed"
+              style={{ fontFamily: 'var(--ais-font-mono)', color: 'var(--ais-text-on-btn)' }}
+            >
+              {skillMarkdown}
+            </pre>
           </div>
+          </div>
+          </PlatformEntryShell>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] overflow-hidden shadow-sm">
-      <div className="px-5 py-3.5 bg-[#F8FAFC] dark:bg-[#222D3D] border-b border-[#D7DEE7] dark:border-[#344154] flex items-center justify-between gap-2">
+    <div
+      className="rounded-2xl border overflow-hidden shadow-sm"
+      style={{
+        backgroundColor: 'var(--color-surface)',
+        borderColor: 'var(--color-border)',
+        color: 'var(--color-text)',
+      }}
+    >
+      <div
+        className="px-5 py-3.5 border-b flex items-center justify-between gap-2"
+        style={{
+          backgroundColor: 'var(--color-surface-raised)',
+          borderColor: 'var(--color-border)',
+        }}
+      >
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-          <span className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">Perancang Workflow &amp; Rencana 30-60-90 Hari</span>
+          <Calendar className="w-4 h-4" style={{ color: 'var(--color-brand)' }} />
+          <span className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>
+            Perancang Workflow &amp; Rencana 30-60-90 Hari
+          </span>
         </div>
       </div>
 
       <div className="p-5 space-y-4 text-xs">
         <div className="space-y-3">
           {tasks.map((task, idx) => (
-            <div key={idx} className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] space-y-2.5">
+            <div
+              key={idx}
+              className="p-3.5 rounded-xl border space-y-2.5"
+              style={{
+                backgroundColor: 'var(--color-surface-raised)',
+                borderColor: 'var(--color-border)',
+              }}
+            >
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div className="sm:col-span-2">
-                  <label className="block font-bold text-[#17212F] dark:text-[#F1F5F9] mb-1">Tugas Rutin {idx + 1}</label>
+                  <label className="block font-bold mb-1" style={{ color: 'var(--color-text)' }}>
+                    Tugas Rutin {idx + 1}
+                  </label>
                   <input
                     type="text"
                     value={task.name}
@@ -285,11 +644,18 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                       setTasks(next);
                       onInteract?.();
                     }}
-                    className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#111722] p-2 text-[#17212F] dark:text-[#F1F5F9]"
+                    className="w-full rounded-lg border p-2"
+                    style={{
+                      backgroundColor: 'var(--color-surface)',
+                      borderColor: 'var(--color-border)',
+                      color: 'var(--color-text)',
+                    }}
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-[#17212F] dark:text-[#F1F5F9] mb-1">Jam / Minggu</label>
+                  <label className="block font-bold mb-1" style={{ color: 'var(--color-text)' }}>
+                    Jam / Minggu
+                  </label>
                   <input
                     type="number"
                     min={1}
@@ -301,7 +667,12 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                       setTasks(next);
                       onInteract?.();
                     }}
-                    className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#111722] p-2 text-[#17212F] dark:text-[#F1F5F9]"
+                    className="w-full rounded-lg border p-2"
+                    style={{
+                      backgroundColor: 'var(--color-surface)',
+                      borderColor: 'var(--color-border)',
+                      color: 'var(--color-text)',
+                    }}
                   />
                 </div>
               </div>
@@ -316,7 +687,12 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     setTasks(next);
                     onInteract?.();
                   }}
-                  className="flex-1 min-w-[180px] rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#111722] p-2 text-[#17212F] dark:text-[#F1F5F9]"
+                  className="flex-1 min-w-[180px] rounded-lg border p-2"
+                  style={{
+                    backgroundColor: 'var(--color-surface)',
+                    borderColor: 'var(--color-border)',
+                    color: 'var(--color-text)',
+                  }}
                 />
                 <button
                   type="button"
@@ -326,11 +702,12 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     setTasks(next);
                     onInteract?.();
                   }}
-                  className={`min-h-[44px] px-3 py-1.5 rounded-lg font-semibold border cursor-pointer ${
-                    task.hasSensitiveData
-                      ? 'bg-amber-100 dark:bg-amber-950/50 border-amber-400 text-[#8A4B00] dark:text-[#FFC15C]'
-                      : 'bg-white dark:bg-[#111722] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
-                  }`}
+                  className="min-h-[44px] px-3 py-1.5 rounded-lg font-semibold border cursor-pointer"
+                  style={{
+                    backgroundColor: task.hasSensitiveData ? 'var(--color-surface)' : 'var(--color-surface)',
+                    borderColor: task.hasSensitiveData ? 'var(--color-warning)' : 'var(--color-border)',
+                    color: task.hasSensitiveData ? 'var(--color-warning)' : 'var(--color-text-muted)',
+                  }}
                 >
                   {task.hasSensitiveData ? 'Memuat Data Pribadi (Wajib Anonimisasi)' : 'Data Umum'}
                 </button>
@@ -339,19 +716,36 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
           ))}
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#111722] border border-[#D7DEE7] dark:border-[#344154] space-y-2">
+        <div
+          className="p-3.5 rounded-xl border space-y-2"
+          style={{
+            backgroundColor: 'var(--color-surface-raised)',
+            borderColor: 'var(--color-border)',
+          }}
+        >
           <div className="flex items-center justify-between">
-            <span className="font-bold text-[#17212F] dark:text-[#F1F5F9]">Blueprint Workflow &amp; Rencana 30-60-90 Hari</span>
+            <span className="font-bold" style={{ color: 'var(--color-text)' }}>
+              Blueprint Workflow &amp; Rencana 30-60-90 Hari
+            </span>
             <button
               type="button"
               onClick={() => handleCopyText(plannerOutput)}
-              className="min-h-[36px] px-3 py-1 rounded-lg bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] sm:min-h-[36px] px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--color-brand-action)',
+                color: 'var(--color-on-brand-action)',
+              }}
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Tersalin' : 'Salin Markdown'}</span>
             </button>
           </div>
-          <pre className="whitespace-pre-wrap font-mono text-[11px] text-[#17212F] dark:text-[#F1F5F9]">{plannerOutput}</pre>
+          <pre
+            className="whitespace-pre-wrap font-mono text-[11px]"
+            style={{ color: 'var(--color-text)' }}
+          >
+            {plannerOutput}
+          </pre>
         </div>
       </div>
     </div>

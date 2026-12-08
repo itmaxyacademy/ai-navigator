@@ -7,6 +7,7 @@ import { QuizComponent } from './QuizComponent';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
+import { isLocalDevEnv } from '../hooks/useTierAccess';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useTranslation } from '../i18n/translations';
 import { AlertTriangle, ArrowLeft, BookOpen, CheckCircle2, Lock, NotebookPen, X } from 'lucide-react';
@@ -44,15 +45,18 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
 
   const hasFlipCards = Boolean(MODULE_FLIP_CARDS[module.id]?.cards?.length);
   const canAdvanceToReplica =
+    isLocalDevEnv ||
     isCompleted ||
     (isCheckpointComplete(getSectionCheckpointQuestion(module, 'overview').id) &&
       (!hasFlipCards || isCheckpointComplete(`m${module.id}-flipcards`)));
   const canAdvanceToPrompting =
+    isLocalDevEnv ||
     isCompleted ||
     (canAdvanceToReplica &&
       isCheckpointComplete(`m${module.id}-replica-practice`) &&
       isCheckpointComplete(getSectionCheckpointQuestion(module, 'replica').id));
   const canAdvanceToQuiz =
+    isLocalDevEnv ||
     isCompleted ||
     (canAdvanceToPrompting && isCheckpointComplete(getSectionCheckpointQuestion(module, 'prompting').id));
 

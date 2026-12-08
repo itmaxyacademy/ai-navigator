@@ -7,6 +7,7 @@ interface ReplicaModalShellProps {
   children: React.ReactNode;
   maxWidthClass?: string;
   cardClassName?: string;
+  cardStyle?: React.CSSProperties;
   backdropClassName?: string;
 }
 
@@ -20,7 +21,8 @@ export const ReplicaModalShell: React.FC<ReplicaModalShellProps> = ({
   children,
   maxWidthClass = 'max-w-lg',
   cardClassName = '',
-  backdropClassName = 'bg-black/45',
+  cardStyle,
+  backdropClassName = 'bg-black/70 backdrop-blur-[2px]',
 }) => {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -73,7 +75,13 @@ export const ReplicaModalShell: React.FC<ReplicaModalShellProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
+        style={{
+          backgroundColor: 'var(--color-surface)',
+          borderColor: 'var(--color-border)',
+          color: 'var(--color-text)',
+          ...cardStyle,
+          transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        }}
         className={`w-full ${maxWidthClass} max-h-[92%] overflow-y-auto relative my-auto shadow-2xl ${cardClassName}`}
       >
         <div

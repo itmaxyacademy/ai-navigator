@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CourseModule, UserProgress } from '../types';
-import { useTierAccess } from '../hooks/useTierAccess';
+import { useTierAccess, isLocalDevEnv } from '../hooks/useTierAccess';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { calculateRemainingTimeMinutes, getUserLevelInfo, normalizeModuleScore } from '../lib/gamification';
 import { Language, translate } from '../i18n/translations';
@@ -357,7 +357,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 }) => {
   const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
   const userTier = progress.userTier || 'free';
-  const hasTier2 = Boolean(progress.hasTier2 || progress.paidTiers?.includes('tier2') || userTier === 'tier2');
+  const hasTier2 = isLocalDevEnv || Boolean(progress.hasTier2 || progress.paidTiers?.includes('tier2') || userTier === 'tier2');
   const { canAccessModule } = useTierAccess(userTier, progress.maxAllowedModuleId, progress.isExpired);
   const [viewMode, setViewMode] = useState<'map' | 'grid'>('map');
   const [selectedNodeModule, setSelectedNodeModule] = useState<CourseModule | null>(null);
@@ -776,6 +776,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   const isCurrent = currentActiveModuleId !== null && module.id === currentActiveModuleId && !isCompleted;
                   const isFreeTrialLocked = !canAccessModule(module.id);
                   const isLocked =
+                    !isLocalDevEnv &&
                     fullIndex > 0 &&
                     !progress.completedModules.includes(modules[fullIndex - 1].id) &&
                     !isCurrent &&
@@ -786,7 +787,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       key={module.id}
                       type="button"
                       onClick={() => {
-                        if (progress.isExpired && userTier !== 'free') {
+                        if (!isLocalDevEnv && progress.isExpired && userTier !== 'free') {
                           setLockedTooltip('Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.');
                           setTimeout(() => setLockedTooltip(null), 4500);
                         } else if (isFreeTrialLocked) {
@@ -874,6 +875,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                             !isCompleted;
                           const isFreeTrialLocked = !canAccessModule(module.id);
                           const isLocked =
+                            !isLocalDevEnv &&
                             fullIndex > 0 &&
                             !progress.completedModules.includes(modules[fullIndex - 1].id) &&
                             !isCurrent &&
@@ -899,7 +901,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                           const milestoneAfter = milestoneAfterMap.get(module.id);
 
                           const handleStageClick = () => {
-                            if (progress.isExpired && userTier !== 'free') {
+                            if (!isLocalDevEnv && progress.isExpired && userTier !== 'free') {
                               setLockedTooltip(
                                 'Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.'
                               );

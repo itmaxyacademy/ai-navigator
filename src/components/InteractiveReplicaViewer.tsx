@@ -15,6 +15,7 @@ import { PromptBuilderLab } from './simulators/PromptBuilderLab';
 import { SkillAndWorkflowLab } from './simulators/SkillAndWorkflowLab';
 import { McpConnectorLab } from './simulators/McpConnectorLab';
 import { PluginMarketplaceLab } from './simulators/PluginMarketplaceLab';
+import { ReplicaGuidePanel } from './simulators/ReplicaGuidePanel';
 
 const GeminiReplica = React.lazy(() => import('./GeminiReplica').then((m) => ({ default: m.GeminiReplica })));
 const ChatGPTReplica = React.lazy(() => import('./ChatGPTReplica').then((m) => ({ default: m.ChatGPTReplica })));
@@ -23,6 +24,7 @@ const ClaudeFeaturesReplica = React.lazy(() => import('./ClaudeFeaturesReplica')
 const GeminiNotebookReplica = React.lazy(() => import('./GeminiNotebookReplica').then((m) => ({ default: m.GeminiNotebookReplica })));
 const GoogleAIStudioReplica = React.lazy(() => import('./GoogleAIStudioReplica').then((m) => ({ default: m.GoogleAIStudioReplica })));
 const GoogleFlowReplica = React.lazy(() => import('./GoogleFlowReplica').then((m) => ({ default: m.GoogleFlowReplica })));
+const MuseReplica = React.lazy(() => import('./MuseReplica').then((m) => ({ default: m.MuseReplica })));
 
 const ReplicaLoadingFallback = () => (
   <div className="p-8 rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-center flex flex-col items-center justify-center min-h-[320px] shadow-sm">
@@ -81,7 +83,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   const isCaseStudy = isCaseStudyModule(module.id);
 
   const [claudeViewTab, setClaudeViewTab] = useState<'workspace' | 'features'>('workspace');
-  const [landscapeTab, setLandscapeTab] = useState<'selector' | 'flow'>('selector');
+  const [landscapeTab, setLandscapeTab] = useState<'selector' | 'flow' | 'muse'>('selector');
   const [extensionLabTab, setExtensionLabTab] = useState<'official' | 'matrix'>('official');
   const conceptsRef = useRef<HTMLDivElement>(null);
   const checkpointRef = useRef<HTMLDivElement>(null);
@@ -215,11 +217,24 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 >
                   Pratinjau Studio Google Flow
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setLandscapeTab('muse')}
+                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
+                    landscapeTab === 'muse'
+                      ? 'bg-[#FFB034] border-amber-500 text-[#17212F]'
+                      : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+                  }`}
+                >
+                  Pratinjau Agen Meta Muse
+                </button>
               </div>
               {landscapeTab === 'selector' ? (
                 <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
-              ) : (
+              ) : landscapeTab === 'flow' ? (
                 wrapReplicaInteraction(<GoogleFlowReplica />)
+              ) : (
+                wrapReplicaInteraction(<MuseReplica />)
               )}
             </div>
           );
@@ -307,40 +322,56 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 
       {/* Full-Width Interactive Workspace */}
       <div className="space-y-4">
-        <div className="px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8] flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="font-bold text-[#A94F00] dark:text-[#FFC15C]">
-              {language === 'en' ? 'Quick Guide:' : 'Cara Pakai:'}
-            </span>
-            <span>
-              {language === 'en'
-                ? '1) Test a template or control below -> 2) Inspect the live output -> 3) Review Key Points & finish Checkpoint below.'
-                : '1) Klik template atau skenario di bawah -> 2) Amati output penuh di layar -> 3) Cocokkan Poin Konsep & selesaikan Checkpoint di bawah.'}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => conceptsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-[11px] font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              <Info className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
-              <span>{t('replica.conceptsTab')} ({replica.hotspots.length})</span>
-              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-            {onCompleteCheckpoint && (
+        {!(module.id >= 9 && module.id <= 17) && (
+          <div className="px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8] flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span className="font-bold text-[#A94F00] dark:text-[#FFC15C]">
+                {language === 'en' ? 'Quick Guide:' : 'Cara Pakai:'}
+              </span>
+              <span>
+                {language === 'en'
+                  ? '1) Test a template or control below -> 2) Inspect the live output -> 3) Review Key Points & finish Checkpoint below.'
+                  : '1) Klik template atau skenario di bawah -> 2) Amati output penuh di layar -> 3) Cocokkan Poin Konsep & selesaikan Checkpoint di bawah.'}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => checkpointRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                onClick={() => conceptsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                 className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-[11px] font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <CheckCircle2 className={`w-3.5 h-3.5 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} aria-hidden="true" />
-                <span>{t('replica.checkpointTab')}</span>
-                {isCheckpointDone && <Check className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" aria-hidden="true" />}
+                <Info className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
+                <span>{t('replica.conceptsTab')} ({replica.hotspots.length})</span>
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
-            )}
+              {onCompleteCheckpoint && (
+                <button
+                  type="button"
+                  onClick={() => checkpointRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-[11px] font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <CheckCircle2 className={`w-3.5 h-3.5 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} aria-hidden="true" />
+                  <span>{t('replica.checkpointTab')}</span>
+                  {isCheckpointDone && <Check className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" aria-hidden="true" />}
+                </button>
+              )}
+            </div>
           </div>
-        </div>
+        )}
+
+        <ReplicaGuidePanel
+          moduleId={module.id}
+          conceptsCount={replica.hotspots.length}
+          conceptsLabel={t('replica.conceptsTab')}
+          checkpointLabel={t('replica.checkpointTab')}
+          isCheckpointDone={isCheckpointDone}
+          onJumpConcepts={() => conceptsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          onJumpCheckpoint={
+            onCompleteCheckpoint
+              ? () => checkpointRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              : undefined
+          }
+        />
 
         <React.Suspense fallback={<ReplicaLoadingFallback />}>
           {renderSimulator()}

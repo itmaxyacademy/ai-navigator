@@ -17,7 +17,7 @@ const UserProfileModal = React.lazy(() => import('./components/UserProfileModal'
 const NotesModal = React.lazy(() => import('./components/NotesModal').then(m => ({ default: m.NotesModal })));
 const GlossaryModal = React.lazy(() => import('./components/GlossaryModal').then(m => ({ default: m.GlossaryModal })));
 
-import { useTierAccess } from './hooks/useTierAccess';
+import { useTierAccess, isLocalDevEnv } from './hooks/useTierAccess';
 import { useEscapeKey } from './hooks/useEscapeKey';
 import { BADGES_LIST } from './lib/achievementsData';
 import { FloatingXpNotification, FloatingXpItem } from './components/FloatingXpNotification';
@@ -169,7 +169,9 @@ export default function App() {
     const cachedHasTier2 = localStorage.getItem('maxy_has_tier2') === 'true';
     const cachedPackageName = localStorage.getItem('maxy_package_name') || undefined;
 
-    const resolvedTier: UserTier = cachedHasTier2 || cachedTier === 'tier2'
+    const resolvedTier: UserTier = isLocalDevEnv
+      ? 'tier2'
+      : cachedHasTier2 || cachedTier === 'tier2'
       ? 'tier2'
       : cachedHasTier1 || cachedTier === 'tier1'
       ? 'tier1'
@@ -241,13 +243,6 @@ export default function App() {
   const [invoiceModalOpen, setInvoiceModalOpen] = useState(false);
   const [activeInvoiceOrderId, setActiveInvoiceOrderId] = useState<string | null>(null);
   const [isCloudProgressLoaded, setIsCloudProgressLoaded] = useState<boolean>(false);
-  const isLocalDevEnv =
-    typeof window !== 'undefined' &&
-    (window.location.hostname === 'localhost' ||
-      window.location.hostname === '127.0.0.1' ||
-      window.location.hostname.startsWith('192.168.') ||
-      window.location.hostname.startsWith('10.'));
-
   const [isAuthValidating, setIsAuthValidating] = useState<boolean>(() => {
     if (isLocalDevEnv) return false;
     return true;
@@ -861,7 +856,7 @@ export default function App() {
   }, [progress]);
 
   const handleSelectModule = useCallback((moduleId: number) => {
-    if (progress.isExpired && progress.userTier !== 'free') {
+    if (!isLocalDevEnv && progress.isExpired && progress.userTier !== 'free') {
       setExpiredModalOpen(true);
       return;
     }
@@ -871,6 +866,7 @@ export default function App() {
       return;
     }
     const isUnlocked =
+      isLocalDevEnv ||
       moduleId <= 1 ||
       progress.completedModules.includes(moduleId) ||
       progress.completedModules.includes(moduleId - 1);

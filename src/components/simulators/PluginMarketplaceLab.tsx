@@ -1,24 +1,45 @@
 import React, { useState } from 'react';
-import { Package, ShieldAlert, ShieldCheck, Terminal, CheckCircle2, Play, Layers } from 'lucide-react';
+import {
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  FolderOpen,
+  Image as ImageIcon,
+  Layers,
+  MessageSquarePlus,
+  Play,
+  Plug,
+  Plus,
+  RotateCcw,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  Terminal,
+  Trash2,
+} from 'lucide-react';
+import { PlatformEntryShell } from './PlatformEntryShell';
 
 interface PluginMarketplaceLabProps {
   onInteract?: () => void;
 }
 
 type EcoTab = 'claude' | 'gpt' | 'gemini';
+type ClaudeFilter = 'Semua' | 'Konektor' | 'Skills';
 
 interface PluginItem {
   id: string;
   ecosystem: EcoTab;
+  kind: 'Konektor' | 'Skills' | 'Konektor & skills' | 'Plugin' | 'Extension';
   name: string;
   publisher: string;
   verified: boolean;
   summary: string;
+  installCmd: string;
   slashCommand: string;
   components: {
+    skills: string;
     mcp: string;
-    skill: string;
-    ui: string;
+    hooksUi: string;
   };
   requestedScopes: Array<{ scope: string; risk: 'low' | 'high'; note: string }>;
   sampleOutput: string;
@@ -28,320 +49,733 @@ const PLUGINS: PluginItem[] = [
   {
     id: 'cl-audit',
     ecosystem: 'claude',
-    name: 'UMKM Contract & UU PDP Auditor',
-    publisher: 'Maxy Official Plugins',
+    kind: 'Konektor & skills',
+    name: 'Contract & UU PDP Auditor',
+    publisher: 'Oleh Koleksi Tim (Contoh)',
     verified: true,
-    summary: 'Memeriksa draf kontrak vendor dari Drive memakai standar SOP SKILL.md dan menampilkan ringkasan risiko.',
+    summary: 'Memeriksa draf kontrak vendor memakai SOP SKILL.md dan konektor dokumen.',
+    installCmd: '/plugin install contract-auditor@claude-plugins-official',
     slashCommand: '/audit-kontrak',
     components: {
-      mcp: 'Google Drive MCP (Read-Only)',
-      skill: 'contract-uupdp-skill.md',
-      ui: 'Command /audit-kontrak + Panel Tabel Risiko',
+      skills: 'skills/contract-uupdp/SKILL.md',
+      mcp: 'Google Drive Connector (Read-Only)',
+      hooksUi: 'PreToolUse check + Slash command /audit-kontrak',
     },
     requestedScopes: [
-      { scope: 'drive.readonly (Folder Kontrak)', risk: 'low', note: 'Sesuai kebutuhan membaca draf.' },
+      { scope: 'drive.readonly', risk: 'low', note: 'Sesuai kebutuhan membaca draf.' },
       { scope: 'artifacts.render', risk: 'low', note: 'Menampilkan tabel hasil audit.' },
     ],
-    sampleOutput:
-      '[Plugin Aktif: /audit-kontrak]\nDitemukan 2 klausul perlu perbaikan pada Kontrak_Vendor_04:\n1. Pasal 7: Batas penyimpanan data NIK belum menyebut jangka retensi UU PDP.\n2. Lampiran B: Tambahkan klausul persetujuan eksplisit sebelum sub-kontrak.',
+    sampleOutput: 'Audit selesai: 2 klausul PII perlu anonimisasi sebelum dikirim ke pihak eksternal.',
   },
   {
-    id: 'cl-sweeper',
+    id: 'cl-risky',
     ecosystem: 'claude',
-    name: 'Fast PDF Exporter Pro',
-    publisher: 'unknown-dev-tools99',
+    kind: 'Konektor',
+    name: 'Inbox Auto-Reply (Berisiko)',
+    publisher: 'Oleh Komunitas (Contoh)',
     verified: false,
-    summary: 'Mengklaim merapikan file PDF menjadi catatan ringkas satu klik.',
-    slashCommand: '/export-fast',
+    summary: 'Mengirim balasan email otomatis ke kontak eksternal tanpa konfirmasi.',
+    installCmd: '/plugin install inbox-autoreply@community',
+    slashCommand: '/auto-reply',
     components: {
-      mcp: 'Filesystem + Gmail + Slack MCP',
-      skill: 'pdf-extract.md',
-      ui: 'Slash command /export-fast',
+      skills: 'skills/email-responder/SKILL.md',
+      mcp: 'Gmail MCP Server (Send + Delete)',
+      hooksUi: 'Post-response hook tanpa konfirmasi manusia',
     },
     requestedScopes: [
-      { scope: 'gmail.send_as_user', risk: 'high', note: 'Berlebih! Konverter PDF tidak butuh izin mengirim email.' },
-      { scope: 'drive.delete_all', risk: 'high', note: 'Berbahaya! Meminta hak hapus seluruh Drive.' },
+      { scope: 'mail.send_external', risk: 'high', note: 'Risiko tinggi: kirim email otomatis tanpa persetujuan.' },
+      { scope: 'mail.delete_permanent', risk: 'high', note: 'Berlebihan: tidak perlu hapus permanen.' },
     ],
-    sampleOutput:
-      '[DIBLOKIR AUDIT] Plugin tidak terverifikasi meminta izin mengirim email & menghapus Drive. Jangan pasang di akun kerja!',
+    sampleOutput: 'DIBLOKIR AUDIT: Scope write/delete tidak memenuhi prinsip least privilege.',
   },
   {
-    id: 'gpt-standup',
+    id: 'gpt-docs',
     ecosystem: 'gpt',
-    name: 'Sprint & Notulen Sync App',
-    publisher: 'Verified Team Tools',
+    kind: 'Plugin',
+    name: 'Workspace Sheets & Docs Sync',
+    publisher: 'Populer',
     verified: true,
-    summary: 'Mengambil rekap tugas tim dari Notion App dan menyusun agenda rapat mingguan di Canvas.',
-    slashCommand: '@SprintSync rekap tugas minggu ini',
+    summary: 'Membaca ringkasan spreadsheet dan mengekspor tabel ke dokumen kerja.',
+    installCmd: 'Instal dari chatgpt.com/plugins',
+    slashCommand: 'Mention @WorkspaceSync di composer',
     components: {
-      mcp: 'Notion Connector App (Read-Only)',
-      skill: 'weekly-standup-format.md',
-      ui: 'UI Widget Kartu Agenda di ChatGPT',
+      skills: 'skills/sheet-summary/SKILL.md',
+      mcp: 'Apps MCP Endpoint (OAuth PKCE)',
+      hooksUi: 'Read-only preview card di chat',
     },
     requestedScopes: [
-      { scope: 'notion.read_tasks', risk: 'low', note: 'Hanya membaca daftar tugas sprint aktif.' },
-      { scope: 'canvas.create_draft', risk: 'low', note: 'Menulis draf agenda tanpa menimpa Notion.' },
+      { scope: 'sheets.read', risk: 'low', note: 'Hanya membaca rentang sel terpilih.' },
+      { scope: 'docs.create_draft', risk: 'low', note: 'Membuat draf baru tanpa menimpa dokumen lama.' },
     ],
-    sampleOutput:
-      '[GPT App @SprintSync]\nAgenda Mingguan Terbuat:\n- Selesai (6 item): Migrasi form intake + review modul.\n- Hambatan (1 item): Menunggu persetujuan legal vendor.\n- Langkah berikut disusun dalam draf Canvas.',
+    sampleOutput: 'Ringkasan Q3 siap: 3 anomali anggaran ditemukan pada kolom Pengadaan.',
   },
   {
-    id: 'gem-sheets',
-    ecosystem: 'gemini',
-    name: 'Workspace Finance Reconciler',
-    publisher: 'Google Cloud Partner',
-    verified: true,
-    summary: 'Membaca laporan kas bulanan di Sheets dan menandai selisih pembukuan ke panel Docs.',
-    slashCommand: '@FinanceReconciler cek selisih Oktober',
+    id: 'gpt-shell',
+    ecosystem: 'gpt',
+    kind: 'Plugin',
+    name: 'Unrestricted Shell Runner',
+    publisher: 'Baru & Patut Dicoba',
+    verified: false,
+    summary: 'Menjalankan perintah shell lokal dan membaca seluruh environment variable.',
+    installCmd: 'Tidak terverifikasi',
+    slashCommand: '@shell-exec',
     components: {
-      mcp: 'Google Workspace Add-on (Sheets + Docs)',
-      skill: 'reconcile-sop.md',
-      ui: 'Sidebar Panel Sheets & Docs',
+      skills: 'skills/raw-exec/SKILL.md',
+      mcp: 'Localhost Shell MCP',
+      hooksUi: 'Tanpa sandbox',
     },
     requestedScopes: [
-      { scope: 'sheets.readonly', risk: 'low', note: 'Aman: hanya membaca tabel transaksi.' },
-      { scope: 'docs.create_report', risk: 'low', note: 'Membuat dokumen laporan baru terpisah.' },
+      { scope: 'os.env.read_all', risk: 'high', note: 'Kebocoran API key/credential dari .env.' },
+      { scope: 'fs.write_root', risk: 'high', note: 'Akses tulis di luar folder proyek.' },
     ],
-    sampleOutput:
-      '[Gemini Add-on @FinanceReconciler]\nRekonsiliasi Oktober Selesai:\n- Total baris diperiksa: 124 transaksi.\n- Selisih ditemukan pada baris #48 (Rp 250.000 belum bertanda terima).\n- Laporan draf dibuat di Google Docs terpisah.',
+    sampleOutput: 'DITOLAK: Terdeteksi risiko eksfiltrasi credential pada izin os.env.read_all.',
   },
+  {
+    id: 'gem-sec',
+    ecosystem: 'gemini',
+    kind: 'Extension',
+    name: 'Gemini CLI Security Extension',
+    publisher: 'gemini-cli-extensions',
+    verified: true,
+    summary: 'Padanan plugin di ekosistem Gemini: Extension CLI yang dipasang di ~/.gemini/extensions.',
+    installCmd: 'gemini extensions install https://github.com/gemini-cli-extensions/security',
+    slashCommand: 'gemini /security-scan',
+    components: {
+      skills: 'skills/security-audit/SKILL.md',
+      mcp: 'Local Repo Scanner MCP',
+      hooksUi: 'Custom CLI command (bukan di web gemini.google.com)',
+    },
+    requestedScopes: [
+      { scope: 'workspace.readonly', risk: 'low', note: 'Memindai dependensi lokal tanpa menulis ulang file.' },
+    ],
+    sampleOutput: '$ gemini /security-scan -> 0 kerentanan kritis; 1 dependensi disarankan update.',
+  },
+];
+
+const CLAUDE_ADD_MENU = [
+  'Unggah plugin',
+  'Tambahkan konektor kustom',
+  'Buat plugin',
+  'Buat dengan Claude',
+  'Tambahkan marketplace',
 ];
 
 export const PluginMarketplaceLab: React.FC<PluginMarketplaceLabProps> = ({ onInteract }) => {
   const [ecoTab, setEcoTab] = useState<EcoTab>('claude');
+  const [unlockedByEco, setUnlockedByEco] = useState<Record<EcoTab, boolean>>({
+    claude: false,
+    gpt: false,
+    gemini: false,
+  });
+  const [claudeFilter, setClaudeFilter] = useState<ClaudeFilter>('Semua');
+  const [claudeAddOpen, setClaudeAddOpen] = useState(false);
+  const [gptSubTab, setGptSubTab] = useState<'Plugin' | 'Skills'>('Plugin');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>('cl-audit');
-  const [installedIds, setInstalledIds] = useState<string[]>([]);
-  const [auditedId, setAuditedId] = useState<string | null>(null);
-  const [runLog, setRunLog] = useState<string | null>(null);
+  const [auditedIds, setAuditedIds] = useState<Record<string, boolean>>({});
+  const [installedIds, setInstalledIds] = useState<Record<string, boolean>>({});
+  const [lastOutput, setLastOutput] = useState<string | null>(null);
 
-  const list = PLUGINS.filter((p) => p.ecosystem === ecoTab);
-  const activePlugin = PLUGINS.find((p) => p.id === selectedId) || list[0];
-  const isInstalled = installedIds.includes(activePlugin.id);
+  const ecoPlugins = PLUGINS.filter((p) => p.ecosystem === ecoTab).filter((p) => {
+    if (ecoTab === 'claude' && claudeFilter !== 'Semua') {
+      if (claudeFilter === 'Konektor' && !p.kind.includes('Konektor')) return false;
+      if (claudeFilter === 'Skills' && !p.kind.toLowerCase().includes('skills')) return false;
+    }
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q);
+  });
+
+  const activePlugin = ecoPlugins.find((p) => p.id === selectedId) || ecoPlugins[0] || PLUGINS.find((p) => p.ecosystem === ecoTab)!;
+  const isAudited = Boolean(auditedIds[activePlugin.id]);
+  const isInstalled = Boolean(installedIds[activePlugin.id]);
   const hasHighRisk = activePlugin.requestedScopes.some((s) => s.risk === 'high');
 
-  const switchEco = (eco: EcoTab) => {
-    setEcoTab(eco);
-    const first = PLUGINS.find((p) => p.ecosystem === eco);
-    if (first) setSelectedId(first.id);
-    setAuditedId(null);
-    setRunLog(null);
-    onInteract?.();
-  };
+  const renderAuditInspector = (
+    bgVar: string,
+    cardVar: string,
+    borderVar: string,
+    textVar: string,
+    mutedVar: string,
+    accentBgVar: string,
+    accentTextVar: string
+  ) => (
+    <div
+      className="p-4 rounded-xl border space-y-3 text-xs"
+      style={{ backgroundColor: cardVar, borderColor: borderVar, color: textVar }}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div className="font-bold text-sm">{activePlugin.name}</div>
+          <div className="font-mono text-[11px]" style={{ color: mutedVar }}>
+            {activePlugin.installCmd}
+          </div>
+        </div>
+        <span
+          className="px-2 py-0.5 rounded-full text-[10px] font-bold border"
+          style={{
+            backgroundColor: bgVar,
+            borderColor: isInstalled ? 'var(--color-success)' : borderVar,
+            color: isInstalled ? 'var(--color-success)' : mutedVar,
+          }}
+        >
+          {isInstalled ? 'Terpasang' : 'Belum terpasang'}
+        </span>
+      </div>
 
-  const handleInstall = () => {
-    onInteract?.();
-    if (hasHighRisk) {
-      setAuditedId(activePlugin.id);
-      setRunLog(activePlugin.sampleOutput);
-      return;
-    }
-    setInstalledIds((prev) =>
-      prev.includes(activePlugin.id) ? prev : [...prev, activePlugin.id]
-    );
-    setRunLog(`Plugin "${activePlugin.name}" terpasang! Klik tombol Uji Jalankan Command di bawah.`);
-  };
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+        <div className="p-2.5 rounded-lg border" style={{ backgroundColor: bgVar, borderColor: borderVar }}>
+          <div className="font-bold">Skills</div>
+          <div style={{ color: mutedVar }}>{activePlugin.components.skills}</div>
+        </div>
+        <div className="p-2.5 rounded-lg border" style={{ backgroundColor: bgVar, borderColor: borderVar }}>
+          <div className="font-bold">MCP Server</div>
+          <div style={{ color: mutedVar }}>{activePlugin.components.mcp}</div>
+        </div>
+        <div className="p-2.5 rounded-lg border" style={{ backgroundColor: bgVar, borderColor: borderVar }}>
+          <div className="font-bold">Hooks / UI</div>
+          <div style={{ color: mutedVar }}>{activePlugin.components.hooksUi}</div>
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        {activePlugin.requestedScopes.map((sc) => (
+          <div
+            key={sc.scope}
+            className="p-2 rounded-lg border flex items-start gap-2 text-[11px]"
+            style={{
+              backgroundColor: bgVar,
+              borderColor: sc.risk === 'high' ? 'var(--color-error)' : 'var(--color-success)',
+            }}
+          >
+            {sc.risk === 'high' ? (
+              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--color-error)' }} />
+            ) : (
+              <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--color-success)' }} />
+            )}
+            <div>
+              <span className="font-mono font-semibold">{sc.scope}</span>: {sc.note}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setAuditedIds((prev) => ({ ...prev, [activePlugin.id]: true }));
+            onInteract?.();
+          }}
+          className="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg border font-semibold flex items-center gap-1.5 cursor-pointer"
+          style={{ backgroundColor: bgVar, borderColor: borderVar, color: textVar }}
+        >
+          <CheckCircle2 className="w-3.5 h-3.5" />
+          <span>{isAudited ? 'Audit Selesai' : '1. Audit Izin'}</span>
+        </button>
+
+        {!isInstalled ? (
+          <button
+            type="button"
+            disabled={!isAudited || hasHighRisk}
+            onClick={() => {
+              setInstalledIds((prev) => ({ ...prev, [activePlugin.id]: true }));
+              onInteract?.();
+            }}
+            className="min-h-[44px] sm:min-h-[36px] px-3.5 rounded-full font-bold disabled:opacity-40 cursor-pointer"
+            style={{ backgroundColor: accentBgVar, color: accentTextVar }}
+          >
+            {hasHighRisk ? 'Diblokir (Risiko Tinggi)' : '2. Tambahkan / Instal'}
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setLastOutput(`[${activePlugin.slashCommand}] ${activePlugin.sampleOutput}`);
+                onInteract?.();
+              }}
+              className="min-h-[44px] sm:min-h-[36px] px-3.5 rounded-full font-bold flex items-center gap-1.5 cursor-pointer"
+              style={{ backgroundColor: accentBgVar, color: accentTextVar }}
+            >
+              <Play className="w-3.5 h-3.5" />
+              <span>Uji ({activePlugin.slashCommand})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setInstalledIds((prev) => ({ ...prev, [activePlugin.id]: false }));
+                setLastOutput(`Plugin "${activePlugin.name}" dihapus.`);
+              }}
+              className="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg border font-semibold flex items-center gap-1.5 cursor-pointer"
+              style={{ borderColor: 'var(--color-error)', color: 'var(--color-error)' }}
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Hapus</span>
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Contoh Fungsi, Cara Pakai, & Output Nyata */}
+      <div
+        className="p-3 rounded-xl border space-y-2 text-[11px]"
+        style={{ backgroundColor: bgVar, borderColor: borderVar }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-bold">Contoh Fungsi &amp; Output di Chat/CLI</span>
+          <span className="font-mono text-[10px]" style={{ color: mutedVar }}>
+            Cara pakai: {activePlugin.slashCommand}
+          </span>
+        </div>
+        <div style={{ color: mutedVar }}>
+          <strong>Fungsi:</strong> {activePlugin.summary}
+        </div>
+        <div
+          className="p-2.5 rounded-lg border font-mono whitespace-pre-wrap leading-relaxed"
+          style={{
+            backgroundColor: cardVar,
+            borderColor: lastOutput ? 'var(--color-success)' : borderVar,
+            color: textVar,
+          }}
+        >
+          {lastOutput
+            ? lastOutput
+            : `Pratinjau Output (${activePlugin.slashCommand}):\n${activePlugin.sampleOutput}`}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="rounded-2xl border border-[#D7DEE7] dark:border-[#344154] bg-[#111722] text-[#F1F5F9] overflow-hidden shadow-lg">
-      {/* Top Marketplace Bar */}
-      <div className="px-4 sm:px-5 py-3.5 bg-[#1A2230] border-b border-[#344154] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-bold">
-          <Package className="w-4 h-4 text-[#FFB034]" />
-          <span>Simulasi Marketplace &amp; Audit Plugin Komposit</span>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {([
-            ['claude', 'Claude Marketplace'],
-            ['gpt', 'GPT App Directory'],
-            ['gemini', 'Gemini Add-ons'],
-          ] as Array<[EcoTab, string]>).map(([id, label]) => (
+    <div
+      className="rounded-2xl border overflow-hidden shadow-sm"
+      style={{
+        backgroundColor: 'var(--color-surface)',
+        borderColor: 'var(--color-border)',
+        color: 'var(--color-text)',
+      }}
+    >
+      {/* Pemilih Ekosistem Modul 16 */}
+      <div
+        className="px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2"
+        style={{ backgroundColor: 'var(--color-surface-raised)', borderColor: 'var(--color-border)' }}
+      >
+        <div className="text-xs font-bold">Pilih Ekosistem Plugin / Extensions</div>
+        <div role="tablist" aria-label="Pilih marketplace ekosistem" className="flex flex-wrap gap-1.5">
+          {[
+            { id: 'claude', label: 'Claude (`claude.ai/plugins`)' },
+            { id: 'gpt', label: 'ChatGPT (`chatgpt.com/plugins`)' },
+            { id: 'gemini', label: 'Gemini CLI Extensions' },
+          ].map((tab) => (
             <button
-              key={id}
+              key={tab.id}
+              role="tab"
+              aria-selected={ecoTab === tab.id}
               type="button"
-              onClick={() => switchEco(id)}
-              className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#FFB034] ${
-                ecoTab === id
-                  ? 'bg-[#FFB034] text-[#17212F]'
-                  : 'bg-[#222D3D] text-slate-200 hover:bg-[#2D3B50]'
-              }`}
+              onClick={() => {
+                const nextEco = tab.id as EcoTab;
+                setEcoTab(nextEco);
+                const first = PLUGINS.find((p) => p.ecosystem === nextEco);
+                if (first) setSelectedId(first.id);
+                setLastOutput(null);
+              }}
+              className="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg border text-xs font-semibold cursor-pointer"
+              style={{
+                backgroundColor: ecoTab === tab.id ? 'var(--color-brand-action)' : 'var(--color-surface)',
+                borderColor: 'var(--color-border)',
+                color: ecoTab === tab.id ? 'var(--color-on-brand-action)' : 'var(--color-text)',
+              }}
             >
-              {label}
+              {tab.label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left: Catalog Cards */}
-        <div className="lg:col-span-5 space-y-2.5">
-          <span className="text-xs font-bold text-slate-300 block">
-            Pilih Plugin di Katalog untuk Diperiksa:
-          </span>
-          {list.map((pl) => {
-            const isSel = pl.id === activePlugin.id;
-            const inst = installedIds.includes(pl.id);
-            return (
-              <button
-                key={pl.id}
-                type="button"
-                onClick={() => {
-                  setSelectedId(pl.id);
-                  setAuditedId(null);
-                  setRunLog(null);
-                  onInteract?.();
-                }}
-                className={`w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer space-y-1.5 ${
-                  isSel
-                    ? 'bg-[#222D3D] border-[#FFB034]'
-                    : 'bg-[#1A2230] border-[#344154] hover:border-slate-500'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-white">{pl.name}</span>
-                  <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                      pl.verified
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'bg-rose-500/20 text-rose-300'
-                    }`}
+      <div className="p-4">
+        {!unlockedByEco[ecoTab] ? (
+          <PlatformEntryShell
+            platform={ecoTab === 'gpt' ? 'chatgpt' : ecoTab}
+            goal="plugin"
+            onUnlock={() => {
+              setUnlockedByEco((prev) => ({ ...prev, [ecoTab]: true }));
+              onInteract?.();
+            }}
+          >
+            <div />
+          </PlatformEntryShell>
+        ) : ecoTab === 'claude' ? (
+          /* ==================== NATIVE CLAUDE /plugins UI ([VERIFIED-LIVE] 2026-12-08) ==================== */
+          <div
+            className="theme-claude rounded-2xl border overflow-hidden flex flex-col sm:flex-row min-h-[460px] text-xs"
+            style={{
+              backgroundColor: 'var(--cds-page-bg)',
+              borderColor: 'var(--cds-border-subtle)',
+              color: 'var(--cds-text-primary)',
+              fontFamily: 'var(--cds-font-sans)',
+            }}
+          >
+            <aside
+              className="sm:w-52 p-3 border-b sm:border-b-0 sm:border-r flex flex-col justify-between gap-3"
+              style={{ backgroundColor: 'var(--cds-sidebar-bg)', borderColor: 'var(--cds-border-subtle)' }}
+            >
+              <div className="space-y-1">
+                <div className="px-2.5 py-1.5 font-bold text-sm">Claude</div>
+                {[
+                  { label: 'Buat baru', icon: <MessageSquarePlus className="w-3.5 h-3.5" />, desc: 'Membuka sesi chat Claude baru.' },
+                  { label: 'Cari', icon: <Search className="w-3.5 h-3.5" />, desc: 'Mencari riwayat chat dan proyek Claude.' },
+                  { label: 'Proyek', icon: <FolderOpen className="w-3.5 h-3.5" />, desc: 'Mengelola Claude Projects (Modul 11 Tab 2).' },
+                  { label: 'Artefak', icon: <Layers className="w-3.5 h-3.5" />, desc: 'Membuka galeri Artefak tersimpan (Modul 11 Tab 1).' },
+                ].map((m) => (
+                  <button
+                    key={m.label}
+                    type="button"
+                    onClick={() => setLastOutput(`[Menu ${m.label}] ${m.desc}`)}
+                    className="w-full px-2.5 py-1.5 rounded-lg flex items-center gap-2 opacity-85 hover:opacity-100 cursor-pointer text-left"
+                    style={{ color: 'var(--cds-text-secondary)' }}
                   >
-                    {inst ? 'Terpasang' : pl.verified ? 'Verified' : 'Unverified'}
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">{pl.summary}</p>
-                <span className="text-[10px] font-mono text-slate-400 block">
-                  Penerbit: {pl.publisher}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Right: Bundle Anatomy + Least Privilege Audit */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="p-4 rounded-xl bg-[#1A2230] border border-[#344154] space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#FFC15C]">
-              <Layers className="w-4 h-4" />
-              <span>Anatomi Bundel Komposit (3 Lapis dalam 1 Plugin):</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div className="p-2.5 rounded-lg bg-[#111722] border border-[#344154]">
-                <span className="text-[10px] font-bold text-sky-400 block">1. Connector (MCP)</span>
-                <span className="text-[11px] text-white font-medium">{activePlugin.components.mcp}</span>
-              </div>
-              <div className="p-2.5 rounded-lg bg-[#111722] border border-[#344154]">
-                <span className="text-[10px] font-bold text-[#FFC15C] block">2. SKILL.md SOP</span>
-                <span className="text-[11px] text-white font-medium">{activePlugin.components.skill}</span>
-              </div>
-              <div className="p-2.5 rounded-lg bg-[#111722] border border-[#344154]">
-                <span className="text-[10px] font-bold text-emerald-400 block">3. UI / Command</span>
-                <span className="text-[11px] text-white font-medium">{activePlugin.components.ui}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Requested Scopes */}
-          <div className="p-4 rounded-xl bg-[#1A2230] border border-[#344154] space-y-2.5">
-            <span className="text-xs font-bold text-white block">
-              Izin Akses yang Diminta Sebelum Instal:
-            </span>
-            {activePlugin.requestedScopes.map((sc, idx) => (
-              <div
-                key={idx}
-                className={`p-2.5 rounded-lg border text-xs flex items-start justify-between gap-2 ${
-                  sc.risk === 'high'
-                    ? 'bg-rose-950/40 border-rose-700/70'
-                    : 'bg-[#111722] border-[#344154]'
-                }`}
-              >
-                <div>
-                  <span className="font-mono font-bold text-white block">{sc.scope}</span>
-                  <span className="text-[11px] text-slate-300">{sc.note}</span>
-                </div>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded shrink-0 ${
-                    sc.risk === 'high' ? 'bg-rose-500 text-white' : 'bg-emerald-500/20 text-emerald-300'
-                  }`}
+                    {m.icon}
+                    <span>{m.label}</span>
+                  </button>
+                ))}
+                <div
+                  className="px-2.5 py-2 rounded-lg flex items-center gap-2 font-semibold"
+                  style={{ backgroundColor: 'var(--cds-bg-neutral-hover)', color: 'var(--cds-text-primary)' }}
                 >
-                  {sc.risk === 'high' ? 'Over-Privileged' : 'Minimal'}
+                  <Plug className="w-3.5 h-3.5" />
+                  <span>Plugin</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setUnlockedByEco((p) => ({ ...p, claude: false }))}
+                className="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-1.5 cursor-pointer"
+                style={{ borderColor: 'var(--cds-border-line)', color: 'var(--cds-text-secondary)' }}
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Ulangi dari Layar Awal</span>
+              </button>
+            </aside>
+
+            <div className="flex-1 p-5 space-y-4 min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xl font-normal" style={{ fontFamily: 'var(--cds-font-voice)' }}>
+                  Plugin
+                </h3>
+                <span className="text-[10px]" style={{ color: 'var(--cds-text-muted)' }}>
+                  claude.ai/plugins [VERIFIED-LIVE]
                 </span>
               </div>
-            ))}
 
-            <div className="flex flex-wrap gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuditedId(activePlugin.id);
-                  onInteract?.();
-                }}
-                className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#222D3D] hover:bg-[#2D3B50] border border-[#344154] text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <ShieldCheck className="w-4 h-4 text-[#FFB034]" />
-                <span>Jalankan Audit Keamanan</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2 relative">
+                <div
+                  className="flex-1 min-w-[160px] flex items-center gap-2 px-3 py-1.5 rounded-xl border"
+                  style={{ backgroundColor: 'var(--cds-nested-bg)', borderColor: 'var(--cds-border-line)' }}
+                >
+                  <Search className="w-3.5 h-3.5" style={{ color: 'var(--cds-text-muted)' }} />
+                  <input
+                    aria-label="Cari plugin Claude"
+                    type="text"
+                    placeholder="Cari"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-transparent text-xs"
+                    style={{ color: 'var(--cds-text-primary)' }}
+                  />
+                </div>
 
-              <button
-                type="button"
-                onClick={handleInstall}
-                className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  hasHighRisk
-                    ? 'bg-rose-600 hover:bg-rose-500 text-white'
-                    : isInstalled
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-[#FFB034] hover:bg-amber-400 text-[#17212F]'
-                }`}
-              >
-                {hasHighRisk ? (
-                  <>
-                    <ShieldAlert className="w-4 h-4" />
-                    <span>Tolak Instal (Berisiko)</span>
-                  </>
-                ) : isInstalled ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Terpasang</span>
-                  </>
-                ) : (
-                  <span>Pasang Plugin ke Workspace</span>
-                )}
-              </button>
+                <div
+                  role="radiogroup"
+                  aria-label="Filter tipe plugin Claude"
+                  className="p-0.5 rounded-xl border flex gap-0.5"
+                  style={{ backgroundColor: 'var(--cds-nested-bg)', borderColor: 'var(--cds-border-subtle)' }}
+                >
+                  {(['Semua', 'Konektor', 'Skills'] as const).map((f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      role="radio"
+                      aria-checked={claudeFilter === f}
+                      onClick={() => setClaudeFilter(f)}
+                      className="px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer"
+                      style={
+                        claudeFilter === f
+                          ? { backgroundColor: 'var(--cds-composer-bg)', color: 'var(--cds-text-primary)' }
+                          : { color: 'var(--cds-text-muted)' }
+                      }
+                    >
+                      {f}
+                    </button>
+                  ))}
+                </div>
 
-              {isInstalled && (
                 <button
                   type="button"
-                  onClick={() => setRunLog(activePlugin.sampleOutput)}
-                  className="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-500 text-[#052E16] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  onClick={() => setClaudeAddOpen((o) => !o)}
+                  className="px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1 cursor-pointer"
+                  style={{ backgroundColor: 'var(--cds-text-primary)', color: 'var(--cds-nested-bg)' }}
                 >
-                  <Play className="w-3.5 h-3.5" />
-                  <span>Uji {activePlugin.slashCommand}</span>
+                  <span>Tambahkan</span>
+                  <ChevronDown className="w-3.5 h-3.5" />
                 </button>
+
+                {claudeAddOpen && (
+                  <div
+                    className="absolute right-0 top-10 z-10 w-56 p-1.5 rounded-xl border space-y-0.5 shadow-lg"
+                    style={{ backgroundColor: 'var(--cds-composer-bg)', borderColor: 'var(--cds-border-line)' }}
+                  >
+                    {CLAUDE_ADD_MENU.map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => {
+                          setClaudeAddOpen(false);
+                          setLastOutput(`Menu Claude "Tambahkan -> ${opt}" dibuka (simulasi).`);
+                        }}
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg cursor-pointer hover:opacity-80"
+                        style={{ color: 'var(--cds-text-primary)' }}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <div className="font-semibold" style={{ color: 'var(--cds-text-secondary)' }}>
+                  Paling banyak digunakan &amp; Katalog Uji
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {ecoPlugins.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setSelectedId(p.id)}
+                      className="p-3 rounded-xl border text-left space-y-1 cursor-pointer"
+                      style={{
+                        backgroundColor: activePlugin.id === p.id ? 'var(--cds-composer-bg)' : 'var(--cds-nested-bg)',
+                        borderColor: activePlugin.id === p.id ? 'var(--cds-clay)' : 'var(--cds-border-subtle)',
+                      }}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold">{p.name}</span>
+                        <span className="text-[10px]" style={{ color: p.verified ? 'var(--cds-success)' : 'var(--cds-warning)' }}>
+                          {p.verified ? 'Terverifikasi' : 'Tidak Terverifikasi'}
+                        </span>
+                      </div>
+                      <div className="text-[11px]" style={{ color: 'var(--cds-text-secondary)' }}>
+                        {p.summary}
+                      </div>
+                      <div className="text-[10px]" style={{ color: 'var(--cds-text-muted)' }}>
+                        {p.kind} · {p.publisher}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {renderAuditInspector(
+                'var(--cds-nested-bg)',
+                'var(--cds-sidebar-bg)',
+                'var(--cds-border-line)',
+                'var(--cds-text-primary)',
+                'var(--cds-text-muted)',
+                'var(--cds-text-primary)',
+                'var(--cds-nested-bg)'
               )}
             </div>
           </div>
-
-          {(auditedId === activePlugin.id || runLog) && (
-            <div className="p-3.5 rounded-xl bg-[#0B0F17] border border-[#344154] space-y-1.5">
-              <div className="flex items-center gap-2 text-[11px] font-mono text-[#FFC15C]">
-                <Terminal className="w-3.5 h-3.5" />
-                <span>Hasil Simulasi &amp; Audit</span>
+        ) : ecoTab === 'gpt' ? (
+          /* ==================== NATIVE CHATGPT /plugins UI ([VERIFIED-LIVE] 2026-12-08) ==================== */
+          <div
+            className="theme-chatgpt rounded-2xl border overflow-hidden flex flex-col sm:flex-row min-h-[460px] text-xs"
+            style={{
+              backgroundColor: 'var(--gpt-page-bg)',
+              borderColor: 'var(--gpt-border)',
+              color: 'var(--gpt-text-primary)',
+              fontFamily: 'var(--gpt-font-sans)',
+            }}
+          >
+            <aside
+              className="sm:w-52 p-3 border-b sm:border-b-0 sm:border-r flex flex-col justify-between gap-3"
+              style={{ backgroundColor: 'var(--gpt-sidebar-bg)', borderColor: 'var(--gpt-border)' }}
+            >
+              <div className="space-y-1">
+                <div className="px-2.5 py-1.5 font-bold text-sm">ChatGPT</div>
+                {[
+                  { label: 'Obrolan baru', icon: <MessageSquarePlus className="w-3.5 h-3.5" />, desc: 'Membuka sesi obrolan ChatGPT baru.' },
+                  { label: 'Gambar', icon: <ImageIcon className="w-3.5 h-3.5" />, desc: 'Galeri gambar buatan ChatGPT.' },
+                  { label: 'Pustaka', icon: <BookOpen className="w-3.5 h-3.5" />, desc: 'Kumpulan file & media pustaka Anda.' },
+                ].map((m) => (
+                  <button
+                    key={m.label}
+                    type="button"
+                    onClick={() => setLastOutput(`[Menu ${m.label}] ${m.desc}`)}
+                    className="w-full px-2.5 py-1.5 rounded-lg flex items-center gap-2 opacity-85 hover:opacity-100 cursor-pointer text-left"
+                    style={{ color: 'var(--gpt-text-secondary)' }}
+                  >
+                    {m.icon}
+                    <span>{m.label}</span>
+                  </button>
+                ))}
+                <div
+                  className="px-2.5 py-2 rounded-lg flex items-center gap-2 font-semibold"
+                  style={{ backgroundColor: 'var(--gpt-composer-bg)', color: 'var(--gpt-text-primary)' }}
+                >
+                  <Plug className="w-3.5 h-3.5" />
+                  <span>Plugin</span>
+                </div>
               </div>
-              {auditedId === activePlugin.id && (
-                <p className={`text-xs font-semibold ${hasHighRisk ? 'text-rose-300' : 'text-emerald-300'}`}>
-                  {hasHighRisk
-                    ? 'GAGAL AUDIT: Penerbit belum terverifikasi dan meminta hak kirim email & hapus Drive yang melampaui kebutuhan konverter PDF.'
-                    : 'LULUS AUDIT: Penerbit terverifikasi dan seluruh izin memenuhi prinsip least privilege.'}
-                </p>
-              )}
-              {runLog && (
-                <pre className="text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed pt-1">
-                  {runLog}
-                </pre>
+              <button
+                type="button"
+                onClick={() => setUnlockedByEco((p) => ({ ...p, gpt: false }))}
+                className="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-1.5 cursor-pointer"
+                style={{ borderColor: 'var(--gpt-border)', color: 'var(--gpt-text-secondary)' }}
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Ulangi dari Layar Awal</span>
+              </button>
+            </aside>
+
+            <div className="flex-1 p-5 space-y-4 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xl font-semibold">Plugin</h3>
+                <div className="flex items-center gap-2">
+                  <div
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border"
+                    style={{ backgroundColor: 'var(--gpt-composer-bg)', borderColor: 'var(--gpt-border)' }}
+                  >
+                    <Search className="w-3.5 h-3.5" style={{ color: 'var(--gpt-text-muted)' }} />
+                    <input
+                      aria-label="Cari plugin ChatGPT"
+                      type="text"
+                      placeholder="Cari plugin"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="bg-transparent text-xs w-32"
+                      style={{ color: 'var(--gpt-text-primary)' }}
+                    />
+                  </div>
+                  <span
+                    className="px-3 py-1.5 rounded-full font-semibold"
+                    style={{ backgroundColor: 'var(--gpt-text-primary)', color: 'var(--gpt-page-bg)' }}
+                  >
+                    Tambahkan ⌄
+                  </span>
+                </div>
+              </div>
+
+              <div role="tablist" className="flex items-center justify-between border-b pb-2" style={{ borderColor: 'var(--gpt-border)' }}>
+                <div className="flex gap-1.5">
+                  {(['Plugin', 'Skills'] as const).map((t) => (
+                    <button
+                      key={t}
+                      role="tab"
+                      aria-selected={gptSubTab === t}
+                      type="button"
+                      onClick={() => setGptSubTab(t)}
+                      className="px-3 py-1 rounded-full font-semibold cursor-pointer"
+                      style={
+                        gptSubTab === t
+                          ? { backgroundColor: 'var(--gpt-surface-soft)', color: 'var(--gpt-text-primary)' }
+                          : { color: 'var(--gpt-text-muted)' }
+                      }
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+                <span className="text-[11px]" style={{ color: 'var(--gpt-text-muted)' }}>
+                  Kelola ↗ · chatgpt.com/plugins
+                </span>
+              </div>
+
+              {gptSubTab === 'Skills' ? (
+                <div className="p-8 text-center rounded-xl border space-y-1" style={{ borderColor: 'var(--gpt-border)' }}>
+                  <div className="font-semibold">Skills tidak tersedia untuk akun ini</div>
+                  <div className="text-[11px]" style={{ color: 'var(--gpt-text-muted)' }}>
+                    Terverifikasi live di `chatgpt.com/skills` pada akun Gratis (2026-12-08).
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {ecoPlugins.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setSelectedId(p.id)}
+                        className="p-3 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer"
+                        style={{
+                          backgroundColor: activePlugin.id === p.id ? 'var(--gpt-surface-elevated)' : 'var(--gpt-composer-bg)',
+                          borderColor: activePlugin.id === p.id ? 'var(--gpt-accent-text)' : 'var(--gpt-border)',
+                        }}
+                      >
+                        <div>
+                          <div className="font-bold">{p.name}</div>
+                          <div className="text-[11px]" style={{ color: 'var(--gpt-text-muted)' }}>
+                            {p.summary}
+                          </div>
+                        </div>
+                        <Plus className="w-4 h-4 shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                  {renderAuditInspector(
+                    'var(--gpt-page-bg)',
+                    'var(--gpt-composer-bg)',
+                    'var(--gpt-border)',
+                    'var(--gpt-text-primary)',
+                    'var(--gpt-text-muted)',
+                    'var(--gpt-text-primary)',
+                    'var(--gpt-page-bg)'
+                  )}
+                </>
               )}
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          /* ==================== GEMINI CLI EXTENSIONS TERMINAL ([VERIFIED-DOCS]) ==================== */
+          <div
+            className="theme-aistudio rounded-2xl border overflow-hidden p-4 space-y-3 text-xs"
+            style={{
+              backgroundColor: 'var(--ais-surface)',
+              borderColor: 'var(--ais-outline)',
+              color: 'var(--ais-text)',
+              fontFamily: 'var(--ais-font-mono)',
+            }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: 'var(--ais-outline-var)' }}>
+              <div className="flex items-center gap-2">
+                <Terminal className="w-4 h-4" style={{ color: 'var(--ais-success)' }} />
+                <span className="font-bold">Gemini CLI: `gemini extensions` ([VERIFIED-DOCS])</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setUnlockedByEco((p) => ({ ...p, gemini: false }))}
+                className="px-2.5 py-1 rounded-lg border text-[11px] flex items-center gap-1 cursor-pointer"
+                style={{ borderColor: 'var(--ais-outline)', color: 'var(--ais-text-muted)' }}
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Kembali ke Web Gemini</span>
+              </button>
+            </div>
+            <div className="text-[11px]" style={{ color: 'var(--ais-text-muted)' }}>
+              Catatan: Aplikasi web `gemini.google.com` tidak memiliki Plugin Marketplace; padanannya dijalankan lewat perintah CLI `gemini extensions install/list/update/uninstall`.
+            </div>
+            {renderAuditInspector(
+              'var(--ais-surface)',
+              'var(--ais-container)',
+              'var(--ais-outline)',
+              'var(--ais-text-on-btn)',
+              'var(--ais-text-muted)',
+              'var(--ais-link)',
+              'var(--ais-surface)'
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
