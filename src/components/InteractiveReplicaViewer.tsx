@@ -373,9 +373,11 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           }
         />
 
-        <React.Suspense fallback={<ReplicaLoadingFallback />}>
-          {renderSimulator()}
-        </React.Suspense>
+        <div data-simulator-stage="true">
+          <React.Suspense fallback={<ReplicaLoadingFallback />}>
+            {renderSimulator()}
+          </React.Suspense>
+        </div>
       </div>
 
       {/* Key Concepts & Points Row (Full-Width Horizontal Grid Below Simulator) */}

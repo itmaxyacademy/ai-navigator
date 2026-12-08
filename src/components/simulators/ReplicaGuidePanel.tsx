@@ -31,14 +31,14 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Gemini merevisi hanya paragraf terpilih atau menyiapkan ekspor ke Google Docs/Slides.',
         exampleOutput: 'Status: "Diekspor ke Google Docs (simulasi)" dengan format heading tetap rapi.',
         explanation: 'Mempercepat alur kerja ke ekosistem Google Workspace tanpa copy-paste manual.',
-        targetMatchers: ['Export', 'Bagikan', 'Canvas Web App Preview'],
+        targetMatchers: ['Sorot paragraf pertama', 'Share & export', 'Canvas Web App Preview'],
       },
       {
         action: 'Coba mode kode: klik chip "Canvas Web App Preview" lalu klik "Add Gemini features".',
         result: 'Tab pratinjau aplikasi web interaktif muncul bersama opsi integrasi fitur AI Gemini.',
         exampleOutput: 'Pratinjau kalkulator/UI berjalan langsung di panel kanan.',
         explanation: 'Cocok untuk membuat prototipe aplikasi web cepat langsung dari prompt.',
-        targetMatchers: ['Canvas Web App Preview', 'Add Gemini features', 'Pratinjau'],
+        targetMatchers: ['Add Gemini features', 'Web App', 'Canvas Web App Preview'],
       },
     ],
     freeRoamTips: [
@@ -55,21 +55,21 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Membuka editor Canvas di sebelah kanan lengkap dengan shortcut menulis/coding di pojok kanan bawah.',
         exampleOutput: 'Shortcut "Suggest edits", "Adjust length", dan "Reading level" langsung memoles draf email/artikel.',
         explanation: 'Memudahkan revisi terarah tanpa menulis ulang seluruh prompt dari awal.',
-        targetMatchers: ['Tulis atau edit (Canvas)', 'Coding di Canvas', 'Tulis atau edit'],
+        targetMatchers: ['Suggest edits', 'Tulis atau edit (Canvas)', 'Coding di Canvas'],
       },
       {
         action: 'Klik tombol "+" ("Tambahkan proyek baru") atau buka "Operasional Kampanye Q4" di sidebar Proyek.',
         result: 'Chat berjalan dengan instruksi dan file konteks khusus proyek tersebut.',
         exampleOutput: 'Jawaban mengacu pada file proyek, bukan pengetahuan umum saja.',
         explanation: 'Projects memisahkan konteks per klien atau pekerjaan agar tidak bercampur.',
-        targetMatchers: ['Tambahkan proyek baru', 'Operasional Kampanye Q4', 'Tambah file'],
+        targetMatchers: ['Tambah file', 'Tambahkan proyek baru', 'Operasional Kampanye Q4'],
       },
       {
         action: 'Klik salah satu obrolan di "Terbaru" atau tombol "..." untuk mencoba "Pindahkan ke Proyek".',
         result: 'Riwayat chat masuk ke folder Proyek (sedangkan obrolan Custom GPT tetap terpisah sesuai aturan ChatGPT).',
         exampleOutput: 'Notifikasi status pemindahan chat ke proyek tampil rapi di atas.',
         explanation: 'Menjaga riwayat riset tetap terorganisir setelah sesi obrolan selesai.',
-        targetMatchers: ['Draf Email Peluncuran Produk', 'Tindakan obrolan', 'Analisis Struktur Data JSON'],
+        targetMatchers: ['Pindahkan ke Proyek', 'Tindakan obrolan Draf Email', 'Draf Email Peluncuran Produk'],
       },
     ],
     freeRoamTips: [
@@ -86,21 +86,21 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Panel Artifact muncul di sebelah kanan menampilkan kode/pratinjau interaktif.',
         exampleOutput: 'Artifact v1 muncul lengkap dengan tombol ganti versi (v1/v2), Salin, Unduh, dan Publikasikan.',
         explanation: 'Artifact memisahkan hasil karya (kode, diagram, dokumen) dari alur diskusi chat.',
-        targetMatchers: ['kalkulator HPP UMKM', 'SOP Audit Kontrak', 'Publikasikan'],
+        targetMatchers: ['Publikasikan', 'Buatkan kalkulator HPP UMKM', 'Simulasi Kalkulator HPP', 'Claude Chat & Artifacts'],
       },
       {
         action: 'Klik menu "Artefak" di bilah sisi kiri untuk membuka galeri artefak tersimpan.',
         result: 'Menampilkan daftar artefak yang pernah dibuat beserta pratinjaunya.',
         exampleOutput: 'Anda bisa membuka kembali artefak lama tanpa mencari di scroll chat.',
         explanation: 'Mempermudah penggunaan ulang komponen atau dokumen kerja.',
-        targetMatchers: ['Artefak', 'Buat baru'],
+        targetMatchers: ['Artefak', 'Buat baru', 'Claude Chat & Artifacts'],
       },
       {
         action: 'Pindah ke tab "Projects & Workflow Studio" -> uji "Buat proyek", "Instruksi", dan "Konteks".',
         result: 'Memisahkan Knowledge, Instruksi sistem, dan Memori per proyek.',
         exampleOutput: 'Prompt di dalam proyek langsung mengikuti format tabel dari Instruksi proyek.',
         explanation: 'Wajib untuk SOP tim agar gaya dan referensi jawaban selalu konsisten.',
-        targetMatchers: ['Projects & Workflow Studio', 'Edit instruksi', 'Tambahkan file'],
+        targetMatchers: ['Edit instruksi', 'Projects & Workflow Studio', 'Tambahkan file'],
       },
     ],
     freeRoamTips: [
@@ -117,7 +117,7 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Hanya sumber yang dicentang yang dipakai sebagai dasar jawaban (grounded AI).',
         exampleOutput: 'Dengan 2 sumber tercentang, chat menampilkan jawaban + angka sitasi [1], [2] yang bisa diklik.',
         explanation: 'Mengurangi halusinasi karena AI dipaksa menjawab hanya dari dokumen Anda.',
-        targetMatchers: ['+ Tambah sumber', 'Pilih semua sumber'],
+        targetMatchers: ['Tambah sumber', 'Pilih semua sumber'],
       },
       {
         action: 'Klik salah satu pertanyaan cepat di kolom tengah "Chat" lalu klik angka sitasi pada jawabannya.',
@@ -148,21 +148,21 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Masuk ke Build Workspace dengan panel chat iterasi di kiri dan Preview/Code di kanan.',
         exampleOutput: 'Tab "Preview" menampilkan prototipe UI berjalan; tab "Code" menampilkan struktur file.',
         explanation: 'Build Mode mengubah spesifikasi/PRD menjadi aplikasi web fungsional dengan cepat.',
-        targetMatchers: ['Build app', 'Add Gemini intelligence', 'Use Google Search data'],
+        targetMatchers: ['Add Gemini intelligence', 'Build app', 'New app'],
       },
       {
         action: 'Klik tombol "Edit" (Annotation mode) atau tab "Code" di workspace Build.',
         result: 'Perubahan diterapkan terarah ke bagian UI yang ditandai di panel chat.',
         exampleOutput: 'Iterasi UI memperbarui komponen tanpa merusak bagian lain.',
         explanation: 'Lebih presisi daripada menjelaskan posisi elemen lewat teks panjang.',
-        targetMatchers: ['Build workspace', 'Edit', 'Code'],
+        targetMatchers: ['Edit (Annotate)', 'Code', 'Build workspace'],
       },
       {
         action: 'Buka tab "Gallery" untuk mencoba "Copy app" atau klik "Open publish settings" untuk Cloud Run.',
         result: 'Menampilkan alur duplikasi aplikasi contoh atau pengaturan ekspor ZIP / GitHub / Cloud Run.',
         exampleOutput: 'Ringkasan status deploy Cloud Run & URL pratinjau muncul.',
         explanation: 'Menjembatani prototipe AI Studio menuju deployment produksi.',
-        targetMatchers: ['Gallery', 'Copy app', 'Open publish settings'],
+        targetMatchers: ['Copy app', 'Open publish settings', 'Gallery'],
       },
     ],
     freeRoamTips: [
@@ -179,21 +179,21 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Membuka panel manajemen server MCP / konektor kustom.',
         exampleOutput: 'Daftar konektor aktif dan form URL server MCP (HTTPS) siap diisi.',
         explanation: 'Menunjukkan letak menu asli di tiap platform agar tidak bingung saat praktik langsung.',
-        targetMatchers: ['Plugin', 'Buka menu profil', 'Setelan'],
+        targetMatchers: ['Plugin Klik', 'Buka menu profil', 'Setelan', 'Langsung ke fitur'],
       },
       {
-        action: 'Pilih batas izin "Read-Only", masukkan URL HTTPS, klik "+ Tambah Server" lalu setujui OAuth.',
+        action: 'Pilih batas izin "Read-Only", masukkan URL HTTPS, klik "Tambah Server" lalu setujui OAuth.',
         result: 'Konektor tersambung dengan tool tulis ("write") terkunci demi prinsip least privilege.',
         exampleOutput: 'Log: "Autentikasi OAuth disetujui. Tool baca aktif; tool tulis terkunci."',
         explanation: 'Mencegah agen menghapus/mengirim data sensitif tanpa izin.',
-        targetMatchers: ['+ Tambah Server', 'Read-Only', 'Tambahkan'],
+        targetMatchers: ['Read-Only', 'Tambah Server', 'Langsung ke fitur'],
       },
       {
         action: 'Klik "Pakai di Chat" untuk menjalankan prompt "@connector" dan mengamati hasil tool MCP.',
         result: 'Menampilkan hasil pemanggilan tool MCP di kartu "Contoh Output Pemanggilan Tool MCP".',
         exampleOutput: 'Tool `drive_read_doc` mengembalikan ringkasan tiket tanpa izin kirim eksternal.',
         explanation: 'Membuktikan cara kerja pemanggilan data real-time lewat MCP.',
-        targetMatchers: ['Pakai di Chat', 'Cabut Akses'],
+        targetMatchers: ['Pakai di Chat', 'Cabut Akses', 'Langsung ke fitur'],
       },
     ],
     freeRoamTips: [
@@ -210,21 +210,21 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Menampilkan lokasi folder resmi platform (`.claude/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`).',
         exampleOutput: 'Pratinjau YAML frontmatter `name` + `description` + body SOP diperbarui real-time.',
         explanation: 'Standar terbuka `agentskills.io` memungkinkan satu format `SKILL.md` dipakai lintas agen.',
-        targetMatchers: ['Plugin', 'Buka menu profil', 'Setelan', 'Skills'],
+        targetMatchers: ['Plugin Klik', 'Buka Codex', 'Buka Gemini CLI', 'Skills', 'Langsung ke fitur'],
       },
       {
         action: 'Klik "Jalankan Uji Trigger" untuk menguji Prompt Positif vs Prompt Negatif.',
         result: 'Menampilkan Progressive Disclosure 3-Tahap serta blok "Contoh Output Nyata".',
         exampleOutput: 'Prompt positif memuat Tier 2 (tabel audit); prompt negatif tetap Metadata Only (hemat token).',
         explanation: 'Menjaga context window tetap hemat karena SOP penuh hanya dimuat saat relevan.',
-        targetMatchers: ['Jalankan Uji Trigger', 'Salin SKILL.md'],
+        targetMatchers: ['Jalankan Uji Trigger', 'Salin SKILL.md', 'Langsung ke fitur'],
       },
       {
         action: 'Ubah deskripsi atau toggle checkbox Tier 3 lalu jalankan uji lagi untuk melihat perbedaannya.',
         result: 'Menunjukkan perubahan kondisi Tier 2 & Tier 3 serta risiko False Trigger bila tanpa pengecualian.',
         exampleOutput: 'Peringatan False Trigger muncul sebagai panduan perbaikan `description`.',
         explanation: 'Melatih penulisan `description` yang presisi agar agen tidak salah memicu skill.',
-        targetMatchers: ['Target platform Skill', 'Jalankan Uji Trigger'],
+        targetMatchers: ['Jalankan Uji Trigger', 'Langsung ke fitur', 'Target platform Skill'],
       },
     ],
     freeRoamTips: [
@@ -241,21 +241,21 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Membuka katalog asli platform (`claude.ai/plugins`, `chatgpt.com/plugins`, atau terminal Gemini CLI).',
         exampleOutput: 'Katalog tampil dengan filter `Semua | Konektor | Skills` (Claude) atau `Plugin | Skills` (ChatGPT).',
         explanation: 'Plugin membundel Skills + MCP + Hooks/UI agar tim tidak perlu memasang satu per satu.',
-        targetMatchers: ['Plugin', 'Setelan', 'Tambahkan'],
+        targetMatchers: ['Plugin Klik', 'Setelan', 'Tambahkan', 'Langsung ke fitur'],
       },
       {
-        action: 'Pilih plugin aman lalu klik "1. Audit Izin" -> "2. Tambahkan / Instal" -> "Uji".',
+        action: 'Pilih plugin aman lalu klik "1. Audit Izin" -> "2. Tambahkan / Instal" (atau "2. Pasang Plugin") -> "Uji".',
         result: 'Scope diperiksa dulu sebelum instalasi; setelah terpasang, perintah slash dapat dijalankan.',
         exampleOutput: 'Kartu "Contoh Fungsi & Output" menampilkan hasil `/audit-kontrak` secara penuh.',
         explanation: 'Audit izin sebelum instalasi mencegah kebocoran token atau aksi destruktif.',
-        targetMatchers: ['1. Audit Izin', 'Tambahkan / Instal', 'Uji ('],
+        targetMatchers: ['1. Audit Izin', '2. Tambahkan / Instal', '2. Pasang Plugin', 'Uji (', 'Langsung ke fitur'],
       },
       {
         action: 'Pilih plugin berisiko ("Inbox Auto-Reply (Berisiko)") dan lihat hasil audit keamanannya.',
         result: 'Tombol instal otomatis diblokir karena meminta scope berisiko tinggi.',
         exampleOutput: 'Status: "Diblokir (Risiko Tinggi)" dengan alasan keamanan per scope.',
         explanation: 'Menunjukkan cara menolak plugin komunitas yang melanggar prinsip least privilege.',
-        targetMatchers: ['Inbox Auto-Reply (Berisiko)', 'Unrestricted Shell Runner'],
+        targetMatchers: ['Inbox Auto-Reply (Berisiko)', 'Unrestricted Shell Runner', '2. Pasang Plugin', 'Langsung ke fitur'],
       },
     ],
     freeRoamTips: [
@@ -272,21 +272,21 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
         result: 'Umpan balik langsung menjelaskan kelebihan, privasi, dan batasan biaya tiap ekosistem.',
         exampleOutput: 'Skor kasus "Tuntas 3/3" terbuka setelah memilih platform paling optimal.',
         explanation: 'Membantu memilih kombinasi platform tepat untuk kebutuhan pribadi maupun tim.',
-        targetMatchers: ['Navigator Model & Platform', 'Kasus 1', 'Kasus Berikutnya'],
+        targetMatchers: ['Duck.ai', 'Kasus 1', 'Navigator Model & Platform'],
       },
       {
         action: 'Pindah ke tab "Pratinjau Studio Google Flow" -> isi prompt -> "Mulai pembuatan" -> "Adegan" -> "Ekspor MP4".',
         result: 'Pembuatan klip memotong kredit; klip bisa disusun ulang/trim di "Adegan" dan diekspor tanpa kredit tambahan.',
         exampleOutput: 'Notifikasi: "Ekspor MP4 gabungan siap diunduh (0 kredit dipotong saat ekspor)."',
         explanation: 'Memahami alur kerja generasi klip, manajemen kredit, dan perakitan Scenebuilder.',
-        targetMatchers: ['Pratinjau Studio Google Flow', 'Adegan', 'Mulai pembuatan'],
+        targetMatchers: ['Mulai pembuatan', 'Apa yang ingin Anda buat', 'Adegan', 'Ekspor MP4', 'Pratinjau Studio Google Flow'],
       },
       {
         action: 'Pindah ke tab "Pratinjau Agen Meta Muse" -> uji Chat / Feed / Ideas / Goals / Persetujuan.',
         result: 'Agen berhenti di tab Persetujuan (Human-in-the-Loop) sebelum menjalankan aksi sensitif di Secure VM.',
         exampleOutput: 'Setelah Anda klik "Setujui", tugas tercatat selesai pada daftar "Today".',
         explanation: 'Memahami konsep agen otonom pribadi dengan persetujuan manusia dan memori `SOUL.md`/`MEMORY.md`.',
-        targetMatchers: ['Pratinjau Agen Meta Muse', 'Ideas', 'Goals'],
+        targetMatchers: ['Persetujuan', 'Ideas', 'Goals', 'Pratinjau Agen Meta Muse'],
       },
     ],
     freeRoamTips: [
@@ -336,13 +336,14 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
     (step: MissionStep, shouldScroll: boolean) => {
       clearSpotlight();
       setArrowStatus(null);
-      const container = document.querySelector('.brand-simulator');
+      const container = document.querySelector('[data-simulator-stage="true"]') || document.querySelector('.brand-simulator');
       if (!container) return;
 
       const candidates = Array.from(
         container.querySelectorAll<HTMLElement>('button, select, input, textarea, [role="tab"], [role="radio"]')
       ).filter((el) => {
         if (el.closest('.replica-guide-panel')) return false;
+        if ((el as HTMLButtonElement).disabled) return false;
         const rect = el.getBoundingClientRect();
         return rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden';
       });
@@ -352,7 +353,8 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
         const mLower = matcher.toLowerCase();
         found =
           candidates.find((el) => {
-            const text = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').toLowerCase();
+            const rawText = `${el.innerText || ''} ${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''}`;
+            const text = rawText.replace(/\s+/g, ' ').trim().toLowerCase();
             return text.includes(mLower);
           }) || null;
         if (found) break;

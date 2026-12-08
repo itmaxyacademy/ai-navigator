@@ -141,7 +141,36 @@
   --flow-danger: #fe6e6e;
   --flow-success: #4ade80;
   --flow-border: rgba(255, 255, 255, 0.14);
+  --flow-scrim-strong: rgba(22, 23, 24, 0.92);
+  --flow-scrim-mid: rgba(22, 23, 24, 0.62);
+  --flow-overlay-pill: rgba(22, 23, 24, 0.86);
   --flow-font-sans: 'Plus Jakarta Sans', 'Inter', Roboto, sans-serif;
+}
+
+@keyframes flowDollyMotion {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.flow-card-scrim {
+  background: linear-gradient(to top, var(--flow-scrim-strong) 0%, var(--flow-scrim-mid) 68%, transparent 100%);
+}
+
+.flow-dolly-playing {
+  animation: flowDollyMotion 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dolly-playing {
+    animation: none;
+  }
 }
 
 .theme-muse {

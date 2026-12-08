@@ -14,6 +14,7 @@ import {
   Monitor,
   MoreHorizontal,
   PanelLeftClose,
+  Pause,
   Play,
   Plus,
   Scissors,
@@ -50,6 +51,7 @@ interface FlowMediaItem {
   aspectRatio: AspectRatio;
   model: string;
   durationSec: number;
+  previewUrl: string;
   inTrash?: boolean;
 }
 
@@ -67,11 +69,28 @@ interface FlowProject {
   id: string;
   title: string;
   updatedAt: string;
+  coverUrl: string;
 }
 
+const FLOW_MEDIA_URLS = {
+  espresso: `${import.meta.env.BASE_URL}flow-media/espresso-studio.jpg`,
+  packaging: `${import.meta.env.BASE_URL}flow-media/eco-packaging.jpg`,
+  presenter: `${import.meta.env.BASE_URL}flow-media/studio-presenter.jpg`,
+};
+
 const INITIAL_PROJECTS: FlowProject[] = [
-  { id: 'proj-01', title: 'Kampanye Katalog Produk Lokal', updatedAt: 'Diperbarui hari ini' },
-  { id: 'proj-02', title: 'Teaser Modul Belajar AI Navigator', updatedAt: 'Diperbarui kemarin' },
+  {
+    id: 'proj-01',
+    title: 'Kampanye Katalog Produk Lokal',
+    updatedAt: 'Diperbarui hari ini',
+    coverUrl: FLOW_MEDIA_URLS.espresso,
+  },
+  {
+    id: 'proj-02',
+    title: 'Teaser Modul Belajar AI Navigator',
+    updatedAt: 'Diperbarui kemarin',
+    coverUrl: FLOW_MEDIA_URLS.packaging,
+  },
 ];
 
 const INITIAL_MEDIA: FlowMediaItem[] = [
@@ -85,6 +104,7 @@ const INITIAL_MEDIA: FlowMediaItem[] = [
     aspectRatio: '16:9',
     model: 'Omni Flash',
     durationSec: 6,
+    previewUrl: FLOW_MEDIA_URLS.espresso,
   },
   {
     id: 'm-2',
@@ -96,6 +116,7 @@ const INITIAL_MEDIA: FlowMediaItem[] = [
     aspectRatio: '16:9',
     model: 'Nano Banana 2',
     durationSec: 5,
+    previewUrl: FLOW_MEDIA_URLS.packaging,
   },
   {
     id: 'm-3',
@@ -107,6 +128,7 @@ const INITIAL_MEDIA: FlowMediaItem[] = [
     aspectRatio: '9:16',
     model: 'Character Seed',
     durationSec: 5,
+    previewUrl: FLOW_MEDIA_URLS.presenter,
   },
 ];
 
@@ -155,6 +177,7 @@ export const GoogleFlowReplica: React.FC = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [openMoreId, setOpenMoreId] = useState<string | null>(null);
+  const [playingMediaId, setPlayingMediaId] = useState<string | null>(null);
   const [scenePreviewPlaying, setScenePreviewPlaying] = useState(false);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
   const [errorNotice, setErrorNotice] = useState<string | null>(null);
@@ -186,6 +209,7 @@ export const GoogleFlowReplica: React.FC = () => {
       id: newId,
       title: `Proyek Flow #${idx}`,
       updatedAt: 'Baru dibuat',
+      coverUrl: idx % 2 === 0 ? FLOW_MEDIA_URLS.packaging : FLOW_MEDIA_URLS.espresso,
     };
     setProjects((prev) => [newProj, ...prev]);
     setActiveProjectId(newId);
@@ -218,6 +242,12 @@ export const GoogleFlowReplica: React.FC = () => {
 
     setTimeout(() => {
       setCredits((c) => Math.max(0, c - generationCost));
+      const previewUrl =
+        aspectRatio === '9:16'
+          ? FLOW_MEDIA_URLS.presenter
+          : isImage
+          ? FLOW_MEDIA_URLS.packaging
+          : FLOW_MEDIA_URLS.espresso;
       const newMedia: FlowMediaItem = {
         id: `m-${Date.now().toString(36)}`,
         projectId: activeProjectId,
@@ -228,6 +258,7 @@ export const GoogleFlowReplica: React.FC = () => {
         aspectRatio,
         model: selectedModel.split(' (')[0],
         durationSec: isImage ? 4 : 6,
+        previewUrl,
       };
       setMediaItems((prev) => [newMedia, ...prev]);
       setPrompt('');
@@ -297,12 +328,10 @@ export const GoogleFlowReplica: React.FC = () => {
     { label: 'Sampah', icon: <Trash2 className="w-4 h-4" /> },
   ];
 
-  const aspectBoxClass = (ratio: AspectRatio) => {
-    if (ratio === '9:16') return 'aspect-[9/16] max-h-[160px] mx-auto';
-    if (ratio === '1:1') return 'aspect-square max-h-[150px] mx-auto';
-    if (ratio === '4:3') return 'aspect-[4/3]';
-    if (ratio === '21:9') return 'aspect-[21/9]';
-    return 'aspect-video';
+  const innerFrameClass = (ratio: AspectRatio) => {
+    if (ratio === '9:16') return 'h-full aspect-[9/16] mx-auto overflow-hidden';
+    if (ratio === '1:1') return 'h-full aspect-square mx-auto overflow-hidden';
+    return 'w-full h-full overflow-hidden';
   };
 
   return (
@@ -547,14 +576,29 @@ export const GoogleFlowReplica: React.FC = () => {
                       setActiveProjectId(proj.id);
                       setSurface('workspace');
                     }}
-                    className="aspect-video w-full flex items-center justify-center border-b cursor-pointer"
+                    className="aspect-video w-full relative overflow-hidden border-b cursor-pointer group"
                     style={{
                       backgroundColor: 'var(--flow-empty-tile)',
                       borderColor: 'var(--flow-border)',
-                      color: 'var(--flow-text-muted)',
+                      color: 'var(--flow-text-primary)',
                     }}
                   >
-                    <Film className="w-6 h-6" />
+                    <img
+                      src={proj.coverUrl}
+                      alt={proj.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span
+                      className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full border text-[10px] font-semibold inline-flex items-center gap-1"
+                      style={{
+                        backgroundColor: 'var(--flow-overlay-pill)',
+                        borderColor: 'var(--flow-border)',
+                      }}
+                    >
+                      <Film className="w-3 h-3" />
+                      <span>Buka Ruang Kerja</span>
+                    </span>
                   </button>
                   <div className="p-3 flex items-center justify-between gap-2 text-xs">
                     <div>
@@ -954,28 +998,85 @@ export const GoogleFlowReplica: React.FC = () => {
                               }}
                             >
                               <div
-                                className={`${aspectBoxClass(item.aspectRatio)} p-3 flex flex-col justify-between border-b`}
+                                className="aspect-video w-full relative overflow-hidden border-b"
                                 style={{
                                   backgroundColor: 'var(--flow-empty-tile)',
                                   borderColor: 'var(--flow-border)',
                                 }}
                               >
-                                <div className="flex items-center justify-between text-[10px]">
+                                <div className={innerFrameClass(item.aspectRatio)}>
+                                  <img
+                                    src={item.previewUrl}
+                                    alt={item.title}
+                                    loading="lazy"
+                                    className={`w-full h-full object-cover ${
+                                      playingMediaId === item.id ? 'flow-dolly-playing' : ''
+                                    }`}
+                                  />
+                                </div>
+
+                                <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2 text-[10px]">
                                   <span
-                                    className="px-2 py-0.5 rounded-full border font-semibold"
+                                    className="px-2 py-0.5 rounded-full border font-semibold shrink-0"
                                     style={{
-                                      backgroundColor: 'var(--flow-page-bg)',
+                                      backgroundColor: 'var(--flow-overlay-pill)',
                                       borderColor: 'var(--flow-border)',
+                                      color: 'var(--flow-text-primary)',
                                     }}
                                   >
                                     {item.resolution}
                                   </span>
-                                  <span style={{ color: 'var(--flow-text-secondary)' }}>
+                                  <span
+                                    className="px-2 py-0.5 rounded-full border font-medium truncate"
+                                    style={{
+                                      backgroundColor: 'var(--flow-overlay-pill)',
+                                      borderColor: 'var(--flow-border)',
+                                      color: 'var(--flow-text-primary)',
+                                    }}
+                                  >
                                     {item.aspectRatio} · {item.kind}
                                   </span>
                                 </div>
-                                <div className="text-[11px] font-medium line-clamp-2" style={{ color: 'var(--flow-text-secondary)' }}>
-                                  {item.prompt}
+
+                                {item.kind === 'Video' && (
+                                  <button
+                                    type="button"
+                                    aria-label={
+                                      playingMediaId === item.id
+                                        ? `Jeda pratinjau ${item.title}`
+                                        : `Putar pratinjau ${item.title}`
+                                    }
+                                    onClick={() =>
+                                      setPlayingMediaId((curr) => (curr === item.id ? null : item.id))
+                                    }
+                                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] px-3 rounded-full border flex items-center justify-center gap-1.5 text-[11px] font-semibold cursor-pointer shadow-md"
+                                    style={{
+                                      backgroundColor: 'var(--flow-overlay-pill)',
+                                      borderColor: 'var(--flow-border)',
+                                      color: 'var(--flow-text-primary)',
+                                    }}
+                                  >
+                                    {playingMediaId === item.id ? (
+                                      <>
+                                        <Pause className="w-3.5 h-3.5" />
+                                        <span>Jeda ({item.durationSec}d)</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Play className="w-3.5 h-3.5" />
+                                        <span>Putar ({item.durationSec}d)</span>
+                                      </>
+                                    )}
+                                  </button>
+                                )}
+
+                                <div className="flow-card-scrim absolute inset-x-0 bottom-0 px-3 pb-2.5 pt-6">
+                                  <p
+                                    className="text-[11px] font-medium line-clamp-2"
+                                    style={{ color: 'var(--flow-text-primary)' }}
+                                  >
+                                    {item.prompt}
+                                  </p>
                                 </div>
                               </div>
 
