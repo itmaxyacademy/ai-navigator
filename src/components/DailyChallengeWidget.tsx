@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { getLocalDateString, getDaysDifference } from '../lib/gamification';
 import { getTodayChallengeSet, DailyChallengeSet, DailyQuestion } from '../data/dailyChallenges';
+import { localizeDailySet, useContentLocale } from '../i18n/contentRegistry';
 import { antiCopyHandlers } from '../lib/antiCopy';
 import { 
   Flame, CheckCircle2, XCircle, Sparkles, 
@@ -26,8 +27,14 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
   onAwardXp,
   className = '',
 }) => {
+  const { language, enBundle } = useContentLocale();
+  const en = language === 'en';
   const todayStr = getLocalDateString();
-  const challengeSet: DailyChallengeSet = useMemo(() => getTodayChallengeSet(todayStr), [todayStr]);
+  const rawChallengeSet: DailyChallengeSet = useMemo(() => getTodayChallengeSet(todayStr), [todayStr]);
+  const challengeSet: DailyChallengeSet = useMemo(
+    () => localizeDailySet(rawChallengeSet, language, enBundle),
+    [rawChallengeSet, language, enBundle]
+  );
 
   const STORAGE_KEY_COMPLETED = 'ai_navigator_daily_challenge_completed_v1';
   const STORAGE_KEY_STREAK = 'ai_navigator_daily_challenge_streak_v1';
@@ -186,7 +193,9 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
       if (onAwardXp && totalEarnedXp > 0) {
         onAwardXp(
           totalEarnedXp,
-          `Tantangan Harian (${correctCount}/3 Benar + Streak ${newStreak} Hari)`
+          en
+            ? `Daily Challenge (${correctCount}/3 Correct + ${newStreak} Day Streak)`
+            : `Tantangan Harian (${correctCount}/3 Benar + Streak ${newStreak} Hari)`
         );
       }
     }
@@ -204,7 +213,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white tracking-tight whitespace-nowrap">
-                  Tantangan Kuis Harian
+                  {en ? 'Daily Quiz Challenge' : 'Tantangan Kuis Harian'}
                 </h3>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 truncate font-medium">
@@ -219,7 +228,9 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
               <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <div className="text-left">
                 <span className="text-[8px] font-bold text-slate-500 dark:text-slate-400 block leading-none">STREAK</span>
-                <span className="text-xs font-black text-amber-600 dark:text-amber-400 leading-none whitespace-nowrap">{currentStreak} Hari</span>
+                <span className="text-xs font-black text-amber-600 dark:text-amber-400 leading-none whitespace-nowrap">
+                  {currentStreak} {en ? (currentStreak === 1 ? 'Day' : 'Days') : 'Hari'}
+                </span>
               </div>
             </div>
 
@@ -245,28 +256,38 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
 
           <div className="space-y-1">
             <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block">
-              Tantangan Hari Ini Selesai
+              {en ? "Today's Challenge Complete" : 'Tantangan Hari Ini Selesai'}
             </span>
             <h4 className="text-base sm:text-lg font-black text-slate-900 dark:text-white break-words">
-              Skor Anda: {completedData.score} dari {completedData.totalQuestions} Benar
+              {en
+                ? `Your Score: ${completedData.score} of ${completedData.totalQuestions} Correct`
+                : `Skor Anda: ${completedData.score} dari ${completedData.totalQuestions} Benar`}
             </h4>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Anda berhasil mengklaim <strong className="text-amber-600 dark:text-amber-400 font-bold">+{completedData.xpEarned} XP</strong> hari ini.
+              {en ? 'You claimed ' : 'Anda berhasil mengklaim '}
+              <strong className="text-amber-600 dark:text-amber-400 font-bold">+{completedData.xpEarned} XP</strong>
+              {en ? ' today.' : ' hari ini.'}
             </p>
           </div>
 
           {/* Metrics summary */}
           <div className="grid grid-cols-2 gap-2 max-w-xs mx-auto pt-1">
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl space-y-0.5">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Bonus Streak</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">
+                {en ? 'Streak Bonus' : 'Bonus Streak'}
+              </span>
               <span className="text-xs font-black text-amber-600 dark:text-amber-400 flex items-center justify-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-amber-500" />
                 +{Math.min(completedData.streak * 2, 10)} XP
               </span>
             </div>
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl space-y-0.5">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Tantangan Baru</span>
-              <span className="text-xs font-black text-slate-600 dark:text-slate-300">Besok Pagi</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">
+                {en ? 'Next Challenge' : 'Tantangan Baru'}
+              </span>
+              <span className="text-xs font-black text-slate-600 dark:text-slate-300">
+                {en ? 'Tomorrow' : 'Besok Pagi'}
+              </span>
             </div>
           </div>
 
@@ -277,7 +298,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
               className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-[#ffb034] dark:hover:bg-[#e09b2d] dark:text-slate-950 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
               <HelpCircle className="w-3.5 h-3.5" />
-              <span>Review Pembahasan</span>
+              <span>{en ? 'Review Explanations' : 'Review Pembahasan'}</span>
             </button>
           </div>
         </div>
@@ -289,13 +310,13 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
             <div className="flex items-center justify-between bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl text-xs">
               <span className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-amber-500" />
-                Mode Review Pembahasan Kuis
+                {en ? 'Quiz Answer Review Mode' : 'Mode Review Pembahasan Kuis'}
               </span>
               <button
                 onClick={() => setShowReviewMode(false)}
                 className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-slate-900 dark:hover:text-white underline cursor-pointer"
               >
-                Kembali
+                {en ? 'Back' : 'Kembali'}
               </button>
             </div>
           )}
@@ -307,7 +328,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
                 {currentQuestion.topic}
               </span>
               <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
-                Soal {currentQuestionIdx + 1} / {challengeSet.questions.length}
+                {en ? 'Question' : 'Soal'} {currentQuestionIdx + 1} / {challengeSet.questions.length}
               </span>
             </div>
 
@@ -396,7 +417,7 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
               >
                 <div className="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Pembahasan Penjelasan:</span>
+                  <span>{en ? 'Explanation:' : 'Pembahasan Penjelasan:'}</span>
                 </div>
                 <p className="leading-relaxed text-xs text-slate-700 dark:text-slate-300 break-words">
                   {currentQuestion.explanation.replace(/^(benar(?: sekali)?|tepat(?: sekali)?|sangat baik)!?\s*/i, '')}
@@ -414,14 +435,14 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
                   onClick={() => setCurrentQuestionIdx((p) => p - 1)}
                   className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 cursor-pointer"
                 >
-                  Sebelumnya
+                  {en ? 'Previous' : 'Sebelumnya'}
                 </button>
                 <button
                   disabled={currentQuestionIdx === challengeSet.questions.length - 1}
                   onClick={() => setCurrentQuestionIdx((p) => p + 1)}
                   className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 cursor-pointer"
                 >
-                  Selanjutnya
+                  {en ? 'Next' : 'Selanjutnya'}
                 </button>
               </div>
             ) : (
@@ -437,8 +458,8 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
                 >
                   <span>
                     {currentQuestionIdx < challengeSet.questions.length - 1
-                      ? 'Lanjut ke Soal Berikutnya'
-                      : 'Selesaikan Kuis Harian'}
+                      ? (en ? 'Next Question' : 'Lanjut ke Soal Berikutnya')
+                      : (en ? 'Finish Daily Quiz' : 'Selesaikan Kuis Harian')}
                   </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>

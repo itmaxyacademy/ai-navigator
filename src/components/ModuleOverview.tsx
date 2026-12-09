@@ -37,6 +37,13 @@ const RCTFA_EXAMPLES = [
   'Contoh Action/Aim (serta Audience akhir): "Untuk diputuskan kepala shift Kamis sore / manajer HR dengan nada formal namun hangat."',
 ];
 
+const RCTFA_EXAMPLES_EN = [
+  'Role Example: "Act as an HR specialist / MSME operations consultant drafting a daily SOP..."',
+  'Context Example: "Anonymized data [Staff-A..J] for a 4-person cafe or mall team with the attached flexible work policy..."',
+  'Task & Format Example: "Create a shortlist & 4-column checklist table (max 10 rows) matching the standard template..."',
+  'Action/Aim Example (plus target Audience): "To be decided by the shift lead on Thursday afternoon / HR manager in a formal yet warm tone."',
+];
+
 export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   module,
   onAdvanceToReplica,
@@ -47,7 +54,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
 }) => {
   const { language, t } = useTranslation();
   const overview = module.content.overview;
-  const overviewQuestion = getSectionCheckpointQuestion(module, 'overview');
+  const overviewQuestion = getSectionCheckpointQuestion(module, 'overview', language);
   const isRCTFA = module.id === 7;
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const [showAllChapters, setShowAllChapters] = useState(false);
@@ -77,7 +84,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
       <header className="space-y-4 pb-8 border-b border-[#D7DEE7] dark:border-[#344154]">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
           <span className="font-mono px-2.5 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-bold tabular-nums">
-            {language === 'en' ? `MODUL ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}` : `MODUL ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}`}
+            {language === 'en' ? `MODULE ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}` : `MODUL ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}`}
           </span>
           <span className="text-[#94A3B8]" aria-hidden="true">|</span>
           <span>{module.badge}</span>
@@ -146,7 +153,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                       ? 'bg-amber-100/80 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-[#A94F00] dark:text-[#FFC15C]'
                       : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
                     }`}>
-                    {isLeadCard ? 'Fokus Inti • 01' : `0${idx + 1}`}
+                    {isLeadCard ? (language === 'en' ? 'Core Focus • 01' : 'Fokus Inti • 01') : `0${idx + 1}`}
                   </span>
                 </div>
                 <div className="flex flex-col flex-1 min-w-0">
@@ -163,7 +170,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                     />
                     {isRCTFA && RCTFA_EXAMPLES[idx] && (
                       <p className="text-xs font-mono text-[#17212F] dark:text-[#F1F5F9] bg-[#F8FAFC] dark:bg-[#222D3D] border-l-2 border-[#A94F00] dark:border-[#FFC15C] px-3 py-2 rounded-r-lg">
-                        {RCTFA_EXAMPLES[idx]}
+                        {language === 'en' ? RCTFA_EXAMPLES_EN[idx] : RCTFA_EXAMPLES[idx]}
                       </p>
                     )}
                   </div>
@@ -337,7 +344,11 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                                 : 'text-[#64748B] dark:text-[#94A3B8]'
                             }`}
                           >
-                            {isActive ? 'Aktif' : isPast ? 'Selesai' : `Bagian 0${idx + 1}`}
+                            {isActive
+                              ? (language === 'en' ? 'Active' : 'Aktif')
+                              : isPast
+                                ? (language === 'en' ? 'Done' : 'Selesai')
+                                : (language === 'en' ? `Part 0${idx + 1}` : `Bagian 0${idx + 1}`)}
                           </span>
                         </div>
                         <span className="block text-xs sm:text-[13px] font-bold text-[#17212F] dark:text-white leading-snug line-clamp-2">
@@ -472,7 +483,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                   {t('overview.whenToUse')}
                 </h3>
                 <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 text-[#13734D] dark:text-[#64D6A1]">
-                  APLIKASI
+                  {language === 'en' ? 'USE CASE' : 'APLIKASI'}
                 </span>
               </div>
               <ul className="divide-y divide-[#D7DEE7]/70 dark:divide-[#344154]/70">
@@ -494,7 +505,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                   {t('overview.keyTakeaways')}
                 </h3>
                 <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-[#A94F00] dark:text-[#FFC15C]">
-                  INTISARI
+                  {language === 'en' ? 'KEY POINTS' : 'INTISARI'}
                 </span>
               </div>
               <ul className="divide-y divide-[#D7DEE7]/70 dark:divide-[#344154]/70">

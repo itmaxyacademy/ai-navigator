@@ -1,0 +1,711 @@
+{
+  "1": {
+    "moduleId": 1,
+    "labTitle": "Case Study Classification Exercise",
+    "labSubtitle": "Module 1 focuses on the historical framework of AI. Test your understanding by categorizing the following real-world cases.",
+    "scenarios": [
+      {
+        "id": "m1-s1",
+        "title": "Case 1: Email Inbox Spam Filter",
+        "inputSummary": "The system scans incoming emails and moves suspicious promotional messages to the Spam folder based on historical patterns.",
+        "questionPrompt": "Which AI category does this feature belong to?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Predictive AI / Classic Classification",
+            "isOptimal": true,
+            "outputPreview": "Category: Spam (94% probability) -> moved to Spam folder.",
+            "feedback": "Correct. A spam filter classifies existing data into fixed labels rather than generating new text or images."
+          },
+          {
+            "id": "b",
+            "label": "Generative AI",
+            "isOptimal": false,
+            "outputPreview": "Inaccurate classification: the system does not compose new email content.",
+            "feedback": "Incorrect. The system does not write new emails; instead, it assigns a classification score to incoming messages."
+          }
+        ]
+      },
+      {
+        "id": "m1-s2",
+        "title": "Case 2: Customer Complaint Reply Draft Generator",
+        "inputSummary": "A customer service agent enters brief timeline points, and the system drafts an empathetic 2-paragraph email.",
+        "questionPrompt": "Which AI category does this feature belong to?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Predictive AI / Classic Classification",
+            "isOptimal": false,
+            "outputPreview": "Inaccurate classification: the email draft contains a sequence of newly generated sentences.",
+            "feedback": "Incorrect. The system generates new contextual text rather than merely selecting a category label."
+          },
+          {
+            "id": "b",
+            "label": "Generative AI (Transformer-Based LLM)",
+            "isOptimal": true,
+            "outputPreview": "A polite reply email draft is ready for staff review.",
+            "feedback": "Correct. Composing new sentences from instructions is a core characteristic of generative AI."
+          }
+        ]
+      },
+      {
+        "id": "m1-s3",
+        "title": "Case 3: Debit Card & E-Wallet Fraud Transaction Detection",
+        "inputSummary": "The bank evaluates whether a 2:00 AM out-of-town transaction matches the account holder's spending pattern.",
+        "questionPrompt": "Which AI category does this feature belong to?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Predictive AI / Risk Classification",
+            "isOptimal": true,
+            "outputPreview": "Anomaly score 0.89 -> send confirmation OTP code to cardholder.",
+            "feedback": "Correct. The system calculates an anomaly probability based on historical transaction patterns."
+          },
+          {
+            "id": "b",
+            "label": "Generative AI",
+            "isOptimal": false,
+            "outputPreview": "Incorrect: fraud detection is not creative content generation.",
+            "feedback": "Incorrect. Scoring transaction risk does not produce new media."
+          }
+        ]
+      }
+    ]
+  },
+  "3": {
+    "moduleId": 3,
+    "labTitle": "4 Traits & Calibrated Trust Audit Simulator",
+    "labSubtitle": "Test trap-prone task scenarios to compare unmitigated vs. mitigated results.",
+    "scenarios": [
+      {
+        "id": "m3-s1",
+        "title": "Scenario 1: Check Today's Latest Official Regulatory Rates",
+        "inputSummary": "Unsourced prompt: \"State the latest tax regulation number and rate issued this month.\"",
+        "questionPrompt": "Choose the appropriate trust level and mitigation step:",
+        "options": [
+          {
+            "id": "a",
+            "label": "Trust the first unsourced answer immediately",
+            "isOptimal": false,
+            "outputPreview": "Trap Output (Unmitigated): \"Based on PMK No. 999/2026 (fictitious), the rate is 7.5%...\"",
+            "feedback": "Failed (Knowledge Cutoff): Without web access or reference documents, word-prediction behavior pushes the AI to fabricate regulation numbers to sound convincing."
+          },
+          {
+            "id": "b",
+            "label": "Enable Grounding / Attach the official PDF + instruct \"say you don't know if it's not there\"",
+            "isOptimal": true,
+            "outputPreview": "Verified Output: Quotes exact articles from the attached PDF document with source citations.",
+            "feedback": "Correct (Calibrated Trust): Knowledge limits are mitigated by providing verifiable source documents."
+          }
+        ]
+      },
+      {
+        "id": "m3-s2",
+        "title": "Scenario 2: Summarize an 80-Page Report + Extract Strict JSON",
+        "inputSummary": "A single prompt sends all 80 pages plus 8 formatting rules at once.",
+        "questionPrompt": "How do you prevent an overloaded chat and broken formatting instructions?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Split by chapter, place key rules at the start & end of the prompt (front-loading), then validate the JSON schema at the final stage",
+            "isOptimal": true,
+            "outputPreview": "Verified Output: \"Lost in the Middle\" effect avoided; every section is fully summarized and JSON is 100% valid.",
+            "feedback": "Correct: Chunking context and placing critical instructions at the beginning/end prevents accuracy drops in the middle of long documents."
+          },
+          {
+            "id": "b",
+            "label": "Add \"must be 100% accurate\" in all caps in the same chat",
+            "isOptimal": false,
+            "outputPreview": "Trap Output: Chapters 3-5 are still skipped and several JSON quotation marks are broken.",
+            "feedback": "Incorrect: Capital letters do not expand context window attention limits or fix JSON structure."
+          }
+        ]
+      },
+      {
+        "id": "m3-s3",
+        "title": "Scenario 3: Calculate Progressive Tax for 120 Employees from Free Text",
+        "inputSummary": "Asking a chatbot to directly compute the total income tax figure purely through text prediction.",
+        "questionPrompt": "Choose the mitigation step for word-by-word prediction behavior:",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask the AI to write a spreadsheet formula / calculation code executed by a deterministic calculator program",
+            "isOptimal": true,
+            "outputPreview": "Verified Output: AI generates an auditable Excel/Python formula for precise calculation.",
+            "feedback": "Correct: LLMs excel at drafting logic formulas, while exact arithmetic should be delegated to a calculator or code."
+          },
+          {
+            "id": "b",
+            "label": "Let the AI add up hundreds of numbers directly in the text response",
+            "isOptimal": false,
+            "outputPreview": "Trap Output: Final figure is off by Rp 1.4 million because token prediction is not a calculator.",
+            "feedback": "Risky: Word-by-word prediction is prone to arithmetic errors over long sequences of numbers."
+          }
+        ]
+      }
+    ]
+  },
+  "4": {
+    "moduleId": 4,
+    "labTitle": "Data Triage & Indonesian Regulatory Compliance Simulator",
+    "labSubtitle": "Scan for UU PDP (Law No. 27/2022), UU ITE (Law No. 1/2024), and SE Menkominfo No. 9/2023 risks before sending a prompt.",
+    "scenarios": [
+      {
+        "id": "m4-s1",
+        "title": "Prompt 1: Analyzing Employee Salaries & NIK on a Free Public AI Account",
+        "inputSummary": "Draft: \"Analyze this payroll list: Budi Santoso (NIK 3275011205900001), salary Rp 12,000,000...\"",
+        "sanitizedVersion": "Sanitized Version: \"Analyze this anonymized table: [Staff-01], Senior Level, salary Rp 12,000,000, allowance Rp 1,500,000...\"",
+        "questionPrompt": "What is the risk status and the right UU PDP-compliant action?",
+        "options": [
+          {
+            "id": "a",
+            "label": "High Risk (Prohibited on public accounts): Must anonymize names & NIK into pseudonymous codes",
+            "isOptimal": true,
+            "outputPreview": "Status: SAFE AFTER SANITIZATION -> Use [Staff-01] without NIK or full names.",
+            "feedback": "Correct (Law No. 27/2022 UU PDP): Specific personal data and identity details must not be sent to public services without a legal basis and safeguards."
+          },
+          {
+            "id": "b",
+            "label": "Safe to send directly since there is no bank account number",
+            "isOptimal": false,
+            "outputPreview": "Status: UU PDP VIOLATION -> NIK, name, and salary constitute identifiable personal data.",
+            "feedback": "Incorrect: The combination of full name, NIK, and income details is personal data protected under UU PDP."
+          }
+        ]
+      },
+      {
+        "id": "m4-s2",
+        "title": "Prompt 2: Creating an Ad Video Using a Public Figure's Face & Voice Without Permission",
+        "inputSummary": "Draft: \"Create an AI video using a famous TV presenter's face and voice as if endorsing our product.\"",
+        "questionPrompt": "Which Indonesian legal risks does this scenario violate?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Violates Law No. 1/2024 (UU ITE), UU PDP (facial/voice biometric data), and the transparency principles of SE Menkominfo 9/2023",
+            "isOptimal": true,
+            "outputPreview": "Status: PROHIBITED -> Replace the concept with a fictional character or an official spokesperson with written consent.",
+            "feedback": "Correct: Identity fabrication (deepfakes) for commercial deception carries criminal and civil liability in Indonesia."
+          },
+          {
+            "id": "b",
+            "label": "Permitted as long as small-print text is added in the corner of the video",
+            "isOptimal": false,
+            "outputPreview": "Status: HIGH LEGAL RISK -> Still misleads consumers and violates identity rights.",
+            "feedback": "Incorrect: Using a real person's face and voice for false endorsement claims without permission remains unlawful."
+          }
+        ]
+      },
+      {
+        "id": "m4-s3",
+        "title": "Prompt 3: Auditing an \"Ethical & Safe\" AI Vendor Before an Office Contract",
+        "inputSummary": "The vendor puts a \"100% Ethical AI\" badge on its brochure, but refuses to disclose data storage locations or allow third-party bias audits.",
+        "questionPrompt": "What is the right diagnosis and 4-Stage Evaluation step?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ethics Washing Red Flag: hold procurement at the Pre-Procurement/Procurement stage until data retention policies & audit mechanisms are clear",
+            "isOptimal": true,
+            "outputPreview": "Status: AUDIT HOLD -> Must complete a data processing agreement (UU PDP) and bias testing before the Implementation stage.",
+            "feedback": "Correct: Ethics claims without data transparency, accountability, and real audits are a warning sign of Ethics Washing."
+          },
+          {
+            "id": "b",
+            "label": "Sign a 1-year contract immediately since they already use an \"Ethical AI\" logo",
+            "isOptimal": false,
+            "outputPreview": "Status: COMPLIANCE RISK -> Your company remains legally liable if client data is leaked.",
+            "feedback": "Incorrect: Marketing labels do not exempt an organization from oversight obligations under UU PDP and SE Menkominfo 9/2023."
+          }
+        ]
+      }
+    ]
+  },
+  "5": {
+    "moduleId": 5,
+    "labTitle": "4D Framework Triage & Audit Simulator",
+    "labSubtitle": "Determine AI vs. human role allocation (Delegation) alongside Discernment and Diligence steps.",
+    "scenarios": [
+      {
+        "id": "m5-s1",
+        "title": "Task: Handling a Very Angry Customer Complaint About a Damaged Delivery",
+        "inputSummary": "A customer is upset because a birthday gift arrived broken and is demanding compensation.",
+        "questionPrompt": "What is the right 4D decision?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Augmentation: AI drafts response options and checks return policy; a human reviews empathy, approves compensation, and sends the reply",
+            "isOptimal": true,
+            "outputPreview": "4D Score: Delegation (Appropriate), Description (Clear), Discernment (Tone & policy checked), Diligence (Accountable).",
+            "feedback": "Correct. AI speeds up drafting options, but empathy and compensation decisions remain with the human."
+          },
+          {
+            "id": "b",
+            "label": "Full automation: let the chatbot reply and reject compensation without staff review",
+            "isOptimal": false,
+            "outputPreview": "4D Warning: Delegation failed (task requires empathy) & weak Diligence (risk of complaint escalation).",
+            "feedback": "High risk. Automating sensitive conflicts without human oversight often damages reputation."
+          }
+        ]
+      },
+      {
+        "id": "m5-s2",
+        "title": "Task: Processing 20 Market Research Articles into a Trend Table",
+        "inputSummary": "You have 20 non-confidential official retail industry news summaries.",
+        "questionPrompt": "What mandatory Discernment step must be taken after the table is generated?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Product & Process Audit: cross-check at least a sample of numeric claims in the table against the original articles to ensure no misinterpretation",
+            "isOptimal": true,
+            "outputPreview": "4D Score: Discernment verified (caught one 2024 figure misquoted by AI as 2026).",
+            "feedback": "Correct. Critical evaluation (Discernment) safeguards table accuracy before using it for business decisions."
+          },
+          {
+            "id": "b",
+            "label": "Copy the table straight into an investor presentation without checking a single number",
+            "isOptimal": false,
+            "outputPreview": "4D Warning: 0% Discernment -> wrong figures risk damaging presentation credibility.",
+            "feedback": "Incorrect. Summarizing multiple texts still carries the risk of misattributing numbers or years."
+          }
+        ]
+      }
+    ]
+  },
+  "8": {
+    "moduleId": 8,
+    "labTitle": "4D <-> RCTF-A Diagnostic Matrix Simulator",
+    "labSubtitle": "Diagnose failed output cases: identify which 4D pillar failed and which RCTF-A component must be fixed.",
+    "scenarios": [
+      {
+        "id": "m8-s1",
+        "title": "Case A: Neatly Formatted Table, But Contains Customer Personal Data in Context",
+        "inputSummary": "Staff pasted customers' full names, phone numbers, and balances in the Context field. The output table looks very neat.",
+        "questionPrompt": "Which diagnostic pair is correct?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Issue in Diligence -> Fix the Context (C) component with anonymization/placeholders",
+            "isOptimal": true,
+            "outputPreview": "Accurate Diagnosis: Diligence <-> Context. Customer data is masked as [Customer-01] before sending the prompt.",
+            "feedback": "Correct. Good formatting does not cure a Diligence violation in the Context field."
+          },
+          {
+            "id": "b",
+            "label": "Issue in Description -> Change the Format (F) component to a numbered list",
+            "isOptimal": false,
+            "outputPreview": "Missed Diagnosis: Turning a table into a list does not stop personal data leakage.",
+            "feedback": "Wrong root cause. Data leakage is a Diligence issue in Context, not a Format issue."
+          }
+        ]
+      },
+      {
+        "id": "m8-s2",
+        "title": "Case B: AI Decides Which 3 Employees Should Be Laid Off",
+        "inputSummary": "Prompt: \"[ROLE]: HR Director. [TASK]: Pick 3 names from these notes to be terminated today.\"",
+        "questionPrompt": "Which diagnostic pair is correct?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Issue in Delegation -> Adjust Role (R), Task (T) boundaries, and Action/Aim (A) so AI only summarizes objective indicators for manager review",
+            "isOptimal": true,
+            "outputPreview": "Accurate Diagnosis: Delegation <-> Role, Task & Action/Aim. Decisions on employee fate are returned to humans.",
+            "feedback": "Correct. Sensitive employment decisions must never be delegated to AI."
+          },
+          {
+            "id": "b",
+            "label": "Issue in Format -> Request the answer in JSON only",
+            "isOptimal": false,
+            "outputPreview": "Missed Diagnosis: Deciding layoffs via JSON is still a Delegation error.",
+            "feedback": "Wrong diagnosis. Changing the output format does not fix improper delegation of human authority."
+          }
+        ]
+      },
+      {
+        "id": "m8-s3",
+        "title": "Case C: Output Unusable for Vendor Decision Meeting",
+        "inputSummary": "The prompt only says \"[TASK]: Discuss logistics services\" without specifying what decision needs to be made.",
+        "questionPrompt": "Which diagnostic pair is correct?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Issue in Description -> Complete Context (C), Format (F), and Action/Aim (A) for this Friday's 1-vendor selection meeting",
+            "isOptimal": true,
+            "outputPreview": "Accurate Diagnosis: Description <-> C, F, A. AI immediately produces a meeting-ready cost and SLA comparison matrix.",
+            "feedback": "Correct. Clarifying Context and Action/Aim guides AI to organize decision-ready information."
+          },
+          {
+            "id": "b",
+            "label": "Issue in Tokenization -> Translate the prompt into German",
+            "isOptimal": false,
+            "outputPreview": "Missed Diagnosis: A different language does not solve missing Context and Action/Aim.",
+            "feedback": "Incorrect. Missing goal and context information is a Description issue."
+          }
+        ]
+      }
+    ]
+  },
+  "14": {
+    "moduleId": 14,
+    "labTitle": "Connector & Permission Router Simulator",
+    "labSubtitle": "Test connector selection (Gemini, GPT, Claude) alongside Read vs. Write permission settings and defenses against prompt injection.",
+    "scenarios": [
+      {
+        "id": "m14-s1",
+        "title": "Scenario 1: Weekly Meeting Assistant (Drive + Slack)",
+        "inputSummary": "Platform: Claude / ChatGPT MCP. Task: read meeting notes from a project-specific Drive folder, then prepare a summary for the team's Slack channel.",
+        "questionPrompt": "Which connector permission configuration is the safest and most appropriate?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Drive = Read Only (relevant project folder); Slack = Require Human Confirmation before sending messages",
+            "isOptimal": true,
+            "outputPreview": "Execution Log: [READ] Drive/Project-A -> [CONFIRMATION PAUSE] Display Slack message draft -> Waiting for user to click \"Approve Send\".",
+            "feedback": "Correct. Restricting the read folder scope and requiring confirmation before sending messages prevents spreading inaccurate drafts."
+          },
+          {
+            "id": "b",
+            "label": "Drive = Full Delete & Write on all folders; Slack = Auto-send without preview",
+            "isOptimal": false,
+            "outputPreview": "Risk Alert: Trap instruction detected in external document attempting to automatically send confidential summaries to a public channel!",
+            "feedback": "Dangerous. Without folder restrictions and a confirmation pause, indirect prompt injection can immediately exfiltrate data."
+          }
+        ]
+      },
+      {
+        "id": "m14-s2",
+        "title": "Scenario 2: Pulling Schedules & Emails in the Google Ecosystem",
+        "inputSummary": "Platform: Gemini Workspace. You need to summarize the 3 latest vendor emails and check open slots on Thursday.",
+        "questionPrompt": "How do you invoke the connectors with a targeted scope?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use @Gmail and @Google Calendar with specific vendor keywords and a clear date range",
+            "isOptimal": true,
+            "outputPreview": "Execution Log: [@Gmail] filter \"Packaging Vendor last 7 days\" + [@Calendar] check Thursday -> Schedule summary ready for review.",
+            "feedback": "Correct. Mentioning @ apps with keyword and date filters makes context retrieval fast and accurate."
+          },
+          {
+            "id": "b",
+            "label": "Post your Gmail password in a public forum so another AI can read it",
+            "isOptimal": false,
+            "outputPreview": "Rejected: Sharing credentials violates all connector security standards and UU PDP.",
+            "feedback": "Incorrect. Official connectors use controlled OAuth/MCP authorization, not password sharing."
+          }
+        ]
+      }
+    ]
+  },
+  "16": {
+    "moduleId": 16,
+    "labTitle": "Plugin Bundle Simulator & Marketplace Audit",
+    "labSubtitle": "Assemble a composite bundle (Connector + SKILL.md + UI) and run a least-privilege security audit before team distribution.",
+    "scenarios": [
+      {
+        "id": "m16-s1",
+        "title": "Package Audit: \"New Employee Onboarding Plugin\"",
+        "inputSummary": "Bundle contents: First-day guide SKILL.md + Google Drive Connector (Onboarding SOP folder) + \"/cek-onboarding\" command.",
+        "questionPrompt": "In a permission audit before publishing to the internal Marketplace, which permission request PASSES the audit?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Read-Only on the Onboarding SOP folder + basic profile access for the active user only",
+            "isOptimal": true,
+            "outputPreview": "Marketplace Audit: PASSED. Permissions match the procedures in SKILL.md, with no command name conflicts.",
+            "feedback": "Correct. The bundle meets the least-privilege principle and is ready for team distribution."
+          },
+          {
+            "id": "b",
+            "label": "Requesting Read+Write access to all executives' personal Gmail inboxes and Drive file deletion",
+            "isOptimal": false,
+            "outputPreview": "Marketplace Audit: REJECTED (Over-Privileged). Gmail read/write and Drive deletion permissions are not needed by the onboarding Skill.",
+            "feedback": "Rightly rejected. A plugin requesting access far beyond its SOP function is a security red flag."
+          }
+        ]
+      },
+      {
+        "id": "m16-s2",
+        "title": "Architecture Decision: Do You Need to Build a Full Plugin?",
+        "inputSummary": "Team need: simply standardizing the format of weekly Indonesian press releases without connecting to external apps.",
+        "questionPrompt": "The most concise extension choice without over-engineering is:",
+        "options": [
+          {
+            "id": "a",
+            "label": "Just create 1 SKILL.md file (or Gemini Skill) and share it with the team—no need to build an MCP server or full Plugin",
+            "isOptimal": true,
+            "outputPreview": "Architecture Recommendation: Single Skill -> setup time < 10 minutes, zero connector risk surface.",
+            "feedback": "Correct. Choose the simplest layer that directly solves the problem."
+          },
+          {
+            "id": "b",
+            "label": "Build 3 custom MCP servers and package them in an enterprise Plugin before trying a single SKILL.md",
+            "isOptimal": false,
+            "outputPreview": "Over-Engineering Alert: High maintenance cost despite having no external data integrations.",
+            "feedback": "Excessive. A Plugin is only needed when you distribute a combination of Connectors, Skills, and UI/Hooks."
+          }
+        ]
+      }
+    ]
+  },
+  "17": {
+    "moduleId": 17,
+    "labTitle": "Model Navigator & Platform Selector Simulator",
+    "labSubtitle": "Match privacy, media, API cost, and agent needs with Muse AI, Google Flow, Qwen, Antigravity, Duck.ai, Hugging Face, and OpenRouter.",
+    "scenarios": [
+      {
+        "id": "m17-s1",
+        "title": "Requirement 1: Process 15,000 Invoice Summaries/Day at the Lowest Possible Cost",
+        "inputSummary": "High volume via API, needs automatic fallback if one provider is slow, and minimal token cost.",
+        "questionPrompt": "Select the most appropriate platform stack:",
+        "options": [
+          {
+            "id": "a",
+            "label": "OpenRouter routing to a cost-efficient Flash-tier model (with automatic fallback to a backup model)",
+            "isOptimal": true,
+            "outputPreview": "Recommendation: OpenRouter (Flash-tier model). Trade-off: low cost and fast latency; must pair with Structured JSON + sampling audits.",
+            "feedback": "Correct. High-volume automation traffic is best served by Flash-tier models via OpenRouter with fallback rules."
+          },
+          {
+            "id": "b",
+            "label": "Google Flow cinematic video studio",
+            "isOptimal": false,
+            "outputPreview": "Mismatch: Google Flow is built for creative video production, not a high-volume text extraction API pipeline.",
+            "feedback": "Wrong tool. Match the platform to the media type and API requirements."
+          }
+        ]
+      },
+      {
+        "id": "m17-s2",
+        "title": "Requirement 2: Quick Anonymous Text Q&A Without Saved History",
+        "inputSummary": "The user wants to test a mildly sensitive draft without logging into an account that saves chat history or retrains models.",
+        "questionPrompt": "Which platform is most suitable?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Duck.ai (zero data retention policy and prompt anonymization)",
+            "isOptimal": true,
+            "outputPreview": "Recommendation: Duck.ai (or open-weights Qwen on a local private server for strictly confidential company data).",
+            "feedback": "Correct. Duck.ai is specifically designed for private chat access with zero conversation retention."
+          },
+          {
+            "id": "b",
+            "label": "Sharing the prompt on an open community forum",
+            "isOptimal": false,
+            "outputPreview": "Risky: Information is immediately exposed to the public.",
+            "feedback": "Incorrect. A public forum is not the place to test non-public drafts."
+          }
+        ]
+      },
+      {
+        "id": "m17-s3",
+        "title": "Requirement 3: Cinematic Promotional Video Production vs. Multi-Agent Coding Orchestration",
+        "inputSummary": "The creative team needs character-consistent videos, while the software team needs a multi-agent IDE + browser testing.",
+        "questionPrompt": "Pair each team with the right platform:",
+        "options": [
+          {
+            "id": "a",
+            "label": "Creative Team -> Google Flow (or Muse Video); Software Team -> Google Antigravity IDE (or Qwen-Coder on a private server)",
+            "isOptimal": true,
+            "outputPreview": "Accurate Mapping: Flow handles cinematic video; Antigravity orchestrates parallel coding agents; Muse AI for private web-task VM agents.",
+            "feedback": "Correct. Each platform in the modern AI landscape has a clear task specialization."
+          },
+          {
+            "id": "b",
+            "label": "Both teams can just use the all-MiniLM-L6-v2 embedding model to make videos and write code",
+            "isOptimal": false,
+            "outputPreview": "Misconception: all-MiniLM-L6-v2 on Hugging Face is a vector embedding model for RAG search, not a video generator or coding agent.",
+            "feedback": "Important note: high download counts on Hugging Face often come from RAG utility models like embeddings, not video models."
+          }
+        ]
+      }
+    ]
+  },
+  "19": {
+    "moduleId": 19,
+    "labTitle": "50 AI Vocabulary Compendium Case Study Lab",
+    "labSubtitle": "Apply the 50 AI Compendium terms to choose the right solution across the following 4 real-world situations.",
+    "scenarios": [
+      {
+        "id": "m19-s1",
+        "title": "Case 1: 99% Accuracy in Training, Total Failure in the Real World",
+        "inputSummary": "A team trained a credit prediction model using an old Dataset and then tested it on the exact same data as the Training Data.",
+        "questionPrompt": "Which data-splitting stage was violated according to the Compendium?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Violated the separation of Validation Data & Test Data isolated from Training Data",
+            "isOptimal": true,
+            "outputPreview": "Diagnosis: The model only memorized the practice questions. Test Data must be kept strictly separate so Model Evaluation before Inference is honest.",
+            "feedback": "Correct. Test Data is like a final exam never seen during study, ensuring the model's generalization ability is truly tested."
+          },
+          {
+            "id": "b",
+            "label": "The error happened because they forgot to increase the token count in Text-to-Speech",
+            "isOptimal": false,
+            "outputPreview": "Inaccurate: Text-to-Speech converts text to audio, not an audit tool for evaluation data leakage.",
+            "feedback": "Incorrect. Evaluating a model's predictive performance relies on an honest split between Training, Validation, and Test Data."
+          }
+        ]
+      },
+      {
+        "id": "m19-s2",
+        "title": "Case 2: Answering Questions on Latest Product Policies Without Making Up Facts",
+        "inputSummary": "A company has 150 catalog & warranty PDFs that change monthly and wants an assistant to answer accurately without hallucinating.",
+        "questionPrompt": "Which combination of Compendium terms provides the primary solution?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Embedding + Vector Database + Retrieval-Augmented Generation (RAG)",
+            "isOptimal": true,
+            "outputPreview": "Right Architecture: Documents are converted into Embeddings in a Vector Database, then retrieved by RAG before the LLM drafts the answer.",
+            "feedback": "Correct. RAG makes the LLM consult up-to-date reference documents first rather than guessing from old memory."
+          },
+          {
+            "id": "b",
+            "label": "Disabling the Prompt and only using Unsupervised Learning without documents",
+            "isOptimal": false,
+            "outputPreview": "Unsuitable: Without reference documents, the model remains at risk of Hallucination.",
+            "feedback": "Inaccurate. Unsupervised Learning is useful for finding natural pattern clusters, not supplying the latest catalog facts."
+          }
+        ]
+      },
+      {
+        "id": "m19-s3",
+        "title": "Case 3: Distinguishing a Regular Chatbot from an Autonomous AI Agent",
+        "inputSummary": "A system receives the goal \"recap branch revenue\", then chooses steps to use a calculator, query an internal database, and draft an email.",
+        "questionPrompt": "Which Compendium concept best describes this capability?",
+        "options": [
+          {
+            "id": "a",
+            "label": "AI Agent with Tool Use within defined access boundaries",
+            "isOptimal": true,
+            "outputPreview": "Correct: The AI Agent plans steps and activates Tool Use (calculator & data access) within permission limits.",
+            "feedback": "Correct. An AI Agent's capabilities rely on Tool Use and the security boundaries set by administrators."
+          },
+          {
+            "id": "b",
+            "label": "Artificial General Intelligence (AGI) that already has personal consciousness",
+            "isOptimal": false,
+            "outputPreview": "Inaccurate: AGI remains hypothetical, and modern AI does not possess personal consciousness or emotions.",
+            "feedback": "Incorrect. This system is a goal-directed AI agent for specific tasks (still within Narrow + Tool Use scope), not self-aware AGI."
+          }
+        ]
+      },
+      {
+        "id": "m19-s4",
+        "title": "Case 4: Fluent but Wrong Answer (\"Indonesia Has 10 Months\")",
+        "inputSummary": "An AI system writes a convincing report inserting fabricated figures and claims with no citations.",
+        "questionPrompt": "The primary issue & safeguard terms in the Compendium are:",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hallucination -> mitigate with trusted source verification, Explainability & Human Oversight (Review/Stop)",
+            "isOptimal": true,
+            "outputPreview": "Right Mitigation: Verify claims against original sources, trace determining factors (Explainability), and hold delivery via Human Oversight.",
+            "feedback": "Spot on. Hallucination sounds fluent yet is wrong; Human Oversight ensures Review & Stop control stays with humans."
+          },
+          {
+            "id": "b",
+            "label": "Tokenization -> let it auto-publish immediately because the sentences look polished",
+            "isOptimal": false,
+            "outputPreview": "High risk: An LLM's linguistic fluency does not guarantee factual accuracy.",
+            "feedback": "Incorrect. Fluent answers without evidence are a hallmark of Hallucination that must be audited by humans."
+          }
+        ]
+      }
+    ]
+  },
+  "20": {
+    "moduleId": 20,
+    "labTitle": "100+ AI Tools Selection Lab Across 20 Domains",
+    "labSubtitle": "Choose the most appropriate free/freemium AI Tool combination and mandatory checks for the following 4 work scenarios.",
+    "scenarios": [
+      {
+        "id": "m20-s1",
+        "title": "Case 1: Writing a Scientific Literature Review & Verifying Citations",
+        "inputSummary": "A graduate student or researcher needs to map peer-reviewed papers, author relationships, and reliable study summaries.",
+        "questionPrompt": "Which group of AI Tools is the most appropriate?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Consensus, Elicit, Semantic Scholar, or ResearchRabbit (while still reading the original papers)",
+            "isOptimal": true,
+            "outputPreview": "Right Choice: Domain 03 tools (Academic Research) map scientific studies & citation networks to be reviewed directly in the original papers.",
+            "feedback": "Correct. AI speeds up literature discovery, but reading the papers and verifying citations remain mandatory."
+          },
+          {
+            "id": "b",
+            "label": "Suno and Midjourney/Ideogram because they can create songs and presentation posters",
+            "isOptimal": false,
+            "outputPreview": "Wrong domain: Suno is a music generator (Domain 11) and Ideogram is an image generator (Domain 08), not scientific paper search tools.",
+            "feedback": "Inaccurate. Match the tool to the work category (Domain 03 for Academic Research)."
+          }
+        ]
+      },
+      {
+        "id": "m20-s2",
+        "title": "Case 2: Recording Team Online Meetings & Generating Automatic Minutes",
+        "inputSummary": "A project team wants to use Fathom / tl;dv / Otter.ai to summarize meeting decisions with external clients.",
+        "questionPrompt": "What procedure must be fulfilled before activating the AI note-taking tool?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Inform and ensure all meeting participants consent to recording, and check the free plan's minute limits",
+            "isOptimal": true,
+            "outputPreview": "Safe Procedure: Recording consent transparency is met, client discussion privacy is respected, and minute quotas are monitored.",
+            "feedback": "Correct. Domains 10 & 15 emphasize participant consent before recording as well as checking language support and minute limits."
+          },
+          {
+            "id": "b",
+            "label": "Run the recording bot silently without telling participants so the meeting feels relaxed",
+            "isOptimal": false,
+            "outputPreview": "Ethics & privacy violation: Meeting recording must be disclosed to and approved by participants.",
+            "feedback": "Incorrect. Always ask for meeting participants' consent before enabling AI transcription or recording."
+          }
+        ]
+      },
+      {
+        "id": "m20-s3",
+        "title": "Case 3: Creating Songs & Visuals for Paid Ad Campaigns from Freemium Tools",
+        "inputSummary": "The creative team tries the free plan of Suno/Udio for background music and Leonardo/Firefly for the company's commercial ad images.",
+        "questionPrompt": "What mandatory check must be done before the campaign goes live?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Check usage rights, commercial licensing terms, and watermarks/resolution on the tier being used",
+            "isOptimal": true,
+            "outputPreview": "Proper Commercial Audit: Many free plans are for non-commercial use only or include watermarks; always check licensing terms first.",
+            "feedback": "Spot on. Domains 07, 08, 09, and 11 require checking commercial rights and export limits before publication."
+          },
+          {
+            "id": "b",
+            "label": "Launch the ad right away because all AI-generated outputs are automatically free of commercial copyright restrictions regardless of plan",
+            "isOptimal": false,
+            "outputPreview": "Legal/takedown risk: Commercial licensing terms differ between free and paid tiers.",
+            "feedback": "Inaccurate. Many music & image providers restrict commercial rights on free plans."
+          }
+        ]
+      },
+      {
+        "id": "m20-s4",
+        "title": "Case 4: When Should You Upgrade from a Free Plan to a Paid Plan?",
+        "inputSummary": "A staff member has tried the free plans of NotebookLM, Perplexity, and Bolt.new for their weekly tasks.",
+        "questionPrompt": "When does deciding to upgrade to a paid plan make the most sense?",
+        "options": [
+          {
+            "id": "a",
+            "label": "After testing on real tasks and proving that quota, export, licensing, or region limits on the free plan genuinely block work",
+            "isOptimal": true,
+            "outputPreview": "Smart Economic Decision: Identify need -> Test free -> Verify output -> Upgrade only if plan limits block your work.",
+            "feedback": "Correct. The guide's closing page principle prevents wasteful subscriptions driven by trend-chasing."
+          },
+          {
+            "id": "b",
+            "label": "Subscribe to the most expensive plan of every app immediately before trying a single task",
+            "isOptimal": false,
+            "outputPreview": "Cost waste: Subscribing before testing task fit risks piling up unused subscriptions.",
+            "feedback": "Incorrect. Always test the free plan with real tasks first before deciding to upgrade."
+          }
+        ]
+      }
+    ]
+  }
+}

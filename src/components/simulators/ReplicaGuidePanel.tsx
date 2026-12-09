@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, CheckCircle2, Compass, ChevronDown, ChevronLeft, ChevronRight, Info, ListChecks, Navigation, X } from 'lucide-react';
+import { useContentLocale } from '../../i18n/contentRegistry';
 
 interface MissionStep {
   action: string;
@@ -297,6 +298,288 @@ const MODULE_GUIDES: Record<number, ModuleGuide> = {
   },
 };
 
+const MODULE_GUIDES_EN: Record<number, ModuleGuide> = {
+  9: {
+    title: 'Google Gemini (`gemini.google.com`)',
+    steps: [
+      {
+        action: 'Click "+ Upload & tools" in the prompt box -> select "Canvas" (or click the "Add Files -> Canvas Document" chip).',
+        result: 'Split-screen view: chat panel on the left and Canvas document/code editor on the right.',
+        exampleOutput: 'The right panel displays a structured Q3 Proposal draft ready to edit section by section.',
+        explanation: 'Canvas is used to write long documents or interactive web apps without scrolling up and down through chat.',
+        targetMatchers: ['Upload & tools', 'Add Files', 'Canvas Document', 'Upload & alat', 'Canvas Dokumen'],
+      },
+      {
+        action: 'Inside the Canvas panel, highlight/select a text section then run an edit action or click "Export".',
+        result: 'Gemini revises only the selected paragraph or prepares an export to Google Docs/Slides.',
+        exampleOutput: 'Status: "Exported to Google Docs (simulation)" with heading formatting preserved cleanly.',
+        explanation: 'Speeds up workflows into the Google Workspace ecosystem without manual copy-pasting.',
+        targetMatchers: ['Highlight first paragraph', 'Share & export', 'Canvas Web App Preview', 'Sorot paragraf pertama'],
+      },
+      {
+        action: 'Try code mode: click the "Canvas Web App Preview" chip then click "Add Gemini features".',
+        result: 'An interactive web app preview tab appears along with options to integrate Gemini AI features.',
+        exampleOutput: 'A calculator/UI preview runs directly in the right-hand panel.',
+        explanation: 'Ideal for rapidly prototyping interactive web apps straight from a prompt.',
+        targetMatchers: ['Add Gemini features', 'Web App', 'Canvas Web App Preview'],
+      },
+    ],
+    freeRoamTips: [
+      'Click the model selector ("Hydrogen High") and toggle "Chat | Tasks" in the prompt box.',
+      'Explore the sidebar: "New chat", "Collections", "Images", "Scheduled", "Students", "New notebook", "Settings".',
+      'Test the "Desktop (1440)" <-> "Mobile (390)" buttons and "Enable temporary chat".',
+    ],
+  },
+  10: {
+    title: 'ChatGPT (`chatgpt.com`)',
+    steps: [
+      {
+        action: 'Click the "Write or edit (Canvas)" or "Code in Canvas" chip to open the split-screen editor.',
+        result: 'Opens the Canvas editor on the right complete with writing/coding shortcuts in the bottom-right corner.',
+        exampleOutput: '"Suggest edits", "Adjust length", and "Reading level" shortcuts polish the email/article draft right away.',
+        explanation: 'Enables targeted revisions without rewriting the entire prompt from scratch.',
+        targetMatchers: ['Suggest edits', 'Write or edit (Canvas)', 'Code in Canvas', 'Tulis atau edit (Canvas)', 'Coding di Canvas'],
+      },
+      {
+        action: 'Click the "+" ("Add new project") button or open "Q4 Campaign Operations" in the Projects sidebar.',
+        result: 'Chat runs with custom instructions and context files dedicated to that project.',
+        exampleOutput: 'Responses reference project files rather than relying on general knowledge alone.',
+        explanation: 'Projects isolate context per client or workstream so topics never mix.',
+        targetMatchers: ['Add files', 'Add new project', 'Q4 Campaign Operations', 'Tambah file', 'Tambahkan proyek baru', 'Operasional Kampanye Q4'],
+      },
+      {
+        action: 'Click a chat under "Recent" or the "..." button to try "Move to Project".',
+        result: 'The chat history moves into the Project folder (while Custom GPT chats remain separate per ChatGPT rules).',
+        exampleOutput: 'A status notification confirming the chat move to the project appears cleanly at the top.',
+        explanation: 'Keeps research history organized after a chat session wraps up.',
+        targetMatchers: ['Move to Project', 'Product Launch Email Draft', 'Pindahkan ke Proyek', 'Tindakan obrolan Draf Email', 'Draf Email Peluncuran Produk'],
+      },
+    ],
+    freeRoamTips: [
+      'Try every sidebar menu item: "New chat", "Images", "Library", "Plugins", "Projects", and "Recent".',
+      'Click "Temporary chat" in the top right to test a session without saving history.',
+      'Test the "+" ("Add files and more") menu, "Think" toggle, "Dictate", and "Start Voice".',
+    ],
+  },
+  11: {
+    title: 'Claude (`claude.ai`): Chat, Artifacts & Projects',
+    steps: [
+      {
+        action: 'In the "Claude Chat & Artifacts" tab, click the "Create an interactive SME COGS calculator" chip.',
+        result: 'The Artifact panel appears on the right displaying interactive code/preview.',
+        exampleOutput: 'Artifact v1 appears with version switcher buttons (v1/v2), Copy, Download, and Publish.',
+        explanation: 'Artifacts separate deliverables (code, diagrams, documents) from the chat discussion thread.',
+        targetMatchers: ['Publish', 'Create an interactive SME COGS calculator', 'SME COGS Calculator', 'Claude Chat & Artifacts', 'Publikasikan', 'Buatkan kalkulator HPP UMKM', 'Simulasi Kalkulator HPP'],
+      },
+      {
+        action: 'Click the "Artifacts" menu in the left sidebar to open the saved artifacts gallery.',
+        result: 'Displays the list of previously created artifacts along with their previews.',
+        exampleOutput: 'You can reopen past artifacts without scrolling back through old chat threads.',
+        explanation: 'Makes it easy to reuse working components or documents.',
+        targetMatchers: ['Artifacts', 'New chat', 'Claude Chat & Artifacts', 'Artefak', 'Buat baru'],
+      },
+      {
+        action: 'Switch to the "Projects & Workflow Studio" tab -> test "Create project", "Instructions", and "Context".',
+        result: 'Separates Knowledge, System Instructions, and Memory per project.',
+        exampleOutput: 'Prompts inside the project automatically follow the table format from Project Instructions.',
+        explanation: 'Essential for team SOPs so tone and reference answers stay consistent.',
+        targetMatchers: ['Edit instructions', 'Projects & Workflow Studio', 'Add files', 'Edit instruksi', 'Tambahkan file'],
+      },
+    ],
+    freeRoamTips: [
+      'Test the model selector ("Sonnet 5.5 Medium"), "Chat | Cowork" toggle, and "Use incognito mode" button.',
+      'Try all sidebar items: "New chat", "Search", "Projects", "Artifacts", "Code", and "Plugins".',
+      'In the Projects tab, click "Projects Info (Beta)" to compare Free vs Team/Enterprise plans.',
+    ],
+  },
+  12: {
+    title: 'Gemini Notebook / NotebookLM (`notebook.google.com`)',
+    steps: [
+      {
+        action: 'In the left "Sources" column, click "+ Add sources" or check/uncheck sources.',
+        result: 'Only checked sources are used as the basis for answers (grounded AI).',
+        exampleOutput: 'With 2 sources checked, the chat displays an answer + clickable citation numbers [1], [2].',
+        explanation: 'Reduces hallucinations because the AI is constrained to answer strictly from your documents.',
+        targetMatchers: ['Add sources', 'Select all sources', 'Tambah sumber', 'Pilih semua sumber'],
+      },
+      {
+        action: 'Click a quick question in the center "Chat" column, then click a citation number in the answer.',
+        result: 'The source quote dialog opens showing the exact original paragraph where the answer came from.',
+        exampleOutput: 'Original document page/clause quotes appear for instant verification.',
+        explanation: 'Lets you audit answer accuracy in seconds.',
+        targetMatchers: ['data consent obligations', 'SLA time limit', 'Apa kewajiban persetujuan data', 'Berapa batas waktu SLA'],
+      },
+      {
+        action: 'In the right "Studio" column, click "Audio Overview", "Mind Map", or "Slide Deck".',
+        result: 'Generates a 2-host podcast summary, topic branch map, or slide deck from selected sources.',
+        exampleOutput: 'An interactive Audio Overview player / Mind Map appears in the Studio panel.',
+        explanation: 'Automatically transforms dense documents into visual/audio learning formats.',
+        targetMatchers: ['Audio Overview', 'Mind Map', 'Slide Deck', 'Ringkasan Audio', 'Peta Pikiran', 'Slide Presentasi'],
+      },
+    ],
+    freeRoamTips: [
+      'Try all 8 Studio cards: Audio Overview, Slide Deck, Video Overview, Mind Map, Reports, Flashcards, Quiz, Infographic.',
+      'Uncheck all sources to see the empty/warning state with no active sources.',
+      'Click "+ Create notebook" in the top right to simulate creating a new notebook.',
+    ],
+  },
+  13: {
+    title: 'Google AI Studio (`aistudio.google.com/apps`)',
+    steps: [
+      {
+        action: 'Click the "Add Gemini intelligence" chip then click "Build app".',
+        result: 'Enters the Build Workspace with an iteration chat panel on the left and Preview/Code on the right.',
+        exampleOutput: 'The "Preview" tab displays the running UI prototype; the "Code" tab shows the file structure.',
+        explanation: 'Build Mode quickly turns specs/PRDs into functional web applications.',
+        targetMatchers: ['Add Gemini intelligence', 'Build app', 'New app'],
+      },
+      {
+        action: 'Click the "Edit" (Annotation mode) button or the "Code" tab in the Build workspace.',
+        result: 'Changes are applied specifically to the UI section marked in the chat panel.',
+        exampleOutput: 'UI iterations update the target component without breaking other sections.',
+        explanation: 'More precise than describing element positions through long text prompts.',
+        targetMatchers: ['Edit (Annotate)', 'Code', 'Build workspace'],
+      },
+      {
+        action: 'Open the "Gallery" tab to try "Copy app" or click "Open publish settings" for Cloud Run.',
+        result: 'Shows the sample app duplication flow or ZIP / GitHub / Cloud Run export settings.',
+        exampleOutput: 'Cloud Run deploy status summary & preview URL appear.',
+        explanation: 'Bridges AI Studio prototypes toward production deployment.',
+        targetMatchers: ['Copy app', 'Open publish settings', 'Gallery'],
+      },
+    ],
+    freeRoamTips: [
+      'Switch between the "New app", "Build workspace", and "Gallery" tabs in the top right.',
+      'Toggle the "Preview" vs "Code" radio and browse the code files in the right panel.',
+      'Try the "Use Google Search data" and "Add database and auth" buttons on the start page.',
+    ],
+  },
+  14: {
+    title: 'MCP Connectors: Claude, ChatGPT, Gemini',
+    steps: [
+      {
+        action: 'Follow the click guide from the home screen (Claude: click "Plugins" -> "Connectors" / ChatGPT: "Open profile menu" -> "Settings").',
+        result: 'Opens the MCP server / custom connector management panel.',
+        exampleOutput: 'The active connectors list and HTTPS MCP server URL form are ready to fill in.',
+        explanation: 'Shows the real menu locations in each platform so you never get lost in live practice.',
+        targetMatchers: ['Plugins', 'Connectors', 'Open profile menu', 'Settings', 'Skip to feature', 'Plugin Klik', 'Buka menu profil', 'Setelan', 'Langsung ke fitur'],
+      },
+      {
+        action: 'Choose the "Read-Only" permission limit, enter an HTTPS URL, click "Add Server", then approve OAuth.',
+        result: 'The connector links with write tools locked under the least privilege principle.',
+        exampleOutput: 'Log: "OAuth authentication approved. Read tools active; write tools locked."',
+        explanation: 'Prevents agents from deleting or sending sensitive data without permission.',
+        targetMatchers: ['Read-Only', 'Add Server', 'Skip to feature', 'Tambah Server', 'Langsung ke fitur'],
+      },
+      {
+        action: 'Click "Use in Chat" to run an "@connector" prompt and inspect the MCP tool result.',
+        result: 'Displays the MCP tool call result in the "Example MCP Tool Call Output" card.',
+        exampleOutput: 'Tool `drive_read_doc` returns a ticket summary without external send permissions.',
+        explanation: 'Demonstrates how real-time data retrieval works via MCP.',
+        targetMatchers: ['Use in Chat', 'Revoke Access', 'Skip to feature', 'Pakai di Chat', 'Cabut Akses', 'Langsung ke fitur'],
+      },
+    ],
+    freeRoamTips: [
+      'Switch tabs to "ChatGPT Apps" and "Gemini Custom Apps" to compare plan/region limitations.',
+      'On the home screen, click other sidebar items ("New chat", "Projects", "Images", "Settings") to see what they do.',
+      'Test the "Revoke Access" button to safely disconnect OAuth.',
+    ],
+  },
+  15: {
+    title: 'Agent Skills (`SKILL.md` · `agentskills.io`)',
+    steps: [
+      {
+        action: 'Follow the click guide from the home screen ("Plugins" -> "Skills" or "Open Codex/Gemini CLI") to reach the SKILL.md editor.',
+        result: 'Displays official platform folder locations (`.claude/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`).',
+        exampleOutput: 'YAML frontmatter `name` + `description` + SOP body preview updates in real time.',
+        explanation: 'The open `agentskills.io` standard lets one `SKILL.md` format work across agents.',
+        targetMatchers: ['Plugins', 'Open Codex', 'Open Gemini CLI', 'Skills', 'Skip to feature', 'Plugin Klik', 'Buka Codex', 'Buka Gemini CLI', 'Langsung ke fitur'],
+      },
+      {
+        action: 'Click "Run Trigger Test" to test Positive Prompt vs Negative Prompt.',
+        result: 'Displays 3-Stage Progressive Disclosure and the "Real Output Example" block.',
+        exampleOutput: 'Positive prompt loads Tier 2 (audit table); negative prompt stays Metadata Only (saves tokens).',
+        explanation: 'Keeps the context window lean because full SOPs are only loaded when relevant.',
+        targetMatchers: ['Run Trigger Test', 'Copy SKILL.md', 'Skip to feature', 'Jalankan Uji Trigger', 'Salin SKILL.md', 'Langsung ke fitur'],
+      },
+      {
+        action: 'Edit the description or toggle the Tier 3 checkbox, then run the test again to see the difference.',
+        result: 'Shows changes in Tier 2 & Tier 3 states plus False Trigger risks when exclusions are missing.',
+        exampleOutput: 'A False Trigger warning appears as guidance to refine `description`.',
+        explanation: 'Trains writing precise `description` fields so agents do not misfire skills.',
+        targetMatchers: ['Run Trigger Test', 'Skip to feature', 'Skill target platform', 'Jalankan Uji Trigger', 'Langsung ke fitur', 'Target platform Skill'],
+      },
+    ],
+    freeRoamTips: [
+      'Test `name` slug validation (type spaces or uppercase letters to see automatic slug normalization).',
+      'Click sidebar items on the home screen to explore menus beyond Plugins/Skills.',
+      'Click "Copy SKILL.md" to copy the ready-to-use file format.',
+    ],
+  },
+  16: {
+    title: 'Plugin Marketplaces: Claude, ChatGPT, Gemini CLI',
+    steps: [
+      {
+        action: 'From the home screen, click the highlighted menu ("Plugins" in Claude/ChatGPT or "Settings" in Gemini) to enter the catalog.',
+        result: 'Opens the native platform catalog (`claude.ai/plugins`, `chatgpt.com/plugins`, or Gemini CLI terminal).',
+        exampleOutput: 'Catalog displays with `All | Connectors | Skills` filter (Claude) or `Plugins | Skills` (ChatGPT).',
+        explanation: 'Plugins bundle Skills + MCP + Hooks/UI so teams do not have to install pieces one by one.',
+        targetMatchers: ['Plugins', 'Settings', 'Add', 'Skip to feature', 'Plugin Klik', 'Setelan', 'Tambahkan', 'Langsung ke fitur'],
+      },
+      {
+        action: 'Select a safe plugin then click "1. Audit Permissions" -> "2. Add / Install" (or "2. Install Plugin") -> "Test".',
+        result: 'Scopes are inspected before installation; once installed, slash commands can be executed.',
+        exampleOutput: 'The "Example Function & Output" card displays the full `/audit-kontrak` output.',
+        explanation: 'Auditing permissions before installation prevents token leaks or destructive actions.',
+        targetMatchers: ['1. Audit Permissions', '2. Add / Install', 'Test (', 'Skip to feature', '1. Audit Izin', '2. Tambahkan / Instal', '2. Pasang Plugin', 'Uji (', 'Langsung ke fitur'],
+      },
+      {
+        action: 'Select a risky plugin ("Inbox Auto-Reply (Risky)") and inspect its security audit result.',
+        result: 'The install button is automatically blocked because it requests high-risk scopes.',
+        exampleOutput: 'Status: "Blocked (High Risk)" with per-scope security reasoning.',
+        explanation: 'Shows how to reject community plugins that violate the least privilege principle.',
+        targetMatchers: ['Inbox Auto-Reply (Risky)', 'Unrestricted Shell Runner', 'Inbox Auto-Reply (Berisiko)', '2. Pasang Plugin', 'Skip to feature', 'Langsung ke fitur'],
+      },
+    ],
+    freeRoamTips: [
+      'In Claude `/plugins`, click the "Add" button and all sidebar menus ("New chat", "Search", "Projects", "Artifacts").',
+      'In ChatGPT `/plugins`, click the "Skills" tab to see the official message on Free accounts (`"Skills are not available for this account"`).',
+      'Try the "Gemini CLI Extensions" tab to see the plugin equivalent in the Gemini ecosystem.',
+    ],
+  },
+  17: {
+    title: 'AI Landscape: 7 Ecosystems, Google Flow & Meta Muse',
+    steps: [
+      {
+        action: 'In the "Model & Platform Navigator" tab, complete all 3 mapping cases across the 7 ecosystems.',
+        result: 'Instant feedback explains the strengths, privacy trade-offs, and cost limits of each ecosystem.',
+        exampleOutput: 'The "Completed 3/3" score unlocks after choosing the most optimal platform.',
+        explanation: 'Helps choose the right platform mix for personal and team workflows.',
+        targetMatchers: ['Duck.ai', 'Case 1', 'Model & Platform Navigator', 'Kasus 1', 'Navigator Model & Platform'],
+      },
+      {
+        action: 'Switch to the "Google Flow Studio Preview" tab -> enter prompt -> "Start creating" -> "Scenes" -> "Export MP4".',
+        result: 'Clip generation deducts credits; clips can be reordered/trimmed in "Scenes" and exported at zero extra credits.',
+        exampleOutput: 'Notification: "Combined MP4 export ready to download (0 credits deducted on export)."',
+        explanation: 'Explains the clip generation workflow, credit management, and Scenebuilder assembly.',
+        targetMatchers: ['Start creating', 'What would you like to create', 'Scenes', 'Export MP4', 'Google Flow Studio Preview', 'Mulai pembuatan', 'Apa yang ingin Anda buat', 'Adegan', 'Ekspor MP4', 'Pratinjau Studio Google Flow'],
+      },
+      {
+        action: 'Switch to the "Meta Muse Agent Preview" tab -> test Chat / Feed / Ideas / Goals / Approvals.',
+        result: 'The agent pauses on the Approvals tab (Human-in-the-Loop) before executing sensitive actions in Secure VM.',
+        exampleOutput: 'Once you click "Approve", the task is marked complete on the "Today" list.',
+        explanation: 'Demonstrates an autonomous personal agent with human approval and `SOUL.md`/`MEMORY.md` memory.',
+        targetMatchers: ['Approvals', 'Ideas', 'Goals', 'Meta Muse Agent Preview', 'Persetujuan', 'Pratinjau Agen Meta Muse'],
+      },
+    ],
+    freeRoamTips: [
+      'In Google Flow: try all sidebar items, "Project Home", "Flow Music", "Flow TV", "Sort projects", and "Settings trigger".',
+      'In Meta Muse: explore all 6 left tabs, the "+" attachment button, and 4 right Assistant tabs.',
+      'Test the "1440px" <-> "390px" toggle in Flow and Muse to inspect mobile responsiveness.',
+    ],
+  },
+};
+
 interface ReplicaGuidePanelProps {
   moduleId: number;
   conceptsCount?: number;
@@ -310,13 +593,17 @@ interface ReplicaGuidePanelProps {
 export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
   moduleId,
   conceptsCount,
-  conceptsLabel = 'Konsep',
-  checkpointLabel = 'Checkpoint',
+  conceptsLabel,
+  checkpointLabel,
   isCheckpointDone,
   onJumpConcepts,
   onJumpCheckpoint,
 }) => {
-  const guide = MODULE_GUIDES[moduleId];
+  const { language } = useContentLocale();
+  const en = language === 'en';
+  const resolvedConceptsLabel = conceptsLabel ?? (en ? 'Concepts' : 'Konsep');
+  const resolvedCheckpointLabel = checkpointLabel ?? 'Checkpoint';
+  const guide = (en ? MODULE_GUIDES_EN : MODULE_GUIDES)[moduleId];
   const [mode, setMode] = useState<'guided' | 'freeroam'>('guided');
   const [stepIdx, setStepIdx] = useState(0);
   const [arrowActive, setArrowActive] = useState(false);
@@ -361,7 +648,11 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
       }
 
       if (!found) {
-        setArrowStatus('Buka tab atau langkah terkait di bawah terlebih dahulu agar tombol target muncul di layar.');
+        setArrowStatus(
+          en
+            ? 'Open the related tab or step below first so the target button appears on screen.'
+            : 'Buka tab atau langkah terkait di bawah terlebih dahulu agar tombol target muncul di layar.'
+        );
         return;
       }
 
@@ -377,7 +668,13 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
         const preferBelow = r.bottom + 48 < window.innerHeight;
         const top = preferBelow ? r.bottom + 8 : Math.max(12, r.top - 40);
         const left = Math.max(16, Math.min(window.innerWidth - 190, r.left + r.width / 2 - 75));
-        const label = preferBelow ? '↑ Klik tombol ini' : '↓ Klik tombol ini';
+        const label = preferBelow
+          ? en
+            ? '↑ Click this button'
+            : '↑ Klik tombol ini'
+          : en
+          ? '↓ Click this button'
+          : '↓ Klik tombol ini';
         setArrowPos({ top, left, label });
       };
 
@@ -386,7 +683,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
         window.setTimeout(updateRect, 350);
       }
     },
-    [clearSpotlight]
+    [clearSpotlight, en]
   );
 
   useEffect(() => {
@@ -414,7 +711,13 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
       const preferBelow = r.bottom + 48 < window.innerHeight;
       const top = preferBelow ? r.bottom + 8 : Math.max(12, r.top - 40);
       const left = Math.max(16, Math.min(window.innerWidth - 190, r.left + r.width / 2 - 75));
-      const label = preferBelow ? '↑ Klik tombol ini' : '↓ Klik tombol ini';
+      const label = preferBelow
+        ? en
+          ? '↑ Click this button'
+          : '↑ Klik tombol ini'
+        : en
+        ? '↓ Click this button'
+        : '↓ Klik tombol ini';
       setArrowPos({ top, left, label });
     };
     const onSimClick = (e: MouseEvent) => {
@@ -436,7 +739,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
       window.removeEventListener('resize', onReposition);
       document.removeEventListener('click', onSimClick, true);
     };
-  }, [arrowActive, mode, stepIdx, guide, locateAndPoint, clearSpotlight]);
+  }, [arrowActive, mode, stepIdx, guide, locateAndPoint, clearSpotlight, en]);
 
   useEffect(() => () => clearSpotlight(), [clearSpotlight]);
 
@@ -481,7 +784,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
                   }
             }
           >
-            Panduan Misi ({stepIdx + 1}/{guide.steps.length})
+            {en ? `Mission Guide (${stepIdx + 1}/${guide.steps.length})` : `Panduan Misi (${stepIdx + 1}/${guide.steps.length})`}
           </button>
           <button
             type="button"
@@ -504,7 +807,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
                   }
             }
           >
-            Free Roam (Eksplorasi Bebas)
+            {en ? 'Free Roam (Explore Freely)' : 'Free Roam (Eksplorasi Bebas)'}
           </button>
           {onJumpConcepts && typeof conceptsCount === 'number' && (
             <button
@@ -518,7 +821,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
               }}
             >
               <Info className="w-3.5 h-3.5" style={{ color: 'var(--color-brand)' }} />
-              <span>{conceptsLabel} ({conceptsCount})</span>
+              <span>{resolvedConceptsLabel} ({conceptsCount})</span>
               <ChevronDown className="w-3.5 h-3.5" />
             </button>
           )}
@@ -537,7 +840,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
                 className="w-3.5 h-3.5"
                 style={{ color: isCheckpointDone ? 'var(--color-success)' : 'var(--color-brand)' }}
               />
-              <span>{checkpointLabel}</span>
+              <span>{resolvedCheckpointLabel}</span>
               {isCheckpointDone && <Check className="w-3.5 h-3.5" style={{ color: 'var(--color-success)' }} />}
             </button>
           )}
@@ -551,7 +854,9 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold" style={{ color: 'var(--color-brand)' }}>
-              Misi Langkah {stepIdx + 1} dari {guide.steps.length}
+              {en
+                ? `Mission Step ${stepIdx + 1} of ${guide.steps.length}`
+                : `Misi Langkah ${stepIdx + 1} dari ${guide.steps.length}`}
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -570,7 +875,15 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
                 }}
               >
                 <Navigation className="w-3.5 h-3.5" />
-                <span>{arrowActive ? 'Sorot Ulang Panah' : 'Arahkan Panah ke Tombol'}</span>
+                <span>
+                  {arrowActive
+                    ? en
+                      ? 'Re-highlight Arrow'
+                      : 'Sorot Ulang Panah'
+                    : en
+                    ? 'Point Arrow to Button'
+                    : 'Arahkan Panah ke Tombol'}
+                </span>
               </button>
               <button
                 type="button"
@@ -580,7 +893,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
                 style={{ borderColor: 'var(--color-border)', color: 'var(--color-text)' }}
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
-                <span>Sebelumnya</span>
+                <span>{en ? 'Previous' : 'Sebelumnya'}</span>
               </button>
               <button
                 type="button"
@@ -589,7 +902,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
                 className="min-h-[44px] sm:min-h-[30px] px-2.5 rounded-lg border font-semibold flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                 style={{ borderColor: 'var(--color-border)', color: 'var(--color-text)' }}
               >
-                <span>Berikutnya</span>
+                <span>{en ? 'Next' : 'Berikutnya'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -604,19 +917,19 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             <div className="space-y-1.5">
               <div>
-                <strong>Yang perlu diklik:</strong> {currentStep.action}
+                <strong>{en ? 'What to click:' : 'Yang perlu diklik:'}</strong> {currentStep.action}
               </div>
               <div style={{ color: 'var(--color-text-muted)' }}>
-                <strong>Apa yang muncul:</strong> {currentStep.result}
+                <strong>{en ? 'What appears:' : 'Apa yang muncul:'}</strong> {currentStep.result}
               </div>
             </div>
             <div className="space-y-1.5">
               <div>
-                <strong>Contoh output:</strong> {currentStep.exampleOutput}
+                <strong>{en ? 'Example output:' : 'Contoh output:'}</strong> {currentStep.exampleOutput}
               </div>
               <div style={{ color: 'var(--color-success)' }}>
                 <CheckCircle2 className="w-3.5 h-3.5 inline mr-1" />
-                <strong>Fungsi:</strong> {currentStep.explanation}
+                <strong>{en ? 'Purpose:' : 'Fungsi:'}</strong> {currentStep.explanation}
               </div>
             </div>
           </div>
@@ -626,7 +939,11 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
           className="p-3.5 rounded-xl border space-y-1.5"
           style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
         >
-          <div className="font-bold">Mode Free Roam Aktif: silakan klik tombol apa saja di simulator di bawah:</div>
+          <div className="font-bold">
+            {en
+              ? 'Free Roam Mode Active: feel free to click any button in the simulator below:'
+              : 'Mode Free Roam Aktif: silakan klik tombol apa saja di simulator di bawah:'}
+          </div>
           <ul className="list-disc pl-5 space-y-1" style={{ color: 'var(--color-text-muted)' }}>
             {guide.freeRoamTips.map((tip) => (
               <li key={tip}>{tip}</li>
@@ -650,7 +967,7 @@ export const ReplicaGuidePanel: React.FC<ReplicaGuidePanelProps> = ({
           <span>{arrowPos.label}</span>
           <button
             type="button"
-            aria-label="Tutup penunjuk panah"
+            aria-label={en ? 'Close arrow pointer' : 'Tutup penunjuk panah'}
             onClick={() => setArrowActive(false)}
             className="p-0.5 rounded-full cursor-pointer"
             style={{ color: 'var(--color-on-brand-action)' }}

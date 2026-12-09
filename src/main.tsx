@@ -35,6 +35,12 @@ class ErrorBoundary extends React.Component<Props, State> {
 
   public render() {
     if (this.state.hasError) {
+      let en = false;
+      try {
+        en = typeof localStorage !== 'undefined' && localStorage.getItem('ai_navigator_language_v1') === 'en';
+      } catch {
+        en = false;
+      }
       return (
         <div style={{
           display: 'flex',
@@ -58,10 +64,12 @@ class ErrorBoundary extends React.Component<Props, State> {
           }}>
             <RotateCcw aria-hidden="true" size={36} style={{ marginBottom: '12px', color: '#fbbf24' }} />
             <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '8px', color: '#fbbf24' }}>
-              Memuat Ulang AI Navigator
+              {en ? 'Reloading AI Navigator' : 'Memuat Ulang AI Navigator'}
             </h2>
             <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: '1.6', marginBottom: '24px' }}>
-              Terjadi penyesuaian cache sesi belajar pada browser Anda. Silakan klik tombol di bawah untuk melanjutkan.
+              {en
+                ? 'A browser study-session cache adjustment occurred. Click the button below to continue.'
+                : 'Terjadi penyesuaian cache sesi belajar pada browser Anda. Silakan klik tombol di bawah untuk melanjutkan.'}
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <button
@@ -79,7 +87,7 @@ class ErrorBoundary extends React.Component<Props, State> {
                   cursor: 'pointer'
                 }}
               >
-                Muat Ulang Halaman
+                {en ? 'Reload Page' : 'Muat Ulang Halaman'}
               </button>
               <button
                 onClick={() => {
@@ -105,7 +113,7 @@ class ErrorBoundary extends React.Component<Props, State> {
                   cursor: 'pointer'
                 }}
               >
-                Segarkan Sesi &amp; Lanjutkan
+                {en ? 'Refresh Session & Continue' : 'Segarkan Sesi & Lanjutkan'}
               </button>
             </div>
           </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Play, Pause, Layers } from 'lucide-react';
 import { DiagramNode, DiagramTone, getLessonDiagram } from '../data/lessonDiagrams';
 import { useTranslation } from '../i18n/translations';
+import { localizeDiagram, useContentLocale } from '../i18n/contentRegistry';
 
 const FlowConnector: React.FC<{ active: boolean }> = ({ active }) => (
   <div className="flex items-center justify-center shrink-0" aria-hidden="true">
@@ -79,8 +80,11 @@ const NODE_TONES: Record<DiagramTone, { active: string; tag: string; dot: string
 };
 
 export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ moduleId, sectionIndex = 0, diagramKey }) => {
-  const { t } = useTranslation();
-  const spec = getLessonDiagram(diagramKey ?? moduleId, sectionIndex);
+  const { t, language } = useTranslation();
+  const { enBundle } = useContentLocale();
+  const en = language === 'en';
+  const rawKey = diagramKey ?? `${moduleId}-${sectionIndex}`;
+  const spec = localizeDiagram(rawKey, getLessonDiagram(diagramKey ?? moduleId, sectionIndex), language, enBundle);
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(() =>
     typeof window !== 'undefined' ? !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches : false
@@ -292,9 +296,9 @@ export const LessonSectionDiagram: React.FC<LessonSectionDiagramProps> = ({ modu
               <circle cx="290" cy="110" r="6" fill="#F43F5E" />
               <circle cx="465" cy="34" r="6" fill="#10B981" />
               <circle cx="548" cy="118" r="5" fill="#F59E0B" />
-              <text x="52" y="18" fill="#64D6A1" fontSize="11" fontWeight="bold">Awal Tinggi</text>
-              <text x="235" y="92" fill="#FDA4AF" fontSize="11" fontWeight="bold">Anjlok di Tengah</text>
-              <text x="418" y="18" fill="#64D6A1" fontSize="11" fontWeight="bold">Akhir Tinggi</text>
+              <text x="52" y="18" fill="#64D6A1" fontSize="11" fontWeight="bold">{en ? 'High Start' : 'Awal Tinggi'}</text>
+              <text x="235" y="92" fill="#FDA4AF" fontSize="11" fontWeight="bold">{en ? 'Mid Dip' : 'Anjlok di Tengah'}</text>
+              <text x="418" y="18" fill="#64D6A1" fontSize="11" fontWeight="bold">{en ? 'High End' : 'Akhir Tinggi'}</text>
               <text x="506" y="142" fill="#FFC15C" fontSize="10" fontWeight="bold">Window Cliff</text>
             </svg>
           </div>

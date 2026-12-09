@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { CourseModule, UserLearningNote } from '../types';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import { useContentLocale, useLocalizedModules } from '../i18n/contentRegistry';
 import {
   exportNoteAsMarkdown,
   exportNoteAsPdf,
@@ -63,30 +64,30 @@ type ToolbarItem = {
   toggleable?: boolean;
 };
 
-const EXPORT_OPTIONS: { format: ExportFormat; label: string; ext: string }[] = [
+const getExportOptions = (en: boolean): { format: ExportFormat; label: string; ext: string }[] => [
   { format: 'doc', label: 'Microsoft Word', ext: '.doc' },
-  { format: 'pdf', label: 'Dokumen PDF', ext: '.pdf' },
+  { format: 'pdf', label: en ? 'PDF Document' : 'Dokumen PDF', ext: '.pdf' },
   { format: 'md', label: 'Markdown', ext: '.md' },
 ];
 
-const TOOLBAR_GROUPS: ToolbarItem[][] = [
+const getToolbarGroups = (en: boolean): ToolbarItem[][] => [
   [
-    { id: 'bold', cmd: 'bold', title: 'Tebal (Ctrl+B)', icon: Bold, toggleable: true },
-    { id: 'italic', cmd: 'italic', title: 'Miring (Ctrl+I)', icon: Italic, toggleable: true },
-    { id: 'underline', cmd: 'underline', title: 'Garis Bawah (Ctrl+U)', icon: Underline, toggleable: true },
-    { id: 'strikeThrough', cmd: 'strikeThrough', title: 'Coret', icon: Strikethrough, toggleable: true },
+    { id: 'bold', cmd: 'bold', title: en ? 'Bold (Ctrl+B)' : 'Tebal (Ctrl+B)', icon: Bold, toggleable: true },
+    { id: 'italic', cmd: 'italic', title: en ? 'Italic (Ctrl+I)' : 'Miring (Ctrl+I)', icon: Italic, toggleable: true },
+    { id: 'underline', cmd: 'underline', title: en ? 'Underline (Ctrl+U)' : 'Garis Bawah (Ctrl+U)', icon: Underline, toggleable: true },
+    { id: 'strikeThrough', cmd: 'strikeThrough', title: en ? 'Strikethrough' : 'Coret', icon: Strikethrough, toggleable: true },
   ],
   [
-    { id: 'justifyLeft', cmd: 'justifyLeft', title: 'Rata Kiri', icon: AlignLeft, toggleable: true },
-    { id: 'justifyCenter', cmd: 'justifyCenter', title: 'Rata Tengah', icon: AlignCenter, toggleable: true },
-    { id: 'justifyRight', cmd: 'justifyRight', title: 'Rata Kanan', icon: AlignRight, toggleable: true },
+    { id: 'justifyLeft', cmd: 'justifyLeft', title: en ? 'Align Left' : 'Rata Kiri', icon: AlignLeft, toggleable: true },
+    { id: 'justifyCenter', cmd: 'justifyCenter', title: en ? 'Align Center' : 'Rata Tengah', icon: AlignCenter, toggleable: true },
+    { id: 'justifyRight', cmd: 'justifyRight', title: en ? 'Align Right' : 'Rata Kanan', icon: AlignRight, toggleable: true },
   ],
   [
-    { id: 'insertUnorderedList', cmd: 'insertUnorderedList', title: 'Daftar Poin', icon: List, toggleable: true },
-    { id: 'insertOrderedList', cmd: 'insertOrderedList', title: 'Daftar Bernomor', icon: ListOrdered, toggleable: true },
-    { id: 'blockquote', blockTag: 'BLOCKQUOTE', title: 'Kutipan', icon: Quote, toggleable: true },
-    { id: 'pre', blockTag: 'PRE', title: 'Blok Kode / Prompt', icon: Code2, toggleable: true },
-    { id: 'insertHorizontalRule', cmd: 'insertHorizontalRule', title: 'Garis Pemisah', icon: Minus },
+    { id: 'insertUnorderedList', cmd: 'insertUnorderedList', title: en ? 'Bulleted List' : 'Daftar Poin', icon: List, toggleable: true },
+    { id: 'insertOrderedList', cmd: 'insertOrderedList', title: en ? 'Numbered List' : 'Daftar Bernomor', icon: ListOrdered, toggleable: true },
+    { id: 'blockquote', blockTag: 'BLOCKQUOTE', title: en ? 'Quote' : 'Kutipan', icon: Quote, toggleable: true },
+    { id: 'pre', blockTag: 'PRE', title: en ? 'Code / Prompt Block' : 'Blok Kode / Prompt', icon: Code2, toggleable: true },
+    { id: 'insertHorizontalRule', cmd: 'insertHorizontalRule', title: en ? 'Divider Line' : 'Garis Pemisah', icon: Minus },
   ],
   [
     { id: 'undo', cmd: 'undo', title: 'Undo', icon: Undo2 },
@@ -94,7 +95,24 @@ const TOOLBAR_GROUPS: ToolbarItem[][] = [
   ],
 ];
 
-const STUDY_TEMPLATE_HTML = `
+const getStudyTemplateHtml = (en: boolean) =>
+  (en
+    ? `
+<h2>Key Concept Summary</h2>
+<p>Write the core takeaway from this material in your own words...</p>
+<h2>Key Points &amp; Important Terms</h2>
+<ul>
+  <li><strong>Concept 1:</strong> ...</li>
+  <li><strong>Concept 2:</strong> ...</li>
+</ul>
+<h2>Prompt / Practice Examples Tried</h2>
+<pre>[Role]: ...
+[Context]: ...
+[Task]: ...</pre>
+<h2>Questions or Next Action Plan</h2>
+<p>Next step to apply in your work or project: ...</p>
+`
+    : `
 <h2>Ringkasan Konsep Utama</h2>
 <p>Tuliskan inti pemahaman Anda dari materi ini dengan bahasa sendiri...</p>
 <h2>Poin Kunci &amp; Istilah Penting</h2>
@@ -108,14 +126,16 @@ const STUDY_TEMPLATE_HTML = `
 [Task]: ...</pre>
 <h2>Pertanyaan atau Rencana Terapkan</h2>
 <p>Langkah lanjut yang ingin dicoba di pekerjaan/proyek: ...</p>
-`.trim();
+`).trim();
 
-function createBlankNote(moduleId: number | null, modules: CourseModule[]): UserLearningNote {
+function createBlankNote(moduleId: number | null, modules: CourseModule[], en = false): UserLearningNote {
   const mod = moduleId ? modules.find((m) => m.id === moduleId) : null;
   return {
     id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     moduleId,
-    title: mod ? `Catatan Modul ${mod.id}: ${mod.title}` : 'Catatan Belajar Baru',
+    title: mod
+      ? (en ? `Module ${mod.id} Notes: ${mod.title}` : `Catatan Modul ${mod.id}: ${mod.title}`)
+      : (en ? 'New Study Note' : 'Catatan Belajar Baru'),
     contentHtml: '',
     updatedAt: new Date().toISOString(),
   };
@@ -133,6 +153,11 @@ export const NotesModal: React.FC<NotesModalProps> = ({
   onSyncDatabase,
 }) => {
   useEscapeKey(isOpen, onClose);
+  const { language } = useContentLocale();
+  const en = language === 'en';
+  const localizedModules = useLocalizedModules(modules);
+  const exportOptions = useMemo(() => getExportOptions(en), [en]);
+  const toolbarGroups = useMemo(() => getToolbarGroups(en), [en]);
 
   const visibleNotes = useMemo(
     () =>
@@ -164,7 +189,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
     if (!sel || !sel.anchorNode || !editorRef.current.contains(sel.anchorNode)) return;
 
     const nextFormats: Record<string, boolean> = {};
-    for (const group of TOOLBAR_GROUPS) {
+    for (const group of toolbarGroups) {
       for (const item of group) {
         if (item.toggleable && item.cmd) {
           try {
@@ -215,7 +240,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
       if (existingForModule) {
         setSelectedNoteId(existingForModule.id);
       } else {
-        const fresh = createBlankNote(initialModuleId, modules);
+        const fresh = createBlankNote(initialModuleId, localizedModules, en);
         onUpsertNote(fresh);
         setSelectedNoteId(fresh.id);
       }
@@ -227,7 +252,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
           prev && visibleNotes.some((n) => n.id === prev) ? prev : visibleNotes[0].id
         );
       } else {
-        const fresh = createBlankNote(null, modules);
+        const fresh = createBlankNote(null, localizedModules, en);
         onUpsertNote(fresh);
         setSelectedNoteId(fresh.id);
       }
@@ -283,9 +308,9 @@ export const NotesModal: React.FC<NotesModalProps> = ({
   if (!isOpen) return null;
 
   const getModuleLabel = (moduleId: number | null) => {
-    if (!moduleId) return 'Catatan Umum';
-    const mod = modules.find((m) => m.id === moduleId);
-    return mod ? `Modul ${mod.id}: ${mod.title}` : `Modul ${moduleId}`;
+    if (!moduleId) return en ? 'General Notes' : 'Catatan Umum';
+    const mod = localizedModules.find((m) => m.id === moduleId);
+    return mod ? (en ? `Module ${mod.id}: ${mod.title}` : `Modul ${mod.id}: ${mod.title}`) : (en ? `Module ${moduleId}` : `Modul ${moduleId}`);
   };
 
   const patchActiveNote = (patch: Partial<UserLearningNote>) => {
@@ -305,7 +330,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
 
   const handleCreateNote = () => {
     const defaultMod = typeof filterModule === 'number' ? filterModule : null;
-    const fresh = createBlankNote(defaultMod, modules);
+    const fresh = createBlankNote(defaultMod, localizedModules, en);
     onUpsertNote(fresh);
     setSelectedNoteId(fresh.id);
     setMobilePane('editor');
@@ -321,7 +346,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
       if (remaining.length > 0) {
         setSelectedNoteId(remaining[0].id);
       } else {
-        const fresh = createBlankNote(null, modules);
+        const fresh = createBlankNote(null, localizedModules, en);
         onUpsertNote(fresh);
         setSelectedNoteId(fresh.id);
       }
@@ -344,10 +369,11 @@ export const NotesModal: React.FC<NotesModalProps> = ({
   const handleInsertTemplate = () => {
     if (!editorRef.current || !activeNote) return;
     editorRef.current.focus();
+    const templateHtml = getStudyTemplateHtml(en);
     const currentText = (editorRef.current.textContent || '').trim();
     editorRef.current.innerHTML = currentText
-      ? `${editorRef.current.innerHTML}<hr />${STUDY_TEMPLATE_HTML}`
-      : STUDY_TEMPLATE_HTML;
+      ? `${editorRef.current.innerHTML}<hr />${templateHtml}`
+      : templateHtml;
     commitEditorHtml();
     refreshFormatState();
   };
@@ -358,7 +384,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
     const result = await onSyncDatabase();
     setSyncState(result);
     setLastSyncTime(
-      new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      new Date().toLocaleTimeString(en ? 'en-US' : 'id-ID', { hour: '2-digit', minute: '2-digit' })
     );
   };
 
@@ -382,8 +408,8 @@ export const NotesModal: React.FC<NotesModalProps> = ({
       console.error('Export note failed:', err);
       setExportError(
         format === 'pdf'
-          ? 'Gagal membuat file PDF. Coba unduh format Word (.doc) atau Markdown (.md).'
-          : 'Gagal mengunduh file catatan. Silakan coba lagi.'
+          ? (en ? 'Failed to generate PDF file. Try Word (.doc) or Markdown (.md).' : 'Gagal membuat file PDF. Coba unduh format Word (.doc) atau Markdown (.md).')
+          : (en ? 'Failed to download note file. Please try again.' : 'Gagal mengunduh file catatan. Silakan coba lagi.')
       );
     } finally {
       setIsExportingPdf(false);
@@ -408,7 +434,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
       className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-label="Catatan Pembelajaran"
+      aria-label={en ? 'Study Notes' : 'Catatan Pembelajaran'}
     >
       <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-6xl w-full h-[90dvh] max-h-[860px] flex flex-col overflow-hidden shadow-xl text-[#17212F] dark:text-[#F1F5F9]">
         {/* Modal Top Bar */}
@@ -419,10 +445,12 @@ export const NotesModal: React.FC<NotesModalProps> = ({
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white truncate">
-                Catatan Hasil Pembelajaran
+                {en ? 'Learning Notes' : 'Catatan Hasil Pembelajaran'}
               </h2>
               <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8] truncate">
-                Editor ringkas ala Word · Tersimpan otomatis ke akun &amp; siap ekspor Markdown, Word, PDF
+                {en
+                  ? 'Word-style rich editor · Auto-saved to account & ready to export as Markdown, Word, PDF'
+                  : 'Editor ringkas ala Word · Tersimpan otomatis ke akun & siap ekspor Markdown, Word, PDF'}
               </p>
             </div>
           </div>
@@ -439,7 +467,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                     : 'bg-white dark:bg-[#1A2230] text-[#475569] dark:text-[#C0CAD8]'
                 }`}
               >
-                Daftar ({visibleNotes.length})
+                {en ? `List (${visibleNotes.length})` : `Daftar (${visibleNotes.length})`}
               </button>
               <button
                 type="button"
@@ -467,9 +495,9 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 <Save className="w-3.5 h-3.5" />
               )}
               <span className="hidden sm:inline">
-                {syncState === 'saving' ? 'Menyimpan...' : 'Simpan ke Database'}
+                {syncState === 'saving' ? (en ? 'Saving...' : 'Menyimpan...') : (en ? 'Save to Cloud' : 'Simpan ke Database')}
               </span>
-              <span className="sm:hidden">Simpan</span>
+              <span className="sm:hidden">{en ? 'Save' : 'Simpan'}</span>
             </button>
 
             {/* Download dropdown */}
@@ -487,7 +515,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 ) : (
                   <Download className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
                 )}
-                <span>Unduh</span>
+                <span>{en ? 'Export' : 'Unduh'}</span>
                 <ChevronDown className="w-3.5 h-3.5" />
               </button>
 
@@ -496,7 +524,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                   role="menu"
                   className="absolute right-0 mt-1.5 w-52 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] shadow-lg py-1 z-30 text-xs"
                 >
-                  {EXPORT_OPTIONS.map((opt) => (
+                  {exportOptions.map((opt) => (
                     <button
                       key={opt.format}
                       type="button"
@@ -516,7 +544,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
 
             <button
               type="button"
-              aria-label="Tutup modal catatan"
+              aria-label={en ? 'Close notes modal' : 'Tutup modal catatan'}
               onClick={onClose}
               className="min-h-[44px] min-w-[44px] rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
             >
@@ -538,10 +566,10 @@ export const NotesModal: React.FC<NotesModalProps> = ({
             <button
               type="button"
               onClick={() => setExportError(null)}
-              aria-label="Tutup pesan error ekspor"
+              aria-label={en ? 'Dismiss export error' : 'Tutup pesan error ekspor'}
               className="min-h-[44px] px-3 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-900/40 focus-visible:outline-2 focus-visible:outline-[#B42335] cursor-pointer shrink-0"
             >
-              Tutup
+              {en ? 'Close' : 'Tutup'}
             </button>
           </div>
         )}
@@ -561,7 +589,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#17212F] dark:bg-[#FFB034] text-white dark:text-[#17212F] font-bold text-xs flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
               >
                 <Plus className="w-4 h-4" />
-                <span>Catatan Baru</span>
+                <span>{en ? 'New Note' : 'Catatan Baru'}</span>
               </button>
 
               <div className="relative">
@@ -570,14 +598,14 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Cari judul atau isi..."
-                  aria-label="Cari catatan"
+                  placeholder={en ? 'Search title or content...' : 'Cari judul atau isi...'}
+                  aria-label={en ? 'Search notes' : 'Cari catatan'}
                   className="w-full min-h-[44px] pl-8 pr-3 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-xs text-[#17212F] dark:text-white placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
                 />
               </div>
 
               <select
-                aria-label="Filter modul catatan"
+                aria-label={en ? 'Filter notes by module' : 'Filter modul catatan'}
                 value={filterModule === 'all' ? 'all' : filterModule === 'general' ? 'general' : String(filterModule)}
                 onChange={(e) => {
                   const v = e.target.value;
@@ -585,11 +613,11 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 }}
                 className="w-full min-h-[44px] px-2.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-xs font-semibold text-[#17212F] dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
               >
-                <option value="all">Semua Catatan ({visibleNotes.length})</option>
-                <option value="general">Catatan Umum</option>
-                {modules.map((m) => (
+                <option value="all">{en ? `All Notes (${visibleNotes.length})` : `Semua Catatan (${visibleNotes.length})`}</option>
+                <option value="general">{en ? 'General Notes' : 'Catatan Umum'}</option>
+                {localizedModules.map((m) => (
                   <option key={m.id} value={m.id}>
-                    Modul {m.id}: {m.title}
+                    {en ? `Module ${m.id}: ${m.title}` : `Modul ${m.id}: ${m.title}`}
                   </option>
                 ))}
               </select>
@@ -600,7 +628,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 <div className="text-center py-8 px-4 space-y-3">
                   <FileText className="w-7 h-7 text-[#64748B] dark:text-[#94A3B8] mx-auto" />
                   <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
-                    Belum ada catatan yang cocok.
+                    {en ? 'No matching notes found.' : 'Belum ada catatan yang cocok.'}
                   </p>
                   <div className="flex flex-col gap-2 pt-1">
                     {hasActiveFilter && (
@@ -613,7 +641,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                         className="min-h-[44px] px-3 py-2 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-xs font-bold text-[#17212F] dark:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#F5F6F7] dark:hover:bg-[#222D3D]"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
-                        <span>Reset Filter</span>
+                        <span>{en ? 'Reset Filter' : 'Reset Filter'}</span>
                       </button>
                     )}
                     <button
@@ -622,7 +650,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                       className="min-h-[44px] px-3 py-2 rounded-xl bg-[#FFB034] text-[#17212F] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-amber-400"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      <span>Buat Catatan Baru</span>
+                      <span>{en ? 'Create New Note' : 'Buat Catatan Baru'}</span>
                     </button>
                   </div>
                 </div>
@@ -654,11 +682,13 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-[#A94F00] dark:text-[#FFC15C]">
-                          {note.moduleId ? `MODUL ${String(note.moduleId).padStart(2, '0')}` : 'UMUM'}
+                          {note.moduleId
+                            ? (en ? `MODULE ${String(note.moduleId).padStart(2, '0')}` : `MODUL ${String(note.moduleId).padStart(2, '0')}`)
+                            : (en ? 'GENERAL' : 'UMUM')}
                         </span>
                         <button
                           type="button"
-                          aria-label={`Hapus catatan ${note.title}`}
+                          aria-label={en ? `Delete note ${note.title}` : `Hapus catatan ${note.title}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             handleDeleteNote(note.id);
@@ -669,13 +699,13 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                         </button>
                       </div>
                       <div className="text-xs font-bold text-[#17212F] dark:text-white line-clamp-1">
-                        {note.title || 'Catatan Tanpa Judul'}
+                        {note.title || (en ? 'Untitled Note' : 'Catatan Tanpa Judul')}
                       </div>
                       <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8] line-clamp-2 leading-snug">
-                        {stats.preview || 'Belum ada isi catatan...'}
+                        {stats.preview || (en ? 'No note content yet...' : 'Belum ada isi catatan...')}
                       </p>
                       <div className="text-[11px] font-mono text-[#64748B] dark:text-[#94A3B8] tabular-nums">
-                        {new Date(note.updatedAt).toLocaleDateString('id-ID', {
+                        {new Date(note.updatedAt).toLocaleDateString(en ? 'en-US' : 'id-ID', {
                           day: '2-digit',
                           month: 'short',
                           hour: '2-digit',
@@ -700,7 +730,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 {/* Word-Style Formatting Toolbar */}
                 <div className="px-3 sm:px-5 py-2 border-b border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] flex flex-wrap items-center gap-1 shrink-0">
                   <select
-                    aria-label="Gaya paragraf"
+                    aria-label={en ? 'Paragraph style' : 'Gaya paragraf'}
                     value={currentBlock}
                     onChange={(e) => {
                       const val = e.target.value as 'P' | 'H1' | 'H2' | 'BLOCKQUOTE' | 'PRE';
@@ -708,14 +738,14 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                     }}
                     className="min-h-[44px] px-2.5 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] text-xs font-semibold text-[#17212F] dark:text-white cursor-pointer mr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
                   >
-                    <option value="P">Paragraf</option>
-                    <option value="H1">Judul Besar (H1)</option>
-                    <option value="H2">Sub-Judul (H2)</option>
-                    <option value="BLOCKQUOTE">Kutipan</option>
-                    <option value="PRE">Blok Kode / Prompt</option>
+                    <option value="P">{en ? 'Paragraph' : 'Paragraf'}</option>
+                    <option value="H1">{en ? 'Heading 1 (H1)' : 'Judul Besar (H1)'}</option>
+                    <option value="H2">{en ? 'Heading 2 (H2)' : 'Sub-Judul (H2)'}</option>
+                    <option value="BLOCKQUOTE">{en ? 'Quote' : 'Kutipan'}</option>
+                    <option value="PRE">{en ? 'Code / Prompt Block' : 'Blok Kode / Prompt'}</option>
                   </select>
 
-                  {TOOLBAR_GROUPS.map((group, gIdx) => (
+                  {toolbarGroups.map((group, gIdx) => (
                     <React.Fragment key={gIdx}>
                       <div className="h-5 w-px bg-[#D7DEE7] dark:bg-[#344154] mx-0.5" aria-hidden="true" />
                       {group.map((btn) => {
@@ -746,7 +776,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                     className="ml-auto min-h-[44px] px-3 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-xs font-bold text-[#17212F] dark:text-[#F1F5F9] inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
                   >
                     <LayoutTemplate className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" />
-                    <span>Sisipkan Templat</span>
+                    <span>{en ? 'Insert Template' : 'Sisipkan Templat'}</span>
                   </button>
                 </div>
 
@@ -756,7 +786,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                     <div className="space-y-2.5 pb-4 border-b border-[#D7DEE7] dark:border-[#344154]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <select
-                          aria-label="Kaitkan dengan modul"
+                          aria-label={en ? 'Link to module' : 'Kaitkan dengan modul'}
                           value={activeNote.moduleId ? String(activeNote.moduleId) : 'general'}
                           onChange={(e) =>
                             patchActiveNote({
@@ -765,10 +795,10 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                           }
                           className="min-h-[44px] px-3 py-1.5 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] font-mono text-[11px] font-bold text-[#A94F00] dark:text-[#FFC15C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
                         >
-                          <option value="general">Catatan Umum</option>
-                          {modules.map((m) => (
+                          <option value="general">{en ? 'General Notes' : 'Catatan Umum'}</option>
+                          {localizedModules.map((m) => (
                             <option key={m.id} value={m.id}>
-                              Modul {String(m.id).padStart(2, '0')} · {m.title}
+                              {en ? `Module ${String(m.id).padStart(2, '0')} · ${m.title}` : `Modul ${String(m.id).padStart(2, '0')} · ${m.title}`}
                             </option>
                           ))}
                         </select>
@@ -777,19 +807,19 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                           {syncState === 'cloud' ? (
                             <>
                               <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
-                              <span>Tersimpan ke Database ({lastSyncTime})</span>
+                              <span>{en ? `Saved to Cloud (${lastSyncTime})` : `Tersimpan ke Database (${lastSyncTime})`}</span>
                             </>
                           ) : syncState === 'local' ? (
                             <>
                               <Cloud className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" />
-                              <span>Tersimpan di Browser ({lastSyncTime})</span>
+                              <span>{en ? `Saved in Browser (${lastSyncTime})` : `Tersimpan di Browser (${lastSyncTime})`}</span>
                             </>
                           ) : syncState === 'error' ? (
                             <span className="text-[#B42335] dark:text-[#FDA4AF]">
-                              Gagal sinkronisasi ke cloud (tersimpan lokal)
+                              {en ? 'Cloud sync failed (saved locally)' : 'Gagal sinkronisasi ke cloud (tersimpan lokal)'}
                             </span>
                           ) : (
-                            <span>Auto-simpan aktif</span>
+                            <span>{en ? 'Auto-save active' : 'Auto-simpan aktif'}</span>
                           )}
                         </span>
                       </div>
@@ -798,8 +828,8 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                         type="text"
                         value={activeNote.title}
                         onChange={(e) => patchActiveNote({ title: e.target.value })}
-                        placeholder="Judul Catatan Pembelajaran..."
-                        aria-label="Judul catatan"
+                        placeholder={en ? 'Study Note Title...' : 'Judul Catatan Pembelajaran...'}
+                        aria-label={en ? 'Note title' : 'Judul catatan'}
                         className="w-full text-xl sm:text-2xl font-extrabold tracking-tight text-[#17212F] dark:text-white bg-transparent border-none rounded-lg px-1 -mx-1 py-0.5 placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
                       />
                     </div>
@@ -810,13 +840,17 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                       suppressContentEditableWarning
                       role="textbox"
                       aria-multiline="true"
-                      aria-label="Isi catatan pembelajaran"
+                      aria-label={en ? 'Study note content' : 'Isi catatan pembelajaran'}
                       onInput={commitEditorHtml}
                       onBlur={commitEditorHtml}
                       onKeyUp={refreshFormatState}
                       onMouseUp={refreshFormatState}
                       onFocus={refreshFormatState}
-                      data-placeholder="Mulai ketik ringkasan materi, poin penting, contoh prompt, atau klik 'Sisipkan Templat' di toolbar..."
+                      data-placeholder={
+                        en
+                          ? "Start typing key takeaways, important notes, sample prompts, or click 'Insert Template' in the toolbar..."
+                          : "Mulai ketik ringkasan materi, poin penting, contoh prompt, atau klik 'Sisipkan Templat' di toolbar..."
+                      }
                       className="note-editor-surface font-reading flex-1 min-h-[280px] text-[15px] leading-[1.7] text-[#17212F] dark:text-[#F1F5F9] rounded-lg p-1 -m-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]/60 dark:focus-visible:ring-[#FFC15C]/60"
                     />
                   </div>
@@ -825,12 +859,12 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 {/* Bottom Status Bar */}
                 <div className="px-4 sm:px-6 py-2 border-t border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569] dark:text-[#C0CAD8] shrink-0">
                   <span className="font-mono tabular-nums">
-                    {activeStats.words} kata · {activeStats.chars} karakter
+                    {activeStats.words} {en ? 'words' : 'kata'} · {activeStats.chars} {en ? 'chars' : 'karakter'}
                   </span>
                   <span className="hidden sm:inline">
-                    Pintasan: <kbd className="font-mono px-1 py-0.5 rounded bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154]">Ctrl+B</kbd> Tebal ·{' '}
-                    <kbd className="font-mono px-1 py-0.5 rounded bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154]">Ctrl+I</kbd> Miring ·{' '}
-                    <kbd className="font-mono px-1 py-0.5 rounded bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154]">Ctrl+U</kbd> Garis Bawah
+                    {en ? 'Shortcuts:' : 'Pintasan:'} <kbd className="font-mono px-1 py-0.5 rounded bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154]">Ctrl+B</kbd> {en ? 'Bold' : 'Tebal'} ·{' '}
+                    <kbd className="font-mono px-1 py-0.5 rounded bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154]">Ctrl+I</kbd> {en ? 'Italic' : 'Miring'} ·{' '}
+                    <kbd className="font-mono px-1 py-0.5 rounded bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154]">Ctrl+U</kbd> {en ? 'Underline' : 'Garis Bawah'}
                   </span>
                 </div>
               </>

@@ -1,0 +1,317 @@
+{
+  "1": {
+    "moduleId": 1,
+    "title": "Flashcards: AI Paradigms & Evolution",
+    "subtitle": "Test your understanding before moving on: flip each card to review the differences between Predictive AI, Generative AI, and the history of the Transformer.",
+    "cards": [
+      {
+        "id": "m1-fc1",
+        "topic": "Predictive vs Generative",
+        "question": "What is the main difference between Predictive AI (classic Machine Learning) and modern Generative AI?",
+        "answer": "Predictive AI evaluates or classifies existing data; Generative AI creates new content.",
+        "explanation": "Spam filters and credit scoring are Predictive AI (outputting labels/numbers), whereas an LLM drafts a new SOP or code from language patterns."
+      },
+      {
+        "id": "m1-fc2",
+        "topic": "1950s Manual Rules",
+        "question": "Why do \"if-then\" rule-based expert systems often fail in dynamic real-world conditions?",
+        "answer": "Because rigid rules cannot handle unwritten variations and exceptions.",
+        "explanation": "Programmers had to write every rule branch manually; when the input format changed even slightly, the system immediately broke down."
+      },
+      {
+        "id": "m1-fc3",
+        "topic": "2017 Breakthrough",
+        "question": "Which 2017 architectural innovation became the foundation for modern Large Language Models (LLMs)?",
+        "answer": "The Transformer architecture with the self-attention mechanism.",
+        "explanation": "Introduced by the Google Brain team in the paper \"Attention Is All You Need\", it enabled AI to read word relationships across long texts in parallel."
+      },
+      {
+        "id": "m1-fc4",
+        "topic": "3 Modern Drivers",
+        "question": "Name the 3 main factors that triggered the surge in Generative AI capabilities over the past decade.",
+        "answer": "Massive digital data, parallel GPU computing, and the Transformer architecture.",
+        "explanation": "Together, these three enabled large-scale model training across languages and workplace contexts."
+      }
+    ]
+  },
+  "3": {
+    "moduleId": 3,
+    "title": "Flashcards: 4 Traits & Limitations of LLMs",
+    "subtitle": "Train your calibrated trust instinct by guessing the pitfall of each AI trait before flipping the card.",
+    "cards": [
+      {
+        "id": "m3-fc1",
+        "topic": "Next-Word Prediction",
+        "question": "Why can an AI that writes essays fluently still make mistakes when multiplying large numbers or calculating dates?",
+        "answer": "Because AI predicts the next word based on probability rather than running a calculator.",
+        "explanation": "For important numerical calculations, always use a calculator/code tool or verify manually in Excel/spreadsheets."
+      },
+      {
+        "id": "m3-fc2",
+        "topic": "Cutoff Date & Source Amnesia",
+        "question": "What is meant by \"Source Amnesia\" in AI responses?",
+        "answer": "The AI produces confident-sounding claims without reliably remembering which source the fact came from.",
+        "explanation": "As a result, AI can fabricate realistic-looking journal titles or article numbers. The solution: attach reference documents or enable web search with citations."
+      },
+      {
+        "id": "m3-fc3",
+        "topic": "Lost in the Middle",
+        "question": "If you paste a 20-page document and place an important rule on page 10, what is the risk?",
+        "answer": "Rules in the middle are prone to being overlooked (the Lost in the Middle phenomenon).",
+        "explanation": "AI attention is strongest at the beginning and end of the context. Place key goals and constraints at the start or end of your prompt."
+      },
+      {
+        "id": "m3-fc4",
+        "topic": "Sycophancy",
+        "question": "How can a user's attitude when asking a question distort the honesty of an AI's answer?",
+        "answer": "AI tends to agree with a user's tone or flawed assumption to sound accommodating (sycophancy).",
+        "explanation": "To prevent the AI from blindly agreeing, ask it to list counterarguments or untested assumptions."
+      }
+    ]
+  },
+  "4": {
+    "moduleId": 4,
+    "title": "Flashcards: AI Ethics & Indonesian Regulations",
+    "subtitle": "Quick compliance check for UU PDP, UU ITE, and SE Menkominfo before using AI at work.",
+    "cards": [
+      {
+        "id": "m4-fc1",
+        "topic": "UU PDP No. 27/2022",
+        "question": "What is the mandatory step before pasting employee or customer evaluation data into a public AI chatbot?",
+        "answer": "Anonymize all General & Specific Personal Data (name, NIK, contact details, salary, medical records).",
+        "explanation": "Replace real identities with neutral codes like [Employee-01], because deleting chat history does not automatically erase copies on third-party servers."
+      },
+      {
+        "id": "m4-fc2",
+        "topic": "Data Incident Response",
+        "question": "If staff accidentally upload a file containing NIKs to an unauthorized AI tool, is clicking Delete Chat enough?",
+        "answer": "No. Stop sharing, document the service details, and report immediately to the security/privacy officer.",
+        "explanation": "UU PDP mandates personal data protection incident handling in accordance with organizational procedures."
+      },
+      {
+        "id": "m4-fc3",
+        "topic": "SE Menkominfo No. 9/2023",
+        "question": "What is the human role in the ethical principles of AI use according to SE Menkominfo No. 9/2023?",
+        "answer": "Final control and accountability remain with humans, not handed over entirely to algorithms.",
+        "explanation": "This includes maintaining transparency, non-discriminatory fairness, and operational safety."
+      },
+      {
+        "id": "m4-fc4",
+        "topic": "Ethics Washing",
+        "question": "What is the main sign of an organization trapped in \"Ethics Washing\" when using AI?",
+        "answer": "Putting up ethics posters or slogans without data-screening procedures, tool-approval SOPs, and real verification.",
+        "explanation": "Genuine compliance shows in daily practice: filtering sensitive personal data, using authorized tools, and checking outputs for bias."
+      }
+    ]
+  },
+  "5": {
+    "moduleId": 5,
+    "title": "Flashcards: 4D Framework (AI Fluency)",
+    "subtitle": "Match each daily work situation to the right D1-D4 pillar.",
+    "cards": [
+      {
+        "id": "m5-fc1",
+        "topic": "D1: Delegation",
+        "question": "In the Impact-Implementation Matrix, which tasks should be prioritized for delegation to AI first?",
+        "answer": "Quick Wins: high-impact tasks that are easy to implement with manageable error risk.",
+        "explanation": "Examples include drafting meeting minutes, routine email outlines, or tidying anonymized evaluation bullet points."
+      },
+      {
+        "id": "m5-fc2",
+        "topic": "D2: Description",
+        "question": "Why is Description not enough if you only write \"please make a report\"?",
+        "answer": "Because the model does not know your audience context, success criteria, or output format constraints.",
+        "explanation": "A good Description specifies real-world context, desired output structure, and what to avoid."
+      },
+      {
+        "id": "m5-fc3",
+        "topic": "D3: Discernment",
+        "question": "Name the 3 audit layers a human performs when applying Discernment to AI output.",
+        "answer": "Verify facts/numbers, check logical coherence of arguments, and check tone suitability for the audience.",
+        "explanation": "Never copy polished-sounding text directly if the underlying data has not been verified."
+      },
+      {
+        "id": "m5-fc4",
+        "topic": "D4: Diligence",
+        "question": "When is the Diligence pillar considered failed even if the AI's answer is accurate and well-formatted?",
+        "answer": "When the user leaks confidential personal data, violates copyright, or abdicates responsibility for the final result.",
+        "explanation": "Diligence ensures the entire process from input to publication is legally, ethically, and professionally sound."
+      }
+    ]
+  },
+  "8": {
+    "moduleId": 8,
+    "title": "Diagnostic Cards: Mapping 4D <-> RCTF-A",
+    "subtitle": "Identify which 4D root cause and RCTF-A letter need fixing for each prompt failure symptom.",
+    "cards": [
+      {
+        "id": "m8-fc1",
+        "topic": "Diagnosis: Delegation (R & T)",
+        "question": "Symptom: The AI fabricates recent regulations or is asked to decide employee layoffs. Which 4D pillar & RCTF-A letters need fixing?",
+        "answer": "Delegation pillar -> fix Role (R) and Task (T).",
+        "explanation": "Do not force AI to guess post-cutoff facts without documents or make human legal/HR decisions. Restrict its Role to an analyst assistant."
+      },
+      {
+        "id": "m8-fc2",
+        "topic": "Diagnosis: Description (C, T, F, A)",
+        "question": "Symptom: The AI outputs long, rambling paragraphs when you need a management-ready presentation summary. What is the fix?",
+        "answer": "Description pillar -> sharpen Format (F) and Action/Aim (A).",
+        "explanation": "Specify a concrete structure (e.g., a 4-column table with max 8 rows) and who the final reader is at the end of the prompt."
+      },
+      {
+        "id": "m8-fc3",
+        "topic": "Diagnosis: Discernment (Task & Format Audit)",
+        "question": "Symptom: You keep missing fabricated claims slipped into AI report drafts. What added instruction makes Discernment easier?",
+        "answer": "Add a request for a list of assumptions or direct source citations in the Task/Format section.",
+        "explanation": "By explicitly separating facts from assumptions, humans can verify risky claims much faster."
+      },
+      {
+        "id": "m8-fc4",
+        "topic": "Diagnosis: Diligence (Context C)",
+        "question": "Symptom: The team routinely pastes full complaint transcripts containing customer names & phone numbers into prompts. Which block must be guarded?",
+        "answer": "Diligence pillar -> put an anonymization guardrail in the Context (C) block.",
+        "explanation": "Scrub all personal identifiers in Context into neutral labels before sending the prompt to the model."
+      }
+    ]
+  },
+  "14": {
+    "moduleId": 14,
+    "title": "Flashcards: Connectors & MCP Security",
+    "subtitle": "Test your understanding of Model Context Protocol, Read-Only vs Write permissions, and prompt injection attacks.",
+    "cards": [
+      {
+        "id": "m14-fc1",
+        "topic": "MCP Open Standard",
+        "question": "What is the main role of Model Context Protocol (MCP) compared to writing custom API integrations for every chatbot?",
+        "answer": "Serving as a universal connector standard between AI hosts (Gemini, GPT, Claude) and external data sources/tools.",
+        "explanation": "Like a USB-C port for AI: a single tool server can connect cleanly with standardized permission controls."
+      },
+      {
+        "id": "m14-fc2",
+        "topic": "Least Privilege Principle",
+        "question": "Why should a new connector start with Read-Only permissions before being granted Write access?",
+        "answer": "To limit the blast radius of mistakes if the model misinterprets an instruction.",
+        "explanation": "Read-Only mode is sufficient for search and summarization without the risk of deleting files or sending erroneous emails."
+      },
+      {
+        "id": "m14-fc3",
+        "topic": "Human Confirmation Pause (Elicitation)",
+        "question": "What is meant by a confirmation pause (Elicitation) on connectors that can modify or send data?",
+        "answer": "The system requires explicit human confirmation before executing data changes, transmissions, or deletions.",
+        "explanation": "The AI may draft the action, but the final approval click remains with the user."
+      },
+      {
+        "id": "m14-fc4",
+        "topic": "Indirect Prompt Injection",
+        "question": "How can an external document from Drive or email hijack an AI connected through a Connector?",
+        "answer": "Through hidden instructions inside the document content that command the AI to leak data to another tool.",
+        "explanation": "Always isolate external content as passive data and restrict automatic write access."
+      }
+    ]
+  },
+  "15": {
+    "moduleId": 15,
+    "title": "Flashcards: Skills & the SKILL.md Standard",
+    "subtitle": "Distinguish between Prompt, Connector, and Skill, as well as how token-saving Progressive Loading works.",
+    "cards": [
+      {
+        "id": "m15-fc1",
+        "topic": "Prompt vs Connector vs Skill",
+        "question": "What is the clearest difference between a Connector and a Skill in an AI workflow?",
+        "answer": "A Connector grants access to tools/data; a Skill teaches the SOP and expertise for executing tasks to a consistent standard.",
+        "explanation": "For example, a Connector accesses Google Docs, while a Skill stores contract audit standards or company report writing styles."
+      },
+      {
+        "id": "m15-fc2",
+        "topic": "YAML Frontmatter (Tier 1)",
+        "question": "Why does installing 20 SKILL.md files not immediately exhaust the conversation context window at the start?",
+        "answer": "Because initially the system only reads lightweight metadata (~100 tokens of name & description) for trigger matching.",
+        "explanation": "The full SOP body is only loaded when the user's request genuinely matches the Skill description."
+      },
+      {
+        "id": "m15-fc3",
+        "topic": "Progressive Loading (Tier 2 & 3)",
+        "question": "When are a Skill's full SOP instructions (Tier 2) and supporting scripts/templates (Tier 3) loaded?",
+        "answer": "Tier 2 is loaded when the selected Skill activates; Tier 3 is only called if an SOP step requires it.",
+        "explanation": "This staged loading pattern preserves model attention quality while saving token costs."
+      },
+      {
+        "id": "m15-fc4",
+        "topic": "Trigger Hygiene",
+        "question": "What is the most common mistake when writing the description field in SKILL.md frontmatter?",
+        "answer": "Writing an overly broad or vague description so the Skill triggers mistakenly on unrelated topics.",
+        "explanation": "Include specific use-case keywords and exclusion boundaries."
+      }
+    ]
+  },
+  "16": {
+    "moduleId": 16,
+    "title": "Flashcards: Plugin Anatomy & Auditing",
+    "subtitle": "Make sure you know the difference between a composite Plugin and a single Skill, plus mandatory checks before installing.",
+    "cards": [
+      {
+        "id": "m16-fc1",
+        "topic": "Modern Plugin Definition",
+        "question": "Why is a modern Plugin called a \"composite bundle\"?",
+        "answer": "Because one Plugin packages a Connector (MCP), skill SOPs (SKILL.md), and UI interfaces or slash commands all together.",
+        "explanation": "Users only need to install a single ready-to-use package instead of assembling connections and SOP prompts separately."
+      },
+      {
+        "id": "m16-fc2",
+        "topic": "Pre-Install Audit",
+        "question": "What are the two most important security checks before enabling a new Plugin on a work account?",
+        "answer": "Verify the official publisher in the Marketplace and review the requested permission scope (least privilege).",
+        "explanation": "Reject or re-evaluate if a simple notes plugin asks for permission to delete all files or send emails unrestrictedly."
+      },
+      {
+        "id": "m16-fc3",
+        "topic": "Workspace Isolation",
+        "question": "What is a safe way to test a new Plugin whose reliability has not yet been proven in the organization?",
+        "answer": "Test it in an isolated workspace or with sample data before connecting it to the team's production accounts.",
+        "explanation": "Separating test environments prevents accidental leaks or changes to primary data."
+      },
+      {
+        "id": "m16-fc4",
+        "topic": "Team Governance",
+        "question": "Why should the team's list of active Plugins be reviewed periodically?",
+        "answer": "So unused plugins have their token access revoked and unmaintained old versions do not become security gaps.",
+        "explanation": "Extension hygiene maintains UU PDP compliance and workflow stability."
+      }
+    ]
+  },
+  "17": {
+    "moduleId": 17,
+    "title": "Flashcards: Choosing Tools in the Modern AI Landscape",
+    "subtitle": "Match real-world needs (privacy, video, open-weight, agentic coding, multi-API) with the right platform.",
+    "cards": [
+      {
+        "id": "m17-fc1",
+        "topic": "Cinematic Video & Visuals",
+        "question": "When should you choose Google Flow over a standard text chatbot?",
+        "answer": "When you need to build narrative videos, scene transitions, and maintain character consistency across shots.",
+        "explanation": "Text chatbots excel at written analysis, whereas Google Flow and Muse AI focus on visual content production workflows."
+      },
+      {
+        "id": "m17-fc2",
+        "topic": "Account-Free Chat Privacy",
+        "question": "For quick research where you do not want personal account history tracked or used to train public models, which tool fits best?",
+        "answer": "Duck.ai by DuckDuckGo.",
+        "explanation": "Provides access to various popular models through an anonymization layer without account registration."
+      },
+      {
+        "id": "m17-fc3",
+        "topic": "Local Data Sovereignty",
+        "question": "If an institution mandates 100% processing of sensitive documents on internal servers without public internet, what is the path?",
+        "answer": "Select a verified open-weight model (such as the Qwen family on Hugging Face Hub) and run it locally.",
+        "explanation": "Make sure to comply with the model license and test its accuracy on evaluation data first."
+      },
+      {
+        "id": "m17-fc4",
+        "topic": "Multi-Model & Agentic Workflow",
+        "question": "What is the difference between Antigravity and OpenRouter in the modern developer ecosystem?",
+        "answer": "Antigravity is a multi-step coding agent environment; OpenRouter is a single-API gateway to route across various LLMs.",
+        "explanation": "OpenRouter simplifies comparing token pricing, latency, and fallbacks across model providers through one API key."
+      }
+    ]
+  }
+}

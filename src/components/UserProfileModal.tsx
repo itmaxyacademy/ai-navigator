@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { User, Phone, Building2, Mail, Sparkles, ArrowRight, ShieldCheck, X } from 'lucide-react';
 import { UserProgress } from '../types';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -16,6 +17,8 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
   progress,
   onSaveProfile,
 }) => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
   const [name, setName] = useState(progress.userName || '');
   const [email, setEmail] = useState(progress.userEmail || '');
   const [phone, setPhone] = useState(progress.userPhone || '');
@@ -41,7 +44,11 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
     e.preventDefault();
     setFormError(null);
     if (!name.trim() || !email.trim() || !phone.trim() || !institution.trim()) {
-      setFormError('Mohon isi seluruh data (Nama, Email, Nomor Telepon, dan Asal Instansi).');
+      setFormError(
+        en
+          ? 'Please fill in all fields (Name, Email, Phone Number, and Institution).'
+          : 'Mohon isi seluruh data (Nama, Email, Nomor Telepon, dan Asal Instansi).'
+      );
       return;
     }
 
@@ -65,8 +72,8 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
           type="button"
           onClick={onClose}
           className="absolute top-4 right-4 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-          aria-label="Tutup"
-          title="Tutup"
+          aria-label={en ? 'Close' : 'Tutup'}
+          title={en ? 'Close' : 'Tutup'}
         >
           <X className="w-5 h-5" />
         </button>
@@ -77,10 +84,12 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
             <Sparkles className="w-6 h-6" />
           </div>
           <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-            Lengkapi Profil Belajar
+            {en ? 'Complete Learning Profile' : 'Lengkapi Profil Belajar'}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto leading-relaxed">
-            Agar pengalaman belajar dan klaim sertifikat Anda berjalan lancar, mohon lengkapi data diri berikut.
+            {en
+              ? 'To ensure your learning experience and certificate issuance go smoothly, please complete your profile below.'
+              : 'Agar pengalaman belajar dan klaim sertifikat Anda berjalan lancar, mohon lengkapi data diri berikut.'}
           </p>
         </div>
 
@@ -88,7 +97,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Nama Lengkap
+              {en ? 'Full Name' : 'Nama Lengkap'}
             </label>
             <div className="relative">
               <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -96,7 +105,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Nama Lengkap Anda"
+                placeholder={en ? 'Your Full Name' : 'Nama Lengkap Anda'}
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl font-medium text-slate-900 dark:text-white focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] focus:border-amber-500 transition-all"
                 required
               />
@@ -105,7 +114,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Alamat Email
+              {en ? 'Email Address' : 'Alamat Email'}
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -122,7 +131,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Nomor WhatsApp / Telepon
+              {en ? 'WhatsApp / Phone Number' : 'Nomor WhatsApp / Telepon'}
             </label>
             <div className="relative">
               <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -139,7 +148,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Asal Instansi / Universitas / Perusahaan
+              {en ? 'Institution / University / Company' : 'Asal Instansi / Universitas / Perusahaan'}
             </label>
             <div className="relative">
               <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -165,14 +174,18 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
             disabled={isSubmitting}
             className="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer disabled:opacity-60 mt-2"
           >
-            <span>Simpan Profil &amp; Lanjutkan</span>
+            <span>{en ? 'Save Profile & Continue' : 'Simpan Profil & Lanjutkan'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
         <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#475569] dark:text-[#C0CAD8] pt-1 border-t border-slate-100 dark:border-slate-800">
           <ShieldCheck className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
-          <span>Data Anda aman &amp; digunakan untuk akreditasi sertifikat</span>
+          <span>
+            {en
+              ? 'Your data is secure and used for certificate accreditation'
+              : 'Data Anda aman & digunakan untuk akreditasi sertifikat'}
+          </span>
         </div>
       </div>
     </div>

@@ -1,0 +1,955 @@
+{
+  "1": {
+    "moduleId": 1,
+    "animTitle": "AI Evolution Animation (1950 - 2030)",
+    "animCaption": "Visualizing the shift from manual if-then rules to predictive Machine Learning, the Transformer architecture (2017), and modern Generative & Agentic AI.",
+    "interactiveTitle": "Timeline Exploration & Predictive vs. Generative AI",
+    "interactiveSubtitle": "Click each era below to see how it works and real-world examples in Indonesia.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "rules",
+        "label": "Expert Systems (1950-1980)",
+        "shortTag": "Manual Rules",
+        "summary": "Programmers wrote every logic rule one by one (\"if A then B\"). Works well for narrow rules, but fails with diverse human language.",
+        "example": "Example: Payroll or tax deduction calculations using fixed numeric rules.",
+        "metricLabel": "New Data Flexibility",
+        "metricPercent": 18,
+        "tone": "sky"
+      },
+      {
+        "id": "ml",
+        "label": "Machine Learning (1990s-2012)",
+        "shortTag": "Predictive AI",
+        "summary": "Computers learn patterns directly from thousands of historical examples to predict numbers or categories without manually coded rules.",
+        "example": "Example: Email spam filters, card transaction security scores, and e-commerce shopping recommendations.",
+        "metricLabel": "Data Pattern Capacity",
+        "metricPercent": 52,
+        "tone": "amber"
+      },
+      {
+        "id": "transformer",
+        "label": "Transformer & Early GPT (2017-2020)",
+        "shortTag": "Parallel Attention",
+        "summary": "The Transformer architecture reads relationships between words in long sentences simultaneously via GPUs (high-speed parallel graphics processing chips), then evolved from GPT-1 to GPT-3.",
+        "example": "Example: Next-word prediction engines that became the foundation of ChatGPT, Gemini, and Claude.",
+        "metricLabel": "Context Understanding",
+        "metricPercent": 84,
+        "tone": "amber"
+      },
+      {
+        "id": "agentic",
+        "label": "LLM (Large Language Model) + RLHF & Agentic AI (Present)",
+        "shortTag": "Generative",
+        "summary": "Large Language Models (LLM) are aligned with human feedback (RLHF: Reinforcement Learning from Human Feedback) so they can generate meeting summaries, draft SOPs, and assist cross-tool workflows under human oversight.",
+        "example": "Example: Drafting SOPs, summarizing multi-PDF research in NotebookLM, and automating spreadsheets.",
+        "metricLabel": "Capability Breadth",
+        "metricPercent": 95,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "2": {
+    "moduleId": 2,
+    "animTitle": "Animation: How AI Picks the Next Word",
+    "animCaption": "Shows how a sentence is read in word pieces and how AI selects the next word depending on whether the dial is set to play safe (0.1) or take risks (0.9).",
+    "interactiveTitle": "Simulation: How Boldly Does AI Choose Words?",
+    "interactiveSubtitle": "AI builds sentences by predicting the next word. Slide the toggle below to see how its word choices change for the sentence: \"MSME marketing strategies must be ___\" (like picking your favorite dish or trying a new one at your regular food stall).",
+    "kind": "temperature",
+    "items": [
+      {
+        "id": "0.1",
+        "label": "0.1 · Play Safe",
+        "shortTag": "Nearly identical answers",
+        "summary": "AI almost always picks the most common word. Best for factual summaries, extracting data into tables, and JSON (cleanly structured data format).",
+        "example": "Probabilities: measurable (92%), creative (5%), focused (2%), bold (1%).",
+        "metricPercent": 10,
+        "tone": "sky"
+      },
+      {
+        "id": "0.6",
+        "label": "0.6 · Balanced",
+        "shortTag": "Moderate variation",
+        "summary": "A mix of safe choices and light variety to keep sentences flowing naturally. Ideal for writing emails, SOPs, and educational materials.",
+        "example": "Probabilities: measurable (55%), creative (25%), focused (13%), bold (7%).",
+        "metricPercent": 55,
+        "tone": "amber"
+      },
+      {
+        "id": "0.9",
+        "label": "0.9 · Take Risks",
+        "shortTag": "More diverse answers",
+        "summary": "AI picks uncommon words more often. Great for ideation and brainstorming.",
+        "example": "Probabilities: measurable (32%), creative (27%), focused (23%), bold (18%).",
+        "metricPercent": 90,
+        "tone": "rose"
+      }
+    ]
+  },
+  "3": {
+    "moduleId": 3,
+    "animTitle": "Animation: 4 Traits of an LLM Engine & Calibrated Trust",
+    "animCaption": "Visualizes how an LLM (Large Language Model)'s linguistic fluency can still hide math errors, source amnesia (fabricated references), and mid-context loss if not checked through human verification filters.",
+    "interactiveTitle": "Visual Breakdown: 4 LLM Limitations & Mitigations",
+    "interactiveSubtitle": "Click any engine trait to compare its default risk against the right verification protocol.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "token-math",
+        "label": "1. Token Prediction vs. Calculation",
+        "shortTag": "Fragile Arithmetic",
+        "summary": "Without a calculator or code execution, an LLM guesses numbers from text patterns, so large multiplications or specific dates can subtly miss.",
+        "example": "Mitigation: Enable code execution/calculator or recalculate critical figures in a spreadsheet.",
+        "metricLabel": "Risk Without Verification",
+        "metricPercent": 78,
+        "tone": "rose"
+      },
+      {
+        "id": "cutoff",
+        "label": "2. Knowledge Cutoff & Amnesia",
+        "shortTag": "Source Amnesia",
+        "summary": "Training data stops at a certain date, and the model isn't always aware which source a claim came from when answering quickly.",
+        "example": "Mitigation: Attach reference documents or enable Search Grounding (web fact-checking) before citing regulatory facts.",
+        "metricLabel": "Risk Without Sources",
+        "metricPercent": 85,
+        "tone": "amber"
+      },
+      {
+        "id": "memory",
+        "label": "3. Stateless & Lost in the Middle",
+        "shortTag": "Session Memory",
+        "summary": "Each chat session starts fresh, and the model pays sharper attention to the beginning and end of a prompt than to paragraphs in the middle of long documents.",
+        "example": "Mitigation: Place hard rules and output formatting at the very start or end of your instructions.",
+        "metricLabel": "Mid-Context Focus Drop",
+        "metricPercent": 68,
+        "tone": "sky"
+      },
+      {
+        "id": "steerability",
+        "label": "4. Steerability & Prompt Attacks",
+        "shortTag": "Tone-Sensitive",
+        "summary": "Models tend to mirror the user's tone or get hijacked by injection text (hidden trap instructions) inside pasted documents.",
+        "example": "Mitigation: Separate pasted data from core instructions and ask AI to test counter-assumptions.",
+        "metricLabel": "Context Guardrail Effectiveness",
+        "metricPercent": 92,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "4": {
+    "moduleId": 4,
+    "animTitle": "Animation: Anonymization Gate (UU PDP & Indonesian Regulations)",
+    "animCaption": "Triage flow before sending a prompt to public AI: personal identifiers like National ID (NIK) and staff names are masked first in compliance with UU PDP No. 27/2022.",
+    "interactiveTitle": "Data Security Triage Simulation (UU PDP & SE Menkominfo)",
+    "interactiveSubtitle": "Select a data scenario below to check whether it can be processed directly by public AI or must be anonymized first.",
+    "kind": "triage",
+    "items": [
+      {
+        "id": "pii-hr",
+        "label": "List of NIK & Salaries for 15 Employees",
+        "shortTag": "Must Anonymize",
+        "summary": "Specific personal data including National ID (NIK), phone numbers, and salaries are classified as protected personal data under UU No. 27/2022.",
+        "example": "Replace with neutral codes like [Staff-A, Grade-3] before asking AI to draft an evaluation summary.",
+        "metricLabel": "PII Leak Risk Level",
+        "metricPercent": 92,
+        "tone": "rose"
+      },
+      {
+        "id": "patient-wa",
+        "label": "Customer Complaint Screenshot",
+        "shortTag": "Strip Identifiers",
+        "summary": "WhatsApp messages often contain full names, home addresses, or bank account numbers buried mid-paragraph.",
+        "example": "Remove identifying metadata first or use a local / zero-training enterprise tool.",
+        "metricLabel": "PII Leak Risk Level",
+        "metricPercent": 80,
+        "tone": "amber"
+      },
+      {
+        "id": "public-sop",
+        "label": "General Store Cleaning SOP Outline",
+        "shortTag": "Safe to Process",
+        "summary": "Contains no identifiable personal data or strategic company trade secrets.",
+        "example": "Still apply transparency principles & human review (SE Menkominfo No. 9/2023) before official approval.",
+        "metricLabel": "PII Leak Risk Level",
+        "metricPercent": 12,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "5": {
+    "moduleId": 5,
+    "animTitle": "Animation: 4D Framework & Impact-Implementation Matrix",
+    "animCaption": "Maps the 4 pillars of AI Fluency collaboration: choosing which tasks to hand off (Delegation), writing sharp instructions (Description), auditing results (Discernment), and upholding ethics (Diligence).",
+    "interactiveTitle": "Inspecting the 4 Pillars of the 4D Framework & Control Split",
+    "interactiveSubtitle": "Click each pillar to view its workflow focus and the human vs. AI responsibility split.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "d1",
+        "label": "D1: Delegation",
+        "shortTag": "Select Tasks",
+        "summary": "Deciding which tasks to delegate to AI using the Impact-Implementation Matrix to prioritize Quick Wins.",
+        "example": "Delegate initial drafts and note clustering; retain layoff, legal, and budget approval decisions.",
+        "metricLabel": "Human Strategic Control",
+        "metricPercent": 80,
+        "tone": "amber"
+      },
+      {
+        "id": "d2",
+        "label": "D2: Description",
+        "shortTag": "Describe Clearly",
+        "summary": "Overcoming AI memory limits by stating context, success criteria, output format, and desired style examples.",
+        "example": "Include audience context and maximum output length so responses stay concise.",
+        "metricLabel": "Specification Clarity",
+        "metricPercent": 88,
+        "tone": "sky"
+      },
+      {
+        "id": "d3",
+        "label": "D3: Discernment",
+        "shortTag": "Audit Output",
+        "summary": "Running a 3-layer audit: factual/numerical accuracy, argument logic, and tone appropriateness for the final reader.",
+        "example": "Ask AI to flag which claims require manual verification against original documents.",
+        "metricLabel": "Audit Thoroughness",
+        "metricPercent": 90,
+        "tone": "emerald"
+      },
+      {
+        "id": "d4",
+        "label": "D4: Diligence",
+        "shortTag": "Ethics & Safety",
+        "summary": "Ensuring sensitive data stays protected, avoiding copyright/UU PDP violations, and taking ownership of the final output shared with the team.",
+        "example": "Include a human review sign-off before reports are sent to clients or leadership.",
+        "metricLabel": "Compliance & Accountability",
+        "metricPercent": 95,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "6": {
+    "moduleId": 6,
+    "animTitle": "Before-After Effective Prompting Transformation Animation",
+    "animCaption": "How adding action verbs, Few-Shot examples, step-by-step decomposition (Prompt Chaining), and negative constraints increases output precision.",
+    "interactiveTitle": "Interactive Simulation: Assemble 4 Prompt Precision Boosters",
+    "interactiveSubtitle": "Activate each block below to see how a vague prompt transforms into a ready-to-use instruction.",
+    "kind": "layers",
+    "items": [
+      {
+        "id": "spec",
+        "label": "1. Action Verbs & Target Audience",
+        "shortTag": "+ Specific",
+        "summary": "Replace \"explain\" with measurable verbs such as \"audit 5 points\", \"compare in a table\", or \"outline execution steps\".",
+        "example": "\"Draft an executive summary for a retail store owner with 8 employees in clear, plain language.\"",
+        "metricPercent": 25,
+        "tone": "sky"
+      },
+      {
+        "id": "fewshot",
+        "label": "2. Few-Shot Examples (1-2 Examples)",
+        "shortTag": "+ Examples",
+        "summary": "Providing response style examples helps the model replicate structure and sentence length far more consistently.",
+        "example": "\"Example item format: [Issue] Delayed stock -> [Action] Set a T-3 day reminder.\"",
+        "metricPercent": 25,
+        "tone": "amber"
+      },
+      {
+        "id": "chain",
+        "label": "3. Step-by-Step Prompt Chaining",
+        "shortTag": "+ Step-by-Step",
+        "summary": "Instead of asking for a 10-page document at once, break it into stages: outline -> section drafts -> quality audit.",
+        "example": "\"Step 1: Create a 4-chapter outline first and wait for my confirmation before writing the content.\"",
+        "metricPercent": 23,
+        "tone": "emerald"
+      },
+      {
+        "id": "neg",
+        "label": "4. Negative Constraints & Strict Formatting",
+        "shortTag": "+ Exclusions",
+        "summary": "Eliminate rambling responses by explicitly stating what must be avoided.",
+        "example": "\"Do not use generic motivational jargon, limit to 150 words maximum, and display as 4 numbered points.\"",
+        "metricPercent": 22,
+        "tone": "rose"
+      }
+    ]
+  },
+  "7": {
+    "moduleId": 7,
+    "animTitle": "RCTF-A Prompting Formula Compiler Animation",
+    "animCaption": "Five core components (Role, Context, Task, Format, Action/Aim) assembled sequentially into a professional prompt blueprint.",
+    "interactiveTitle": "Explore the 5 Blocks of the RCTF-A Formula",
+    "interactiveSubtitle": "Click each letter of RCTF-A to learn its function, common mistakes, and example phrasing.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "r",
+        "label": "R - Role",
+        "shortTag": "Expert Persona",
+        "summary": "Defines the professional perspective and standard of rigor expected from the model's response.",
+        "example": "\"Act as a cafe operations consultant experienced in managing staff shifts.\"",
+        "metricLabel": "Tone & Terminology Accuracy",
+        "metricPercent": 75,
+        "tone": "amber"
+      },
+      {
+        "id": "c",
+        "label": "C - Context",
+        "shortTag": "Situation & Guardrails",
+        "summary": "Explains field conditions, team constraints, and anonymized data privacy boundaries so advice stays realistic.",
+        "example": "\"Our team consists of 4 anonymized staff [Staff-A..D] with operating hours from 08:00 to 22:00.\"",
+        "metricLabel": "Contextual Relevance",
+        "metricPercent": 86,
+        "tone": "sky"
+      },
+      {
+        "id": "t",
+        "label": "T - Task",
+        "shortTag": "Measurable Task",
+        "summary": "States one specific job with a clear starting point and completion boundary.",
+        "example": "\"Create a cashier and inventory handover checklist between the morning and evening shifts.\"",
+        "metricLabel": "Execution Clarity",
+        "metricPercent": 90,
+        "tone": "emerald"
+      },
+      {
+        "id": "f",
+        "label": "F - Format",
+        "shortTag": "Output Structure",
+        "summary": "Specifies the presentation structure such as a 4-column table, JSON, numbered checklist, or word count limit.",
+        "example": "\"Present in a 4-column table (Stage, Task, Person in Charge, Check) with a maximum of 10 rows.\"",
+        "metricLabel": "Ready for Immediate Use",
+        "metricPercent": 92,
+        "tone": "sky"
+      },
+      {
+        "id": "a",
+        "label": "A - Action / Aim",
+        "shortTag": "Purpose & Audience",
+        "summary": "Clarifies what decision the output supports and who the final reader is.",
+        "example": "\"Intended for the Shift Lead to review and approve at the Thursday afternoon briefing.\"",
+        "metricLabel": "Decision Impact",
+        "metricPercent": 96,
+        "tone": "rose"
+      }
+    ]
+  },
+  "8": {
+    "moduleId": 8,
+    "animTitle": "4D <-> RCTF-A Diagnostic Bridge Animation",
+    "animCaption": "Shows how AI output issues are traced back to the leaking 4D pillar and the specific RCTF-A block that needs fixing.",
+    "interactiveTitle": "Diagnostic Matrix: 4D <-> RCTF-A",
+    "interactiveSubtitle": "Select an output symptom below to see which 4D pillar and RCTF-A block must be fixed.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "d1-r",
+        "label": "Symptom: AI Guesses Facts / Overreaches Authority",
+        "shortTag": "D1 -> R & T",
+        "summary": "Delegation issue: the task requires current facts beyond the knowledge cutoff or human authority for decisions.",
+        "example": "Fix: Narrow Role (R) to a supporting analyst and ground Task (T) strictly in attached documents.",
+        "metricLabel": "Role Boundary Accuracy",
+        "metricPercent": 90,
+        "tone": "amber"
+      },
+      {
+        "id": "d2-c",
+        "label": "Symptom: Middle Rules Missed / Messy Format",
+        "shortTag": "D2 -> C, T, F, A",
+        "summary": "Description & Lost in the Middle issue: context is too dense, causing constraints in the middle to be ignored.",
+        "example": "Fix: Place Format (F) and Aim (A) rules at the end and organize Context (C) into bullet points.",
+        "metricLabel": "Instruction Compliance",
+        "metricPercent": 92,
+        "tone": "sky"
+      },
+      {
+        "id": "d3-t",
+        "label": "Symptom: Fluent Answer with Hallucinations",
+        "shortTag": "D3 -> Audit T & F",
+        "summary": "Discernment issue: output fails to separate verified facts from gap-filling assumptions.",
+        "example": "Fix: Add an \"Assumptions Used\" column in Format (F) so humans can audit it easily.",
+        "metricLabel": "Ease of Verification",
+        "metricPercent": 94,
+        "tone": "emerald"
+      },
+      {
+        "id": "d4-c",
+        "label": "Symptom: Sensitive Data Sent to AI",
+        "shortTag": "D4 -> Context Guardrails",
+        "summary": "Diligence issue: pasting raw national ID numbers, emails, or contract secrets directly into Context (C).",
+        "example": "Fix: Apply anonymization [Code-A] in Context (C) before running the prompt.",
+        "metricLabel": "UU PDP Security",
+        "metricPercent": 98,
+        "tone": "rose"
+      }
+    ]
+  },
+  "9": {
+    "moduleId": 9,
+    "animTitle": "Google Gemini Environment Architecture Animation",
+    "animCaption": "Synergy of integrated Workspace (@Drive/@Gmail/@Docs), Canvas editing panel, custom Gems, and Deep Research & Deep Think in one workflow.",
+    "interactiveTitle": "Google Gemini Core Feature Map",
+    "interactiveSubtitle": "Click a Gemini ecosystem component below to learn when it is most effective to use.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "workspace",
+        "label": "@Workspace Integration",
+        "shortTag": "Gmail & Drive",
+        "summary": "Pulls context directly from Google Docs files, Sheets tables, or Gmail threads without manual copy-pasting.",
+        "example": "Type \"@Google Drive summarize action items from the Proposal Q3 file\" in chat.",
+        "metricLabel": "Context Efficiency",
+        "metricPercent": 90,
+        "tone": "sky"
+      },
+      {
+        "id": "canvas",
+        "label": "Canvas Split Panel",
+        "shortTag": "Direct Editing",
+        "summary": "Separates the chat column on the left from a document or code preview on the right that can be partially highlighted.",
+        "example": "Highlight the 3rd paragraph in Canvas and adjust its length or tone without regenerating the whole document.",
+        "metricLabel": "Iteration Speed",
+        "metricPercent": 88,
+        "tone": "amber"
+      },
+      {
+        "id": "gems",
+        "label": "Gems & Persistent Instructions",
+        "shortTag": "Custom Assistant",
+        "summary": "Saves an RCTF-A persona along with reference guide documents so you and your team can reuse it repeatedly.",
+        "example": "Create a \"Store SOP Editor\" Gem with internal standard templates attached.",
+        "metricLabel": "Team Consistency",
+        "metricPercent": 85,
+        "tone": "emerald"
+      },
+      {
+        "id": "research",
+        "label": "Deep Research & Deep Think",
+        "shortTag": "Heavy Analysis",
+        "summary": "Builds multi-step web search plans with clear sources or breaks down complex logic and strategy problems.",
+        "example": "Use it to compile industry market research complete with reference links per finding.",
+        "metricLabel": "Research Depth",
+        "metricPercent": 94,
+        "tone": "sky"
+      }
+    ]
+  },
+  "10": {
+    "moduleId": 10,
+    "animTitle": "OpenAI ChatGPT Ecosystem Animation",
+    "animCaption": "Demonstrates memory isolation in Projects, focused revisions via Canvas, multi-source Deep Research, and Custom GPT / MCP Apps connectors.",
+    "interactiveTitle": "ChatGPT Environment Core Feature Map",
+    "interactiveSubtitle": "Click a ChatGPT component to understand project memory isolation and how to control data privacy.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "projects",
+        "label": "Isolated Projects",
+        "shortTag": "Memory Folders",
+        "summary": "Groups chat history, reference files, and Custom Instructions in one container so context never mixes across clients.",
+        "example": "Separate \"Client A Project\" and \"Internal Research Project\" to maintain context boundaries.",
+        "metricLabel": "Context Isolation",
+        "metricPercent": 92,
+        "tone": "emerald"
+      },
+      {
+        "id": "canvas-gpt",
+        "label": "ChatGPT Canvas",
+        "shortTag": "Inline Edit",
+        "summary": "Side editor for rewriting specific paragraphs, checking grammar, or reviewing bugs in code blocks.",
+        "example": "Select a section of an article and request a reading-level adjustment for beginners.",
+        "metricLabel": "Revision Precision",
+        "metricPercent": 87,
+        "tone": "sky"
+      },
+      {
+        "id": "deep-res",
+        "label": "Deep Research & Voice",
+        "shortTag": "Web Synthesis",
+        "summary": "Runs autonomous web searches for several minutes to compile a structured report complete with citations.",
+        "example": "Compare the latest SME export regulations across 3 destination countries.",
+        "metricLabel": "Source Coverage",
+        "metricPercent": 90,
+        "tone": "amber"
+      },
+      {
+        "id": "privacy",
+        "label": "Temporary Chat & Memory",
+        "shortTag": "Privacy Controls",
+        "summary": "Temporary chat mode that does not save long-term history, plus full control over account memory.",
+        "example": "Enable Temporary Chat when testing a one-off sensitive scenario.",
+        "metricLabel": "Data Control",
+        "metricPercent": 95,
+        "tone": "rose"
+      }
+    ]
+  },
+  "11": {
+    "moduleId": 11,
+    "animTitle": "Anthropic Claude Ecosystem Animation",
+    "animCaption": "Claude workflow: high-capacity Projects, Artifacts live preview panel (HTML/React/SVG), consistent Styles, and Extended Thinking.",
+    "interactiveTitle": "Claude Environment Core Feature Map",
+    "interactiveSubtitle": "Click a Claude component to explore the benefits of the Artifacts panel, Styles, and context window efficiency.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "artifacts",
+        "label": "Artifacts Live Preview",
+        "shortTag": "UI/Doc Preview",
+        "summary": "Displays HTML/React code outputs, SVG diagrams, or long documents interactively in the right-hand panel.",
+        "example": "Request a simple margin calculator or flowchart, then test the result directly in the right panel.",
+        "metricLabel": "Prototyping Speed",
+        "metricPercent": 95,
+        "tone": "sky"
+      },
+      {
+        "id": "styles",
+        "label": "Styles & Writing Tone",
+        "shortTag": "Tone Consistency",
+        "summary": "Style presets (Formal, Concise, Explanatory, or Custom) to keep sentence structure aligned with team standards.",
+        "example": "Choose Concise for executive memos or create a custom style from 2 samples of your writing.",
+        "metricLabel": "Tone Alignment",
+        "metricPercent": 89,
+        "tone": "emerald"
+      },
+      {
+        "id": "thinking",
+        "label": "Extended Thinking",
+        "shortTag": "Step-by-Step Reasoning",
+        "summary": "The model builds step-by-step reasoning transparently before concluding with a final answer.",
+        "example": "Ideal for spotting logic gaps in contracts, debugging, or architecture planning.",
+        "metricLabel": "Logical Precision",
+        "metricPercent": 92,
+        "tone": "amber"
+      },
+      {
+        "id": "context-hygiene",
+        "label": "Projects & Context Hygiene",
+        "shortTag": "Token Efficiency",
+        "summary": "Leverages large context in Projects while regularly opening a new chat per task to keep attention sharp.",
+        "example": "Use a separate chat when switching topics so old history does not weigh down the context window.",
+        "metricLabel": "Context Efficiency",
+        "metricPercent": 90,
+        "tone": "sky"
+      }
+    ]
+  },
+  "12": {
+    "moduleId": 12,
+    "animTitle": "NotebookLM & Grounded AI Animation",
+    "animCaption": "PDF/Docs sources are locked in the Grounded Engine so every answer includes clickable citation numbers and can be turned into an Audio/Video Overview.",
+    "interactiveTitle": "Grounded AI & Multi-Output Studio Flow",
+    "interactiveSubtitle": "Click each stage in NotebookLM to see how citations preserve document research accuracy.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "sources",
+        "label": "1. Primary Source Curation",
+        "shortTag": "PDF / Docs / Link",
+        "summary": "Check only relevant sources in the left panel. NotebookLM treats those documents as the boundary of truth.",
+        "example": "Upload the UU PDP text, company SOPs, and lecture slide copies into a single notebook.",
+        "metricLabel": "Source Purity",
+        "metricPercent": 95,
+        "tone": "emerald"
+      },
+      {
+        "id": "citations",
+        "label": "2. Grounded Answers + Citations [1]",
+        "shortTag": "Jump to Page",
+        "summary": "Every claim includes a citation number that, when clicked, directly highlights the original quoted paragraph in the document.",
+        "example": "If information is not in the files, the system refuses to fabricate answers from outside sources.",
+        "metricLabel": "Hallucination Resistance",
+        "metricPercent": 94,
+        "tone": "amber"
+      },
+      {
+        "id": "audio-video",
+        "label": "3. Audio & Video Overview",
+        "shortTag": ">50 Languages",
+        "summary": "Transforms dense report collections into a two-host audio discussion or a narrated visual summary.",
+        "example": "Set the Audio Overview focus to cover only contract risk points in Indonesian.",
+        "metricLabel": "Material Retention",
+        "metricPercent": 86,
+        "tone": "sky"
+      },
+      {
+        "id": "mindmap",
+        "label": "4. Mind Map & Study Guide",
+        "shortTag": "Concept Map",
+        "summary": "Generates an inter-chapter relationship map that can be expanded branch by branch into structured study notes.",
+        "example": "Export key notes from chat into a new Source or a team study guide.",
+        "metricLabel": "Knowledge Structuring",
+        "metricPercent": 88,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "13": {
+    "moduleId": 13,
+    "animTitle": "Google AI Studio Animation: PRD (Feature Spec) -> JSON -> Build Mode",
+    "animCaption": "Technical workflow from System Instructions (fixed role rules) & Search Grounding to drafting a PRD (Product Requirements Document), strict JSON schema (Structured Outputs), and Build Mode.",
+    "interactiveTitle": "Google AI Studio Production Pipeline",
+    "interactiveSubtitle": "Click each stage to understand how a test prompt transforms into a structured app or API.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "workbench",
+        "label": "1. System Instructions & Parameters (Settings)",
+        "shortTag": "Workbench",
+        "summary": "Set permanent system rules, keep Temperature (word variation level) low for consistency, and enable Search Grounding (web fact lookup) when live data is needed.",
+        "example": "Use a System Instruction to lock the assistant's language and authority boundaries.",
+        "metricLabel": "Model Behavior Control",
+        "metricPercent": 88,
+        "tone": "sky"
+      },
+      {
+        "id": "prd",
+        "label": "2. PRD & Artifact Drafting",
+        "shortTag": "Product Blueprint",
+        "summary": "Translate business requirements into a Product Requirements Document: target users, screen flows, and acceptance criteria.",
+        "example": "Break the PRD down into User Stories, database table schemas, and a list of test scenarios.",
+        "metricLabel": "Spec Readiness",
+        "metricPercent": 90,
+        "tone": "amber"
+      },
+      {
+        "id": "json",
+        "label": "3. Structured Outputs (JSON)",
+        "shortTag": "Strict Schema",
+        "summary": "Forces the model to return data matching the specified JSON Schema (strict data format pattern) so it can be safely processed by the frontend/backend.",
+        "example": "Guarantees that the \"prioritas\", \"judul\", and \"estimasi\" fields always have valid data types.",
+        "metricLabel": "API Format Validity",
+        "metricPercent": 97,
+        "tone": "emerald"
+      },
+      {
+        "id": "build",
+        "label": "4. Build Mode & Cloud Deploy",
+        "shortTag": "Firebase / Run",
+        "summary": "Builds a web app prototype directly from AI Studio and continues it in Firebase Studio or Google Cloud Run.",
+        "example": "Test the prototype internally first before placing the API key in a secure production backend.",
+        "metricLabel": "Speed to Production",
+        "metricPercent": 84,
+        "tone": "sky"
+      }
+    ]
+  },
+  "14": {
+    "moduleId": 14,
+    "animTitle": "MCP Connector Architecture & Permission Safety Animation",
+    "animCaption": "Demonstrates the Model Context Protocol (MCP) standard connecting AI hosts to external tools with Read-Only guardrails, Elicitation (human permission pop-up pause), and anti-injection protections.",
+    "interactiveTitle": "Connector (MCP) Permission Safety Simulation",
+    "interactiveSubtitle": "Compare the risk level (Blast Radius) across Read-Only, Write + Confirmation, and Unrestricted Access modes.",
+    "kind": "triage",
+    "items": [
+      {
+        "id": "readonly",
+        "label": "Mode 1: Read-Only Default",
+        "shortTag": "Low Risk",
+        "summary": "AI may only search and read summaries from Drive, Notion, or Calendar without permission to modify or delete data.",
+        "example": "Suitable for 80% of daily workflows such as summarizing meeting minutes.",
+        "metricLabel": "Potential Blast Radius",
+        "metricPercent": 18,
+        "tone": "emerald"
+      },
+      {
+        "id": "elicitation",
+        "label": "Mode 2: Read + Write with Elicitation",
+        "shortTag": "Controlled",
+        "summary": "Every write action (sending an email, creating a ticket, editing a cell) must first show a human confirmation dialog.",
+        "example": "The model prepares an email reply draft, but the \"Send\" button only executes after user approval.",
+        "metricLabel": "Potential Blast Radius",
+        "metricPercent": 40,
+        "tone": "amber"
+      },
+      {
+        "id": "unrestricted",
+        "label": "Mode 3: Auto-Write Without Confirmation",
+        "shortTag": "High Risk",
+        "summary": "If an external document contains prompt injection text (hidden trap instructions), the agent can unknowingly execute data deletions or exfiltration.",
+        "example": "Avoid modes without human approval on production data or outgoing emails.",
+        "metricLabel": "Potential Blast Radius",
+        "metricPercent": 94,
+        "tone": "rose"
+      }
+    ]
+  },
+  "15": {
+    "moduleId": 15,
+    "animTitle": "Progressive Loading in SKILL.md Animation",
+    "animCaption": "How the Skill system loads only lightweight metadata upfront (~100 tokens), then reads the full SOP and scripts only when a trigger topic matches.",
+    "interactiveTitle": "3-Tier Progressive Loading Inspector (SKILL.md)",
+    "interactiveSubtitle": "Click each loading tier to see why dozens of Skills can be installed without wasting the context window.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "tier1",
+        "label": "Tier 1: YAML Frontmatter (~100 tokens)",
+        "shortTag": "Always Scanned",
+        "summary": "Contains only the trigger name and description. Consumes very few tokens even when you install many Skills at once.",
+        "example": "\"description: Audit MSME contract clauses for UU PDP risks and late-payment penalties.\"",
+        "metricLabel": "Initial Token Load",
+        "metricPercent": 12,
+        "tone": "emerald"
+      },
+      {
+        "id": "tier2",
+        "label": "Tier 2: SOP Instructions (SKILL.md Body)",
+        "shortTag": "Loaded on Match",
+        "summary": "Detailed workflow steps, style rules, and table formats are loaded into context only when a user request triggers the Skill description.",
+        "example": "Keeps the context clean from SOPs that are currently irrelevant to the chat.",
+        "metricLabel": "Active Context Usage",
+        "metricPercent": 52,
+        "tone": "amber"
+      },
+      {
+        "id": "tier3",
+        "label": "Tier 3: Supporting Scripts & Templates",
+        "shortTag": "On-Demand",
+        "summary": "Python/Node scripts or long reference files are only read or executed when an SOP step requires them.",
+        "example": "Example: executing a table validator script without placing all of its code into the main prompt.",
+        "metricLabel": "Total Context Efficiency",
+        "metricPercent": 95,
+        "tone": "sky"
+      }
+    ]
+  },
+  "16": {
+    "moduleId": 16,
+    "animTitle": "Plugin Animation = Composite Bundle & Security Audit",
+    "animCaption": "Shows how modern Plugins unify MCP Connectors, SKILL.md guides, and UI/Command interfaces, and must pass a least-privilege audit.",
+    "interactiveTitle": "Plugin Bundle Anatomy & Audit Checklist",
+    "interactiveSubtitle": "Click each Plugin component to see its role and what must be audited before installation.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "comp-mcp",
+        "label": "Component 1: Connector (MCP Server)",
+        "shortTag": "Data Access",
+        "summary": "Connects AI to real systems (CRM, spreadsheets, repositories) via authorized APIs and credentials.",
+        "example": "Audit: Check whether the plugin requests Read+Write permissions when it only needs to read summaries.",
+        "metricLabel": "Data Security Impact",
+        "metricPercent": 85,
+        "tone": "sky"
+      },
+      {
+        "id": "comp-skill",
+        "label": "Component 2: SKILL.md Package",
+        "shortTag": "Expert SOP",
+        "summary": "Packages workflows and response standards so the model uses tools in the proper sequence.",
+        "example": "Audit: Ensure the Skill instructions align with your organization's policies.",
+        "metricLabel": "Consistency Quality",
+        "metricPercent": 88,
+        "tone": "amber"
+      },
+      {
+        "id": "comp-ui",
+        "label": "Component 3: UI Panel & Slash Command",
+        "shortTag": "User Experience",
+        "summary": "Provides quick buttons, interactive table views, or /slash commands so non-technical users can adopt it easily.",
+        "example": "Audit: Verify the official publisher in the Gemini, GPT, or Claude Marketplace before enabling.",
+        "metricLabel": "Team Adoption Ease",
+        "metricPercent": 92,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "17": {
+    "moduleId": 17,
+    "animTitle": "AI Landscape Map & Ecosystem Projection Animation",
+    "animCaption": "Compares current ecosystem strengths and projections toward the Hybrid NPU (combined on-device & cloud AI chips) & Agentic Enterprise (autonomous work agents) era: Google Flow & Muse AI for visuals, Duck.ai for privacy, Qwen/Hugging Face open-weight, Antigravity & OpenRouter.",
+    "interactiveTitle": "Modern AI Landscape Tool Recommendation Router",
+    "interactiveSubtitle": "Select your work priority to match the best-fitting platform in the AI ecosystem from today through 2030.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "creative-flow",
+        "label": "Video & Visual Content Production",
+        "shortTag": "Google Flow / Muse",
+        "summary": "Google Flow is built for cinematic video scene control & character consistency; Muse AI supports rapid visual content creation.",
+        "example": "Use for creating product campaign assets and sequential visual storyboards.",
+        "metricLabel": "Creative Media Fit",
+        "metricPercent": 94,
+        "tone": "rose"
+      },
+      {
+        "id": "privacy-duck",
+        "label": "Fast Research Without Account Tracking",
+        "shortTag": "Duck.ai",
+        "summary": "Privacy-focused multi-model chat interface that does not use conversations to train public models.",
+        "example": "Useful when you need to quickly compare answers across different models without complex logins.",
+        "metricLabel": "Session Privacy Level",
+        "metricPercent": 92,
+        "tone": "emerald"
+      },
+      {
+        "id": "open-qwen",
+        "label": "Open-Weight & Local Custom Models",
+        "shortTag": "Qwen / Hugging Face",
+        "summary": "Qwen (Alibaba) and the Hugging Face Hub ecosystem enable self-hosting on private servers so data stays 100% internal.",
+        "example": "Check the latest open-weight rankings & licenses on Hugging Face before choosing a local model.",
+        "metricLabel": "Infrastructure Independence",
+        "metricPercent": 96,
+        "tone": "sky"
+      },
+      {
+        "id": "agent-router",
+        "label": "Agentic Coding & Multi-Model API",
+        "shortTag": "Antigravity / OpenRouter",
+        "summary": "Antigravity runs step-by-step coding automation, while OpenRouter provides a single API gateway for cost & reliability routing across multiple LLMs.",
+        "example": "Use OpenRouter to measure real token costs across providers in one dashboard.",
+        "metricLabel": "Engineering Flexibility",
+        "metricPercent": 95,
+        "tone": "amber"
+      }
+    ]
+  },
+  "18": {
+    "moduleId": 18,
+    "animTitle": "Human-in-the-Loop Productivity & 30-60-90 Plan Animation",
+    "animCaption": "Balances fast AI drafting (~70%) with final human judgment (~30%) while executing phased adoption from day 1 to day 90.",
+    "interactiveTitle": "Time Allocation Simulation & 30-60-90 Day Adoption Plan",
+    "interactiveSubtitle": "Click an adoption phase to see concrete steps to boost productivity without sacrificing accuracy.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "hitl",
+        "label": "Human-in-the-Loop Principle (70/30)",
+        "shortTag": "Reclaim the Clock",
+        "summary": "Let AI draft the initial 70% outline (meeting notes, routine emails, slide structure), then focus on polishing the final 30% quality.",
+        "example": "Saves initial writing time while keeping factual accountability with humans.",
+        "metricLabel": "Draft Time Savings Potential",
+        "metricPercent": 70,
+        "tone": "amber"
+      },
+      {
+        "id": "d30",
+        "label": "Days 1-30: Personal Prompt Library",
+        "shortTag": "Foundation Phase",
+        "summary": "Collect 5-10 top RCTF-A or CLEAR templates for your most time-consuming weekly tasks.",
+        "example": "Save templates in notes or Gems/Projects so you don't type instructions from scratch every day.",
+        "metricLabel": "Work Habit Readiness",
+        "metricPercent": 45,
+        "tone": "sky"
+      },
+      {
+        "id": "d60",
+        "label": "Days 31-60: Workflow Automation",
+        "shortTag": "Gamma + Sheets",
+        "summary": "Combine structured research, spreadsheet processing, and visual slide creation with UU PDP anonymization filters.",
+        "example": "Turn monthly report summaries into structured presentation decks in minutes.",
+        "metricLabel": "Cross-Tool Workflow Efficiency",
+        "metricPercent": 75,
+        "tone": "emerald"
+      },
+      {
+        "id": "d90",
+        "label": "Days 61-90: Team Standardization & Audit",
+        "shortTag": "Team Scale",
+        "summary": "Share prompt libraries & output audit checklists with teammates, then measure hours saved & revision reductions.",
+        "example": "Conduct regular reviews so the whole team applies consistent data ethics and fact validation.",
+        "metricLabel": "Team Productivity Impact",
+        "metricPercent": 95,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "19": {
+    "moduleId": 19,
+    "animTitle": "Map of 50 AI Terms: From Data to Human Oversight",
+    "animCaption": "The AI Compendium organizes 50 core terms into 4 interconnected layers so beginners grasp AI mechanics holistically.",
+    "interactiveTitle": "Explore 4 Architectural Layers of the AI Compendium",
+    "interactiveSubtitle": "Click each layer to review core vocabulary roles before testing your recall in Case Studies & the Drag-and-Drop Quiz.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "c-foundation",
+        "label": "Layer 1: Basics & Data (01-17)",
+        "shortTag": "Foundation",
+        "summary": "AI systems combine data, clean labeled datasets free of bias, and Machine Learning / Neural Network algorithms to learn patterns.",
+        "example": "Cat/Dog labeled photos and removing sample bias ensure the model is fair from the start.",
+        "metricLabel": "Foundation Readiness Weight",
+        "metricPercent": 35,
+        "tone": "sky"
+      },
+      {
+        "id": "c-training",
+        "label": "Layer 2: Training & Honest Testing (18-27)",
+        "shortTag": "Training -> Test",
+        "summary": "Parameters (internal weight settings) are tuned via Training Data (Supervised/Unsupervised/RL +1/-1), refined via Validation Data, then honestly evaluated with Test Data before Inference (serving real inputs).",
+        "example": "Test Data is like a final exam paper that is never opened during practice.",
+        "metricLabel": "Model Validity",
+        "metricPercent": 60,
+        "tone": "amber"
+      },
+      {
+        "id": "c-genai",
+        "label": "Layer 3: Generative AI & RAG (28-37)",
+        "shortTag": "LLM & Context",
+        "summary": "Prompt Engineering guides LLMs to process tokens within the Context Window (conversation memory). Embeddings (semantic numeric coordinates) & Vector Databases enable RAG (reference document retrieval) to fetch trusted facts.",
+        "example": "RAG makes the assistant consult company SOP documents first before answering questions.",
+        "metricLabel": "Source-Grounded Accuracy",
+        "metricPercent": 80,
+        "tone": "emerald"
+      },
+      {
+        "id": "c-governance",
+        "label": "Layer 4: Agents, Safety & Oversight (38-50)",
+        "shortTag": "Human Control",
+        "summary": "Multimodal AI (text/image/audio) and AI Agents with Tool Use must be governed by Model Evaluation, Explainability (reasoning behind AI answers), Hallucination prevention, AI Ethics/Safety, and Human Oversight.",
+        "example": "Autopilot aids speed, but the Review & Stop controls remain in human hands.",
+        "metricLabel": "Governance Maturity",
+        "metricPercent": 100,
+        "tone": "emerald"
+      }
+    ]
+  },
+  "20": {
+    "moduleId": 20,
+    "animTitle": "Map of 20 AI Tool Categories & Free-to-Upgrade Selection Framework",
+    "animCaption": "Maps 100+ AI tool options across work domains while applying 4 mandatory checks before paying for a subscription.",
+    "interactiveTitle": "4-Step Simulation for Choosing Tools by Task",
+    "interactiveSubtitle": "Click each selection step below to see what to evaluate across the 20 AI Tool categories.",
+    "kind": "steps",
+    "items": [
+      {
+        "id": "t-need",
+        "label": "01 · Pick a Specific Need",
+        "shortTag": "Anti-FOMO",
+        "summary": "Start from the task type: scientific paper research (Consensus/Elicit), PDF dialogue (NotebookLM), quick slides (Gamma), or web prototypes (Lovable/Bolt/v0).",
+        "example": "Don't use a raw text chatbot for every task when a citation-backed specialist tool exists.",
+        "metricLabel": "Tool Selection Precision",
+        "metricPercent": 40,
+        "tone": "sky"
+      },
+      {
+        "id": "t-free",
+        "label": "02 · Test Free / Freemium Plans",
+        "shortTag": "Zero Upfront Cost",
+        "summary": "Use free tier limits across 2-3 top candidate tools to complete one real task from your work.",
+        "example": "Compare NotebookLM vs ChatPDF or DeepL vs Google Translate on your team's actual drafts.",
+        "metricLabel": "Trial Efficiency",
+        "metricPercent": 65,
+        "tone": "amber"
+      },
+      {
+        "id": "t-verify",
+        "label": "03 · Verify Results & Compliance",
+        "shortTag": "Quality & Permission Check",
+        "summary": "Open original source links for research figures, audit Coding Assistant code security, ask consent before recording meetings, and verify data formulas.",
+        "example": "AI speeds up drafting and discovery, but decisions & validation remain human responsibilities.",
+        "metricLabel": "Output Reliability",
+        "metricPercent": 85,
+        "tone": "emerald"
+      },
+      {
+        "id": "t-upgrade",
+        "label": "04 · Upgrade Only When Needed",
+        "shortTag": "4 Mandatory Checks",
+        "summary": "Before subscribing to a paid plan, check 4 things: Usage quota, Clean export (no watermark), Commercial license, and Regional availability.",
+        "example": "If free quotas already cover 2 meetings per week, you don't need an expensive license.",
+        "metricLabel": "Budget Savings",
+        "metricPercent": 100,
+        "tone": "emerald"
+      }
+    ]
+  }
+}

@@ -16,15 +16,17 @@ const CapstoneModal = React.lazy(() => import('./components/CapstoneModal').then
 const UserProfileModal = React.lazy(() => import('./components/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
 const NotesModal = React.lazy(() => import('./components/NotesModal').then(m => ({ default: m.NotesModal })));
 const GlossaryModal = React.lazy(() => import('./components/GlossaryModal').then(m => ({ default: m.GlossaryModal })));
+const SelfStudyModal = React.lazy(() => import('./components/SelfStudyModal').then(m => ({ default: m.SelfStudyModal })));
 
 import { useTierAccess, isLocalDevEnv } from './hooks/useTierAccess';
 import { useEscapeKey } from './hooks/useEscapeKey';
 import { BADGES_LIST } from './lib/achievementsData';
 import { FloatingXpNotification, FloatingXpItem } from './components/FloatingXpNotification';
 import { getLocalDateString, getDaysDifference, isCertificateEligible, normalizeModuleScore, normalizeModuleScores } from './lib/gamification';
-import { Compass, CheckCircle2, Clock, Lock, Award, X } from 'lucide-react';
+import { Compass, CheckCircle2, Clock, Lock, Award, X, BookOpenCheck, BookOpen, NotebookPen, Trophy, ExternalLink } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Language, LanguageContext, translate } from './i18n/translations';
+import { ContentLocaleProvider } from './i18n/contentRegistry';
 
 import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
 
@@ -258,6 +260,7 @@ export default function App() {
   const [notesInitialModuleId, setNotesInitialModuleId] = useState<number | null>(null);
   const [glossaryOpen, setGlossaryOpen] = useState<boolean>(false);
   const [glossaryInitialModuleId, setGlossaryInitialModuleId] = useState<number | null>(null);
+  const [selfStudyOpen, setSelfStudyOpen] = useState<boolean>(false);
   const [appNotice, setAppNotice] = useState<{ title: string; message: string } | null>(null);
   const [milestoneModalState, setMilestoneModalState] = useState<{ isOpen: boolean; tierCompleted: 'tier1' | 'tier2' }>({
     isOpen: false,
@@ -583,6 +586,15 @@ export default function App() {
             }
           }
 
+          const mergedModuleRevisits: Record<number, number> = { ...(prev.moduleRevisits || {}) };
+          if (cloudData.moduleRevisits && typeof cloudData.moduleRevisits === 'object') {
+            for (const [k, v] of Object.entries(cloudData.moduleRevisits as Record<string, number>)) {
+              const modId = Number(k);
+              const count = Number(v) || 0;
+              mergedModuleRevisits[modId] = Math.max(mergedModuleRevisits[modId] || 0, count);
+            }
+          }
+
           const mergedXp = Math.max(Number(prev.xp || 0), Number(cloudData.xp || 0));
           const mergedStreakDays = Math.max(Number(prev.streakDays || 1), Number(cloudData.streakDays || 1));
           const mergedCurrentModuleId = Math.max(Number(prev.currentModuleId || 1), Number(cloudData.currentModuleId || 1));
@@ -621,6 +633,7 @@ export default function App() {
               completedCheckpoints: mergedCompletedCheckpoints,
               openedChests: mergedOpenedChests,
               moduleScores: mergedModuleScores,
+              moduleRevisits: mergedModuleRevisits,
               learningNotes: mergedLearningNotes,
               xp: mergedXp,
               streakDays: mergedStreakDays,
@@ -639,6 +652,7 @@ export default function App() {
             completedCheckpoints: mergedCompletedCheckpoints,
             openedChests: mergedOpenedChests,
             moduleScores: mergedModuleScores,
+            moduleRevisits: mergedModuleRevisits,
             learningNotes: mergedLearningNotes,
             dailyXpHistory: mergedDailyXp,
             dailyMinutesHistory: mergedDailyMins,
@@ -872,8 +886,11 @@ export default function App() {
       progress.completedModules.includes(moduleId - 1);
     if (!isUnlocked) {
       setAppNotice({
-        title: `Modul ${moduleId} Belum Terbuka`,
-        message: `Selesaikan kuis Modul ${moduleId - 1} terlebih dahulu sebelum membuka Modul ${moduleId}.`,
+        title: language === 'en' ? `Module ${moduleId} Locked` : `Modul ${moduleId} Belum Terbuka`,
+        message:
+          language === 'en'
+            ? `Complete Module ${moduleId - 1} quiz first before opening Module ${moduleId}.`
+            : `Selesaikan kuis Modul ${moduleId - 1} terlebih dahulu sebelum membuka Modul ${moduleId}.`,
       });
       return;
     }
@@ -889,16 +906,6 @@ export default function App() {
     }));
     setActiveTab('module');
   }, [progress.isExpired, progress.userTier, progress.completedModules, canAccessModule]);
-
-  const handleIncrementRevisit = useCallback((moduleId: number) => {
-    setProgress((prev) => ({
-      ...prev,
-      moduleRevisits: {
-        ...(prev.moduleRevisits || {}),
-        [moduleId]: ((prev.moduleRevisits || {})[moduleId] || 0) + 1,
-      },
-    }));
-  }, []);
 
   const handleAwardXp = useCallback((amount: number, label: string) => {
     const todayStr = getLocalDateString();
@@ -1152,14 +1159,22 @@ export default function App() {
       }
 
       setAppNotice({
-        title: 'Pembayaran Belum Berhasil',
-        message: res?.message || res?.error || 'Gagal membuat halaman pembayaran. Silakan coba lagi.',
+        title: language === 'en' ? 'Payment Failed' : 'Pembayaran Belum Berhasil',
+        message:
+          res?.message ||
+          res?.error ||
+          (language === 'en'
+            ? 'Failed to create payment checkout page. Please try again.'
+            : 'Gagal membuat halaman pembayaran. Silakan coba lagi.'),
       });
     } catch (err) {
       console.error('Payment checkout error:', err);
       setAppNotice({
-        title: 'Terjadi Kesalahan Transaksi',
-        message: 'Terjadi kesalahan saat memproses transaksi. Silakan coba lagi beberapa saat.',
+        title: language === 'en' ? 'Transaction Error' : 'Terjadi Kesalahan Transaksi',
+        message:
+          language === 'en'
+            ? 'An error occurred while processing the transaction. Please try again shortly.'
+            : 'Terjadi kesalahan saat memproses transaksi. Silakan coba lagi beberapa saat.',
       });
     } finally {
       setIsPaymentLoading(false);
@@ -1284,6 +1299,7 @@ export default function App() {
   const hasTopmostModal = Boolean(
     appNotice ||
     invoiceModalOpen ||
+    selfStudyOpen ||
     notesModalOpen ||
     userProfileModalOpen ||
     expiredModalOpen ||
@@ -1298,6 +1314,7 @@ export default function App() {
   useEscapeKey(hasTopmostModal, () => {
     if (appNotice) setAppNotice(null);
     else if (invoiceModalOpen) setInvoiceModalOpen(false);
+    else if (selfStudyOpen) setSelfStudyOpen(false);
     else if (notesModalOpen) setNotesModalOpen(false);
     else if (userProfileModalOpen) setUserProfileModalOpen(false);
     else if (expiredModalOpen) setExpiredModalOpen(false);
@@ -1349,8 +1366,11 @@ export default function App() {
     const requiredCount = 20;
     if (completedCount < requiredCount) {
       setAppNotice({
-        title: 'Pengumpulan Capstone Project Terkunci',
-        message: `Selesaikan seluruh ${requiredCount} modul pembelajaran (100%) terlebih dahulu. Progres Anda saat ini: ${completedCount}/${requiredCount} modul (${Math.round((completedCount / requiredCount) * 100)}%).`,
+        title: language === 'en' ? 'Capstone Project Submission Locked' : 'Pengumpulan Capstone Project Terkunci',
+        message:
+          language === 'en'
+            ? `Complete all ${requiredCount} learning modules (100%) first. Current progress: ${completedCount}/${requiredCount} modules (${Math.round((completedCount / requiredCount) * 100)}%).`
+            : `Selesaikan seluruh ${requiredCount} modul pembelajaran (100%) terlebih dahulu. Progres Anda saat ini: ${completedCount}/${requiredCount} modul (${Math.round((completedCount / requiredCount) * 100)}%).`,
       });
       return;
     }
@@ -1372,6 +1392,9 @@ export default function App() {
     setGlossaryOpen(true);
   }, []);
   const handleCloseGlossary = useCallback(() => setGlossaryOpen(false), []);
+
+  const handleOpenSelfStudy = useCallback(() => setSelfStudyOpen(true), []);
+  const handleCloseSelfStudy = useCallback(() => setSelfStudyOpen(false), []);
 
   const handleUpsertNote = useCallback((note: UserLearningNote) => {
     setProgress((prev) => {
@@ -1523,6 +1546,7 @@ export default function App() {
 
   return (
  <LanguageContext.Provider value={language}>
+ <ContentLocaleProvider language={language}>
  <div className="app-shell min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] selection:bg-[#ffb034] selection:text-slate-950">
       {/* Header */}
       <Header
@@ -1534,15 +1558,13 @@ export default function App() {
         activeTab={activeTab === 'module' ? 'path' : activeTab}
         onSelectTab={handleSelectTab}
         onLogout={handleLogout}
-        onOpenCertificate={handleOpenCertificateSection}
+        onOpenCertificate={allModulesCompleted ? () => handleOpenCertificateModal() : handleOpenCertificateSection}
         onOpenStreakModal={handleOpenStreakModal}
         onOpenAchievements={handleOpenAchievements}
-        onAwardXp={handleAwardXp}
         onOpenUpgradeModal={handleOpenUpgradeModal}
         onOpenInvoice={handleOpenInvoiceModal}
         onOpenUserProfile={handleOpenUserProfile}
         onOpenNotes={() => handleOpenNotes(null)}
-        onOpenGlossary={() => handleOpenGlossary(null)}
         allModulesCompleted={allModulesCompleted}
       />
 
@@ -1554,7 +1576,6 @@ export default function App() {
             modules={MODULES_DATA}
             progress={progress}
             onSelectModule={handleSelectModule}
-            onIncrementRevisit={handleIncrementRevisit}
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
             onOpenStreakModal={handleOpenStreakModal}
@@ -1564,7 +1585,6 @@ export default function App() {
             onOpenUpgradeModal={handleOpenUpgradeModal}
             onOpenCapstoneModal={handleOpenCapstoneModal}
             onOpenCertificateModal={handleOpenCertificateModal}
-            onOpenGlossary={() => handleOpenGlossary(null)}
           />
         )}
 
@@ -1648,7 +1668,7 @@ export default function App() {
         />
       </Suspense>
 
-      {/* AI Glossary Modal (All 18 Modules + Per-Module) */}
+      {/* AI Glossary Modal (All 20 Modules + Per-Module) */}
       <Suspense fallback={null}>
         <GlossaryModal
           isOpen={glossaryOpen}
@@ -1656,6 +1676,15 @@ export default function App() {
           modules={MODULES_DATA}
           initialModuleId={glossaryInitialModuleId}
           onSelectModule={handleSelectModule}
+        />
+      </Suspense>
+
+      {/* Optional Self-Study Practice Modal (Accessed via Footer) */}
+      <Suspense fallback={null}>
+        <SelfStudyModal
+          isOpen={selfStudyOpen}
+          onClose={handleCloseSelfStudy}
+          onAwardXp={handleAwardXp}
         />
       </Suspense>
 
@@ -1697,9 +1726,13 @@ export default function App() {
         <div className="fixed inset-0 z-[200] bg-[#17212F]/80 flex flex-col items-center justify-center gap-5 text-white">
           <div className="w-12 h-12 rounded-full border-4 border-amber-400/30 border-t-amber-400 animate-spin" />
           <div className="text-center space-y-1.5">
-            <h3 className="text-lg font-bold text-white">Memverifikasi Pembayaran...</h3>
+            <h3 className="text-lg font-bold text-white">
+              {language === 'en' ? 'Verifying Payment...' : 'Memverifikasi Pembayaran...'}
+            </h3>
             <p className="text-xs text-[#C0CAD8] max-w-xs">
-              Mohon tunggu sebentar, kami sedang mengkonfirmasi pembayaran Anda dengan Xendit.
+              {language === 'en'
+                ? 'Please wait a moment while we confirm your payment with Xendit.'
+                : 'Mohon tunggu sebentar, kami sedang mengkonfirmasi pembayaran Anda dengan Xendit.'}
             </p>
           </div>
         </div>
@@ -1711,7 +1744,7 @@ export default function App() {
           <div className="relative bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-lg text-[#17212F] dark:text-[#F1F5F9] text-center">
             <button
               type="button"
-              aria-label="Tutup modal masa akses"
+              aria-label={language === 'en' ? 'Close access modal' : 'Tutup modal masa akses'}
               onClick={() => setExpiredModalOpen(false)}
               className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
             >
@@ -1724,22 +1757,28 @@ export default function App() {
 
             <div className="space-y-2">
               <span className="px-3 py-1 rounded-md bg-amber-50 dark:bg-amber-950/60 text-[#A94F00] dark:text-[#FFC15C] border border-amber-200 dark:border-amber-800/60 text-xs font-bold inline-block">
-                Masa Akses Modul Selesai (6 Bulan)
+                {language === 'en' ? 'Module Access Ended (6 Months)' : 'Masa Akses Modul Selesai (6 Bulan)'}
               </span>
-              <h3 className="text-xl font-bold text-[#17212F] dark:text-white">Akses Modul Telah Berakhir</h3>
+              <h3 className="text-xl font-bold text-[#17212F] dark:text-white">
+                {language === 'en' ? 'Module Access Has Ended' : 'Akses Modul Telah Berakhir'}
+              </h3>
               <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed max-w-sm mx-auto">
-                Masa akses aktif 6 bulan untuk membuka dan mengulang modul interaktif telah berakhir. Sertifikat dan transkrip kelulusan resmi Anda tetap aktif dan dapat diunduh kapan saja.
+                {language === 'en'
+                  ? 'Your 6-month active access period to open and revisit interactive modules has ended. Your official certificate and academic transcript remain active for life and can be downloaded anytime.'
+                  : 'Masa akses aktif 6 bulan untuk membuka dan mengulang modul interaktif telah berakhir. Sertifikat dan transkrip kelulusan resmi Anda tetap aktif dan dapat diunduh kapan saja.'}
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs space-y-2 text-left">
               <div className="flex justify-between font-bold text-[#17212F] dark:text-white">
-                <span>Status Akses:</span>
+                <span>{language === 'en' ? 'Access Status:' : 'Status Akses:'}</span>
                 <span className="text-[#A94F00] dark:text-[#FFC15C]">{progress.userTier === 'tier2' ? 'Tier 2 VIP Master (Expired)' : 'Tier 1 Basic (Expired)'}</span>
               </div>
               <div className="flex justify-between text-[#475569] dark:text-[#C0CAD8]">
-                <span>Akses Sertifikat &amp; Transkrip:</span>
-                <span className="text-[#13734D] dark:text-[#64D6A1] font-bold">Aktif Seumur Hidup</span>
+                <span>{language === 'en' ? 'Certificate & Transcript Access:' : 'Akses Sertifikat & Transkrip:'}</span>
+                <span className="text-[#13734D] dark:text-[#64D6A1] font-bold">
+                  {language === 'en' ? 'Lifetime Access' : 'Aktif Seumur Hidup'}
+                </span>
               </div>
             </div>
 
@@ -1753,7 +1792,7 @@ export default function App() {
                 className="w-full min-h-[44px] py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <Award className="w-4 h-4" />
-                <span>Buka &amp; Unduh Sertifikat Kelulusan</span>
+                <span>{language === 'en' ? 'Open & Download Graduation Certificate' : 'Buka & Unduh Sertifikat Kelulusan'}</span>
               </button>
 
               <button
@@ -1764,7 +1803,7 @@ export default function App() {
                 }}
                 className="w-full min-h-[44px] py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs transition-colors cursor-pointer"
               >
-                Perpanjang Masa Akses / Upgrade Paket
+                {language === 'en' ? 'Extend Access / Upgrade Plan' : 'Perpanjang Masa Akses / Upgrade Paket'}
               </button>
             </div>
           </div>
@@ -1786,15 +1825,17 @@ export default function App() {
           <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-emerald-700 text-white shadow-lg max-w-md border border-emerald-600">
             <CheckCircle2 className="w-5 h-5 text-emerald-200 shrink-0" />
             <div className="flex-1">
-              <p className="font-bold text-sm">Pembayaran Berhasil Dikonfirmasi</p>
-              <p className="text-xs text-emerald-100 mt-0.5">Akses modul Anda sudah aktif. Selamat belajar.</p>
+              <p className="font-bold text-sm">{language === 'en' ? 'Payment Confirmed' : 'Pembayaran Berhasil Dikonfirmasi'}</p>
+              <p className="text-xs text-emerald-100 mt-0.5">
+                {language === 'en' ? 'Your module access is now active. Enjoy learning.' : 'Akses modul Anda sudah aktif. Selamat belajar.'}
+              </p>
             </div>
             <button
               type="button"
               onClick={() => setInvoiceModalOpen(true)}
               className="px-3 py-1.5 rounded-lg bg-white text-[#17212F] font-bold text-xs hover:bg-emerald-50 transition-colors whitespace-nowrap cursor-pointer"
             >
-              Lihat Invoice
+              {language === 'en' ? 'View Invoice' : 'Lihat Invoice'}
             </button>
           </div>
         </div>
@@ -1806,8 +1847,12 @@ export default function App() {
           <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-[#1A2230] text-white shadow-lg max-w-sm border border-[#344154]">
             <X className="w-5 h-5 text-[#C0CAD8] shrink-0" />
             <div>
-              <p className="font-bold text-sm">Pembayaran Dibatalkan</p>
-              <p className="text-xs text-[#C0CAD8] mt-0.5">Anda dapat memilih tier kapan saja dari menu upgrade.</p>
+              <p className="font-bold text-sm">{language === 'en' ? 'Payment Cancelled' : 'Pembayaran Dibatalkan'}</p>
+              <p className="text-xs text-[#C0CAD8] mt-0.5">
+                {language === 'en'
+                  ? 'You can pick a plan anytime from the upgrade menu.'
+                  : 'Anda dapat memilih tier kapan saja dari menu upgrade.'}
+              </p>
             </div>
           </div>
         </div>
@@ -1819,9 +1864,11 @@ export default function App() {
           <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-amber-700 text-white shadow-lg max-w-sm border border-amber-600">
             <Clock className="w-5 h-5 text-amber-200 shrink-0" />
             <div>
-              <p className="font-bold text-sm">Pembayaran Masih Diproses</p>
+              <p className="font-bold text-sm">{language === 'en' ? 'Payment Still Processing' : 'Pembayaran Masih Diproses'}</p>
               <p className="text-xs text-amber-100 mt-0.5">
-                Konfirmasi sedang dikirim oleh Xendit. Silakan muat ulang halaman dalam 1-2 menit jika status belum aktif.
+                {language === 'en'
+                  ? 'Confirmation is being sent by Xendit. Please reload the page in 1-2 minutes if your status is not active yet.'
+                  : 'Konfirmasi sedang dikirim oleh Xendit. Silakan muat ulang halaman dalam 1-2 menit jika status belum aktif.'}
               </p>
             </div>
           </div>
@@ -1853,7 +1900,7 @@ export default function App() {
                 onClick={() => setAppNotice(null)}
                 className="min-h-[44px] px-5 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold transition-colors cursor-pointer"
               >
-                Mengerti
+                {language === 'en' ? 'Got It' : 'Mengerti'}
               </button>
             </div>
           </div>
@@ -1861,20 +1908,107 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-[#1A2230] border-t border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8] py-5 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-2.5">
-            <img
-              src={`${import.meta.env.BASE_URL}logo-m.png`}
-              alt="AI Navigator"
-              className="h-6 w-6 object-contain"
-            />
-            <span className="font-bold text-[#17212F] dark:text-white">AI Navigator</span>
-            <span>{translate(language, 'footer.tagline')}</span>
+      <footer className="bg-white dark:bg-[#1A2230] border-t border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8] py-8 mt-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          {/* Brand & Tagline */}
+          <div className="md:col-span-5 space-y-2.5">
+            <div className="flex items-center gap-2.5">
+              <img
+                src={`${import.meta.env.BASE_URL}logo-m.png`}
+                alt="AI Navigator"
+                className="h-6 w-6 object-contain"
+              />
+              <span className="font-bold text-sm text-[#17212F] dark:text-white">
+                AI Navigator
+              </span>
+              <span className="text-[11px] px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] font-semibold">
+                Maxy Academy
+              </span>
+            </div>
+            <p className="leading-relaxed max-w-sm">
+              {translate(language, 'footer.tagline')}
+            </p>
+          </div>
+
+          {/* Latihan & Referensi */}
+          <div className="md:col-span-4 space-y-2.5">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#17212F] dark:text-white">
+              {language === 'en' ? 'Practice & Reference' : 'Latihan & Referensi'}
+            </h3>
+            <div className="flex flex-col items-start gap-1.5">
+              <button
+                type="button"
+                onClick={handleOpenSelfStudy}
+                className="inline-flex items-center gap-2 py-1 hover:text-[#A94F00] dark:hover:text-[#FFC15C] font-medium transition-colors cursor-pointer text-left"
+              >
+                <BookOpenCheck className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>
+                  {language === 'en'
+                    ? 'Self-Study (Daily Quiz, Flashcards, Tips)'
+                    : 'Latihan Mandiri (Kuis Harian, Flashcard, Tips)'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpenGlossary(null)}
+                className="inline-flex items-center gap-2 py-1 hover:text-[#A94F00] dark:hover:text-[#FFC15C] font-medium transition-colors cursor-pointer text-left"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>{translate(language, 'nav.glossaryFull')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpenNotes(null)}
+                className="inline-flex items-center gap-2 py-1 hover:text-[#A94F00] dark:hover:text-[#FFC15C] font-medium transition-colors cursor-pointer text-left"
+              >
+                <NotebookPen className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>{translate(language, 'nav.myNotes')}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Kurikulum & Sertifikasi */}
+          <div className="md:col-span-3 space-y-2.5">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#17212F] dark:text-white">
+              {language === 'en' ? 'Curriculum & Verification' : 'Kurikulum & Verifikasi'}
+            </h3>
+            <div className="flex flex-col items-start gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  handleSelectTab('path');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 py-1 hover:text-[#A94F00] dark:hover:text-[#FFC15C] font-medium transition-colors cursor-pointer text-left"
+              >
+                <Compass className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>{translate(language, 'nav.learningPath')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenAchievements}
+                className="inline-flex items-center gap-2 py-1 hover:text-[#A94F00] dark:hover:text-[#FFC15C] font-medium transition-colors cursor-pointer text-left"
+              >
+                <Trophy className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>{translate(language, 'nav.achievements')}</span>
+              </button>
+              <a
+                href="https://maxy.academy/verifier"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 py-1 hover:text-[#A94F00] dark:hover:text-[#FFC15C] font-medium transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />
+                <span>
+                  {language === 'en' ? 'Verify Certificate' : 'Verifikasi Sertifikat'}
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </footer>
     </div>
+    </ContentLocaleProvider>
     </LanguageContext.Provider>
   );
 }

@@ -1,0 +1,837 @@
+{
+  "ai-winter": {
+    "term": "AI Winter",
+    "aka": "AI Winter",
+    "category": "Foundations & Mechanics",
+    "definition": "A historical period when funding, research, and public enthusiasm for AI dropped sharply because earlier technological promises failed to deliver practically.",
+    "example": "Occurred in the late 1970s and late 1980s when Expert Systems failed to handle the dynamic real world."
+  },
+  "sistem-pakar": {
+    "term": "Expert System",
+    "category": "Foundations & Mechanics",
+    "definition": "An early-generation AI approach based on static logical rules (\"if X then Y\") manually written by humans.",
+    "example": "Suitable for rigid rule flows like fixed taxes, but brittle for ambiguous human language."
+  },
+  "deep-learning": {
+    "term": "Deep Learning",
+    "category": "Foundations & Mechanics",
+    "definition": "A branch of machine learning using multi-layered artificial neural networks that learn patterns directly from large-scale data without manual rule-by-rule programming."
+  },
+  "transformer-self-attention": {
+    "term": "Transformer & Self-Attention",
+    "category": "Foundations & Mechanics",
+    "definition": "A 2017 model architecture that enables AI to read an entire sentence context in parallel and weigh relationships between words using a self-attention mechanism.",
+    "example": "Helps AI understand whether the word \"bank\" means a financial institution or a riverbank depending on surrounding words."
+  },
+  "rlhf": {
+    "term": "RLHF",
+    "aka": "Reinforcement Learning from Human Feedback",
+    "category": "Foundations & Mechanics",
+    "definition": "A model alignment technique using human ratings to train a model to choose helpful, honest, and safe responses."
+  },
+  "scaling-laws": {
+    "term": "Scaling Laws / Big Blob of Compute",
+    "category": "Foundations & Mechanics",
+    "definition": "The finding that language model capabilities improve consistently as parameter count, training data volume, and compute power increase."
+  },
+  "infohazard": {
+    "term": "Infohazard",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The risk that sharing technical information or dangerous instructions could cause real-world harm if misused."
+  },
+  "narrow-ai": {
+    "term": "Narrow AI",
+    "category": "Foundations & Mechanics",
+    "definition": "An AI system designed to excel at one specific task (such as fraud detection or image classification), rather than cross-domain general intelligence."
+  },
+  "agentic-ai": {
+    "term": "Agentic AI",
+    "category": "Agents, MCP & Skills",
+    "definition": "An AI system that doesn't just reply with text, but can plan steps, call external tools, read results, and execute tasks to completion in a goal-directed way."
+  },
+  "agentic-arbitrage": {
+    "term": "Agentic Arbitrage",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "A strategy of leveraging the speed and cost advantages of AI agents on repetitive tasks while embedding human control at high-value decision points."
+  },
+  "tabula-rasa": {
+    "term": "Tabula Rasa",
+    "category": "Foundations & Mechanics",
+    "definition": "An initial state with no innate knowledge (\"blank slate\"); contrasts with modern AI models that already carry biases and prior knowledge from pre-training data."
+  },
+  "token-tokenisasi": {
+    "term": "Token & Tokenization",
+    "category": "Foundations & Mechanics",
+    "definition": "Text sub-units (word pieces, syllables, or characters) processed and billed by an LLM.",
+    "example": "On average, 100 tokens equal about 60 to 75 English words, or more tokens for Indonesian."
+  },
+  "embeddings-cosine": {
+    "term": "Embeddings & Cosine Similarity",
+    "category": "Foundations & Mechanics",
+    "definition": "Numerical vector representations of word/sentence meaning; Cosine Similarity measures the angle similarity between vectors to find the closest meaning."
+  },
+  "autoregresif": {
+    "term": "Autoregressive",
+    "category": "Foundations & Mechanics",
+    "definition": "How an LLM generates text sequentially one token at a time, where each new token depends on all preceding tokens."
+  },
+  "temperature": {
+    "term": "Temperature",
+    "category": "Foundations & Mechanics",
+    "definition": "A randomness parameter for next-token prediction: low values (0.0 to 0.3) produce consistent, factual answers; high values (0.7+) are more creative but risk hallucinating or rambling."
+  },
+  "pre-training": {
+    "term": "Pre-training",
+    "category": "Foundations & Mechanics",
+    "definition": "The initial training stage of an LLM on trillions of internet texts to learn language patterns, grammar, and general knowledge."
+  },
+  "sft": {
+    "term": "SFT (Supervised Fine-Tuning)",
+    "category": "Foundations & Mechanics",
+    "definition": "Follow-up training using human-curated instruction and ideal response pairs so the model follows Q&A formats."
+  },
+  "reward-model-alignment": {
+    "term": "Reward Model & Alignment",
+    "category": "Foundations & Mechanics",
+    "definition": "An automated scoring model in the alignment process that assigns high scores to safe, polite, and relevant responses."
+  },
+  "sycophancy": {
+    "term": "Sycophancy",
+    "aka": "Overly Agreeable / People-Pleasing",
+    "category": "Foundations & Mechanics",
+    "definition": "AI's tendency to validate a user's flawed assumptions just to sound friendly and agree with the user's opinion.",
+    "example": "Solution: ask the AI to act as a critical reviewer or use an argument-testing persona."
+  },
+  "verbosity-calibration": {
+    "term": "Verbosity / Over-Caution / Loose Calibration",
+    "category": "Foundations & Mechanics",
+    "definition": "Alignment side effects: overly wordy answers (verbosity), excessive reluctance to answer safe topics (over-caution), or an overly confident tone despite uncertainty (loose calibration)."
+  },
+  "ai-refusal": {
+    "term": "AI Refusal (Policy vs Capability)",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Model refusals distinguished into two types: safety policy boundaries (Policy Refusal) versus technical or data limitations of the model (Capability Limit)."
+  },
+  "on-device-npu": {
+    "term": "On-Device NPU",
+    "aka": "Local Neural Processing Unit",
+    "category": "Platforms & Builders",
+    "definition": "An AI processor chip directly on a laptop or phone so lightweight inference runs privately on the device without sending data to the cloud."
+  },
+  "next-token-prediction": {
+    "term": "Next-Token Prediction",
+    "category": "Foundations & Mechanics",
+    "definition": "The core mechanism of an LLM statistically predicting the most likely next token, rather than verifying factual truth against a central database."
+  },
+  "knowledge-cutoff": {
+    "term": "Knowledge Cutoff & Staleness",
+    "category": "Foundations & Mechanics",
+    "definition": "The final date up to which a model's training data was collected, causing AI knowledge to become stale for recent events without search tools."
+  },
+  "uneven-coverage-bias": {
+    "term": "Uneven Coverage & Inherited Bias",
+    "category": "Foundations & Mechanics",
+    "definition": "Disparities in AI quality across topics or languages due to uneven training data distribution and social biases inherited from the internet."
+  },
+  "source-amnesia": {
+    "term": "Source Amnesia",
+    "aka": "Forgetting the Original Source",
+    "category": "Foundations & Mechanics",
+    "definition": "An LLM's inability to recall the specific source of a claim because knowledge is compressed into neural network weights, making it prone to fabricating fake citations."
+  },
+  "stateless-working-memory": {
+    "term": "Stateless & Working Memory",
+    "category": "Foundations & Mechanics",
+    "definition": "The property of LLMs not retaining memory across sessions by default (stateless); all context exists only temporarily within the active conversation window (working memory)."
+  },
+  "context-window-cliff": {
+    "term": "Context Window & Cliff",
+    "category": "Foundations & Mechanics",
+    "definition": "The memory limit of an AI chat (Context Window); the Context Window Cliff is a sharp drop in accuracy and instruction adherence when prompt contents approach maximum capacity."
+  },
+  "lost-in-the-middle": {
+    "term": "Lost in the Middle",
+    "category": "Foundations & Mechanics",
+    "definition": "A phenomenon where LLMs recall information at the beginning and end of a long prompt more accurately, while often missing important details in the middle."
+  },
+  "front-loading": {
+    "term": "Front-loading",
+    "category": "Prompting & Frameworks",
+    "definition": "A technique of placing the most crucial instructions, main objectives, and mandatory constraints at the very beginning of a prompt so they are not overlooked."
+  },
+  "chunking": {
+    "term": "Chunking",
+    "category": "Prompting & Frameworks",
+    "definition": "Breaking long documents or complex tasks into small, structured pieces so they stay within the AI's optimal attention zone."
+  },
+  "steerability": {
+    "term": "Steerability",
+    "category": "Prompting & Frameworks",
+    "definition": "How reliably and consistently a model follows the role, tone, format, and constraints set by the user."
+  },
+  "reasoning-drift": {
+    "term": "Reasoning Drift",
+    "category": "Foundations & Mechanics",
+    "definition": "A shift in the AI's line of reasoning away from the initial premise or instructions during long multi-turn conversations."
+  },
+  "letter-over-spirit": {
+    "term": "Letter over Spirit",
+    "category": "Foundations & Mechanics",
+    "definition": "A model's tendency to follow instructions literally word for word while missing the user's true strategic intent."
+  },
+  "prompt-injection": {
+    "term": "Prompt Injection",
+    "category": "Agents, MCP & Skills",
+    "definition": "An attack that embeds hidden instructions inside external text or documents to hijack model behavior and bypass system rules."
+  },
+  "calibrated-trust": {
+    "term": "Calibrated Trust",
+    "aka": "Measured Trust",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Adjusting your level of trust in AI outputs proportionally: comfortable delegating quick drafts, while strictly verifying facts, figures, and legal claims."
+  },
+  "klausul-ketidakpastian": {
+    "term": "Uncertainty Clause",
+    "aka": "Honest When Data Is Unavailable",
+    "category": "Prompting & Frameworks",
+    "definition": "An explicit instruction in a prompt telling the AI to reply \"not found in the document\" rather than fabricating an answer when evidence is missing."
+  },
+  "ethics-washing": {
+    "term": "Ethics Washing",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The practice of using AI ethics buzzwords cosmetically for public image without implementing real technical safeguards or audits."
+  },
+  "black-box": {
+    "term": "Black Box",
+    "category": "Foundations & Mechanics",
+    "definition": "A characteristic of deep learning models where internal decision paths across billions of parameters are difficult for humans to trace directly."
+  },
+  "uu-pdp-27-2022": {
+    "term": "UU PDP No. 27/2022",
+    "aka": "General & Specific Data",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Indonesia's Personal Data Protection Law, which mandates a lawful basis for processing and strict safeguards, especially for specific data such as health, biometric, and financial records."
+  },
+  "uu-ite-1-2024": {
+    "term": "UU ITE No. 1/2024",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Indonesia's Electronic Information and Transactions regulation covering liability for electronic information dissemination, digital fraud, and content misuse."
+  },
+  "se-menkominfo-9-2023": {
+    "term": "SE Menkominfo No. 9/2023",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Indonesia's Circular Letter on Artificial Intelligence Ethics emphasizing inclusivity, safety, accountability, and human oversight."
+  },
+  "informed-consent": {
+    "term": "Informed Consent",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Conscious and explicit permission from a data subject or user after understanding the purpose, risks, and how their data is processed by an AI system."
+  },
+  "human-in-the-loop": {
+    "term": "Human-in-the-Loop (HITL)",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "A workflow design requiring human review and approval before an AI executes high-impact decisions or sends data externally."
+  },
+  "deepfake-voice-cloning": {
+    "term": "Deepfake & Voice Cloning",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Synthetic manipulation of audio, photos, or video to realistically mimic a person's face and voice, posing risks of social engineering and fraud."
+  },
+  "equality-vs-equity": {
+    "term": "Equality vs Equity",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Equality gives everyone the exact same tools, whereas Equity adapts AI support so groups facing different barriers can still achieve equal outcomes."
+  },
+  "universal-design": {
+    "term": "Universal Design",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The principle of designing AI products and interactions from the start so they can be used by as many people as possible across diverse abilities and accessibility needs."
+  },
+  "4d-framework": {
+    "term": "4D Framework",
+    "aka": "Delegation, Description, Discernment, Diligence",
+    "category": "Prompting & Frameworks",
+    "definition": "A human competency framework for using AI: deciding what to delegate, describing context precisely, critically evaluating outputs, and validating responsibly."
+  },
+  "ai-fluency": {
+    "term": "AI Fluency",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The strategic capability to understand when AI is appropriate to use, how to direct it effectively, and how to verify its quality."
+  },
+  "delegation": {
+    "term": "Delegation (D1)",
+    "category": "Prompting & Frameworks",
+    "definition": "The first stage of the 4D Framework: sorting which tasks are suitable for AI automation, human-AI collaboration, or must be handled entirely by humans."
+  },
+  "description": {
+    "term": "Description (D2)",
+    "category": "Prompting & Frameworks",
+    "definition": "Second stage of the 4D Framework: structuring instructions, role, target audience, reference data, and formatting constraints so AI understands the desired standard."
+  },
+  "discernment-3p": {
+    "term": "Discernment (Product, Process, Performance)",
+    "category": "Prompting & Frameworks",
+    "definition": "Third stage of the 4D Framework: auditing the quality of the final output (Product), examining the AI's logical flow (Process), and evaluating the effectiveness of our interaction (Performance)."
+  },
+  "diligence": {
+    "term": "Diligence (D4)",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Fourth stage of the 4D Framework: ensuring privacy compliance, factual accuracy, transparency, and professional accountability before results are published."
+  },
+  "impact-implementation-matrix": {
+    "term": "Impact-Implementation Matrix",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "A 2x2 matrix for prioritizing AI initiatives based on business impact versus ease of implementation."
+  },
+  "quick-wins": {
+    "term": "Quick Wins",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "High-impact AI initiatives with low implementation effort, ideal for serving as initial pilot projects."
+  },
+  "automation-augmentation-human": {
+    "term": "Automation vs Augmentation vs Human-Only",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Three modes of task division: Automation (AI executes routine work), Augmentation (AI acts as a human thinking partner), and Human-Only (purely human empathy and ethical judgment)."
+  },
+  "reskilling": {
+    "term": "Reskilling",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Updating workforce roles and skills to shift from repetitive task operators to directors, curators, and auditors of AI-driven workflows."
+  },
+  "prompt-naif-vs-terstruktur": {
+    "term": "Naive vs Structured Prompt",
+    "category": "Prompting & Frameworks",
+    "definition": "The difference between a brief, ambiguous instruction (\"write an AI article\") and a complete prompt containing role, context, constraints, and output format."
+  },
+  "batasan-negatif": {
+    "term": "Negative Constraints",
+    "aka": "Negative Constraints",
+    "category": "Prompting & Frameworks",
+    "definition": "Explicit rules about what is forbidden in AI responses, such as avoiding jargon, prohibiting fabricated numbers, or limiting paragraph length."
+  },
+  "iterasi-satu-variabel": {
+    "term": "Single-Variable Iteration",
+    "category": "Prompting & Frameworks",
+    "definition": "The discipline of changing one prompt component at a time during testing so the cause of output quality changes is clearly measurable."
+  },
+  "few-shot-prompting": {
+    "term": "Few-Shot Prompting",
+    "category": "Prompting & Frameworks",
+    "definition": "Providing 2 to 5 real input-output examples inside a prompt so the model consistently imitates the formatting pattern, tone, and depth of response."
+  },
+  "iterative-prompting": {
+    "term": "Iterative Prompting",
+    "category": "Prompting & Frameworks",
+    "definition": "An approach to refining AI drafts through targeted feedback cycles rather than expecting a perfect result in a single prompt."
+  },
+  "chain-of-thought": {
+    "term": "Chain-of-Thought (CoT)",
+    "category": "Prompting & Frameworks",
+    "definition": "Instructing the AI to break down reasoning steps sequentially before drawing a final conclusion to reduce logic and calculation errors."
+  },
+  "prompt-chaining": {
+    "term": "Prompt Chaining",
+    "category": "Prompting & Frameworks",
+    "definition": "Splitting a large task into a sequence of prompts where the output of the first stage becomes the raw input for the second stage."
+  },
+  "prep-framework": {
+    "term": "PREP Framework",
+    "category": "Prompting & Frameworks",
+    "definition": "A systematic advanced iteration structure for reviewing AI outputs: Point (main stance), Reason (rationale), Example (evidence), and Point restated as reinforcement."
+  },
+  "rctf-a": {
+    "term": "RCTF-A",
+    "aka": "Role, Context, Task, Format, Audience / Action",
+    "category": "Prompting & Frameworks",
+    "definition": "A professional prompt-writing blueprint that separates the AI's expert role, problem background, specific task, output format, and target audience or action goal."
+  },
+  "action-aim-vs-audience": {
+    "term": "Action / Aim vs Audience",
+    "category": "Prompting & Frameworks",
+    "definition": "The A component in RCTF-A: defining the business goal or action the text should trigger and who the target reader is so tone and detail are appropriate."
+  },
+  "placeholder-variabel": {
+    "term": "Variable Placeholder",
+    "category": "Prompting & Frameworks",
+    "definition": "Dynamic field markers such as `[PRODUCT_NAME]` or `[TARGET_AUDIENCE]` so a single prompt template can be reused across a team."
+  },
+  "shortlist": {
+    "term": "Shortlist",
+    "category": "Prompting & Frameworks",
+    "definition": "A list of top candidates or options produced by structured filtering, ready for final decision-maker review."
+  },
+  "foot-traffic": {
+    "term": "Foot Traffic",
+    "category": "Prompting & Frameworks",
+    "definition": "The number of physical visitors entering a store or outlet over a given period; a contextual case example used in prompting exercises."
+  },
+  "peta-3-arah": {
+    "term": "3-Way Map (4D - RCTF-A - Machine Traits)",
+    "category": "Prompting & Frameworks",
+    "definition": "A synthesis connecting strategic thinking frameworks (4D), prompt anatomy (RCTF-A), and core LLM mechanics (tokens, working memory, sycophancy)."
+  },
+  "matriks-diagnosis-masalah": {
+    "term": "Problem Diagnosis Matrix",
+    "category": "Prompting & Frameworks",
+    "definition": "A guide to finding the root cause when AI output is poor: whether the issue lies in insufficient context, a full context window, or missing verification constraints."
+  },
+  "gems-custom-gem": {
+    "term": "Gems / Custom Gem",
+    "category": "Platforms & Builders",
+    "definition": "A custom AI assistant in the Gemini ecosystem that stores persistent system instructions, persona, and reference files for recurring tasks."
+  },
+  "gemini-canvas": {
+    "term": "Canvas (Gemini)",
+    "category": "Platforms & Builders",
+    "definition": "A separate collaborative workspace alongside Gemini chat for editing documents or code section by section directly."
+  },
+  "deep-research": {
+    "term": "Deep Research",
+    "category": "Platforms & Builders",
+    "definition": "An agentic research mode in Gemini that builds a search plan, reads multiple web sources iteratively, and compiles a comprehensive report with citation links."
+  },
+  "deep-think": {
+    "term": "Deep Think",
+    "category": "Platforms & Builders",
+    "definition": "A deep reasoning mode in Gemini for logic, math, or complex strategy problems that require longer thinking time."
+  },
+  "gemini-live": {
+    "term": "Gemini Live",
+    "category": "Platforms & Builders",
+    "definition": "Two-way real-time voice and camera interaction that lets users hold natural discussions or practice presentations with low latency."
+  },
+  "connected-apps-workspace": {
+    "term": "Connected Apps (@Workspace)",
+    "category": "Platforms & Builders",
+    "definition": "Gemini integration with Gmail, Drive, Docs, and Calendar via the `@` trigger to pull internal work context without manual copy-pasting."
+  },
+  "brand-voice-book": {
+    "term": "Brand Voice / Brand Book",
+    "category": "Platforms & Builders",
+    "definition": "A guideline document of tone of voice, brand values, and restricted wording uploaded to a Gem or Custom GPT to keep all communication outputs consistent."
+  },
+  "chatgpt-projects": {
+    "term": "Projects (Isolated Memory)",
+    "category": "Platforms & Builders",
+    "definition": "Workspaces in ChatGPT that group conversations, files, and custom instructions so one project's context does not bleed into another."
+  },
+  "custom-gpts": {
+    "term": "Custom GPTs",
+    "category": "Platforms & Builders",
+    "definition": "Custom-built assistants in ChatGPT with fixed instructions, an internal knowledge base, and API action capabilities (Actions)."
+  },
+  "memory-data-controls": {
+    "term": "Memory & Data Controls",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "ChatGPT privacy settings to manage cross-chat memory, Temporary Chat mode, and opt conversations out of model training data."
+  },
+  "quick-search-chatgpt": {
+    "term": "Quick Search",
+    "category": "Platforms & Builders",
+    "definition": "Fast web search inside ChatGPT conversations to verify current facts, market prices, or the latest news complete with reference links."
+  },
+  "codex-tasks": {
+    "term": "Codex / Tasks",
+    "category": "Platforms & Builders",
+    "definition": "Scheduled automation and coding task-execution agents in the OpenAI ecosystem for recurring or background work."
+  },
+  "claude-artifacts": {
+    "term": "Artifacts",
+    "category": "Platforms & Builders",
+    "definition": "A live preview panel in Claude for rendering HTML/React code, SVG/Mermaid diagrams, or structured documents side by side with the chat."
+  },
+  "extended-thinking": {
+    "term": "Extended Thinking",
+    "category": "Platforms & Builders",
+    "definition": "A step-by-step reasoning mode in Claude that allocates internal thinking tokens before writing the final answer for deep analysis cases."
+  },
+  "prompt-caching": {
+    "term": "Prompt Caching",
+    "category": "Platforms & Builders",
+    "definition": "A mechanism that temporarily caches large static context blocks so they do not need to be reprocessed in full on every conversation turn."
+  },
+  "claude-styles": {
+    "term": "Styles",
+    "category": "Platforms & Builders",
+    "definition": "Custom writing style presets in Claude (such as Formal, Concise, or a personal writing style) to maintain consistent tone without retyping rules."
+  },
+  "claude-code": {
+    "term": "Claude Code",
+    "category": "Platforms & Builders",
+    "definition": "A terminal-based coding agent from Anthropic that can read local repositories, edit files, and run tests with user permission."
+  },
+  "thought-partner": {
+    "term": "Thought Partner",
+    "category": "Platforms & Builders",
+    "definition": "A collaboration pattern where Claude is used to stress-test arguments, explore counter-scenarios, and synthesize ideas alongside the user."
+  },
+  "grounded-ai": {
+    "term": "Grounded AI",
+    "category": "Platforms & Builders",
+    "definition": "An AI approach like NotebookLM that strictly restricts answers to the collection of source documents uploaded by the user."
+  },
+  "sitasi-terhubung": {
+    "term": "Source-Linked Citations",
+    "category": "Platforms & Builders",
+    "definition": "Clickable numbered citation links that jump directly to the original paragraph in a referenced PDF, note, or video."
+  },
+  "honest-uncertainty": {
+    "term": "Honest Uncertainty",
+    "aka": "Honest When Data Is Unavailable",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The behavior of a source-grounded system to explicitly acknowledge when information is missing from the documents rather than filling it in with guesses."
+  },
+  "audio-video-overviews": {
+    "term": "Audio & Video Overviews",
+    "category": "Platforms & Builders",
+    "definition": "A NotebookLM feature that turns dense documents into two-host audio discussions or visual video summaries to speed up comprehension."
+  },
+  "mind-maps-notebooklm": {
+    "term": "Mind Maps",
+    "category": "Platforms & Builders",
+    "definition": "Interactive concept map visualizations in NotebookLM to see connections across topics from dozens of sources at once."
+  },
+  "interactive-mode": {
+    "term": "Interactive Mode",
+    "category": "Platforms & Builders",
+    "definition": "A feature to interrupt an Audio Overview discussion live to ask follow-up questions to the AI hosts using the same sources."
+  },
+  "gamma-slides": {
+    "term": "Gamma",
+    "category": "Platforms & Builders",
+    "definition": "A platform that automatically generates presentation decks and web pages from verified summary points exported from NotebookLM research."
+  },
+  "prd": {
+    "term": "PRD (Product Requirements Document)",
+    "category": "Platforms & Builders",
+    "definition": "A specification document outlining features, user flows, technical constraints, and success criteria before building an AI app prototype."
+  },
+  "structured-outputs": {
+    "term": "Structured Outputs",
+    "aka": "JSON Schema / Pydantic / Zod",
+    "category": "Platforms & Builders",
+    "definition": "A mechanism forcing a model API to always return validated JSON data matching a defined field schema and data types so it is ready for app consumption."
+  },
+  "system-instructions": {
+    "term": "System Instructions",
+    "category": "Prompting & Frameworks",
+    "definition": "The developer instruction layer in Google AI Studio or an API that sets identity, strict rules, and response format before user input enters."
+  },
+  "build-mode-aistudio": {
+    "term": "Build Mode",
+    "category": "Platforms & Builders",
+    "definition": "An interactive web app builder environment in Google AI Studio that turns text descriptions into test-ready frontend code."
+  },
+  "google-search-grounding": {
+    "term": "Google Search Grounding",
+    "category": "Platforms & Builders",
+    "definition": "The Gemini API capability to automatically perform Google Search queries to validate up-to-date facts and include source links."
+  },
+  "url-context": {
+    "term": "URL Context",
+    "category": "Platforms & Builders",
+    "definition": "A feature allowing the model to read web page content from specific URLs included in an API request as direct reference context."
+  },
+  "user-flow-edge-cases": {
+    "term": "User Flow & Edge Cases",
+    "category": "Platforms & Builders",
+    "definition": "Mapping the primary user journey along with edge-case scenarios such as empty input, dropped connections, or malformed data."
+  },
+  "vibe-coding": {
+    "term": "Vibe Coding",
+    "category": "Platforms & Builders",
+    "definition": "A software-building style where goals are described to AI in natural language, while still requiring PRD specifications and testing guardrails."
+  },
+  "validation-flow-5-tahap": {
+    "term": "5-Stage Validation Flow",
+    "category": "Platforms & Builders",
+    "definition": "An app testing workflow in Google AI Studio covering schema clarity, normal responses, edge-case scenarios, token cost evaluation, and release readiness."
+  },
+  "mcp": {
+    "term": "MCP (Model Context Protocol)",
+    "category": "Agents, MCP & Skills",
+    "definition": "A standard open protocol (\"USB-C for AI\") that uniformly connects AI clients to data servers, databases, and external tools."
+  },
+  "elicitation": {
+    "term": "Elicitation",
+    "category": "Agents, MCP & Skills",
+    "definition": "A standard MCP mechanism where a server pauses execution to request human clarification or approval before a risky action."
+  },
+  "least-privilege": {
+    "term": "Least Privilege",
+    "aka": "Minimal Access Rights",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The security principle of granting an AI agent the minimum read/write permissions strictly needed for its current task."
+  },
+  "read-only-vs-write-send": {
+    "term": "Read-Only vs Write/Send",
+    "category": "Agents, MCP & Skills",
+    "definition": "Separating tool permission risk levels: read operations (`read-only`) are relatively safe to automate, while modify or send actions (`write/send`) require human confirmation."
+  },
+  "indirect-prompt-injection": {
+    "term": "Indirect Prompt Injection & Untrusted Content",
+    "category": "Agents, MCP & Skills",
+    "definition": "An attack delivered through external content—such as emails, support tickets, or web pages—read by an AI agent, triggering dangerous tool calls."
+  },
+  "agent-skill-skillmd": {
+    "term": "Agent Skill (SKILL.md)",
+    "category": "Agents, MCP & Skills",
+    "definition": "A modular procedural guide file (`SKILL.md`) with supporting scripts/assets that teaches an AI agent to execute specific work standards consistently."
+  },
+  "frontmatter-metadata": {
+    "term": "YAML Frontmatter & Metadata",
+    "category": "Agents, MCP & Skills",
+    "definition": "A YAML block at the very top of a `SKILL.md` file containing the name and trigger description for when the agent should load the skill."
+  },
+  "negative-false-trigger": {
+    "term": "Trigger Hygiene (Negative & False Trigger)",
+    "category": "Agents, MCP & Skills",
+    "definition": "The discipline of keeping Skill triggers accurate so they do not activate erroneously (False Trigger) by adding exclusion boundaries (Negative Trigger) in YAML Frontmatter."
+  },
+  "progressive-loading": {
+    "term": "Progressive Loading",
+    "category": "Agents, MCP & Skills",
+    "definition": "A strategy where the agent reads brief metadata for all skills first, then loads the full `SKILL.md` content only when relevant to save tokens."
+  },
+  "context-bloat": {
+    "term": "Context Bloat",
+    "category": "Agents, MCP & Skills",
+    "definition": "Excessive token usage caused by loading too many instructions, tool schemas, or documentation at once, degrading model focus."
+  },
+  "batch-qc-deviasi": {
+    "term": "Batch & Deviation QC",
+    "category": "Agents, MCP & Skills",
+    "definition": "Simultaneous bulk data processing equipped with automated Quality Control checks to flag out-of-standard deviations."
+  },
+  "plugin-komposit": {
+    "term": "Composite Plugin",
+    "aka": "Ready-to-Install Complete Bundle",
+    "category": "Agents, MCP & Skills",
+    "definition": "A ready-to-use bundle combining Skills, slash commands, automation hooks, and MCP server connections into a single distribution package."
+  },
+  "marketplace-verifikasi-penerbit": {
+    "term": "Marketplace & Publisher Verification",
+    "category": "Agents, MCP & Skills",
+    "definition": "The process of auditing creator reputation, source code, and permission lists before installing third-party plugins or MCP servers into a team's system."
+  },
+  "slash-command-hooks": {
+    "term": "Slash Command & Hooks",
+    "category": "Agents, MCP & Skills",
+    "definition": "A Slash Command is a manual command trigger (e.g., `/review`), whereas Hooks are scripts that run automatically on specific events such as pre-commit."
+  },
+  "supply-chain-attack": {
+    "term": "Supply-Chain Attack",
+    "category": "Agents, MCP & Skills",
+    "definition": "A security risk where a trusted third-party plugin or dependency is compromised with malicious code through automatic updates."
+  },
+  "tangga-keputusan-arsitektur": {
+    "term": "Architecture Decision Ladder",
+    "category": "Agents, MCP & Skills",
+    "definition": "A rule for choosing the simplest component level: use a standard Prompt if sufficient, step up to a Skill for recurring SOPs, MCP for system connections, and a Plugin for team distribution."
+  },
+  "vendor-lock-in": {
+    "term": "Vendor Lock-in",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Heavy dependence on a single AI provider, making migration costs, data formats, or application architecture difficult to move to another provider."
+  },
+  "open-weights": {
+    "term": "Open-Weights",
+    "category": "Platforms & Builders",
+    "definition": "AI models whose parameter weights are publicly released so organizations can download, audit, modify, and run them on their own servers."
+  },
+  "self-host-vllm-sglang": {
+    "term": "Self-Host (vLLM / SGLang)",
+    "category": "Platforms & Builders",
+    "definition": "Running open-weights models on internal or private GPU infrastructure using high-speed inference engines such as vLLM or SGLang."
+  },
+  "openrouter-fallback": {
+    "term": "OpenRouter (Fallback Routing & Budget Guard)",
+    "category": "Platforms & Builders",
+    "definition": "A multi-model API router layer that provides automatic failover (Fallback Routing) when a provider experiences an outage and spending limits (Budget Guard) to prevent cost overruns."
+  },
+  "flash-vs-frontier": {
+    "term": "Flash vs Frontier Model",
+    "category": "Platforms & Builders",
+    "definition": "A cost-routing strategy: using fast, economical models (Flash/Mini) for classification or routine tasks, then escalating only complex cases to Frontier models."
+  },
+  "hybrid-edge-cloud": {
+    "term": "Hybrid Edge-Cloud",
+    "category": "Platforms & Builders",
+    "definition": "A combined architecture that processes sensitive data locally on the device (edge) and sends heavy, non-sensitive tasks to cloud models."
+  },
+  "secure-vm": {
+    "term": "Secure VM",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "An isolated virtual machine with strict network and access controls for running AI agents or private models without endangering the main system."
+  },
+  "rollback": {
+    "term": "Rollback",
+    "category": "Platforms & Builders",
+    "definition": "The ability to restore a system, model version, or data changes back to a previous stable state if an AI agent update causes issues."
+  },
+  "reclaim-the-clock": {
+    "term": "Reclaim the Clock",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The philosophy of using time saved by AI not to pile on busywork, but for strategic thinking, human empathy, and improving quality of life."
+  },
+  "clear-framework": {
+    "term": "CLEAR Framework",
+    "category": "Prompting & Frameworks",
+    "definition": "A concise guide for communicating with and evaluating AI outputs: Concise, Logical, Explicit, Adaptive, and Reflective."
+  },
+  "over-reliance": {
+    "term": "Over-reliance",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Excessive dependence on AI without verification, weakening human critical thinking and allowing AI errors to slip into production."
+  },
+  "cek-3p-purpose-privacy-design": {
+    "term": "3P Balance Check (Purpose, Privacy, Design)",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "A final audit before adopting an AI solution: whether its purpose is clearly beneficial (Purpose), its data is protected (Privacy), and its human interaction is healthy (Design)."
+  },
+  "peta-jalan-30-60-90": {
+    "term": "30-60-90 Day Roadmap",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "A phased implementation plan: master foundations and quick wins in the first 30 days, standardize team templates/skills by 60 days, and integrate measurable workflows by 90 days."
+  },
+  "autocrat-sheets-gemini": {
+    "term": "Autocrat (Sheets + Gemini)",
+    "category": "Platforms & Builders",
+    "definition": "A bulk document automation case study combining Google Sheets, the Autocrat add-on, and Gemini to generate and send polished reports or certificates."
+  },
+  "compendium-ani-agi": {
+    "term": "ANI vs AGI",
+    "aka": "Artificial Narrow vs General Intelligence",
+    "category": "Foundations & Mechanics",
+    "definition": "ANI is AI specialized for one specific set of real-world tasks (translation, face detection), whereas AGI is versatile AI that remains hypothetical and lacks personal consciousness."
+  },
+  "compendium-dataset-label-bias": {
+    "term": "Dataset, Label & Data Bias",
+    "category": "Foundations & Mechanics",
+    "definition": "A Dataset is a structured collection of example data; a Label is the category name assigned to data; Data Bias occurs when examples are imbalanced, producing unfair results for certain groups."
+  },
+  "compendium-ml-dl-nn": {
+    "term": "Machine Learning & Neural Network",
+    "category": "Foundations & Mechanics",
+    "definition": "Machine Learning enables computers to automatically discover patterns from data, while a Neural Network processes data through a network of Input, Hidden Layer, and Output nodes."
+  },
+  "compendium-supervised-unsupervised-rl": {
+    "term": "Supervised, Unsupervised & Reinforcement Learning",
+    "category": "Foundations & Mechanics",
+    "definition": "Three training methods: Supervised uses labeled data, Unsupervised groups patterns without labels, and Reinforcement learns through rewards (+1) or penalties (-1)."
+  },
+  "compendium-validation-test-inference": {
+    "term": "Validation Data, Test Data & Inference",
+    "category": "Foundations & Mechanics",
+    "definition": "Validation Data is used to tune the model during development, Test Data provides an honest final evaluation like a new exam, and Inference runs the trained model on new inputs."
+  },
+  "compendium-vector-db-rag": {
+    "term": "Vector Database & RAG",
+    "aka": "Retrieval-Augmented Generation",
+    "category": "Platforms & Builders",
+    "definition": "A Vector Database stores meaning vectors (Embeddings), while RAG retrieves relevant reference document snippets before the model answers so it does not fabricate facts.",
+    "example": "Like an assistant opening the company SOP handbook first before answering a customer."
+  },
+  "compendium-fine-tuning": {
+    "term": "Fine-Tuning",
+    "category": "Platforms & Builders",
+    "definition": "Further training of an existing model using specific additional data so it becomes more proficient in a particular domain or output style."
+  },
+  "compendium-multimodal-nlp-cv": {
+    "term": "Multimodal AI, NLP & Computer Vision",
+    "category": "Platforms & Builders",
+    "definition": "Multimodal AI processes text, images, and audio together; NLP focuses on human language; Computer Vision analyzes objects and patterns in images or video."
+  },
+  "compendium-speech-tts": {
+    "term": "Speech Recognition & Text-to-Speech",
+    "category": "Platforms & Builders",
+    "definition": "Speech Recognition converts spoken audio into text (dictation), while Text-to-Speech reads written text aloud as synthesized speech."
+  },
+  "compendium-hallucination-explainability": {
+    "term": "Hallucination & Explainability",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Hallucination is a fluent AI claim that is false or unsupported by evidence; Explainability is the effort to trace the input data, features, and reasoning behind an AI output."
+  },
+  "compendium-ai-safety-oversight": {
+    "term": "AI Safety & Human Oversight",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "AI Safety establishes guardrails so systems operate as intended; Human Oversight ensures humans actively monitor with Review and Stop controls."
+  },
+  "tools-academic-research": {
+    "term": "Academic Research AI (Consensus / Elicit / ResearchRabbit)",
+    "category": "Platforms & Builders",
+    "definition": "A suite of specialized scientific literature search tools to map paper networks, summarize study findings, and trace academic citation evidence."
+  },
+  "tools-freemium-upgrade-check": {
+    "term": "4 Checks Before Upgrading AI Tools",
+    "aka": "Quota, Export, License, Region",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Four evaluation criteria before switching from a free plan to a paid plan: usage quota limits, watermark-free export freedom, commercial licensing rights, and regional availability."
+  },
+  "tools-nocode-builder": {
+    "term": "No-Code & Web Builder (Lovable / Bolt.new / v0 / Framer)",
+    "category": "Platforms & Builders",
+    "definition": "Prompt-based tools for quickly building interface prototypes and web applications, with a reminder to check credit limits and export features on free plans."
+  },
+  "tools-meeting-consent": {
+    "term": "AI Meeting Notes & Recording Consent",
+    "aka": "Otter.ai / Fireflies.ai / Fathom / tl;dv",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Automated online meeting transcription and summary tools that require notifying and obtaining consent from all participants before recording conversations."
+  },
+  "llm-term": {
+    "term": "LLM (Large Language Model)",
+    "aka": "Large AI Language Model",
+    "category": "Foundations & Mechanics",
+    "definition": "An artificial intelligence model trained on massive amounts of text to understand instructions, answer questions, summarize, and generate new text piece by piece (tokens).",
+    "example": "Examples include Gemini, ChatGPT, Claude, and the open Qwen model family."
+  },
+  "pii-privacy": {
+    "term": "PII (Personally Identifiable Information)",
+    "aka": "Personally Identifying Data",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "Any information that can identify an individual directly or indirectly—such as full name, national ID (NIK/KTP), phone number, home address, salary, or medical records—which must be redacted before entering public AI tools."
+  },
+  "pydantic-zod": {
+    "term": "Pydantic & Zod (JSON Schema Validation)",
+    "aka": "Strict Data Structure Validation",
+    "category": "Platforms & Builders",
+    "definition": "Programming libraries (Pydantic in Python, Zod in TypeScript) that enforce and validate that AI outputs always follow strict field layouts, data types, and JSON formats."
+  },
+  "over-reliance-term": {
+    "term": "Over-Reliance",
+    "aka": "Excessive Dependence on AI",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "The habit of copying an AI's first response directly without thinking critically or verifying its facts, figures, and alignment with real-world conditions."
+  },
+  "roi-ai-term": {
+    "term": "AI ROI (Return on Investment)",
+    "aka": "Net Work Value Savings",
+    "category": "Ethics, Privacy & Strategy",
+    "definition": "An honest measure of AI benefit calculated from the time or cost actually saved after subtracting the human time spent reviewing, fixing, and verifying the results.",
+    "example": "If AI creates a draft in 15 seconds but takes 9.5 hours of corrections out of 10 hours of manual work, the net savings is only 0.5 hours."
+  },
+  "zero-shot-vs-few-shot": {
+    "term": "Zero-Shot Prompting",
+    "aka": "Direct Prompting Without Examples",
+    "category": "Prompting & Frameworks",
+    "definition": "Giving instructions directly to an AI without including input-output examples; suitable for simple tasks, though examples (Few-Shot) are often needed when format and tone must be strict."
+  },
+  "grounding-term": {
+    "term": "Grounding (Source-Bound Answers)",
+    "aka": "Grounded AI",
+    "category": "Foundations & Mechanics",
+    "definition": "A technique that anchors AI answers solely to official reference documents or verified web search results with citations, rather than fabricating from built-in memory."
+  },
+  "background-tasks-mcp": {
+    "term": "Background Tasks (Asynchronous Background Jobs)",
+    "category": "Agents, MCP & Skills",
+    "definition": "The ability of a connector (MCP) to process heavy data pulls lasting several minutes in the background while reporting progress so the chat screen does not freeze."
+  },
+  "namespace-prefix-plugin": {
+    "term": "Plugin Namespace / Prefix",
+    "aka": "Team Origin Prefix",
+    "category": "Agents, MCP & Skills",
+    "definition": "A team-identifying prefix on Plugin quick commands (e.g., /hr-leave or /fin-audit) so that two different Plugins with similar command names do not collide."
+  }
+}

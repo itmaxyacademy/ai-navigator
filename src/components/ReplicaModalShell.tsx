@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GripHorizontal } from 'lucide-react';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface ReplicaModalShellProps {
   onClose: () => void;
@@ -27,6 +28,8 @@ export const ReplicaModalShell: React.FC<ReplicaModalShellProps> = ({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragStartRef = useRef<{ pointerX: number; pointerY: number; startX: number; startY: number } | null>(null);
+  const { language } = useContentLocale();
+  const en = language === 'en';
 
   useEscapeKey(true, onClose);
 
@@ -86,7 +89,7 @@ export const ReplicaModalShell: React.FC<ReplicaModalShellProps> = ({
       >
         <div
           onPointerDown={startDrag}
-          title="Seret untuk menggeser posisi popup"
+          title={en ? 'Drag to reposition popup' : 'Seret untuk menggeser posisi popup'}
           className="flex items-center justify-center py-1.5 -mt-2 mb-1 cursor-grab active:cursor-grabbing select-none opacity-60 hover:opacity-100 transition-opacity"
         >
           <GripHorizontal className="w-5 h-4 text-current" />

@@ -96,16 +96,18 @@ export function getDaysDifference(dateStr1: string, dateStr2: string): number {
 
 export function calculateRemainingTimeMinutes(
   completedModuleIds: number[],
-  modules: CourseModule[]
+  modules: CourseModule[],
+  language: 'id' | 'en' = 'id'
 ): { remainingMinutes: number; remainingCount: number; formattedText: string } {
   const uncompleted = modules.filter((m) => !completedModuleIds.includes(m.id));
   const remainingCount = uncompleted.length;
+  const en = language === 'en';
 
   if (remainingCount === 0) {
     return {
       remainingMinutes: 0,
       remainingCount: 0,
-      formattedText: '0 Menit (Selesai!)',
+      formattedText: en ? '0 Mins (Completed!)' : '0 Menit (Selesai!)',
     };
   }
 
@@ -115,7 +117,9 @@ export function calculateRemainingTimeMinutes(
   return {
     remainingMinutes: totalRemainingMins,
     remainingCount,
-    formattedText: `~${totalRemainingMins} Menit (${remainingCount} Sisa Modul)`,
+    formattedText: en
+      ? `~${totalRemainingMins} Mins (${remainingCount} Modules Left)`
+      : `~${totalRemainingMins} Menit (${remainingCount} Sisa Modul)`,
   };
 }
 

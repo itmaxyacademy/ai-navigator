@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Sparkles,
   Code2,
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { ReplicaModalShell } from './ReplicaModalShell';
 import { useReplicaToast } from './simulators/useReplicaToast';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface GalleryApp {
   id: string;
@@ -29,32 +30,60 @@ interface GalleryApp {
   previewHeading: string;
 }
 
-const GALLERY_APPS: GalleryApp[] = [
-  {
-    id: 'gal-quiz',
-    name: 'AI Quiz Multiverse',
-    desc: 'Generator kuis interaktif dari catatan dokumen belajar.',
-    previewHeading: 'Kuis Interaktif AI Navigator',
-    code: `export function QuizCard() {\n  return <button className="btn">Mulai Kuis 5 Soal</button>;\n}`,
-  },
-  {
-    id: 'gal-ops',
-    name: 'Dashboard Triase Tiket',
-    desc: 'Klasifikasi prioritas keluhan pelanggan otomatis dengan Gemini.',
-    previewHeading: 'Dashboard Triase Operasional',
-    code: `export function TriageBoard() {\n  return <div>3 Tiket Prioritas Tinggi Terdeteksi</div>;\n}`,
-  },
-];
+const getGalleryApps = (en: boolean): GalleryApp[] =>
+  en
+    ? [
+        {
+          id: 'gal-quiz',
+          name: 'AI Quiz Multiverse',
+          desc: 'Interactive quiz generator from study document notes.',
+          previewHeading: 'AI Navigator Interactive Quiz',
+          code: `export function QuizCard() {\n  return <button className="btn">Start 5-Question Quiz</button>;\n}`,
+        },
+        {
+          id: 'gal-ops',
+          name: 'Ticket Triage Dashboard',
+          desc: 'Automated customer complaint priority classification with Gemini.',
+          previewHeading: 'Operations Triage Dashboard',
+          code: `export function TriageBoard() {\n  return <div>3 High-Priority Tickets Detected</div>;\n}`,
+        },
+      ]
+    : [
+        {
+          id: 'gal-quiz',
+          name: 'AI Quiz Multiverse',
+          desc: 'Generator kuis interaktif dari catatan dokumen belajar.',
+          previewHeading: 'Kuis Interaktif AI Navigator',
+          code: `export function QuizCard() {\n  return <button className="btn">Mulai Kuis 5 Soal</button>;\n}`,
+        },
+        {
+          id: 'gal-ops',
+          name: 'Dashboard Triase Tiket',
+          desc: 'Klasifikasi prioritas keluhan pelanggan otomatis dengan Gemini.',
+          previewHeading: 'Dashboard Triase Operasional',
+          code: `export function TriageBoard() {\n  return <div>3 Tiket Prioritas Tinggi Terdeteksi</div>;\n}`,
+        },
+      ];
 
 export const GoogleAIStudioReplica: React.FC = () => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
+
+  const defaultAppName = en ? 'Team ROI Calculator' : 'Kalkulator ROI Tim';
+  const defaultAppCode = en
+    ? `import React from 'react';\n\nexport default function App() {\n  return (\n    <main className="panel">\n      <h1>Team ROI Calculator</h1>\n      <p>Estimated savings: 12 hrs/month</p>\n    </main>\n  );\n}`
+    : `import React from 'react';\n\nexport default function App() {\n  return (\n    <main className="panel">\n      <h1>Kalkulator ROI Tim</h1>\n      <p>Estimasi penghematan: 12 jam/bulan</p>\n    </main>\n  );\n}`;
+  const defaultPreviewNote = en ? 'Estimated savings: 12 hrs/month' : 'Estimasi penghematan: 12 jam/bulan';
+  const defaultInitialChatText = en
+    ? 'Initial app is ready in preview. Use the Code tab, Annotation mode ("Edit"), or Publish to Cloud Run.'
+    : 'Aplikasi awal siap di pratinjau. Gunakan tab Code, Annotation mode ("Edit"), atau Publish ke Cloud Run.';
+
   const [section, setSection] = useState<'start' | 'build' | 'gallery'>('start');
   const [buildPrompt, setBuildPrompt] = useState('');
-  const [appName, setAppName] = useState('Kalkulator ROI Tim');
-  const [appCode, setAppCode] = useState(
-    `import React from 'react';\n\nexport default function App() {\n  return (\n    <main className="panel">\n      <h1>Kalkulator ROI Tim</h1>\n      <p>Estimasi penghematan: 12 jam/bulan</p>\n    </main>\n  );\n}`
-  );
-  const [previewHeading, setPreviewHeading] = useState('Kalkulator ROI Tim');
-  const [previewNote, setPreviewNote] = useState('Estimasi penghematan: 12 jam/bulan');
+  const [appName, setAppName] = useState(defaultAppName);
+  const [appCode, setAppCode] = useState(defaultAppCode);
+  const [previewHeading, setPreviewHeading] = useState(defaultAppName);
+  const [previewNote, setPreviewNote] = useState(defaultPreviewNote);
   const [previewTab, setPreviewTab] = useState<'preview' | 'code'>('preview');
   const [devicePreview, setDevicePreview] = useState<'desktop' | 'mobile'>('desktop');
 
@@ -63,7 +92,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
   const [annotatedTarget, setAnnotatedTarget] = useState<string | null>(null);
   const [iterPrompt, setIterPrompt] = useState('');
   const [chatHistory, setChatHistory] = useState<Array<{ sender: 'user' | 'gemini'; text: string }>>([
-    { sender: 'gemini', text: 'Aplikasi awal siap di pratinjau. Gunakan tab Code, Annotation mode ("Edit"), atau Publish ke Cloud Run.' },
+    { sender: 'gemini', text: defaultInitialChatText },
   ]);
   const [checkpoints, setCheckpoints] = useState<string[]>(['v1 · Initial build']);
   const [isBuilding, setIsBuilding] = useState(false);
@@ -72,6 +101,21 @@ export const GoogleAIStudioReplica: React.FC = () => {
   const [publishModal, setPublishModal] = useState(false);
   const [deployedUrl, setDeployedUrl] = useState<string | null>(null);
   const { toast, notify } = useReplicaToast(2800);
+
+  const prevEnRef = useRef(en);
+  useEffect(() => {
+    if (prevEnRef.current === en) return;
+    prevEnRef.current = en;
+    if (chatHistory.length === 1 && checkpoints.length === 1) {
+      setAppName(defaultAppName);
+      setAppCode(defaultAppCode);
+      setPreviewHeading(defaultAppName);
+      setPreviewNote(defaultPreviewNote);
+      setChatHistory([{ sender: 'gemini', text: defaultInitialChatText }]);
+    }
+  }, [en, chatHistory.length, checkpoints.length, defaultAppName, defaultAppCode, defaultPreviewNote, defaultInitialChatText]);
+
+  const galleryApps = getGalleryApps(en);
 
   const handleStartBuild = (promptText?: string) => {
     const p = (promptText ?? buildPrompt).trim();
@@ -83,7 +127,12 @@ export const GoogleAIStudioReplica: React.FC = () => {
     window.setTimeout(() => {
       setChatHistory([
         { sender: 'user', text: p },
-        { sender: 'gemini', text: `Built "${p.slice(0, 32)}": React + Vite siap di panel Preview & Code.` },
+        {
+          sender: 'gemini',
+          text: en
+            ? `Built "${p.slice(0, 32)}": React + Vite ready in the Preview & Code panels.`
+            : `Built "${p.slice(0, 32)}": React + Vite siap di panel Preview & Code.`,
+        },
       ]);
       setIsBuilding(false);
     }, 300);
@@ -97,14 +146,23 @@ export const GoogleAIStudioReplica: React.FC = () => {
     setIsBuilding(true);
 
     window.setTimeout(() => {
-      const targetInfo = annotatedTarget ? `[Anotasi pada "${annotatedTarget}"] ` : '';
-      setPreviewNote(`Diperbarui: ${targetInfo}${text}`);
+      const targetInfo = annotatedTarget
+        ? en
+          ? `[Annotation on "${annotatedTarget}"] `
+          : `[Anotasi pada "${annotatedTarget}"] `
+        : '';
+      setPreviewNote(en ? `Updated: ${targetInfo}${text}` : `Diperbarui: ${targetInfo}${text}`);
       setAppCode((prev) => `${prev}\n// ${targetInfo}${text}`);
       setCheckpoints((prev) => [...prev, `v${prev.length + 1} · ${text.slice(0, 24)}`]);
       setChatHistory((prev) => [
         ...prev,
         { sender: 'user', text: `${targetInfo}${text}` },
-        { sender: 'gemini', text: `Selesai! Perubahan ${targetInfo}diterapkan ke kode & pratinjau.` },
+        {
+          sender: 'gemini',
+          text: en
+            ? `Done! ${targetInfo}changes applied to code & preview.`
+            : `Selesai! Perubahan ${targetInfo}diterapkan ke kode & pratinjau.`,
+        },
       ]);
       setAnnotationMode(false);
       setAnnotatedTarget(null);
@@ -117,7 +175,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
     setPreviewHeading(item.previewHeading);
     setAppCode(item.code);
     setSection('build');
-    notify(`Copy app "${item.name}" berhasil ke ruang Build Anda`);
+    notify(en ? `Copied "${item.name}" to your Build workspace` : `Copy app "${item.name}" berhasil ke ruang Build Anda`);
   };
 
   return (
@@ -142,7 +200,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
             Build Mode
           </span>
         </div>
-        <nav className="flex items-center gap-1.5" aria-label="Navigasi AI Studio">
+        <nav className="flex items-center gap-1.5" aria-label={en ? 'AI Studio Navigation' : 'Navigasi AI Studio'}>
           {[
             { id: 'start', label: 'New app' },
             { id: 'build', label: 'Build workspace' },
@@ -203,7 +261,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
               </div>
               <button
                 type="button"
-                onClick={() => handleStartBuild(buildPrompt || 'Dashboard Monitoring KPI UMKM')}
+                onClick={() => handleStartBuild(buildPrompt || (en ? 'SME KPI Monitoring Dashboard' : 'Dashboard Monitoring KPI UMKM'))}
                 className="min-h-[44px] sm:min-h-[34px] px-3.5 rounded-lg text-xs font-semibold"
                 style={{ backgroundColor: 'var(--ais-accent)', color: 'var(--ais-text-on-btn)' }}
               >
@@ -224,7 +282,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {GALLERY_APPS.map((item) => (
+            {galleryApps.map((item) => (
               <div
                 key={item.id}
                 className="p-4 rounded-xl border flex flex-col justify-between gap-3"
@@ -276,7 +334,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => notify('App disalin ke My apps')}
+                onClick={() => notify(en ? 'App copied to My apps' : 'App disalin ke My apps')}
                 className="min-h-[44px] sm:min-h-[32px] px-2.5 rounded-lg border flex items-center gap-1"
                 style={{ borderColor: 'var(--ais-outline)' }}
               >
@@ -333,7 +391,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       }}
                     >
                       <div className="font-semibold text-[10px] mb-0.5" style={{ color: 'var(--ais-link)' }}>
-                        {m.sender === 'user' ? 'Anda' : 'Gemini Pro'}
+                        {m.sender === 'user' ? (en ? 'You' : 'Anda') : 'Gemini Pro'}
                       </div>
                       <div>{m.text}</div>
                     </div>
@@ -347,7 +405,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       type="button"
                       onClick={() => {
                         setCheckpoints((c) => c.slice(0, -1));
-                        notify('Restore to previous version dijalankan');
+                        notify(en ? 'Restored to previous version' : 'Restore to previous version dijalankan');
                       }}
                       className="flex items-center gap-1"
                       style={{ color: 'var(--ais-link)' }}
@@ -361,8 +419,10 @@ export const GoogleAIStudioReplica: React.FC = () => {
               <form onSubmit={handleIterate} className="p-2.5 rounded-xl border space-y-2" style={{ backgroundColor: 'var(--ais-container)', borderColor: 'var(--ais-outline)' }}>
                 {annotatedTarget && (
                   <div className="text-[11px] px-2 py-1 rounded bg-black/20 flex items-center justify-between">
-                    <span>Target anotasi: {annotatedTarget}</span>
-                    <button type="button" onClick={() => setAnnotatedTarget(null)} aria-label="Hapus anotasi">
+                    <span>
+                      {en ? 'Annotation target:' : 'Target anotasi:'} {annotatedTarget}
+                    </span>
+                    <button type="button" onClick={() => setAnnotatedTarget(null)} aria-label={en ? 'Clear annotation' : 'Hapus anotasi'}>
                       <X className="w-3 h-3" />
                     </button>
                   </div>
@@ -394,7 +454,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div
                   role="radiogroup"
-                  aria-label="Tampilan build"
+                  aria-label={en ? 'Build view' : 'Tampilan build'}
                   className="flex rounded-lg p-0.5 border"
                   style={{ backgroundColor: 'var(--ais-container)', borderColor: 'var(--ais-outline)' }}
                 >
@@ -442,7 +502,7 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     }}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
-                    <span>{annotationMode ? 'Anotasi Aktif' : 'Edit (Annotate)'}</span>
+                    <span>{annotationMode ? (en ? 'Annotating Active' : 'Anotasi Aktif') : 'Edit (Annotate)'}</span>
                   </button>
                 </div>
               </div>
@@ -460,16 +520,21 @@ export const GoogleAIStudioReplica: React.FC = () => {
                     <div className="space-y-3">
                       {annotationMode && (
                         <div className="text-[11px] px-2.5 py-1.5 rounded-lg" style={{ backgroundColor: 'var(--ais-accent)', color: 'var(--ais-text-on-btn)' }}>
-                          Annotation mode aktif: klik komponen di bawah untuk menandai revisi visual.
+                          {en
+                            ? 'Annotation mode active: click a component below to mark visual revisions.'
+                            : 'Annotation mode aktif: klik komponen di bawah untuk menandai revisi visual.'}
                         </div>
                       )}
                       <button
                         type="button"
-                        onClick={() => annotationMode && setAnnotatedTarget('Judul Kartu Utama')}
+                        onClick={() => annotationMode && setAnnotatedTarget(en ? 'Main Card Header' : 'Judul Kartu Utama')}
                         className="w-full p-3 rounded-xl border text-left"
                         style={{
                           backgroundColor: 'var(--ais-container-high)',
-                          borderColor: annotatedTarget === 'Judul Kartu Utama' ? 'var(--ais-link)' : 'var(--ais-outline)',
+                          borderColor:
+                            annotatedTarget === (en ? 'Main Card Header' : 'Judul Kartu Utama')
+                              ? 'var(--ais-link)'
+                              : 'var(--ais-outline)',
                         }}
                       >
                         <div className="text-sm font-semibold">{previewHeading}</div>
@@ -479,7 +544,8 @@ export const GoogleAIStudioReplica: React.FC = () => {
                       </button>
                       {deployedUrl && (
                         <div className="text-[11px] flex items-center gap-1.5" style={{ color: 'var(--ais-success)' }}>
-                          <Check className="w-3.5 h-3.5" /> Live di Cloud Run: {deployedUrl}
+                          <Check className="w-3.5 h-3.5" /> {en ? 'Live on Cloud Run:' : 'Live di Cloud Run:'}{' '}
+                          {deployedUrl}
                         </div>
                       )}
                     </div>
@@ -514,16 +580,20 @@ export const GoogleAIStudioReplica: React.FC = () => {
           }}
         >
           <div className="space-y-3 text-xs">
-            <h3 className="text-sm font-semibold">Sinkronisasi GitHub &amp; Unduh ZIP</h3>
+            <h3 className="text-sm font-semibold">
+              {en ? 'GitHub Sync & Download ZIP' : 'Sinkronisasi GitHub & Unduh ZIP'}
+            </h3>
             <p style={{ color: 'var(--ais-text-muted)' }}>
-              Tarik atau dorong perubahan ke repositori GitHub Anda, atau unduh proyek sebagai arsip ZIP [VERIFIED-DOCS].
+              {en
+                ? 'Pull or push changes to your GitHub repository, or download the project as a ZIP archive [VERIFIED-DOCS].'
+                : 'Tarik atau dorong perubahan ke repositori GitHub Anda, atau unduh proyek sebagai arsip ZIP [VERIFIED-DOCS].'}
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setGithubModal(false);
-                  notify('Mengunduh proyek sebagai ZIP');
+                  notify(en ? 'Downloading project as ZIP' : 'Mengunduh proyek sebagai ZIP');
                 }}
                 className="min-h-[44px] sm:min-h-[34px] px-3 rounded-lg border flex items-center gap-1"
                 style={{ borderColor: 'var(--ais-outline)' }}
@@ -534,12 +604,12 @@ export const GoogleAIStudioReplica: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setGithubModal(false);
-                  notify('Sinkronisasi GitHub berhasil');
+                  notify(en ? 'GitHub sync succeeded' : 'Sinkronisasi GitHub berhasil');
                 }}
                 className="min-h-[44px] sm:min-h-[34px] px-3 rounded-lg font-semibold"
                 style={{ backgroundColor: 'var(--ais-accent)', color: 'var(--ais-text-on-btn)' }}
               >
-                Sync ke GitHub
+                {en ? 'Sync to GitHub' : 'Sync ke GitHub'}
               </button>
             </div>
           </div>
@@ -558,25 +628,29 @@ export const GoogleAIStudioReplica: React.FC = () => {
           }}
         >
           <div className="space-y-3 text-xs">
-            <h3 className="text-sm font-semibold">Publish ke Google Cloud Run</h3>
+            <h3 className="text-sm font-semibold">
+              {en ? 'Publish to Google Cloud Run' : 'Publish ke Google Cloud Run'}
+            </h3>
             <p style={{ color: 'var(--ais-text-muted)' }}>
-              Mengemas aplikasi full-stack dan mendeploy-nya ke Cloud Run (membutuhkan proyek Google Cloud / billing aktif) [VERIFIED-DOCS].
+              {en
+                ? 'Packages your full-stack app and deploys it to Cloud Run (requires an active Google Cloud project / billing) [VERIFIED-DOCS].'
+                : 'Mengemas aplikasi full-stack dan mendeploy-nya ke Cloud Run (membutuhkan proyek Google Cloud / billing aktif) [VERIFIED-DOCS].'}
             </p>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setPublishModal(false)} className="min-h-[44px] sm:min-h-[34px] px-3 rounded-lg border" style={{ borderColor: 'var(--ais-outline)' }}>
-                Batalkan
+                {en ? 'Cancel' : 'Batalkan'}
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  setDeployedUrl('https://contoh-app-simulasi.a.run.app');
+                  setDeployedUrl(en ? 'https://sample-app-sim.a.run.app' : 'https://contoh-app-simulasi.a.run.app');
                   setPublishModal(false);
-                  notify('Deploy Cloud Run selesai (simulasi)');
+                  notify(en ? 'Cloud Run deploy complete (simulated)' : 'Deploy Cloud Run selesai (simulasi)');
                 }}
                 className="min-h-[44px] sm:min-h-[34px] px-3 rounded-lg font-semibold"
                 style={{ backgroundColor: 'var(--ais-accent)', color: 'var(--ais-text-on-btn)' }}
               >
-                Deploy ke Cloud Run
+                {en ? 'Deploy to Cloud Run' : 'Deploy ke Cloud Run'}
               </button>
             </div>
           </div>

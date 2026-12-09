@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { UserProgress } from '../types';
 import { BADGES_LIST, BadgeDefinition } from '../lib/achievementsData';
+import { localizeBadge, useContentLocale } from '../i18n/contentRegistry';
 import confetti from 'canvas-confetti';
 
 interface AchievementsProps {
@@ -22,13 +23,16 @@ export const Achievements: React.FC<AchievementsProps> = ({
   onClose,
   isModal = false,
 }) => {
+  const { language, enBundle } = useContentLocale();
+  const en = language === 'en';
   const [filterTab, setFilterTab] = useState<'all' | 'unlocked' | 'locked'>('all');
-  const [selectedBadge, setSelectedBadge] = useState<BadgeDefinition | null>(null);
+  const [selectedBadgeId, setSelectedBadgeId] = useState<string | null>(null);
 
   if (isModal && !isOpen) return null;
 
   // Calculate unlocked statuses
-  const badgeStatuses = BADGES_LIST.map((badge) => {
+  const badgeStatuses = BADGES_LIST.map((rawBadge) => {
+    const badge = localizeBadge(rawBadge, language, enBundle);
     const isUnlocked = badge.checkUnlocked(progress, totalModulesCount);
     const progressInfo = badge.getCalculatedProgress(progress, totalModulesCount);
     return {
@@ -37,6 +41,9 @@ export const Achievements: React.FC<AchievementsProps> = ({
       progressInfo,
     };
   });
+  const selectedBadge = selectedBadgeId
+    ? badgeStatuses.find((b) => b.badge.id === selectedBadgeId)?.badge ?? null
+    : null;
 
   const unlockedCount = badgeStatuses.filter((b) => b.isUnlocked).length;
   const totalCount = BADGES_LIST.length;
@@ -92,17 +99,19 @@ export const Achievements: React.FC<AchievementsProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
-                  Lencana &amp; Pencapaian
+                  {en ? 'Badges & Achievements' : 'Lencana & Pencapaian'}
                 </span>
                 <span className="text-xs text-[#475569] dark:text-[#C0CAD8] font-medium">
-                  · {unlockedCount} dari {totalCount} Terbuka
+                  · {en ? `${unlockedCount} of ${totalCount} Unlocked` : `${unlockedCount} dari ${totalCount} Terbuka`}
                 </span>
               </div>
               <h2 className="text-xl font-bold text-[#17212F] dark:text-white mt-0.5">
-                Pencapaian Belajar (Achievements)
+                {en ? 'Learning Achievements' : 'Pencapaian Belajar (Achievements)'}
               </h2>
               <p className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-1 max-w-md leading-relaxed">
-                Selesaikan modul dalam setiap kelompok untuk membuka lencana pencapaian.
+                {en
+                  ? 'Complete modules in each group to unlock milestone badges.'
+                  : 'Selesaikan modul dalam setiap kelompok untuk membuka lencana pencapaian.'}
               </p>
             </div>
           </div>
@@ -110,7 +119,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
           {/* Overall Progress Gauge */}
           <div className="w-full md:w-auto bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl p-4 min-w-[200px] space-y-2">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-[#475569] dark:text-[#C0CAD8]">Total Progres</span>
+              <span className="text-[#475569] dark:text-[#C0CAD8]">{en ? 'Total Progress' : 'Total Progres'}</span>
               <span className="text-[#A94F00] dark:text-[#FFC15C] font-bold">{overallPercent}%</span>
             </div>
             <div className="w-full bg-[#F8FAFC] dark:bg-[#222D3D] rounded-full h-2.5 overflow-hidden border border-[#D7DEE7] dark:border-[#344154]">
@@ -120,7 +129,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
               />
             </div>
             <div className="text-[11px] text-[#475569] dark:text-[#C0CAD8] text-right">
-              {totalCount - unlockedCount} lencana tersisa
+              {en ? `${totalCount - unlockedCount} badges remaining` : `${totalCount - unlockedCount} lencana tersisa`}
             </div>
           </div>
         </div>
@@ -138,7 +147,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            Semua ({totalCount})
+            {en ? `All (${totalCount})` : `Semua (${totalCount})`}
           </button>
           <button
             onClick={() => setFilterTab('unlocked')}
@@ -148,7 +157,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            Terbuka ({unlockedCount})
+            {en ? `Unlocked (${unlockedCount})` : `Terbuka (${unlockedCount})`}
           </button>
           <button
             onClick={() => setFilterTab('locked')}
@@ -158,7 +167,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            Terkunci ({totalCount - unlockedCount})
+            {en ? `Locked (${totalCount - unlockedCount})` : `Terkunci (${totalCount - unlockedCount})`}
           </button>
         </div>
 
@@ -170,7 +179,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
           return (
             <div
               key={badge.id}
-              onClick={() => setSelectedBadge(badge)}
+              onClick={() => setSelectedBadgeId(badge.id)}
               className={`relative rounded-[18px] border p-4 transition-colors cursor-pointer flex flex-col justify-between ${
                 isUnlocked
                   ? `bg-white dark:bg-[#1A2230] ${badge.borderColor}`
@@ -204,7 +213,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                     </span>
                   ) : (
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700">
-                      Terkunci
+                      {en ? 'Locked' : 'Terkunci'}
                     </span>
                   )}
                 </div>
@@ -257,8 +266,12 @@ export const Achievements: React.FC<AchievementsProps> = ({
       {filteredBadges.length === 0 && (
         <div className="text-center py-12 bg-[#F8FAFC] dark:bg-[#222D3D] rounded-[18px] border border-[#D7DEE7] dark:border-[#344154] space-y-3">
           <Award className="w-10 h-10 text-[#475569] dark:text-[#C0CAD8] mx-auto" />
-          <h4 className="text-sm font-bold text-[#17212F] dark:text-white">Tidak Ada Lencana Ditemukan</h4>
-          <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">Coba ubah filter status atau kategori di atas.</p>
+          <h4 className="text-sm font-bold text-[#17212F] dark:text-white">
+            {en ? 'No Badges Found' : 'Tidak Ada Lencana Ditemukan'}
+          </h4>
+          <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
+            {en ? 'Try switching the status filter above.' : 'Coba ubah filter status atau kategori di atas.'}
+          </p>
         </div>
       )}
 
@@ -271,8 +284,8 @@ export const Achievements: React.FC<AchievementsProps> = ({
           >
             <button
               type="button"
-              aria-label="Tutup detail lencana"
-              onClick={() => setSelectedBadge(null)}
+              aria-label={en ? 'Close badge details' : 'Tutup detail lencana'}
+              onClick={() => setSelectedBadgeId(null)}
               className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -298,7 +311,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
 
               <div>
                 <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
-                  Lencana Kelompok Modul
+                  {en ? 'Module Group Badge' : 'Lencana Kelompok Modul'}
                 </span>
                 <h3 className="text-lg font-bold text-[#17212F] dark:text-white mt-0.5">{selectedBadge.title}</h3>
               </div>
@@ -310,11 +323,11 @@ export const Achievements: React.FC<AchievementsProps> = ({
 
             <div className="bg-[#F8FAFC] dark:bg-[#222D3D] p-4 rounded-xl border border-[#D7DEE7] dark:border-[#344154] space-y-2 text-xs">
               <div className="flex items-center justify-between text-[#475569] dark:text-[#C0CAD8]">
-                <span>Kriteria Buka:</span>
+                <span>{en ? 'Unlock Requirement:' : 'Kriteria Buka:'}</span>
                 <span className="font-bold text-[#17212F] dark:text-white">{selectedBadge.conditionDescription}</span>
               </div>
               <div className="flex items-center justify-between text-[#475569] dark:text-[#C0CAD8]">
-                <span>Hadiah XP:</span>
+                <span>{en ? 'XP Reward:' : 'Hadiah XP:'}</span>
                 <span className="font-bold text-[#A94F00] dark:text-[#FFC15C] flex items-center gap-1">
                   +{selectedBadge.xpReward} XP
                 </span>
@@ -329,8 +342,8 @@ export const Achievements: React.FC<AchievementsProps> = ({
                   }`}
                 >
                   {selectedBadge.checkUnlocked(progress, totalModulesCount)
-                    ? 'Terbuka'
-                    : 'Belum Terbuka'}
+                    ? (en ? 'Unlocked' : 'Terbuka')
+                    : (en ? 'Locked' : 'Belum Terbuka')}
                 </span>
               </div>
             </div>
@@ -341,16 +354,16 @@ export const Achievements: React.FC<AchievementsProps> = ({
                 onClick={handleTestConfetti}
                 className="w-full min-h-[42px] py-2.5 bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
-                <Sparkles className="w-4 h-4" /> Rayakan Lencana Ini
+                <Sparkles className="w-4 h-4" /> {en ? 'Celebrate This Badge' : 'Rayakan Lencana Ini'}
               </button>
             )}
 
             <button
               type="button"
-              onClick={() => setSelectedBadge(null)}
+              onClick={() => setSelectedBadgeId(null)}
               className="w-full min-h-[40px] py-2 bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
             >
-              Tutup
+              {en ? 'Close' : 'Tutup'}
             </button>
           </div>
         </div>

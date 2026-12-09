@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, XCircle, ShieldCheck, ArrowRight, RotateCcw } from 'lucide-react';
 import { MATRIX_LAB_CONFIGS } from '../../data/simulatorScenarios';
+import { localizeScenario, useContentLocale } from '../../i18n/contentRegistry';
 
 interface MatrixDecisionLabProps {
   moduleId: number;
@@ -12,6 +13,7 @@ interface EcosystemBadge {
   role: string;
   status: string;
   note: string;
+  noteEn?: string;
   bgVar: string;
   fgVar: string;
   borderVar?: string;
@@ -23,6 +25,7 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
     role: 'Personal AI Agent (Secure VM)',
     status: '[LIVE publik + THIRDPARTY]',
     note: 'Chat, Side chats, Feed, Ideas, Goals, Library; layar dari screenshot peninjau',
+    noteEn: 'Chat, Side chats, Feed, Ideas, Goals, Library; UI from reviewer screenshots',
     bgVar: 'var(--muse-bg)',
     fgVar: 'var(--flow-text-primary)',
     borderVar: 'var(--muse-accent)',
@@ -32,6 +35,7 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
     role: 'AI Video Studio & Scenebuilder',
     status: '[VERIFIED-LIVE]',
     note: 'flow.google.com; perlu kuota kredit & wilayah didukung',
+    noteEn: 'flow.google.com; requires credits & supported region',
     bgVar: 'var(--flow-page-bg)',
     fgVar: 'var(--flow-text-primary)',
     borderVar: 'var(--flow-blue)',
@@ -41,6 +45,7 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
     role: 'Qwen Studio, Qwen Code & Open Weights',
     status: '[VERIFIED-LIVE + DOCS]',
     note: 'chat.qwen.ai, github.com/QwenLM/qwen-code, HF',
+    noteEn: 'chat.qwen.ai, github.com/QwenLM/qwen-code, HF',
     bgVar: 'var(--qwen-btn)',
     fgVar: 'var(--qwen-bg)',
   },
@@ -49,6 +54,7 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
     role: 'Agentic Desktop IDE & CLI',
     status: '[VERIFIED-DOCS]',
     note: 'antigravity.google/download; docs resmi (non-browser IDE)',
+    noteEn: 'antigravity.google/download; official docs (desktop IDE)',
     bgVar: 'var(--agy-text)',
     fgVar: 'var(--qwen-bg)',
     borderVar: 'var(--agy-blue)',
@@ -58,6 +64,7 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
     role: 'Zero-Login Private AI Chat',
     status: '[VERIFIED-LIVE + DOCS]',
     note: 'duck.ai tanpa akun; zero-retention terverifikasi docs',
+    noteEn: 'duck.ai with no account; zero-retention verified by docs',
     bgVar: 'var(--duck-bg)',
     fgVar: 'var(--flow-text-primary)',
   },
@@ -66,6 +73,7 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
     role: 'Open-Source Model Hub',
     status: '[VERIFIED-LIVE]',
     note: 'huggingface.co/models (3,3M+ model publik)',
+    noteEn: 'huggingface.co/models (3.3M+ public models)',
     bgVar: 'var(--hf-bg)',
     fgVar: 'var(--hf-text)',
   },
@@ -74,6 +82,7 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
     role: 'Multi-Provider API Gateway',
     status: '[VERIFIED-LIVE + DOCS]',
     note: 'openrouter.ai/models; 1 API key & fallback routing',
+    noteEn: 'openrouter.ai/models; 1 API key & fallback routing',
     bgVar: 'var(--or-bg)',
     fgVar: 'var(--or-text)',
     borderVar: 'var(--or-lime)',
@@ -81,7 +90,9 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
 ];
 
 export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, onInteract }) => {
-  const config = MATRIX_LAB_CONFIGS[moduleId];
+  const { language, enBundle } = useContentLocale();
+  const en = language === 'en';
+  const config = localizeScenario(moduleId, MATRIX_LAB_CONFIGS[moduleId], language, enBundle);
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [selectedByScenario, setSelectedByScenario] = useState<Record<string, string>>({});
 
@@ -143,7 +154,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
             color: 'var(--color-brand)',
           }}
         >
-          Tuntas {completedCount}/{shuffledScenarios.length}
+          {en ? `Solved ${completedCount}/${shuffledScenarios.length}` : `Tuntas ${completedCount}/${shuffledScenarios.length}`}
         </span>
       </div>
 
@@ -157,10 +168,10 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span className="font-bold" style={{ color: 'var(--color-text)' }}>
-              Referensi 7 Ekosistem AI Terpetakan (2026-12-08)
+              {en ? 'Mapped 7 AI Ecosystems Reference (2026-12-08)' : 'Referensi 7 Ekosistem AI Terpetakan (2026-12-08)'}
             </span>
             <span style={{ color: 'var(--color-text-muted)' }}>
-              Meta Muse = agen VM privat (bukan platform video)
+              {en ? 'Meta Muse = private VM agent (not a video platform)' : 'Meta Muse = agen VM privat (bukan platform video)'}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -179,7 +190,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
                   <span className="text-[9px] opacity-80">{eco.status}</span>
                 </div>
                 <div className="text-[10px] opacity-90">{eco.role}</div>
-                <div className="text-[10px] opacity-75">{eco.note}</div>
+                <div className="text-[10px] opacity-75">{en && eco.noteEn ? eco.noteEn : eco.note}</div>
               </div>
             ))}
           </div>
@@ -221,7 +232,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
                     }
               }
             >
-              {isSolved ? '✓ ' : ''}Kasus {idx + 1}
+              {isSolved ? '✓ ' : ''}{en ? 'Case' : 'Kasus'} {idx + 1}
             </button>
           );
         })}
@@ -330,7 +341,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
               {pickedOption.outputPreview}
             </div>
             <div>
-              <strong>Umpan balik:</strong> {pickedOption.feedback}
+              <strong>{en ? 'Feedback:' : 'Umpan balik:'}</strong> {pickedOption.feedback}
             </div>
           </div>
         )}
@@ -343,7 +354,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
             style={{ color: 'var(--color-text-muted)' }}
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset Pilihan</span>
+            <span>{en ? 'Reset Choices' : 'Reset Pilihan'}</span>
           </button>
 
           {scenarioIdx < shuffledScenarios.length - 1 && (
@@ -356,7 +367,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
                 color: 'var(--color-on-brand-action)',
               }}
             >
-              <span>Kasus Berikutnya</span>
+              <span>{en ? 'Next Case' : 'Kasus Berikutnya'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           )}

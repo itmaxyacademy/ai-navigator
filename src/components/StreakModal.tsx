@@ -5,6 +5,7 @@ import {
 import { UserProgress } from '../types';
 import { getUserLevelInfo, getLocalDateString, getDaysDifference } from '../lib/gamification';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface StreakModalProps {
   isOpen: boolean;
@@ -19,6 +20,8 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
   progress,
   totalModulesCount,
 }) => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
   useEscapeKey(isOpen, onClose);
   if (!isOpen) return null;
 
@@ -45,7 +48,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
         <div className="relative bg-white dark:bg-[#1A2230] p-6 border-b border-[#D7DEE7] dark:border-[#344154]">
           <button
             type="button"
-            aria-label="Tutup modal aktivitas"
+            aria-label={en ? 'Close activity modal' : 'Tutup modal aktivitas'}
             onClick={onClose}
             className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] transition-colors cursor-pointer"
           >
@@ -58,10 +61,10 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
             </div>
             <div>
               <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C]">
-                Aktivitas Belajar &amp; Level
+                {en ? 'Learning Activity & Level' : 'Aktivitas Belajar & Level'}
               </span>
               <h2 className="text-xl font-bold text-[#17212F] dark:text-white mt-0.5">
-                Streak {progress.streakDays} Hari Berturut-turut
+                {en ? `${progress.streakDays}-Day Learning Streak` : `Streak ${progress.streakDays} Hari Berturut-turut`}
               </h2>
             </div>
           </div>
@@ -87,13 +90,17 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
             <div className="text-xs space-y-0.5">
               <div className="font-extrabold text-sm">
                 {isCompletedToday
-                  ? 'Api Harian Aktif Hari Ini'
-                  : 'Selesaikan 1 Modul Hari Ini'}
+                  ? (en ? 'Daily Flame Active Today' : 'Api Harian Aktif Hari Ini')
+                  : (en ? 'Complete 1 Module Today' : 'Selesaikan 1 Modul Hari Ini')}
               </div>
               <p className="opacity-90 leading-relaxed">
                 {isCompletedToday
-                  ? 'Selamat! Anda telah menyelesaikan setidaknya 1 aktivitas modul hari ini. Streak Anda aman!'
-                  : 'Selesaikan minimal 1 kuis atau aktivitas modul sebelum jam 24:00 untuk mempertahankan streak harian Anda.'}
+                  ? (en
+                      ? 'Great! You have completed at least 1 module activity today. Your streak is safe!'
+                      : 'Selamat! Anda telah menyelesaikan setidaknya 1 aktivitas modul hari ini. Streak Anda aman!')
+                  : (en
+                      ? 'Complete at least 1 quiz or module activity before midnight to keep your daily streak.'
+                      : 'Selesaikan minimal 1 kuis atau aktivitas modul sebelum jam 24:00 untuk mempertahankan streak harian Anda.')}
               </p>
             </div>
           </div>
@@ -104,7 +111,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
               <div className="flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-indigo-400" />
                 <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
-                  Level Pengguna
+                  {en ? 'User Level' : 'Level Pengguna'}
                 </span>
               </div>
               <span
@@ -120,8 +127,10 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
                 <span>Total XP: <strong className="text-[#A94F00] dark:text-[#FFC15C]">{progress.xp} XP</strong></span>
                 <span>
                   {levelInfo.maxXp
-                    ? `${levelInfo.currentLevelXp} / ${levelInfo.requiredLevelXp} XP Ke Level Berikutnya`
-                    : 'Level Maksimum Tercapai!'}
+                    ? (en
+                        ? `${levelInfo.currentLevelXp} / ${levelInfo.requiredLevelXp} XP to Next Level`
+                        : `${levelInfo.currentLevelXp} / ${levelInfo.requiredLevelXp} XP Ke Level Berikutnya`)
+                    : (en ? 'Max Level Reached!' : 'Level Maksimum Tercapai!')}
                 </span>
               </div>
               <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3 overflow-hidden p-0.5">
@@ -135,7 +144,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
             {/* Level Breakdown Pills */}
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80">
               <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-2">
-                Tingkatan Level Gamifikasi:
+                {en ? 'Gamification Level Tiers:' : 'Tingkatan Level Gamifikasi:'}
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
                 {levelsList.map((lvl) => {
@@ -164,40 +173,48 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
           {/* XP Rules & Rewards Section */}
           <div className="bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
             <h3 className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" /> Aturan Perolehan XP &amp; Streak
+              <Sparkles className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" /> {en ? 'XP & Streak Rules' : 'Aturan Perolehan XP & Streak'}
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="p-3 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
                 <div className="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" /> Modul Baru Selesai
+                  <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" /> {en ? 'New Module Completed' : 'Modul Baru Selesai'}
                 </div>
                 <div className="text-amber-600 dark:text-amber-400 font-black text-base">+100 XP</div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">Setiap kali Anda menyelesaikan kuis modul baru.</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                  {en ? 'Each time you complete a new module quiz.' : 'Setiap kali Anda menyelesaikan kuis modul baru.'}
+                </p>
               </div>
 
               <div className="p-3 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
                 <div className="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-purple-600 dark:text-purple-400" /> Milestone Pertengahan
+                  <Award className="w-4 h-4 text-purple-600 dark:text-purple-400" /> {en ? 'Mid-Curriculum Milestone' : 'Milestone Pertengahan'}
                 </div>
                 <div className="text-purple-600 dark:text-purple-400 font-black text-base">+200 XP Bonus</div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">Bonus spesial saat mencapai pertengahan kurikulum.</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                  {en ? 'Special bonus on reaching the curriculum midpoint.' : 'Bonus spesial saat mencapai pertengahan kurikulum.'}
+                </p>
               </div>
 
               <div className="p-3 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
                 <div className="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Re-attempt Kuis
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> {en ? 'Quiz Retake' : 'Re-attempt Kuis'}
                 </div>
                 <div className="text-emerald-600 dark:text-emerald-400 font-black text-base">+20 XP</div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">Setiap pengulangan kuis pada modul yang sudah selesai.</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                  {en ? 'Each quiz retake on a completed module.' : 'Setiap pengulangan kuis pada modul yang sudah selesai.'}
+                </p>
               </div>
 
               <div className="p-3 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
                 <div className="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-                  <Trophy className="w-4 h-4 text-amber-500 dark:text-amber-400" /> Kelulusan &amp; Sertifikat
+                  <Trophy className="w-4 h-4 text-amber-500 dark:text-amber-400" /> {en ? 'Graduation & Certificate' : 'Kelulusan & Sertifikat'}
                 </div>
                 <div className="text-amber-600 dark:text-amber-400 font-black text-base">+500 XP Bonus</div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">Saat menyelesaikan seluruh {totalModulesCount} modul.</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                  {en ? `When completing all ${totalModulesCount} modules.` : `Saat menyelesaikan seluruh ${totalModulesCount} modul.`}
+                </p>
               </div>
             </div>
           </div>

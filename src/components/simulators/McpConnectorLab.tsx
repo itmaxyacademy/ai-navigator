@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Link2,
   ShieldCheck,
@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { PlatformEntryShell } from './PlatformEntryShell';
+import { useContentLocale } from '../../i18n/contentRegistry';
 
 interface McpConnectorLabProps {
   onInteract?: () => void;
@@ -30,7 +31,9 @@ interface McpServerItem {
   tools: Array<{ name: string; type: 'read' | 'write'; enabled: boolean }>;
 }
 
-const PLATFORM_META: Record<
+const getPlatformMeta = (
+  en: boolean
+): Record<
   PlatformKey,
   {
     title: string;
@@ -46,10 +49,12 @@ const PLATFORM_META: Record<
     constraintBadge: string;
     statusTag: string;
   }
-> = {
+> => ({
   claude: {
     title: 'Claude Custom Connectors',
-    menuPath: 'claude.ai → Plugin Anda → Tambahkan → Tambahkan konektor kustom',
+    menuPath: en
+      ? 'claude.ai → Your Plugins → Add → Add custom connector'
+      : 'claude.ai → Plugin Anda → Tambahkan → Tambahkan konektor kustom',
     themeClass: 'theme-claude',
     bgVar: 'var(--cds-page-bg)',
     cardVar: 'var(--cds-composer-bg)',
@@ -57,8 +62,12 @@ const PLATFORM_META: Record<
     mutedVar: 'var(--cds-text-secondary)',
     accentVar: 'var(--cds-clay)',
     borderVar: 'var(--cds-border-line)',
-    invokeHint: 'Menu + ("Tambahkan file, konektor, dan lainnya") → Plugin',
-    constraintBadge: 'Free: maks. 1 konektor kustom; Team/Enterprise diatur Owner [VERIFIED-LIVE/DOCS]',
+    invokeHint: en
+      ? '+ Menu ("Add files, connectors, and more") → Plugins'
+      : 'Menu + ("Tambahkan file, konektor, dan lainnya") → Plugin',
+    constraintBadge: en
+      ? 'Free: max 1 custom connector; Team/Enterprise managed by Owner [VERIFIED-LIVE/DOCS]'
+      : 'Free: maks. 1 konektor kustom; Team/Enterprise diatur Owner [VERIFIED-LIVE/DOCS]',
     statusTag: '[VERIFIED-LIVE + DOCS]',
   },
   chatgpt: {
@@ -71,8 +80,12 @@ const PLATFORM_META: Record<
     mutedVar: 'var(--gpt-text-secondary)',
     accentVar: 'var(--gpt-accent-text)',
     borderVar: 'var(--gpt-border)',
-    invokeHint: 'Menu + ("Tambahkan file dan lainnya") atau @mention app',
-    constraintBadge: 'Terbatas Business (Admin), Enterprise, & Edu (RBAC). Tidak tampil di Free/Plus [VERIFIED-DOCS]',
+    invokeHint: en
+      ? '+ Menu ("Add files and more") or @mention app'
+      : 'Menu + ("Tambahkan file dan lainnya") atau @mention app',
+    constraintBadge: en
+      ? 'Restricted to Business (Admin), Enterprise, & Edu (RBAC). Not shown on Free/Plus [VERIFIED-DOCS]'
+      : 'Terbatas Business (Admin), Enterprise, & Edu (RBAC). Tidak tampil di Free/Plus [VERIFIED-DOCS]',
     statusTag: '[VERIFIED-DOCS]',
   },
   gemini: {
@@ -85,11 +98,22 @@ const PLATFORM_META: Record<
     mutedVar: 'var(--gem-text-secondary)',
     accentVar: 'var(--gem-accent-link)',
     borderVar: 'var(--gem-divider)',
-    invokeHint: '@mention app atau Upload & alat di composer',
-    constraintBadge: 'Terbatas 18+, lokasi AS, akun pribadi, Bahasa Inggris, Keep Activity aktif [VERIFIED-DOCS]',
+    invokeHint: en ? '@mention app or Upload & tools in composer' : '@mention app atau Upload & alat di composer',
+    constraintBadge: en
+      ? 'Restricted to 18+, US location, personal account, English, Keep Activity enabled [VERIFIED-DOCS]'
+      : 'Terbatas 18+, lokasi AS, akun pribadi, Bahasa Inggris, Keep Activity aktif [VERIFIED-DOCS]',
     statusTag: '[VERIFIED-DOCS]',
   },
-};
+});
+
+const INITIAL_URL_ID = 'https://mcp.contoh-internal.id/mcp';
+const INITIAL_URL_EN = 'https://mcp.example-internal.id/mcp';
+const INITIAL_INVOKE_ID = '@connector ringkas status tiket terakhir';
+const INITIAL_INVOKE_EN = '@connector summarize latest ticket status';
+const INITIAL_LOG_ID =
+  '[Siap] Pilih platform (Claude, ChatGPT, atau Gemini), tambah URL MCP server, lakukan OAuth, pilih tool, lalu uji atau cabut akses.';
+const INITIAL_LOG_EN =
+  '[Ready] Choose a platform (Claude, ChatGPT, or Gemini), add an MCP server URL, complete OAuth, select tools, then test or revoke access.';
 
 const INITIAL_SERVERS: Record<PlatformKey, McpServerItem[]> = {
   claude: [
@@ -135,17 +159,31 @@ const INITIAL_SERVERS: Record<PlatformKey, McpServerItem[]> = {
 };
 
 export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
+  const platformMeta = useMemo(() => getPlatformMeta(en), [en]);
+
   const [platform, setPlatform] = useState<PlatformKey>('claude');
   const [serversByPlatform, setServersByPlatform] = useState<Record<PlatformKey, McpServerItem[]>>(INITIAL_SERVERS);
-  const [newUrl, setNewUrl] = useState('https://mcp.contoh-internal.id/mcp');
+  const [newUrl, setNewUrl] = useState(() => (en ? INITIAL_URL_EN : INITIAL_URL_ID));
   const [pendingOAuthId, setPendingOAuthId] = useState<string | null>(null);
   const [scopeMode, setScopeMode] = useState<ScopeMode>('read_only');
-  const [invokeInput, setInvokeInput] = useState('@connector ringkas status tiket terakhir');
-  const [logs, setLogs] = useState<string[]>([
-    '[Siap] Pilih platform (Claude, ChatGPT, atau Gemini), tambah URL MCP server, lakukan OAuth, pilih tool, lalu uji atau cabut akses.',
-  ]);
+  const [invokeInput, setInvokeInput] = useState(() => (en ? INITIAL_INVOKE_EN : INITIAL_INVOKE_ID));
+  const [logs, setLogs] = useState<string[]>(() => [en ? INITIAL_LOG_EN : INITIAL_LOG_ID]);
 
-  const meta = PLATFORM_META[platform];
+  useEffect(() => {
+    setNewUrl((prev) => (prev === (en ? INITIAL_URL_ID : INITIAL_URL_EN) ? (en ? INITIAL_URL_EN : INITIAL_URL_ID) : prev));
+    setInvokeInput((prev) =>
+      prev === (en ? INITIAL_INVOKE_ID : INITIAL_INVOKE_EN) ? (en ? INITIAL_INVOKE_EN : INITIAL_INVOKE_ID) : prev
+    );
+    setLogs((prev) =>
+      prev.length === 1 && prev[0] === (en ? INITIAL_LOG_ID : INITIAL_LOG_EN)
+        ? [en ? INITIAL_LOG_EN : INITIAL_LOG_ID]
+        : prev
+    );
+  }, [en]);
+
+  const meta = platformMeta[platform];
   const servers = serversByPlatform[platform];
 
   const appendLog = (line: string) => {
@@ -157,7 +195,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
     e.preventDefault();
     const cleanUrl = newUrl.trim();
     if (!cleanUrl.startsWith('https://')) {
-      appendLog('[Error] URL server MCP harus memakai HTTPS yang valid.');
+      appendLog(en ? '[Error] MCP server URL must use valid HTTPS.' : '[Error] URL server MCP harus memakai HTTPS yang valid.');
       return;
     }
     const id = `srv-${Date.now()}`;
@@ -174,7 +212,11 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
     };
     setServersByPlatform((prev) => ({ ...prev, [platform]: [item, ...prev[platform]] }));
     setPendingOAuthId(id);
-    appendLog(`[Langkah 1/2] Server "${cleanUrl}" ditambahkan. Menunggu persetujuan OAuth...`);
+    appendLog(
+      en
+        ? `[Step 1/2] Server "${cleanUrl}" added. Waiting for OAuth approval...`
+        : `[Langkah 1/2] Server "${cleanUrl}" ditambahkan. Menunggu persetujuan OAuth...`
+    );
   };
 
   const handleApproveOAuth = (id: string) => {
@@ -183,7 +225,11 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
       [platform]: prev[platform].map((s) => (s.id === id ? { ...s, oauthDone: true, connected: true } : s)),
     }));
     setPendingOAuthId(null);
-    appendLog('[Langkah 2/2] Autentikasi OAuth (PKCE) disetujui. Tool siap dipilih.');
+    appendLog(
+      en
+        ? '[Step 2/2] OAuth (PKCE) authentication approved. Tools are ready to select.'
+        : '[Langkah 2/2] Autentikasi OAuth (PKCE) disetujui. Tool siap dipilih.'
+    );
   };
 
   const handleToggleTool = (serverId: string, toolName: string) => {
@@ -196,7 +242,11 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
           tools: s.tools.map((t) => {
             if (t.name !== toolName) return t;
             if (t.type === 'write' && scopeMode === 'read_only') {
-              appendLog(`[Ditolak] Tool tulis "${t.name}" terkunci saat mode izin Read-Only aktif.`);
+              appendLog(
+                en
+                  ? `[Denied] Write tool "${t.name}" is locked while Read-Only permission mode is active.`
+                  : `[Ditolak] Tool tulis "${t.name}" terkunci saat mode izin Read-Only aktif.`
+              );
               return t;
             }
             return { ...t, enabled: !t.enabled };
@@ -209,15 +259,27 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
   const handleInvoke = () => {
     const active = servers.find((s) => s.connected);
     if (!active) {
-      appendLog('[Kosong] Belum ada server MCP terhubung pada platform ini.');
+      appendLog(
+        en
+          ? '[Empty] No connected MCP server on this platform yet.'
+          : '[Kosong] Belum ada server MCP terhubung pada platform ini.'
+      );
       return;
     }
     const enabledTools = active.tools.filter((t) => t.enabled).map((t) => t.name);
     if (enabledTools.length === 0) {
-      appendLog('[Error] Pilih minimal 1 tool aktif sebelum memanggil konektor.');
+      appendLog(
+        en
+          ? '[Error] Select at least 1 active tool before invoking the connector.'
+          : '[Error] Pilih minimal 1 tool aktif sebelum memanggil konektor.'
+      );
       return;
     }
-    appendLog(`[Eksekusi via ${meta.invokeHint}] "${invokeInput}" → memanggil [${enabledTools.join(', ')}] (sukses).`);
+    appendLog(
+      en
+        ? `[Executed via ${meta.invokeHint}] "${invokeInput}" → calling [${enabledTools.join(', ')}] (success).`
+        : `[Eksekusi via ${meta.invokeHint}] "${invokeInput}" → memanggil [${enabledTools.join(', ')}] (sukses).`
+    );
   };
 
   const handleRevoke = (serverId: string) => {
@@ -226,7 +288,11 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
       [platform]: prev[platform].filter((s) => s.id !== serverId),
     }));
     if (pendingOAuthId === serverId) setPendingOAuthId(null);
-    appendLog('[Dicabut] Akses OAuth & token server MCP dicabut.');
+    appendLog(
+      en
+        ? '[Revoked] OAuth access & MCP server tokens revoked.'
+        : '[Dicabut] Akses OAuth & token server MCP dicabut.'
+    );
   };
 
   return (
@@ -243,7 +309,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
         className="p-3 border-b flex flex-wrap items-center justify-between gap-2"
         style={{ borderColor: meta.borderVar }}
       >
-        <div role="tablist" aria-label="Pilih UI platform MCP" className="flex flex-wrap gap-1.5">
+        <div role="tablist" aria-label={en ? 'Select MCP platform UI' : 'Pilih UI platform MCP'} className="flex flex-wrap gap-1.5">
           {(['claude', 'chatgpt', 'gemini'] as const).map((key) => (
             <button
               key={key}
@@ -276,7 +342,9 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
             <Link2 className="w-4 h-4" style={{ color: meta.accentVar }} />
             <span>{meta.title}</span>
           </div>
-          <div style={{ color: meta.mutedVar }}>Jalur UI: {meta.menuPath}</div>
+          <div style={{ color: meta.mutedVar }}>
+            {en ? 'UI Path' : 'Jalur UI'}: {meta.menuPath}
+          </div>
           <div className="flex items-start gap-1.5 pt-1" style={{ color: meta.mutedVar }}>
             <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: meta.accentVar }} />
             <span>{meta.constraintBadge}</span>
@@ -287,7 +355,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
         <form onSubmit={handleAddServer} className="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
           <div className="md:col-span-6 space-y-1">
             <label htmlFor="mcp-url-input" className="block font-medium" style={{ color: meta.mutedVar }}>
-              1. URL Server MCP (Streamable HTTP)
+              {en ? '1. MCP Server URL (Streamable HTTP)' : '1. URL Server MCP (Streamable HTTP)'}
             </label>
             <input
               id="mcp-url-input"
@@ -301,7 +369,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
 
           <div className="md:col-span-3 space-y-1">
             <span className="block font-medium" style={{ color: meta.mutedVar }}>
-              Batas Izin (Least Privilege)
+              {en ? 'Permission Scope (Least Privilege)' : 'Batas Izin (Least Privilege)'}
             </span>
             <div className="flex rounded-lg border p-0.5" style={{ borderColor: meta.borderVar }}>
               <button
@@ -336,7 +404,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
               style={{ backgroundColor: meta.cardVar, borderColor: meta.accentVar, color: meta.textVar }}
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Tambah Server</span>
+              <span>{en ? 'Add Server' : 'Tambah Server'}</span>
             </button>
           </div>
         </form>
@@ -345,7 +413,9 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
         <div className="space-y-2.5">
           {servers.length === 0 ? (
             <div className="p-4 rounded-xl border text-center" style={{ borderColor: meta.borderVar, color: meta.mutedVar }}>
-              Belum ada konektor MCP aktif pada {meta.title}. Tambahkan URL server di atas.
+              {en
+                ? `No active MCP connectors on ${meta.title} yet. Add a server URL above.`
+                : `Belum ada konektor MCP aktif pada ${meta.title}. Tambahkan URL server di atas.`}
             </div>
           ) : (
             servers.map((srv) => (
@@ -377,7 +447,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
                         className="min-h-[44px] sm:min-h-[32px] px-2.5 rounded-lg border font-semibold text-[11px]"
                         style={{ borderColor: meta.accentVar, color: meta.accentVar }}
                       >
-                        2. Setujui OAuth
+                        {en ? '2. Approve OAuth' : '2. Setujui OAuth'}
                       </button>
                     )}
                     <button
@@ -387,7 +457,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
                       style={{ borderColor: meta.borderVar, color: meta.mutedVar }}
                     >
                       <Trash2 className="w-3 h-3" />
-                      <span>Cabut Akses</span>
+                      <span>{en ? 'Revoke Access' : 'Cabut Akses'}</span>
                     </button>
                   </div>
                 </div>
@@ -422,7 +492,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
             type="text"
             value={invokeInput}
             onChange={(e) => setInvokeInput(e.target.value)}
-            aria-label="Prompt uji pemanggilan tool MCP"
+            aria-label={en ? 'MCP tool test prompt' : 'Prompt uji pemanggilan tool MCP'}
             className="flex-1 min-w-[200px] min-h-[44px] sm:min-h-[38px] px-3 rounded-lg border bg-transparent text-xs"
             style={{ borderColor: meta.borderVar, color: meta.textVar }}
           />
@@ -433,7 +503,7 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
             style={{ backgroundColor: meta.cardVar, borderColor: meta.accentVar, color: meta.textVar }}
           >
             <Play className="w-3.5 h-3.5" />
-            <span>Pakai di Chat</span>
+            <span>{en ? 'Use in Chat' : 'Pakai di Chat'}</span>
           </button>
         </div>
 
@@ -444,10 +514,10 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold" style={{ color: meta.textVar }}>
-              Contoh Output Pemanggilan Tool MCP
+              {en ? 'Sample MCP Tool Invocation Output' : 'Contoh Output Pemanggilan Tool MCP'}
             </span>
             <span className="font-mono text-[10px]" style={{ color: meta.accentVar }}>
-              Prompt -&gt; Tool Read-Only/Write -&gt; Hasil di Chat
+              {en ? 'Prompt -> Read-Only/Write Tool -> Chat Result' : 'Prompt -> Tool Read-Only/Write -> Hasil di Chat'}
             </span>
           </div>
           <div
@@ -459,7 +529,9 @@ export const McpConnectorLab: React.FC<McpConnectorLabProps> = ({ onInteract }) 
             ))}
             {logs.length === 1 && (
               <div style={{ color: meta.mutedVar }}>
-                Contoh hasil: `drive_read_doc` mengembalikan 3 butir ringkasan tiket tanpa memberi izin hapus/kirim eksternal.
+                {en
+                  ? 'Sample result: `drive_read_doc` returns 3 ticket summary bullets without granting delete or external send permissions.'
+                  : 'Contoh hasil: `drive_read_doc` mengembalikan 3 butir ringkasan tiket tanpa memberi izin hapus/kirim eksternal.'}
               </div>
             )}
           </div>

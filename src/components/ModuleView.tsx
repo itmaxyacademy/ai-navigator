@@ -10,6 +10,7 @@ import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { isLocalDevEnv } from '../hooks/useTierAccess';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useTranslation } from '../i18n/translations';
+import { useLocalizedModule } from '../i18n/contentRegistry';
 import { AlertTriangle, ArrowLeft, BookOpen, CheckCircle2, Lock, NotebookPen, X } from 'lucide-react';
 
 interface ModuleViewProps {
@@ -25,7 +26,7 @@ interface ModuleViewProps {
 }
 
 export const ModuleView: React.FC<ModuleViewProps> = ({
-  module,
+  module: rawModule,
   progress,
   onBackToPath,
   onSectionChange,
@@ -36,6 +37,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   onOpenGlossary,
 }) => {
   const { language, t } = useTranslation();
+  const module = useLocalizedModule(rawModule) || rawModule;
   const [pendingLeaveTarget, setPendingLeaveTarget] = useState<'path' | 'overview' | 'replica' | 'prompting' | null>(null);
   useEscapeKey(Boolean(pendingLeaveTarget), () => setPendingLeaveTarget(null));
   const activeSection = progress.activeSection || 'overview';
@@ -134,7 +136,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             <span>{t('nav.learningPath')}</span>
           </button>
 
-          <nav aria-label="Tahapan modul" className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+          <nav aria-label={language === 'en' ? 'Module sections' : 'Tahapan modul'} className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
             {steps.map((step) => {
               const isActive = visibleSection === step.id;
               return (
@@ -163,7 +165,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
                 className="min-h-[44px] ml-1 px-3 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00] text-xs font-bold text-[#17212F] dark:text-white whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
               >
                 <BookOpen className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
-                <span>Glosarium</span>
+                <span>{t('nav.glossary')}</span>
               </button>
             )}
 

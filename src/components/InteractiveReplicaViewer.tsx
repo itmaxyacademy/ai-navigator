@@ -26,15 +26,23 @@ const GoogleAIStudioReplica = React.lazy(() => import('./GoogleAIStudioReplica')
 const GoogleFlowReplica = React.lazy(() => import('./GoogleFlowReplica').then((m) => ({ default: m.GoogleFlowReplica })));
 const MuseReplica = React.lazy(() => import('./MuseReplica').then((m) => ({ default: m.MuseReplica })));
 
-const ReplicaLoadingFallback = () => (
-  <div className="p-8 rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-center flex flex-col items-center justify-center min-h-[320px] shadow-sm">
-    <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-3">
-      <Loader2 className="w-5 h-5 text-[#A94F00] dark:text-[#FFC15C] animate-spin" />
+const ReplicaLoadingFallback = () => {
+  const { language } = useTranslation();
+  const en = language === 'en';
+  return (
+    <div className="p-8 rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-center flex flex-col items-center justify-center min-h-[320px] shadow-sm">
+      <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-3">
+        <Loader2 className="w-5 h-5 text-[#A94F00] dark:text-[#FFC15C] animate-spin" />
+      </div>
+      <p className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">
+        {en ? 'Loading Interactive Simulator...' : 'Memuat Simulator Interaktif...'}
+      </p>
+      <p className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-1">
+        {en ? 'Preparing module practice workspace' : 'Menyiapkan ruang praktik modul'}
+      </p>
     </div>
-    <p className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">Memuat Simulator Interaktif...</p>
-    <p className="text-xs text-[#475569] dark:text-[#C0CAD8] mt-1">Menyiapkan ruang praktik modul</p>
-  </div>
-);
+  );
+};
 
 interface InteractiveReplicaViewerProps {
   module: CourseModule;
@@ -67,6 +75,29 @@ const PRACTICE_MISSIONS: Record<number, string> = {
   20: 'Cocokkan 4 skenario pemilihan 100+ AI Tools (Edisi 2026) serta evaluasi kapan perlu upgrade dari paket gratis ke berbayar.',
 };
 
+const PRACTICE_MISSIONS_EN: Record<number, string> = {
+  1: 'Classify 3 case studies as Predictive AI or Generative AI to test your grasp of AI paradigm evolution.',
+  2: 'Type an Indonesian or English sentence and drag the Temperature slider (0.1 - 1.2) to observe token splits and candidate word probabilities.',
+  3: 'Test 3 LLM failure traps and compare unmitigated vs. mitigated outputs to practice calibrated trust.',
+  4: 'Inspect prompt scenarios containing personal/identity data in the Data Triage Simulator under UU PDP, UU ITE 2024, and SE Menkominfo No. 9/2023.',
+  5: 'Complete the 4D triage (Delegation, Description, Discernment, Diligence) to balance AI assistance and human oversight.',
+  6: 'Toggle Target Audience, Few-Shot, and Negative Constraints in the Before-After Prompt Lab and compare the outputs.',
+  7: 'Fill in all five RCTF-A fields (Role, Context, Task, Format, Action/Aim) and run the simulation to inspect how they map to 4D.',
+  8: 'Diagnose 3 AI output failure cases by pairing the leaked 4D pillar with the RCTF-A component that must be revised.',
+  9: 'Test the Gemini workspace: explore Canvas, Deep Research, Gems/Skills, and @Workspace mentions in the simulator.',
+  10: 'Manage isolated memory in ChatGPT Projects, edit sections inline in Canvas, and test Deep Research mode.',
+  11: 'Test Claude Projects and the Artifacts panel (Preview & Code), and compare multi-step workflows in the Claude Features tab.',
+  12: 'Check source documents in NotebookLM Studio, ask citation-grounded questions, and test Audio Overview and Mind Map.',
+  13: 'Test System Instructions, Search Grounding, and turning a PRD into JSON Schema & Build Mode in Google AI Studio.',
+  14: 'Connect an MCP server/Connector in Claude, ChatGPT, or Gemini UI tabs, set Read-Only vs Write permissions, and test Elicitation & Prompt Injection defense.',
+  15: 'Compose frontmatter metadata and SKILL.md SOPs, run positive/negative trigger tests, and inspect the Progressive Loading trace.',
+  16: 'Browse the Claude/GPT/Gemini Marketplace, inspect the 3 Plugin layers (MCP + SKILL.md + UI), run a least-privilege audit, and test /slash-commands.',
+  17: 'Match privacy, video, API cost, and agentic coding needs to the AI Landscape & Ecosystem platforms (including Google Flow Studio & Meta Muse tabs).',
+  18: 'Map 3 weekly recurring tasks, apply UU PDP / human-in-the-loop safeguards, and export a 30-60-90 Day Action Plan.',
+  19: 'Test your command of the 50-term AI Compendium across 4 case studies: dataset splits, RAG, AI Agent tool use, and human oversight.',
+  20: 'Match 4 scenarios across 100+ AI Tools (2026 Edition) and evaluate when to upgrade from free plans to paid tiers.',
+};
+
 export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> = ({
   module,
   onAdvanceToQuiz,
@@ -76,7 +107,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 }) => {
   const { language, t } = useTranslation();
   const replica = module.content.interactiveReplica;
-  const replicaQuestion = getSectionCheckpointQuestion(module, 'replica');
+  const replicaQuestion = getSectionCheckpointQuestion(module, 'replica', language);
   const practiceCheckpointId = `m${module.id}-replica-practice`;
   const isPracticeVerified = completedCheckpoints?.includes(practiceCheckpointId) ?? false;
 
@@ -204,7 +235,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5 inline mr-1.5" />
-                  Navigator Model &amp; Platform (7 Ekosistem)
+                  {language === 'en' ? 'Model & Platform Navigator (7 Ecosystems)' : 'Navigator Model & Platform (7 Ekosistem)'}
                 </button>
                 <button
                   type="button"
@@ -215,7 +246,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                       : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
                   }`}
                 >
-                  Pratinjau Studio Google Flow
+                  {language === 'en' ? 'Google Flow Studio Preview' : 'Pratinjau Studio Google Flow'}
                 </button>
                 <button
                   type="button"
@@ -226,7 +257,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                       : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
                   }`}
                 >
-                  Pratinjau Agen Meta Muse
+                  {language === 'en' ? 'Meta Muse Agent Preview' : 'Pratinjau Agen Meta Muse'}
                 </button>
               </div>
               {landscapeTab === 'selector' ? (
@@ -252,8 +283,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 }`}
               >
                 {module.id === 14
-                  ? 'Simulasi Resmi UI: Cara Sambungkan MCP'
-                  : 'Simulasi Marketplace & Audit Plugin'}
+                  ? (language === 'en' ? 'Official UI Simulation: How to Connect MCP' : 'Simulasi Resmi UI: Cara Sambungkan MCP')
+                  : (language === 'en' ? 'Marketplace & Plugin Audit Simulation' : 'Simulasi Marketplace & Audit Plugin')}
               </button>
               <button
                 type="button"
@@ -264,7 +295,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                     : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
                 }`}
               >
-                Latihan Skenario Keputusan (Matrix Lab)
+                {language === 'en' ? 'Decision Scenario Practice (Matrix Lab)' : 'Latihan Skenario Keputusan (Matrix Lab)'}
               </button>
             </div>
             {extensionLabTab === 'official' ? (
@@ -301,7 +332,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             {replica.llmName}
           </h2>
           <p className="text-sm text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
-            {PRACTICE_MISSIONS[module.id] || replica.specialControls?.description}
+            {(language === 'en' ? PRACTICE_MISSIONS_EN[module.id] : PRACTICE_MISSIONS[module.id]) || replica.specialControls?.description}
           </p>
           <p className="text-xs text-[#475569] dark:text-[#C0CAD8] pt-1">
             {language === 'en'

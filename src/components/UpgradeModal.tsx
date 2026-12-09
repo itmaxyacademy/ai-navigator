@@ -3,6 +3,7 @@ import { Lock, Sparkles, Check, X, Tag, CheckCircle2 } from 'lucide-react';
 import { UserTier } from '../types';
 import { verifyVoucher } from '../services/api';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface UpgradeModalProps {
   isOpen: boolean;
@@ -40,6 +41,8 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
   prefilledVoucher = '',
   prefilledTier = null,
 }) => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
   const [voucherInput, setVoucherInput] = useState(prefilledVoucher || '');
   const [activeVoucher, setActiveVoucher] = useState<ActiveVoucherInfo | null>(null);
   const [voucherError, setVoucherError] = useState<string | null>(null);
@@ -64,7 +67,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
             discountType: discType,
             discountValRaw: discValRaw,
             maxDiscount: maxDisc,
-            message: dData.message || 'Voucher berhasil diterapkan!',
+            message: dData.message || (en ? 'Voucher applied!' : 'Voucher berhasil diterapkan!'),
           });
         }
       });
@@ -153,11 +156,15 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
         discountType: discType,
         discountValRaw: discValRaw,
         maxDiscount: maxDisc,
-        message: dData.message || 'Voucher berhasil diterapkan!',
+        message: dData.message || (en ? 'Voucher applied!' : 'Voucher berhasil diterapkan!'),
       });
     } else {
       setActiveVoucher(null);
-      setVoucherError(res?.data?.message || res?.message || 'Kode voucher tidak valid atau sudah kadaluwarsa.');
+      setVoucherError(
+        res?.data?.message ||
+          res?.message ||
+          (en ? 'Invalid or expired voucher code.' : 'Kode voucher tidak valid atau sudah kadaluwarsa.')
+      );
     }
   };
 
@@ -187,7 +194,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
         {/* Close Button (Min 44x44px touch target) */}
         <button
           onClick={onClose}
-          aria-label="Tutup Modal Paket"
+          aria-label={en ? 'Close Plans Modal' : 'Tutup Modal Paket'}
           className="absolute top-4 right-4 p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer z-10"
         >
           <X className="w-5 h-5" />
@@ -199,23 +206,28 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
             <Lock className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
             <span>
               {targetModuleId
-                ? (currentTier === 'free' ? `Modul ${targetModuleId} Terkunci (Batas Free Trial)` : `Modul ${targetModuleId} Terkunci (Batas Paket)`)
-                : 'Akses Kelas AI Navigator'}
+                ? currentTier === 'free'
+                  ? (en ? `Module ${targetModuleId} Locked (Free Trial Limit)` : `Modul ${targetModuleId} Terkunci (Batas Free Trial)`)
+                  : (en ? `Module ${targetModuleId} Locked (Plan Limit)` : `Modul ${targetModuleId} Terkunci (Batas Paket)`)
+                : (en ? 'AI Navigator Class Access' : 'Akses Kelas AI Navigator')}
             </span>
           </div>
 
           <h2 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white mt-3">
-            Upgrade Akses Pembelajaran <span className="text-[#d98200] dark:text-amber-400">AI Navigator</span>
+            {en ? 'Upgrade Learning Access ' : 'Upgrade Akses Pembelajaran '}
+            <span className="text-[#d98200] dark:text-amber-400">AI Navigator</span>
           </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-            {targetModuleId ? (
+            {en ? (
               <>
-                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>{currentTier === 'free' ? ' (hanya dapat mengakses Modul 1 hingga Modul 3)' : ''}. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">20 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
+                Your current plan is <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>
+                {targetModuleId && currentTier === 'free' ? ' (access limited to Modules 1–3)' : ''}. Choose a plan below to unlock all <strong className="text-slate-900 dark:text-white">20 Learning Modules</strong> &amp; certification features!
               </>
             ) : (
               <>
-                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">20 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
+                Status Anda saat ini adalah <strong className="text-[#d98200] dark:text-amber-400">{currentTier === 'free' ? 'Free Trial' : currentTier === 'tier1' ? 'Tier 1' : 'Tier 2'}</strong>
+                {targetModuleId && currentTier === 'free' ? ' (hanya dapat mengakses Modul 1 hingga Modul 3)' : ''}. Pilih paket di bawah untuk membuka akses ke seluruh <strong className="text-slate-900 dark:text-white">20 Modul Pembelajaran</strong> &amp; fitur sertifikasi!
               </>
             )}
           </p>
@@ -225,14 +237,14 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
         <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 max-w-xl mx-auto w-full">
           <div className="flex items-center gap-2 mb-2 text-xs font-bold text-slate-800 dark:text-amber-300">
             <Tag className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-            <span>Punya Kode Voucher / Promo? Klaim Di Sini</span>
+            <span>{en ? 'Have a Promo / Voucher Code? Claim Here' : 'Punya Kode Voucher / Promo? Klaim Di Sini'}</span>
           </div>
           <div className="flex gap-2">
             <input
               type="text"
               value={voucherInput}
               onChange={(e) => setVoucherInput(e.target.value)}
-              placeholder="Masukkan kode voucher..."
+              placeholder={en ? 'Enter voucher code...' : 'Masukkan kode voucher...'}
               className="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] focus:border-amber-400"
             />
             <button
@@ -240,17 +252,17 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               disabled={isVerifyingVoucher || !voucherInput.trim()}
               className="px-4 py-2 bg-[#ffb034] hover:bg-[#e09b2d] disabled:opacity-50 text-slate-950 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-xs"
             >
-              {isVerifyingVoucher ? 'Memeriksa...' : 'Klaim Voucher'}
+              {isVerifyingVoucher ? (en ? 'Checking...' : 'Memeriksa...') : (en ? 'Apply Voucher' : 'Klaim Voucher')}
             </button>
           </div>
           {activeVoucher && (
             <div className="mt-2 text-xs text-[#13734D] dark:text-[#64D6A1] font-semibold flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
               <span>
-                Voucher <code className="bg-emerald-100 dark:bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-800 dark:text-emerald-300 font-mono">{activeVoucher.code}</code> berhasil diklaim
-                {activeVoucher.applicableTier === 'tier1' && ' (Khusus Tier 1 Basic)'}
-                {activeVoucher.applicableTier === 'tier2' && ' (Khusus Tier 2 VIP Master)'}
-                {activeVoucher.applicableTier === 'all' && ' (Semua Paket)'}!
+                {en ? 'Voucher' : 'Voucher'} <code className="bg-emerald-100 dark:bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-800 dark:text-emerald-300 font-mono">{activeVoucher.code}</code> {en ? 'applied' : 'berhasil diklaim'}
+                {activeVoucher.applicableTier === 'tier1' && (en ? ' (Tier 1 Basic Only)' : ' (Khusus Tier 1 Basic)')}
+                {activeVoucher.applicableTier === 'tier2' && (en ? ' (Tier 2 VIP Master Only)' : ' (Khusus Tier 2 VIP Master)')}
+                {activeVoucher.applicableTier === 'all' && (en ? ' (All Plans)' : ' (Semua Paket)')}!
               </span>
             </div>
           )}
@@ -272,7 +284,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
           }`}>
             {/* Promo Soft Launching Tag */}
             <div className="absolute top-0 right-0 bg-slate-900 text-[#ffb034] font-black text-[10px] px-3.5 py-1 rounded-bl-xl uppercase tracking-wider shadow-xs">
-              PROMO SOFT LAUNCHING
+              {en ? 'SOFT LAUNCH PROMO' : 'PROMO SOFT LAUNCHING'}
             </div>
 
             <div className="space-y-4 pt-2">
@@ -281,43 +293,43 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   <span className="text-xs font-mono text-slate-500 dark:text-slate-400 font-black uppercase tracking-wider">
                     FREE TRIAL
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">Free Tier: Pengenalan AI</h3>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">{en ? 'Free Tier: AI Intro' : 'Free Tier: Pengenalan AI'}</h3>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-mono font-black shrink-0 shadow-xs">
-                  3 MODUL
+                  {en ? '3 MODULES' : '3 MODUL'}
                 </span>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Cocok untuk eksplorasi awal: coba 3 modul fondasi AI tanpa biaya
+                {en ? 'Great for initial exploration: try 3 foundational AI modules for free' : 'Cocok untuk eksplorasi awal: coba 3 modul fondasi AI tanpa biaya'}
               </p>
 
               <div className="pt-2">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-black tracking-wide">
-                    100% GRATIS
+                    {en ? '100% FREE' : '100% GRATIS'}
                   </span>
                 </div>
                 <div className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Rp 0</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Akses coba 3 modul • Tanpa komitmen</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{en ? 'Try 3 modules • No commitment' : 'Akses coba 3 modul • Tanpa komitmen'}</div>
               </div>
 
               <ul className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 pt-4 border-t border-slate-100 dark:border-slate-700">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Akses 3 modul pengenalan AI</span>
+                  <span>{en ? 'Access to 3 AI intro modules' : 'Akses 3 modul pengenalan AI'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Latihan langsung pakai AI</span>
+                  <span>{en ? 'Hands-on AI practice' : 'Latihan langsung pakai AI'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Gabung komunitas belajar</span>
+                  <span>{en ? 'Join learning community' : 'Gabung komunitas belajar'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Upgrade kapan saja</span>
+                  <span>{en ? 'Upgrade anytime' : 'Upgrade kapan saja'}</span>
                 </li>
               </ul>
             </div>
@@ -326,7 +338,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               onClick={onClose}
               className="w-full py-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
             >
-              Coba Gratis (3 Modul)
+              {en ? 'Try Free (3 Modules)' : 'Coba Gratis (3 Modul)'}
             </button>
           </div>
 
@@ -342,15 +354,17 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   <span className="text-xs font-mono text-[#d98200] dark:text-[#FFC15C] font-extrabold uppercase tracking-wider">
                     BASIC TIER
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">Tier 1: Belajar Basic</h3>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">{en ? 'Tier 1: Basic Self-Paced' : 'Tier 1: Belajar Basic'}</h3>
                 </div>
                 <span className="px-3.5 py-1 rounded-full bg-[#ffb034]/20 border border-[#ffb034]/50 text-slate-900 dark:text-[#FFC15C] text-xs font-mono font-black shrink-0 shadow-xs">
-                  10 MODUL
+                  {en ? '10 MODULES' : '10 MODUL'}
                 </span>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Pembelajaran mandiri Modul 1-10 untuk membangun etika, 4D &amp; RCTF-A, serta ekosistem Gemini &amp; GPT
+                {en
+                  ? 'Self-paced learning for Modules 1–10 covering ethics, 4D & RCTF-A, and the Gemini & GPT ecosystems'
+                  : 'Pembelajaran mandiri Modul 1-10 untuk membangun etika, 4D & RCTF-A, serta ekosistem Gemini & GPT'}
               </p>
 
               <div className="pt-2">
@@ -359,19 +373,19 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                     {tier1FakePrice}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-[11px] font-black tracking-wide">
-                    HEMAT {tier1DiscountPercent}%
+                    {en ? `SAVE ${tier1DiscountPercent}%` : `HEMAT ${tier1DiscountPercent}%`}
                   </span>
                 </div>
                 <div className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">{tier1Price}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Sekali bayar • Akses mandiri 21 hari</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{en ? 'One-time payment • 21-day self-paced access' : 'Sekali bayar • Akses mandiri 21 hari'}</div>
                 {activeVoucher && isTier1VoucherEligible && tier1Discount > 0 && (
                   <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-800 self-start">
-                    <span>Diskon Voucher: -Rp {tier1Discount.toLocaleString('id-ID')}</span>
+                    <span>{en ? 'Voucher Discount:' : 'Diskon Voucher:'} -Rp {tier1Discount.toLocaleString('id-ID')}</span>
                   </div>
                 )}
                 {activeVoucher && !isTier1VoucherEligible && (
                   <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-lg border border-amber-200 dark:border-amber-800 self-start">
-                    <span>Voucher ini hanya berlaku untuk Tier 2</span>
+                    <span>{en ? 'This voucher is valid for Tier 2 only' : 'Voucher ini hanya berlaku untuk Tier 2'}</span>
                   </div>
                 )}
               </div>
@@ -379,23 +393,23 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               <ul className="space-y-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 pt-4 border-t border-slate-100 dark:border-slate-700">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>10 modul belajar terstruktur atur sendiri waktumu</span>
+                  <span>{en ? '10 structured self-paced learning modules' : '10 modul belajar terstruktur atur sendiri waktumu'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Evaluasi otomatis tiap modul</span>
+                  <span>{en ? 'Automated assessment for every module' : 'Evaluasi otomatis tiap modul'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Sertifikat Penyelesaian Program (10 Modul / 10 JP)</span>
+                  <span>{en ? 'Program Completion Certificate (10 Modules / 10 JP)' : 'Sertifikat Penyelesaian Program (10 Modul / 10 JP)'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Akses komunitas AI Navigator</span>
+                  <span>{en ? 'AI Navigator community access' : 'Akses komunitas AI Navigator'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5" />
-                  <span>Upgrade kapan saja</span>
+                  <span>{en ? 'Upgrade anytime' : 'Upgrade kapan saja'}</span>
                 </li>
               </ul>
             </div>
@@ -412,9 +426,17 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               }`}
             >
               {loadingTier === 'tier1' ? (
-                <span>{finalTier1PriceNum === 0 ? 'Mengaktifkan Akses Gratis...' : 'Memproses Pembayaran Xendit...'}</span>
+                <span>{finalTier1PriceNum === 0 ? (en ? 'Activating Free Access...' : 'Mengaktifkan Akses Gratis...') : (en ? 'Processing Xendit Payment...' : 'Memproses Pembayaran Xendit...')}</span>
               ) : (
- <span>{currentTier === 'tier2' ? 'Termasuk dalam Tier 2' : currentTier === 'tier1' ? 'Tier 1 Aktif' : finalTier1PriceNum === 0 ? 'Klaim Gratis dengan Voucher (Rp 0)' : `Pilih Tier 1 (${tier1Price})`}</span>
+ <span>
+   {currentTier === 'tier2'
+     ? (en ? 'Included in Tier 2' : 'Termasuk dalam Tier 2')
+     : currentTier === 'tier1'
+       ? (en ? 'Tier 1 Active' : 'Tier 1 Aktif')
+       : finalTier1PriceNum === 0
+         ? (en ? 'Claim Free with Voucher (Rp 0)' : 'Klaim Gratis dengan Voucher (Rp 0)')
+         : (en ? `Choose Tier 1 (${tier1Price})` : `Pilih Tier 1 (${tier1Price})`)}
+ </span>
               )}
             </button>
           </div>
@@ -426,7 +448,7 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               : ''
           }`}>
             <div className="absolute -top-3.5 right-6 px-3.5 py-1 rounded-lg bg-[#FFB034] text-[#17212F] font-bold text-[11px]">
-              Rekomendasi Sertifikasi
+              {en ? 'Certification Pick' : 'Rekomendasi Sertifikasi'}
             </div>
 
             <div className="space-y-4">
@@ -440,12 +462,14 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                   </h3>
                 </div>
                 <span className="px-3.5 py-1 rounded-full bg-[#ffb034] text-slate-900 text-xs font-mono font-black shrink-0 shadow-md">
-                  20 MODUL
+                  {en ? '20 MODULES' : '20 MODUL'}
                 </span>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Akses penuh 20 Modul + mentoring + capstone project untuk CV &amp; LinkedIn-mu
+                {en
+                  ? 'Full access to 20 Modules + mentoring + capstone project for your CV & LinkedIn'
+                  : 'Akses penuh 20 Modul + mentoring + capstone project untuk CV & LinkedIn-mu'}
               </p>
 
               <div className="pt-2">
@@ -454,19 +478,19 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
                     {tier2FakePrice}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-black tracking-wide flex items-center gap-1 shadow-sm">
-                    HEMAT {tier2DiscountPercent}%
+                    {en ? `SAVE ${tier2DiscountPercent}%` : `HEMAT ${tier2DiscountPercent}%`}
                   </span>
                 </div>
                 <div className="text-3xl font-black text-[#ffb034] tracking-tight">{tier2Price}</div>
- <div className="text-xs text-slate-300 font-medium mt-1">Sekali bayar • Mentoring + Sertifikasi CAAI </div>
+ <div className="text-xs text-slate-300 font-medium mt-1">{en ? 'One-time payment • Mentoring + CAAI Certification' : 'Sekali bayar • Mentoring + Sertifikasi CAAI '}</div>
                 {activeVoucher && isTier2VoucherEligible && tier2Discount > 0 && (
                   <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-lg border border-emerald-500/40 self-start">
-                    <span>Diskon Voucher: -Rp {tier2Discount.toLocaleString('id-ID')}</span>
+                    <span>{en ? 'Voucher Discount:' : 'Diskon Voucher:'} -Rp {tier2Discount.toLocaleString('id-ID')}</span>
                   </div>
                 )}
                 {activeVoucher && !isTier2VoucherEligible && (
                   <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded-lg border border-amber-500/40 self-start">
-                    <span>Voucher ini hanya berlaku untuk Tier 1</span>
+                    <span>{en ? 'This voucher is valid for Tier 1 only' : 'Voucher ini hanya berlaku untuk Tier 1'}</span>
                   </div>
                 )}
               </div>
@@ -474,23 +498,23 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               <ul className="space-y-3.5 text-xs sm:text-sm text-slate-200 pt-4 border-t border-slate-800">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Semua akses Paket Basic</span>
+                  <span>{en ? 'Everything in Basic Plan' : 'Semua akses Paket Basic'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>7 Hari Pendampingan Mentor via Grup Chat</span>
+                  <span>{en ? '7 Days of Mentor Guidance via Group Chat' : '7 Hari Pendampingan Mentor via Grup Chat'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Dibimbing membuat karya nyata pakai AI secara bertahap dan dinilai mentor</span>
+                  <span>{en ? 'Step-by-step guidance to build a real AI capstone project graded by mentors' : 'Dibimbing membuat karya nyata pakai AI secara bertahap dan dinilai mentor'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Sertifikat Resmi Certified Applied AI Level 1 (20 JP)</span>
+                  <span>{en ? 'Official Certified Applied AI Level 1 Certificate (20 JP)' : 'Sertifikat Resmi Certified Applied AI Level 1 (20 JP)'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#ffb034] shrink-0 mt-0.5" />
-                  <span>Lencana digital terverifikasi untuk ditambahkan ke CV dan LinkedIn</span>
+                  <span>{en ? 'Verified digital badge to showcase on your CV and LinkedIn' : 'Lencana digital terverifikasi untuk ditambahkan ke CV dan LinkedIn'}</span>
                 </li>
               </ul>
             </div>
@@ -507,9 +531,15 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
               }`}
             >
               {loadingTier === 'tier2' ? (
-                <span>{finalTier2PriceNum === 0 ? 'Mengaktifkan Akses Gratis...' : 'Memproses Pembayaran Xendit...'}</span>
+                <span>{finalTier2PriceNum === 0 ? (en ? 'Activating Free Access...' : 'Mengaktifkan Akses Gratis...') : (en ? 'Processing Xendit Payment...' : 'Memproses Pembayaran Xendit...')}</span>
               ) : (
-                <span>{currentTier === 'tier2' ? 'Tier 2 Aktif' : finalTier2PriceNum === 0 ? 'Klaim Gratis dengan Voucher (Rp 0)' : `Pilih Tier 2 (${tier2Price})`}</span>
+                <span>
+                  {currentTier === 'tier2'
+                    ? (en ? 'Tier 2 Active' : 'Tier 2 Aktif')
+                    : finalTier2PriceNum === 0
+                      ? (en ? 'Claim Free with Voucher (Rp 0)' : 'Klaim Gratis dengan Voucher (Rp 0)')
+                      : (en ? `Choose Tier 2 (${tier2Price})` : `Pilih Tier 2 (${tier2Price})`)}
+                </span>
               )}
             </button>
           </div>
@@ -520,13 +550,13 @@ const UpgradeModalComponent: React.FC<UpgradeModalProps> = ({
         <div className="pt-2 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800">
           <span className="flex items-center gap-1.5 justify-center sm:justify-start">
             <Lock className="w-3.5 h-3.5" />
-            Pembayaran aman &amp; otomatis mengaktifkan modul secara instant.
+            {en ? 'Secure payment & instant automatic module activation.' : 'Pembayaran aman & otomatis mengaktifkan modul secara instant.'}
           </span>
           <button
             onClick={onClose}
             className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline text-xs font-semibold cursor-pointer"
           >
-            Lanjutkan dengan Free Trial (Modul 1 – 3)
+            {en ? 'Continue with Free Trial (Modules 1 – 3)' : 'Lanjutkan dengan Free Trial (Modul 1 – 3)'}
           </button>
         </div>
       </div>

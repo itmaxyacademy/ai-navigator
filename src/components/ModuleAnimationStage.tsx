@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import { AnimTone, ModuleAnimationScene } from '../data/moduleAnimationScenes';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface ModuleAnimationStageProps {
   scene: ModuleAnimationScene;
@@ -117,6 +118,8 @@ export const ModuleAnimationStage: React.FC<ModuleAnimationStageProps> = ({
   activeStep,
   onSelectStep,
 }) => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
   const step = activeStep % scene.stepCount;
   const progressPct = Math.round(((step + 1) / scene.stepCount) * 100);
 
@@ -126,7 +129,7 @@ export const ModuleAnimationStage: React.FC<ModuleAnimationStageProps> = ({
       <div className="rounded-xl bg-[#1A2230] border border-[#344154] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-3 min-w-0">
           <span className="px-2.5 py-1 rounded-md bg-[#FFB034] text-[#17212F] text-[11px] font-extrabold tracking-wide shrink-0">
-            MODUL {String(scene.moduleId).padStart(2, '0')}
+            {en ? 'MODULE' : 'MODUL'} {String(scene.moduleId).padStart(2, '0')}
           </span>
           <div className="min-w-0">
             <div className="text-xs sm:text-sm font-bold text-[#F1F5F9] truncate">{scene.title}</div>
@@ -135,7 +138,7 @@ export const ModuleAnimationStage: React.FC<ModuleAnimationStageProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="flex items-center gap-1" role="tablist" aria-label="Tahap animasi">
+          <div className="flex items-center gap-1" role="tablist" aria-label={en ? 'Animation steps' : 'Tahap animasi'}>
             {Array.from({ length: scene.stepCount }, (_, idx) => {
               const isCurrent = idx === step;
               return (
@@ -144,7 +147,7 @@ export const ModuleAnimationStage: React.FC<ModuleAnimationStageProps> = ({
                   type="button"
                   role="tab"
                   aria-selected={isCurrent}
-                  aria-label={`Tahap ${idx + 1}`}
+                  aria-label={en ? `Step ${idx + 1}` : `Tahap ${idx + 1}`}
                   onClick={() => onSelectStep(idx)}
                   className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     isCurrent ? 'w-5 bg-[#FFB034]' : 'w-2 bg-[#344154] hover:bg-[#64748B]'
@@ -164,7 +167,7 @@ export const ModuleAnimationStage: React.FC<ModuleAnimationStageProps> = ({
 
       {/* Scene Body */}
       <div className="min-h-[260px] flex flex-col justify-center">
-        {renderSceneBody(scene, step, onSelectStep)}
+        {renderSceneBody(scene, step, onSelectStep, en)}
       </div>
 
       {/* Bottom Takeaway Strip */}
@@ -179,7 +182,8 @@ export const ModuleAnimationStage: React.FC<ModuleAnimationStageProps> = ({
 function renderSceneBody(
   scene: ModuleAnimationScene,
   step: number,
-  onSelectStep: (idx: number) => void
+  onSelectStep: (idx: number) => void,
+  en: boolean
 ) {
   switch (scene.kind) {
     case 'timeline-compare':
@@ -262,7 +266,7 @@ function renderSceneBody(
         <div className="space-y-3">
           <div className="rounded-xl bg-[#1A2230] border border-[#344154] p-3 space-y-2">
             <div className="text-xs font-bold text-[#FFC15C]">
-              1. Potongan Kata Kalimat
+              {en ? '1. Sentence Token Pieces' : '1. Potongan Kata Kalimat'}
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               {scene.tokens.map((tk, idx) => {
@@ -288,7 +292,7 @@ function renderSceneBody(
             <div className="lg:col-span-7 rounded-xl bg-[#1A2230] border border-[#344154] p-3.5 space-y-2.5">
               <div>
                 <div className="text-xs sm:text-sm font-bold text-[#F1F5F9]">
-                  2. Peluang Pilihan Kata Berikutnya
+                  {en ? '2. Next Token Probabilities' : '2. Peluang Pilihan Kata Berikutnya'}
                 </div>
                 <div className="text-[11px] font-mono text-[#C0CAD8]">{scene.promptText}</div>
               </div>
@@ -321,7 +325,7 @@ function renderSceneBody(
             >
               <div className="space-y-1">
                 <div className="text-xs sm:text-sm font-bold text-[#F1F5F9]">
-                  3. Pengaturan Keberanian (Temperature)
+                  {en ? '3. Boldness Setting (Temperature)' : '3. Pengaturan Keberanian (Temperature)'}
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className={`text-xl font-mono font-extrabold ${tempTone.text} tabular-nums`}>
@@ -339,8 +343,8 @@ function renderSceneBody(
                   />
                 </div>
                 <div className="flex justify-between text-[10px] text-[#94A3B8]">
-                  <span className="text-[#38BDF8]">0.1 (Fokus)</span>
-                  <span className="text-[#FFC15C]">0.9 (Kreatif)</span>
+                  <span className="text-[#38BDF8]">{en ? '0.1 (Focused)' : '0.1 (Fokus)'}</span>
+                  <span className="text-[#FFC15C]">{en ? '0.9 (Creative)' : '0.9 (Kreatif)'}</span>
                 </div>
               </div>
 
@@ -621,7 +625,7 @@ function renderSceneBody(
                 {scene.beforePrompt}
               </div>
               <div className="space-y-1">
-                <div className="text-[11px] font-bold text-[#F1F5F9]">Akibat:</div>
+                <div className="text-[11px] font-bold text-[#F1F5F9]">{en ? 'Impact:' : 'Akibat:'}</div>
                 {scene.beforeIssues.map((iss) => (
                   <div key={iss} className="text-[11px] text-[#94A3B8]">
                     - {iss}
@@ -671,7 +675,7 @@ function renderSceneBody(
 
           <div className="rounded-xl bg-[#1A2230] border border-[#344154] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
             <span className={`text-xs font-bold shrink-0 ${isHigh ? 'text-[#64D6A1]' : 'text-[#FFC15C]'}`}>
-              Ketepatan Output Terukur: {score}%
+              {en ? `Measured Output Accuracy: ${score}%` : `Ketepatan Output Terukur: ${score}%`}
             </span>
             <div className="flex-1 h-2.5 rounded-full bg-[#222D3D] overflow-hidden">
               <div
@@ -1090,7 +1094,9 @@ function renderSceneBody(
                   <p className="text-[11px] text-[#C0CAD8] leading-snug">{node.desc}</p>
                 </div>
                 <span className={`text-[10px] font-semibold ${hl ? tone.text : 'text-[#94A3B8]'}`}>
-                  {hl ? 'Direkomendasikan sesuai kebutuhan spesifik' : 'Alternatif ekosistem masa depan'}
+                  {hl
+                    ? (en ? 'Recommended for specific needs' : 'Direkomendasikan sesuai kebutuhan spesifik')
+                    : (en ? 'Future ecosystem alternative' : 'Alternatif ekosistem masa depan')}
                 </span>
               </button>
             );

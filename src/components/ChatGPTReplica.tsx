@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Search,
   PanelLeft,
@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { ReplicaModalShell } from './ReplicaModalShell';
 import { useReplicaToast } from './simulators/useReplicaToast';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface ChatThread {
   id: string;
@@ -43,62 +44,126 @@ interface ChatProject {
   files: string[];
 }
 
-const INITIAL_THREADS: ChatThread[] = [
-  {
-    id: 'th-1',
-    title: 'Draf Email Peluncuran Produk',
-    projectId: null,
-    messages: [
-      { sender: 'user', text: 'Bantu buat draf email peluncuran fitur baru untuk pelanggan B2B.' },
-      {
-        sender: 'ai',
-        text: 'Subjek: Hemat 3 Jam/Minggu dengan Otomatisasi Laporan Q4\n\nHalo Tim,\nKami baru merilis ringkasan laporan otomatis dan alur persetujuan 1-klik.\n\n• Setup < 5 menit tanpa migrasi ulang data\n• Coba langsung di menu Proyek atau klik "Tulis atau edit" untuk menyunting di Canvas.',
-      },
-    ],
-  },
-  {
-    id: 'th-2',
-    title: 'Analisis Struktur Data JSON',
-    projectId: null,
-    messages: [
-      { sender: 'user', text: 'Periksa validasi skema JSON untuk endpoint laporan transaksi berikut: { id, nominal, status }.' },
-      {
-        sender: 'ai',
-        text: 'Struktur dasar sudah valid, tetapi ada 2 perbaikan yang disarankan sebelum produksi:\n1. Tambahkan `created_at` (ISO-8601 UTC) untuk audit kronologis.\n2. Batasi `nominal` >= 0 dan gunakan enum pada `status` (`pending` | `paid` | `failed`).\n\nAnda dapat membuka Canvas Coding untuk langsung menerapkan validasi ini.',
-      },
-    ],
-  },
-  {
-    id: 'th-3',
-    title: 'Editor Copywriting B2B (Custom GPT)',
-    projectId: null,
-    isCustomGpt: true,
-    messages: [
-      { sender: 'user', text: 'Tolong rapikan kalimat pembuka halaman landing kami agar lebih fokus ke nilai bisnis.' },
-      {
-        sender: 'ai',
-        text: 'Saran revisi pembuka:\n"Otomatiskan rekap faktur dan pelaporan tim dalam hitungan detik, tanpa mengubah alur spreadsheet Anda."\n\nInfo: Obrolan ini berasal dari sesi Custom GPT. Jika dicoba dipindahkan lewat menu `... -> Move to project`, ChatGPT akan menolaknya karena chat Custom GPT terpisah dari Project standar.',
-      },
-    ],
-  },
-];
+const getInitialThreads = (en: boolean): ChatThread[] =>
+  en
+    ? [
+        {
+          id: 'th-1',
+          title: 'Product Launch Email Draft',
+          projectId: null,
+          messages: [
+            { sender: 'user', text: 'Help draft a new feature launch email for B2B customers.' },
+            {
+              sender: 'ai',
+              text: 'Subject: Save 3 Hours/Week with Q4 Report Automation\n\nHi Team,\nWe just launched automated report summaries and a 1-click approval flow.\n\n• Setup < 5 minutes without data re-migration\n• Try it directly in the Projects menu or click "Write or edit" to edit in Canvas.',
+            },
+          ],
+        },
+        {
+          id: 'th-2',
+          title: 'JSON Data Structure Analysis',
+          projectId: null,
+          messages: [
+            { sender: 'user', text: 'Check JSON schema validation for this transaction report endpoint: { id, amount, status }.' },
+            {
+              sender: 'ai',
+              text: 'The basic structure is valid, but there are 2 recommended improvements before production:\n1. Add `created_at` (ISO-8601 UTC) for chronological auditing.\n2. Constrain `amount` >= 0 and use an enum for `status` (`pending` | `paid` | `failed`).\n\nYou can open Coding Canvas to apply these validations directly.',
+            },
+          ],
+        },
+        {
+          id: 'th-3',
+          title: 'B2B Copywriting Editor (Custom GPT)',
+          projectId: null,
+          isCustomGpt: true,
+          messages: [
+            { sender: 'user', text: 'Please polish our landing page opening line to focus more on business value.' },
+            {
+              sender: 'ai',
+              text: 'Suggested opening revision:\n"Automate invoice recaps and team reporting in seconds, without changing your spreadsheet workflow."\n\nNote: This chat originated from a Custom GPT session. If you try moving it via `... -> Move to project`, ChatGPT will reject it because Custom GPT chats are separated from standard Projects.',
+            },
+          ],
+        },
+      ]
+    : [
+        {
+          id: 'th-1',
+          title: 'Draf Email Peluncuran Produk',
+          projectId: null,
+          messages: [
+            { sender: 'user', text: 'Bantu buat draf email peluncuran fitur baru untuk pelanggan B2B.' },
+            {
+              sender: 'ai',
+              text: 'Subjek: Hemat 3 Jam/Minggu dengan Otomatisasi Laporan Q4\n\nHalo Tim,\nKami baru merilis ringkasan laporan otomatis dan alur persetujuan 1-klik.\n\n• Setup < 5 menit tanpa migrasi ulang data\n• Coba langsung di menu Proyek atau klik "Tulis atau edit" untuk menyunting di Canvas.',
+            },
+          ],
+        },
+        {
+          id: 'th-2',
+          title: 'Analisis Struktur Data JSON',
+          projectId: null,
+          messages: [
+            { sender: 'user', text: 'Periksa validasi skema JSON untuk endpoint laporan transaksi berikut: { id, nominal, status }.' },
+            {
+              sender: 'ai',
+              text: 'Struktur dasar sudah valid, tetapi ada 2 perbaikan yang disarankan sebelum produksi:\n1. Tambahkan `created_at` (ISO-8601 UTC) untuk audit kronologis.\n2. Batasi `nominal` >= 0 dan gunakan enum pada `status` (`pending` | `paid` | `failed`).\n\nAnda dapat membuka Canvas Coding untuk langsung menerapkan validasi ini.',
+            },
+          ],
+        },
+        {
+          id: 'th-3',
+          title: 'Editor Copywriting B2B (Custom GPT)',
+          projectId: null,
+          isCustomGpt: true,
+          messages: [
+            { sender: 'user', text: 'Tolong rapikan kalimat pembuka halaman landing kami agar lebih fokus ke nilai bisnis.' },
+            {
+              sender: 'ai',
+              text: 'Saran revisi pembuka:\n"Otomatiskan rekap faktur dan pelaporan tim dalam hitungan detik, tanpa mengubah alur spreadsheet Anda."\n\nInfo: Obrolan ini berasal dari sesi Custom GPT. Jika dicoba dipindahkan lewat menu `... -> Move to project`, ChatGPT akan menolaknya karena chat Custom GPT terpisah dari Project standar.',
+            },
+          ],
+        },
+      ];
+
+const getInitialProjects = (en: boolean): ChatProject[] =>
+  en
+    ? [
+        {
+          id: 'prj-1',
+          name: 'Q4 Campaign Operations',
+          instructions: 'Use a professional, concise tone, and always include an action checklist.',
+          files: ['Q4_Brand_Guidelines.pdf'],
+        },
+      ]
+    : [
+        {
+          id: 'prj-1',
+          name: 'Operasional Kampanye Q4',
+          instructions: 'Gunakan nada profesional, ringkas, dan selalu sertakan checklist tindakan.',
+          files: ['Panduan_Brand_Q4.pdf'],
+        },
+      ];
 
 export const ChatGPTReplica: React.FC = () => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
+
+  const defaultCanvasTitle = en ? 'AI Navigator Launch Article' : 'Artikel Peluncuran AI Navigator';
+  const defaultCanvasContent = en
+    ? 'Welcome to this quarterly update. Our team is introducing a new collaboration workflow so every member can draft materials faster and more consistently.'
+    : 'Selamat datang di pembaruan kuartal ini. Tim kami menghadirkan alur kerja kolaborasi baru agar setiap anggota dapat menyusun materi lebih cepat dan konsisten.';
+  const defaultCanvasCode = en
+    ? `function calculateDiscount(price: number, percent: number) {\n  return price - (price * percent) / 100;\n}`
+    : `function hitungDiskon(harga: number, persen: number) {\n  return harga - (harga * persen) / 100;\n}`;
+
   const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [plusMenuOpen, setPlusMenuOpen] = useState(false);
   const [thinkMode, setThinkMode] = useState(false);
 
-  const [threads, setThreads] = useState<ChatThread[]>(INITIAL_THREADS);
+  const [threads, setThreads] = useState<ChatThread[]>(() => getInitialThreads(en));
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
-  const [projects, setProjects] = useState<ChatProject[]>([
-    {
-      id: 'prj-1',
-      name: 'Operasional Kampanye Q4',
-      instructions: 'Gunakan nada profesional, ringkas, dan selalu sertakan checklist tindakan.',
-      files: ['Panduan_Brand_Q4.pdf'],
-    },
-  ]);
+  const [projects, setProjects] = useState<ChatProject[]>(() => getInitialProjects(en));
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [newProjectModal, setNewProjectModal] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
@@ -110,16 +175,32 @@ export const ChatGPTReplica: React.FC = () => {
   // Canvas state
   const [canvasOpen, setCanvasOpen] = useState(false);
   const [canvasMode, setCanvasMode] = useState<'writing' | 'coding'>('writing');
-  const [canvasTitle, setCanvasTitle] = useState('Artikel Peluncuran AI Navigator');
-  const [canvasContent, setCanvasContent] = useState(
-    'Selamat datang di pembaruan kuartal ini. Tim kami menghadirkan alur kerja kolaborasi baru agar setiap anggota dapat menyusun materi lebih cepat dan konsisten.'
-  );
-  const [canvasCode, setCanvasCode] = useState(
-    `function hitungDiskon(harga: number, persen: number) {\n  return harga - (harga * persen) / 100;\n}`
-  );
+  const [canvasTitle, setCanvasTitle] = useState(defaultCanvasTitle);
+  const [canvasContent, setCanvasContent] = useState(defaultCanvasContent);
+  const [canvasCode, setCanvasCode] = useState(defaultCanvasCode);
   const [readingLevel, setReadingLevel] = useState('Umum');
   const [copied, setCopied] = useState(false);
   const { toast, notify } = useReplicaToast(2800);
+
+  const prevEnRef = useRef(en);
+  useEffect(() => {
+    if (prevEnRef.current === en) return;
+    prevEnRef.current = en;
+    const nextThreads = getInitialThreads(en);
+    setThreads((prev) =>
+      prev.map((t) => {
+        const match = nextThreads.find((nt) => nt.id === t.id && t.messages.length === 2);
+        return match ? { ...match, projectId: t.projectId } : t;
+      })
+    );
+    const nextProjects = getInitialProjects(en);
+    setProjects((prev) =>
+      prev.map((p) => (p.id === 'prj-1' && p.files.length === 1 ? nextProjects[0] : p))
+    );
+    setCanvasTitle(defaultCanvasTitle);
+    setCanvasContent(defaultCanvasContent);
+    setCanvasCode(defaultCanvasCode);
+  }, [en, defaultCanvasTitle, defaultCanvasContent, defaultCanvasCode]);
 
   const activeThread = threads.find((t) => t.id === activeThreadId) || null;
   const activeProject = projects.find((p) => p.id === activeProjectId) || null;
@@ -133,7 +214,7 @@ export const ChatGPTReplica: React.FC = () => {
   const handleSend = (preset?: string) => {
     const text = (preset ?? promptInput).trim();
     if (!text || isLoading) return;
-    const triggersCanvas = /canvas|tulis atau edit|kode/i.test(text);
+    const triggersCanvas = /canvas|tulis atau edit|write or edit|kode|code/i.test(text);
     const targetMode: 'writing' | 'coding' = /kode|code|bug|python|ts/i.test(text) ? 'coding' : 'writing';
 
     setPromptInput('');
@@ -141,9 +222,15 @@ export const ChatGPTReplica: React.FC = () => {
 
     window.setTimeout(() => {
       const reply = triggersCanvas
-        ? `Panel Canvas (${targetMode === 'coding' ? 'Coding' : 'Menulis'}) telah dibuka di sebelah kanan.`
+        ? en
+          ? `Canvas panel (${targetMode === 'coding' ? 'Coding' : 'Writing'}) has been opened on the right.`
+          : `Panel Canvas (${targetMode === 'coding' ? 'Coding' : 'Menulis'}) telah dibuka di sebelah kanan.`
         : activeProject
-        ? `[Konteks Proyek: ${activeProject.name} · ${activeProject.files.length} file] Jawaban simulasi untuk "${text}".`
+        ? en
+          ? `[Project Context: ${activeProject.name} · ${activeProject.files.length} file(s)] Simulated response for "${text}".`
+          : `[Konteks Proyek: ${activeProject.name} · ${activeProject.files.length} file] Jawaban simulasi untuk "${text}".`
+        : en
+        ? `${thinkMode ? '[Deep thinking] ' : ''}Simulated response for "${text}". Type "use canvas" to open Canvas.`
         : `${thinkMode ? '[Berpikir mendalam] ' : ''}Respons simulasi untuk "${text}". Ketik "use canvas" untuk membuka Canvas.`;
 
       if (activeThread) {
@@ -178,44 +265,70 @@ export const ChatGPTReplica: React.FC = () => {
 
   const applyWritingShortcut = (action: 'suggest' | 'shorter' | 'longer' | 'polish' | 'emoji', level?: string) => {
     if (action === 'suggest') {
-      setCanvasContent((c) => `${c}\n\n[Saran edit inline: Tambahkan CTA jelas di kalimat penutup.]`);
-      notify('Suggest edits diterapkan ke Canvas');
+      setCanvasContent((c) =>
+        en
+          ? `${c}\n\n[Inline edit suggestion: Add a clear CTA in the closing sentence.]`
+          : `${c}\n\n[Saran edit inline: Tambahkan CTA jelas di kalimat penutup.]`
+      );
+      notify(en ? 'Suggest edits applied to Canvas' : 'Suggest edits diterapkan ke Canvas');
     } else if (action === 'shorter') {
-      setCanvasContent('Pembaruan kuartal ini menghadirkan alur kolaborasi cepat untuk seluruh tim.');
-      notify('Adjust length: Dipersingkat');
+      setCanvasContent(
+        en
+          ? 'This quarterly update brings a fast collaboration workflow for the whole team.'
+          : 'Pembaruan kuartal ini menghadirkan alur kolaborasi cepat untuk seluruh tim.'
+      );
+      notify(en ? 'Adjust length: Shortened' : 'Adjust length: Dipersingkat');
     } else if (action === 'longer') {
-      setCanvasContent((c) => `${c} Selain itu, tim dapat meninjau draf secara berdampingan dan menyesuaikan gaya bahasa dalam satu klik.`);
-      notify('Adjust length: Diperpanjang');
+      setCanvasContent((c) =>
+        en
+          ? `${c} In addition, teams can review drafts side by side and adjust tone in a single click.`
+          : `${c} Selain itu, tim dapat meninjau draf secara berdampingan dan menyesuaikan gaya bahasa dalam satu klik.`
+      );
+      notify(en ? 'Adjust length: Lengthened' : 'Adjust length: Diperpanjang');
     } else if (action === 'polish') {
       setCanvasContent((c) => c.replace(/\s+/g, ' ').trim());
-      notify('Add final polish diterapkan');
+      notify(en ? 'Add final polish applied' : 'Add final polish diterapkan');
     } else if (action === 'emoji') {
       setCanvasContent((c) => `✨ ${c} 🚀`);
-      notify('Add emojis diterapkan');
+      notify(en ? 'Add emojis applied' : 'Add emojis diterapkan');
     }
     if (level) {
       setReadingLevel(level);
-      notify(`Reading level diubah ke: ${level}`);
+      const displayLevel = en ? (level === 'Pascasarjana' ? 'Graduate' : level === 'Umum' ? 'General' : level) : level;
+      notify(en ? `Reading level changed to: ${displayLevel}` : `Reading level diubah ke: ${level}`);
     }
   };
 
   const applyCodingShortcut = (action: 'review' | 'fix' | 'logs' | 'comments' | 'port') => {
     if (action === 'review') {
-      notify('Review code: Tambahkan validasi persen (0–100)');
+      notify(en ? 'Review code: Add percent validation (0–100)' : 'Review code: Tambahkan validasi persen (0–100)');
     } else if (action === 'fix') {
       setCanvasCode(
-        `function hitungDiskon(harga: number, persen: number) {\n  const valid = Math.max(0, Math.min(100, persen));\n  return harga - (harga * valid) / 100;\n}`
+        en
+          ? `function calculateDiscount(price: number, percent: number) {\n  const valid = Math.max(0, Math.min(100, percent));\n  return price - (price * valid) / 100;\n}`
+          : `function hitungDiskon(harga: number, persen: number) {\n  const valid = Math.max(0, Math.min(100, persen));\n  return harga - (harga * valid) / 100;\n}`
       );
-      notify('Fix bugs: Guard batas persen ditambahkan');
+      notify(en ? 'Fix bugs: Percent bounds guard added' : 'Fix bugs: Guard batas persen ditambahkan');
     } else if (action === 'logs') {
-      setCanvasCode((c) => c.replace('return ', `console.log('[Diskon]', { harga, persen });\n  return `));
-      notify('Add logs diterapkan');
+      setCanvasCode((c) =>
+        c.replace(
+          'return ',
+          en ? `console.log('[Discount]', { price, percent });\n  return ` : `console.log('[Diskon]', { harga, persen });\n  return `
+        )
+      );
+      notify(en ? 'Add logs applied' : 'Add logs diterapkan');
     } else if (action === 'comments') {
-      setCanvasCode((c) => `// Menghitung harga akhir setelah diskon\n${c}`);
-      notify('Add comments diterapkan');
+      setCanvasCode((c) =>
+        en ? `// Calculates final price after discount\n${c}` : `// Menghitung harga akhir setelah diskon\n${c}`
+      );
+      notify(en ? 'Add comments applied' : 'Add comments diterapkan');
     } else if (action === 'port') {
-      setCanvasCode(`def hitung_diskon(harga: float, persen: float) -> float:\n    return harga - (harga * persen) / 100`);
-      notify('Port to Python selesai');
+      setCanvasCode(
+        en
+          ? `def calculate_discount(price: float, percent: float) -> float:\n    return price - (price * percent) / 100`
+          : `def hitung_diskon(harga: float, persen: float) -> float:\n    return harga - (harga * persen) / 100`
+      );
+      notify(en ? 'Port to Python complete' : 'Port to Python selesai');
     }
   };
 
@@ -233,14 +346,18 @@ export const ChatGPTReplica: React.FC = () => {
     setActiveThreadId(null);
     setNewProjectName('');
     setNewProjectModal(false);
-    notify(`Proyek "${p.name}" dibuat`);
+    notify(en ? `Project "${p.name}" created` : `Proyek "${p.name}" dibuat`);
   };
 
   const handleMoveChatToProject = (threadId: string, projectId: string) => {
     const th = threads.find((t) => t.id === threadId);
     if (!th) return;
     if (th.isCustomGpt) {
-      notify('Obrolan Custom GPT tidak dapat dipindahkan ke Project standar (batasan resmi ChatGPT)');
+      notify(
+        en
+          ? 'Custom GPT chats cannot be moved to a standard Project (official ChatGPT limitation)'
+          : 'Obrolan Custom GPT tidak dapat dipindahkan ke Project standar (batasan resmi ChatGPT)'
+      );
       setMoveMenuThreadId(null);
       return;
     }
@@ -248,7 +365,7 @@ export const ChatGPTReplica: React.FC = () => {
     setMoveMenuThreadId(null);
     setActiveProjectId(projectId);
     setActiveThreadId(threadId);
-    notify('Obrolan dipindahkan ke Proyek');
+    notify(en ? 'Chat moved to Project' : 'Obrolan dipindahkan ke Proyek');
   };
 
   const isMobile = viewMode === 'mobile';
@@ -277,7 +394,7 @@ export const ChatGPTReplica: React.FC = () => {
             Canvas &amp; Projects
           </span>
         </div>
-        <div className="flex items-center gap-1.5" role="group" aria-label="Pilih ukuran viewport">
+        <div className="flex items-center gap-1.5" role="group" aria-label={en ? 'Select viewport size' : 'Pilih ukuran viewport'}>
           <button
             type="button"
             onClick={() => {
@@ -319,7 +436,7 @@ export const ChatGPTReplica: React.FC = () => {
         {/* Sidebar */}
         {sidebarOpen && (
           <aside
-            aria-label="Riwayat obrolan"
+            aria-label={en ? 'Chat history' : 'Riwayat obrolan'}
             className={`${
               isMobile ? 'absolute inset-y-0 left-0 z-30 w-[264px] shadow-2xl' : 'w-[260px] shrink-0'
             } flex flex-col justify-between p-3 border-r`}
@@ -331,7 +448,7 @@ export const ChatGPTReplica: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
-                  aria-label="Sembunyikan sidebar"
+                  aria-label={en ? 'Hide sidebar' : 'Sembunyikan sidebar'}
                   className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-lg"
                   style={{ color: 'var(--gpt-text-secondary)' }}
                 >
@@ -351,7 +468,7 @@ export const ChatGPTReplica: React.FC = () => {
                   style={{ backgroundColor: 'var(--gpt-hover)' }}
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Obrolan baru</span>
+                  <span>{en ? 'New chat' : 'Obrolan baru'}</span>
                 </button>
                 <button
                   type="button"
@@ -359,31 +476,47 @@ export const ChatGPTReplica: React.FC = () => {
                     setActiveThreadId(null);
                     setActiveProjectId(null);
                     setCanvasOpen(false);
-                    notify('Galeri Gambar ChatGPT: tempat melihat seluruh gambar hasil generasi.');
+                    notify(
+                      en
+                        ? 'ChatGPT Image Gallery: view all your generated images.'
+                        : 'Galeri Gambar ChatGPT: tempat melihat seluruh gambar hasil generasi.'
+                    );
                   }}
                   className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg flex items-center gap-2 text-left cursor-pointer"
                   style={{ color: 'var(--gpt-text-secondary)' }}
                 >
                   <ImageIcon className="w-4 h-4" />
-                  <span>Gambar</span>
+                  <span>{en ? 'Images' : 'Gambar'}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => notify('Pustaka: kumpulan gambar dan file yang pernah Anda buat atau unggah.')}
+                  onClick={() =>
+                    notify(
+                      en
+                        ? 'Library: collection of images and files you have created or uploaded.'
+                        : 'Pustaka: kumpulan gambar dan file yang pernah Anda buat atau unggah.'
+                    )
+                  }
                   className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg flex items-center gap-2 text-left cursor-pointer"
                   style={{ color: 'var(--gpt-text-secondary)' }}
                 >
                   <BookOpen className="w-4 h-4" />
-                  <span>Pustaka</span>
+                  <span>{en ? 'Library' : 'Pustaka'}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => notify('Direktori Plugin & Apps tersedia lengkap di Modul 14 & 16.')}
+                  onClick={() =>
+                    notify(
+                      en
+                        ? 'Full Plugins & Apps directory is available in Modules 14 & 16.'
+                        : 'Direktori Plugin & Apps tersedia lengkap di Modul 14 & 16.'
+                    )
+                  }
                   className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg flex items-center gap-2 text-left cursor-pointer"
                   style={{ color: 'var(--gpt-text-secondary)' }}
                 >
                   <Plug className="w-4 h-4" />
-                  <span>Plugin</span>
+                  <span>{en ? 'Plugins' : 'Plugin'}</span>
                 </button>
               </div>
 
@@ -391,12 +524,12 @@ export const ChatGPTReplica: React.FC = () => {
               <div className="pt-2 border-t space-y-1.5" style={{ borderColor: 'var(--gpt-border)' }}>
                 <div className="flex items-center justify-between px-1">
                   <span className="text-[11px] font-semibold uppercase" style={{ color: 'var(--gpt-text-muted)' }}>
-                    Proyek
+                    {en ? 'Projects' : 'Proyek'}
                   </span>
                   <button
                     type="button"
                     onClick={() => setNewProjectModal(true)}
-                    aria-label="Tambahkan proyek baru"
+                    aria-label={en ? 'Add new project' : 'Tambahkan proyek baru'}
                     className="p-1 rounded"
                     style={{ color: 'var(--gpt-text-secondary)' }}
                   >
@@ -432,7 +565,7 @@ export const ChatGPTReplica: React.FC = () => {
               {/* Terbaru Section */}
               <div className="pt-2 border-t space-y-1" style={{ borderColor: 'var(--gpt-border)' }}>
                 <div className="px-1 text-[11px] font-semibold uppercase" style={{ color: 'var(--gpt-text-muted)' }}>
-                  Terbaru
+                  {en ? 'Recent' : 'Terbaru'}
                 </div>
                 {threads
                   .filter((t) => t.projectId === null)
@@ -456,7 +589,7 @@ export const ChatGPTReplica: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setMoveMenuThreadId(moveMenuThreadId === t.id ? null : t.id)}
-                        aria-label={`Tindakan obrolan ${t.title}`}
+                        aria-label={en ? `Chat actions ${t.title}` : `Tindakan obrolan ${t.title}`}
                         className="p-1.5 rounded"
                         style={{ color: 'var(--gpt-text-muted)' }}
                       >
@@ -469,7 +602,7 @@ export const ChatGPTReplica: React.FC = () => {
                           style={{ backgroundColor: 'var(--gpt-surface-elevated)', borderColor: 'var(--gpt-border)' }}
                         >
                           <div className="px-2 py-1 text-[10px]" style={{ color: 'var(--gpt-text-muted)' }}>
-                            Pindahkan ke Proyek:
+                            {en ? 'Move to Project:' : 'Pindahkan ke Proyek:'}
                           </div>
                           {projects.map((p) => (
                             <button
@@ -490,8 +623,8 @@ export const ChatGPTReplica: React.FC = () => {
             </div>
 
             <div className="pt-2 border-t text-xs flex items-center justify-between" style={{ borderColor: 'var(--gpt-border)', color: 'var(--gpt-text-muted)' }}>
-              <span>Peserta · Free</span>
-              <span style={{ color: 'var(--gpt-accent-text)' }}>Penawaran</span>
+              <span>{en ? 'Learner · Free' : 'Peserta · Free'}</span>
+              <span style={{ color: 'var(--gpt-accent-text)' }}>{en ? 'Offers' : 'Penawaran'}</span>
             </div>
           </aside>
         )}
@@ -505,7 +638,7 @@ export const ChatGPTReplica: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSidebarOpen(true)}
-                    aria-label="Buka sidebar"
+                    aria-label={en ? 'Open sidebar' : 'Buka sidebar'}
                     className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-lg border"
                     style={{ borderColor: 'var(--gpt-border)' }}
                   >
@@ -513,16 +646,16 @@ export const ChatGPTReplica: React.FC = () => {
                   </button>
                 )}
                 <span className="text-xs font-medium" style={{ color: 'var(--gpt-text-secondary)' }}>
-                  {activeProject ? `Proyek: ${activeProject.name}` : 'ChatGPT'}
+                  {activeProject ? `${en ? 'Project' : 'Proyek'}: ${activeProject.name}` : 'ChatGPT'}
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => notify('Obrolan sementara aktif')}
+                onClick={() => notify(en ? 'Temporary chat active' : 'Obrolan sementara aktif')}
                 className="min-h-[44px] sm:min-h-[32px] px-2.5 rounded-full border text-xs"
                 style={{ borderColor: 'var(--gpt-border)', color: 'var(--gpt-text-secondary)' }}
               >
-                Obrolan sementara
+                {en ? 'Temporary chat' : 'Obrolan sementara'}
               </button>
             </header>
 
@@ -544,7 +677,13 @@ export const ChatGPTReplica: React.FC = () => {
                         setProjects((prev) =>
                           prev.map((p) =>
                             p.id === activeProject.id
-                              ? { ...p, files: [...p.files, `Lampiran_${p.files.length + 1}.pdf`] }
+                              ? {
+                                  ...p,
+                                  files: [
+                                    ...p.files,
+                                    `${en ? 'Attachment' : 'Lampiran'}_${p.files.length + 1}.pdf`,
+                                  ],
+                                }
                               : p
                           )
                         )
@@ -552,13 +691,13 @@ export const ChatGPTReplica: React.FC = () => {
                       className="min-h-[44px] sm:min-h-[32px] px-2.5 rounded-full border text-xs flex items-center gap-1"
                       style={{ borderColor: 'var(--gpt-border)' }}
                     >
-                      <Plus className="w-3.5 h-3.5" /> Tambah file
+                      <Plus className="w-3.5 h-3.5" /> {en ? 'Add files' : 'Tambah file'}
                     </button>
                   </div>
 
                   <div className="space-y-1.5 text-xs">
                     <label className="block font-medium" style={{ color: 'var(--gpt-text-secondary)' }}>
-                      Instruksi Proyek:
+                      {en ? 'Project Instructions:' : 'Instruksi Proyek:'}
                     </label>
                     <textarea
                       rows={2}
@@ -568,7 +707,11 @@ export const ChatGPTReplica: React.FC = () => {
                           prev.map((p) => (p.id === activeProject.id ? { ...p, instructions: e.target.value } : p))
                         )
                       }
-                      placeholder="Tulis instruksi khusus untuk semua chat di proyek ini..."
+                      placeholder={
+                        en
+                          ? 'Write custom instructions for all chats in this project...'
+                          : 'Tulis instruksi khusus untuk semua chat di proyek ini...'
+                      }
                       className="w-full p-2.5 rounded-xl border bg-transparent text-xs"
                       style={{ borderColor: 'var(--gpt-border)' }}
                     />
@@ -585,7 +728,7 @@ export const ChatGPTReplica: React.FC = () => {
                         <span>{f}</span>
                         <button
                           type="button"
-                          aria-label={`Hapus ${f}`}
+                          aria-label={en ? `Remove ${f}` : `Hapus ${f}`}
                           onClick={() =>
                             setProjects((prev) =>
                               prev.map((p) =>
@@ -603,7 +746,9 @@ export const ChatGPTReplica: React.FC = () => {
                   {/* Chats inside Project */}
                   <div className="pt-2 border-t space-y-1.5" style={{ borderColor: 'var(--gpt-border)' }}>
                     <div className="text-[11px]" style={{ color: 'var(--gpt-text-muted)' }}>
-                      Obrolan di dalam proyek ini ({threads.filter((t) => t.projectId === activeProject.id).length}):
+                      {en
+                        ? `Chats in this project (${threads.filter((t) => t.projectId === activeProject.id).length}):`
+                        : `Obrolan di dalam proyek ini (${threads.filter((t) => t.projectId === activeProject.id).length}):`}
                     </div>
                     {threads
                       .filter((t) => t.projectId === activeProject.id)
@@ -616,7 +761,7 @@ export const ChatGPTReplica: React.FC = () => {
                           style={{ borderColor: 'var(--gpt-border)' }}
                         >
                           <span>{t.title}</span>
-                          <span style={{ color: 'var(--gpt-accent-text)' }}>Buka</span>
+                          <span style={{ color: 'var(--gpt-accent-text)' }}>{en ? 'Open' : 'Buka'}</span>
                         </button>
                       ))}
                   </div>
@@ -627,7 +772,9 @@ export const ChatGPTReplica: React.FC = () => {
             {/* Empty Greeting or Messages */}
             {!activeProject && !activeThread && (
               <div className="my-auto max-w-xl w-full mx-auto space-y-5 py-6 text-center">
-                <h1 className="text-2xl font-normal">Apa yang bisa saya bantu, Peserta?</h1>
+                <h1 className="text-2xl font-normal">
+                  {en ? 'What can I help with, Learner?' : 'Apa yang bisa saya bantu, Peserta?'}
+                </h1>
                 <div className="flex flex-wrap justify-center gap-2 text-xs">
                   <button
                     type="button"
@@ -635,7 +782,7 @@ export const ChatGPTReplica: React.FC = () => {
                     className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full border"
                     style={{ backgroundColor: 'var(--gpt-composer-bg)', borderColor: 'var(--gpt-border)' }}
                   >
-                    Tulis atau edit (Canvas)
+                    {en ? 'Write or edit (Canvas)' : 'Tulis atau edit (Canvas)'}
                   </button>
                   <button
                     type="button"
@@ -643,15 +790,17 @@ export const ChatGPTReplica: React.FC = () => {
                     className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full border"
                     style={{ backgroundColor: 'var(--gpt-composer-bg)', borderColor: 'var(--gpt-border)' }}
                   >
-                    Coding di Canvas
+                    {en ? 'Coding in Canvas' : 'Coding di Canvas'}
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleSend('Cari di web: ringkasan adopsi AI UMKM')}
+                    onClick={() =>
+                      handleSend(en ? 'Search the web: SME AI adoption summary' : 'Cari di web: ringkasan adopsi AI UMKM')
+                    }
                     className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full border"
                     style={{ backgroundColor: 'var(--gpt-composer-bg)', borderColor: 'var(--gpt-border)' }}
                   >
-                    Cari di web
+                    {en ? 'Search the web' : 'Cari di web'}
                   </button>
                 </div>
               </div>
@@ -673,7 +822,7 @@ export const ChatGPTReplica: React.FC = () => {
                 ))}
                 {isLoading && (
                   <div className="text-xs animate-pulse" style={{ color: 'var(--gpt-text-muted)' }}>
-                    ChatGPT sedang membalas...
+                    {en ? 'ChatGPT is replying...' : 'ChatGPT sedang membalas...'}
                   </div>
                 )}
               </div>
@@ -701,8 +850,8 @@ export const ChatGPTReplica: React.FC = () => {
                       handleSend();
                     }
                   }}
-                  placeholder='Tanya ChatGPT (atau ketik "use canvas")'
-                  aria-label="Tanya ChatGPT"
+                  placeholder={en ? 'Ask ChatGPT (or type "use canvas")' : 'Tanya ChatGPT (atau ketik "use canvas")'}
+                  aria-label={en ? 'Ask ChatGPT' : 'Tanya ChatGPT'}
                   className="w-full resize-none bg-transparent text-sm px-2 focus-visible:outline-2"
                 />
 
@@ -711,7 +860,7 @@ export const ChatGPTReplica: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setPlusMenuOpen((v) => !v)}
-                      aria-label="Tambahkan file dan lainnya"
+                      aria-label={en ? 'Add files and more' : 'Tambahkan file dan lainnya'}
                       aria-expanded={plusMenuOpen}
                       className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-full"
                       style={{ backgroundColor: 'var(--gpt-hover)' }}
@@ -731,7 +880,7 @@ export const ChatGPTReplica: React.FC = () => {
                           className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-xl text-left flex items-center gap-2"
                         >
                           <Wand2 className="w-3.5 h-3.5" />
-                          <span>Canvas (Tulis / Kode)</span>
+                          <span>{en ? 'Canvas (Write / Code)' : 'Canvas (Tulis / Kode)'}</span>
                         </button>
                         <button
                           type="button"
@@ -742,29 +891,37 @@ export const ChatGPTReplica: React.FC = () => {
                           className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-xl text-left flex items-center gap-2"
                         >
                           <Folder className="w-3.5 h-3.5" />
-                          <span>Kerja di proyek</span>
+                          <span>{en ? 'Work in a project' : 'Kerja di proyek'}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => {
                             setPlusMenuOpen(false);
-                            handleSend('Jalankan pencarian web tren otomasi CRM');
+                            handleSend(
+                              en
+                                ? 'Run web search on CRM automation trends'
+                                : 'Jalankan pencarian web tren otomasi CRM'
+                            );
                           }}
                           className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-xl text-left flex items-center gap-2"
                         >
                           <Globe className="w-3.5 h-3.5" />
-                          <span>Pencarian web</span>
+                          <span>{en ? 'Web search' : 'Pencarian web'}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => {
                             setPlusMenuOpen(false);
-                            handleSend('Riset mendalam perbandingan arsitektur agen');
+                            handleSend(
+                              en
+                                ? 'Deep research comparing agent architectures'
+                                : 'Riset mendalam perbandingan arsitektur agen'
+                            );
                           }}
                           className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-xl text-left flex items-center gap-2"
                         >
                           <Search className="w-3.5 h-3.5" />
-                          <span>Riset mendalam</span>
+                          <span>{en ? 'Deep research' : 'Riset mendalam'}</span>
                         </button>
                       </div>
                     )}
@@ -780,15 +937,15 @@ export const ChatGPTReplica: React.FC = () => {
                       }}
                     >
                       <Brain className="w-3.5 h-3.5" />
-                      <span>Berpikir</span>
+                      <span>{en ? 'Think' : 'Berpikir'}</span>
                     </button>
                   </div>
 
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => notify('Dikte siap (simulasi)')}
-                      aria-label="Dikte"
+                      onClick={() => notify(en ? 'Dictation ready (simulated)' : 'Dikte siap (simulasi)')}
+                      aria-label={en ? 'Dictate' : 'Dikte'}
                       className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-full"
                       style={{ color: 'var(--gpt-text-secondary)' }}
                     >
@@ -796,8 +953,8 @@ export const ChatGPTReplica: React.FC = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => notify('Mode Suara siap (simulasi)')}
-                      aria-label="Mulai Suara"
+                      onClick={() => notify(en ? 'Voice mode ready (simulated)' : 'Mode Suara siap (simulasi)')}
+                      aria-label={en ? 'Start Voice' : 'Mulai Suara'}
                       className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-full"
                       style={{ color: 'var(--gpt-text-secondary)' }}
                     >
@@ -806,7 +963,7 @@ export const ChatGPTReplica: React.FC = () => {
                     <button
                       type="submit"
                       disabled={!promptInput.trim() || isLoading}
-                      aria-label="Kirim"
+                      aria-label={en ? 'Send' : 'Kirim'}
                       className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-full disabled:opacity-40"
                       style={{
                         backgroundColor: 'var(--gpt-text-primary)',
@@ -824,7 +981,7 @@ export const ChatGPTReplica: React.FC = () => {
           {/* Canvas Side Panel */}
           {canvasOpen && (
             <section
-              aria-label="Panel Canvas ChatGPT"
+              aria-label={en ? 'ChatGPT Canvas Panel' : 'Panel Canvas ChatGPT'}
               className={`${isMobile ? 'w-full border-t' : 'w-[48%] border-l'} flex flex-col`}
               style={{ backgroundColor: 'var(--gpt-composer-bg)', borderColor: 'var(--gpt-border)' }}
             >
@@ -869,12 +1026,12 @@ export const ChatGPTReplica: React.FC = () => {
                     style={{ borderColor: 'var(--gpt-border)' }}
                   >
                     {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                    <span>Salin</span>
+                    <span>{en ? 'Copy' : 'Salin'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setCanvasOpen(false)}
-                    aria-label="Tutup Canvas"
+                    aria-label={en ? 'Close Canvas' : 'Tutup Canvas'}
                     className="min-h-[44px] sm:min-h-[30px] min-w-[44px] sm:min-w-[30px] flex items-center justify-center rounded-full"
                   >
                     <X className="w-4 h-4" />
@@ -889,13 +1046,21 @@ export const ChatGPTReplica: React.FC = () => {
                       rows={6}
                       value={canvasContent}
                       onChange={(e) => setCanvasContent(e.target.value)}
-                      aria-label="Editor Canvas menulis"
+                      aria-label={en ? 'Canvas writing editor' : 'Editor Canvas menulis'}
                       className="w-full p-3 rounded-xl border bg-transparent text-xs leading-relaxed"
                       style={{ borderColor: 'var(--gpt-border)' }}
                     />
                     <div className="space-y-2 text-xs">
                       <div className="font-medium" style={{ color: 'var(--gpt-text-secondary)' }}>
-                        Shortcut Menulis (Level: {readingLevel})
+                        {en ? 'Writing Shortcuts' : 'Shortcut Menulis'} (Level:{' '}
+                        {en
+                          ? readingLevel === 'Pascasarjana'
+                            ? 'Graduate'
+                            : readingLevel === 'Umum'
+                            ? 'General'
+                            : readingLevel
+                          : readingLevel}
+                        )
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         <button
@@ -912,7 +1077,7 @@ export const ChatGPTReplica: React.FC = () => {
                           className="px-2.5 py-1.5 rounded-full border text-[11px]"
                           style={{ borderColor: 'var(--gpt-border)' }}
                         >
-                          Adjust length: Pendek
+                          {en ? 'Adjust length: Shorter' : 'Adjust length: Pendek'}
                         </button>
                         <button
                           type="button"
@@ -920,7 +1085,7 @@ export const ChatGPTReplica: React.FC = () => {
                           className="px-2.5 py-1.5 rounded-full border text-[11px]"
                           style={{ borderColor: 'var(--gpt-border)' }}
                         >
-                          Adjust length: Panjang
+                          {en ? 'Adjust length: Longer' : 'Adjust length: Panjang'}
                         </button>
                         <button
                           type="button"
@@ -928,7 +1093,7 @@ export const ChatGPTReplica: React.FC = () => {
                           className="px-2.5 py-1.5 rounded-full border text-[11px]"
                           style={{ borderColor: 'var(--gpt-border)' }}
                         >
-                          Reading level: Pascasarjana
+                          {en ? 'Reading level: Graduate' : 'Reading level: Pascasarjana'}
                         </button>
                         <button
                           type="button"
@@ -947,13 +1112,13 @@ export const ChatGPTReplica: React.FC = () => {
                       rows={6}
                       value={canvasCode}
                       onChange={(e) => setCanvasCode(e.target.value)}
-                      aria-label="Editor Canvas kode"
+                      aria-label={en ? 'Canvas code editor' : 'Editor Canvas kode'}
                       className="w-full p-3 rounded-xl border bg-transparent text-xs font-mono"
                       style={{ borderColor: 'var(--gpt-border)', fontFamily: 'var(--gpt-font-mono)' }}
                     />
                     <div className="space-y-2 text-xs">
                       <div className="font-medium" style={{ color: 'var(--gpt-text-secondary)' }}>
-                        Shortcut Coding
+                        {en ? 'Coding Shortcuts' : 'Shortcut Coding'}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         <button type="button" onClick={() => applyCodingShortcut('review')} className="px-2.5 py-1.5 rounded-full border text-[11px]" style={{ borderColor: 'var(--gpt-border)' }}>
@@ -994,8 +1159,8 @@ export const ChatGPTReplica: React.FC = () => {
         >
           <form onSubmit={handleCreateProject} className="space-y-3 text-xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Tambahkan proyek baru</h2>
-              <button type="button" onClick={() => setNewProjectModal(false)} aria-label="Tutup">
+              <h2 className="text-sm font-semibold">{en ? 'Add new project' : 'Tambahkan proyek baru'}</h2>
+              <button type="button" onClick={() => setNewProjectModal(false)} aria-label={en ? 'Close' : 'Tutup'}>
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1004,17 +1169,17 @@ export const ChatGPTReplica: React.FC = () => {
               required
               value={newProjectName}
               onChange={(e) => setNewProjectName(e.target.value)}
-              placeholder="Nama proyek..."
-              aria-label="Nama proyek"
+              placeholder={en ? 'Project name...' : 'Nama proyek...'}
+              aria-label={en ? 'Project name' : 'Nama proyek'}
               className="w-full min-h-[44px] sm:min-h-[38px] px-3 rounded-xl border bg-transparent"
               style={{ borderColor: 'var(--gpt-border)' }}
             />
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setNewProjectModal(false)} className="min-h-[44px] sm:min-h-[34px] px-3 rounded-full border" style={{ borderColor: 'var(--gpt-border)' }}>
-                Batalkan
+                {en ? 'Cancel' : 'Batalkan'}
               </button>
               <button type="submit" className="min-h-[44px] sm:min-h-[34px] px-3.5 rounded-full font-semibold" style={{ backgroundColor: 'var(--gpt-text-primary)', color: 'var(--gpt-page-bg)' }}>
-                Buat Proyek
+                {en ? 'Create Project' : 'Buat Proyek'}
               </button>
             </div>
           </form>

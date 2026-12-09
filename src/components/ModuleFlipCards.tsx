@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCw, Check, HelpCircle } from 'lucide-react';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { useTranslation } from '../i18n/translations';
+import { localizeFlipDeck, useContentLocale } from '../i18n/contentRegistry';
 import { antiCopyHandlers } from '../lib/antiCopy';
 
 interface ModuleFlipCardsProps {
@@ -18,7 +19,8 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
   onCompleteCheckpoint,
 }) => {
   const { language } = useTranslation();
-  const deck = MODULE_FLIP_CARDS[moduleId];
+  const { enBundle } = useContentLocale();
+  const deck = localizeFlipDeck(moduleId, MODULE_FLIP_CARDS[moduleId], language, enBundle);
   const checkpointId = `m${moduleId}-flipcards`;
   const isDeckCompleted = Boolean(isModuleCompleted || completedCheckpoints.includes(checkpointId));
 
@@ -105,7 +107,11 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
         role="button"
         tabIndex={0}
         aria-pressed={isFlipped}
-        aria-label={isFlipped ? 'Sisi jawaban, klik untuk kembali ke pertanyaan' : 'Sisi pertanyaan, klik untuk membalik melihat jawaban'}
+        aria-label={
+          isFlipped
+            ? (language === 'en' ? 'Answer side, click to return to question' : 'Sisi jawaban, klik untuk kembali ke pertanyaan')
+            : (language === 'en' ? 'Question side, click to flip and view answer' : 'Sisi pertanyaan, klik untuk membalik melihat jawaban')
+        }
         onClick={() => setIsFlipped((prev) => !prev)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -183,7 +189,7 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
           <span>{language === 'en' ? 'Previous' : 'Sebelumnya'}</span>
         </button>
 
-        <div className="flex items-center gap-1.5" role="tablist" aria-label="Pilih kartu tanya-jawab">
+        <div className="flex items-center gap-1.5" role="tablist" aria-label={language === 'en' ? 'Select Q&A card' : 'Pilih kartu tanya-jawab'}>
           {deck.cards.map((item, i) => {
             const active = i === safeIndex;
             const done = isDeckCompleted || understoodIds.includes(item.id);
@@ -191,7 +197,7 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
               <button
                 key={item.id}
                 type="button"
-                aria-label={`Kartu ${i + 1}`}
+                aria-label={language === 'en' ? `Card ${i + 1}` : `Kartu ${i + 1}`}
                 aria-selected={active}
                 onClick={() => goTo(i)}
                 className={`h-2.5 rounded-full transition-all cursor-pointer ${

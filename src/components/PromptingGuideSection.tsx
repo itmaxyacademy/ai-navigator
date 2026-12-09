@@ -24,7 +24,7 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
   const { language, t } = useTranslation();
   const guide = module.content.promptingGuide;
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const promptingQuestion = getSectionCheckpointQuestion(module, 'prompting');
+  const promptingQuestion = getSectionCheckpointQuestion(module, 'prompting', language);
 
   const handleCopy = (text: string, index: number) => {
     navigator.clipboard?.writeText(text)?.catch(() => {});
@@ -35,7 +35,9 @@ export const PromptingGuideSection: React.FC<PromptingGuideSectionProps> = ({
   if (!guide) {
     return (
       <div className="p-6 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-sm text-[#475569] dark:text-[#C0CAD8]">
-        Panduan praktik untuk modul ini belum tersedia.
+        {language === 'en'
+          ? 'Practice guide for this module is not available yet.'
+          : 'Panduan praktik untuk modul ini belum tersedia.'}
       </div>
     );
   }

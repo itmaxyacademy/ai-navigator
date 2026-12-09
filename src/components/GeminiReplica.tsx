@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Sparkles,
   Search,
@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { ReplicaModalShell } from './ReplicaModalShell';
 import { useReplicaToast } from './simulators/useReplicaToast';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface GeminiMessage {
   id: string;
@@ -37,6 +38,17 @@ interface GeminiMessage {
 type CanvasDocType = 'dokumen' | 'slide' | 'webapp';
 
 export const GeminiReplica: React.FC = () => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
+
+  const defaultCanvasTitle = en ? 'AI Training Proposal Draft' : 'Draf Proposal Pelatihan AI';
+  const defaultCanvasText = en
+    ? 'Executive Summary:\nThe AI Navigator training program helps operations teams draft SOPs faster and more systematically.\n\nTarget Participants:\nAdministrative staff, business analysts, and project coordinators.\n\nImplementation Plan:\nWeek 1 focuses on prompting fundamentals; Week 2 focuses on Canvas and document collaboration.'
+    : 'Ringkasan Eksekutif:\nProgram pelatihan AI Navigator membantu tim operasional menyusun SOP lebih cepat dan terstruktur.\n\nTarget Peserta:\nStaf administrasi, analis bisnis, dan koordinator proyek.\n\nRencana Implementasi:\nMinggu 1 fokus pada dasar prompting; Minggu 2 fokus pada Canvas dan kolaborasi dokumen.';
+  const defaultCanvasCode = en
+    ? `<div class="card">\n  <h3>Training ROI Calculator</h3>\n  <p>Estimated time saved: 4 hrs/week per staff</p>\n  <button id="calc-btn">Calculate Savings</button>\n</div>`
+    : `<div class="card">\n  <h3>Kalkulator ROI Pelatihan</h3>\n  <p>Estimasi hemat waktu: 4 jam/minggu per staf</p>\n  <button id="calc-btn">Hitung Penghematan</button>\n</div>`;
+
   const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mode, setMode] = useState<'Obrolan' | 'Tugas'>('Obrolan');
@@ -57,19 +69,26 @@ export const GeminiReplica: React.FC = () => {
   // Panel Canvas State
   const [canvasOpen, setCanvasOpen] = useState(false);
   const [canvasType, setCanvasType] = useState<CanvasDocType>('dokumen');
-  const [canvasTitle, setCanvasTitle] = useState('Draf Proposal Pelatihan AI');
-  const [canvasText, setCanvasText] = useState(
-    'Ringkasan Eksekutif:\nProgram pelatihan AI Navigator membantu tim operasional menyusun SOP lebih cepat dan terstruktur.\n\nTarget Peserta:\nStaf administrasi, analis bisnis, dan koordinator proyek.\n\nRencana Implementasi:\nMinggu 1 fokus pada dasar prompting; Minggu 2 fokus pada Canvas dan kolaborasi dokumen.'
-  );
-  const [canvasCode, setCanvasCode] = useState(
-    `<div class="card">\n  <h3>Kalkulator ROI Pelatihan</h3>\n  <p>Estimasi hemat waktu: 4 jam/minggu per staf</p>\n  <button id="calc-btn">Hitung Penghematan</button>\n</div>`
-  );
+  const [canvasTitle, setCanvasTitle] = useState(defaultCanvasTitle);
+  const [canvasText, setCanvasText] = useState(defaultCanvasText);
+  const [canvasCode, setCanvasCode] = useState(defaultCanvasCode);
   const [webPreviewTab, setWebPreviewTab] = useState<'preview' | 'code'>('preview');
   const [geminiFeatureAdded, setGeminiFeatureAdded] = useState(false);
   const [selectedSnippet, setSelectedSnippet] = useState<string | null>(null);
   const [inlineEditInstruction, setInlineEditInstruction] = useState('');
   const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
   const { toast, notify } = useReplicaToast(2800);
+
+  const prevEnRef = useRef(en);
+  useEffect(() => {
+    if (prevEnRef.current === en) return;
+    prevEnRef.current = en;
+    if (messages.length === 0) {
+      setCanvasTitle(defaultCanvasTitle);
+      setCanvasText(defaultCanvasText);
+      setCanvasCode(defaultCanvasCode);
+    }
+  }, [en, messages.length, defaultCanvasTitle, defaultCanvasText, defaultCanvasCode]);
 
   const handleSend = (preset?: string, forceType?: CanvasDocType) => {
     const text = (preset ?? promptInput).trim();
@@ -87,7 +106,7 @@ export const GeminiReplica: React.FC = () => {
     window.setTimeout(() => {
       const detectedType: CanvasDocType =
         forceType ||
-        (text.toLowerCase().includes('web') || text.toLowerCase().includes('kode')
+        (text.toLowerCase().includes('web') || text.toLowerCase().includes('kode') || text.toLowerCase().includes('code')
           ? 'webapp'
           : text.toLowerCase().includes('slide')
           ? 'slide'
@@ -98,15 +117,20 @@ export const GeminiReplica: React.FC = () => {
         setCanvasType(detectedType);
         setCanvasOpen(true);
         if (detectedType === 'slide') {
-          setCanvasTitle('Dek Slide: Otomasi Operasional');
+          setCanvasTitle(en ? 'Slide Deck: Operations Automation' : 'Dek Slide: Otomasi Operasional');
           setCanvasText(
-            'Slide 1: Latar Belakang & Tantangan\nSlide 2: Alur Kerja dengan Gemini Canvas\nSlide 3: Ekspor ke Google Slides & Kolaborasi Tim'
+            en
+              ? 'Slide 1: Background & Challenges\nSlide 2: Workflow with Gemini Canvas\nSlide 3: Export to Google Slides & Team Collaboration'
+              : 'Slide 1: Latar Belakang & Tantangan\nSlide 2: Alur Kerja dengan Gemini Canvas\nSlide 3: Ekspor ke Google Slides & Kolaborasi Tim'
           );
         } else if (detectedType === 'webapp') {
-          setCanvasTitle('Prototipe Web App ROI');
+          setCanvasTitle(en ? 'ROI Web App Prototype' : 'Prototipe Web App ROI');
           setWebPreviewTab('preview');
         }
       }
+
+      const typeLabel =
+        detectedType === 'webapp' ? 'Web App' : detectedType === 'slide' ? 'Slide' : en ? 'Document' : 'Dokumen';
 
       setMessages((prev) => [
         ...prev,
@@ -114,7 +138,11 @@ export const GeminiReplica: React.FC = () => {
           id: `g-${Date.now()}`,
           sender: 'gemini',
           text: shouldOpenCanvas
-            ? `Saya membuka panel Canvas (${detectedType === 'webapp' ? 'Web App' : detectedType === 'slide' ? 'Slide' : 'Dokumen'}) di sebelah kanan agar Anda bisa mengedit langsung atau mengekspornya.`
+            ? en
+              ? `I opened the Canvas panel (${typeLabel}) on the right so you can edit it directly or export it.`
+              : `Saya membuka panel Canvas (${typeLabel}) di sebelah kanan agar Anda bisa mengedit langsung atau mengekspornya.`
+            : en
+            ? `Here is the response for "${text}". Enable Canvas in the Upload & tools menu to edit side-by-side.`
             : `Berikut respons untuk "${text}". Aktifkan Canvas di menu Upload & alat untuk menyunting berdampingan.`,
           hasCanvas: shouldOpenCanvas,
         },
@@ -126,14 +154,18 @@ export const GeminiReplica: React.FC = () => {
 
   const handleApplyInlineEdit = () => {
     if (!selectedSnippet || !inlineEditInstruction.trim()) return;
-    const replacement = `${selectedSnippet} [Disunting Gemini: ${inlineEditInstruction.trim()}]`;
+    const replacement = en
+      ? `${selectedSnippet} [Edited by Gemini: ${inlineEditInstruction.trim()}]`
+      : `${selectedSnippet} [Disunting Gemini: ${inlineEditInstruction.trim()}]`;
     setCanvasText((prev) => prev.replace(selectedSnippet, replacement));
     setMessages((prev) => [
       ...prev,
       {
         id: `g-edit-${Date.now()}`,
         sender: 'gemini',
-        text: `Bagian terpilih pada Canvas telah diperbarui sesuai instruksi: "${inlineEditInstruction.trim()}".`,
+        text: en
+          ? `The selected section in Canvas has been updated per your instruction: "${inlineEditInstruction.trim()}".`
+          : `Bagian terpilih pada Canvas telah diperbarui sesuai instruksi: "${inlineEditInstruction.trim()}".`,
       },
     ]);
     setSelectedSnippet(null);
@@ -144,17 +176,21 @@ export const GeminiReplica: React.FC = () => {
     if (geminiFeatureAdded) return;
     setGeminiFeatureAdded(true);
     setCanvasCode((prev) =>
-      `${prev}\n<!-- Integrasi Fitur Gemini -->\n<div class="ai-insight">Ringkasan AI Otomatis: Efisiensi tim naik 28% (contoh simulasi).</div>`
+      en
+        ? `${prev}\n<!-- Gemini Feature Integration -->\n<div class="ai-insight">Automated AI Summary: Team efficiency increased 28% (simulated example).</div>`
+        : `${prev}\n<!-- Integrasi Fitur Gemini -->\n<div class="ai-insight">Ringkasan AI Otomatis: Efisiensi tim naik 28% (contoh simulasi).</div>`
     );
     setMessages((prev) => [
       ...prev,
       {
         id: `g-feat-${Date.now()}`,
         sender: 'gemini',
-        text: 'Add Gemini features aktif: blok ringkasan AI otomatis telah ditambahkan ke kode web app Anda di panel Canvas.',
+        text: en
+          ? 'Add Gemini features enabled: an automated AI summary block has been added to your web app code in the Canvas panel.'
+          : 'Add Gemini features aktif: blok ringkasan AI otomatis telah ditambahkan ke kode web app Anda di panel Canvas.',
       },
     ]);
-    notify('Fitur Gemini ditambahkan ke web app Canvas');
+    notify(en ? 'Gemini features added to Canvas web app' : 'Fitur Gemini ditambahkan ke web app Canvas');
   };
 
   const isMobile = viewMode === 'mobile';
@@ -184,7 +220,7 @@ export const GeminiReplica: React.FC = () => {
             Pro
           </span>
         </div>
-        <div className="flex items-center gap-1.5" role="group" aria-label="Pilih ukuran viewport">
+        <div className="flex items-center gap-1.5" role="group" aria-label={en ? 'Select viewport size' : 'Pilih ukuran viewport'}>
           <button
             type="button"
             onClick={() => {
@@ -226,7 +262,7 @@ export const GeminiReplica: React.FC = () => {
         {/* Navigasi Samping */}
         {sidebarOpen && (
           <aside
-            aria-label="Navigasi Samping"
+            aria-label={en ? 'Side navigation' : 'Navigasi Samping'}
             className={`${
               isMobile ? 'absolute inset-y-0 left-0 z-30 w-[260px] shadow-2xl' : 'w-[244px] shrink-0'
             } flex flex-col justify-between p-3 border-r`}
@@ -236,8 +272,8 @@ export const GeminiReplica: React.FC = () => {
               <div className="flex items-center justify-between">
                 <button
                   type="button"
-                  onClick={() => notify('Telusuri percakapan')}
-                  aria-label="Telusuri percakapan"
+                  onClick={() => notify(en ? 'Search chats' : 'Telusuri percakapan')}
+                  aria-label={en ? 'Search chats' : 'Telusuri percakapan'}
                   className="min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-[36px] flex items-center justify-center rounded-full"
                   style={{ color: 'var(--gem-text-secondary)' }}
                 >
@@ -246,7 +282,7 @@ export const GeminiReplica: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
-                  aria-label="Tutup sidebar"
+                  aria-label={en ? 'Close sidebar' : 'Tutup sidebar'}
                   className="min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-[36px] flex items-center justify-center rounded-full"
                   style={{ color: 'var(--gem-text-secondary)' }}
                 >
@@ -265,22 +301,22 @@ export const GeminiReplica: React.FC = () => {
                 style={{ backgroundColor: 'var(--gem-tonal-bg)', color: 'var(--gem-tonal-text)' }}
               >
                 <Plus className="w-4 h-4" />
-                <span>Percakapan baru</span>
+                <span>{en ? 'New chat' : 'Percakapan baru'}</span>
               </button>
 
-              <nav aria-label="Menu tindakan tambahan" className="space-y-0.5 text-xs">
+              <nav aria-label={en ? 'Additional action menu' : 'Menu tindakan tambahan'} className="space-y-0.5 text-xs">
                 {[
-                  { label: 'Koleksi', icon: Layers },
-                  { label: 'Gambar', icon: ImageIcon },
-                  { label: 'Dijadwalkan', icon: CalendarClock },
-                  { label: 'Pelajar', icon: GraduationCap },
+                  { label: en ? 'Collections' : 'Koleksi', icon: Layers },
+                  { label: en ? 'Images' : 'Gambar', icon: ImageIcon },
+                  { label: en ? 'Scheduled' : 'Dijadwalkan', icon: CalendarClock },
+                  { label: en ? 'Student' : 'Pelajar', icon: GraduationCap },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
                     <button
                       key={item.label}
                       type="button"
-                      onClick={() => notify(`Menu "${item.label}" dibuka`)}
+                      onClick={() => notify(en ? `Opened "${item.label}" menu` : `Menu "${item.label}" dibuka`)}
                       className="w-full min-h-[44px] sm:min-h-[36px] px-3 rounded-full flex items-center gap-2.5 text-left"
                       style={{ color: 'var(--gem-text-secondary)' }}
                     >
@@ -297,12 +333,12 @@ export const GeminiReplica: React.FC = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => notify('Pintasan ke Gemini Notebook (Modul 12)')}
+                  onClick={() => notify(en ? 'Shortcut to Gemini Notebook (Module 12)' : 'Pintasan ke Gemini Notebook (Modul 12)')}
                   className="w-full min-h-[44px] sm:min-h-[36px] px-3 rounded-full flex items-center gap-2 text-xs"
                   style={{ color: 'var(--gem-text-secondary)' }}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>Notebook baru</span>
+                  <span>{en ? 'New notebook' : 'Notebook baru'}</span>
                 </button>
               </div>
             </div>
@@ -314,7 +350,7 @@ export const GeminiReplica: React.FC = () => {
               style={{ color: 'var(--gem-text-secondary)' }}
             >
               <Settings className="w-4 h-4" />
-              <span>Setelan</span>
+              <span>{en ? 'Settings' : 'Setelan'}</span>
             </button>
           </aside>
         )}
@@ -328,7 +364,7 @@ export const GeminiReplica: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSidebarOpen(true)}
-                    aria-label="Buka sidebar"
+                    aria-label={en ? 'Open sidebar' : 'Buka sidebar'}
                     className="min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-[36px] flex items-center justify-center rounded-full"
                     style={{ backgroundColor: 'var(--gem-surface-elevated)' }}
                   >
@@ -339,37 +375,45 @@ export const GeminiReplica: React.FC = () => {
               </div>
               <button
                 type="button"
-                onClick={() => notify('Percakapan sementara diaktifkan')}
+                onClick={() => notify(en ? 'Temporary chat enabled' : 'Percakapan sementara diaktifkan')}
                 className="min-h-[44px] sm:min-h-[34px] px-3 rounded-full text-xs border"
                 style={{ borderColor: 'var(--gem-divider)', color: 'var(--gem-text-secondary)' }}
               >
-                Aktifkan percakapan sementara
+                {en ? 'Enable temporary chat' : 'Aktifkan percakapan sementara'}
               </button>
             </header>
 
             {messages.length === 0 ? (
               <div className="my-auto max-w-xl w-full mx-auto space-y-5 py-6">
                 <h1 className="text-2xl sm:text-3xl font-normal text-center">
-                  Sebaiknya kita mulai dari mana?
+                  {en ? 'Where should we start?' : 'Sebaiknya kita mulai dari mana?'}
                 </h1>
                 <div className="flex flex-wrap justify-center gap-2">
                   <button
                     type="button"
                     onClick={() => {
-                      setAttachedFile('Brief_Proposal_UMKM.pdf');
+                      setAttachedFile(en ? 'SME_Proposal_Brief.pdf' : 'Brief_Proposal_UMKM.pdf');
                       setCanvasEnabled(true);
-                      handleSend('Ubah brief menjadi proposal di Canvas', 'dokumen');
+                      handleSend(
+                        en ? 'Turn this brief into a proposal in Canvas' : 'Ubah brief menjadi proposal di Canvas',
+                        'dokumen'
+                      );
                     }}
                     className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full text-xs border"
                     style={{ backgroundColor: 'var(--gem-surface-elevated)', borderColor: 'var(--gem-divider)' }}
                   >
-                    Add Files → Canvas Dokumen
+                    {en ? 'Add Files → Canvas Document' : 'Add Files → Canvas Dokumen'}
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setCanvasEnabled(true);
-                      handleSend('Buatkan pratinjau kode web app kalkulator ROI', 'webapp');
+                      handleSend(
+                        en
+                          ? 'Create an ROI calculator web app code preview'
+                          : 'Buatkan pratinjau kode web app kalkulator ROI',
+                        'webapp'
+                      );
                     }}
                     className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full text-xs border"
                     style={{ backgroundColor: 'var(--gem-surface-elevated)', borderColor: 'var(--gem-divider)' }}
@@ -400,7 +444,7 @@ export const GeminiReplica: React.FC = () => {
                           className="mt-2 px-3 py-1 rounded-full text-xs font-medium"
                           style={{ backgroundColor: 'var(--gem-tonal-bg)', color: 'var(--gem-tonal-text)' }}
                         >
-                          Buka Panel Canvas
+                          {en ? 'Open Canvas Panel' : 'Buka Panel Canvas'}
                         </button>
                       )}
                     </div>
@@ -408,7 +452,7 @@ export const GeminiReplica: React.FC = () => {
                 ))}
                 {isLoading && (
                   <div className="text-xs animate-pulse" style={{ color: 'var(--gem-text-secondary)' }}>
-                    Gemini sedang memproses...
+                    {en ? 'Gemini is processing...' : 'Gemini sedang memproses...'}
                   </div>
                 )}
               </div>
@@ -430,7 +474,7 @@ export const GeminiReplica: React.FC = () => {
                   >
                     <FileText className="w-3.5 h-3.5" style={{ color: 'var(--gem-accent-link)' }} />
                     <span>{attachedFile}</span>
-                    <button type="button" onClick={() => setAttachedFile(null)} aria-label="Hapus file">
+                    <button type="button" onClick={() => setAttachedFile(null)} aria-label={en ? 'Remove file' : 'Hapus file'}>
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -441,8 +485,8 @@ export const GeminiReplica: React.FC = () => {
                     style={{ backgroundColor: 'var(--gem-tonal-bg)', color: 'var(--gem-tonal-text)' }}
                   >
                     <Layers className="w-3.5 h-3.5" />
-                    <span>Canvas aktif</span>
-                    <button type="button" onClick={() => setCanvasEnabled(false)} aria-label="Nonaktifkan Canvas">
+                    <span>{en ? 'Canvas active' : 'Canvas aktif'}</span>
+                    <button type="button" onClick={() => setCanvasEnabled(false)} aria-label={en ? 'Disable Canvas' : 'Nonaktifkan Canvas'}>
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -459,8 +503,8 @@ export const GeminiReplica: React.FC = () => {
                     handleSend();
                   }
                 }}
-                placeholder="Masukkan perintah untuk Gemini"
-                aria-label="Masukkan perintah untuk Gemini"
+                placeholder={en ? 'Enter a prompt for Gemini' : 'Masukkan perintah untuk Gemini'}
+                aria-label={en ? 'Enter a prompt for Gemini' : 'Masukkan perintah untuk Gemini'}
                 className="w-full resize-none bg-transparent text-sm px-1"
               />
 
@@ -472,19 +516,19 @@ export const GeminiReplica: React.FC = () => {
                       setIsUploadMenuOpen((v) => !v);
                       setIsMoreToolsOpen(false);
                     }}
-                    aria-label="Upload & alat"
+                    aria-label={en ? 'Upload & tools' : 'Upload & alat'}
                     aria-expanded={isUploadMenuOpen}
                     className="min-h-[44px] sm:min-h-[36px] px-3 rounded-full text-xs flex items-center gap-1.5"
                     style={{ backgroundColor: 'var(--gem-switcher-bg)' }}
                   >
                     <Plus className="w-4 h-4" />
-                    <span>Upload &amp; alat</span>
+                    <span>{en ? 'Upload & tools' : 'Upload & alat'}</span>
                   </button>
 
                   {isUploadMenuOpen && (
                     <div
                       role="menu"
-                      aria-label="Opsi menu"
+                      aria-label={en ? 'Menu options' : 'Opsi menu'}
                       className="absolute bottom-11 left-0 z-30 w-64 rounded-2xl border p-1.5 space-y-0.5 text-xs"
                       style={{
                         backgroundColor: 'var(--gem-sidebar-bg)',
@@ -495,25 +539,25 @@ export const GeminiReplica: React.FC = () => {
                         type="button"
                         role="menuitem"
                         onClick={() => {
-                          setAttachedFile('Laporan_Penjualan.pdf');
+                          setAttachedFile(en ? 'Sales_Report.pdf' : 'Laporan_Penjualan.pdf');
                           setIsUploadMenuOpen(false);
                         }}
                         className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 rounded-xl text-left flex items-center gap-2"
                       >
                         <FileText className="w-3.5 h-3.5" />
-                        <span>Upload file (dokumen, data, kode)</span>
+                        <span>{en ? 'Upload file (documents, data, code)' : 'Upload file (dokumen, data, kode)'}</span>
                       </button>
                       <button
                         type="button"
                         role="menuitem"
                         onClick={() => {
-                          setAttachedFile('Drive: Dek_Pelatihan.gdoc');
+                          setAttachedFile(en ? 'Drive: Training_Deck.gdoc' : 'Drive: Dek_Pelatihan.gdoc');
                           setIsUploadMenuOpen(false);
                         }}
                         className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 rounded-xl text-left flex items-center gap-2"
                       >
                         <HardDrive className="w-3.5 h-3.5" />
-                        <span>Tambahkan dari Drive</span>
+                        <span>{en ? 'Add from Drive' : 'Tambahkan dari Drive'}</span>
                       </button>
                       <button
                         type="button"
@@ -522,7 +566,7 @@ export const GeminiReplica: React.FC = () => {
                         className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 rounded-xl text-left flex items-center justify-between font-medium"
                         style={{ color: 'var(--gem-tonal-text)' }}
                       >
-                        <span>Alat lainnya</span>
+                        <span>{en ? 'More tools' : 'Alat lainnya'}</span>
                         <span>▸</span>
                       </button>
 
@@ -550,7 +594,9 @@ export const GeminiReplica: React.FC = () => {
                             type="button"
                             onClick={() => {
                               setIsUploadMenuOpen(false);
-                              handleSend('Jalankan Deep Research topik tren AI 2026');
+                              handleSend(
+                                en ? 'Run Deep Research on 2026 AI trends' : 'Jalankan Deep Research topik tren AI 2026'
+                              );
                             }}
                             className="w-full min-h-[44px] sm:min-h-[34px] px-2 rounded-lg text-left"
                           >
@@ -561,8 +607,8 @@ export const GeminiReplica: React.FC = () => {
                             onClick={() => setPersonalIntel((v) => !v)}
                             className="w-full min-h-[44px] sm:min-h-[34px] px-2 rounded-lg text-left flex items-center justify-between"
                           >
-                            <span>Kecerdasan Personal</span>
-                            <span>{personalIntel ? 'Aktif' : 'Nonaktif'}</span>
+                            <span>{en ? 'Personal Intelligence' : 'Kecerdasan Personal'}</span>
+                            <span>{personalIntel ? (en ? 'On' : 'Aktif') : en ? 'Off' : 'Nonaktif'}</span>
                           </button>
                         </div>
                       )}
@@ -585,7 +631,7 @@ export const GeminiReplica: React.FC = () => {
                           color: mode === m ? 'var(--gem-text-primary)' : 'var(--gem-text-secondary)',
                         }}
                       >
-                        {m}
+                        {en ? (m === 'Obrolan' ? 'Chat' : 'Tasks') : m}
                       </button>
                     ))}
                   </div>
@@ -598,7 +644,14 @@ export const GeminiReplica: React.FC = () => {
                     className="min-h-[44px] sm:min-h-[34px] px-3 rounded-full text-xs"
                     style={{ backgroundColor: 'var(--gem-switcher-bg)', color: 'var(--gem-text-secondary)' }}
                   >
-                    {modelName} ▾
+                    {en
+                      ? modelName === 'Hydrogen Tinggi'
+                        ? 'Hydrogen High'
+                        : modelName === 'Cepat'
+                        ? 'Fast'
+                        : modelName
+                      : modelName}{' '}
+                    ▾
                   </button>
                   {isModelMenuOpen && (
                     <div
@@ -616,7 +669,9 @@ export const GeminiReplica: React.FC = () => {
                           }}
                           className="w-full min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg text-left flex items-center justify-between"
                         >
-                          <span>{m}</span>
+                          <span>
+                            {en ? (m === 'Hydrogen Tinggi' ? 'Hydrogen High' : m === 'Cepat' ? 'Fast' : m) : m}
+                          </span>
                           {modelName === m && <Check className="w-3.5 h-3.5" style={{ color: 'var(--gem-accent-link)' }} />}
                         </button>
                       ))}
@@ -624,8 +679,8 @@ export const GeminiReplica: React.FC = () => {
                   )}
                   <button
                     type="button"
-                    onClick={() => notify('Dikte suara aktif (^⇧D)')}
-                    aria-label="Dikte"
+                    onClick={() => notify(en ? 'Voice dictation active (^⇧D)' : 'Dikte suara aktif (^⇧D)')}
+                    aria-label={en ? 'Dictate' : 'Dikte'}
                     className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-full"
                     style={{ color: 'var(--gem-text-secondary)' }}
                   >
@@ -635,7 +690,7 @@ export const GeminiReplica: React.FC = () => {
                     type="button"
                     onClick={() => handleSend()}
                     disabled={!promptInput.trim() || isLoading}
-                    aria-label="Kirim"
+                    aria-label={en ? 'Send' : 'Kirim'}
                     className="min-h-[44px] sm:min-h-[34px] min-w-[44px] sm:min-w-[34px] flex items-center justify-center rounded-full disabled:opacity-40"
                     style={{ backgroundColor: 'var(--gem-tonal-bg)', color: 'var(--gem-tonal-text)' }}
                   >
@@ -649,7 +704,7 @@ export const GeminiReplica: React.FC = () => {
           {/* Panel Canvas Gemini */}
           {canvasOpen && (
             <section
-              aria-label="Panel Canvas Gemini"
+              aria-label={en ? 'Gemini Canvas Panel' : 'Panel Canvas Gemini'}
               className={`${
                 isMobile ? 'w-full border-t' : 'w-[48%] border-l'
               } flex flex-col`}
@@ -673,7 +728,7 @@ export const GeminiReplica: React.FC = () => {
                           color: canvasType === t ? 'var(--gem-tonal-text)' : 'var(--gem-text-muted)',
                         }}
                       >
-                        {t === 'dokumen' ? 'Dokumen' : t === 'slide' ? 'Slide' : 'Web App'}
+                        {t === 'dokumen' ? (en ? 'Document' : 'Dokumen') : t === 'slide' ? 'Slide' : 'Web App'}
                       </button>
                     ))}
                   </div>
@@ -724,7 +779,7 @@ export const GeminiReplica: React.FC = () => {
                         type="button"
                         onClick={() => {
                           setIsExportMenuOpen(false);
-                          notify('Diekspor ke Google Docs (simulasi)');
+                          notify(en ? 'Exported to Google Docs (simulated)' : 'Diekspor ke Google Docs (simulasi)');
                         }}
                         className="w-full px-2.5 py-2 rounded-lg text-left"
                       >
@@ -734,7 +789,7 @@ export const GeminiReplica: React.FC = () => {
                         type="button"
                         onClick={() => {
                           setIsExportMenuOpen(false);
-                          notify('Diekspor ke Google Slides (simulasi)');
+                          notify(en ? 'Exported to Google Slides (simulated)' : 'Diekspor ke Google Slides (simulasi)');
                         }}
                         className="w-full px-2.5 py-2 rounded-lg text-left"
                       >
@@ -745,7 +800,7 @@ export const GeminiReplica: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setCanvasOpen(false)}
-                    aria-label="Tutup Canvas"
+                    aria-label={en ? 'Close Canvas' : 'Tutup Canvas'}
                     className="min-h-[44px] sm:min-h-[32px] min-w-[44px] sm:min-w-[32px] flex items-center justify-center rounded-full"
                   >
                     <X className="w-4 h-4" />
@@ -761,16 +816,22 @@ export const GeminiReplica: React.FC = () => {
                         className="p-4 rounded-2xl border space-y-3"
                         style={{ backgroundColor: 'var(--gem-surface-elevated)', borderColor: 'var(--gem-divider)' }}
                       >
-                        <div className="text-sm font-semibold">Kalkulator ROI Pelatihan</div>
+                        <div className="text-sm font-semibold">
+                          {en ? 'Training ROI Calculator' : 'Kalkulator ROI Pelatihan'}
+                        </div>
                         <p className="text-xs" style={{ color: 'var(--gem-text-secondary)' }}>
-                          Estimasi penghematan waktu: 4 jam/minggu per anggota tim.
+                          {en
+                            ? 'Estimated time savings: 4 hours/week per team member.'
+                            : 'Estimasi penghematan waktu: 4 jam/minggu per anggota tim.'}
                         </p>
                         {geminiFeatureAdded && (
                           <div
                             className="p-2.5 rounded-xl text-xs"
                             style={{ backgroundColor: 'var(--gem-tonal-bg)', color: 'var(--gem-tonal-text)' }}
                           >
-                            Ringkasan AI Otomatis: Efisiensi tim naik 28% setelah mengadopsi Canvas (contoh simulasi).
+                            {en
+                              ? 'Automated AI Summary: Team efficiency increased 28% after adopting Canvas (simulated example).'
+                              : 'Ringkasan AI Otomatis: Efisiensi tim naik 28% setelah mengadopsi Canvas (contoh simulasi).'}
                           </div>
                         )}
                       </div>
@@ -798,7 +859,13 @@ export const GeminiReplica: React.FC = () => {
                         }}
                       >
                         <Wand2 className="w-3.5 h-3.5" />
-                        <span>{geminiFeatureAdded ? 'Gemini features aktif ✓' : 'Add Gemini features'}</span>
+                        <span>
+                          {geminiFeatureAdded
+                            ? en
+                              ? 'Gemini features active ✓'
+                              : 'Gemini features aktif ✓'
+                            : 'Add Gemini features'}
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -808,7 +875,7 @@ export const GeminiReplica: React.FC = () => {
                       rows={7}
                       value={canvasText}
                       onChange={(e) => setCanvasText(e.target.value)}
-                      aria-label="Editor dokumen Canvas"
+                      aria-label={en ? 'Canvas document editor' : 'Editor dokumen Canvas'}
                       className="w-full p-3 rounded-xl border bg-transparent text-xs leading-relaxed"
                       style={{ borderColor: 'var(--gem-divider)' }}
                     />
@@ -818,7 +885,9 @@ export const GeminiReplica: React.FC = () => {
                       style={{ backgroundColor: 'var(--gem-surface-elevated)', borderColor: 'var(--gem-divider)' }}
                     >
                       <div className="font-medium" style={{ color: 'var(--gem-accent-link)' }}>
-                        Pilih Teks &amp; Minta Gemini Mengedit (Select &amp; Ask)
+                        {en
+                          ? 'Select Text & Ask Gemini to Edit (Select & Ask)'
+                          : 'Pilih Teks & Minta Gemini Mengedit (Select & Ask)'}
                       </div>
                       <button
                         type="button"
@@ -830,19 +899,19 @@ export const GeminiReplica: React.FC = () => {
                         className="px-2.5 py-1 rounded-full border text-[11px]"
                         style={{ borderColor: 'var(--gem-divider)' }}
                       >
-                        Sorot paragraf pertama
+                        {en ? 'Highlight first paragraph' : 'Sorot paragraf pertama'}
                       </button>
                       {selectedSnippet && (
                         <div className="space-y-2 pt-1">
                           <div className="text-[11px] italic" style={{ color: 'var(--gem-text-muted)' }}>
-                            Terseleksi: "{selectedSnippet.slice(0, 65)}..."
+                            {en ? 'Selected:' : 'Terseleksi:'} "{selectedSnippet.slice(0, 65)}..."
                           </div>
                           <div className="flex gap-1.5">
                             <input
                               type="text"
                               value={inlineEditInstruction}
                               onChange={(e) => setInlineEditInstruction(e.target.value)}
-                              placeholder="Mis. buat lebih ringkas & formal"
+                              placeholder={en ? 'e.g. make it more concise & formal' : 'Mis. buat lebih ringkas & formal'}
                               className="flex-1 min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg border bg-transparent text-xs"
                               style={{ borderColor: 'var(--gem-divider)' }}
                             />
@@ -852,7 +921,7 @@ export const GeminiReplica: React.FC = () => {
                               className="min-h-[44px] sm:min-h-[34px] px-3 rounded-lg text-xs font-medium"
                               style={{ backgroundColor: 'var(--gem-tonal-bg)', color: 'var(--gem-tonal-text)' }}
                             >
-                              Terapkan
+                              {en ? 'Apply' : 'Terapkan'}
                             </button>
                           </div>
                         </div>
@@ -879,28 +948,37 @@ export const GeminiReplica: React.FC = () => {
         >
           <div className="space-y-3 text-xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Setelan dan bantuan</h2>
-              <button type="button" onClick={() => setIsSettingsOpen(false)} aria-label="Tutup">
+              <h2 className="text-sm font-semibold">{en ? 'Settings and help' : 'Setelan dan bantuan'}</h2>
+              <button type="button" onClick={() => setIsSettingsOpen(false)} aria-label={en ? 'Close' : 'Tutup'}>
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="grid grid-cols-2 gap-1.5">
-              {['Batas penggunaan', 'Kelola langganan', 'Kecerdasan Personal', 'Gem', 'Tema', 'Histori Gemini'].map(
-                (item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => notify(`Setelan "${item}" dibuka`)}
-                    className="p-2 rounded-lg border text-left cursor-pointer hover:opacity-90"
-                    style={{ borderColor: 'var(--gem-divider)', color: 'var(--gem-text-primary)' }}
-                  >
-                    {item}
-                  </button>
-                )
-              )}
+              {(en
+                ? ['Usage limits', 'Manage subscription', 'Personal Intelligence', 'Gems', 'Theme', 'Gemini History']
+                : ['Batas penggunaan', 'Kelola langganan', 'Kecerdasan Personal', 'Gem', 'Tema', 'Histori Gemini']
+              ).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => notify(en ? `Opened "${item}" settings` : `Setelan "${item}" dibuka`)}
+                  className="p-2 rounded-lg border text-left cursor-pointer hover:opacity-90"
+                  style={{ borderColor: 'var(--gem-divider)', color: 'var(--gem-text-primary)' }}
+                >
+                  {item}
+                </button>
+              ))}
             </div>
             <div className="p-2.5 rounded-xl border" style={{ borderColor: 'var(--gem-divider)', color: 'var(--gem-text-secondary)' }}>
-              <strong>Catatan Akses [VERIFIED-LIVE / DOCS]:</strong> Menu <em>Custom apps</em> tidak muncul di akun Indonesia berbahasa Indonesia (terbatas AS, 18+, Bahasa Inggris).
+              {en ? (
+                <>
+                  <strong>Access Note [VERIFIED-LIVE / DOCS]:</strong> The <em>Custom apps</em> menu does not appear on Indonesian-language accounts in Indonesia (restricted to US, 18+, English).
+                </>
+              ) : (
+                <>
+                  <strong>Catatan Akses [VERIFIED-LIVE / DOCS]:</strong> Menu <em>Custom apps</em> tidak muncul di akun Indonesia berbahasa Indonesia (terbatas AS, 18+, Bahasa Inggris).
+                </>
+              )}
             </div>
           </div>
         </ReplicaModalShell>

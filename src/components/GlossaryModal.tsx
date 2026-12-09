@@ -7,6 +7,12 @@ import {
   GLOSSARY_TERMS,
   GlossaryCategory,
 } from '../data/glossaryData';
+import {
+  GLOSSARY_CATEGORIES_EN,
+  localizeGlossaryTerm,
+  useContentLocale,
+  useLocalizedModules,
+} from '../i18n/contentRegistry';
 
 interface GlossaryModalProps {
   isOpen: boolean;
@@ -23,6 +29,9 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
   initialModuleId = null,
   onSelectModule,
 }) => {
+  const { language, enBundle } = useContentLocale();
+  const en = language === 'en';
+  const localizedModules = useLocalizedModules(modules);
   const [selectedModuleId, setSelectedModuleId] = useState<number | 'all'>('all');
   const [selectedCategory, setSelectedCategory] = useState<GlossaryCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -38,13 +47,18 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
 
   const moduleTitleMap = useMemo(() => {
     const map = new Map<number, string>();
-    modules.forEach((mod) => map.set(mod.id, mod.title));
+    localizedModules.forEach((mod) => map.set(mod.id, mod.title));
     return map;
-  }, [modules]);
+  }, [localizedModules]);
+
+  const localizedTerms = useMemo(
+    () => GLOSSARY_TERMS.map((item) => localizeGlossaryTerm(item, language, enBundle)),
+    [language, enBundle]
+  );
 
   const filteredTerms = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return GLOSSARY_TERMS.filter((item) => {
+    return localizedTerms.filter((item) => {
       if (selectedModuleId !== 'all' && !item.modules.includes(selectedModuleId)) {
         return false;
       }
@@ -58,8 +72,8 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
         item.definition.toLowerCase().includes(q) ||
         (item.example?.toLowerCase().includes(q) ?? false)
       );
-    }).sort((a, b) => a.term.localeCompare(b.term, 'id'));
-  }, [selectedModuleId, selectedCategory, searchQuery]);
+    }).sort((a, b) => a.term.localeCompare(b.term, en ? 'en' : 'id'));
+  }, [localizedTerms, selectedModuleId, selectedCategory, searchQuery, en]);
 
   if (!isOpen) return null;
 
@@ -94,14 +108,16 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                 id="glossary-modal-title"
                 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white leading-snug"
               >
-                Glosarium Istilah AI
+                {en ? 'AI Terms Glossary' : 'Glosarium Istilah AI'}
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8] mt-0.5">
                 {selectedModuleId === 'all'
-                  ? `Menampilkan ${filteredTerms.length} dari ${GLOSSARY_TERMS.length} istilah lintas ${modules.length} modul.`
-                  : `Menampilkan ${filteredTerms.length} istilah untuk Modul ${selectedModuleId}${
-                      activeModuleTitle ? `: ${activeModuleTitle}` : ''
-                    }.`}
+                  ? (en
+                      ? `Showing ${filteredTerms.length} of ${GLOSSARY_TERMS.length} terms across ${localizedModules.length} modules.`
+                      : `Menampilkan ${filteredTerms.length} dari ${GLOSSARY_TERMS.length} istilah lintas ${localizedModules.length} modul.`)
+                  : (en
+                      ? `Showing ${filteredTerms.length} terms for Module ${selectedModuleId}${activeModuleTitle ? `: ${activeModuleTitle}` : ''}.`
+                      : `Menampilkan ${filteredTerms.length} istilah untuk Modul ${selectedModuleId}${activeModuleTitle ? `: ${activeModuleTitle}` : ''}.`)}
               </p>
             </div>
           </div>
@@ -109,7 +125,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup glosarium"
+            aria-label={en ? 'Close glossary' : 'Tutup glosarium'}
             className="min-h-[44px] min-w-[44px] rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white hover:border-[#A94F00] dark:hover:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -129,15 +145,15 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari istilah, akronim, atau penjelasan..."
-                aria-label="Cari istilah glosarium"
+                placeholder={en ? 'Search terms, acronyms, or definitions...' : 'Cari istilah, akronim, atau penjelasan...'}
+                aria-label={en ? 'Search glossary terms' : 'Cari istilah glosarium'}
                 className="w-full min-h-[44px] pl-10 pr-10 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] text-sm text-[#17212F] dark:text-[#F1F5F9] placeholder-[#64748B] dark:placeholder-[#94A3B8] focus:outline-none focus:border-[#A94F00] dark:focus:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  aria-label="Hapus pencarian"
+                  aria-label={en ? 'Clear search' : 'Hapus pencarian'}
                   className="absolute right-0 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center text-[#64748B] hover:text-[#17212F] dark:text-[#94A3B8] dark:hover:text-white focus-visible:outline-2 focus-visible:outline-[#A94F00] rounded-xl cursor-pointer"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
@@ -158,7 +174,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                       : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
                   }`}
                 >
-                  Modul {initialModuleId}
+                  {en ? `Module ${initialModuleId}` : `Modul ${initialModuleId}`}
                 </button>
               )}
 
@@ -172,11 +188,11 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                     : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
                 }`}
               >
-                Semua Modul
+                {en ? 'All Modules' : 'Semua Modul'}
               </button>
 
               <select
-                aria-label="Filter berdasarkan modul"
+                aria-label={en ? 'Filter by module' : 'Filter berdasarkan modul'}
                 value={selectedModuleId === 'all' ? 'all' : String(selectedModuleId)}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -184,10 +200,10 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                 }}
                 className="min-h-[44px] max-w-[230px] rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] px-3 text-xs font-semibold text-[#17212F] dark:text-[#F1F5F9] focus:outline-none focus:border-[#A94F00] dark:focus:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00] cursor-pointer"
               >
-                <option value="all">Semua Modul (1-{modules.length})</option>
-                {modules.map((mod) => (
+                <option value="all">{en ? `All Modules (1-${localizedModules.length})` : `Semua Modul (1-${localizedModules.length})`}</option>
+                {localizedModules.map((mod) => (
                   <option key={mod.id} value={mod.id}>
-                    Modul {mod.id}: {mod.title}
+                    {en ? `Module ${mod.id}: ${mod.title}` : `Modul ${mod.id}: ${mod.title}`}
                   </option>
                 ))}
               </select>
@@ -206,7 +222,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                   : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
               }`}
             >
-              Semua Kategori
+              {en ? 'All Categories' : 'Semua Kategori'}
             </button>
             {GLOSSARY_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -222,7 +238,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                       : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
                   }`}
                 >
-                  {category}
+                  {en ? GLOSSARY_CATEGORIES_EN[category] : category}
                 </button>
               );
             })}
@@ -234,7 +250,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
           {selectedModuleId !== 'all' && onSelectModule && selectedModuleId !== initialModuleId && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] px-4 py-2.5">
               <span className="text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
-                Sedang melihat istilah khusus Modul {selectedModuleId}
+                {en ? `Viewing terms specific to Module ${selectedModuleId}` : `Sedang melihat istilah khusus Modul ${selectedModuleId}`}
                 {activeModuleTitle ? ` (${activeModuleTitle})` : ''}.
               </span>
               <button
@@ -245,7 +261,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                 }}
                 className="min-h-[44px] px-3.5 rounded-lg border border-[#A94F00] dark:border-[#FFB034] bg-[#FFF3E6] dark:bg-[#FFB034]/15 text-xs font-bold text-[#8A3F00] dark:text-[#FFD285] inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#A94F00]"
               >
-                <span>Buka Modul {selectedModuleId}</span>
+                <span>{en ? `Open Module ${selectedModuleId}` : `Buka Modul ${selectedModuleId}`}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -254,10 +270,12 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
           {filteredTerms.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] px-6 py-10 text-center">
               <p className="text-sm font-bold text-[#17212F] dark:text-white">
-                Istilah tidak ditemukan pada filter saat ini
+                {en ? 'No terms found for the current filters' : 'Istilah tidak ditemukan pada filter saat ini'}
               </p>
               <p className="mt-1 text-xs sm:text-sm text-[#475569] dark:text-[#C0CAD8]">
-                Coba ubah kata kunci atau reset filter modul dan kategori untuk melihat seluruh istilah.
+                {en
+                  ? 'Try adjusting your search keywords or resetting the module and category filters.'
+                  : 'Coba ubah kata kunci atau reset filter modul dan kategori untuk melihat seluruh istilah.'}
               </p>
               <button
                 type="button"
@@ -265,7 +283,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                 className="mt-4 min-h-[44px] px-4 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#A94F00] dark:hover:border-[#FFB034] inline-flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A94F00]"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Reset Filter</span>
+                <span>{en ? 'Reset Filters' : 'Reset Filter'}</span>
               </button>
             </div>
           ) : (
@@ -281,7 +299,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                         {item.term}
                       </h3>
                       <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] shrink-0">
-                        {item.category}
+                        {item.categoryLabel}
                       </span>
                     </div>
 
@@ -297,7 +315,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
 
                     {item.example && (
                       <p className="mt-2 rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#E2E8F0] dark:border-[#344154] px-3 py-2 text-xs leading-relaxed text-[#334155] dark:text-[#D5DEE9]">
-                        <span className="font-bold text-[#17212F] dark:text-white">Contoh: </span>
+                        <span className="font-bold text-[#17212F] dark:text-white">{en ? 'Example: ' : 'Contoh: '}</span>
                         {item.example}
                       </p>
                     )}
@@ -311,14 +329,14 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                           key={modId}
                           type="button"
                           onClick={() => setSelectedModuleId(modId)}
-                          title={moduleTitleMap.get(modId) ?? `Modul ${modId}`}
+                          title={moduleTitleMap.get(modId) ?? (en ? `Module ${modId}` : `Modul ${modId}`)}
                           className={`min-h-[44px] px-3 rounded-lg text-xs font-bold border cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#A94F00] ${
                             isCurrent
                               ? 'bg-[#FFF3E6] dark:bg-[#FFB034]/20 border-[#A94F00] dark:border-[#FFB034] text-[#8A3F00] dark:text-[#FFD285]'
                               : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] hover:border-[#A94F00] dark:hover:border-[#FFB034]'
                           }`}
                         >
-                          Modul {modId}
+                          {en ? `Module ${modId}` : `Modul ${modId}`}
                         </button>
                       );
                     })}

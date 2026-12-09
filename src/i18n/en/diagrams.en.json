@@ -1,0 +1,2360 @@
+{
+  "1-0": {
+    "kind": "flow",
+    "title": "AI Paradigm Shift Flow (1950 → 2012+)",
+    "caption": "Click or follow the animated flow: from rigid handwritten rules to learning patterns via data & GPUs.",
+    "steps": [
+      {
+        "label": "Expert Systems",
+        "sub": "Manual \"If A → B\" rules",
+        "tag": "1950-1980",
+        "tone": "sky"
+      },
+      {
+        "label": "Machine Learning",
+        "sub": "Find statistical patterns from data",
+        "tag": "1990s-2012",
+        "tone": "amber"
+      },
+      {
+        "label": "Deep Learning + GPU",
+        "sub": "Layered parallel neural networks",
+        "tag": "2012+",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "1-1": {
+    "kind": "compare",
+    "title": "Three Breakthroughs Shaping Modern AI (2015-2020)",
+    "caption": "Three major approaches that enabled computers to learn patterns and language.",
+    "columns": [
+      {
+        "heading": "DeepMind",
+        "badge": "Trial-and-Error Learning (RL)",
+        "tone": "sky",
+        "points": [
+          "Learns through rewards & penalties",
+          "Excels at strategy games (Go & Chess)",
+          "No need to be taught tricks one by one"
+        ]
+      },
+      {
+        "heading": "Google Brain",
+        "badge": "Transformer (2017)",
+        "tone": "amber",
+        "points": [
+          "Reads word relationships all at once",
+          "Understands long text much better",
+          "Foundation of GPT, Gemini & Claude"
+        ]
+      },
+      {
+        "heading": "OpenAI",
+        "badge": "GPT Stages + RLHF",
+        "tone": "emerald",
+        "points": [
+          "GPT-1: predicts basic sentence patterns",
+          "GPT-2/3: scales up data & GPUs",
+          "RLHF: aligned by human evaluators"
+        ]
+      }
+    ]
+  },
+  "1-2": {
+    "kind": "flow",
+    "title": "3 Major Factors + Human Feedback (RLHF)",
+    "caption": "Large scale provides language fluency; human feedback makes it helpful and safe.",
+    "steps": [
+      {
+        "label": "Data + GPU + Transformer",
+        "sub": "Three drivers of the modern AI surge",
+        "tag": "Large Scale",
+        "tone": "sky"
+      },
+      {
+        "label": "Compare Answer A vs B",
+        "sub": "Human evaluators pick the best response",
+        "tag": "Feedback",
+        "tone": "amber"
+      },
+      {
+        "label": "More Aligned Model",
+        "sub": "Safer, more polite & follows instructions",
+        "tag": "RLHF",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "1-3": {
+    "kind": "compare",
+    "title": "Modern AI Spectrum: Pick the Solution for the Job",
+    "caption": "A guide to 3 solution groups (Fixed Formulas, Predictive AI, Generative AI) so you don't use expensive AI for routine math.",
+    "columns": [
+      {
+        "heading": "100% Fixed Rules",
+        "badge": "Formulas / Standard Code",
+        "tone": "sky",
+        "points": [
+          "Income tax & payroll deductions",
+          "10-digit bank account validation",
+          "100% accurate & cost-effective"
+        ]
+      },
+      {
+        "heading": "Historical Patterns",
+        "badge": "Predictive AI / ML",
+        "tone": "amber",
+        "points": [
+          "Inbox spam filters",
+          "Fraud & bank credit scoring",
+          "E-commerce recommendations"
+        ]
+      },
+      {
+        "heading": "New Content & Workflows",
+        "badge": "Generative & Agentic AI",
+        "tone": "emerald",
+        "points": [
+          "Meeting summaries & SOP drafts",
+          "Multimodal research assistant",
+          "Cross-tool automation (2022-2030)"
+        ]
+      }
+    ]
+  },
+  "2-0": {
+    "kind": "flow",
+    "title": "Tokenization Pipeline & Meaning Coordinates (Embeddings)",
+    "caption": "Computers don't read letters one by one, but rather sub-word chunks and the distance between their meanings.",
+    "steps": [
+      {
+        "label": "Affixed Text",
+        "sub": "\"dis|con|nect|ed\" (3-4 tokens)",
+        "tag": "Input",
+        "tone": "amber"
+      },
+      {
+        "label": "Embedding Vectors",
+        "sub": "Similar meanings sit close together",
+        "tag": "Coordinates",
+        "tone": "sky"
+      },
+      {
+        "label": "Token Prediction",
+        "sub": "Pick the best-fitting next word",
+        "tag": "Output",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "2-1": {
+    "kind": "flow",
+    "title": "Autoregressive Cycle (Sequential Word Prediction) & Temperature Effect",
+    "caption": "An LLM predicts one token and feeds it back in to predict the next token.",
+    "steps": [
+      {
+        "label": "Read Full Context",
+        "sub": "Calculate probabilities for candidate words",
+        "tag": "Step 1",
+        "tone": "sky"
+      },
+      {
+        "label": "Temperature Filter",
+        "sub": "0.1 tight focus | 0.9 broad ideas (word variety)",
+        "tag": "Sampling",
+        "tone": "amber"
+      },
+      {
+        "label": "Add 1 Token & Repeat",
+        "sub": "Sentences are built word by word (autoregressive)",
+        "tag": "Autoregressive",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "2-2": {
+    "kind": "flow",
+    "title": "3-Stage Language Model Training Funnel",
+    "caption": "Why a base model transforms into an assistant that understands rules and refuses violations.",
+    "steps": [
+      {
+        "label": "1. Pre-Training",
+        "sub": "Learns grammar patterns from trillions of words",
+        "tag": "Knowledge",
+        "tone": "sky"
+      },
+      {
+        "label": "2. SFT (Q&A Training)",
+        "sub": "Supervised Fine-Tuning: follows instruction formats",
+        "tag": "Compliance",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Alignment (RLHF)",
+        "sub": "Safe, polite, avoids sycophancy (blindly agreeing)",
+        "tag": "Safety",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "2-3": {
+    "kind": "compare",
+    "title": "Three Enterprise AI Infrastructure Architectures",
+    "caption": "Choose where data is processed based on your organization's privacy regulations.",
+    "columns": [
+      {
+        "heading": "Public Cloud AI",
+        "badge": "Fast & Practical",
+        "tone": "amber",
+        "points": [
+          "Vendor servers (Gemini/GPT)",
+          "Never enter sensitive data",
+          "Suitable for non-confidential drafts"
+        ]
+      },
+      {
+        "heading": "Private AI / VPC",
+        "badge": "Organizational Control",
+        "tone": "sky",
+        "points": [
+          "Internal servers / Virtual Private Cloud",
+          "Not used to train public models",
+          "Suitable for operational documents"
+        ]
+      },
+      {
+        "heading": "On-Device AI (Local NPU)",
+        "badge": "100% Local & Private",
+        "tone": "emerald",
+        "points": [
+          "LM Studio / Atomic Chat",
+          "0% of data leaves the device",
+          "Power-efficient local NPU AI chip"
+        ]
+      }
+    ]
+  },
+  "3-0": {
+    "kind": "compare",
+    "title": "One Shared Root: Creativity vs. Hallucination",
+    "caption": "The exact same word-prediction mechanism produces both beautiful poetry and fabricated fiction.",
+    "columns": [
+      {
+        "heading": "With Grounding & Evidence",
+        "badge": "Accurate Output",
+        "tone": "emerald",
+        "points": [
+          "Source PDF/web files provided",
+          "\"Say I don't know\" clause",
+          "Facts preserved & cited"
+        ]
+      },
+      {
+        "heading": "No Evidence + Forced Guessing",
+        "badge": "Hallucination Risk",
+        "tone": "rose",
+        "points": [
+          "Knowledge Cutoff / Source Amnesia",
+          "Fluently invents fake legal clauses",
+          "Prone to guessing math calculations"
+        ]
+      }
+    ]
+  },
+  "3-1": {
+    "kind": "pillars",
+    "title": "Four Core Machine Traits & Where They Break",
+    "caption": "Remembering these 4 traits lasts much longer than memorizing a list of \"things AI can't do\".",
+    "items": [
+      {
+        "label": "1. Next-Token Prediction",
+        "sub": "Fluent at stringing words together, not a calculator",
+        "tag": "Prediction",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Parametric (Cutoff)",
+        "sub": "Has a knowledge cutoff date & Source Amnesia",
+        "tag": "Knowledge",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Working Memory",
+        "sub": "Context Window limit & Cliff",
+        "tag": "Working Memory",
+        "tone": "rose"
+      },
+      {
+        "label": "4. Steerability",
+        "sub": "Format compliance drops when context is full",
+        "tag": "Steerability",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "3-2": {
+    "kind": "u-curve",
+    "title": "\"Lost in the Middle\" Attention Curve & Context Window Cliff",
+    "caption": "See why critical instructions buried in the middle of a long document are often ignored by AI.",
+    "startLabel": "Prompt Start (High: Front-Load)",
+    "midLabel": "Middle Section (Drops: Lost in Middle)",
+    "endLabel": "Prompt End (High: Recap Requirements)",
+    "cliffNote": "Context Window Cliff: when a chat gets too long, earlier rules get pushed out of active memory."
+  },
+  "3-3": {
+    "kind": "flow",
+    "title": "Calibrated Trust Spectrum",
+    "caption": "Adjust the depth of human auditing to match the risk level of each task.",
+    "steps": [
+      {
+        "label": "Low Risk (Drafts)",
+        "sub": "Routine emails -> quick check",
+        "tag": "Light Verification",
+        "tone": "emerald"
+      },
+      {
+        "label": "Medium Risk (Documents)",
+        "sub": "Attach sources & \"don't know\" clause",
+        "tag": "Grounding",
+        "tone": "amber"
+      },
+      {
+        "label": "High Risk (Finance/Legal)",
+        "sub": "Use formulas/code + full audit",
+        "tag": "Strict Audit",
+        "tone": "rose"
+      }
+    ]
+  },
+  "4-0": {
+    "kind": "pillars",
+    "title": "5 Global AI Ethics Pillars (UNESCO & European Commission)",
+    "caption": "Click each pillar to see human accountability standards across AI deployments.",
+    "items": [
+      {
+        "label": "Accountability",
+        "sub": "Clear owner of responsibility",
+        "tag": "Pillar 1",
+        "tone": "amber"
+      },
+      {
+        "label": "Fairness",
+        "sub": "Prevent historical discriminatory bias",
+        "tag": "Pillar 2",
+        "tone": "sky"
+      },
+      {
+        "label": "Privacy",
+        "sub": "Data minimization & informed consent",
+        "tag": "Pillar 3",
+        "tone": "emerald"
+      },
+      {
+        "label": "Safety",
+        "sub": "Human-in-the-Loop is mandatory",
+        "tag": "Pillar 4",
+        "tone": "rose"
+      },
+      {
+        "label": "Transparency",
+        "sub": "Clear when AI is acting & what data it uses",
+        "tag": "Pillar 5",
+        "tone": "amber"
+      }
+    ]
+  },
+  "4-1": {
+    "kind": "flow",
+    "title": "Anatomy of \"Ethics Washing\": ATEAC Case (2019) & 5 Red Flags",
+    "caption": "An ethics board without audit authority collapsed in just 9 days; watch out for 5 AI vendor warning signs.",
+    "steps": [
+      {
+        "label": "Vague Claims + Dodge Bias",
+        "sub": "\"Ethical\" slogans without bias test data",
+        "tag": "Flags 1-2",
+        "tone": "amber"
+      },
+      {
+        "label": "100% Claims Without Audits",
+        "sub": "Refuses independent studies & live demos",
+        "tag": "Flags 3-4",
+        "tone": "rose"
+      },
+      {
+        "label": "Data Black Box (ATEAC Dissolved in 9 Days)",
+        "sub": "Hides retention policies & training data origins",
+        "tag": "Flag 5",
+        "tone": "rose"
+      }
+    ]
+  },
+  "4-2": {
+    "kind": "compare",
+    "title": "UU PDP (No. 27/2022) Data Classification & Incident Response",
+    "caption": "Identify data categories before sending to AI, and follow 3 response steps if a leak occurs.",
+    "columns": [
+      {
+        "heading": "General vs. Specific Personal Data",
+        "badge": "Must Be Masked",
+        "tone": "rose",
+        "points": [
+          "General: Full name, KTP/NIK, phone number",
+          "Specific: Medical, biometric, financial, children's data",
+          "Use placeholders like [Client-A] when prompting"
+        ]
+      },
+      {
+        "heading": "3 Data Incident Response Steps",
+        "badge": "Leak Emergency",
+        "tone": "amber",
+        "points": [
+          "1. Stop sharing in that AI tab immediately",
+          "2. Report to your security team / organization DPO",
+          "3. Audit account details & request server copy deletion"
+        ]
+      }
+    ]
+  },
+  "4-3": {
+    "kind": "pillars",
+    "title": "Legal Umbrella & AI Cyber Threat Map (KOMDIGI–BSSN)",
+    "caption": "Summary of national regulations governing content, copyright, and autonomous agent security.",
+    "items": [
+      {
+        "label": "UU ITE No. 1/2024",
+        "sub": "Legal penalties for disinformation, deepfakes & voice cloning",
+        "tag": "Criminal Law",
+        "tone": "rose"
+      },
+      {
+        "label": "Copyright Law (UU Hak Cipta 28/2014)",
+        "sub": "Ban on commercializing AI works without permission",
+        "tag": "Intellectual Property",
+        "tone": "amber"
+      },
+      {
+        "label": "KOMDIGI AI Roadmap (2030)",
+        "sub": "4 governance pillars & target of 9-12 million digital talents",
+        "tag": "National Roadmap",
+        "tone": "sky"
+      },
+      {
+        "label": "Agent & Supply-Chain Threats",
+        "sub": "Watch for fake extensions & database deletion permissions",
+        "tag": "BSSN Guard",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "4-4": {
+    "kind": "flow",
+    "title": "4-Stage Evaluation Flow (SE Menkominfo No. 9/2023)",
+    "caption": "Governance sequence from procurement to AI monitoring in your workplace.",
+    "steps": [
+      {
+        "label": "1. Pre-Procurement",
+        "sub": "Check needs & assess risk impact",
+        "tag": "Preparation",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Procurement",
+        "sub": "Choose Public / Private AI / On-Device",
+        "tag": "Selection",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Implementation",
+        "sub": "Define data location & human review",
+        "tag": "Execution",
+        "tone": "emerald"
+      },
+      {
+        "label": "4. Monitoring & Eval",
+        "sub": "Periodic audits for bias, accuracy & cost",
+        "tag": "Oversight",
+        "tone": "rose"
+      }
+    ]
+  },
+  "5-0": {
+    "kind": "pillars",
+    "title": "Four Pillars of the 4D Framework (Anthropic AI Fluency)",
+    "caption": "Productive AI always balances the AI's share of work with full human control.",
+    "items": [
+      {
+        "label": "D1: Delegation",
+        "sub": "Choose which parts of the work fit AI",
+        "tag": "Task Selection",
+        "tone": "sky"
+      },
+      {
+        "label": "D2: Description",
+        "sub": "Give the clearest possible instructions, context & format",
+        "tag": "Communication",
+        "tone": "amber"
+      },
+      {
+        "label": "D3: Discernment",
+        "sub": "Critically test output logic, bias & facts",
+        "tag": "Evaluation",
+        "tone": "rose"
+      },
+      {
+        "label": "D4: Diligence",
+        "sub": "Final responsibility for security & UU PDP rests on humans",
+        "tag": "Accountability",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "5-1": {
+    "kind": "compare",
+    "title": "Three Delegation Collaboration Modes (D1)",
+    "caption": "Not every stage of work should be handed off to AI in the same way.",
+    "columns": [
+      {
+        "heading": "Automation",
+        "badge": "AI Runs -> You Audit",
+        "tone": "amber",
+        "points": [
+          "Structured repetitive tasks",
+          "Example: Extract 50 receipts into a table",
+          "Human checks the final result"
+        ]
+      },
+      {
+        "heading": "Augmentation",
+        "badge": "Parallel Co-Working",
+        "tone": "sky",
+        "points": [
+          "Back-and-forth ideation & drafting",
+          "Example: Outline training materials",
+          "Human guides step-by-step revisions"
+        ]
+      },
+      {
+        "heading": "Agency",
+        "badge": "Guardrailed Cross-Tool Agents",
+        "tone": "emerald",
+        "points": [
+          "AI executes sequential steps",
+          "Example: Web research & file assembly",
+          "Strict permission limits & approvals required"
+        ]
+      }
+    ]
+  },
+  "5-2": {
+    "kind": "flow",
+    "title": "3 Description Layers (D2) + 3 Discernment Focuses (D3)",
+    "caption": "Precise communication upfront (D2) cuts down revision work and error auditing at the end (D3).",
+    "steps": [
+      {
+        "label": "Product + Process + Performance",
+        "sub": "What the output is, the steps & the tone",
+        "tag": "D2 Description",
+        "tone": "sky"
+      },
+      {
+        "label": "Audit Product & Process",
+        "sub": "Check numerical facts & AI reasoning path",
+        "tag": "D3 Output Check",
+        "tone": "amber"
+      },
+      {
+        "label": "Audit Performance (Diligence)",
+        "sub": "Assess whether the message meets ethics & privacy rules (D4)",
+        "tag": "D4 Responsibility",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "5-3": {
+    "kind": "quadrant",
+    "title": "Impact vs. Ease of Implementation Matrix",
+    "caption": "Use this 4-quadrant map to pick your team's first AI project.",
+    "xAxis": "Ease of Implementation →",
+    "yAxis": "Work Impact ↑",
+    "cells": [
+      {
+        "label": "Quick Wins",
+        "sub": "High Impact · Easy (Priority #1)",
+        "tag": "Start Here",
+        "tone": "emerald"
+      },
+      {
+        "label": "Major Projects",
+        "sub": "High Impact · Complex (Phased)",
+        "tag": "Phase 2",
+        "tone": "amber"
+      },
+      {
+        "label": "Fill-Ins",
+        "sub": "Low Impact · Easy (Optional)",
+        "tag": "Spare Time",
+        "tone": "sky"
+      },
+      {
+        "label": "Avoid",
+        "sub": "Low Impact · Hard (Hold Off)",
+        "tag": "Defer",
+        "tone": "rose"
+      }
+    ]
+  },
+  "practice-1": {
+    "kind": "compare",
+    "title": "Case Decision Map: Formulas vs. Predictive vs. Generative",
+    "caption": "Use this quick reference when evaluating each case in the simulation below.",
+    "columns": [
+      {
+        "heading": "Fixed Rules",
+        "badge": "Formulas / Code",
+        "tone": "sky",
+        "points": [
+          "Tax, payroll, digit validation",
+          "100% deterministic fixed logic"
+        ]
+      },
+      {
+        "heading": "Past Data Patterns",
+        "badge": "Predictive AI / ML",
+        "tone": "amber",
+        "points": [
+          "Spam filters, fraud scores, recommendations",
+          "Output is a label or numeric score"
+        ]
+      },
+      {
+        "heading": "New Content",
+        "badge": "Generative AI",
+        "tone": "emerald",
+        "points": [
+          "SOP drafts, summaries, language dialogue",
+          "Needs human review before publishing"
+        ]
+      }
+    ]
+  },
+  "practice-3": {
+    "kind": "pillars",
+    "title": "LLM Limitation Checklist for Case Practice",
+    "caption": "Trace the source of AI failure to its 4 core machine traits before choosing a fix.",
+    "items": [
+      {
+        "label": "Cutoff & Amnesia",
+        "sub": "Outdated training date & no original source links",
+        "tag": "Facts",
+        "tone": "rose"
+      },
+      {
+        "label": "Context Cliff",
+        "sub": "Middle of long documents (>30%) is often missed",
+        "tag": "Memory",
+        "tone": "amber"
+      },
+      {
+        "label": "Sycophancy",
+        "sub": "Tends to agree with wrong user assumptions",
+        "tag": "Agreement Bias",
+        "tone": "sky"
+      },
+      {
+        "label": "Prompt Injection",
+        "sub": "External text disguised as system commands",
+        "tag": "Security",
+        "tone": "rose"
+      }
+    ]
+  },
+  "practice-4": {
+    "kind": "flow",
+    "title": "Data Triage Flow Before Entering AI (UU PDP & UU ITE)",
+    "caption": "Separate public data, personal data that must be masked, and secrets that must never leave.",
+    "steps": [
+      {
+        "label": "Public Data",
+        "sub": "Non-confidential general material is safe on Cloud AI",
+        "tag": "Green Lane",
+        "tone": "emerald"
+      },
+      {
+        "label": "PII (NIK, Salary, Phone)",
+        "sub": "Replace with aliases like [Staff-01] before sending",
+        "tag": "Mandatory Sanitization",
+        "tone": "amber"
+      },
+      {
+        "label": "Strict Secrets / Credentials",
+        "sub": "Passwords, API keys & sensitive data -> Reject / Local",
+        "tag": "Block Cloud",
+        "tone": "rose"
+      }
+    ]
+  },
+  "practice-5": {
+    "kind": "pillars",
+    "title": "4 Control Pillars of the 4D Framework",
+    "caption": "Match each practice scenario to the 4D pillar that serves as its deciding factor.",
+    "items": [
+      {
+        "label": "D1 · Delegation",
+        "sub": "Separating AI-fit tasks from human-only duties",
+        "tag": "Task Split",
+        "tone": "sky"
+      },
+      {
+        "label": "D2 · Description",
+        "sub": "Writing clear instructions, context & format",
+        "tag": "Instructions",
+        "tone": "amber"
+      },
+      {
+        "label": "D3 · Discernment",
+        "sub": "Testing facts, logic & hallucination gaps in AI output",
+        "tag": "Verification",
+        "tone": "emerald"
+      },
+      {
+        "label": "D4 · Diligence",
+        "sub": "Upholding privacy, ethics, licensing & accountability",
+        "tag": "Governance",
+        "tone": "rose"
+      }
+    ]
+  },
+  "practice-8": {
+    "kind": "flow",
+    "title": "Diagnosis Flow: 4D Pillar Gap -> Fix RCTF-A Block",
+    "caption": "Trace output error symptoms to their root 4D pillar, then fix the right RCTF-A block.",
+    "steps": [
+      {
+        "label": "1. Detect Symptoms",
+        "sub": "AI invents facts, uses wrong format, or leaks PII",
+        "tag": "4D Diagnosis",
+        "tone": "rose"
+      },
+      {
+        "label": "2. Target RCTF-A Block",
+        "sub": "Update Role/Task (D1), Context/Format/Aim (D2-D4)",
+        "tag": "Revision",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Re-Validate",
+        "sub": "Ensure output is hallucination-free & ready for use",
+        "tag": "Work-Ready",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "practice-19": {
+    "kind": "flow",
+    "title": "50-Term Compendium Decision Map",
+    "caption": "Connect test data decisions, RAG/Fine-Tuning architecture, and agent controls in the cases below.",
+    "steps": [
+      {
+        "label": "Train / Val / Test Split",
+        "sub": "Lock Test Data for honest, leak-free evaluation",
+        "tag": "Data & Testing",
+        "tone": "sky"
+      },
+      {
+        "label": "RAG vs. Fine-Tuning",
+        "sub": "RAG for latest document facts; FT for style",
+        "tag": "Architecture",
+        "tone": "amber"
+      },
+      {
+        "label": "Agent + Human Oversight",
+        "sub": "Limit Tool Use with Review & Stop permissions",
+        "tag": "Safety",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "practice-20": {
+    "kind": "flow",
+    "title": "Tool Selection Flow: Need -> Free Test -> Check Upgrade",
+    "caption": "Use these 4 selection steps when solving the AI tool selection case scenarios.",
+    "steps": [
+      {
+        "label": "01 · Pick the Need",
+        "sub": "Match the task to 20 tool specialty areas",
+        "tag": "Task Focus",
+        "tone": "sky"
+      },
+      {
+        "label": "02-03 · Free Test & Audit",
+        "sub": "Test free quota, then check sources, meeting consent & code",
+        "tag": "Verification",
+        "tone": "amber"
+      },
+      {
+        "label": "04 · Check 4 Upgrade Criteria",
+        "sub": "Evaluate Quota, Export, Commercial License & Region",
+        "tag": "Decision",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-1": {
+    "kind": "flow",
+    "title": "AI Product Evaluation Pattern Before Use",
+    "caption": "Break down the problem needs before choosing fixed rules, predictive ML, or generative AI.",
+    "steps": [
+      {
+        "label": "1. Check Problem Nature",
+        "sub": "Need exact math, pattern scores, or text drafts?",
+        "tag": "Diagnosis",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Pick Solution Class",
+        "sub": "Excel/code formulas, classic ML, or modern LLM",
+        "tag": "Right Fit",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Set Human Controls",
+        "sub": "Ensure test data & output review points exist",
+        "tag": "Anti-Hype",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-2": {
+    "kind": "compare",
+    "title": "Quick Guide to Temperature & Token Efficiency",
+    "caption": "Match Temperature to the task type and tighten prompts to save token quota.",
+    "columns": [
+      {
+        "heading": "Low Temperature (0.0 - 0.2)",
+        "badge": "Precision & Data",
+        "tone": "sky",
+        "points": [
+          "Extracting invoices, tables, or JSON formats",
+          "Consistent answers with minimal word variation"
+        ]
+      },
+      {
+        "heading": "High Temperature (0.7 - 1.0)",
+        "badge": "Idea Exploration",
+        "tone": "amber",
+        "points": [
+          "Brainstorming titles, slogans, and angles",
+          "Trim filler words in prompts to save tokens"
+        ]
+      }
+    ]
+  },
+  "guide-3": {
+    "kind": "flow",
+    "title": "Anti-Hallucination Calibrated Grounding Formula",
+    "caption": "Set source guardrails and uncertainty clauses so AI doesn't fabricate answers.",
+    "steps": [
+      {
+        "label": "1. Lock Official Sources",
+        "sub": "Attach reference PDFs/text at the start of the prompt",
+        "tag": "Grounding",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Add Honesty Clause",
+        "sub": "\"Answer not found if absent from sources\"",
+        "tag": "Anti-Guessing",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Verify Critical Facts",
+        "sub": "Double-check numbers, legal clauses & external links",
+        "tag": "Accurate",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-4": {
+    "kind": "flow",
+    "title": "PII Anonymization Protocol Before Prompting",
+    "caption": "Mask personal identities and company secrets per UU PDP before sending to Cloud AI.",
+    "steps": [
+      {
+        "label": "1. Detect Sensitive Data",
+        "sub": "Flag NIK, salary, address, contacts & account numbers",
+        "tag": "Identification",
+        "tone": "rose"
+      },
+      {
+        "label": "2. Replace with Aliases",
+        "sub": "Swap for [Employee-01], [Vendor-A], [Amount-X]",
+        "tag": "Sanitization",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Process & Restore Locally",
+        "sub": "Draft with AI, then fill in real identities offline",
+        "tag": "UU PDP Compliant",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-5": {
+    "kind": "flow",
+    "title": "30-Second 4D-Based Work Checklist",
+    "caption": "Run a quick audit from Delegation to Diligence before sending AI output to managers/clients.",
+    "steps": [
+      {
+        "label": "Delegation & Description",
+        "sub": "Task fits AI & context/format brief is clear",
+        "tag": "Before Sending",
+        "tone": "sky"
+      },
+      {
+        "label": "Discernment (Fact Check)",
+        "sub": "Audit numbers, logic & assumptions in the draft",
+        "tag": "After Output",
+        "tone": "amber"
+      },
+      {
+        "label": "Diligence (Accountability)",
+        "sub": "Zero PII leaks & ready to stand behind",
+        "tag": "Finalization",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-6": {
+    "kind": "flow",
+    "title": "Anatomy of Effective Prompting (Few-Shot + Guardrail)",
+    "caption": "Combine target audience, 2-3 pattern examples (Few-Shot), and negative constraints for uniform results.",
+    "steps": [
+      {
+        "label": "1. Audience & Goal",
+        "sub": "Define who reads it & output length limits",
+        "tag": "Clear Direction",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Give 2-3 Examples (Few-Shot)",
+        "sub": "Show the desired Input -> Category pattern",
+        "tag": "Lock Pattern",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Add Negative Constraints",
+        "sub": "Ban forbidden words/assumptions -> consistent output",
+        "tag": "Ready to Use",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-7": {
+    "kind": "pillars",
+    "title": "Complete 5-Block RCTF-A Formula Structure",
+    "caption": "Structure professional work prompts in order from Role to Aim to minimize revisions.",
+    "items": [
+      {
+        "label": "R · Role & C · Context",
+        "sub": "Expert role + situation & work data boundaries",
+        "tag": "Foundation",
+        "tone": "sky"
+      },
+      {
+        "label": "T · Task",
+        "sub": "Specific action verbs & evaluation steps",
+        "tag": "Core Action",
+        "tone": "amber"
+      },
+      {
+        "label": "F · Format",
+        "sub": "Table/JSON/bullet format & length limits",
+        "tag": "Structure",
+        "tone": "emerald"
+      },
+      {
+        "label": "A · Aim",
+        "sub": "End goal & targeted decision standards",
+        "tag": "Quality Target",
+        "tone": "amber"
+      }
+    ]
+  },
+  "guide-8": {
+    "kind": "flow",
+    "title": "SOP for Fixing High-Risk Prompts (4D + RCTF-A)",
+    "caption": "Turn overly risky commands (\"make the decision\") into analysis-support commands.",
+    "steps": [
+      {
+        "label": "1. Check Delegation Limits",
+        "sub": "Avoid telling AI to finalize contracts/absolute scores",
+        "tag": "D1 Audit",
+        "tone": "rose"
+      },
+      {
+        "label": "2. Revise Task & Format",
+        "sub": "Request evidence matrix + draft score + risk notes",
+        "tag": "Update RCTF-A",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Humans Keep the Decision",
+        "sub": "Managers/teams review evidence before deciding",
+        "tag": "Human Control",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-9": {
+    "kind": "flow",
+    "title": "Google Gemini Workflow: Deep Research -> Canvas",
+    "caption": "Combine cited research, @Drive data, and split-view editing in Canvas.",
+    "steps": [
+      {
+        "label": "1. Deep Research",
+        "sub": "Gather market findings & official source links",
+        "tag": "Web Research",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Pull @Drive / Docs",
+        "sub": "Blend internal references without manual copy-paste",
+        "tag": "Workspace",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Polish in Canvas",
+        "sub": "Revise proposal sections directly, then export to Docs",
+        "tag": "Collaboration",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-10": {
+    "kind": "compare",
+    "title": "Workspace Separation & Privacy in ChatGPT",
+    "caption": "Use Projects to isolate clients/divisions and pick chat modes based on data sensitivity.",
+    "columns": [
+      {
+        "heading": "Projects + Custom Instructions",
+        "badge": "Ongoing Work",
+        "tone": "emerald",
+        "points": [
+          "1 Project = 1 isolated Client/Project",
+          "Store reference files & consistent tone rules",
+          "Use Canvas for paragraph/code revisions"
+        ]
+      },
+      {
+        "heading": "Temporary Chat & Memory Controls",
+        "badge": "Sensitive Data",
+        "tone": "amber",
+        "points": [
+          "Use Temporary Chat for standalone sensitive topics",
+          "Turn off model training in data settings",
+          "Still sanitize PII before uploading files"
+        ]
+      }
+    ]
+  },
+  "guide-11": {
+    "kind": "flow",
+    "title": "Projects + Artifacts Workflow in Anthropic Claude",
+    "caption": "Load large context docs in a Project, set Style, then build interactive outputs in Artifacts.",
+    "steps": [
+      {
+        "label": "1. Set Up 200K+ Project",
+        "sub": "Upload data guides & Style instructions",
+        "tag": "Full Context",
+        "tone": "amber"
+      },
+      {
+        "label": "2. Enable Extended Thinking",
+        "sub": "Validate numerical analysis flow before rendering UI",
+        "tag": "Reasoning",
+        "tone": "sky"
+      },
+      {
+        "label": "3. Render in Artifacts",
+        "sub": "Review interactive components/dashboards in the right pane",
+        "tag": "Live Preview",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-12": {
+    "kind": "flow",
+    "title": "Source-Bound Document Audit Flow (NotebookLM)",
+    "caption": "Compare policy versions accurately with clickable citations pointing directly to original quotes.",
+    "steps": [
+      {
+        "label": "1. Upload Sources Only",
+        "sub": "Add Old SOP, New SOP & related regulations",
+        "tag": "Locked Sources",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Ask for Comparison",
+        "sub": "Request a clause diff table + \"don't know\" rule",
+        "tag": "Grounded Query",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Click Citations [1] [2]",
+        "sub": "Verify original page quotes, then save a Note",
+        "tag": "Verified",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-13": {
+    "kind": "flow",
+    "title": "Blueprint Flow: AI Studio -> PRD -> Structured Output",
+    "caption": "Turn feature ideas into a clear PRD and strict JSON Schema before Build Mode.",
+    "steps": [
+      {
+        "label": "1. System Instructions + Temp 0.1",
+        "sub": "Lock architect role & answer stability",
+        "tag": "Workbench",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Draft Structured PRD",
+        "sub": "Define User Flow, Scope limits & pass criteria",
+        "tag": "Blueprint",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Lock JSON Schema & Build",
+        "sub": "Export API-ready JSON format -> web prototype",
+        "tag": "Production",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-14": {
+    "kind": "flow",
+    "title": "Secure MCP Connection Pattern (Least Privilege + Elicitation)",
+    "caption": "Limit read scope first and require permission pauses before any write action.",
+    "steps": [
+      {
+        "label": "1. Read-Only Folder Scope",
+        "sub": "Allow reading specific project folders, not the whole account",
+        "tag": "Least Privilege",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Isolate External Content",
+        "sub": "Reject hidden commands inside emails/documents",
+        "tag": "Anti-Injection",
+        "tone": "rose"
+      },
+      {
+        "label": "3. Confirmation Pause (Write)",
+        "sub": "Require human approval before sending/modifying data",
+        "tag": "Elicitation",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-15": {
+    "kind": "flow",
+    "title": "Lean & Sharp SKILL.md Authoring Pattern",
+    "caption": "Optimize YAML frontmatter so Skills trigger accurately without misfiring (Trigger Hygiene).",
+    "steps": [
+      {
+        "label": "1. Frontmatter + Negative Trigger",
+        "sub": "State when the Skill activates & when it MUST NOT",
+        "tag": "Tier 1 (~100 Tokens)",
+        "tone": "emerald"
+      },
+      {
+        "label": "2. Clear Step-by-Step SOP Body",
+        "sub": "Write concise procedures + consistent output format",
+        "tag": "Tier 2 (On-Demand)",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Attach Templates/Scripts",
+        "sub": "Load supporting assets only when the task runs",
+        "tag": "Tier 3 (Execution)",
+        "tone": "sky"
+      }
+    ]
+  },
+  "guide-16": {
+    "kind": "pillars",
+    "title": "4-Point Governance Checklist Before Installing Plugins",
+    "caption": "Audit publisher, access permissions, command collisions, and account isolation before approving team plugins.",
+    "items": [
+      {
+        "label": "1. Verify Publisher",
+        "sub": "Ensure official source & audited developer reputation",
+        "tag": "Supply-Chain",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Check Least Privilege",
+        "sub": "Reject plugins asking for full Gmail/Drive access",
+        "tag": "Minimal Permissions",
+        "tone": "rose"
+      },
+      {
+        "label": "3. Set Namespaces",
+        "sub": "Use command prefixes so /slash commands don't collide",
+        "tag": "Organization",
+        "tone": "amber"
+      },
+      {
+        "label": "4. Sandbox Test & Review",
+        "sub": "Test in a separate account & audit permissions regularly",
+        "tag": "Governance",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-17": {
+    "kind": "flow",
+    "title": "Cost-Effective, Lock-In-Free Multi-Model Stack Strategy",
+    "caption": "Combine private open-weight models, fallback API routers, and specialist tools per task.",
+    "steps": [
+      {
+        "label": "1. Split Task Lanes",
+        "sub": "Routine/sensitive -> Open-Weight (Qwen); complex -> Router",
+        "tag": "Efficiency",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Add Fallback & Budget",
+        "sub": "OpenRouter prevents downtime & caps monthly spend",
+        "tag": "Resilience",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Specialist Tools + Audit",
+        "sub": "Google Flow/Muse for visuals, Duck.ai for fast anonymous chat",
+        "tag": "Flexible",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-18": {
+    "kind": "flow",
+    "title": "Human-in-the-Loop Daily Productivity Flow",
+    "caption": "Let AI prepare drafts in tables/docs, then humans check tone and facts before sending.",
+    "steps": [
+      {
+        "label": "1. Sanitized Input",
+        "sub": "Prepare metric columns without sensitive PII in Sheets",
+        "tag": "UU PDP Safe",
+        "tone": "sky"
+      },
+      {
+        "label": "2. AI Bulk-Drafts",
+        "sub": "Generate structured feedback drafts row by row",
+        "tag": "70% Time Saved",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Human Review -> Export",
+        "sub": "Staff check tone & accuracy before Autocrat sends PDF",
+        "tag": "30% Quality Control",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-19": {
+    "kind": "flow",
+    "title": "Project Brief Structure Using Compendium Vocabulary",
+    "caption": "Use precise terms so technical teams & AI align on architecture, evaluation, and controls.",
+    "steps": [
+      {
+        "label": "1. Data & Evaluation",
+        "sub": "Define Dataset, Validation/Test Split & accuracy metrics",
+        "tag": "Data Upstream",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Answer Architecture",
+        "sub": "Choose Embedding + Vector DB + RAG or Fine-Tuning",
+        "tag": "LLM Design",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Safety & Oversight",
+        "sub": "Guard against Hallucination & set Review/Stop points",
+        "tag": "Governance",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "guide-20": {
+    "kind": "flow",
+    "title": "Zero-FOMO 2-4 Specialist Tool Stack Audit Flow",
+    "caption": "Combine 2-4 best free/freemium tools per workflow while checking sources & licenses.",
+    "steps": [
+      {
+        "label": "1. Research -> Docs",
+        "sub": "Perplexity/Consensus (check citations) -> NotebookLM",
+        "tag": "Accuracy",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Production -> Language",
+        "sub": "Gamma/Canva/Cursor -> LanguageTool/DeepL",
+        "tag": "Execution",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Free Tier Audit",
+        "sub": "Check watermarks, meeting recording consent, licenses & quotas",
+        "tag": "Budget-Friendly",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "6-0": {
+    "kind": "compare",
+    "title": "Zero-Shot vs Few-Shot vs Structured Iteration",
+    "caption": "Why providing 2 concrete examples works far better than writing a long paragraph of prohibitions.",
+    "columns": [
+      {
+        "heading": "Zero-Shot (No Examples)",
+        "badge": "Fast but Generic",
+        "tone": "sky",
+        "points": [
+          "Sufficient for lightweight tasks",
+          "AI guesses the tone and style itself",
+          "Often needs format revisions"
+        ]
+      },
+      {
+        "heading": "Few-Shot (2-3 Examples)",
+        "badge": "High Precision",
+        "tone": "emerald",
+        "points": [
+          "Provide Input -> Output pairs",
+          "Mirrors exact tone, length & tables",
+          "Minimal misinterpretation"
+        ]
+      }
+    ]
+  },
+  "6-1": {
+    "kind": "flow",
+    "title": "CoT Reasoning Pattern & Prompt Chaining",
+    "caption": "For complex analysis, break the work into sequential, auditable stages.",
+    "steps": [
+      {
+        "label": "Prompt 1: Extract Facts",
+        "sub": "Pull key data from raw documents",
+        "tag": "Audit #1",
+        "tone": "sky"
+      },
+      {
+        "label": "Prompt 2: Reasoning (CoT)",
+        "sub": "Compare options step by step",
+        "tag": "Audit #2",
+        "tone": "amber"
+      },
+      {
+        "label": "Prompt 3: Finalize Draft",
+        "sub": "Package into email / slide / table format",
+        "tag": "Final Output",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "6-2": {
+    "kind": "pillars",
+    "title": "5 Prompt Quality Guards (PREP & Negative Constraints)",
+    "caption": "Combine clear goals with guardrails so AI answers stay on track.",
+    "items": [
+      {
+        "label": "Target Audience",
+        "sub": "Who will read the output?",
+        "tag": "Reader Context",
+        "tone": "sky"
+      },
+      {
+        "label": "Negative Constraints",
+        "sub": "Specify what the AI is forbidden to do",
+        "tag": "Strict Guardrail",
+        "tone": "rose"
+      },
+      {
+        "label": "Delimiters",
+        "sub": "Use ``` or <tag> to separate data",
+        "tag": "Anti-Mixup",
+        "tone": "amber"
+      },
+      {
+        "label": "Uncertainty Clause",
+        "sub": "Allow answering when data is unavailable",
+        "tag": "Anti-Hallucination",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "7-0": {
+    "kind": "flow",
+    "title": "Anatomy of the 5-Block RCTF-A Formula",
+    "caption": "Click each block to understand its function when crafting professional-grade instructions.",
+    "steps": [
+      {
+        "label": "R: Role",
+        "sub": "The AI's expertise perspective",
+        "tag": "Role",
+        "tone": "sky"
+      },
+      {
+        "label": "C: Context",
+        "sub": "Background, constraints & safe data",
+        "tag": "Situation",
+        "tone": "amber"
+      },
+      {
+        "label": "T: Task",
+        "sub": "Specific action verbs",
+        "tag": "Action",
+        "tone": "sky"
+      },
+      {
+        "label": "F: Format",
+        "sub": "Table, JSON, or bullet count",
+        "tag": "Structure",
+        "tone": "amber"
+      },
+      {
+        "label": "A: Action / Aim",
+        "sub": "Real decision made after output arrives",
+        "tag": "End Goal",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "7-1": {
+    "kind": "compare",
+    "title": "Prompt Impact Comparison: Before vs After RCTF-A",
+    "caption": "Adding Context & Action/Aim turns a generic response into a ready-to-use draft.",
+    "columns": [
+      {
+        "heading": "Plain Prompt (Without RCTF-A)",
+        "badge": "Too Generic",
+        "tone": "rose",
+        "points": [
+          "\"Create a store staff attendance SOP\"",
+          "Clichéd and overly wordy content",
+          "Does not fit cafe operations"
+        ]
+      },
+      {
+        "heading": "With 5-Block RCTF-A",
+        "badge": "Sharp & Ready to Use",
+        "tone": "emerald",
+        "points": [
+          "HR Consultant role · 4 mall staff",
+          "4-column checklist, max 10 rows",
+          "Ready for shift lead decision this afternoon"
+        ]
+      }
+    ]
+  },
+  "8-0": {
+    "kind": "compare",
+    "title": "Mapping Bridge: How RCTF-A Fills the 4D Framework",
+    "caption": "4D is your strategic map, while RCTF-A is the sentence structure that brings it to life.",
+    "columns": [
+      {
+        "heading": "R + C + T + F",
+        "badge": "Implements D2 (Description)",
+        "tone": "sky",
+        "points": [
+          "Role & Task define Product + Process",
+          "Context filters safe data per UU PDP",
+          "Format locks in a review-ready structure"
+        ]
+      },
+      {
+        "heading": "A (Action/Aim) + Audit",
+        "badge": "Triggers D3 & D4 (Discernment & Diligence)",
+        "tone": "emerald",
+        "points": [
+          "Action/Aim states real decision risks",
+          "Forces number verification before sending",
+          "Keeps accountability with humans"
+        ]
+      }
+    ]
+  },
+  "8-1": {
+    "kind": "flow",
+    "title": "Quick Diagnostic Flow When AI Output Fails",
+    "caption": "Trace the failure to the leaking 4D pillar, then fix the corresponding RCTF-A block.",
+    "steps": [
+      {
+        "label": "Symptom: Data Leak / Sent Unchecked",
+        "sub": "Leak in D4 (Diligence) -> Anonymize Context (C)",
+        "tag": "Privacy",
+        "tone": "rose"
+      },
+      {
+        "label": "Symptom: Messy Tone / Format",
+        "sub": "Leak in D2 -> Sharpen Role (R) & Format (F)",
+        "tag": "Structure",
+        "tone": "amber"
+      },
+      {
+        "label": "Symptom: Fabricated Analysis",
+        "sub": "Leak in D3 -> Strengthen Task (T) & Action/Aim (A)",
+        "tag": "Verification",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "9-0": {
+    "kind": "pillars",
+    "title": "Core Feature Ecosystem of Google Gemini",
+    "caption": "Choose the right mode before writing your prompt to make your workflow much more efficient.",
+    "items": [
+      {
+        "label": "Thinking vs Fast",
+        "sub": "Thinking for complex logic; Fast for quick checks",
+        "tag": "Reasoning",
+        "tone": "sky"
+      },
+      {
+        "label": "Deep Research",
+        "sub": "Automated research across dozens of sites with citations",
+        "tag": "Deep Research",
+        "tone": "amber"
+      },
+      {
+        "label": "Canvas",
+        "sub": "Side-by-side editor panel for refining drafts",
+        "tag": "Live Editor",
+        "tone": "emerald"
+      },
+      {
+        "label": "@Workspace & Gems",
+        "sub": "Invoke Docs/Drive & save reusable assistants",
+        "tag": "Integrated",
+        "tone": "rose"
+      }
+    ]
+  },
+  "9-1": {
+    "kind": "flow",
+    "title": "Integrated Workflow in Gemini (@Workspace → Canvas → Export)",
+    "caption": "Turn internal Google Drive file research into a polished report in minutes.",
+    "steps": [
+      {
+        "label": "1. Call @Drive / @Gmail",
+        "sub": "Pull meeting notes or internal documents",
+        "tag": "Grounding",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Refine in Canvas",
+        "sub": "Revise specific sections without regenerating all",
+        "tag": "Iteration",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Export to Docs / Sheets",
+        "sub": "Prepare final document & human audit",
+        "tag": "Final",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "10-0": {
+    "kind": "compare",
+    "title": "Projects Isolation vs ChatGPT Global Memory",
+    "caption": "Separate working rules across clients so project contexts never mix.",
+    "columns": [
+      {
+        "heading": "Projects (Isolated)",
+        "badge": "Recommended for Client Work",
+        "tone": "emerald",
+        "points": [
+          "Separate memory & files per project",
+          "Custom instructions never leak to other chats",
+          "Ideal for per-department SOPs"
+        ]
+      },
+      {
+        "heading": "Regular Chat + Global Memory",
+        "badge": "General Personal Assistant",
+        "tone": "amber",
+        "points": [
+          "Style preferences carry across all tabs",
+          "Risks mixing context across clients",
+          "Enable Data Controls for privacy"
+        ]
+      }
+    ]
+  },
+  "10-1": {
+    "kind": "flow",
+    "title": "ChatGPT Task Execution Flow (Canvas · Deep Research · Tasks)",
+    "caption": "Combining parallel text editing, scholarly research, and targeted scheduling.",
+    "steps": [
+      {
+        "label": "Deep Research",
+        "sub": "Structured web research from arXiv / official sources",
+        "tag": "Evidence Gathering",
+        "tone": "sky"
+      },
+      {
+        "label": "Canvas Editor",
+        "sub": "Highlight paragraphs & adjust length/tone instantly",
+        "tag": "Local Revision",
+        "tone": "amber"
+      },
+      {
+        "label": "Tasks / Data Audit",
+        "sub": "Track reminders & disable training data",
+        "tag": "Control",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "11-0": {
+    "kind": "pillars",
+    "title": "Anthropic Claude Workspace Advantages",
+    "caption": "Built for long-document accuracy, visual Artifacts separation, and precise instructions.",
+    "items": [
+      {
+        "label": "Claude Projects",
+        "sub": "Structured Knowledge Base per project",
+        "tag": "Clean Context",
+        "tone": "sky"
+      },
+      {
+        "label": "Live Artifacts",
+        "sub": "Render HTML, SVG diagrams & React directly",
+        "tag": "UI Preview",
+        "tone": "amber"
+      },
+      {
+        "label": "XML Tags (<rules>)",
+        "sub": "Separate instructions from raw document content",
+        "tag": "Anti-Injection",
+        "tone": "rose"
+      },
+      {
+        "label": "Styles & Prompt Cache",
+        "sub": "Consistent tone + cache repeated context to save costs",
+        "tag": "Efficiency",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "11-1": {
+    "kind": "flow",
+    "title": "Clean Workflow in Claude Projects & Artifacts",
+    "caption": "How to wrap instructions in XML tags and separate visual outputs into Artifacts.",
+    "steps": [
+      {
+        "label": "1. Wrap <context> & <rules>",
+        "sub": "Prevent fake commands in readable files",
+        "tag": "XML Guard",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Use Project Cache",
+        "sub": "Attach long guidelines in Knowledge",
+        "tag": "Save Tokens",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Iterate on Artifacts",
+        "sub": "Edit diagrams/code & export the final version",
+        "tag": "Tangible Output",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "12-0": {
+    "kind": "flow",
+    "title": "How Grounded AI Works in NotebookLM",
+    "caption": "Unlike open-ended chatbots: answers are locked strictly to the sources you check as active.",
+    "steps": [
+      {
+        "label": "1. Select Active Sources",
+        "sub": "Check only relevant latest PDFs/regulations",
+        "tag": "Source Filter",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Ask & Click Citations [1]",
+        "sub": "Directly verify original page quotes",
+        "tag": "Grounded",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Audio Overview / Mind Map",
+        "sub": "Turn dense files into audio summaries & maps",
+        "tag": "Multi-Format",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "12-1": {
+    "kind": "compare",
+    "title": "Open Chatbot vs. Grounded NotebookLM",
+    "caption": "When to use the model's general memory vs. strict source locking.",
+    "columns": [
+      {
+        "heading": "General Chatbot",
+        "badge": "Open Knowledge",
+        "tone": "amber",
+        "points": [
+          "Great for ideas & creative first drafts",
+          "Prone to Source Amnesia without attachments",
+          "Requires manual external fact-checking"
+        ]
+      },
+      {
+        "heading": "NotebookLM (Grounded)",
+        "badge": "Locked to Sources",
+        "tone": "emerald",
+        "points": [
+          "Must include exact citation numbers",
+          "Excludes unchecked outdated rules",
+          "Optimal for SOP & legal research"
+        ]
+      }
+    ]
+  },
+  "13-0": {
+    "kind": "flow",
+    "title": "From Idea → PRD → JSON Schema & Build Mode (AI Studio)",
+    "caption": "Bridging human language to technical structure and testable prototypes.",
+    "steps": [
+      {
+        "label": "System Instructions",
+        "sub": "Lock system role & forbid data guessing",
+        "tag": "Foundation",
+        "tone": "sky"
+      },
+      {
+        "label": "PRD & Edge Cases",
+        "sub": "Detail the main flow along with failure scenarios",
+        "tag": "Specification",
+        "tone": "amber"
+      },
+      {
+        "label": "Structured JSON / Build",
+        "sub": "Predictable output + secret keys on the server",
+        "tag": "Production",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "13-1": {
+    "kind": "compare",
+    "title": "Security Boundaries When Launching AI Studio Apps",
+    "caption": "Never put secret API keys in client-side browser code.",
+    "columns": [
+      {
+        "heading": "Frontend (User Browser)",
+        "badge": "Public & Exposed",
+        "tone": "rose",
+        "points": [
+          "All code can be inspected by users",
+          "NEVER put API Keys / Secrets here",
+          "Simply send requests to a secure backend"
+        ]
+      },
+      {
+        "heading": "Backend Server / Cloud",
+        "badge": "Private & Locked",
+        "tone": "emerald",
+        "points": [
+          "Store GEMINI_API_KEY (secret key) securely",
+          "Enforce validation & rate limits",
+          "Use Search Grounding as needed"
+        ]
+      }
+    ]
+  },
+  "14-0": {
+    "kind": "flow",
+    "title": "Secure Model Context Protocol (MCP / Connector) Architecture",
+    "caption": "How AI reads office tools in a standardized way through Read-Only boundaries and human approval.",
+    "steps": [
+      {
+        "label": "AI Host (Claude/GPT/Gemini)",
+        "sub": "Requests data via the MCP protocol",
+        "tag": "Client",
+        "tone": "sky"
+      },
+      {
+        "label": "MCP Server (Read-Only first)",
+        "sub": "Reads Gmail/Databases with restricted access",
+        "tag": "Least Privilege",
+        "tone": "amber"
+      },
+      {
+        "label": "Elicitation (Action Confirmation)",
+        "sub": "Requires clicking Approve before Write/Delete",
+        "tag": "Human Gate",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "14-1": {
+    "kind": "compare",
+    "title": "Preventing Agent Disasters & Indirect Prompt Injection",
+    "caption": "Lessons from the DataTalks incident (Feb–Mar 2026) and how to guard Connectors.",
+    "columns": [
+      {
+        "heading": "Unrestricted Permissions",
+        "badge": "High Danger",
+        "tone": "rose",
+        "points": [
+          "Write/Delete permissions enabled automatically",
+          "External emails trigger dangerous actions",
+          "Risk of production database deletion"
+        ]
+      },
+      {
+        "heading": "Least Privilege + Untrusted Guard",
+        "badge": "Safe Standard",
+        "tone": "emerald",
+        "points": [
+          "Default Read-Only; Write requires confirmation",
+          "Isolate external data as untrusted",
+          "Log all Connector activity"
+        ]
+      }
+    ]
+  },
+  "15-0": {
+    "kind": "flow",
+    "title": "Progressive Loading in SKILL.md (Save Token Quota)",
+    "caption": "Why hundreds of Skills can be installed without overloading initial chat memory.",
+    "steps": [
+      {
+        "label": "1. Frontmatter (~100 tokens)",
+        "sub": "AI only scans the name & trigger description",
+        "tag": "Always Lightweight",
+        "tone": "sky"
+      },
+      {
+        "label": "2. Load Core SOP on Match",
+        "sub": "Full instruction body is pulled when triggered",
+        "tag": "On Target",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Pull Scripts / References",
+        "sub": "Additional assets are fetched only when needed",
+        "tag": "On-Demand",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "15-1": {
+    "kind": "compare",
+    "title": "Designing Positive vs. Negative Trigger Descriptions in YAML (Metadata Settings)",
+    "caption": "Frontmatter descriptions determine when a Skill activates and when it must stay silent.",
+    "columns": [
+      {
+        "heading": "Positive Trigger (When to Activate)",
+        "badge": "Must Trigger",
+        "tone": "emerald",
+        "points": [
+          "Include specific task keywords",
+          "Example: \"Summarize tax invoice CSV (text table)\"",
+          "Test with 3 user prompt variations"
+        ]
+      },
+      {
+        "heading": "Negative Trigger (When to Stay Silent)",
+        "badge": "Prevent False Triggers",
+        "tone": "rose",
+        "points": [
+          "Include explicit exclusions",
+          "Example: \"DO NOT activate for general chat\"",
+          "Prevent Skills from hijacking other topics"
+        ]
+      }
+    ]
+  },
+  "16-0": {
+    "kind": "flow",
+    "title": "Plugin Anatomy: 3 Layers in One Package",
+    "caption": "While Skills provide SOPs and MCP connects data, Plugins bundle everything ready to install.",
+    "steps": [
+      {
+        "label": "Layer 1: MCP Connector",
+        "sub": "Read/write access bridges to external tools",
+        "tag": "Integration",
+        "tone": "sky"
+      },
+      {
+        "label": "Layer 2: SKILL.md SOP",
+        "sub": "Procedural rules & automated workflows",
+        "tag": "Instructions",
+        "tone": "amber"
+      },
+      {
+        "label": "Layer 3: UI & /slash-command",
+        "sub": "Ready-to-use quick actions for the whole team",
+        "tag": "Experience",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "16-1": {
+    "kind": "pillars",
+    "title": "Pre-Install Plugin Security Audit (Anti Supply-Chain Attack)",
+    "caption": "Lessons from the Oct–Nov 2026 extension incidents: always verify before clicking Install.",
+    "items": [
+      {
+        "label": "Official Publisher",
+        "sub": "Check the verified publisher badge in the marketplace",
+        "tag": "Authentication",
+        "tone": "sky"
+      },
+      {
+        "label": "Permission Scope (Least Privilege)",
+        "sub": "Reject note extensions requesting SSH or file access",
+        "tag": "Permission Audit",
+        "tone": "rose"
+      },
+      {
+        "label": "Review Source & Version",
+        "sub": "Inspect the changelog & repository before updating",
+        "tag": "Integrity",
+        "tone": "amber"
+      },
+      {
+        "label": "Revoke Unused Access",
+        "sub": "Audit team plugins regularly every quarter",
+        "tag": "Team Hygiene",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "17-0": {
+    "kind": "pillars",
+    "title": "Specialist Platform Map & Ecosystem Direction (2026–2030)",
+    "caption": "Match each ecosystem's strengths to your team's daily task priorities.",
+    "items": [
+      {
+        "label": "Google Flow & Muse AI",
+        "sub": "Consistent cinematic video & private VM agents",
+        "tag": "Visuals & Agents",
+        "tone": "rose"
+      },
+      {
+        "label": "Duck.ai",
+        "sub": "Zero-retention private text research without login",
+        "tag": "Web Privacy",
+        "tone": "emerald"
+      },
+      {
+        "label": "Qwen / Hugging Face Hub",
+        "sub": "Open-weight models for internal private servers",
+        "tag": "Data Sovereignty",
+        "tone": "sky"
+      },
+      {
+        "label": "Antigravity & OpenRouter",
+        "sub": "Multi-agent coding IDE & cost-efficient single-API router",
+        "tag": "Tech & Cost",
+        "tone": "amber"
+      }
+    ]
+  },
+  "17-1": {
+    "kind": "compare",
+    "title": "Choosing a Multi-Model Strategy & Reading Real Metrics",
+    "caption": "Don't be misled by raw download counts on Hugging Face or flagship model pricing.",
+    "columns": [
+      {
+        "heading": "Flash Models / OpenRouter Fallback",
+        "badge": "High-Volume Scale",
+        "tone": "emerald",
+        "points": [
+          "Ideal for extracting or classifying thousands of rows",
+          "Cost-effective per million tokens",
+          "Reserve frontier models for heavy-duty tasks"
+        ]
+      },
+      {
+        "heading": "Auditing Hugging Face Numbers",
+        "badge": "Check Model Type",
+        "tone": "amber",
+        "points": [
+          "High downloads often belong to RAG Embedding models",
+          "Check commercial licenses before workplace adoption",
+          "Test Indonesian language accuracy on real samples"
+        ]
+      }
+    ]
+  },
+  "18-0": {
+    "kind": "flow",
+    "title": "Human-in-the-Loop Cycle (\"Reclaim the Clock\")",
+    "caption": "AI absorbs initial drafting and sorting; you reclaim time for high-value decisions.",
+    "steps": [
+      {
+        "label": "1. Audit 4 Routine Tasks",
+        "sub": "Pick recurring weekly administrative workloads",
+        "tag": "Inspection",
+        "tone": "sky"
+      },
+      {
+        "label": "2. AI Drafts First Pass",
+        "sub": "Summarizes, classifies & prepares initial drafts",
+        "tag": "Acceleration",
+        "tone": "amber"
+      },
+      {
+        "label": "3. Empathy & Fact Audit",
+        "sub": "Humans decide on ethics, tone & validity",
+        "tag": "Human Control",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "18-1": {
+    "kind": "compare",
+    "title": "Equality vs Equity + Inclusive Communication (CLEAR & PREP)",
+    "caption": "Use AI to adapt media and message clarity so every audience is included.",
+    "columns": [
+      {
+        "heading": "Equality vs Equity",
+        "badge": "Universal Design",
+        "tone": "sky",
+        "points": [
+          "Equality: give the exact same tools to everyone",
+          "Equity: tailor support to individual needs",
+          "Example: visual summary + structured text + audio"
+        ]
+      },
+      {
+        "heading": "CLEAR + PREP Frameworks",
+        "badge": "Accessible Messaging",
+        "tone": "emerald",
+        "points": [
+          "CLEAR: Context, Level, End Goal, Activity, Response Tone",
+          "PREP: Point, Reason, Example, Point",
+          "Clear language, accessible across all literacy levels"
+        ]
+      }
+    ]
+  },
+  "18-2": {
+    "kind": "flow",
+    "title": "No-Code Work Automation Chain",
+    "caption": "Link everyday AI tools so research flows straight into presentations & bulk documents.",
+    "steps": [
+      {
+        "label": "NotebookLM",
+        "sub": "Extract accurately cited PDF research findings",
+        "tag": "Valid Sources",
+        "tone": "sky"
+      },
+      {
+        "label": "Gamma / Gemini Canvas",
+        "sub": "Turn summaries into slides & letter drafts",
+        "tag": "Visuals & Drafts",
+        "tone": "amber"
+      },
+      {
+        "label": "Sheets + Autocrat",
+        "sub": "Merge data rows into automated certificates or reports",
+        "tag": "Distribution",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "18-3": {
+    "kind": "flow",
+    "title": "30–60–90 Day Adoption Roadmap & 3P Gate",
+    "caption": "Roll out in stages while testing every workflow against 3 essential checks: Purpose, Privacy, Design.",
+    "steps": [
+      {
+        "label": "30 Days: Test 1 Daily Task",
+        "sub": "Check UU PDP compliance & track minutes saved",
+        "tag": "Safe Foundation",
+        "tone": "sky"
+      },
+      {
+        "label": "60 Days: Team Standardization",
+        "sub": "Document a Prompt Library / SKILL.md",
+        "tag": "Consistency",
+        "tone": "amber"
+      },
+      {
+        "label": "90 Days: Scale + 3P Check",
+        "sub": "Regularly audit Purpose · Privacy · Universal Design",
+        "tag": "Sustainable",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "19-0": {
+    "kind": "compare",
+    "title": "Core AI Pillars (01-08): ANI vs AGI & Human Control",
+    "caption": "Understand the real limits of AI Systems to avoid sci-fi expectations.",
+    "columns": [
+      {
+        "heading": "Current AI Systems & ANI",
+        "badge": "Real & Specific",
+        "tone": "sky",
+        "points": [
+          "Model + Data + Application + Rules",
+          "ANI focuses on one specific task domain",
+          "Pattern calculator: bad input -> bad output"
+        ]
+      },
+      {
+        "heading": "AGI & Human-in-the-Loop",
+        "badge": "Human Role",
+        "tone": "emerald",
+        "points": [
+          "General-purpose AGI remains hypothetical",
+          "AI has neither emotions nor consciousness",
+          "Humans review & approve drafts"
+        ]
+      }
+    ]
+  },
+  "19-1": {
+    "kind": "flow",
+    "title": "Data Pipeline to Neural Networks (09-17)",
+    "caption": "Data quality and diversity determine the fairness and sharpness of Machine Learning patterns.",
+    "steps": [
+      {
+        "label": "Data & Labeled Datasets",
+        "sub": "Curated text, images, audio & labels",
+        "tag": "Quality & Fair",
+        "tone": "sky"
+      },
+      {
+        "label": "Algorithms & ML",
+        "sub": "Computers learn patterns without manual 1-by-1 rules",
+        "tag": "Data Patterns",
+        "tone": "amber"
+      },
+      {
+        "label": "Deep Learning & Neural Net",
+        "sub": "Layered node architectures recognize complex features",
+        "tag": "Architecture",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "19-2": {
+    "kind": "flow",
+    "title": "Training, Validation, Test Data & Inference Cycle (18-27)",
+    "caption": "Strict separation between study data, practice tuning, and final testing before real-world use.",
+    "steps": [
+      {
+        "label": "Training Data",
+        "sub": "Trains & adjusts millions of model parameters",
+        "tag": "Training",
+        "tone": "sky"
+      },
+      {
+        "label": "Validation & Test Data",
+        "sub": "Isolated tuning trials & final evaluation",
+        "tag": "Honest Eval",
+        "tone": "amber"
+      },
+      {
+        "label": "Production Inference",
+        "sub": "Model answers new user queries or inputs",
+        "tag": "Execution",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "19-3": {
+    "kind": "flow",
+    "title": "Generative AI, Embedding, Vector DB & RAG Flow (28-37)",
+    "caption": "How modern LLMs answer from document facts without making things up.",
+    "steps": [
+      {
+        "label": "Prompt & Token",
+        "sub": "Instruction brief split into tokens inside the Context Window",
+        "tag": "Structured Input",
+        "tone": "sky"
+      },
+      {
+        "label": "Embedding & Vector DB",
+        "sub": "Finds documents most similar in meaning",
+        "tag": "Semantic Search",
+        "tone": "amber"
+      },
+      {
+        "label": "RAG / Fine-Tuning",
+        "sub": "LLM composes answers grounded in trusted references",
+        "tag": "Accurate Output",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "19-4": {
+    "kind": "flow",
+    "title": "Compendium Big Picture: Data -> Model -> Human -> Future (38-50)",
+    "caption": "Applying Multimodal AI & Agents under mandatory AI Safety & Human Oversight.",
+    "steps": [
+      {
+        "label": "Multimodal & AI Agent",
+        "sub": "NLP (language), Vision (images), Speech (audio) + Tool Use",
+        "tag": "Agent Action",
+        "tone": "sky"
+      },
+      {
+        "label": "Evaluation & Anti-Hallucination",
+        "sub": "Test accuracy, check sources & trace Explainability (output reasoning)",
+        "tag": "Verification",
+        "tone": "amber"
+      },
+      {
+        "label": "AI Ethics, Safety & Oversight",
+        "sub": "Fairness, guardrails & human Review/Stop controls",
+        "tag": "Accountability",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "20-0": {
+    "kind": "flow",
+    "title": "Accurate Research Pipeline (Domains 01-05)",
+    "caption": "Don't rely on one chatbot for everything; connect cited search, PDF sources, and editing.",
+    "steps": [
+      {
+        "label": "Web & Academic Search",
+        "sub": "Perplexity, Consensus & Elicit find cited findings",
+        "tag": "Check Originals",
+        "tone": "sky"
+      },
+      {
+        "label": "PDF & Knowledge Base",
+        "sub": "NotebookLM & SciSpace ground answers in your files",
+        "tag": "Anti-Hallucination",
+        "tone": "amber"
+      },
+      {
+        "label": "Writing & Proofread",
+        "sub": "LanguageTool & Grammarly polish grammar without changing your voice",
+        "tag": "Publish-Ready",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "20-1": {
+    "kind": "compare",
+    "title": "Creative & Multimedia Production (Domains 06-11)",
+    "caption": "Compare free-tier creative capabilities against commercial limits before publishing assets.",
+    "columns": [
+      {
+        "heading": "Slides, Design, Images & Video",
+        "badge": "Check Watermark & Export",
+        "tone": "sky",
+        "points": [
+          "Slides: Canva, Gamma, Slides+Gemini, Pitch",
+          "Images: Leonardo, Firefly, Ideogram",
+          "Video: CapCut, Runway, Pika, Clipchamp"
+        ]
+      },
+      {
+        "heading": "Audio, Transcription & Music",
+        "badge": "Check Consent & License",
+        "tone": "amber",
+        "points": [
+          "Transcription/Voice: Whisper, Otter, ElevenLabs",
+          "Music: Suno, Udio, BandLab, Soundraw",
+          "Get recording consent & check commercial licenses"
+        ]
+      }
+    ]
+  },
+  "20-2": {
+    "kind": "flow",
+    "title": "Builder, Meetings & Technical Data Flow (Domains 12-16)",
+    "caption": "Technical speed still requires code testing, meeting consent, and human number validation.",
+    "steps": [
+      {
+        "label": "Coding & No-Code",
+        "sub": "Cursor/Copilot & Lovable/Bolt/v0 speed up prototyping",
+        "tag": "Test & Audit Code",
+        "tone": "sky"
+      },
+      {
+        "label": "Productivity & Meetings",
+        "sub": "Notion/ClickUp & Fathom/tl;dv organize team action items",
+        "tag": "Consent Required",
+        "tone": "amber"
+      },
+      {
+        "label": "Data Analysis",
+        "sub": "Google Colab, Julius AI & Datawrapper visualize insights",
+        "tag": "Check Formulas",
+        "tone": "emerald"
+      }
+    ]
+  },
+  "20-3": {
+    "kind": "compare",
+    "title": "Market Distribution, Language & Self-Study (Domains 17-20)",
+    "caption": "Maintain market accuracy, cross-language terminology nuance, and step-by-step learning.",
+    "columns": [
+      {
+        "heading": "Marketing & Social Media (17-18)",
+        "badge": "Verify Primary Data",
+        "tone": "sky",
+        "points": [
+          "Trends, HubSpot, Perplexity for market research",
+          "Buffer & Metricool for social calendars",
+          "Fact-check & verify asset usage rights per platform"
+        ]
+      },
+      {
+        "heading": "Language & Learning (19-20)",
+        "badge": "Context & Practice",
+        "tone": "emerald",
+        "points": [
+          "DeepL & LanguageTool preserve term precision",
+          "Khanmigo, Quizlet, NotebookLM for practice",
+          "Cross-check AI explanations with official materials"
+        ]
+      }
+    ]
+  },
+  "20-4": {
+    "kind": "flow",
+    "title": "4-Step AI Tool Selection & Pre-Upgrade Checklist",
+    "caption": "Choose based on real work; upgrade only when free limits block performance.",
+    "steps": [
+      {
+        "label": "01-02 · Need -> Free Trial",
+        "sub": "Define the job first, then test using freemium quotas",
+        "tag": "Cost-Effective",
+        "tone": "sky"
+      },
+      {
+        "label": "03 · Verify Output",
+        "sub": "Ensure accuracy, format & quality meet standards",
+        "tag": "Quality Audit",
+        "tone": "amber"
+      },
+      {
+        "label": "04 · 4 Pre-Upgrade Checks",
+        "sub": "Review Quota, Export Features, License & Region",
+        "tag": "Smart Decision",
+        "tone": "emerald"
+      }
+    ]
+  }
+}

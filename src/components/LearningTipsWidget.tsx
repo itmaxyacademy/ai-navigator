@@ -5,6 +5,7 @@ import {
   ChevronLeft, ChevronRight, Shuffle
 } from 'lucide-react';
 import { getLocalDateString } from '../lib/gamification';
+import { localizeTip, useContentLocale } from '../i18n/contentRegistry';
 
 interface LearningTipsWidgetProps {
   onAwardXp?: (amount: number, label: string) => void;
@@ -17,6 +18,8 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
   className = '',
   compact = false,
 }) => {
+  const { language, enBundle } = useContentLocale();
+  const en = language === 'en';
   // Deterministic Daily Tip Index based on Date String
   const getTodayTipIndex = () => {
     const todayStr = getLocalDateString();
@@ -50,7 +53,8 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
     }
   });
 
-  const currentTip: LearningTip = LEARNING_TIPS[currentIndex] || LEARNING_TIPS[0];
+  const rawTip: LearningTip = LEARNING_TIPS[currentIndex] || LEARNING_TIPS[0];
+  const currentTip: LearningTip = localizeTip(rawTip, language, enBundle);
   const isDailyTip = currentIndex === getTodayTipIndex();
   const isBookmarked = bookmarkedTipIds.includes(currentTip.id);
   const isUnderstood = completedTipIds.includes(currentTip.id);
@@ -101,7 +105,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
     }
 
     if (onAwardXp) {
-      onAwardXp(10, `Tip AI: ${currentTip.title}`);
+      onAwardXp(10, en ? `AI Tip: ${currentTip.title}` : `Tip AI: ${currentTip.title}`);
     }
   };
 
@@ -115,14 +119,18 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-bold text-[#17212F] dark:text-white tracking-tight break-words">Tips Belajar AI</h3>
+              <h3 className="text-sm font-bold text-[#17212F] dark:text-white tracking-tight break-words">
+                {en ? 'AI Study Tips' : 'Tips Belajar AI'}
+              </h3>
               {isDailyTip && (
                 <span className="text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-[#A94F00] dark:text-[#FFC15C] px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0">
-                  Tip Hari Ini
+                  {en ? "Today's Tip" : 'Tip Hari Ini'}
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">Pahami konsep LLM &amp; rahasia formula prompt efektif</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+              {en ? 'Master LLM concepts & effective prompt formulas' : 'Pahami konsep LLM & rahasia formula prompt efektif'}
+            </p>
           </div>
         </div>
 
@@ -131,21 +139,21 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
           <button
             onClick={handlePrev}
             className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400 transition-all cursor-pointer"
-            title="Tip Sebelumnya"
+            title={en ? 'Previous Tip' : 'Tip Sebelumnya'}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={handleRandom}
             className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-amber-500 hover:text-slate-900 dark:hover:text-white hover:border-amber-400 transition-all cursor-pointer"
-            title="Tip Acak"
+            title={en ? 'Random Tip' : 'Tip Acak'}
           >
             <Shuffle className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleNext}
             className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400 transition-all cursor-pointer"
-            title="Tip Selanjutnya"
+            title={en ? 'Next Tip' : 'Tip Selanjutnya'}
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -172,7 +180,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
                 ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-600 dark:text-amber-400'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
             }`}
-            title={isBookmarked ? 'Simpan di Bookmark' : 'Tandai Bookmark'}
+            title={isBookmarked ? (en ? 'Saved in Bookmarks' : 'Simpan di Bookmark') : (en ? 'Bookmark Tip' : 'Tandai Bookmark')}
           >
             {isBookmarked ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
           </button>
@@ -187,7 +195,9 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
         {currentTip.promptExample && (
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 space-y-2">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="font-mono font-bold text-slate-800 dark:text-amber-300">Contoh Implementasi Prompt:</span>
+              <span className="font-mono font-bold text-slate-800 dark:text-amber-300">
+                {en ? 'Sample Prompt Implementation:' : 'Contoh Implementasi Prompt:'}
+              </span>
               <button
                 onClick={() => handleCopyPrompt(currentTip.promptExample)}
                 className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
@@ -195,12 +205,12 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
                 {copiedPrompt ? (
                   <>
                     <Check className="w-3 h-3 text-emerald-500" />
-                    <span className="text-emerald-500">Tersalin!</span>
+                    <span className="text-emerald-500">{en ? 'Copied!' : 'Tersalin!'}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3 h-3 text-amber-500" />
-                    <span>Salin Prompt</span>
+                    <span>{en ? 'Copy Prompt' : 'Salin Prompt'}</span>
                   </>
                 )}
               </button>
@@ -214,7 +224,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
         {/* Understood Action Button */}
         <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
           <span className="text-[10px] text-slate-600 dark:text-slate-400">
-            Tip {currentIndex + 1} dari {LEARNING_TIPS.length}
+            {en ? `Tip ${currentIndex + 1} of ${LEARNING_TIPS.length}` : `Tip ${currentIndex + 1} dari ${LEARNING_TIPS.length}`}
           </span>
 
           <button
@@ -229,12 +239,12 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
             {isUnderstood ? (
               <>
                 <Check className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Sudah Dipahami (+10 XP)</span>
+                <span>{en ? 'Understood (+10 XP)' : 'Sudah Dipahami (+10 XP)'}</span>
               </>
             ) : (
               <>
                 <Sparkles className="w-3.5 h-3.5 text-amber-300 dark:text-slate-950" />
-                <span>Pahami Tip Ini (+10 XP)</span>
+                <span>{en ? 'Mark Understood (+10 XP)' : 'Pahami Tip Ini (+10 XP)'}</span>
               </>
             )}
           </button>

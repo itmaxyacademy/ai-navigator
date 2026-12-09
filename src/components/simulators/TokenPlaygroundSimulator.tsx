@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Cpu, Sliders, Languages, RefreshCw } from 'lucide-react';
+import { useContentLocale } from '../../i18n/contentRegistry';
 
 interface TokenPlaygroundSimulatorProps {
   onInteract?: () => void;
@@ -11,23 +12,26 @@ interface TokenWordGroup {
   isPunctuation?: boolean;
 }
 
-const PRESETS = [
+const getPresets = (en: boolean) => [
   {
     id: 'id-office',
-    label: 'Kalimat Kantor (Indonesia)',
+    label: en ? 'Office Sentence (Indonesian)' : 'Kalimat Kantor (Indonesia)',
     text: 'Tim operasional UMKM perlu menyusun laporan penjualan mingguan secara konsisten.',
   },
   {
     id: 'en-equiv',
-    label: 'Versi Inggris (Lebih Hemat Token)',
+    label: en ? 'English Version (Fewer Tokens)' : 'Versi Inggris (Lebih Hemat Token)',
     text: 'The SME operations team needs to prepare a weekly sales report consistently.',
   },
   {
     id: 'id-affix',
-    label: 'Kata Berimbuhan Panjang',
+    label: en ? 'Long Affixed Words (ID)' : 'Kata Berimbuhan Panjang',
     text: 'Kami mempertanggungjawabkan pelaporan keuangan bulanan secara transparan.',
   },
 ];
+
+const DEFAULT_PRESET_TEXT = 'Tim operasional UMKM perlu menyusun laporan penjualan mingguan secara konsisten.';
+const EN_EQUIV_PRESET_TEXT = 'The SME operations team needs to prepare a weekly sales report consistently.';
 
 // Explicit natural splits for common Indonesian/English showcase words so learners see sensible sub-word pieces.
 const NATURAL_SPLITS: Record<string, string[]> = {
@@ -101,7 +105,11 @@ const PIECE_COLORS = [
 ];
 
 export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> = ({ onInteract }) => {
-  const [text, setText] = useState(PRESETS[0].text);
+  const { language } = useContentLocale();
+  const en = language === 'en';
+  const presets = useMemo(() => getPresets(en), [en]);
+
+  const [text, setText] = useState(DEFAULT_PRESET_TEXT);
   const [temperature, setTemperature] = useState(0.2);
   const [sampleSeed, setSampleSeed] = useState(0);
 
@@ -114,16 +122,16 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
   );
 
   const idBaselineCount = useMemo(
-    () => tokenizeIntoGroups(PRESETS[0].text).reduce((acc, g) => acc + g.pieces.length, 0),
+    () => tokenizeIntoGroups(DEFAULT_PRESET_TEXT).reduce((acc, g) => acc + g.pieces.length, 0),
     []
   );
   const enBaselineCount = useMemo(
-    () => tokenizeIntoGroups(PRESETS[1].text).reduce((acc, g) => acc + g.pieces.length, 0),
+    () => tokenizeIntoGroups(EN_EQUIV_PRESET_TEXT).reduce((acc, g) => acc + g.pieces.length, 0),
     []
   );
 
-  const isPresetIdOffice = text.trim() === PRESETS[0].text;
-  const isPresetEnEquiv = text.trim() === PRESETS[1].text;
+  const isPresetIdOffice = text.trim() === DEFAULT_PRESET_TEXT;
+  const isPresetEnEquiv = text.trim() === EN_EQUIV_PRESET_TEXT;
   const isEnglishInput = /\b(the|needs|weekly|sales|report|consistently|operations|prepare)\b/i.test(text);
 
   const candidates = useMemo(() => {
@@ -135,19 +143,19 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
           token: 'so',
           prob: lowTemp ? 68 : highTemp ? 36 : 52,
           continuation: 'so inventory and cashflow decisions stay accurate every Friday.',
-          tone: 'Lurus & pasti (aman untuk laporan)',
+          tone: en ? 'Direct & certain (safe for reports)' : 'Lurus & pasti (aman untuk laporan)',
         },
         {
           token: 'before',
           prob: lowTemp ? 22 : highTemp ? 33 : 29,
           continuation: 'before the monthly evaluation meeting begins with the owner.',
-          tone: 'Terjadwal & rapi',
+          tone: en ? 'Scheduled & structured' : 'Terjadwal & rapi',
         },
         {
           token: 'like',
           prob: lowTemp ? 10 : highTemp ? 31 : 19,
           continuation: 'like a steady compass keeping the business ship on course.',
-          tone: 'Kreatif & kiasan',
+          tone: en ? 'Creative & figurative' : 'Kreatif & kiasan',
         },
       ];
     }
@@ -156,22 +164,22 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
         token: 'agar',
         prob: lowTemp ? 68 : highTemp ? 36 : 52,
         continuation: 'agar stok dan arus kas mudah diperiksa setiap hari Jumat.',
-        tone: 'Lurus & pasti (aman untuk laporan)',
+        tone: en ? 'Direct & certain (safe for reports)' : 'Lurus & pasti (aman untuk laporan)',
       },
       {
         token: 'sebelum',
         prob: lowTemp ? 22 : highTemp ? 33 : 29,
         continuation: 'sebelum rapat evaluasi bulanan dimulai bersama pemilik usaha.',
-        tone: 'Terjadwal & rapi',
+        tone: en ? 'Scheduled & structured' : 'Terjadwal & rapi',
       },
       {
         token: 'layaknya',
         prob: lowTemp ? 10 : highTemp ? 31 : 19,
         continuation: 'layaknya kompas navigasi yang menjaga arah kapal bisnis tetap stabil.',
-        tone: 'Kreatif & kiasan',
+        tone: en ? 'Creative & figurative' : 'Kreatif & kiasan',
       },
     ];
-  }, [temperature, isEnglishInput]);
+  }, [temperature, isEnglishInput, en]);
 
   const activeCandidate = candidates[sampleSeed % candidates.length];
   const recommendedCandidate = temperature <= 0.3 ? candidates[0] : activeCandidate;
@@ -186,21 +194,35 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
           <div className="flex items-center gap-2">
             <Cpu className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
             <span className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">
-              Simulasi Potongan Kata (Token) &amp; Cara AI Menebak Kata
+              {en
+                ? 'Word Piece (Token) & AI Next-Word Prediction Simulator'
+                : 'Simulasi Potongan Kata (Token) & Cara AI Menebak Kata'}
             </span>
           </div>
           <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-            <strong>Tujuan Latihan:</strong> Pahami bagaimana kalimat input Anda dipecah jadi kepingan token (penentu kuota) lalu ditebak kelanjutannya menjadi output AI.
+            {en ? (
+              <>
+                <strong>Exercise Goal:</strong> Understand how your input sentence is split into token pieces (which
+                determine quota) and how AI predicts the continuation into output.
+              </>
+            ) : (
+              <>
+                <strong>Tujuan Latihan:</strong> Pahami bagaimana kalimat input Anda dipecah jadi kepingan token
+                (penentu kuota) lalu ditebak kelanjutannya menjadi output AI.
+              </>
+            )}
           </p>
         </div>
         <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9] tabular-nums shrink-0">
-          {wordCount} kata → {tokenCount} token
+          {en
+            ? `${wordCount} ${wordCount === 1 ? 'word' : 'words'} → ${tokenCount} ${tokenCount === 1 ? 'token' : 'tokens'}`
+            : `${wordCount} kata → ${tokenCount} token`}
         </span>
       </div>
 
       <div className="p-5 space-y-5">
         <div className="flex flex-wrap gap-2">
-          {PRESETS.map((preset) => {
+          {presets.map((preset) => {
             const isActive = text.trim() === preset.text;
             return (
               <button
@@ -224,7 +246,7 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
 
         <div className="space-y-2">
           <label htmlFor="token-input" className="block text-xs font-bold text-[#17212F] dark:text-[#F1F5F9]">
-            1. Input Anda (ketik atau ubah kalimat di sini):
+            {en ? '1. Your Input (type or edit a sentence here):' : '1. Input Anda (ketik atau ubah kalimat di sini):'}
           </label>
           <textarea
             id="token-input"
@@ -234,7 +256,11 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
               setText(e.target.value);
               onInteract?.();
             }}
-            placeholder="Coba ketik kata panjang berimbuhan, misalnya: mempertanggungjawabkan..."
+            placeholder={
+              en
+                ? 'Try typing a long affixed Indonesian word, e.g., mempertanggungjawabkan...'
+                : 'Coba ketik kata panjang berimbuhan, misalnya: mempertanggungjawabkan...'
+            }
             className="w-full rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#111722] p-3 text-sm text-[#17212F] dark:text-[#F1F5F9] focus:outline-none focus:ring-2 focus:ring-[#A94F00] dark:focus:ring-[#FFC15C]"
           />
         </div>
@@ -243,23 +269,35 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-[#17212F] dark:text-[#F1F5F9]">
-              2. Cara AI Memecah Input ({splitWordsCount} kata terpecah jadi lebih dari 1 keping):
+              {en
+                ? `2. How AI Splits Input (${splitWordsCount} words split into more than 1 piece):`
+                : `2. Cara AI Memecah Input (${splitWordsCount} kata terpecah jadi lebih dari 1 keping):`}
             </span>
             <span className="text-[#475569] dark:text-[#C0CAD8] flex items-center gap-1">
               <Languages className="w-3.5 h-3.5 shrink-0" />
               {isPresetIdOffice
-                ? `Versi Inggris kalimat ini cuma ${enBaselineCount} token (lebih hemat)`
+                ? en
+                  ? `English version of this sentence is only ${enBaselineCount} tokens (more efficient)`
+                  : `Versi Inggris kalimat ini cuma ${enBaselineCount} token (lebih hemat)`
                 : isPresetEnEquiv
-                ? `Versi Indonesia kalimat ini butuh ${idBaselineCount} token`
+                ? en
+                  ? `Indonesian version of this sentence needs ${idBaselineCount} tokens`
+                  : `Versi Indonesia kalimat ini butuh ${idBaselineCount} token`
                 : wordCount > 0
-                ? `Rata-rata ${(tokenCount / wordCount).toFixed(1)} token per kata`
+                ? en
+                  ? `Average ${(tokenCount / wordCount).toFixed(1)} tokens per word`
+                  : `Rata-rata ${(tokenCount / wordCount).toFixed(1)} token per kata`
+                : en
+                ? '0 tokens'
                 : '0 token'}
             </span>
           </div>
 
           {groups.length === 0 ? (
             <p className="p-3 rounded-lg border border-dashed border-[#D7DEE7] dark:border-[#344154] text-xs text-[#475569] dark:text-[#C0CAD8]">
-              Ketik minimal satu kata di atas untuk melihat kepingan tokennya.
+              {en
+                ? 'Type at least one word above to see its token pieces.'
+                : 'Ketik minimal satu kata di atas untuk melihat kepingan tokennya.'}
             </p>
           ) : (
             <div className="flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#111722] border border-[#D7DEE7] dark:border-[#344154]">
@@ -268,7 +306,13 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
                 return (
                   <div
                     key={`${grp.word}-${gIdx}`}
-                    title={isSplit ? `"${grp.word}" dipecah menjadi ${grp.pieces.length} token` : grp.word}
+                    title={
+                      isSplit
+                        ? en
+                          ? `"${grp.word}" split into ${grp.pieces.length} tokens`
+                          : `"${grp.word}" dipecah menjadi ${grp.pieces.length} token`
+                        : grp.word
+                    }
                     className={`inline-flex items-center gap-0.5 ${
                       isSplit
                         ? 'p-1 rounded-lg bg-white dark:bg-[#1A2230] border border-dashed border-[#94A3B8] dark:border-[#475569]'
@@ -305,10 +349,13 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
             <div>
               <label htmlFor="temp-slider" className="text-xs font-bold text-[#17212F] dark:text-[#F1F5F9] flex items-center gap-1.5">
                 <Sliders className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
-                Seberapa Berani AI Memilih Kata? (Temperature: <span className="font-mono">{temperature.toFixed(1)}</span>)
+                {en ? 'How Boldly Does AI Pick Words?' : 'Seberapa Berani AI Memilih Kata?'} (Temperature:{' '}
+                <span className="font-mono">{temperature.toFixed(1)}</span>)
               </label>
               <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8] mt-0.5">
-                Geser ke kiri untuk jawaban pasti dan rapi; geser ke kanan jika ingin ide yang lebih beragam.
+                {en
+                  ? 'Slide left for certain, tidy answers; slide right if you want more varied ideas.'
+                  : 'Geser ke kiri untuk jawaban pasti dan rapi; geser ke kanan jika ingin ide yang lebih beragam.'}
               </p>
             </div>
             <button
@@ -320,7 +367,7 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
               className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              Coba Acak Pilihan Kata
+              {en ? 'Resample Word Choice' : 'Coba Acak Pilihan Kata'}
             </button>
           </div>
           <input
@@ -337,9 +384,9 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
             className="w-full accent-[#A94F00] dark:accent-[#FFC15C] cursor-pointer"
           />
           <div className="flex justify-between text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-            <span>0.1 · Main Aman (Data &amp; Fakta)</span>
-            <span>0.7 · Seimbang</span>
-            <span>1.2 · Kreatif (Cari Ide Baru)</span>
+            <span>{en ? '0.1 · Play Safe (Data & Facts)' : '0.1 · Main Aman (Data & Fakta)'}</span>
+            <span>{en ? '0.7 · Balanced' : '0.7 · Seimbang'}</span>
+            <span>{en ? '1.2 · Creative (Explore New Ideas)' : '1.2 · Kreatif (Cari Ide Baru)'}</span>
           </div>
         </div>
 
@@ -349,10 +396,12 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
             <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-[#A94F00]/40 dark:border-[#FFB034]/40 space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-[#A94F00] dark:text-[#FFC15C]">
-                  3. Output Kalimat AI (Kata Terpilih: &quot;{recommendedCandidate.token}&quot;)
+                  {en
+                    ? `3. AI Sentence Output (Selected Word: "${recommendedCandidate.token}")`
+                    : `3. Output Kalimat AI (Kata Terpilih: "${recommendedCandidate.token}")`}
                 </span>
                 <span className="text-[11px] font-semibold text-[#475569] dark:text-[#C0CAD8]">
-                  Temperature {temperature.toFixed(1)} · Peluang {recommendedCandidate.prob}%
+                  Temperature {temperature.toFixed(1)} · {en ? 'Probability' : 'Peluang'} {recommendedCandidate.prob}%
                 </span>
               </div>
               <p className="text-sm font-medium text-[#17212F] dark:text-white leading-relaxed">
@@ -366,7 +415,7 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
           )}
 
           <div className="text-xs font-bold text-[#17212F] dark:text-[#F1F5F9]">
-            Perbandingan Peluang Kata yang Dipertimbangkan AI:
+            {en ? 'Probability Comparison of Words Considered by AI:' : 'Perbandingan Peluang Kata yang Dipertimbangkan AI:'}
           </div>
           <div className="space-y-2">
             {candidates.map((cand) => {
@@ -396,7 +445,8 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
                   </div>
                   {cleanPrefix && (
                     <p className="text-[#475569] dark:text-[#C0CAD8]">
-                      Contoh kalimat: <span className="text-[#17212F] dark:text-[#F1F5F9]">{cleanPrefix} {cand.continuation}</span>
+                      {en ? 'Example sentence:' : 'Contoh kalimat:'}{' '}
+                      <span className="text-[#17212F] dark:text-[#F1F5F9]">{cleanPrefix} {cand.continuation}</span>
                     </p>
                   )}
                 </div>
@@ -407,11 +457,17 @@ export const TokenPlaygroundSimulator: React.FC<TokenPlaygroundSimulatorProps> =
 
         {/* Practical takeaway */}
         <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed">
-          <strong>Intinya buat kerja harian:</strong>{' '}
+          <strong>{en ? 'Key takeaway for daily work:' : 'Intinya buat kerja harian:'}</strong>{' '}
           {temperature <= 0.3
-            ? 'Pada mode Main Aman (0.1–0.3), AI hampir selalu memilih kata paling pasti (#1) sehingga cocok untuk merapikan tabel, faktur, atau format JSON. Ingat juga, kalimat berimbuhan panjang memakai lebih banyak token sehingga cepat memakan kuota.'
+            ? en
+              ? 'In Play Safe mode (0.1–0.3), AI almost always picks the most certain word (#1), making it ideal for organizing tables, invoices, or JSON formats. Also remember, sentences with long affixed words use more tokens and consume quota faster.'
+              : 'Pada mode Main Aman (0.1–0.3), AI hampir selalu memilih kata paling pasti (#1) sehingga cocok untuk merapikan tabel, faktur, atau format JSON. Ingat juga, kalimat berimbuhan panjang memakai lebih banyak token sehingga cepat memakan kuota.'
             : temperature >= 0.9
-            ? 'Pada mode Kreatif (0.9+), peluang tiap kata hampir setara sehingga AI berani mencoba gaya bahasa baru, bagus untuk ide slogan, tetapi jangan dipakai untuk hitung angka atau fakta hukum.'
+            ? en
+              ? 'In Creative mode (0.9+), each word has a nearly equal chance so AI dares to try new phrasing—great for slogan ideas, but never use it for number crunching or legal facts.'
+              : 'Pada mode Kreatif (0.9+), peluang tiap kata hampir setara sehingga AI berani mencoba gaya bahasa baru, bagus untuk ide slogan, tetapi jangan dipakai untuk hitung angka atau fakta hukum.'
+            : en
+            ? 'Balanced mode (0.4–0.8) fits daily emails and writing drafts. The more concise your sentence, the fewer tokens used and the sharper AI’s focus.'
             : 'Mode Seimbang (0.4–0.8) pas untuk email dan draf tulisan harian. Semakin ringkas kalimat Anda, semakin hemat token dan semakin fokus ingatan AI.'}
         </div>
       </div>

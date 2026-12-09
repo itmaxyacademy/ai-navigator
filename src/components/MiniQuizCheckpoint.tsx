@@ -32,12 +32,13 @@ function shuffleWithCorrect(options: string[], correctAnswer: number) {
 
 export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   checkpointId,
-  title = 'Cek Pemahaman',
+  title,
   question,
   completedCheckpoints = [],
   onCompleteCheckpoint,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const displayTitle = title || (language === 'en' ? 'Understanding Check' : 'Cek Pemahaman');
   const isAlreadyCompleted = completedCheckpoints.includes(checkpointId);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -95,7 +96,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
         <div className="flex items-center gap-3">
           <CheckCircle2 className="w-5 h-5 text-[#13734D] dark:text-[#64D6A1] shrink-0" />
           <div className="text-sm">
-            <span className="font-bold text-[#17212F] dark:text-white">{title}</span>
+            <span className="font-bold text-[#17212F] dark:text-white">{displayTitle}</span>
             <span className="ml-2 text-xs font-semibold text-[#13734D] dark:text-[#64D6A1]">{t('checkpoint.doneXp')}</span>
           </div>
         </div>
@@ -115,7 +116,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
     <section {...antiCopyHandlers} className="select-none rounded-2xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D7DEE7] dark:border-[#344154]">
         <h3 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white">
-          {title}
+          {displayTitle}
         </h3>
         <span className="text-xs font-semibold text-[#8A4B00] dark:text-[#FFC15C]">
           +25 XP
@@ -197,9 +198,7 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
             ) : null}
           </div>
           <p className="text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
-            {isCorrect
-              ? explanation
-              : 'Belum tepat. Tinjau kembali konsep pada bagian ini, lalu klik Coba Lagi dengan urutan opsi baru.'}
+            {isCorrect ? explanation : t('checkpoint.wrongDetail')}
           </p>
         </div>
       )}

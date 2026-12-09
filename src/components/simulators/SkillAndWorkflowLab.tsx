@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Wand2, CheckCircle2, AlertTriangle, Calendar, Copy, Check, Play, FolderTree } from 'lucide-react';
 import { PlatformEntryShell, EntryPlatform } from './PlatformEntryShell';
+import { useContentLocale } from '../../i18n/contentRegistry';
 
 interface SkillAndWorkflowLabProps {
   mode: 'skill-builder' | 'productivity-planner';
@@ -27,30 +28,98 @@ const PLATFORM_PATHS: Record<SkillPlatform, { global: string; project: string; i
   },
 };
 
+const PLATFORM_PATHS_EN: Record<SkillPlatform, { global: string; project: string; invoke: string }> = {
+  'Claude Code / Claude': {
+    global: '~/.claude/skills/<skill-name>/SKILL.md',
+    project: '.claude/skills/<skill-name>/SKILL.md',
+    invoke: 'Automatic via semantic description match, or explicitly with /<skill-name> [VERIFIED-DOCS]',
+  },
+  'ChatGPT / OpenAI Codex': {
+    global: '~/.codex/skills/<skill-name>/SKILL.md',
+    project: '.agents/skills/<skill-name>/SKILL.md',
+    invoke: 'Open Agent Skills standard auto-discovery when prompt matches description [VERIFIED-DOCS]',
+  },
+  'Gemini CLI': {
+    global: '~/.gemini/skills/<skill-name>/SKILL.md',
+    project: '.gemini/skills/<skill-name>/SKILL.md (fallback: .agents/skills/)',
+    invoke: 'Automatic progressive disclosure from Tier 1 metadata while Gemini CLI session runs [VERIFIED-DOCS]',
+  },
+};
+
+const DEFAULT_SKILL_DESC_ID =
+  'Periksa kelengkapan komponen faktur vendor (nomor, NPWP/identitas, nominal, jatuh tempo) menjadi tabel audit. Gunakan saat pengguna mengunggah data faktur atau meminta cek tagihan; jangan gunakan untuk menulis artikel pemasaran.';
+const DEFAULT_SKILL_DESC_EN =
+  'Check completeness of vendor invoice components (number, tax ID/identity, amount, due date) into an audit table. Use when the user uploads invoice data or asks to check bills; do not use for writing marketing articles.';
+
+const DEFAULT_SKILL_STEPS_ID =
+  '1. Ekstrak nomor faktur, tanggal, nama vendor samaran, dan total tagihan.\n2. Tandai jika salah satu field kosong.\n3. Sajikan dalam tabel ringkas dan tunggu konfirmasi manusia sebelum pembayaran.';
+const DEFAULT_SKILL_STEPS_EN =
+  '1. Extract invoice number, date, anonymized vendor name, and total bill.\n2. Flag if any field is empty.\n3. Present in a concise table and await human confirmation before payment.';
+
+const DEFAULT_POS_PROMPT_ID = 'Tolong cek 3 tagihan vendor bulan November ini apakah sudah lengkap datanya.';
+const DEFAULT_POS_PROMPT_EN = 'Please check these 3 November vendor bills to see if the data is complete.';
+
+const DEFAULT_NEG_PROMPT_ID = 'Buatkan 5 ide judul artikel blog tentang kopi arabika.';
+const DEFAULT_NEG_PROMPT_EN = 'Generate 5 blog article title ideas about arabica coffee.';
+
+const DEFAULT_TASKS_ID = [
+  { name: 'Ringkas notulen rapat mingguan', hoursPerWeek: 3, hasSensitiveData: false, tool: 'NotebookLM + Canvas' },
+  { name: 'Susun draf umpan balik peserta/klien', hoursPerWeek: 4, hasSensitiveData: true, tool: 'RCTF-A (Anonim) + Claude' },
+  { name: 'Siapkan bahan kuis & slide materi', hoursPerWeek: 3, hasSensitiveData: false, tool: 'Agent Skills + Gemini' },
+];
+const DEFAULT_TASKS_EN = [
+  { name: 'Summarize weekly meeting notes', hoursPerWeek: 3, hasSensitiveData: false, tool: 'NotebookLM + Canvas' },
+  { name: 'Draft participant/client feedback', hoursPerWeek: 4, hasSensitiveData: true, tool: 'RCTF-A (Anonymous) + Claude' },
+  { name: 'Prepare quiz materials & slide decks', hoursPerWeek: 3, hasSensitiveData: false, tool: 'Agent Skills + Gemini' },
+];
+
 export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, onInteract }) => {
+  const { language } = useContentLocale();
+  const en = language === 'en';
+  const prevEnRef = useRef(en);
+
   // Modul 15: SKILL.md Builder & Trigger Tester ([VERIFIED-DOCS] agentskills.io, Claude Code, Codex, Gemini CLI)
   const [skillName, setSkillName] = useState('audit-invoice');
-  const [skillDesc, setSkillDesc] = useState(
-    'Periksa kelengkapan komponen faktur vendor (nomor, NPWP/identitas, nominal, jatuh tempo) menjadi tabel audit. Gunakan saat pengguna mengunggah data faktur atau meminta cek tagihan; jangan gunakan untuk menulis artikel pemasaran.'
-  );
-  const [skillSteps, setSkillSteps] = useState(
-    '1. Ekstrak nomor faktur, tanggal, nama vendor samaran, dan total tagihan.\n2. Tandai jika salah satu field kosong.\n3. Sajikan dalam tabel ringkas dan tunggu konfirmasi manusia sebelum pembayaran.'
-  );
+  const [skillDesc, setSkillDesc] = useState(en ? DEFAULT_SKILL_DESC_EN : DEFAULT_SKILL_DESC_ID);
+  const [skillSteps, setSkillSteps] = useState(en ? DEFAULT_SKILL_STEPS_EN : DEFAULT_SKILL_STEPS_ID);
   const [includeTier3Assets, setIncludeTier3Assets] = useState(true);
   const [targetPlatform, setTargetPlatform] = useState<SkillPlatform>('Claude Code / Claude');
-  const [positivePrompt, setPositivePrompt] = useState(
-    'Tolong cek 3 tagihan vendor bulan November ini apakah sudah lengkap datanya.'
-  );
-  const [negativePrompt, setNegativePrompt] = useState('Buatkan 5 ide judul artikel blog tentang kopi arabika.');
+  const [positivePrompt, setPositivePrompt] = useState(en ? DEFAULT_POS_PROMPT_EN : DEFAULT_POS_PROMPT_ID);
+  const [negativePrompt, setNegativePrompt] = useState(en ? DEFAULT_NEG_PROMPT_EN : DEFAULT_NEG_PROMPT_ID);
   const [triggerTested, setTriggerTested] = useState(false);
 
   // Modul 18: Workflow & 30-60-90 Day Planner
-  const [tasks, setTasks] = useState([
-    { name: 'Ringkas notulen rapat mingguan', hoursPerWeek: 3, hasSensitiveData: false, tool: 'NotebookLM + Canvas' },
-    { name: 'Susun draf umpan balik peserta/klien', hoursPerWeek: 4, hasSensitiveData: true, tool: 'RCTF-A (Anonim) + Claude' },
-    { name: 'Siapkan bahan kuis & slide materi', hoursPerWeek: 3, hasSensitiveData: false, tool: 'Agent Skills + Gemini' },
-  ]);
+  const [tasks, setTasks] = useState(en ? DEFAULT_TASKS_EN : DEFAULT_TASKS_ID);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (prevEnRef.current === en) return;
+    prevEnRef.current = en;
+    setSkillDesc((prev) =>
+      en ? (prev === DEFAULT_SKILL_DESC_ID ? DEFAULT_SKILL_DESC_EN : prev) : prev === DEFAULT_SKILL_DESC_EN ? DEFAULT_SKILL_DESC_ID : prev
+    );
+    setSkillSteps((prev) =>
+      en ? (prev === DEFAULT_SKILL_STEPS_ID ? DEFAULT_SKILL_STEPS_EN : prev) : prev === DEFAULT_SKILL_STEPS_EN ? DEFAULT_SKILL_STEPS_ID : prev
+    );
+    setPositivePrompt((prev) =>
+      en ? (prev === DEFAULT_POS_PROMPT_ID ? DEFAULT_POS_PROMPT_EN : prev) : prev === DEFAULT_POS_PROMPT_EN ? DEFAULT_POS_PROMPT_ID : prev
+    );
+    setNegativePrompt((prev) =>
+      en ? (prev === DEFAULT_NEG_PROMPT_ID ? DEFAULT_NEG_PROMPT_EN : prev) : prev === DEFAULT_NEG_PROMPT_EN ? DEFAULT_NEG_PROMPT_ID : prev
+    );
+    setTasks((prev) =>
+      prev.map((t, idx) => {
+        const idDef = DEFAULT_TASKS_ID[idx];
+        const enDef = DEFAULT_TASKS_EN[idx];
+        if (!idDef || !enDef) return t;
+        return {
+          ...t,
+          name: en ? (t.name === idDef.name ? enDef.name : t.name) : t.name === enDef.name ? idDef.name : t.name,
+          tool: en ? (t.tool === idDef.tool ? enDef.tool : t.tool) : t.tool === enDef.tool ? idDef.tool : t.tool,
+        };
+      })
+    );
+  }, [en]);
 
   const normalizedSlug = useMemo(
     () => skillName.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'custom-skill',
@@ -61,7 +130,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
     const trimmed = skillName.trim();
     const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(trimmed) && trimmed.length > 0 && trimmed.length <= 64;
     const lengthOk = trimmed.length > 0 && trimmed.length <= 64;
-    const descOk = skillDesc.trim().length >= 24 && /gunakan|saat|when|untuk|cek|audit/i.test(skillDesc);
+    const descOk = skillDesc.trim().length >= 24 && /gunakan|saat|when|untuk|cek|audit|use|check/i.test(skillDesc);
     return {
       validSlug,
       lengthOk,
@@ -72,24 +141,32 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
 
   const skillMarkdown = useMemo(() => {
     const tier3Section = includeTier3Assets
-      ? `\n\n## Sumber Daya Opsional (Tier 3)\n- \`scripts/validate_fields.py\`: validasi format kolom faktur\n- \`references/audit_checklist.md\`: daftar kriteria kelengkapan\n- \`assets/report_template.md\`: format tabel keluaran`
+      ? en
+        ? `\n\n## Optional Resources (Tier 3)\n- \`scripts/validate_fields.py\`: validate invoice column formats\n- \`references/audit_checklist.md\`: completeness criteria checklist\n- \`assets/report_template.md\`: output table format`
+        : `\n\n## Sumber Daya Opsional (Tier 3)\n- \`scripts/validate_fields.py\`: validasi format kolom faktur\n- \`references/audit_checklist.md\`: daftar kriteria kelengkapan\n- \`assets/report_template.md\`: format tabel keluaran`
       : '';
-    return `---\nname: ${normalizedSlug}\ndescription: "${skillDesc.trim()}"\n---\n\n# ${normalizedSlug}\n\n## Prosedur Eksekusi\n${skillSteps.trim()}${tier3Section}\n`;
-  }, [normalizedSlug, skillDesc, skillSteps, includeTier3Assets]);
+    return en
+      ? `---\nname: ${normalizedSlug}\ndescription: "${skillDesc.trim()}"\n---\n\n# ${normalizedSlug}\n\n## Execution Procedure\n${skillSteps.trim()}${tier3Section}\n`
+      : `---\nname: ${normalizedSlug}\ndescription: "${skillDesc.trim()}"\n---\n\n# ${normalizedSlug}\n\n## Prosedur Eksekusi\n${skillSteps.trim()}${tier3Section}\n`;
+  }, [normalizedSlug, skillDesc, skillSteps, includeTier3Assets, en]);
 
   const skillEvaluation = useMemo(() => {
     const descLower = skillDesc.toLowerCase();
     const keywords = descLower
       .replace(/[^a-z0-9\s]/g, ' ')
       .split(/\s+/)
-      .filter((w) => w.length >= 4 && !['untuk', 'yang', 'saat', 'atau', 'dengan', 'gunakan', 'jangan', 'data'].includes(w));
+      .filter(
+        (w) =>
+          w.length >= 4 &&
+          !['untuk', 'yang', 'saat', 'atau', 'dengan', 'gunakan', 'jangan', 'data', 'when', 'with', 'that', 'this', 'from', 'into', 'user', 'asks'].includes(w)
+      );
 
     const matchScore = (p: string) => {
       const pLower = p.toLowerCase();
       return keywords.filter((kw) => pLower.includes(kw)).length;
     };
 
-    const hasExclusion = /jangan gunakan|bukan untuk|kecuali|do not use/i.test(skillDesc);
+    const hasExclusion = /jangan gunakan|bukan untuk|kecuali|do not use|don't use|never use/i.test(skillDesc);
     const posHits = matchScore(positivePrompt);
     const negHits = matchScore(negativePrompt);
     const posTriggered = posHits >= 1;
@@ -103,6 +180,31 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
     const totalHours = tasks.reduce((acc, t) => acc + t.hoursPerWeek, 0);
     const sensitiveCount = tasks.filter((t) => t.hasSensitiveData).length;
     const estimatedSaved = (totalHours * 0.4).toFixed(1);
+
+    if (en) {
+      return (
+        `# AI Productivity Action Plan (30-60-90 Days)\n\n` +
+        `## Weekly Task Audit (${totalHours} hrs/week -> illustrative estimate ~${estimatedSaved} hrs/week saved after verification [SIMULATION EXAMPLE])\n` +
+        tasks
+          .map(
+            (t, i) =>
+              `${i + 1}. **${t.name}** (${t.hoursPerWeek} hrs/week) | Tool: ${t.tool} | Control: ${
+                t.hasSensitiveData ? 'Mandatory PII Anonymization (UU PDP) + Human Review' : 'Standard Discernment Checklist'
+              }`
+          )
+          .join('\n') +
+        `\n\n## Intel Balance Check (Purpose, Privacy, Design)\n` +
+        `- **Purpose:** Which routine problem is solved, and does human judgment remain the final arbiter?\n` +
+        `- **Privacy:** All personal data (UU PDP) is anonymized or processed in authorized tools.\n` +
+        `- **Design:** The workflow keeps humans as the creative driver and decision-maker.\n\n` +
+        `## 3-Phase Implementation Roadmap\n` +
+        `- **Phase 1: Plan & Initiate (Days 1-30):** Test 1 low-risk routine task using RCTF-A / CLEAR; record baseline time vs time + verification. ${
+          sensitiveCount > 0 ? 'Apply PII anonymization rules to tasks containing personal data.' : ''
+        }\n` +
+        `- **Phase 2: Monitor & Adapt (Days 31-60):** Track output accuracy and turn the most successful templates into a team Prompt Library / SKILL.md.\n` +
+        `- **Phase 3: Evaluate & Sustain (Days 61-90):** Evaluate net hours saved, zero data incidents, and make it a sustainable habit.`
+      );
+    }
 
     return (
       `# Rencana Aksi Produktivitas AI (30-60-90 Hari)\n\n` +
@@ -126,7 +228,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
       `- **Phase 2: Monitor & Adapt (Hari 31-60):** Pantau akurasi output dan ubah template paling berhasil menjadi Prompt Library / SKILL.md tim.\n` +
       `- **Phase 3: Evaluate & Sustain (Hari 61-90):** Evaluasi penghematan jam kerja bersih, nol insiden data, dan jadikan kebiasaan berkelanjutan.`
     );
-  }, [tasks]);
+  }, [tasks, en]);
 
   const handleCopyText = (content: string) => {
     navigator.clipboard?.writeText(content)?.catch(() => {});
@@ -135,7 +237,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
   };
 
   if (mode === 'skill-builder') {
-    const platformMeta = PLATFORM_PATHS[targetPlatform];
+    const platformMeta = (en ? PLATFORM_PATHS_EN : PLATFORM_PATHS)[targetPlatform];
     const renderPath = (template: string) => template.replace('<skill-name>', normalizedSlug);
     const entryPlatform: EntryPlatform =
       targetPlatform === 'Claude Code / Claude'
@@ -177,7 +279,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
             </span>
           </div>
           <select
-            aria-label="Target platform Skill"
+            aria-label={en ? 'Skill target platform' : 'Target platform Skill'}
             value={targetPlatform}
             onChange={(e) => {
               setTargetPlatform(e.target.value as SkillPlatform);
@@ -236,13 +338,27 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                 color: 'var(--gpt-text-secondary)',
               }}
             >
-              <strong>ChatGPT Web (`chatgpt.com/skills`):</strong> pada akun Gratis tampil <em>&quot;Skills tidak tersedia untuk akun ini&quot;</em> <code>[VERIFIED-LIVE]</code>; pembuatan <code>SKILL.md</code> dijalankan di <strong>Codex CLI</strong> (<code>~/.codex/skills/</code>).
+              {en ? (
+                <>
+                  <strong>ChatGPT Web (`chatgpt.com/skills`):</strong> on Free accounts it displays{' '}
+                  <em>&quot;Skills are not available for this account&quot;</em> <code>[VERIFIED-LIVE]</code>;{' '}
+                  <code>SKILL.md</code> creation runs in <strong>Codex CLI</strong> (<code>~/.codex/skills/</code>).
+                </>
+              ) : (
+                <>
+                  <strong>ChatGPT Web (`chatgpt.com/skills`):</strong> pada akun Gratis tampil{' '}
+                  <em>&quot;Skills tidak tersedia untuk akun ini&quot;</em> <code>[VERIFIED-LIVE]</code>; pembuatan{' '}
+                  <code>SKILL.md</code> dijalankan di <strong>Codex CLI</strong> (<code>~/.codex/skills/</code>).
+                </>
+              )}
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label htmlFor="skill-name" className="font-bold block" style={{ color: 'var(--color-text)' }}>
-                Frontmatter `name` (huruf kecil, angka, tanda hubung, maks 64)
+                {en
+                  ? 'Frontmatter `name` (lowercase, numbers, hyphens, max 64)'
+                  : 'Frontmatter `name` (huruf kecil, angka, tanda hubung, maks 64)'}
               </label>
               <input
                 id="skill-name"
@@ -261,7 +377,9 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
               />
               {!frontmatterValidation.validSlug && (
                 <p className="text-[11px] font-medium" style={{ color: 'var(--color-warning)' }}>
-                  Gunakan huruf kecil, angka, atau `-` (maks 64 karakter). Pratinjau dinormalkan menjadi `{normalizedSlug}`.
+                  {en
+                    ? `Use lowercase letters, numbers, or \`-\` (max 64 characters). Preview normalized to \`${normalizedSlug}\`.`
+                    : `Gunakan huruf kecil, angka, atau \`-\` (maks 64 karakter). Pratinjau dinormalkan menjadi \`${normalizedSlug}\`.`}
                 </p>
               )}
             </div>
@@ -269,7 +387,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
             <div className="space-y-1">
               <span className="font-bold flex items-center gap-1.5" style={{ color: 'var(--color-text)' }}>
                 <FolderTree className="w-3.5 h-3.5" style={{ color: 'var(--color-brand)' }} />
-                <span>Lokasi Resmi di {targetPlatform}</span>
+                <span>{en ? `Official Location in ${targetPlatform}` : `Lokasi Resmi di ${targetPlatform}`}</span>
               </span>
               <div
                 className="p-2.5 rounded-lg border space-y-1"
@@ -292,7 +410,9 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
 
           <div className="space-y-1">
             <label htmlFor="skill-desc" className="font-bold block" style={{ color: 'var(--color-text)' }}>
-              Frontmatter `description` (fungsi skill, kondisi pemicu, dan pengecualian)
+              {en
+                ? 'Frontmatter `description` (skill purpose, trigger conditions, and exclusions)'
+                : 'Frontmatter `description` (fungsi skill, kondisi pemicu, dan pengecualian)'}
             </label>
             <textarea
               id="skill-desc"
@@ -311,7 +431,9 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
             />
             {!frontmatterValidation.descOk && (
               <p className="text-[11px] font-medium" style={{ color: 'var(--color-warning)' }}>
-                Tambahkan deskripsi minimal 24 karakter yang menjelaskan kapan agen harus memicu skill (`Gunakan saat...`).
+                {en
+                  ? 'Add a description of at least 24 characters explaining when the agent should trigger the skill (`Use when...`).'
+                  : 'Tambahkan deskripsi minimal 24 karakter yang menjelaskan kapan agen harus memicu skill (`Gunakan saat...`).'}
               </p>
             )}
           </div>
@@ -319,7 +441,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
           <div className="space-y-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="skill-steps" className="font-bold" style={{ color: 'var(--color-text)' }}>
-                Body Markdown: Instruksi Prosedur SOP
+                {en ? 'Markdown Body: SOP Procedure Instructions' : 'Body Markdown: Instruksi Prosedur SOP'}
               </label>
               <label className="inline-flex items-center gap-1.5 cursor-pointer select-none" style={{ color: 'var(--color-text-muted)' }}>
                 <input
@@ -330,7 +452,11 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     onInteract?.();
                   }}
                 />
-                <span>Sertakan referensi `scripts/`, `references/`, `assets/` (Tier 3)</span>
+                <span>
+                  {en
+                    ? 'Include `scripts/`, `references/`, `assets/` references (Tier 3)'
+                    : 'Sertakan referensi `scripts/`, `references/`, `assets/` (Tier 3)'}
+                </span>
               </label>
             </div>
             <textarea
@@ -353,7 +479,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="space-y-1">
               <label htmlFor="pos-prompt" className="font-bold block" style={{ color: 'var(--color-success)' }}>
-                Prompt Uji Positif (Harus Memuat Tier 2)
+                {en ? 'Positive Test Prompt (Should Load Tier 2)' : 'Prompt Uji Positif (Harus Memuat Tier 2)'}
               </label>
               <input
                 id="pos-prompt"
@@ -370,7 +496,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
             </div>
             <div className="space-y-1">
               <label htmlFor="neg-prompt" className="font-bold block" style={{ color: 'var(--color-error)' }}>
-                Prompt Uji Negatif (Harus Tetap Metadata Only)
+                {en ? 'Negative Test Prompt (Should Stay Metadata Only)' : 'Prompt Uji Negatif (Harus Tetap Metadata Only)'}
               </label>
               <input
                 id="neg-prompt"
@@ -401,7 +527,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
               }}
             >
               <Play className="w-3.5 h-3.5" />
-              <span>Jalankan Uji Trigger</span>
+              <span>{en ? 'Run Trigger Test' : 'Jalankan Uji Trigger'}</span>
             </button>
             <button
               type="button"
@@ -418,7 +544,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
               ) : (
                 <Copy className="w-3.5 h-3.5" />
               )}
-              <span>{copied ? 'Tersalin' : 'Salin SKILL.md'}</span>
+              <span>{copied ? (en ? 'Copied' : 'Tersalin') : en ? 'Copy SKILL.md' : 'Salin SKILL.md'}</span>
             </button>
           </div>
 
@@ -438,9 +564,17 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: 'var(--color-warning)' }} />
                   )}
                   <span>
-                    Prompt Positif:{' '}
-                    <strong>{skillEvaluation.posTriggered ? 'Loaded Tier 2 (TERPICU TEPAT)' : 'GAGAL TERPICU'}</strong>{' '}
-                    ({skillEvaluation.posHits} kata kunci cocok)
+                    {en ? 'Positive Prompt:' : 'Prompt Positif:'}{' '}
+                    <strong>
+                      {skillEvaluation.posTriggered
+                        ? en
+                          ? 'Loaded Tier 2 (ACCURATELY TRIGGERED)'
+                          : 'Loaded Tier 2 (TERPICU TEPAT)'
+                        : en
+                        ? 'FAILED TO TRIGGER'
+                        : 'GAGAL TERPICU'}
+                    </strong>{' '}
+                    ({skillEvaluation.posHits} {en ? 'keywords matched' : 'kata kunci cocok'})
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -450,10 +584,18 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: 'var(--color-error)' }} />
                   )}
                   <span>
-                    Prompt Negatif:{' '}
-                    <strong>{!skillEvaluation.negTriggered ? 'Metadata Only / Skipped (AMAN)' : 'FALSE TRIGGER'}</strong>{' '}
+                    {en ? 'Negative Prompt:' : 'Prompt Negatif:'}{' '}
+                    <strong>
+                      {!skillEvaluation.negTriggered
+                        ? en
+                          ? 'Metadata Only / Skipped (SAFE)'
+                          : 'Metadata Only / Skipped (AMAN)'
+                        : 'FALSE TRIGGER'}
+                    </strong>{' '}
                     {!skillEvaluation.hasExclusion &&
-                      '(Tambahkan klausul pengecualian "jangan gunakan untuk..." di description)'}
+                      (en
+                        ? '(Add an exclusion clause "do not use for..." in description)'
+                        : '(Tambahkan klausul pengecualian "jangan gunakan untuk..." di description)')}
                   </span>
                 </div>
               </div>
@@ -469,10 +611,14 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
                   <span style={{ color: 'var(--ais-warning)' }}>
-                    Progressive Disclosure 3-Tahap di {targetPlatform}
+                    {en
+                      ? `3-Stage Progressive Disclosure in ${targetPlatform}`
+                      : `Progressive Disclosure 3-Tahap di ${targetPlatform}`}
                   </span>
                   <span className="font-mono" style={{ color: 'var(--ais-success)' }}>
-                    Tier 1: ~{skillEvaluation.discoveryTokens} token awal (hemat konteks)
+                    {en
+                      ? `Tier 1: ~${skillEvaluation.discoveryTokens} initial tokens (context-efficient)`
+                      : `Tier 1: ~${skillEvaluation.discoveryTokens} token awal (hemat konteks)`}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
@@ -487,7 +633,9 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                       1. Tier 1: Discovery (Startup)
                     </span>
                     <span style={{ color: 'var(--ais-text-muted)' }}>
-                      Memuat frontmatter `name: {normalizedSlug}` &amp; `description` ke system prompt.
+                      {en
+                        ? `Loads frontmatter \`name: ${normalizedSlug}\` & \`description\` into the system prompt.`
+                        : `Memuat frontmatter \`name: ${normalizedSlug}\` & \`description\` ke system prompt.`}
                     </span>
                   </div>
                   <div
@@ -503,7 +651,11 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     </span>
                     <span style={{ color: 'var(--ais-text-muted)' }}>
                       {skillEvaluation.posTriggered
-                        ? 'Prompt positif cocok -> isi penuh SKILL.md dimuat ke konteks.'
+                        ? en
+                          ? 'Positive prompt matched -> full SKILL.md body loaded into context.'
+                          : 'Prompt positif cocok -> isi penuh SKILL.md dimuat ke konteks.'
+                        : en
+                        ? 'No match -> full body skipped (Skipped).'
                         : 'Tidak cocok -> isi penuh dilewati (Skipped).'}
                     </span>
                   </div>
@@ -521,7 +673,11 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     </span>
                     <span style={{ color: 'var(--ais-text-muted)' }}>
                       {skillEvaluation.posTriggered && includeTier3Assets
-                        ? 'Membuka scripts/, references/, atau assets/ sesuai kebutuhan langkah.'
+                        ? en
+                          ? 'Opens scripts/, references/, or assets/ as needed by steps.'
+                          : 'Membuka scripts/, references/, atau assets/ sesuai kebutuhan langkah.'
+                        : en
+                        ? 'Supporting files not opened or not included.'
                         : 'File pendukung belum dibuka atau tidak disertakan.'}
                     </span>
                   </div>
@@ -537,18 +693,26 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                   color: 'var(--color-text)',
                 }}
               >
-                <div className="font-bold">Contoh Output Nyata di {targetPlatform}</div>
+                <div className="font-bold">
+                  {en ? `Real Output Example in ${targetPlatform}` : `Contoh Output Nyata di ${targetPlatform}`}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div
                     className="p-2.5 rounded-lg border space-y-1"
                     style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-success)' }}
                   >
                     <div className="font-bold" style={{ color: 'var(--color-success)' }}>
-                      Prompt Positif (Skill `{normalizedSlug}` Aktif)
+                      {en
+                        ? `Positive Prompt (Skill \`${normalizedSlug}\` Active)`
+                        : `Prompt Positif (Skill \`${normalizedSlug}\` Aktif)`}
                     </div>
                     <pre className="whitespace-pre-wrap font-mono text-[10px] leading-relaxed">
 {skillEvaluation.posTriggered
-  ? `| No Faktur | Vendor   | Total      | Status     |\n|-----------|----------|------------|------------|\n| INV-101   | Vendor A | Rp 4,5 jt  | Lengkap    |\n| INV-102   | Vendor B | Rp 2,1 jt  | NPWP kosong|\n\n[Menunggu konfirmasi manusia sebelum pembayaran]`
+  ? en
+    ? `| Invoice No | Vendor   | Total      | Status        |\n|------------|----------|------------|---------------|\n| INV-101    | Vendor A | Rp 4.5M    | Complete      |\n| INV-102    | Vendor B | Rp 2.1M    | Missing TaxID |\n\n[Awaiting human confirmation before payment]`
+    : `| No Faktur | Vendor   | Total      | Status     |\n|-----------|----------|------------|------------|\n| INV-101   | Vendor A | Rp 4,5 jt  | Lengkap    |\n| INV-102   | Vendor B | Rp 2,1 jt  | NPWP kosong|\n\n[Menunggu konfirmasi manusia sebelum pembayaran]`
+  : en
+  ? 'Skill not triggered yet: adjust keywords in description.'
   : 'Skill belum terpicu: sesuaikan kata kunci pada description.'}
                     </pre>
                   </div>
@@ -557,11 +721,17 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
                   >
                     <div className="font-bold" style={{ color: 'var(--color-text-muted)' }}>
-                      Prompt Negatif (Skill Dilewati / Hemat Token)
+                      {en
+                        ? 'Negative Prompt (Skill Skipped / Token-Efficient)'
+                        : 'Prompt Negatif (Skill Dilewati / Hemat Token)'}
                     </div>
                     <div className="text-[11px]" style={{ color: 'var(--color-text-muted)' }}>
                       {!skillEvaluation.negTriggered
-                        ? 'Menjawab langsung sebagai obrolan biasa (contoh: 5 ide judul artikel kopi arabika) tanpa memuat isi SOP audit faktur.'
+                        ? en
+                          ? 'Replies directly as a normal chat (e.g., 5 arabica coffee article title ideas) without loading the invoice audit SOP.'
+                          : 'Menjawab langsung sebagai obrolan biasa (contoh: 5 ide judul artikel kopi arabika) tanpa memuat isi SOP audit faktur.'
+                        : en
+                        ? 'WARNING: False trigger! The invoice audit skill was loaded on a coffee topic.'
                         : 'PERINGATAN: False trigger! Skill audit faktur ikut termuat pada topik kopi.'}
                     </div>
                   </div>
@@ -579,7 +749,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
             }}
           >
             <div className="text-[11px] font-bold mb-1.5" style={{ color: 'var(--ais-text-muted)' }}>
-              Pratinjau File `{renderPath(platformMeta.project)}`:
+              {en ? `File Preview \`${renderPath(platformMeta.project)}\`:` : `Pratinjau File \`${renderPath(platformMeta.project)}\`:`}
             </div>
             <pre
               className="whitespace-pre-wrap text-[11px] leading-relaxed"
@@ -614,7 +784,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4" style={{ color: 'var(--color-brand)' }} />
           <span className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>
-            Perancang Workflow &amp; Rencana 30-60-90 Hari
+            {en ? 'Workflow & 30-60-90 Day Action Planner' : 'Perancang Workflow & Rencana 30-60-90 Hari'}
           </span>
         </div>
       </div>
@@ -633,7 +803,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div className="sm:col-span-2">
                   <label className="block font-bold mb-1" style={{ color: 'var(--color-text)' }}>
-                    Tugas Rutin {idx + 1}
+                    {en ? `Routine Task ${idx + 1}` : `Tugas Rutin ${idx + 1}`}
                   </label>
                   <input
                     type="text"
@@ -654,7 +824,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                 </div>
                 <div>
                   <label className="block font-bold mb-1" style={{ color: 'var(--color-text)' }}>
-                    Jam / Minggu
+                    {en ? 'Hours / Week' : 'Jam / Minggu'}
                   </label>
                   <input
                     type="number"
@@ -679,7 +849,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <input
                   type="text"
-                  aria-label={`Pilihan alat tugas ${idx + 1}`}
+                  aria-label={en ? `Tool choice for task ${idx + 1}` : `Pilihan alat tugas ${idx + 1}`}
                   value={task.tool}
                   onChange={(e) => {
                     const next = [...tasks];
@@ -709,7 +879,13 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
                     color: task.hasSensitiveData ? 'var(--color-warning)' : 'var(--color-text-muted)',
                   }}
                 >
-                  {task.hasSensitiveData ? 'Memuat Data Pribadi (Wajib Anonimisasi)' : 'Data Umum'}
+                  {task.hasSensitiveData
+                    ? en
+                      ? 'Contains Personal Data (Anonymization Required)'
+                      : 'Memuat Data Pribadi (Wajib Anonimisasi)'
+                    : en
+                    ? 'General Data'
+                    : 'Data Umum'}
                 </button>
               </div>
             </div>
@@ -725,7 +901,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
         >
           <div className="flex items-center justify-between">
             <span className="font-bold" style={{ color: 'var(--color-text)' }}>
-              Blueprint Workflow &amp; Rencana 30-60-90 Hari
+              {en ? 'Workflow Blueprint & 30-60-90 Day Plan' : 'Blueprint Workflow & Rencana 30-60-90 Hari'}
             </span>
             <button
               type="button"
@@ -737,7 +913,7 @@ export const SkillAndWorkflowLab: React.FC<SkillAndWorkflowLabProps> = ({ mode, 
               }}
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Tersalin' : 'Salin Markdown'}</span>
+              <span>{copied ? (en ? 'Copied' : 'Tersalin') : en ? 'Copy Markdown' : 'Salin Markdown'}</span>
             </button>
           </div>
           <pre

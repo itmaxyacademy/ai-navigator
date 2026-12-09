@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Plus,
@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { ReplicaModalShell } from './ReplicaModalShell';
 import { useReplicaToast } from './simulators/useReplicaToast';
+import { useContentLocale } from '../i18n/contentRegistry';
 
 interface SourceItem {
   id: string;
@@ -38,36 +39,69 @@ interface NotebookChatMessage {
   citations?: Array<{ index: number; sourceId: string; sourceTitle: string; quote: string }>;
 }
 
-const INITIAL_SOURCES: SourceItem[] = [
-  {
-    id: 'src-1',
-    title: 'Pedoman_UU_PDP_UMKM_2026.pdf',
-    type: 'PDF',
-    checked: true,
-    excerpt: 'Pasal 20 mewajibkan persetujuan eksplisit pemilik data sebelum data pribadi diproses ke layanan eksternal.',
-  },
-  {
-    id: 'src-2',
-    title: 'SOP_Layanan_Pelanggan_V3.md',
-    type: 'Teks',
-    checked: true,
-    excerpt: 'Semua balasan tiket keluhan wajib menyertakan nomor referensi dan batas waktu tindak lanjut 1x24 jam.',
-  },
-  {
-    id: 'src-3',
-    title: 'https://contoh-studi-kasus.id/rag-audit',
-    type: 'URL Web',
-    checked: false,
-    excerpt: 'Grounded RAG mengurangi halusinasi dengan membatasi jawaban hanya pada dokumen tercentang.',
-  },
-];
+const getInitialSources = (en: boolean): SourceItem[] =>
+  en
+    ? [
+        {
+          id: 'src-1',
+          title: 'SME_PDP_Law_Guidelines_2026.pdf',
+          type: 'PDF',
+          checked: true,
+          excerpt:
+            'Article 20 requires explicit consent from the data owner before personal data is processed by external services.',
+        },
+        {
+          id: 'src-2',
+          title: 'Customer_Service_SOP_V3.md',
+          type: 'Teks',
+          checked: true,
+          excerpt: 'All complaint ticket replies must include a reference number and a 24-hour follow-up SLA.',
+        },
+        {
+          id: 'src-3',
+          title: 'https://example-case-study.id/rag-audit',
+          type: 'URL Web',
+          checked: false,
+          excerpt: 'Grounded RAG reduces hallucinations by restricting answers strictly to checked documents.',
+        },
+      ]
+    : [
+        {
+          id: 'src-1',
+          title: 'Pedoman_UU_PDP_UMKM_2026.pdf',
+          type: 'PDF',
+          checked: true,
+          excerpt:
+            'Pasal 20 mewajibkan persetujuan eksplisit pemilik data sebelum data pribadi diproses ke layanan eksternal.',
+        },
+        {
+          id: 'src-2',
+          title: 'SOP_Layanan_Pelanggan_V3.md',
+          type: 'Teks',
+          checked: true,
+          excerpt:
+            'Semua balasan tiket keluhan wajib menyertakan nomor referensi dan batas waktu tindak lanjut 1x24 jam.',
+        },
+        {
+          id: 'src-3',
+          title: 'https://contoh-studi-kasus.id/rag-audit',
+          type: 'URL Web',
+          checked: false,
+          excerpt: 'Grounded RAG mengurangi halusinasi dengan membatasi jawaban hanya pada dokumen tercentang.',
+        },
+      ];
 
 export const GeminiNotebookReplica: React.FC = () => {
-  const [notebookTitle, setNotebookTitle] = useState('Riset Kepatuhan AI & Operasional');
+  const { language } = useContentLocale();
+  const en = language === 'en';
+
+  const defaultNotebookTitle = en ? 'AI Compliance & Operations Research' : 'Riset Kepatuhan AI & Operasional';
+
+  const [notebookTitle, setNotebookTitle] = useState(defaultNotebookTitle);
   const [newNotebookModal, setNewNotebookModal] = useState(false);
   const [newNotebookName, setNewNotebookName] = useState('');
 
-  const [sources, setSources] = useState<SourceItem[]>(INITIAL_SOURCES);
+  const [sources, setSources] = useState<SourceItem[]>(() => getInitialSources(en));
   const [sourcesCollapsed, setSourcesCollapsed] = useState(false);
   const [studioCollapsed, setStudioCollapsed] = useState(false);
   const [addSourceModal, setAddSourceModal] = useState(false);
@@ -84,10 +118,30 @@ export const GeminiNotebookReplica: React.FC = () => {
     null | 'audio' | 'video' | 'mindmap' | 'slides' | 'error'
   >(null);
   const [audioPlaying, setAudioPlaying] = useState(false);
-  const [audioLang, setAudioLang] = useState<'Bahasa Indonesia' | 'English'>('Bahasa Indonesia');
+  const [audioLang, setAudioLang] = useState<'Bahasa Indonesia' | 'English'>(() =>
+    en ? 'English' : 'Bahasa Indonesia'
+  );
   const [slideIdx, setSlideIdx] = useState(0);
-  const [expandedNode, setExpandedNode] = useState<string>('UU PDP');
+  const [expandedNode, setExpandedNode] = useState<string>(() => (en ? 'PDP Law' : 'UU PDP'));
   const { toast, notify } = useReplicaToast(2800);
+
+  const prevEnRef = useRef(en);
+  useEffect(() => {
+    if (prevEnRef.current === en) return;
+    prevEnRef.current = en;
+    const nextSources = getInitialSources(en);
+    setSources((prev) =>
+      prev.map((s) => {
+        const match = nextSources.find((ns) => ns.id === s.id);
+        return match ? { ...match, checked: s.checked } : s;
+      })
+    );
+    if (messages.length === 0) {
+      setNotebookTitle(defaultNotebookTitle);
+    }
+    setAudioLang(en ? 'English' : 'Bahasa Indonesia');
+    setExpandedNode(en ? 'PDP Law' : 'UU PDP');
+  }, [en, messages.length, defaultNotebookTitle]);
 
   const checkedSources = sources.filter((s) => s.checked);
   const allChecked = sources.length > 0 && checkedSources.length === sources.length;
@@ -109,12 +163,14 @@ export const GeminiNotebookReplica: React.FC = () => {
       title: newSourceTitle.trim(),
       type: newSourceTitle.startsWith('http') ? 'URL Web' : 'PDF',
       checked: true,
-      excerpt: `Kutipan terverifikasi dari ${newSourceTitle.trim()} untuk menjawab pertanyaan berbasis sumber.`,
+      excerpt: en
+        ? `Verified excerpt from ${newSourceTitle.trim()} for answering source-grounded questions.`
+        : `Kutipan terverifikasi dari ${newSourceTitle.trim()} untuk menjawab pertanyaan berbasis sumber.`,
     };
     setSources((prev) => [...prev, item]);
     setNewSourceTitle('');
     setAddSourceModal(false);
-    notify(`Sumber "${item.title}" ditambahkan`);
+    notify(en ? `Source "${item.title}" added` : `Sumber "${item.title}" ditambahkan`);
   };
 
   const handleAsk = (preset?: string) => {
@@ -130,9 +186,13 @@ export const GeminiNotebookReplica: React.FC = () => {
         sourceTitle: src.title,
         quote: src.excerpt,
       }));
-      const answerText = `Berdasarkan ${checkedSources.length} sumber tercentang: ${citations
-        .map((c) => `${c.quote} [${c.index}]`)
-        .join(' ')}`;
+      const answerText = en
+        ? `Based on ${checkedSources.length} checked source(s): ${citations
+            .map((c) => `${c.quote} [${c.index}]`)
+            .join(' ')}`
+        : `Berdasarkan ${checkedSources.length} sumber tercentang: ${citations
+            .map((c) => `${c.quote} [${c.index}]`)
+            .join(' ')}`;
 
       setMessages((prev) => [
         ...prev,
@@ -143,22 +203,57 @@ export const GeminiNotebookReplica: React.FC = () => {
     }, 320);
   };
 
-  const STUDIO_CARDS = [
-    { id: 'audio', label: 'Ringkasan Audio', desc: 'Podcast AI 2-host', icon: Mic },
-    { id: 'slides', label: 'Slide Presentasi', desc: 'Dek slide ringkas', icon: Layers },
-    { id: 'video', label: 'Ringkasan Video', desc: 'Video penjelasan visual', icon: Video },
-    { id: 'mindmap', label: 'Peta Pikiran', desc: 'Cabang topik interaktif', icon: BrainCircuit },
-    { id: 'report', label: 'Laporan', desc: 'Panduan belajar', icon: FileText },
-    { id: 'flashcards', label: 'Kartu tanya jawab', desc: 'Latihan hafalan', icon: BookOpen },
-    { id: 'quiz', label: 'Kuis', desc: 'Uji pemahaman (simulasi)', icon: Award },
-    { id: 'infographic', label: 'Infografis', desc: 'Ringkasan visual', icon: Sparkles },
-  ] as const;
+  const STUDIO_CARDS = en
+    ? ([
+        { id: 'audio', label: 'Audio Overview', desc: '2-host AI podcast', icon: Mic },
+        { id: 'slides', label: 'Slide Deck', desc: 'Concise slide deck', icon: Layers },
+        { id: 'video', label: 'Video Overview', desc: 'Visual explainer video', icon: Video },
+        { id: 'mindmap', label: 'Mind Map', desc: 'Interactive topic branches', icon: BrainCircuit },
+        { id: 'report', label: 'Reports', desc: 'Study guide', icon: FileText },
+        { id: 'flashcards', label: 'Flashcards', desc: 'Recall practice', icon: BookOpen },
+        { id: 'quiz', label: 'Quiz', desc: 'Knowledge check (simulated)', icon: Award },
+        { id: 'infographic', label: 'Infographic', desc: 'Visual summary', icon: Sparkles },
+      ] as const)
+    : ([
+        { id: 'audio', label: 'Ringkasan Audio', desc: 'Podcast AI 2-host', icon: Mic },
+        { id: 'slides', label: 'Slide Presentasi', desc: 'Dek slide ringkas', icon: Layers },
+        { id: 'video', label: 'Ringkasan Video', desc: 'Video penjelasan visual', icon: Video },
+        { id: 'mindmap', label: 'Peta Pikiran', desc: 'Cabang topik interaktif', icon: BrainCircuit },
+        { id: 'report', label: 'Laporan', desc: 'Panduan belajar', icon: FileText },
+        { id: 'flashcards', label: 'Kartu tanya jawab', desc: 'Latihan hafalan', icon: BookOpen },
+        { id: 'quiz', label: 'Kuis', desc: 'Uji pemahaman (simulasi)', icon: Award },
+        { id: 'infographic', label: 'Infografis', desc: 'Ringkasan visual', icon: Sparkles },
+      ] as const);
 
-  const SLIDES = [
-    { title: 'Slide 1: Kepatuhan Data UU PDP', body: 'Wajib meminta persetujuan eksplisit sebelum memproses data ke alat pihak ketiga.' },
-    { title: 'Slide 2: SLA Layanan Pelanggan', body: 'Setiap balasan wajib mencantumkan nomor tiket dan SLA maksimal 1x24 jam.' },
-    { title: 'Slide 3: Grounding Sitasi Notebook', body: 'Setiap jawaban terhubung langsung ke sumber tercentang untuk mencegah halusinasi.' },
-  ];
+  const SLIDES = en
+    ? [
+        {
+          title: 'Slide 1: PDP Law Data Compliance',
+          body: 'Must obtain explicit consent before processing data in third-party tools.',
+        },
+        {
+          title: 'Slide 2: Customer Service SLA',
+          body: 'Every reply must include a ticket number and a maximum 24-hour SLA.',
+        },
+        {
+          title: 'Slide 3: Notebook Citation Grounding',
+          body: 'Every answer links directly to checked sources to prevent hallucinations.',
+        },
+      ]
+    : [
+        {
+          title: 'Slide 1: Kepatuhan Data UU PDP',
+          body: 'Wajib meminta persetujuan eksplisit sebelum memproses data ke alat pihak ketiga.',
+        },
+        {
+          title: 'Slide 2: SLA Layanan Pelanggan',
+          body: 'Setiap balasan wajib mencantumkan nomor tiket dan SLA maksimal 1x24 jam.',
+        },
+        {
+          title: 'Slide 3: Grounding Sitasi Notebook',
+          body: 'Setiap jawaban terhubung langsung ke sumber tercentang untuk mencegah halusinasi.',
+        },
+      ];
 
   return (
     <div
@@ -197,7 +292,7 @@ export const GeminiNotebookReplica: React.FC = () => {
             style={{ borderColor: 'var(--nlm-outline)' }}
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Buat notebook</span>
+            <span>{en ? 'Create notebook' : 'Buat notebook'}</span>
           </button>
         </div>
       </header>
@@ -206,16 +301,16 @@ export const GeminiNotebookReplica: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[560px]">
         {/* Kolom 1: Sumber */}
         <section
-          aria-label="Sumber"
+          aria-label={en ? 'Sources' : 'Sumber'}
           className={`${sourcesCollapsed ? 'lg:col-span-1' : 'lg:col-span-3'} border-b lg:border-b-0 lg:border-r p-3.5 flex flex-col gap-3`}
           style={{ backgroundColor: 'var(--nlm-surface)', borderColor: 'var(--nlm-outline)' }}
         >
           <div className="flex items-center justify-between">
-            {!sourcesCollapsed && <h2 className="text-sm font-semibold">Sumber</h2>}
+            {!sourcesCollapsed && <h2 className="text-sm font-semibold">{en ? 'Sources' : 'Sumber'}</h2>}
             <button
               type="button"
               onClick={() => setSourcesCollapsed((v) => !v)}
-              aria-label="Ciutkan panel sumber"
+              aria-label={en ? 'Collapse sources panel' : 'Ciutkan panel sumber'}
               className="min-h-[44px] sm:min-h-[32px] min-w-[44px] sm:min-w-[32px] flex items-center justify-center rounded-full"
               style={{ color: 'var(--nlm-text-secondary)' }}
             >
@@ -232,16 +327,16 @@ export const GeminiNotebookReplica: React.FC = () => {
                 style={{ borderColor: 'var(--nlm-outline)', color: 'var(--nlm-accent)' }}
               >
                 <Plus className="w-4 h-4" />
-                <span>Tambah sumber</span>
+                <span>{en ? 'Add sources' : 'Tambah sumber'}</span>
               </button>
 
               <label className="flex items-center justify-between text-xs px-1 cursor-pointer">
-                <span>Pilih semua sumber</span>
+                <span>{en ? 'Select all sources' : 'Pilih semua sumber'}</span>
                 <input
                   type="checkbox"
                   checked={allChecked}
                   onChange={toggleAllSources}
-                  aria-label="Pilih semua sumber"
+                  aria-label={en ? 'Select all sources' : 'Pilih semua sumber'}
                 />
               </label>
 
@@ -258,14 +353,20 @@ export const GeminiNotebookReplica: React.FC = () => {
                     <div className="min-w-0">
                       <div className="font-medium truncate">{src.title}</div>
                       <div className="text-[10px]" style={{ color: 'var(--nlm-text-secondary)' }}>
-                        {src.type}
+                        {en
+                          ? src.type === 'Teks'
+                            ? 'Text'
+                            : src.type === 'URL Web'
+                            ? 'Web URL'
+                            : src.type
+                          : src.type}
                       </div>
                     </div>
                     <input
                       type="checkbox"
                       checked={src.checked}
                       onChange={() => toggleSource(src.id)}
-                      aria-label={`Pilih ${src.title}`}
+                      aria-label={en ? `Select ${src.title}` : `Pilih ${src.title}`}
                     />
                   </label>
                 ))}
@@ -276,7 +377,7 @@ export const GeminiNotebookReplica: React.FC = () => {
 
         {/* Kolom 2: Chat dengan Sitasi */}
         <section
-          aria-label="Chat Notebook"
+          aria-label={en ? 'Notebook Chat' : 'Chat Notebook'}
           className={`${
             sourcesCollapsed && studioCollapsed
               ? 'lg:col-span-10'
@@ -291,14 +392,22 @@ export const GeminiNotebookReplica: React.FC = () => {
               <div className="space-y-1.5">
                 <h2 className="text-base font-semibold">{notebookTitle}</h2>
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--nlm-text-secondary)' }}>
-                  Ajukan pertanyaan hanya berdasarkan {checkedSources.length} sumber yang dicentang. Setiap jawaban menyertakan sitasi bernomor yang dapat diklik.
+                  {en
+                    ? `Ask questions grounded strictly in the ${checkedSources.length} checked source(s). Every answer includes clickable numbered citations.`
+                    : `Ajukan pertanyaan hanya berdasarkan ${checkedSources.length} sumber yang dicentang. Setiap jawaban menyertakan sitasi bernomor yang dapat diklik.`}
                 </p>
               </div>
               <div className="flex flex-col gap-2">
-                {[
-                  'Apa kewajiban persetujuan data menurut UU PDP?',
-                  'Berapa batas waktu SLA balasan keluhan pelanggan?',
-                ].map((prompt) => (
+                {(en
+                  ? [
+                      'What are the data consent obligations under the PDP Law?',
+                      'What is the SLA deadline for customer complaint replies?',
+                    ]
+                  : [
+                      'Apa kewajiban persetujuan data menurut UU PDP?',
+                      'Berapa batas waktu SLA balasan keluhan pelanggan?',
+                    ]
+                ).map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
@@ -343,12 +452,12 @@ export const GeminiNotebookReplica: React.FC = () => {
                         type="button"
                         onClick={() => {
                           setSavedNotesCount((c) => c + 1);
-                          notify('Jawaban disimpan ke catatan');
+                          notify(en ? 'Answer saved to notes' : 'Jawaban disimpan ke catatan');
                         }}
                         className="px-2.5 py-1 rounded-full border text-[11px]"
                         style={{ borderColor: 'var(--nlm-outline)' }}
                       >
-                        Simpan ke catatan ({savedNotesCount})
+                        {en ? `Save to note (${savedNotesCount})` : `Simpan ke catatan (${savedNotesCount})`}
                       </button>
                     </div>
                   )}
@@ -356,7 +465,7 @@ export const GeminiNotebookReplica: React.FC = () => {
               ))}
               {isLoading && (
                 <div className="text-xs animate-pulse" style={{ color: 'var(--nlm-text-secondary)' }}>
-                  Menelaah {checkedSources.length} sumber...
+                  {en ? `Reviewing ${checkedSources.length} source(s)...` : `Menelaah ${checkedSources.length} sumber...`}
                 </div>
               )}
             </div>
@@ -377,23 +486,29 @@ export const GeminiNotebookReplica: React.FC = () => {
               onChange={(e) => setQueryInput(e.target.value)}
               placeholder={
                 checkedSources.length === 0
-                  ? 'Centang minimal 1 sumber untuk bertanya...'
+                  ? en
+                    ? 'Check at least 1 source to ask...'
+                    : 'Centang minimal 1 sumber untuk bertanya...'
+                  : en
+                  ? 'Query box: ask based on checked sources'
                   : 'Kotak kueri: tanya berdasarkan sumber tercentang'
               }
-              aria-label="Kotak kueri"
+              aria-label={en ? 'Query box' : 'Kotak kueri'}
               className="w-full resize-none bg-transparent text-xs"
             />
             <div className="flex items-center justify-between text-xs">
-              <span style={{ color: 'var(--nlm-text-secondary)' }}>{checkedSources.length} sumber</span>
+              <span style={{ color: 'var(--nlm-text-secondary)' }}>
+                {checkedSources.length} {en ? 'source(s)' : 'sumber'}
+              </span>
               <button
                 type="submit"
                 disabled={!queryInput.trim() || checkedSources.length === 0 || isLoading}
-                aria-label="Kirim"
+                aria-label={en ? 'Send' : 'Kirim'}
                 className="min-h-[44px] sm:min-h-[34px] px-3 rounded-full font-medium flex items-center gap-1 disabled:opacity-40"
                 style={{ backgroundColor: 'var(--nlm-accent)', color: 'var(--nlm-page-bg)' }}
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Kirim</span>
+                <span>{en ? 'Send' : 'Kirim'}</span>
               </button>
             </div>
           </form>
@@ -410,7 +525,7 @@ export const GeminiNotebookReplica: React.FC = () => {
             <button
               type="button"
               onClick={() => setStudioCollapsed((v) => !v)}
-              aria-label="Ciutkan panel studio"
+              aria-label={en ? 'Collapse studio panel' : 'Ciutkan panel studio'}
               className="min-h-[44px] sm:min-h-[32px] min-w-[44px] sm:min-w-[32px] flex items-center justify-center rounded-full"
               style={{ color: 'var(--nlm-text-secondary)' }}
             >
@@ -434,7 +549,11 @@ export const GeminiNotebookReplica: React.FC = () => {
                         } else if (card.id === 'quiz') {
                           setActiveStudioOutput('error');
                         } else {
-                          notify(`Membuat ${card.label} dari ${checkedSources.length} sumber`);
+                          notify(
+                            en
+                              ? `Generating ${card.label} from ${checkedSources.length} source(s)`
+                              : `Membuat ${card.label} dari ${checkedSources.length} sumber`
+                          );
                         }
                       }}
                       className="p-2.5 rounded-xl border text-left space-y-1 disabled:opacity-40"
@@ -460,7 +579,9 @@ export const GeminiNotebookReplica: React.FC = () => {
                   className="p-3 rounded-xl border text-xs text-center mt-1"
                   style={{ borderColor: 'var(--nlm-outline)', color: 'var(--nlm-text-secondary)' }}
                 >
-                  Output studio akan disimpan di sini. Klik salah satu kartu di atas setelah memilih sumber.
+                  {en
+                    ? 'Studio outputs will be saved here. Click one of the cards above after selecting sources.'
+                    : 'Output studio akan disimpan di sini. Klik salah satu kartu di atas setelah memilih sumber.'}
                 </div>
               )}
 
@@ -470,7 +591,9 @@ export const GeminiNotebookReplica: React.FC = () => {
                   style={{ backgroundColor: 'var(--nlm-surface-container)', borderColor: 'var(--nlm-accent)' }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold">Ringkasan Audio (2 Host AI)</span>
+                    <span className="font-semibold">
+                      {en ? 'Audio Overview (2 AI Hosts)' : 'Ringkasan Audio (2 Host AI)'}
+                    </span>
                     <button
                       type="button"
                       onClick={() =>
@@ -490,9 +613,11 @@ export const GeminiNotebookReplica: React.FC = () => {
                       style={{ backgroundColor: 'var(--nlm-accent)', color: 'var(--nlm-page-bg)' }}
                     >
                       {audioPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                      <span>{audioPlaying ? 'Jeda' : 'Putar Podcast'}</span>
+                      <span>{audioPlaying ? (en ? 'Pause' : 'Jeda') : en ? 'Play Podcast' : 'Putar Podcast'}</span>
                     </button>
-                    <span style={{ color: 'var(--nlm-text-secondary)' }}>04:12 · {checkedSources.length} sumber</span>
+                    <span style={{ color: 'var(--nlm-text-secondary)' }}>
+                      04:12 · {checkedSources.length} {en ? 'source(s)' : 'sumber'}
+                    </span>
                   </div>
                 </div>
               )}
@@ -502,15 +627,21 @@ export const GeminiNotebookReplica: React.FC = () => {
                   className="p-3 rounded-xl border space-y-2 text-xs"
                   style={{ backgroundColor: 'var(--nlm-surface-container)', borderColor: 'var(--nlm-accent)' }}
                 >
-                  <div className="font-semibold">Ringkasan Video (Slide Bernarasi)</div>
+                  <div className="font-semibold">
+                    {en ? 'Video Overview (Narrated Slides)' : 'Ringkasan Video (Slide Bernarasi)'}
+                  </div>
                   <div
                     className="p-4 rounded-lg border text-center space-y-1"
                     style={{ backgroundColor: 'var(--nlm-page-bg)', borderColor: 'var(--nlm-outline)' }}
                   >
                     <Video className="w-6 h-6 mx-auto" style={{ color: 'var(--nlm-accent)' }} />
-                    <div className="font-medium">Visualisasi Kepatuhan &amp; SLA</div>
+                    <div className="font-medium">
+                      {en ? 'Compliance & SLA Visualization' : 'Visualisasi Kepatuhan & SLA'}
+                    </div>
                     <div className="text-[11px]" style={{ color: 'var(--nlm-text-secondary)' }}>
-                      Narasi otomatis berdasarkan {checkedSources.length} sumber
+                      {en
+                        ? `Auto-narration based on ${checkedSources.length} source(s)`
+                        : `Narasi otomatis berdasarkan ${checkedSources.length} sumber`}
                     </div>
                   </div>
                 </div>
@@ -521,25 +652,33 @@ export const GeminiNotebookReplica: React.FC = () => {
                   className="p-3 rounded-xl border space-y-2 text-xs"
                   style={{ backgroundColor: 'var(--nlm-surface-container)', borderColor: 'var(--nlm-accent)' }}
                 >
-                  <div className="font-semibold">Peta Pikiran (Klik node untuk tanya Chat)</div>
+                  <div className="font-semibold">
+                    {en ? 'Mind Map (Click a node to ask Chat)' : 'Peta Pikiran (Klik node untuk tanya Chat)'}
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {['UU PDP', 'SLA 24 Jam', 'Grounded RAG'].map((node) => (
-                      <button
-                        key={node}
-                        type="button"
-                        onClick={() => {
-                          setExpandedNode(node);
-                          handleAsk(`Jelaskan topik ${node} dari sumber tercentang`);
-                        }}
-                        className="px-2.5 py-1.5 rounded-full border text-[11px]"
-                        style={{
-                          backgroundColor: expandedNode === node ? 'var(--nlm-accent-container)' : 'transparent',
-                          borderColor: 'var(--nlm-outline)',
-                        }}
-                      >
-                        {node}
-                      </button>
-                    ))}
+                    {(en ? ['PDP Law', '24-Hour SLA', 'Grounded RAG'] : ['UU PDP', 'SLA 24 Jam', 'Grounded RAG']).map(
+                      (node) => (
+                        <button
+                          key={node}
+                          type="button"
+                          onClick={() => {
+                            setExpandedNode(node);
+                            handleAsk(
+                              en
+                                ? `Explain the topic ${node} from checked sources`
+                                : `Jelaskan topik ${node} dari sumber tercentang`
+                            );
+                          }}
+                          className="px-2.5 py-1.5 rounded-full border text-[11px]"
+                          style={{
+                            backgroundColor: expandedNode === node ? 'var(--nlm-accent-container)' : 'transparent',
+                            borderColor: 'var(--nlm-outline)',
+                          }}
+                        >
+                          {node}
+                        </button>
+                      )
+                    )}
                   </div>
                 </div>
               )}
@@ -550,7 +689,9 @@ export const GeminiNotebookReplica: React.FC = () => {
                   style={{ backgroundColor: 'var(--nlm-surface-container)', borderColor: 'var(--nlm-accent)' }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold">Slide Presentasi ({slideIdx + 1}/{SLIDES.length})</span>
+                    <span className="font-semibold">
+                      {en ? 'Slide Deck' : 'Slide Presentasi'} ({slideIdx + 1}/{SLIDES.length})
+                    </span>
                     <div className="flex gap-1">
                       <button
                         type="button"
@@ -583,7 +724,11 @@ export const GeminiNotebookReplica: React.FC = () => {
                   style={{ borderColor: 'var(--nlm-error)', color: 'var(--nlm-error)' }}
                 >
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>Pembuatan kuis gagal (simulasi state error). Coba buat yang baru.</span>
+                  <span>
+                    {en
+                      ? 'Quiz generation failed (simulated error state). Try creating a new one.'
+                      : 'Pembuatan kuis gagal (simulasi state error). Coba buat yang baru.'}
+                  </span>
                 </div>
               )}
             </>
@@ -605,7 +750,7 @@ export const GeminiNotebookReplica: React.FC = () => {
           <div className="space-y-3 text-xs">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">{activeCitation.title}</h3>
-              <button type="button" onClick={() => setActiveCitation(null)} aria-label="Tutup">
+              <button type="button" onClick={() => setActiveCitation(null)} aria-label={en ? 'Close' : 'Tutup'}>
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -628,23 +773,23 @@ export const GeminiNotebookReplica: React.FC = () => {
           }}
         >
           <form onSubmit={handleAddSource} className="space-y-3 text-xs">
-            <h3 className="text-sm font-semibold">Tambah Sumber</h3>
+            <h3 className="text-sm font-semibold">{en ? 'Add Source' : 'Tambah Sumber'}</h3>
             <input
               type="text"
               required
               value={newSourceTitle}
               onChange={(e) => setNewSourceTitle(e.target.value)}
-              placeholder="Nama file PDF atau URL web (https://...)"
-              aria-label="Judul atau URL sumber"
+              placeholder={en ? 'PDF filename or web URL (https://...)' : 'Nama file PDF atau URL web (https://...)'}
+              aria-label={en ? 'Source title or URL' : 'Judul atau URL sumber'}
               className="w-full min-h-[44px] sm:min-h-[38px] px-3 rounded-xl border bg-transparent"
               style={{ borderColor: 'var(--nlm-outline)' }}
             />
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setAddSourceModal(false)} className="min-h-[44px] sm:min-h-[34px] px-3 rounded-full border" style={{ borderColor: 'var(--nlm-outline)' }}>
-                Batalkan
+                {en ? 'Cancel' : 'Batalkan'}
               </button>
               <button type="submit" className="min-h-[44px] sm:min-h-[34px] px-3.5 rounded-full font-semibold" style={{ backgroundColor: 'var(--nlm-accent)', color: 'var(--nlm-page-bg)' }}>
-                Tambahkan
+                {en ? 'Add' : 'Tambahkan'}
               </button>
             </div>
           </form>
@@ -670,26 +815,26 @@ export const GeminiNotebookReplica: React.FC = () => {
               setMessages([]);
               setNewNotebookName('');
               setNewNotebookModal(false);
-              notify('Notebook baru dibuat');
+              notify(en ? 'New notebook created' : 'Notebook baru dibuat');
             }}
             className="space-y-3 text-xs"
           >
-            <h3 className="text-sm font-semibold">Buat Notebook Baru</h3>
+            <h3 className="text-sm font-semibold">{en ? 'Create New Notebook' : 'Buat Notebook Baru'}</h3>
             <input
               type="text"
               required
               value={newNotebookName}
               onChange={(e) => setNewNotebookName(e.target.value)}
-              placeholder="Judul notebook..."
+              placeholder={en ? 'Notebook title...' : 'Judul notebook...'}
               className="w-full min-h-[44px] sm:min-h-[38px] px-3 rounded-xl border bg-transparent"
               style={{ borderColor: 'var(--nlm-outline)' }}
             />
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setNewNotebookModal(false)} className="min-h-[44px] sm:min-h-[34px] px-3 rounded-full border" style={{ borderColor: 'var(--nlm-outline)' }}>
-                Batalkan
+                {en ? 'Cancel' : 'Batalkan'}
               </button>
               <button type="submit" className="min-h-[44px] sm:min-h-[34px] px-3.5 rounded-full font-semibold" style={{ backgroundColor: 'var(--nlm-accent)', color: 'var(--nlm-page-bg)' }}>
-                Buat
+                {en ? 'Create' : 'Buat'}
               </button>
             </div>
           </form>

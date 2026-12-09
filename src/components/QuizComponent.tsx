@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti';
 import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, RotateCcw, ShieldAlert, GripVertical, X } from 'lucide-react';
 import { CourseModule, BankQuestion, QuestionSource } from '../types';
 import { useTranslation } from '../i18n/translations';
+import { localizeQuestion, useContentLocale } from '../i18n/contentRegistry';
 import { antiCopyHandlers, useAntiCopyGuard } from '../lib/antiCopy';
 
 interface QuizComponentProps {
@@ -71,7 +72,8 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   onNextModule,
   quizLength = 10,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const { enBundle } = useContentLocale();
   const quizStorageKey = `ai_navigator_quiz_session_v5_m${module.id}`;
   const [quizQuestions, setQuizQuestions] = useState<BankQuestion[]>([]);
   const [bankPoolSize, setBankPoolSize] = useState<number>(15);
@@ -209,6 +211,11 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
  return () => window.removeEventListener('beforeunload', warnBeforeLeaving);
  }, [isSubmitted, module.id, preparedForModuleId]);
 
+ const localizedQuestions = React.useMemo(
+    () => quizQuestions.map((q) => localizeQuestion(q, language, enBundle)),
+    [quizQuestions, language, enBundle]
+  );
+
   // Wait until questions are prepared
   if (isLoading) {
     return (
@@ -221,10 +228,10 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   
   if (quizQuestions.length === 0) return null;
 
-  const safeQuestionIdx = quizQuestions.length > 0
-    ? Math.max(0, Math.min(currentQuestionIdx, quizQuestions.length - 1))
+  const safeQuestionIdx = localizedQuestions.length > 0
+    ? Math.max(0, Math.min(currentQuestionIdx, localizedQuestions.length - 1))
     : 0;
-  const currentQuestion = quizQuestions[safeQuestionIdx];
+  const currentQuestion = localizedQuestions[safeQuestionIdx];
 
   const isQuestionAnswered = (q: BankQuestion, idx: number): boolean => {
     if (q.questionType === 'drag-drop' && q.matchPairs?.length) {
@@ -243,7 +250,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   };
 
   const isAnsweredCurrent = isQuestionAnswered(currentQuestion, safeQuestionIdx);
-  const allQuestionsAnswered = quizQuestions.every((q, idx) => isQuestionAnswered(q, idx));
+  const allQuestionsAnswered = localizedQuestions.every((q, idx) => isQuestionAnswered(q, idx));
 
   const handleSelectOption = (optionId: string) => {
     if (isSubmitted) return;
@@ -381,10 +388,10 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-xs font-bold text-[#17212F] dark:text-white">
-                          Kartu Pilihan ({placedCount}/{totalSlots} terpasang)
+                          {t('quiz.dragTrayTitle', { placed: placedCount, total: totalSlots })}
                         </p>
                         <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-                          Seret kartu ke kotak tujuan di bawah, atau klik kartu lalu klik kotak tujuan.
+                          {t('quiz.dragTrayHint')}
                         </p>
                       </div>
                       {placedCount > 0 && (
@@ -394,7 +401,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                           className="min-h-[44px] px-3 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-xs font-bold text-[#475569] dark:text-[#C0CAD8] hover:border-[#A94F00] hover:text-[#17212F] dark:hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Kosongkan Slot</span>
+                          <span>{t('quiz.clearSlots')}</span>
                         </button>
                       )}
                     </div>
@@ -435,7 +442,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                       </div>
                     ) : (
                       <p className="text-xs font-semibold text-[#13734D] dark:text-[#64D6A1] py-1">
-                        Semua kartu pada ronde ini telah ditempatkan. Anda masih dapat memindahkan kartu atau klik tombol lepas (X) untuk menukar.
+                        {t('quiz.allPlaced')}
                       </p>
                     )}
                   </div>
@@ -540,8 +547,8 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                                 }`}
                               >
                                 {canClickToPlace
-                                  ? 'Klik untuk pasang kartu dipilih'
-                                  : 'Lepas kartu di sini'}
+                                  ? t('quiz.clickToPlace')
+                                  : t('quiz.dropHere')}
                               </button>
                             )}
                           </div>
@@ -658,7 +665,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
             <h4 className="text-xs font-bold text-[#475569] dark:text-[#C0CAD8]">
               {t('quiz.reviewHeading')}
             </h4>
-            {quizQuestions.map((q, idx) => {
+            {localizedQuestions.map((q, idx) => {
               const isCorrect = isQuestionCorrect(q, idx);
               const isDragDrop = q.questionType === 'drag-drop' && Boolean(q.matchPairs?.length);
               const userAnsId = selectedAnswers[idx];
@@ -696,7 +703,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                             >
                               <p className="text-[#17212F] dark:text-white font-medium">{pair.match}</p>
                               <p>
-                                Pasangan Anda:{' '}
+                                {t('quiz.yourPair')}{' '}
                                 <strong
                                   className={
                                     pairOk
@@ -708,7 +715,7 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
                                 </strong>
                                 {!pairOk && (
                                   <span className="ml-2 text-[#13734D] dark:text-[#64D6A1] font-bold">
-                                    (Benar: {pair.term})
+                                    ({t('quiz.correctShort')} {pair.term})
                                   </span>
                                 )}
                               </p>

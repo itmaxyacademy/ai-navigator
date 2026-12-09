@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef, useMemo, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   Sparkles, MessageSquare, Feather, Sparkle, Search, Bot, Share2, BrainCircuit, BookOpen,
   CheckCircle2, Lock, ArrowRight, Trophy, Clock, Star, Award, Compass,
-  Gift, Map as MapIcon, LayoutGrid, X, ChevronRight, Check, Video, Music, Terminal, Gem,
+  Gift, X, ChevronRight, Check, Video, Music, Terminal, Gem,
   Download, ShieldCheck, Cpu, AlertTriangle, Layers, PenTool, Workflow, Code, Link, Wand2, Store, Globe
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -11,14 +11,7 @@ import { useTierAccess, isLocalDevEnv } from '../hooks/useTierAccess';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { calculateRemainingTimeMinutes, getUserLevelInfo, normalizeModuleScore } from '../lib/gamification';
 import { Language, translate } from '../i18n/translations';
-
-// Keep optional practice tools out of the initial bundle until their section renders.
-const KnowledgeHeatmap = React.lazy(() => import('./KnowledgeHeatmap').then(m => ({ default: m.KnowledgeHeatmap })));
-
-// Lightweight skeleton for Suspense fallback
-const WidgetSkeleton = () => (
-  <div className="w-full h-40 rounded-[18px] bg-[#F8FAFC] dark:bg-[#222D3D] animate-pulse border border-[#D7DEE7] dark:border-[#344154]" />
-);
+import { useContentLocale, useLocalizedModules } from '../i18n/contentRegistry';
 
 interface LearningPathRoadmapProps {
   language: Language;
@@ -29,13 +22,11 @@ interface LearningPathRoadmapProps {
   onSearchChange: (q: string) => void;
   onOpenStreakModal?: () => void;
   onOpenAchievements?: () => void;
-  onIncrementRevisit?: (moduleId: number) => void;
   onAwardXp?: (amount: number, label: string) => void;
   onOpenChest?: (chestId: number, xpReward: number, chestTitle: string) => void;
   onOpenUpgradeModal?: (targetModuleId?: number) => void;
   onOpenCapstoneModal?: () => void;
   onOpenCertificateModal?: (certType?: 'capstone' | 'completion') => void;
-  onOpenGlossary?: () => void;
 }
 
 // Kelompok 5 modul utama
@@ -347,29 +338,63 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   onSearchChange,
   onOpenStreakModal,
   onOpenAchievements,
-  onIncrementRevisit,
   onAwardXp,
   onOpenChest,
   onOpenUpgradeModal,
   onOpenCapstoneModal,
   onOpenCertificateModal,
-  onOpenGlossary,
 }) => {
   const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
+  const en = language === 'en';
+  const { enBundle } = useContentLocale();
+  const localizedModules = useLocalizedModules(modules);
+  const localizedGroups = useMemo(() => {
+    if (!en || !enBundle?.core?.roadmapGroups) return PATH_GROUPS;
+    return PATH_GROUPS.map((g) => {
+      const tr = enBundle.core.roadmapGroups[String(g.id)];
+      return tr ? { ...g, ...tr } : g;
+    });
+  }, [en, enBundle]);
+  const localizedChests = useMemo(() => {
+    if (!en || !enBundle?.core?.treasureChests) return TREASURE_CHESTS;
+    return TREASURE_CHESTS.map((ch) => {
+      const tr = enBundle.core.treasureChests[String(ch.id)];
+      return tr ? { ...ch, ...tr } : ch;
+    });
+  }, [en, enBundle]);
+  const localizedMilestones = useMemo(() => {
+    if (!en || !enBundle?.core?.checkpointMilestones) return CHECKPOINT_MILESTONES;
+    return CHECKPOINT_MILESTONES.map((m) => {
+      const tr = enBundle.core.checkpointMilestones[String(m.afterModuleId)];
+      return tr ? { ...m, ...tr } : m;
+    });
+  }, [en, enBundle]);
+
   const userTier = progress.userTier || 'free';
   const hasTier2 = isLocalDevEnv || Boolean(progress.hasTier2 || progress.paidTiers?.includes('tier2') || userTier === 'tier2');
   const { canAccessModule } = useTierAccess(userTier, progress.maxAllowedModuleId, progress.isExpired);
-  const [viewMode, setViewMode] = useState<'map' | 'grid'>('map');
-  const [selectedNodeModule, setSelectedNodeModule] = useState<CourseModule | null>(null);
-  
+  const [selectedNodeModuleId, setSelectedNodeModuleId] = useState<number | null>(null);
+  const selectedNodeModule = useMemo(
+    () => (selectedNodeModuleId !== null ? localizedModules.find((m) => m.id === selectedNodeModuleId) ?? null : null),
+    [selectedNodeModuleId, localizedModules]
+  );
+
   // Chest and Milestone States
-  const [unboxedChest, setUnboxedChest] = useState<TreasureChestData | null>(null);
+  const [unboxedChestId, setUnboxedChestId] = useState<number | null>(null);
+  const unboxedChest = useMemo(
+    () => (unboxedChestId !== null ? localizedChests.find((c) => c.id === unboxedChestId) ?? null : null),
+    [unboxedChestId, localizedChests]
+  );
 
   const allOpenedChestIds = useMemo(() => {
     return progress.openedChests || [];
   }, [progress.openedChests]);
 
-  const [activeCheckpoint, setActiveCheckpoint] = useState<CheckpointMilestone | null>(null);
+  const [activeCheckpointId, setActiveCheckpointId] = useState<number | null>(null);
+  const activeCheckpoint = useMemo(
+    () => (activeCheckpointId !== null ? localizedMilestones.find((m) => m.afterModuleId === activeCheckpointId) ?? null : null),
+    [activeCheckpointId, localizedMilestones]
+  );
   const [showGraduationModal, setShowGraduationModal] = useState<boolean>(false);
   const [certDownloadedNotice, setCertDownloadedNotice] = useState<boolean>(false);
   const [lockedTooltip, setLockedTooltip] = useState<string | null>(null);
@@ -377,9 +402,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   useEscapeKey(
     Boolean(selectedNodeModule || unboxedChest || activeCheckpoint || showGraduationModal),
     () => {
-      if (selectedNodeModule) setSelectedNodeModule(null);
-      else if (unboxedChest) setUnboxedChest(null);
-      else if (activeCheckpoint) setActiveCheckpoint(null);
+      if (selectedNodeModule) setSelectedNodeModuleId(null);
+      else if (unboxedChest) setUnboxedChestId(null);
+      else if (activeCheckpoint) setActiveCheckpointId(null);
       else if (showGraduationModal) setShowGraduationModal(false);
     }
   );
@@ -388,33 +413,33 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   const certBannerRef = useRef<HTMLDivElement | null>(null);
 
   const isTier1User = !hasTier2;
-  const tierTargetModules = isTier1User ? 10 : modules.length;
+  const tierTargetModules = isTier1User ? 10 : localizedModules.length;
   const completedCount = progress.completedModules.filter((id) => id <= tierTargetModules).length;
   const totalModules = tierTargetModules;
   const progressPercent = Math.min(100, Math.round((completedCount / totalModules) * 100));
 
-  const targetModulesSlice = useMemo(() => modules.slice(0, tierTargetModules), [modules, tierTargetModules]);
-  const timeCalc = useMemo(() => calculateRemainingTimeMinutes(progress.completedModules, targetModulesSlice), [progress.completedModules, targetModulesSlice]);
+  const targetModulesSlice = useMemo(() => localizedModules.slice(0, tierTargetModules), [localizedModules, tierTargetModules]);
+  const timeCalc = useMemo(() => calculateRemainingTimeMinutes(progress.completedModules, targetModulesSlice, language), [progress.completedModules, targetModulesSlice, language]);
   const levelInfo = useMemo(() => getUserLevelInfo(progress.xp), [progress.xp]);
 
   // Fast O(1) lookups for roadmap layout items
   const groupStartMap = useMemo(() => {
     const map = new Map<number, (typeof PATH_GROUPS)[0]>();
-    PATH_GROUPS.forEach(g => map.set(g.moduleRange[0], g));
+    localizedGroups.forEach(g => map.set(g.moduleRange[0], g));
     return map;
-  }, []);
+  }, [localizedGroups]);
 
   const chestAfterMap = useMemo(() => {
     const map = new Map<number, TreasureChestData>();
-    TREASURE_CHESTS.forEach(c => map.set(c.afterModuleId, c));
+    localizedChests.forEach(c => map.set(c.afterModuleId, c));
     return map;
-  }, []);
+  }, [localizedChests]);
 
   const milestoneAfterMap = useMemo(() => {
     const map = new Map<number, CheckpointMilestone>();
-    CHECKPOINT_MILESTONES.forEach(m => map.set(m.afterModuleId, m));
+    localizedMilestones.forEach(m => map.set(m.afterModuleId, m));
     return map;
-  }, []);
+  }, [localizedMilestones]);
 
   // Highest unlocked or currently active module (null if all completed)
   const isAllModulesCompleted = progress.completedModules.length >= totalModules;
@@ -425,14 +450,14 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         (progress.currentModuleId === 1 ||
           progress.completedModules.includes(progress.currentModuleId - 1))
         ? progress.currentModuleId
-        : (modules.find(m => !progress.completedModules.includes(m.id))?.id || null));
+        : (localizedModules.find(m => !progress.completedModules.includes(m.id))?.id || null));
 
   const currentActiveModule = useMemo(() => {
     if (currentActiveModuleId) {
-      return modules.find(m => m.id === currentActiveModuleId) || modules[0];
+      return localizedModules.find(m => m.id === currentActiveModuleId) || localizedModules[0];
     }
-    return modules.find(m => !progress.completedModules.includes(m.id)) || modules[0];
-  }, [currentActiveModuleId, modules, progress.completedModules]);
+    return localizedModules.find(m => !progress.completedModules.includes(m.id)) || localizedModules[0];
+  }, [currentActiveModuleId, localizedModules, progress.completedModules]);
 
   // Auto-scroll removed so initial load and tab switches never hijack user scrolling.
 
@@ -440,17 +465,21 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
     // Check prerequisite module completion
     const prereqCompleted = progress.completedModules.includes(chest.afterModuleId);
     if (!prereqCompleted) {
-      setLockedTooltip(`Selesaikan Modul ${chest.afterModuleId} terlebih dahulu untuk membuka ${chest.title}!`);
+      setLockedTooltip(
+        en
+          ? `Complete Module ${chest.afterModuleId} first to unlock ${chest.title}!`
+          : `Selesaikan Modul ${chest.afterModuleId} terlebih dahulu untuk membuka ${chest.title}!`
+      );
       setTimeout(() => setLockedTooltip(null), 3500);
       return;
     }
 
-    setUnboxedChest(chest);
+    setUnboxedChestId(chest.id);
   };
 
   const handleClaimChest = (chest: TreasureChestData) => {
     if (allOpenedChestIds.includes(chest.id)) {
-      setUnboxedChest(null);
+      setUnboxedChestId(null);
       return;
     }
 
@@ -459,7 +488,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
     } else if (onAwardXp) {
       onAwardXp(chest.xpReward, chest.title);
     }
-    setUnboxedChest(null);
+    setUnboxedChestId(null);
     setTimeout(() => {
       try {
         confetti({
@@ -472,7 +501,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   };
 
   const handleCheckpointClick = (cp: CheckpointMilestone) => {
-    const targetGroup = PATH_GROUPS.find(
+    const targetGroup = localizedGroups.find(
       (g) => cp.afterModuleId >= g.moduleRange[0] && cp.afterModuleId <= g.moduleRange[1]
     );
     const requiredIds = targetGroup
@@ -485,14 +514,18 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
     if (!isUnlocked) {
       const rangeLabel = targetGroup
-        ? `Modul ${targetGroup.moduleRange[0]}-${targetGroup.moduleRange[1]}`
-        : `Modul ${cp.afterModuleId}`;
-      setLockedTooltip(`Selesaikan ${rangeLabel} terlebih dahulu untuk membuka pencapaian "${cp.levelBadge}"!`);
+        ? `${en ? 'Modules' : 'Modul'} ${targetGroup.moduleRange[0]}-${targetGroup.moduleRange[1]}`
+        : `${en ? 'Module' : 'Modul'} ${cp.afterModuleId}`;
+      setLockedTooltip(
+        en
+          ? `Complete ${rangeLabel} first to unlock "${cp.levelBadge}"!`
+          : `Selesaikan ${rangeLabel} terlebih dahulu untuk membuka pencapaian "${cp.levelBadge}"!`
+      );
       setTimeout(() => setLockedTooltip(null), 3500);
       return;
     }
 
-    setActiveCheckpoint(cp);
+    setActiveCheckpointId(cp.afterModuleId);
     setTimeout(() => {
       try {
         confetti({
@@ -506,7 +539,11 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
   const handleGraduationClick = () => {
     if (completedCount < totalModules) {
-      setLockedTooltip(`Selesaikan seluruh ${totalModules} modul untuk membuka Puncak Kelulusan AI Master! (${completedCount}/${totalModules} Selesai)`);
+      setLockedTooltip(
+        en
+          ? `Complete all ${totalModules} modules to unlock the AI Master Graduation gate! (${completedCount}/${totalModules} Completed)`
+          : `Selesaikan seluruh ${totalModules} modul untuk membuka Puncak Kelulusan AI Master! (${completedCount}/${totalModules} Selesai)`
+      );
       setTimeout(() => setLockedTooltip(null), 4000);
       return;
     }
@@ -535,11 +572,11 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
   const visibleModules = useMemo(
     () =>
       !queryLower
-        ? modules
-        : modules.filter((m) =>
+        ? localizedModules
+        : localizedModules.filter((m) =>
             `${m.title} ${m.subtitle} ${m.badge}`.toLocaleLowerCase().includes(queryLower)
           ),
-    [modules, queryLower]
+    [localizedModules, queryLower]
   );
 
   return (
@@ -568,8 +605,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     <BookOpen className="w-4 h-4 shrink-0" />
                     <span className="truncate">
                       {completedCount === 0
-                        ? `${t('roadmap.start')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`
-                        : `${t('roadmap.continue')}: Modul ${currentActiveModule.id} - ${currentActiveModule.title}`}
+                        ? `${t('roadmap.start')}: ${en ? 'Module' : 'Modul'} ${currentActiveModule.id} - ${currentActiveModule.title}`
+                        : `${t('roadmap.continue')}: ${en ? 'Module' : 'Modul'} ${currentActiveModule.id} - ${currentActiveModule.title}`}
                     </span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
@@ -591,17 +628,10 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   </button>
                 )
               ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const el = document.getElementById('certificate-section');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#13734D] hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer"
-                >
+                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#13734D] dark:text-[#64D6A1] font-bold text-xs">
                   <Award className="w-4 h-4 shrink-0" />
-                  <span>{t('roadmap.claimCertificate')} ({totalModules} {t('roadmap.modulesDoneSuffix')})</span>
-                </button>
+                  <span>{totalModules} {t('roadmap.modulesDoneSuffix')}</span>
+                </span>
               )}
 
               {userTier === 'free' && onOpenUpgradeModal && (
@@ -658,67 +688,47 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
             </div>
             <p className="text-xs text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
               {completedCount >= totalModules
-                ? `Seluruh ${totalModules} modul telah tuntas. Sertifikat dan transkrip kelulusan siap diunduh di bagian bawah halaman.`
+                ? (en
+                    ? `All ${totalModules} modules are complete. Your graduation certificate and transcript are ready to download below.`
+                    : `Seluruh ${totalModules} modul telah tuntas. Sertifikat dan transkrip kelulusan siap diunduh di bagian bawah halaman.`)
                 : userTier === 'free'
-                ? `Status Free Trial (akses Modul 1-3). Upgrade ke Tier 1 atau Tier 2 untuk akses lanjutan & sertifikat resmi.`
+                ? (en
+                    ? 'Free Trial status (Modules 1-3). Upgrade to Tier 1 or Tier 2 for full access & official certificates.'
+                    : 'Status Free Trial (akses Modul 1-3). Upgrade ke Tier 1 atau Tier 2 untuk akses lanjutan & sertifikat resmi.')
                 : hasTier2
-                ? `Selesaikan ${totalModules - completedCount} modul tersisa & kumpulkan capstone untuk sertifikasi CAAI Level 1.`
-                : `Selesaikan ${totalModules - completedCount} modul tersisa untuk menerbitkan sertifikat penyelesaian program.`}
+                ? (en
+                    ? `Complete ${totalModules - completedCount} remaining modules & submit your capstone for CAAI Level 1 certification.`
+                    : `Selesaikan ${totalModules - completedCount} modul tersisa & kumpulkan capstone untuk sertifikasi CAAI Level 1.`)
+                : (en
+                    ? `Complete ${totalModules - completedCount} remaining modules to issue your program completion certificate.`
+                    : `Selesaikan ${totalModules - completedCount} modul tersisa untuk menerbitkan sertifikat penyelesaian program.`)}
             </p>
           </div>
         </div>
       </section>
 
-      {/* UNIFIED TOOLBAR */}
+      {/* STAGE MAP TOOLBAR & SEARCH */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center p-1 rounded-xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] self-start">
-          <button
-            type="button"
-            onClick={() => setViewMode('map')}
-            className={`min-h-[38px] flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              viewMode === 'map'
-                ? 'bg-[#17212F] text-white dark:bg-[#FFB034] dark:text-[#17212F]'
-                : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
-            }`}
-          >
-            <MapIcon className="w-4 h-4" />
-            <span>{t('roadmap.stageMapView')}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('grid')}
-            className={`min-h-[38px] flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              viewMode === 'grid'
-                ? 'bg-[#17212F] text-white dark:bg-[#FFB034] dark:text-[#17212F]'
-                : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
-            }`}
-          >
-            <LayoutGrid className="w-4 h-4" />
-            <span>{t('roadmap.gridView')}</span>
-          </button>
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-bold text-[#17212F] dark:text-white">
+            {t('roadmap.stageMapView')}
+          </h2>
+          <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]">
+            {totalModules} {en ? 'Modules' : 'Modul'}
+          </span>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
-          {onOpenGlossary && (
-            <button
-              type="button"
-              onClick={onOpenGlossary}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] hover:border-[#A94F00] dark:hover:border-[#FFB034] focus-visible:outline-2 focus-visible:outline-[#A94F00] text-xs font-bold text-[#17212F] dark:text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-colors shrink-0"
-            >
-              <BookOpen className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
-              <span>Glosarium (20 Modul)</span>
-            </button>
-          )}
-          <div className="w-full sm:w-80 relative">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569] dark:text-[#C0CAD8]" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder={t('roadmap.searchPlaceholder')}
-              className="w-full min-h-[44px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl pl-10 pr-4 py-2 text-xs sm:text-[13px] text-[#17212F] dark:text-white placeholder-[#475569] dark:placeholder-[#C0CAD8] focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] dark:focus-visible:outline-[#FFC15C] focus:border-[#A94F00] dark:focus:border-[#FFC15C] transition-colors"
-            />
-          </div>
+        <div className="w-full sm:w-80 relative">
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569] dark:text-[#C0CAD8]" />
+          <input
+            id="roadmap-module-search"
+            name="roadmap-module-search"
+            type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder={t('roadmap.searchPlaceholder')}
+            className="w-full min-h-[44px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-xl pl-10 pr-4 py-2 text-xs sm:text-[13px] text-[#17212F] dark:text-white placeholder-[#475569] dark:placeholder-[#C0CAD8] focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] dark:focus-visible:outline-[#FFC15C] focus:border-[#A94F00] dark:focus:border-[#FFC15C] transition-colors"
+          />
         </div>
       </div>
 
@@ -734,51 +744,37 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
       {/* Main Content */}
       <div className="space-y-8">
-        {/* GRID / HEATMAP VIEW */}
-        {viewMode === 'grid' && (
-          <Suspense fallback={<WidgetSkeleton />}>
-            <KnowledgeHeatmap
-              modules={modules}
-              progress={progress}
-              onSelectModule={onSelectModule}
-              onIncrementRevisit={onIncrementRevisit}
-              searchQuery={searchQuery}
-              canAccessModule={canAccessModule}
-              onOpenUpgradeModal={onOpenUpgradeModal}
-            />
-          </Suspense>
-        )}
-
         {/* GAME-LIKE STAGE PROGRESSION MAP (MINIMALIST MODERN) */}
-        {viewMode === 'map' && (
-          queryLower.length > 0 ? (
+        {queryLower.length > 0 ? (
             <div className="space-y-4">
               {visibleModules.length === 0 ? (
                 <div className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-10 text-center space-y-3">
                   <p className="text-sm font-bold text-[#17212F] dark:text-white">
-                    Tidak ada stage yang cocok dengan "{searchQuery}"
+                    {en ? `No stages match "${searchQuery}"` : `Tidak ada stage yang cocok dengan "${searchQuery}"`}
                   </p>
                   <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
-                    Coba kata kunci lain seperti Prompting, Gemini, Claude, Etika, atau NotebookLM.
+                    {en
+                      ? 'Try another keyword like Prompting, Gemini, Claude, Ethics, or NotebookLM.'
+                      : 'Coba kata kunci lain seperti Prompting, Gemini, Claude, Etika, atau NotebookLM.'}
                   </p>
                   <button
                     type="button"
                     onClick={() => onSearchChange('')}
                     className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold transition-colors cursor-pointer"
                   >
-                    Tampilkan Semua Stage
+                    {t('roadmap.showAllStages')}
                   </button>
                 </div>
               ) : (
                 visibleModules.map((module) => {
-                  const fullIndex = modules.findIndex((m) => m.id === module.id);
+                  const fullIndex = localizedModules.findIndex((m) => m.id === module.id);
                   const isCompleted = progress.completedModules.includes(module.id);
                   const isCurrent = currentActiveModuleId !== null && module.id === currentActiveModuleId && !isCompleted;
                   const isFreeTrialLocked = !canAccessModule(module.id);
                   const isLocked =
                     !isLocalDevEnv &&
                     fullIndex > 0 &&
-                    !progress.completedModules.includes(modules[fullIndex - 1].id) &&
+                    !progress.completedModules.includes(localizedModules[fullIndex - 1].id) &&
                     !isCurrent &&
                     !isCompleted;
 
@@ -788,16 +784,24 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       type="button"
                       onClick={() => {
                         if (!isLocalDevEnv && progress.isExpired && userTier !== 'free') {
-                          setLockedTooltip('Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.');
+                          setLockedTooltip(
+                            en
+                              ? 'Your 6-month module access period has ended. Your graduation certificate and transcript remain valid for life at the bottom of this page.'
+                              : 'Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.'
+                          );
                           setTimeout(() => setLockedTooltip(null), 4500);
                         } else if (isFreeTrialLocked) {
-                          onOpenUpgradeModal ? onOpenUpgradeModal(module.id) : setLockedTooltip('Status Free Trial dapat mengakses Stage 1 hingga Stage 3.');
+                          onOpenUpgradeModal ? onOpenUpgradeModal(module.id) : setLockedTooltip(en ? 'Free Trial unlocks Stage 1 through Stage 3.' : 'Status Free Trial dapat mengakses Stage 1 hingga Stage 3.');
                         } else if (isLocked) {
-                          const prevModule = modules[fullIndex - 1];
-                          setLockedTooltip(`Selesaikan Stage ${prevModule.id} (${prevModule.title}) terlebih dahulu.`);
+                          const prevModule = localizedModules[fullIndex - 1];
+                          setLockedTooltip(
+                            en
+                              ? `Complete Stage ${prevModule.id} (${prevModule.title}) first.`
+                              : `Selesaikan Stage ${prevModule.id} (${prevModule.title}) terlebih dahulu.`
+                          );
                           setTimeout(() => setLockedTooltip(null), 3500);
                         } else {
-                          setSelectedNodeModule(module);
+                          setSelectedNodeModuleId(module.id);
                         }
                       }}
                       className="w-full text-left rounded-[18px] p-4 sm:p-5 bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] hover:border-[#94A3B8] dark:hover:border-[#475569] flex items-center justify-between gap-4 transition-colors cursor-pointer"
@@ -829,8 +833,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           ) : (
             <div className="max-w-2xl mx-auto rounded-[24px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] px-4 sm:px-8 py-7 sm:py-9">
               <div className="flex flex-col items-center">
-                {PATH_GROUPS.map((group) => {
-                  const groupModules = modules.filter(
+                {localizedGroups.map((group) => {
+                  const groupModules = localizedModules.filter(
                     (m) => m.id >= group.moduleRange[0] && m.id <= group.moduleRange[1]
                   );
 
@@ -867,7 +871,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       {/* Stage Nodes & Curved Connectors */}
                       <div className="w-full flex flex-col items-center">
                         {groupModules.map((module, idxInGroup) => {
-                          const fullIndex = modules.findIndex((m) => m.id === module.id);
+                          const fullIndex = localizedModules.findIndex((m) => m.id === module.id);
                           const isCompleted = progress.completedModules.includes(module.id);
                           const isCurrent =
                             currentActiveModuleId !== null &&
@@ -877,7 +881,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                           const isLocked =
                             !isLocalDevEnv &&
                             fullIndex > 0 &&
-                            !progress.completedModules.includes(modules[fullIndex - 1].id) &&
+                            !progress.completedModules.includes(localizedModules[fullIndex - 1].id) &&
                             !isCurrent &&
                             !isCompleted;
 
@@ -903,7 +907,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                           const handleStageClick = () => {
                             if (!isLocalDevEnv && progress.isExpired && userTier !== 'free') {
                               setLockedTooltip(
-                                'Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.'
+                                en
+                                  ? 'Your 6-month module access period has ended. Your graduation certificate and transcript remain valid for life at the bottom of this page.'
+                                  : 'Masa aktif akses modul telah berakhir (6 bulan). Sertifikat dan transkrip kelulusan Anda tetap berlaku seumur hidup dan dapat dicetak pada bagian bawah halaman.'
                               );
                               setTimeout(() => setLockedTooltip(null), 4500);
                             } else if (isFreeTrialLocked) {
@@ -911,18 +917,22 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                 onOpenUpgradeModal(module.id);
                               } else {
                                 setLockedTooltip(
-                                  'Status Free Trial dapat mengakses Stage 1 hingga Stage 3. Silakan upgrade ke Tier 1 atau Tier 2.'
+                                  en
+                                    ? 'Free Trial unlocks Stage 1 through Stage 3. Please upgrade to Tier 1 or Tier 2.'
+                                    : 'Status Free Trial dapat mengakses Stage 1 hingga Stage 3. Silakan upgrade ke Tier 1 atau Tier 2.'
                                 );
                                 setTimeout(() => setLockedTooltip(null), 3500);
                               }
                             } else if (isLocked) {
-                              const prevModule = modules[fullIndex - 1];
+                              const prevModule = localizedModules[fullIndex - 1];
                               setLockedTooltip(
-                                `Selesaikan Stage ${prevModule.id} (${prevModule.title}) terlebih dahulu.`
+                                en
+                                  ? `Complete Stage ${prevModule.id} (${prevModule.title}) first.`
+                                  : `Selesaikan Stage ${prevModule.id} (${prevModule.title}) terlebih dahulu.`
                               );
                               setTimeout(() => setLockedTooltip(null), 3500);
                             } else {
-                              setSelectedNodeModule(module);
+                              setSelectedNodeModuleId(module.id);
                             }
                           };
 
@@ -967,7 +977,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                               >
                                 {isCurrent && (
                                   <span className="mb-2 px-3 py-1 rounded-full bg-[#17212F] dark:bg-[#FFB034] text-white dark:text-[#17212F] text-[11px] font-bold">
-                                    {completedCount === 0 && module.id === 1 ? 'Mulai Di Sini' : 'Sedang Dipelajari'}
+                                    {completedCount === 0 && module.id === 1
+                                      ? (en ? 'Start Here' : 'Mulai Di Sini')
+                                      : (en ? 'In Progress' : 'Sedang Dipelajari')}
                                   </span>
                                 )}
 
@@ -1045,7 +1057,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                       ? module.id <= 10
                                         ? 'Tier 1'
                                         : 'Tier 2'
-                                      : `${module.estimatedMinutes} mnt`}
+                                      : `${module.estimatedMinutes} ${en ? 'min' : 'mnt'}`}
                                   </span>
                                 </button>
                               </div>
@@ -1139,13 +1151,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                                           <span className="text-xs text-[#475569] dark:text-[#C0CAD8]">
                                             {isMilestoneUnlocked ? (
                                               <>
-                                                Lencana terbuka:{' '}
+                                                {en ? 'Badge unlocked:' : 'Lencana terbuka:'}{' '}
                                                 <strong className="text-[#A94F00] dark:text-[#FFC15C]">
                                                   {milestoneAfter.levelBadge}
                                                 </strong>
                                               </>
                                             ) : (
-                                              `Terkunci · Selesaikan Modul ${group.moduleRange[0]}-${group.moduleRange[1]}`
+                                              en
+                                                ? `Locked · Complete Modules ${group.moduleRange[0]}-${group.moduleRange[1]}`
+                                                : `Terkunci · Selesaikan Modul ${group.moduleRange[0]}-${group.moduleRange[1]}`
                                             )}
                                           </span>
                                         </div>
@@ -1201,7 +1215,6 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 </div>
               </div>
             </div>
-          )
         )}
 
         {/* CERTIFICATION & GRADUATION SECTION */}
@@ -1232,19 +1245,25 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                         ? 'Program Tier 2 VIP Master'
                         : userTier === 'tier1'
                         ? 'Program Tier 1 Basic'
-                        : 'Free Trial · Sertifikat Tersedia Mulai Tier 1'} · {completedCount}/{requiredModulesCount} Modul ({certPercent}%)
+                        : (en ? 'Free Trial · Certificates Start at Tier 1' : 'Free Trial · Sertifikat Tersedia Mulai Tier 1')} · {completedCount}/{requiredModulesCount} {en ? 'Modules' : 'Modul'} ({certPercent}%)
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white tracking-tight">
                       {isFullyCompleted
-                        ? `Sertifikasi Kelulusan Resmi (${requiredModulesCount} Modul Selesai)`
+                        ? (en ? `Official Graduation Certification (${requiredModulesCount} Modules Completed)` : `Sertifikasi Kelulusan Resmi (${requiredModulesCount} Modul Selesai)`)
                         : t('roadmap.certTitle')}
                     </h3>
                     <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] max-w-2xl leading-relaxed">
                       {userTier === 'free'
-                        ? 'Sertifikat kelulusan tersedia mulai Paket Tier 1 (10 Modul) dan Tier 2 (20 Modul + Capstone). Upgrade paket Anda untuk membuka akses penuh.'
+                        ? (en
+                            ? 'Graduation certificates are available starting with Tier 1 (10 Modules) and Tier 2 (20 Modules + Capstone). Upgrade your plan for full access.'
+                            : 'Sertifikat kelulusan tersedia mulai Paket Tier 1 (10 Modul) dan Tier 2 (20 Modul + Capstone). Upgrade paket Anda untuk membuka akses penuh.')
                         : isFullyCompleted
-                        ? 'Seluruh kurikulum telah selesai. Anda dapat mencetak sertifikat digital dan transkrip akademik terakreditasi.'
-                        : `Selesaikan ${requiredModulesCount - completedCount} modul tersisa untuk membuka penerbitan sertifikat digital dan transkrip akademik.`}
+                        ? (en
+                            ? 'The entire curriculum is complete. You can print your accredited digital certificate and academic transcript.'
+                            : 'Seluruh kurikulum telah selesai. Anda dapat mencetak sertifikat digital dan transkrip akademik terakreditasi.')
+                        : (en
+                            ? `Complete ${requiredModulesCount - completedCount} remaining modules to unlock your digital certificate and academic transcript.`
+                            : `Selesaikan ${requiredModulesCount - completedCount} modul tersisa untuk membuka penerbitan sertifikat digital dan transkrip akademik.`)}
                     </p>
                   </div>
                 </div>
@@ -1260,9 +1279,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       <span>
                         {hasTier2
                           ? isCapApproved
-                            ? 'Cetak Sertifikat CAAI'
-                            : 'Unduh Sertifikat Completion (20 JP)'
-                          : 'Unduh Sertifikat & Transkrip (10 JP)'}
+                            ? (en ? 'Print CAAI Certificate' : 'Cetak Sertifikat CAAI')
+                            : (en ? 'Download Completion Certificate (20 JP)' : 'Unduh Sertifikat Completion (20 JP)')
+                          : (en ? 'Download Certificate & Transcript (10 JP)' : 'Unduh Sertifikat & Transkrip (10 JP)')}
                       </span>
                     </button>
 
@@ -1273,10 +1292,10 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                         className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs hover:border-[#94A3B8] transition-colors cursor-pointer"
                       >
                         {isCapRevision
-                          ? 'Perbaiki Capstone'
+                          ? (en ? 'Revise Capstone' : 'Perbaiki Capstone')
                           : isCapInReview
-                          ? 'Status Review Capstone'
-                          : 'Kumpulkan Capstone CAAI'}
+                          ? (en ? 'Capstone Review Status' : 'Status Review Capstone')
+                          : (en ? 'Submit CAAI Capstone' : 'Kumpulkan Capstone CAAI')}
                       </button>
                     )}
                   </div>
@@ -1304,16 +1323,16 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
               {isFullyCompleted && hasTier2 && capTitle && (
                 <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#C0CAD8]">
                   <span>
-                    Proyek Capstone: <strong className="text-[#17212F] dark:text-white">"{capTitle}"</strong>
+                    {en ? 'Capstone Project:' : 'Proyek Capstone:'} <strong className="text-[#17212F] dark:text-white">"{capTitle}"</strong>
                   </span>
                   {progress.capstoneScore != null && (
                     <span className="font-bold text-[#13734D] dark:text-[#64D6A1]">
-                      Nilai Evaluasi: {progress.capstoneScore}/100
+                      {en ? `Evaluation Score: ${progress.capstoneScore}/100` : `Nilai Evaluasi: ${progress.capstoneScore}/100`}
                     </span>
                   )}
                   {isCapRevision && progress.capstoneNotes && (
                     <span className="text-rose-600 dark:text-rose-400">
-                      Catatan Mentor: "{progress.capstoneNotes}"
+                      {en ? `Mentor Notes: "${progress.capstoneNotes}"` : `Catatan Mentor: "${progress.capstoneNotes}"`}
                     </span>
                   )}
                 </div>
@@ -1326,7 +1345,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       {selectedNodeModule && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80"
-          onClick={() => setSelectedNodeModule(null)}
+          onClick={() => setSelectedNodeModuleId(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -1334,8 +1353,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           >
               <button
                 type="button"
-                aria-label="Tutup dialog"
-                onClick={() => setSelectedNodeModule(null)}
+                aria-label={en ? 'Close dialog' : 'Tutup dialog'}
+                onClick={() => setSelectedNodeModuleId(null)}
                 className="absolute top-4 right-4 min-h-[40px] min-w-[40px] flex items-center justify-center text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -1343,7 +1362,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
               <div className="space-y-1.5 pr-8">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C]">
-                  <span>Modul {selectedNodeModule.id}</span>
+                  <span>{en ? `Module ${selectedNodeModule.id}` : `Modul ${selectedNodeModule.id}`}</span>
                   <span aria-hidden="true">·</span>
                   <span>{selectedNodeModule.badge}</span>
                 </div>
@@ -1359,9 +1378,9 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   {selectedNodeModule.content.overview.tagline}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#475569] dark:text-[#C0CAD8] pt-2 border-t border-[#D7DEE7] dark:border-[#344154] text-[11px] font-medium">
-                  <span>Estimasi: {selectedNodeModule.estimatedMinutes} menit</span>
-                  <span>Kuis: 10 soal (bank 15)</span>
-                  <span>Hadiah: +100 XP</span>
+                  <span>{en ? `Est.: ${selectedNodeModule.estimatedMinutes} min` : `Estimasi: ${selectedNodeModule.estimatedMinutes} menit`}</span>
+                  <span>{en ? 'Quiz: 10 questions (15 bank)' : 'Kuis: 10 soal (bank 15)'}</span>
+                  <span>{en ? 'Reward: +100 XP' : 'Hadiah: +100 XP'}</span>
                 </div>
               </div>
 
@@ -1369,7 +1388,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 type="button"
                 onClick={() => {
                   const id = selectedNodeModule.id;
-                  setSelectedNodeModule(null);
+                  setSelectedNodeModuleId(null);
                   if (!canAccessModule(id)) {
                     if (onOpenUpgradeModal) {
                       onOpenUpgradeModal(id);
@@ -1397,7 +1416,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
         return (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70"
-            onClick={() => setUnboxedChest(null)}
+            onClick={() => setUnboxedChestId(null)}
           >
             <div
               onClick={(e) => e.stopPropagation()}
@@ -1405,8 +1424,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
             >
                 <button
                   type="button"
-                  aria-label="Tutup modal bonus"
-                  onClick={() => setUnboxedChest(null)}
+                  aria-label={en ? 'Close bonus modal' : 'Tutup modal bonus'}
+                  onClick={() => setUnboxedChestId(null)}
                   className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
@@ -1422,7 +1441,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
                 <div className="space-y-1">
                   <span className={`text-xs font-bold ${isClaimed ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`}>
-                    {isClaimed ? 'Bonus Telah Diklaim' : 'Bonus Toolkit'}
+                    {isClaimed ? (en ? 'Bonus Claimed' : 'Bonus Telah Diklaim') : 'Bonus Toolkit'}
                   </span>
                   <h3 className="text-xl font-bold text-[#17212F] dark:text-white">{unboxedChest.title}</h3>
                   <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8]">
@@ -1439,7 +1458,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                         ? 'bg-emerald-50 text-[#13734D] dark:bg-emerald-950/50 dark:text-[#64D6A1]'
                         : 'bg-amber-50 text-[#A94F00] dark:bg-amber-950/50 dark:text-[#FFC15C]'
                     }`}>
-                      {isClaimed ? `Diklaim (+${unboxedChest.xpReward} XP)` : `+${unboxedChest.xpReward} XP`}
+                      {isClaimed ? (en ? `Claimed (+${unboxedChest.xpReward} XP)` : `Diklaim (+${unboxedChest.xpReward} XP)`) : `+${unboxedChest.xpReward} XP`}
                     </span>
                   </div>
 
@@ -1448,7 +1467,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   </p>
 
                   <div className="space-y-1 pt-1">
-                    <span className="font-bold text-[#17212F] dark:text-white block">Tips Praktis:</span>
+                    <span className="font-bold text-[#17212F] dark:text-white block">{en ? 'Practical Tips:' : 'Tips Praktis:'}</span>
                     <ul className="list-disc list-inside space-y-1 text-[#475569] dark:text-[#C0CAD8]">
                       {unboxedChest.miniTutorial.keyTips.map((tip, idx) => (
                         <li key={idx}>{tip}</li>
@@ -1457,7 +1476,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   </div>
 
                   <div className="p-3 rounded-lg bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] font-mono text-[11px] text-[#17212F] dark:text-[#F1F5F9] select-all">
-                    <span className="text-[10px] text-[#475569] dark:text-[#C0CAD8] font-sans block mb-1">Contoh Prompt:</span>
+                    <span className="text-[10px] text-[#475569] dark:text-[#C0CAD8] font-sans block mb-1">{en ? 'Sample Prompt:' : 'Contoh Prompt:'}</span>
                     {unboxedChest.miniTutorial.samplePrompt}
                   </div>
                 </div>
@@ -1466,7 +1485,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   type="button"
                   onClick={() => {
                     if (isClaimed) {
-                      setUnboxedChest(null);
+                      setUnboxedChestId(null);
                     } else {
                       handleClaimChest(unboxedChest);
                     }
@@ -1477,7 +1496,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       : 'bg-[#FFB034] hover:bg-amber-400 text-[#17212F]'
                   }`}
                 >
-                  {isClaimed ? 'Tutup Tutorial' : `Klaim Bonus (+${unboxedChest.xpReward} XP)`}
+                  {isClaimed ? (en ? 'Close Tutorial' : 'Tutup Tutorial') : (en ? `Claim Bonus (+${unboxedChest.xpReward} XP)` : `Klaim Bonus (+${unboxedChest.xpReward} XP)`)}
                 </button>
             </div>
           </div>
@@ -1488,7 +1507,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       {activeCheckpoint && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212F]/70"
-          onClick={() => setActiveCheckpoint(null)}
+          onClick={() => setActiveCheckpointId(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -1496,8 +1515,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           >
               <button
                 type="button"
-                aria-label="Tutup modal checkpoint"
-                onClick={() => setActiveCheckpoint(null)}
+                aria-label={en ? 'Close checkpoint modal' : 'Tutup modal checkpoint'}
+                onClick={() => setActiveCheckpointId(null)}
                 className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -1509,7 +1528,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
               <div className="space-y-1.5">
                 <span className="text-xs font-bold text-[#A94F00] dark:text-[#FFC15C] block">
-                  Pencapaian Tahap
+                  {en ? 'Stage Achievement' : 'Pencapaian Tahap'}
                 </span>
                 <h3 className="text-xl font-bold text-[#17212F] dark:text-white">{activeCheckpoint.title}</h3>
                 <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
@@ -1519,15 +1538,15 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
               <div className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#13734D] dark:text-[#64D6A1] flex items-center justify-center gap-2">
                 <Award className="w-4 h-4" />
-                <span>Lencana: {activeCheckpoint.levelBadge}</span>
+                <span>{en ? 'Badge:' : 'Lencana:'} {activeCheckpoint.levelBadge}</span>
               </div>
 
               <button
                 type="button"
-                onClick={() => setActiveCheckpoint(null)}
+                onClick={() => setActiveCheckpointId(null)}
                 className="w-full min-h-[44px] py-3 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs transition-colors cursor-pointer"
               >
-                Lanjutkan Belajar
+                {en ? 'Continue Learning' : 'Lanjutkan Belajar'}
               </button>
           </div>
         </div>
@@ -1545,7 +1564,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
           >
               <button
                 type="button"
-                aria-label="Tutup pratinjau sertifikat"
+                aria-label={en ? 'Close certificate preview' : 'Tutup pratinjau sertifikat'}
                 onClick={() => setShowGraduationModal(false)}
                 className="absolute top-4 right-4 p-2 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#222D3D] transition-colors cursor-pointer"
               >
@@ -1561,7 +1580,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       <span className="text-[11px] font-bold text-[#FFC15C] block">
                         AI Navigator Academy
                       </span>
-                      <span className="text-xs font-bold text-white">Sertifikat Kelulusan Resmi</span>
+                      <span className="text-xs font-bold text-white">{en ? 'Official Graduation Certificate' : 'Sertifikat Kelulusan Resmi'}</span>
                     </div>
                   </div>
                   <span className="text-[11px] font-bold px-3 py-1 rounded-md bg-[#FFB034] text-[#17212F] shrink-0">
@@ -1570,19 +1589,23 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 </div>
 
                 <div className="py-3 space-y-2">
-                  <span className="text-xs text-[#C0CAD8] block">Sertifikat ini diberikan kepada:</span>
+                  <span className="text-xs text-[#C0CAD8] block">{en ? 'This certificate is awarded to:' : 'Sertifikat ini diberikan kepada:'}</span>
                   <h2 className="text-2xl sm:text-3xl font-bold text-[#FFC15C] tracking-tight">
-                    Praktisi LLM Master
+                    {en ? 'LLM Master Practitioner' : 'Praktisi LLM Master'}
                   </h2>
                   <p className="text-xs text-[#C0CAD8] max-w-lg mx-auto leading-relaxed">
-                    Atas penyelesaian seluruh <strong className="text-white">20 Modul Pembelajaran AI Navigator</strong> serta asesmen interaktif pada program AI Navigator.
+                    {en ? (
+                      <>For completing all <strong className="text-white">20 AI Navigator Learning Modules</strong> and interactive assessments in the AI Navigator program.</>
+                    ) : (
+                      <>Atas penyelesaian seluruh <strong className="text-white">20 Modul Pembelajaran AI Navigator</strong> serta asesmen interaktif pada program AI Navigator.</>
+                    )}
                   </p>
                 </div>
 
                 {/* Certificate Stats Grid */}
                 <div className="grid grid-cols-3 gap-2 py-3 bg-[#1A2230] rounded-xl border border-[#344154] text-xs">
                   <div>
-                    <span className="text-[11px] text-[#C0CAD8] block">Modul Selesai</span>
+                    <span className="text-[11px] text-[#C0CAD8] block">{en ? 'Modules Completed' : 'Modul Selesai'}</span>
                     <strong className="text-[#FFC15C] font-bold text-base tabular-nums">{totalModules}/{totalModules}</strong>
                   </div>
                   <div>
@@ -1590,21 +1613,21 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     <strong className="text-[#FFC15C] font-bold text-base tabular-nums">{progress.xp} XP</strong>
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#C0CAD8] block">Status Gelar</span>
+                    <span className="text-[11px] text-[#C0CAD8] block">{en ? 'Title Earned' : 'Status Gelar'}</span>
                     <strong className="text-[#64D6A1] font-bold text-base">AI Master</strong>
                   </div>
                 </div>
 
                 <div className="flex justify-between items-center text-[11px] text-[#C0CAD8] pt-2 border-t border-[#344154]">
-                  <span>ID Verifikasi: AINAV-2026-M18-CERT</span>
-                  <span>Diterbitkan: 3 Desember 2026</span>
+                  <span>{en ? 'Verification ID: AINAV-2026-M18-CERT' : 'ID Verifikasi: AINAV-2026-M18-CERT'}</span>
+                  <span>{en ? 'Issued: Dec 3, 2026' : 'Diterbitkan: 3 Desember 2026'}</span>
                 </div>
               </div>
 
               {/* Action Buttons */}
               {certDownloadedNotice && (
                 <p className="text-xs font-semibold text-[#13734D] dark:text-[#64D6A1] text-center">
-                  Sertifikat Digital berhasil diunduh dalam format PNG.
+                  {en ? 'Digital Certificate downloaded in PNG format.' : 'Sertifikat Digital berhasil diunduh dalam format PNG.'}
                 </p>
               )}
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -1631,25 +1654,37 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       
                       ctx.fillStyle = '#ffffff';
                       ctx.font = 'bold 36px Arial';
-                      ctx.fillText('SERTIFIKAT KELULUSAN RESMI', canvas.width / 2, 160);
+                      ctx.fillText(en ? 'OFFICIAL GRADUATION CERTIFICATE' : 'SERTIFIKAT KELULUSAN RESMI', canvas.width / 2, 160);
                       
                       ctx.fillStyle = '#94a3b8';
                       ctx.font = '16px Arial';
-                      ctx.fillText('Diberikan kepada:', canvas.width / 2, 250);
+                      ctx.fillText(en ? 'Awarded to:' : 'Diberikan kepada:', canvas.width / 2, 250);
                       
                       ctx.fillStyle = '#fcd34d';
                       ctx.font = 'bold 48px Arial';
-                      ctx.fillText('Praktisi LLM Master', canvas.width / 2, 320);
+                      ctx.fillText(en ? 'LLM Master Practitioner' : 'Praktisi LLM Master', canvas.width / 2, 320);
                       
                       ctx.fillStyle = '#94a3b8';
                       ctx.font = '14px Arial';
-                      ctx.fillText('Atas keberhasilan menyelesaikan seluruh 20 Modul Pembelajaran AI Interaktif,', canvas.width / 2, 400);
-                      ctx.fillText('mengumpulkan seluruh Peti Karun Spesialis, dan meraih nilai kuis tertinggi.', canvas.width / 2, 430);
+                      ctx.fillText(
+                        en
+                          ? 'For successfully completing all 20 Interactive AI Learning Modules,'
+                          : 'Atas keberhasilan menyelesaikan seluruh 20 Modul Pembelajaran AI Interaktif,',
+                        canvas.width / 2,
+                        400
+                      );
+                      ctx.fillText(
+                        en
+                          ? 'collecting every Specialist Treasure Chest, and earning top quiz scores.'
+                          : 'mengumpulkan seluruh Peti Karun Spesialis, dan meraih nilai kuis tertinggi.',
+                        canvas.width / 2,
+                        430
+                      );
                       
                       ctx.fillStyle = '#64748b';
                       ctx.font = '12px Arial';
-                      ctx.fillText('ID Verifikasi: AINAV-2026-M18-CERT', canvas.width / 2, 520);
-                      ctx.fillText('Diterbitkan: 3 Desember 2026', canvas.width / 2, 540);
+                      ctx.fillText(en ? 'Verification ID: AINAV-2026-M18-CERT' : 'ID Verifikasi: AINAV-2026-M18-CERT', canvas.width / 2, 520);
+                      ctx.fillText(en ? 'Issued: Dec 3, 2026' : 'Diterbitkan: 3 Desember 2026', canvas.width / 2, 540);
                       
                       const dataUrl = canvas.toDataURL('image/png');
                       const link = document.createElement('a');
@@ -1664,14 +1699,14 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Unduh Sertifikat Digital (PNG)</span>
+                  <span>{en ? 'Download Digital Certificate (PNG)' : 'Unduh Sertifikat Digital (PNG)'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowGraduationModal(false)}
                   className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs transition-colors cursor-pointer"
                 >
-                  Tutup
+                  {en ? 'Close' : 'Tutup'}
                 </button>
               </div>
           </div>
