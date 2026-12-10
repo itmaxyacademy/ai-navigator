@@ -495,7 +495,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                 <Save className="w-3.5 h-3.5" />
               )}
               <span className="hidden sm:inline">
-                {syncState === 'saving' ? (en ? 'Saving...' : 'Menyimpan...') : (en ? 'Save to Cloud' : 'Simpan ke Database')}
+                {syncState === 'saving' ? (en ? 'Saving...' : 'Menyimpan...') : (en ? 'Save Note' : 'Simpan Catatan')}
               </span>
               <span className="sm:hidden">{en ? 'Save' : 'Simpan'}</span>
             </button>
@@ -807,7 +807,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                           {syncState === 'cloud' ? (
                             <>
                               <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
-                              <span>{en ? `Saved to Cloud (${lastSyncTime})` : `Tersimpan ke Database (${lastSyncTime})`}</span>
+                              <span>{en ? `Note Saved (${lastSyncTime})` : `Catatan Tersimpan (${lastSyncTime})`}</span>
                             </>
                           ) : syncState === 'local' ? (
                             <>
