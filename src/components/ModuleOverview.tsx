@@ -10,8 +10,8 @@ import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { FormattedOutput } from './FormattedOutput';
 import { ConceptVisualWidget } from './ConceptVisualWidget';
-import { LessonSectionDiagram } from './LessonSectionDiagram';
 import { ModuleFlipCards } from './ModuleFlipCards';
+import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 
@@ -57,12 +57,12 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   const overviewQuestion = getSectionCheckpointQuestion(module, 'overview', language);
   const isRCTFA = module.id === 7;
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
-  const [showAllChapters, setShowAllChapters] = useState(false);
+  const [showAllChapters, setShowAllChapters] = useState(true);
   const chapterPanelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setActiveChapterIdx(0);
-    setShowAllChapters(false);
+    setShowAllChapters(true);
   }, [module.id]);
 
   const sections = overview.lessonSections || [];
@@ -104,34 +104,18 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
           text={overview.description}
           className="text-[15px] sm:text-base text-[#475569] dark:text-[#C0CAD8] leading-[1.7]"
         />
-
-        <p className="text-xs sm:text-[13px] font-medium text-[#475569] dark:text-[#C0CAD8] bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] rounded-xl px-3.5 py-2.5">
-          {language === 'en'
-            ? `Flow of this module: observe the visual map below -> review Core Concepts (01) -> read the sequential Deep Dive (02) -> apply the Practical Summary (03) -> pass the Checkpoint (04) to unlock Practice.`
-            : `Alur belajar modul ini: amati peta visual di bawah -> pahami Konsep Utama (01) -> telusuri Pendalaman berurutan (02) -> cek Ringkasan Praktis (03) -> selesaikan Uji Ingatan & Checkpoint (04) untuk membuka ruang praktik.`}
-        </p>
       </header>
 
       {/* Contextual Pure-Code Animation & Interactive Visual Explorer */}
       <ConceptVisualWidget moduleId={module.id} />
 
-      {/* Core Concepts: Structured Hierarchy Tree */}
-      <section className="space-y-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] tabular-nums">
-              01
-            </span>
-            <h2 className="text-xl font-bold text-[#17212F] dark:text-white shrink-0">
-              {t('overview.keyConcepts')}
-            </h2>
-            <div className="flex-1 h-px bg-[#D7DEE7] dark:bg-[#344154]" aria-hidden="true" />
-          </div>
-          <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] pl-9">
-            {language === 'en'
-              ? `From the visual overview above, start with these ${overview.keyAdvantages.length} core pillars before diving into the detailed chapters below.`
-              : `Dari gambaran visual di atas, kenali terlebih dahulu ${overview.keyAdvantages.length} pilar inti berikut sebelum masuk ke pembahasan mendalam.`}
-          </p>
+      {/* Unified Single "Materi" Section */}
+      <section aria-label={language === 'en' ? 'Lesson Material' : 'Materi'} className="space-y-6">
+        <div className="flex items-center gap-3">
+          <h2 className="text-xl font-bold text-[#17212F] dark:text-white shrink-0">
+            {language === 'en' ? 'Lesson Material' : 'Materi'}
+          </h2>
+          <div className="flex-1 h-px bg-[#D7DEE7] dark:bg-[#344154]" aria-hidden="true" />
         </div>
 
         {(() => {
@@ -218,38 +202,9 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
             </div>
           );
         })()}
-      </section>
-
-      {/* Deep Dive Lesson Chapters: Connected Stepper + Timeline */}
+      {/* Deep Dive Lesson Chapters (inside same Materi flow) */}
       {sections.length > 0 && (
-        <section ref={chapterPanelRef} className="space-y-4 scroll-mt-20">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] tabular-nums shrink-0">
-                02
-              </span>
-              <div className="space-y-0.5 min-w-0">
-                <h2 className="text-xl font-bold text-[#17212F] dark:text-white">
-                  {t('overview.deepDiveTitle')}
-                </h2>
-                <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8]">
-                  {language === 'en'
-                    ? `Breaking down the core concepts above into ${sections.length} connected parts.`
-                    : `Membedah konsep utama di Bagian 01 menjadi ${sections.length} bagian yang saling menyambung dari awal sampai akhir.`}
-                </p>
-              </div>
-            </div>
-
-            {sections.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setShowAllChapters((v) => !v)}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#94A3B8] transition-colors cursor-pointer shrink-0"
-              >
-                {showAllChapters ? t('overview.stepMode') : `${t('overview.allMode')} (${sections.length})`}
-              </button>
-            )}
-          </div>
+        <div ref={chapterPanelRef} className="space-y-4 scroll-mt-20">
 
           {!showAllChapters && sections.length > 1 && (
             <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-3.5 sm:p-4 space-y-3">
@@ -393,8 +348,6 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
                   </div>
                 </div>
 
-                <LessonSectionDiagram moduleId={module.id} sectionIndex={idx} />
-
                 <FormattedOutput
                   text={sec.content}
                   className="text-[15px] sm:text-[15.5px] text-[#475569] dark:text-[#C0CAD8]"
@@ -452,115 +405,29 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
               </section>
             ))}
           </div>
-        </section>
+        </div>
       )}
 
-      {/* When to Use & Key Takeaways: Structured Study Summary Cards */}
-      <section className="space-y-4 pt-2">
-        <div className="space-y-1">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] tabular-nums">
-              03
-            </span>
-            <h2 className="text-lg font-bold text-[#17212F] dark:text-white shrink-0">
-              {language === 'en' ? 'Practical Summary' : 'Ringkasan Praktis'}
-            </h2>
-            <div className="flex-1 h-px bg-[#D7DEE7] dark:bg-[#344154]" aria-hidden="true" />
-          </div>
-          <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] pl-9">
-            {language === 'en'
-              ? 'Synthesizing the chapters above into when to apply this approach and key takeaways to retain.'
-              : 'Merangkum seluruh bagian pendalaman di atas menjadi panduan kapan konsep ini dipakai dan intisari yang perlu diingat.'}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="overflow-hidden rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154]">
-            <div className="h-1 w-full bg-[#10B981]" aria-hidden="true" />
-            <div className="p-4 sm:p-5 space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-[#D7DEE7] dark:border-[#344154]">
-                <h3 className="text-base font-bold text-[#17212F] dark:text-white">
-                  {t('overview.whenToUse')}
-                </h3>
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 text-[#13734D] dark:text-[#64D6A1]">
-                  {language === 'en' ? 'USE CASE' : 'APLIKASI'}
-                </span>
-              </div>
-              <ul className="divide-y divide-[#D7DEE7]/70 dark:divide-[#344154]/70">
-                {overview.bestFor.map((item, idx) => (
-                  <li key={idx} className="font-reading py-2.5 first:pt-0 last:pb-0 flex items-start gap-2.5 text-sm sm:text-[14.5px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
-                    <Check className="w-4 h-4 text-[#13734D] dark:text-[#64D6A1] shrink-0 mt-1" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154]">
-            <div className="h-1 w-full bg-[#FFB034]" aria-hidden="true" />
-            <div className="p-4 sm:p-5 space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-[#D7DEE7] dark:border-[#344154]">
-                <h3 className="text-base font-bold text-[#17212F] dark:text-white">
-                  {t('overview.keyTakeaways')}
-                </h3>
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-[#A94F00] dark:text-[#FFC15C]">
-                  {language === 'en' ? 'KEY POINTS' : 'INTISARI'}
-                </span>
-              </div>
-              <ul className="divide-y divide-[#D7DEE7]/70 dark:divide-[#344154]/70">
-                {overview.uniqueCapabilities.map((item, idx) => (
-                  <li key={idx} className="font-reading py-2.5 first:pt-0 last:pb-0 flex items-start gap-2.5 text-sm sm:text-[14.5px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
-                    <span className="font-mono text-[11px] font-bold text-[#A94F00] dark:text-[#FFC15C] shrink-0 mt-0.5 tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* Section 04: Active Recall & Checkpoint Bridge to Simulator / Practice */}
-      <section className="space-y-4 pt-2">
-        <div className="space-y-1">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] tabular-nums">
-              04
-            </span>
-            <h2 className="text-lg font-bold text-[#17212F] dark:text-white shrink-0">
-              {language === 'en' ? 'Active Recall & Practice Readiness' : 'Uji Ingatan & Persiapan Praktik'}
-            </h2>
-            <div className="flex-1 h-px bg-[#D7DEE7] dark:bg-[#344154]" aria-hidden="true" />
-          </div>
-          <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] pl-9">
-            {language === 'en'
-              ? `Lock in what you just summarized before moving to the interactive lab (${module.content.interactiveReplica.llmName}).`
-              : `Kunci kembali poin-poin dari ringkasan di atas sebelum mengujinya langsung pada simulasi ${module.content.interactiveReplica.llmName}.`}
-          </p>
-        </div>
+      {/* Active-Recall Q&A Flip Cards */}
+      <ModuleFlipCards
+        moduleId={module.id}
+        isModuleCompleted={isModuleCompleted}
+        completedCheckpoints={completedCheckpoints}
+        onCompleteCheckpoint={onCompleteCheckpoint}
+      />
 
-        {/* Active-Recall Q&A Flip Cards (selected conceptual & comparison modules) */}
-        <ModuleFlipCards
-          moduleId={module.id}
-          isModuleCompleted={isModuleCompleted}
+      {/* Fallback Inline Checkpoint when module has no flip cards */}
+      {onCompleteCheckpoint && !MODULE_FLIP_CARDS[module.id]?.cards?.length && (
+        <MiniQuizCheckpoint
+          checkpointId={overviewQuestion.id}
+          title={overviewQuestion.title}
+          question={overviewQuestion}
           completedCheckpoints={completedCheckpoints}
           onCompleteCheckpoint={onCompleteCheckpoint}
         />
-
-        {/* Inline Checkpoint */}
-        {onCompleteCheckpoint && (
-          <MiniQuizCheckpoint
-            checkpointId={overviewQuestion.id}
-            title={overviewQuestion.title}
-            question={overviewQuestion}
-            completedCheckpoints={completedCheckpoints}
-            onCompleteCheckpoint={onCompleteCheckpoint}
-          />
-        )}
-      </section>
+      )}
 
       {/* Clean Step Footer */}
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#D7DEE7] dark:border-[#344154]">

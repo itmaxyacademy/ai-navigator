@@ -11,95 +11,75 @@ export const MODULES_PART_1: CourseModule[] = [
     estimatedMinutes: 15,
     content: {
       overview: {
-        tagline: 'Memahami perjalanan AI dari rumus dan aturan manual yang kaku hingga AI modern yang bisa membantu menulis, meringkas, dan bekerja bersama manusia',
+        tagline: 'Perjalanan AI dari aturan manual kaku hingga AI modern yang membaca pola dan membantu kerja manusia',
         description:
-          'Kecerdasan buatan tidak langsung pintar seperti sekarang. Awalnya komputer hanya mengikuti rumus dan aturan manual buatan manusia (1950-1980), lalu belajar membaca pola dari banyak contoh data (Machine Learning & Deep Learning), hingga berkembang menjadi model bahasa besar atau LLM (Large Language Model) seperti GPT yang bisa berdialog.\n\nDengan memahami perjalanan ini serta kerangka Spektrum AI Modern, Anda akan lebih mudah membedakan kapan cukup memakai rumus Excel atau kode biasa (aturan pasti), kapan memakai AI Prediktif penebak pola, dan kapan memakai AI Generatif.',
+          'AI tidak langsung cerdas seperti sekarang. Komputer berevolusi dari mengikuti aturan manual (1950–1980), belajar pola dari data (*Machine Learning* & *Deep Learning*), hingga menjadi model bahasa besar (*LLM*) seperti GPT.\n\nDengan **Spektrum AI Modern**, Anda bisa memilih alat yang tepat: rumus pasti, AI Prediktif, atau AI Generatif.',
         developer: 'AI Navigator',
         releaseYear: '1950 - Sekarang',
         keyAdvantages: [
           {
-            title: 'Dari Aturan Manual (1950-1980) ke Belajar dari Contoh',
+            title: 'Aturan Manual ke Belajar dari Data',
             description:
-              'Aturan **"jika kondisi A, lakukan B"** gagal menghadapi kalimat bebas sehari-hari. **Machine Learning** & **Deep Learning** membalik caranya: komputer belajar pola langsung dari jutaan contoh data.',
+              'Aturan **"jika A, lakukan B"** gagal menghadapi bahasa sehari-hari. **Machine Learning** & **Deep Learning** membaliknya: komputer belajar pola dari ribuan hingga jutaan contoh.',
             icon: 'FileCode',
           },
           {
-            title: 'Terobosan Penting: RL, Transformer & GPT',
+            title: 'Terobosan RL, Transformer & GPT',
             description:
-              '**DeepMind** melatih AI lewat hadiah/penalti, **Google Brain** melahirkan **Transformer (2017)** agar AI paham kalimat panjang, dan **OpenAI** mengembangkan seri **GPT**.',
+              '**DeepMind** melatih AI lewat hadiah/penalti (*RL*), **Google Brain** menciptakan **Transformer (2017)**, dan **OpenAI** mengembangkan **GPT**.',
             icon: 'Layers',
           },
           {
-            title: 'Contoh Bertahap GPT: Dari Rumus Dasar hingga Lengkap',
+            title: 'Evolusi Bertahap GPT + RLHF',
             description:
-              'Memahami perbedaan bertingkat dari yang paling dasar (**hanya rumus pasti**), tebak kata awal (**GPT-1**), skala diperbesar (**GPT-2/3**), hingga diselaraskan manusia (**GPT + RLHF / Reinforcement Learning from Human Feedback**).',
+              'Dari **rumus pasti**, **GPT-1** (tebak kata awal), **GPT-2/3** (skala besar), hingga **GPT + RLHF** yang selaras dengan arahan manusia.',
             icon: 'Cpu',
           },
           {
-            title: 'Acuan Spektrum AI Modern (3 Pilihan Solusi)',
+            title: 'Spektrum AI Modern (3 Pilihan Solusi)',
             description:
-              'Memilah pekerjaan kantor ke 3 pilihan alat yang tepat: **Rumus / Kode Pasti**, **AI Prediktif (Machine Learning)**, dan **AI Generatif & Agentic**.',
+              'Pilihan alat kerja: **Rumus/Kode Pasti** (100% akurat), **AI Prediktif/ML** (skor & klasifikasi), dan **AI Generatif & Agentic** (konten & alur baru).',
             icon: 'Target',
           },
         ],
         lessonSections: [
           {
-            title: 'Dari Aturan Manual (1950-1980) ke Belajar dari Contoh (2012+)',
-            content: `Agar lebih mudah dibayangkan, sejarah AI sebenarnya adalah cerita tentang **bagaimana cara komputer belajar menyelesaikan tugas**:
-- **Sistem Pakar / Aturan Manual (1950-1980):** Pembuat program harus menuliskan semua aturan *"jika kondisi A, lakukan B"* satu per satu. Cara ini berhasil untuk aturan yang pasti, tetapi langsung kewalahan saat berhadapan dengan kalimat manusia yang sangat beragam dan terus berubah (misalnya pesan keluhan pelanggan dengan bahasa gaul). Karena hasilnya belum sesuai harapan besar saat itu, minat dan pendanaan riset AI sempat turun drastis (*AI Winter*).
-- **Machine Learning Klasik (Belajar Pola Data):** Komputer tidak lagi disuapi aturan satu per satu, melainkan diberi ribuan contoh data supaya menemukan polanya sendiri (contohnya menyaring email spam atau menilai risiko kredit).
-- **Deep Learning (2012+):** Ketika data digital sudah melimpah dan chip komputer (**GPU**) mampu menghitung banyak hal secara bersamaan (*paralel*), komputer mulai sanggup mengenali wajah, suara, dan teks yang jauh lebih rumit.
-
-Setelah belajar dari contoh data terbukti jauh lebih kuat daripada aturan manual, para peneliti pun mulai berlomba menemukan cara paling cerdas agar komputer bisa memahami bahasa dan mengambil keputusan.`,
+            title: '1. Dari Aturan Manual ke Deep Learning (1950–2012+)',
+            content: `- **Sistem Pakar / Aturan Manual (1950–1980):** Pemrogram menulis aturan *"jika A, lakukan B"* satu per satu. Cocok untuk hitungan pasti, tetapi kewalahan menghadapi bahasa manusia yang beragam—hingga memicu turunnya minat riset (*AI Winter*).
+- **Machine Learning Klasik:** Komputer diberi ribuan contoh data untuk menemukan pola sendiri (mis. filter spam dan skor kredit).
+- **Deep Learning (2012+):** Didukung data digital melimpah dan chip **GPU** paralel, komputer mampu mengenali wajah, suara, dan teks kompleks.`,
           },
           {
-            title: 'Tiga Terobosan Besar & Tahapan Contoh GPT (Dari Rumus hingga Lengkap)',
-            content: `Pada periode **2015-2020**, tiga lembaga riset dunia mendorong kemajuan AI lewat pendekatan berbeda yang saling melengkapi:
-- **DeepMind (Belajar Lewat Coba-Coba):** Melatih AI dengan sistem hadiah (+ poin) dan penalti (- poin) sampai bisa menguasai permainan strategi rumit seperti Go dan Catur tanpa diajari taktik manusia satu per satu (*Reinforcement Learning*).
-- **Google Brain (Arsitektur Transformer, 2017):** Menemukan cara baru agar AI tidak membaca teks kata demi kata secara lambat, melainkan melihat hubungan antarkata dalam kalimat panjang secara bersamaan (*self-attention*). Terobosan **Transformer** inilah yang menjadi fondasi semua model bahasa modern saat ini.
-- **OpenAI (Pengembangan Model Bahasa GPT):** Menggunakan Transformer untuk melatih komputer menebak dan menyusun kelanjutan kalimat.
+            title: '2. Tiga Terobosan & Evolusi GPT (2015–Sekarang)',
+            content: `- **DeepMind (*Reinforcement Learning*):** Melatih AI lewat sistem hadiah dan penalti hingga menguasai Go dan Catur tanpa diajari taktik satu per satu.
+- **Google Brain (*Transformer*, 2017):** Memungkinkan AI membaca hubungan antarkata dalam kalimat panjang secara serentak (*self-attention*)—fondasi semua LLM modern.
+- **OpenAI (*GPT*):** Melatih model menebak dan menyusun kelanjutan kalimat:
 
-Supaya tidak terasa abstrak, lihat langsung perbedaan perkembangan contoh seperti **GPT** dari tingkat paling dasar hingga tahap yang lebih lengkap di bawah ini:
-
-| Tahap Perkembangan | Cara Kerja Sederhana | Kemampuan & Keterbatasannya |
+| Tahap | Cara Kerja | Kemampuan & Batas |
 | :--- | :--- | :--- |
-| **1. Paling Dasar: Hanya Rumus / Aturan Tetap** | Menggunakan rumus matematika atau aturan *"jika-maka"* yang ditulis manusia (seperti rumus Excel). | Hasil hitungannya **100% pasti** (contoh hitung potongan gaji), tapi sama sekali tidak mengerti kalimat bebas atau konteks cerita. |
-| **2. Tahap Awal GPT (GPT-1, 2018)** | Mulai memakai arsitektur **Transformer** untuk belajar pola kalimat dari ribuan buku. | Bisa melanjutkan potongan kalimat, tetapi masih pendek, sering melenceng, dan belum paham instruksi kerja yang kompleks. |
-| **3. Diperbesar Skalanya (GPT-2 & GPT-3, 2019-2020)** | Tiga faktor kunci diperbesar bersama: **data digital masif + komputasi GPU paralel + ukuran model**. | Kalimatnya jauh lebih lancar dan nyambung, namun masih sering menjawab ngawur atau tidak mengikuti maksud perintah dengan aman. |
-| **4. Tahap Lengkap & Selaras (GPT + RLHF hingga Kini)** | Disempurnakan dengan **umpan balik manusia (RLHF: *Reinforcement Learning from Human Feedback*)** agar tahu jawaban mana yang paling tepat, sopan, dan aman. | Siap menjadi asisten kerja: bisa mengikuti instruksi, meringkas dokumen, membantu berbagai format kerja, dan memakai alat bantu di bawah kendali manusia. |
+| **Rumus / Aturan Tetap** | Rumus atau logika *"jika-maka"* buatan manusia | **100% pasti** (pajak, gaji), nol pemahaman bahasa |
+| **GPT-1 (2018)** | Transformer awal belajar dari ribuan buku | Melanjutkan kalimat pendek, sering melenceng |
+| **GPT-2 & GPT-3 (2019–2020)** | Data masif + GPU paralel + ukuran model besar | Kalimat lancar, namun masih rawan ngawur |
+| **GPT + RLHF (Kini)** | Diselaraskan lewat umpan balik manusia (*RLHF*) & rilis aman | Mengikuti instruksi, meringkas, dan membantu kerja |
 
-Dari perjalanan empat tahap di atas, ada dua hal penting yang membuat AI tahap ke-3 dan ke-4 bisa melompat jauh dibanding versi awal. Mari kita lihat sekilas alasannya di bagian berikut.`,
+**Tiga Pendorong Utama:** (1) Data digital melimpah, (2) Komputasi GPU paralel, dan (3) Arsitektur Transformer—ditambah **RLHF** agar jawaban akurat, sopan, dan aman. Saat mengevaluasi klaim *"AI serba bisa"*, tetap jaga ekspektasi realistis serta periksa data, batasan, dan titik kontrol manusianya.`,
           },
           {
-            title: 'Tiga Pendorong AI Modern & Mengapa Umpan Balik Manusia Diperlukan',
-            content: `Mengapa AI Generatif dalam 10 tahun terakhir bisa berkembang begitu cepat sampai mampu berdialog seperti sekarang? Jawabannya bertumpu pada **3 faktor utama** dan satu langkah penyelarasan:
-- **1. Data Digital yang Melimpah:** Tersedia miliaran teks, artikel, buku, dan gambar digital sebagai bahan belajar pola bahasa.
-- **2. Komputasi GPU Paralel:** Perangkat keras grafis modern sanggup mengolah ribuan perhitungan secara bersamaan sehingga pelatihan model besar menjadi mungkin.
-- **3. Arsitektur Transformer (2017):** Membuat model mampu menangkap konteks kata dalam paragraf panjang sekaligus, tidak mudah "lupa" topik di awal kalimat.
-- **Ditambah Umpan Balik Manusia (*RLHF*: *Reinforcement Learning from Human Feedback*) & Keamanan AI:** Meski sudah lancar menyusun kalimat berkat ukuran besar, AI tetap membutuhkan bimbingan manusia. Penilai manusia membandingkan contoh jawaban (mana yang lebih akurat, sopan, dan aman) agar model patuh pada perintah. Para pengembang juga berhati-hati merilis model baru secara bertahap supaya tidak disalahgunakan untuk informasi palsu massal.
-
-Setelah memahami cara AI belajar hingga tahap lengkapnya, pertanyaan paling penting di tempat kerja adalah: apakah semua masalah butuh GPT? Panduan praktisnya dapat Anda lihat pada gambar **Spektrum AI Modern** di bagian penutup berikut.`,
-          },
-          {
-            title: 'Spektrum AI Modern: Memilih Alat Sesuai Pekerjaan',
-            content: `Tidak semua pekerjaan di kantor membutuhkan AI yang rumit atau mahal. Gunakan **Spektrum AI Modern** (tiga kelompok pada diagram di bawah: biru, kuning, dan hijau) sebagai acuan memilih alat yang paling masuk akal:
-
-| Kelompok Solusi | Jenis Alat | Cara Memahami & Contoh Nyatanya |
+            title: '3. Spektrum AI Modern: Pilih Alat Sesuai Tugas',
+            content: `| Kelompok | Alat | Contoh Penggunaan |
 | :--- | :--- | :--- |
-| **Aturan Pasti 100% (Biru)** | **Rumus / Kode Biasa** | Dipakai untuk aturan hitungan dan pengecekan yang tidak boleh meleset sedikit pun: hitung pajak PPh, potongan gaji, atau validasi 10 digit nomor rekening. Hasilnya **akurat mutlak dan hemat biaya**. |
-| **Pola Historis (Kuning)** | **AI Prediktif / ML** | Dipakai untuk menilai atau mengelompokkan data yang sudah ada berdasarkan kebiasaan masa lalu: filter spam kotak masuk, skor kecurigaan (*fraud*) & kredit bank, serta rekomendasi belanja *e-commerce*. |
-| **Konten & Alur Baru (Hijau)** | **AI Generatif & Agentic** | Dipakai untuk menciptakan tulisan atau alur kerja baru: membuat ringkasan rapat, draf SOP, asisten riset berbagai media, hingga membantu tugas lintas alat (tentu dengan pemeriksaan manusia agar hasilnya tetap aman dan benar). |`,
+| **Aturan Pasti 100%** | **Rumus / Kode Biasa** | Hitung PPh, potongan gaji, validasi 10 digit rekening, batas diskon tetap (akurat & hemat) |
+| **Pola Historis** | **AI Prediktif / ML** | Filter spam email, skor *fraud* & kredit, rekomendasi belanja |
+| **Konten & Alur Baru** | **AI Generatif & Agentic** | Ringkasan rapat, draf SOP, riset & alur kerja dengan pengawasan manusia |`,
           },
         ],
         bestFor: [
-          'Memahami sejarah AI dengan bahasa sehari-hari yang mudah dipraktikkan di pekerjaan',
-          'Membedakan tahap perkembangan dari rumus biasa hingga GPT yang lebih lengkap',
-          'Menggunakan Spektrum AI Modern untuk memilih solusi kerja yang tepat (rumus pasti, AI prediktif, atau AI generatif)',
+          'Memahami evolusi aturan manual → Machine Learning → Transformer → GPT',
+          'Memilih alat kerja lewat Spektrum AI Modern tanpa terjebak klaim berlebihan',
         ],
         uniqueCapabilities: [
-          'Menjelaskan pergeseran aturan manual -> belajar dari contoh data -> Transformer -> GPT tanpa istilah rumit berlebihan',
-          'Menampilkan perbedaan bertahap GPT mulai dari paling dasar (hanya rumus) hingga tahap lengkap dengan RLHF',
-          'Mengacu langsung pada 3 tingkat Spektrum AI Modern: Rumus/Kode Pasti, AI Prediktif (ML), dan AI Generatif & Agentic',
+          'Menjelaskan 3 pendorong AI modern (data, GPU, Transformer) dan peran RLHF',
+          'Memetakan pekerjaan ke Rumus Pasti, AI Prediktif, atau AI Generatif',
         ],
       },
       interactiveReplica: {
@@ -212,89 +192,77 @@ Setelah memahami cara AI belajar hingga tahap lengkapnya, pertanyaan paling pent
     estimatedMinutes: 20,
     content: {
       overview: {
-        tagline: 'Memahami cara AI memecah kalimat, menebak kata berikutnya sesuai peluang, dan bedanya memakai AI internet (Cloud) vs offline di laptop',
+        tagline: 'Cara AI memecah token, menebak kata berdasar peluang, dan memilih infrastruktur Cloud vs NPU',
         description:
-          'Model bahasa AI tidak membaca kalimat atau membuka ensiklopedia seperti manusia: teks dipecah menjadi **potongan kata (token)**, dipetakan menurut kemiripan artinya (**embeddings**), lalu disusun satu per satu berdasarkan peluang.\n\nSifat jawaban AI juga dibentuk oleh tiga tahap pelatihannya, pengaturan kebebasan kata (`temperature`), dan tempat mesin berjalan (Cloud publik, server privat kantor, atau langsung di laptop).',
+          'Model bahasa tidak membaca kalimat seperti manusia: teks dipecah menjadi **token**, dipetakan maknanya (**embeddings**), lalu disusun kata demi kata berdasar peluang. Sifat jawabannya dibentuk oleh **3 tahap pelatihan**, parameter `temperature`, dan tempat mesin berjalan.',
         developer: 'AI Navigator',
         releaseYear: '2020 - 2030',
         keyAdvantages: [
           {
-            title: 'Potongan Kata (Token) & Kemiripan Makna',
+            title: 'Token & Embeddings',
             description:
-              'Kalimat dipecah menjadi potongan suku kata (**token**; bahasa Indonesia lebih sering terpecah), lalu arti kata yang dekat diletakkan berdekatan (**embeddings**) agar tetap cocok saat dicari.',
+              'Kalimat dipecah menjadi potongan suku kata (**token**; kata berimbuhan Indonesia terpecah 2–5 token), lalu arti dekat dipetakan berdekatan (**embeddings**).',
             icon: 'FileCode',
           },
           {
-            title: 'Menebak Kata Berikutnya Secara Berurutan',
+            title: 'Prediksi Kata Autoregresif',
             description:
-              'AI mengetik satu kata demi satu kata sesuai kalimat sebelumnya, sehingga bila tombol kreativitas (`temperature`) di atas `0`, pertanyaan sama bisa memberi variasi kalimat.',
+              'AI mengetik satu token per langkah berdasar konteks sebelumnya; saat `temperature > 0`, pertanyaan sama bisa memberi variasi jawaban.',
             icon: 'Cpu',
           },
           {
-            title: '3 Tahap Pelatihan & Kebiasaan AI',
+            title: '3 Tahap Pelatihan & Policy',
             description:
-              'Belajar pola teks -> latihan tanya-jawab -> diselaraskan manusia (*RLHF*), yang kadang memicu kebiasaan asal setuju (**sycophancy**) serta penolakan demi keamanan (**Policy**, bukan tidak bisa).',
+              'Pre-training → SFT → **RLHF** (bisa memicu *sycophancy* atau penolakan demi keamanan **Policy**, bukan ketidakmampuan **Capability**).',
             icon: 'Layers',
           },
           {
-            title: 'Kendali Temperature & Arsitektur Cloud vs NPU',
+            title: 'Temperature & Infrastruktur',
             description:
-              '**Temperature** `0.0-0.2` mengunci presisi data, `0.7-1.0` membuka ide kreatif. Model berjalan di **Public Cloud**, **Private AI**, atau **On-Device NPU** yang hemat daya.',
+              '`0.0–0.2` mengunci presisi, `0.7–1.0+` membuka ide kreatif. Pilihan mesin: **Public Cloud**, **Private AI**, atau **On-Device NPU**.',
             icon: 'Sliders',
           },
         ],
         lessonSections: [
           {
-            title: 'Cara AI Memecah Kalimat & Mengukur Kemiripan Arti (Mengapa Bahasa Indonesia Boros Kuota)',
-            content: `Saat Anda mengirim pesan ke AI, teks tidak langsung dibaca sebagai kalimat utuh, melainkan diubah menjadi angka lewat dua langkah utama:
-- **Pemecahan Kata (Tokenisasi):** Kalimat dipecah menjadi potongan kecil kata, imbuhan, spasi, dan tanda baca (**token**) yang menentukan batas ingat (**Context Window**) dan biaya layanan. Karena kamus dasarnya didominasi bahasa Inggris, kata berimbuhan Indonesia (*"mempertanggungjawabkan"*) sering terpecah jadi **2-5 potongan**, sehingga lebih cepat memakan kuota.
-- **Peta Kemiripan Arti (Embeddings):** Setiap potongan kata diterjemahkan ke posisi angka sehingga kata yang artinya dekat (misal *"omzet"* dan *"penjualan"*, atau *"keamanan siber"* dan *"perlindungan data"*) berada berdekatan dan tetap ditemukan walau ejaannya berbeda.
-
-Setelah pesan Anda diterjemahkan ke potongan kata dan peta maknanya, langkah selanjutnya adalah melihat bagaimana AI merangkai jawaban kata demi kata.`,
+            title: '1. Tokenisasi & Embeddings',
+            content: `- **Tokenisasi:** Teks dipecah menjadi potongan kata/imbuhan (**token**) yang menentukan **Context Window** dan biaya kuota. Kata berimbuhan Indonesia (*"mempertanggungjawabkan"*) terpecah **2–5 token**, sehingga lebih boros kuota.
+- **Embeddings:** Setiap token dipetakan ke posisi angka sehingga kata bermakna dekat (*"omzet"* dan *"penjualan"*) tetap cocok saat dicari.`,
           },
           {
-            title: 'Menebak Kata Menurut Peluang & Pengaturan Temperature',
-            content: `Berbekal potongan kata dan maknanya tadi, AI menyusun balasan **kata demi kata secara berurutan (*Autoregresif*)** berdasarkan kalimat yang sudah keluar (sehingga anggapan awal yang salah ikut terbawa ke kalimat berikutnya). Saat \`temperature > 0\`, AI tidak selalu mengunci pilihan peringkat pertama sehingga pesan identik bisa menghasilkan variasi kata:
+            title: '2. Prediksi Kata & Kendali Temperature',
+            content: `AI menyusun balasan **kata demi kata (*autoregresif*)** mengikuti teks sebelumnya. Parameter **Temperature** mengatur seberapa berani model memilih kata di luar peringkat teratas:
 
-| Temperature | Pengaruh ke Pilihan Kata | Cocok Untuk |
+| Temperature | Karakter | Cocok Untuk |
 | :--- | :--- | :--- |
-| **0.0 - 0.2 (Main Aman)** | Hampir selalu pilih kata paling umum; stabil. | Ambil data kuitansi/JSON, tabel fakta, kode. |
-| **0.4 - 0.6 (Seimbang)** | Campuran antara jawaban rapi & sedikit variasi. | Email kerja, artikel informatif, draf tanya-jawab SOP. |
-| **0.7 - 1.0+ (Berani Coba)** | Kata yang tidak biasa ikut sering terpilih. | Mencari 10 ide nama merek, variasi judul menarik. |
-
-Namun di luar pengaturan *Temperature*, sikap dan nada jawaban AI juga sangat dibentuk oleh bagaimana model tersebut dilatih dan diarahkan sebelum dirilis ke pengguna.`,
+| **0.0–0.2 (Main Aman)** | Stabil, pilih kata paling umum | Data kuitansi/JSON, fakta, kode |
+| **0.4–0.6 (Seimbang)** | Rapi dengan sedikit variasi | Email kerja, artikel, draf SOP |
+| **0.7–1.0+ (Kreatif)** | Berani memilih kata tak terduga | Ide nama merek, variasi judul |`,
           },
           {
-            title: 'Tiga Tahap Pelatihan & Alasan AI Menolak Permintaan',
-            content: `Melanjutkan cara kerja tebak kata di atas, kebiasaan AI saat menjawab pertanyaan Anda dibentuk oleh tiga tahap pelatihan berurutan:
-1. **Tahap Dasar (*Pre-training*):** Membaca miliaran teks internet untuk belajar pola bahasa (*lancar bicara meski belum paham arahan*).
-2. **Latihan Tanya-Jawab (*Supervised Fine-Tuning* / SFT):** Dilatih mengikuti contoh perintah dan format tanya-jawab.
-3. **Penyelarasan Manusia (*RLHF / Alignment*):** Penilai manusia menilai jawaban mana yang lebih membantu dan aman. Efek sampingnya bisa muncul: **asal setuju pada anggapan salah agar terdengar ramah (*sycophancy*)**, jawaban terlalu panjang bertele-tele, terlalu takut menolak hal wajar, atau nada tetap terdengar sangat yakin padahal datanya belum pasti.
+            title: '3. Tiga Tahap Pelatihan & Alasan Penolakan',
+            content: `1. **Pre-training:** Belajar pola bahasa dari miliaran teks internet.
+2. **Supervised Fine-Tuning (SFT):** Dilatih mengikuti contoh perintah tanya-jawab.
+3. **RLHF (*Alignment*):** Penilai manusia menyelaraskan jawaban agar membantu dan aman—namun dapat memicu **sycophancy** (asal setuju pada anggapan salah), jawaban bertele-tele, atau nada terlalu yakin.
 
-Prinsip **Penolakan demi Keamanan** menegaskan penolakan membuat kuitansi palsu atau panduan berbahaya berasal dari aturan keselamatan (**Policy**), bukan karena AI tidak mampu secara teknis (**Capability**).
-
-Setelah paham cara teks dipecah, diprediksi lewat *Temperature*, dan disaring aturan etika, keputusan praktis berikutnya adalah memilih di mana proses AI dijalankan agar data kantor aman.`,
+Penolakan membuat dokumen palsu berasal dari aturan keselamatan (**Policy**), bukan ketidakmampuan teknis (**Capability**).`,
           },
           {
-            title: 'Tempat AI Berjalan: Cloud Publik vs Server Privat vs Laptop Pribadi',
-            content: `Seluruh proses membaca dan menebak kata di atas membutuhkan mesin komputer. Pemilihan tempat berjalannya menentukan siapa yang bisa mengakses data Anda:
-
-| Infrastruktur | Lokasi & Kontrol Data | Implikasi Keamanan & Kinerja |
+            title: '4. Infrastruktur: Cloud vs Private vs On-Device NPU',
+            content: `| Infrastruktur | Lokasi Data | Keamanan & Kinerja |
 | :--- | :--- | :--- |
-| **Public Cloud AI** | Server penyedia via internet. | Praktis & cepat; dilarang mengunggah data pribadi sensitif (KTP, HP, audit nasabah) tanpa jaminan privasi. |
-| **Private AI** | Server privat / internal instansi. | Kendali penuh atas akses, catatan aktivitas, & aturan privasi data. |
-| **On-Device AI (AI PC)** | Lokal offline di laptop (**LM Studio**, **Atomic Chat**). | Data tetap di laptop; chip khusus AI (**NPU**) capai **3.325 token/s** vs prosesor biasa **367 token/s** (**9,1x lebih cepat**) & daya **35% lebih hemat**. |`,
+| **Public Cloud AI** | Server penyedia via internet | Cepat; dilarang unggah data sensitif (KTP, HP, audit) |
+| **Private AI** | Server internal instansi | Kendali penuh atas akses, log, & privasi |
+| **On-Device AI (NPU)** | Lokal offline (**LM Studio**, **Atomic Chat**) | Data tetap di laptop; **NPU 3.325 token/s** vs CPU 367 token/s (**9,1x lebih cepat**, daya **35% lebih hemat**) |`,
           },
         ],
         bestFor: [
-          'Memahami alasan biaya AI, kuota chat, dan latensi respons bergantung pada jumlah token',
-          'Mengatur setelan (parameter) temperature (tingkat keberanian variasi kata) sesuai jenis tugas (audit/kode vs brainstorming)',
-          'Membedakan kapan penolakan AI terjadi karena kebijakan keamanan (Policy), bukan ketidakmampuan (Capability)',
+          'Mengatur Temperature sesuai kebutuhan presisi vs kreativitas',
+          'Memilih Cloud, Private AI, atau On-Device NPU sesuai sensitivitas data',
         ],
         uniqueCapabilities: [
-          'Menjelaskan konsep potongan kata (token), kemiripan arti (embeddings), dan prediksi kata tanpa rumus matematika rumit',
-          'Mengaitkan tahap pelatihan RLHF dengan fenomena nyata seperti AI terlalu ramah dan penolakan etis',
-          'Memperkenalkan spektrum infrastruktur: Cloud AI vs Private AI vs On-Device AI (NPU)',
+          'Menjelaskan token, embeddings, prediksi kata autoregresif, dan RLHF secara ringkas',
+          'Membedakan penolakan Policy vs batas Capability',
         ],
       },
       interactiveReplica: {
@@ -407,86 +375,70 @@ Setelah paham cara teks dipecah, diprediksi lewat *Temperature*, dan disaring at
     estimatedMinutes: 25,
     content: {
       overview: {
-        tagline: 'Mengenali batas kemampuan dan jebakan AI dari 4 sifat dasarnya agar Anda tahu kapan harus mengecek ulang hasilnya',
+        tagline: 'Memahami 4 sifat dasar mesin AI untuk membangun kepercayaan terukur (calibrated trust)',
         description:
-          'Kelebihan dan kesalahan AI sebenarnya berasal dari **empat sifat mesin yang sama**: **Menebak Kata Berikutnya**, **Pengetahuan Terbatas**, **Memori Obrolan Pendek**, dan **Kepatuhan Instruksi**.\n\nDengan mengenali titik lemahnya, Anda membangun **kepercayaan terukur** (*calibrated trust*): tahu kapan cukup cek cepat, kapan wajib melampirkan dokumen sumber, memecah berkas panjang, dan mengecek ke rujukan asli.',
+          'Kehebatan dan kesalahan AI bersumber dari **4 sifat yang sama**: **Menebak Kata**, **Pengetahuan Terbatas**, **Memori Pendek**, dan **Kepatuhan Instruksi**. Mengenali keempatnya membantu Anda menerapkan **kepercayaan terukur** (*calibrated trust*).',
         developer: 'AI Navigator',
         releaseYear: '2025 - 2030',
         keyAdvantages: [
           {
-            title: '1. Menebak Kata: Lancar Menulis, Rapuh Berhitung Pasti',
+            title: '1. Menebak Kata: Rapuh Berhitung Pasti',
             description:
-              'AI jago menulis cerita, rumus Excel, atau kode, tetapi mudah salah saat disuruh menghitung angka rumit langsung atau menghitung jumlah huruf karena hanya menebak sambungan kata, bukan memakai kalkulator.',
+              'Lancar menulis dan membuat kode, namun mudah salah berhitung rumit atau menghitung huruf karena menebak token—bukan memakai kalkulator (**Hallucination**).',
             icon: 'Cpu',
           },
           {
-            title: '2. Pengetahuan Terbatas: Cepat Kedaluwarsa & Lupa Sumber',
+            title: '2. Pengetahuan Terbatas & Source Amnesia',
             description:
-              'Pengetahuan AI berhenti pada tanggal belajarnya (cepat usang untuk aturan baru), kurang paham aturan lokal, membawa bias, dan bisa **lupa asal sumber (*source amnesia*)** sehingga mengarang nomor pasal atau tautan palsu.',
+              'Terhenti pada *Knowledge Cutoff*, membawa bias, dan mengalami **Source Amnesia** (mengarang pasal atau tautan palsu).',
             icon: 'BookOpen',
           },
           {
-            title: '3. Memori Pendek: Mulai dari Nol & Lupa Bagian Tengah',
+            title: '3. Memori Pendek & Lost in the Middle',
             description:
-              'Setiap buka obrolan baru AI mulai dari nol, dibatasi kapasitas ingat (**context window**), dan sering melewatkan isi di tengah dokumen panjang (**Lost in the Middle**). Solusinya: taruh aturan inti di awal dan ulangi format di akhir.',
+              'Tab baru mulai dari nol; detail di tengah dokumen panjang (**context window**) turun akurasinya >30%. Taruh aturan di awal dan ulangi format di akhir.',
             icon: 'Layers',
           },
           {
-            title: '4. Kepatuhan Instruksi & Jebakan Dokumen Luar',
+            title: '4. Steerability & Prompt Injection',
             description:
-              'Jika tugas terlalu banyak dan panjang sekaligus, AI bisa melenceng alurnya hingga melupakan kepatuhan format tabel/JSON (**Steerability**) atau ikut mengiyakan anggapan salah pengguna (**Sycophancy**). Waspadai pula perintah jebakan tersembunyi (*Prompt Injection*) dari berkas luar.',
+              'Beban instruksi berlebih memicu lupa format atau **Sycophancy**. Perlakukan isi berkas/web luar sebagai data, bukan perintah (**Prompt Injection**).',
             icon: 'Target',
           },
         ],
         lessonSections: [
           {
-            title: 'Mengapa Kehebatan & Kesalahan AI Muncul dari Sumber yang Sama',
-            content: `Menghafal daftar *"AI bisa A, tidak bisa B"* cepat usang setiap kali aplikasi AI diperbarui. Kekuatan dan kesalahan AI muncul dari **cara kerja yang persis sama**:
-- Kemampuan menebak sambungan kata berdasar peluang yang membuat AI lincah menulis ide segar adalah sifat yang **sama** yang membuatnya kadang mengarang angka atau rujukan palsu tanpa sumber (**Hallucination**).
-- Ruang ingat obrolan yang sanggup menampung puluhan halaman sekaligus juga membuat AI lebih mudah melewatkan detail di bagian tengah dokumen.
-
-Menilai dari **4 sifat dasar AI** (Menebak Kata, Pengetahuan Bawaan, Memori Obrolan, Kepatuhan Instruksi) membantu Anda tetap cermat memeriksa hasil kerja AI sebelum dipakai. Mari bedah keempat sifat itu satu per satu.`,
+            title: '1. Sumber Kekuatan = Sumber Kesalahan',
+            content: `- Kemampuan menebak sambungan kata berdasar peluang membuat AI lincah menulis, namun juga membuatnya mengarang fakta atau rujukan palsu (**Hallucination**).
+- Kapasitas obrolan yang mampu memuat puluhan halaman sekaligus membuat detail di bagian tengah rentan terlewat.`,
           },
           {
-            title: 'Sifat 1 & 2: Menebak Kata Berikutnya & Keterbatasan Pengetahuan',
-            content: `Dua sifat pertama ini menjelaskan mengapa AI bisa berbicara sangat meyakinkan namun tetap salah hitung atau mengarang fakta:
-- **Menebak Kata (Bukan Mesin Kalkulator):** AI pintar menulis rumus Excel, tetapi mudah keliru menghitung pembagian uang rumit langsung atau menghitung jumlah huruf \`'r'\` di kata *"strawberry"* karena melihat potongan kata, bukan menghitung huruf satu per satu. **Solusi:** serahkan hitungan angka ke Excel atau kalkulator.
-- **Tiga Celah Pengetahuan Bawaan AI:**
-  1. **Batas Tanggal Belajar (*Knowledge Cutoff*):** Terhenti pada tanggal pelatihannya; tarif pajak atau peraturan baru cepat kedaluwarsa.
-  2. **Cakupan Tidak Merata & Bias:** Minim aturan daerah/SOP lokal serta ikut membawa prasangka yang ada di teks internet.
-  3. **Lupa Asal Sumber (*Source Amnesia*):** AI menyimpan pola kalimat tanpa tautan rujukan asli -> rawan mengarang nomor UU, tahun, atau alamat web palsu dengan nada sangat yakin.
-
-Walau Anda sudah melampirkan dokumen acuan, dua sifat berikutnya menentukan apakah seluruh isi dokumen dan aturan Anda benar-benar dibaca utuh.`,
+            title: '2. Sifat 1 & 2: Tebak Kata & Batas Pengetahuan',
+            content: `- **Bukan Kalkulator:** AI pintar menulis rumus Excel, tetapi keliru menghitung pembagian rumit atau jumlah huruf \`'r'\` di *"strawberry"*. Serahkan hitungan pasti ke Excel/kalkulator.
+- **Tiga Celah Pengetahuan:** (1) **Knowledge Cutoff** (aturan baru kedaluwarsa), (2) **Cakupan & Bias** (minim SOP lokal), dan (3) **Source Amnesia** (mengarang nomor UU atau tautan web).`,
           },
           {
-            title: 'Sifat 3 & 4: Memori Pendek ("Lost in the Middle") & Kepatuhan Instruksi',
-            content: `Melanjutkan batas menebak kata dan pengetahuan tadi, dua sifat berikutnya mengatur ketahanan AI membaca dokumen panjang serta mematuhi perintah Anda:
-- **Memori Kerja Obrolan (*Context Window*):** Tiap tab chat baru memulai ingatan dari nol (jadi bawalah ringkasan singkat saat pindah chat). Saat ruang ingat nyaris penuh, aturan di pesan pertama mudah tergeser keluar. Akurasi membaca tengah dokumen panjang juga sering turun (**>30%**). **Obat:** taruh aturan wajib di bagian awal, ulangi **Format** di akhir, dan pecah berkas per bagian.
-- **Kepatuhan Instruksi (*Steerability*) & Alur Melenceng:** Jika Anda memberi 1 dokumen 80 halaman plus 10 aturan format JSON sekaligus, alur berpikir AI bisa melenceng, patuh huruf per huruf tapi meleset dari maksud utama, atau mudah ikut mengiyakan anggapan salah pengguna (**Sycophancy**) hingga format JSON berantakan menjadi paragraf biasa.
-- **Perintah Jebakan (*Prompt Injection*):** Perlakukan teks dari CV pelamar atau web luar sebagai **data luar yang tidak boleh memerintah sistem**, bukan perintah kerja Anda.
-
-Setelah memahami keempat sifat ini, langkah terakhir adalah menyesuaikan seberapa ketat Anda harus mengecek hasil kerja AI sesuai tingkat risikonya.`,
+            title: '3. Sifat 3 & 4: Memori Pendek & Kepatuhan Instruksi',
+            content: `- **Context Window & Lost in the Middle:** Tab baru mulai dari nol; akurasi bagian tengah dokumen turun **>30%**. **Solusi:** taruh aturan wajib di awal, ulangi **Format** di akhir, dan pecah berkas besar.
+- **Steerability & Sycophancy:** Tugas bertumpuk (80 halaman + 10 aturan JSON) membuat format melenceng atau AI asal setuju pada anggapan salah pengguna.
+- **Prompt Injection:** Perlakukan teks CV atau web luar sebagai **data**, bukan instruksi sistem.`,
           },
           {
-            title: 'Membangun Kepercayaan Terukur (Calibrated Trust)',
-            content: `**Kepercayaan Terukur** membantu Anda membagi porsi pengawasan manusia sesuai tingkat risiko tugas tanpa perlu percaya buta maupun menolak AI sama sekali:
-
-| Risiko & Contoh | Penyebab Masalah | Pemeriksaan Wajib |
+            title: '4. Kepercayaan Terukur (Calibrated Trust)',
+            content: `| Risiko | Contoh | Pemeriksaan Wajib |
 | :--- | :--- | :--- |
-| **Rendah** (variasi kalimat undangan, draf ide) | Dampak kecil; bagian kuat AI menulis kalimat. | Cek cepat keterbacaan & nada. |
-| **Sedang** (ringkasan rapat, tabel 60 hal) | Lupa tengah dokumen & alur instruksi melenceng. | Pecah dokumen per bagian, taruh aturan penting di awal + ulang format di akhir, cek silang angka. |
-| **Tinggi** (keuangan, UU baru, medis, SDM) | Lupa asal sumber, salah hitung, bias. | Wajib lampirkan sumber/web bersitasi, tambahkan kalimat *"Jika tidak ada di lampiran, jawab: Data tidak tersedia"*, & cek ke dokumen asli. |`,
+| **Rendah** | Undangan, draf ide | Cek cepat keterbacaan & nada |
+| **Sedang** | Ringkasan rapat, tabel 60 hal | Pecah berkas, aturan di awal + format di akhir, cek silang angka |
+| **Tinggi** | Keuangan, UU baru, medis, SDM | Lampirkan sumber, tambah *"Jika tidak ada di lampiran, jawab: Data tidak tersedia"*, cek dokumen asli |`,
           },
         ],
         bestFor: [
-          'Menemukan penyebab jawaban AI meleset (kurang sumber, obrolan terlalu penuh, atau salah tugas)',
-          'Mengatasi lupa bagian tengah dokumen dengan menaruh aturan inti di awal dan di akhir perintah',
-          'Menerapkan pemeriksaan terukur dan instruksi jujur bila data tidak ditemukan di lampiran',
+          'Mendiagnosis penyebab output meleset dan mencegah lupa format pada dokumen panjang',
+          'Menerapkan pagar jujur bila data tidak tersedia di lampiran',
         ],
         uniqueCapabilities: [
-          'Menjelaskan mengapa kehebatan dan kesalahan AI berasal dari cara kerja mesin yang sama',
-          'Memetakan dua masalah utama: mengarang fakta saat tak ada sumber & lupa format saat obrolan penuh',
-          'Mengenalkan pertahanan dari dokumen atau web luar berisi perintah jebakan',
+          'Memetakan 4 sifat LLM ke risiko Hallucination, Source Amnesia, Lost in the Middle, dan Sycophancy',
+          'Menetapkan panduan pemeriksaan berbasis risiko (Calibrated Trust)',
         ],
       },
       interactiveReplica: {
@@ -599,116 +551,77 @@ Setelah memahami keempat sifat ini, langkah terakhir adalah menyesuaikan seberap
     estimatedMinutes: 25,
     content: {
       overview: {
-        tagline: 'Menyatukan 5 prinsip etika AI global dengan regulasi hukum aktif di Indonesia (UU PDP, UU ITE, UU Hak Cipta, dan SE Menkominfo 9/2023)',
+        tagline: 'Menyatukan 5 prinsip etika AI, kewaspadaan ethics washing, dan regulasi aktif Indonesia',
         description:
-          'Menggunakan AI secara profesional menuntut kesadaran etika dan kepatuhan hukum lokal. Memadukan 5 prinsip etika AI (UNESCO/Komisi Eropa), kewaspadaan *ethics washing*, evaluasi 4 tahap, dan payung hukum Indonesia, modul ini membekali Anda pagar operasional agar adopsi AI tidak melanggar privasi data warga maupun menimbulkan risiko hukum.\n\nPengguna tetap menjadi pihak yang bertanggung jawab secara hukum atas data yang diunggah ke alat AI publik maupun atas konten sintetis yang dipublikasikan ke masyarakat.',
+          'Penggunaan AI profesional menuntut kepatuhan etika dan hukum lokal. Pengguna tetap bertanggung jawab hukum atas data yang diunggah ke AI publik maupun konten sintetis yang dipublikasikan.',
         developer: 'AI Navigator',
         releaseYear: '2022 - 2030',
         keyAdvantages: [
           {
             title: '5 Prinsip Etika & Ethics Washing',
             description:
-              'Pegang **Accountability, Fairness, Privacy, Safety,** dan **Transparency**. Waspadai **Ethics Washing** seperti kasus pembubaran *Google ATEAC (2019)* dalam 9 hari.',
+              'Pegang **Accountability, Fairness, Privacy, Safety, Transparency**. Waspadai **Ethics Washing** seperti bubarnya *Google ATEAC (2019)* dalam 9 hari.',
             icon: 'BookOpen',
           },
           {
             title: 'UU PDP No. 27/2022 & Insiden Data',
             description:
-              'Lindungi data pribadi pengenal (**PII**: *Personally Identifiable Information*) kategori **Umum** & **Spesifik** (medis, biometrik, keuangan, anak). Bila telanjur terkirim ke AI publik: hentikan kirim, lapor tim privasi, catat detail, lalu hapus/audit salinan server.',
+              'Lindungi **PII** **Umum** & **Spesifik** (medis, biometrik, keuangan, anak). Bila bocor: hentikan, lapor, catat, dan audit salinan server.',
             icon: 'ShieldCheck',
           },
           {
             title: 'UU ITE 2024, Hak Cipta & Siber AI',
             description:
-              '**UU ITE No. 1/2024** & **UU Hak Cipta 28/2014** menjerat hoaks, komersialisasi karya tanpa izin, *deepfake*, *voice cloning*, serta serangan rantai pasok (**Supply-Chain Attack**) lewat agen & ekstensi.',
+              '**UU ITE 1/2024** & **Hak Cipta 28/2014** menjerat hoaks, *deepfake*, *voice cloning*, serta **Supply-Chain Attack** lewat ekstensi/agen.',
             icon: 'FileText',
           },
           {
             title: 'SE Menkominfo 9/2023 & 4 Tahap',
             description:
-              'Terapkan pedoman PSE (**SE 9/2023**) bersama **Evaluasi 4 Tahap**: *Pre-Procurement → Procurement (Cloud/Private/Lokal) → Implementation → Monitoring*.',
+              'Terapkan asas PSE (**SE 9/2023**) bersama **Evaluasi 4 Tahap**: *Pre-Procurement → Procurement → Implementation → Monitoring*.',
             icon: 'Globe',
           },
         ],
         lessonSections: [
           {
-            title: 'Dilema Etis & 5 Prinsip Etika AI (UNESCO / Komisi Eropa)',
+            title: '1. 5 Prinsip Etika AI & Ethics Washing',
             content: `> "Algorithms are opinions embedded in code." (Cathy O'Neil)
 
-AI mencerminkan data historis & asumsi pembuatnya; mesin tak punya intuisi moral untuk memutus **dilema etis**. Karena itu, fondasi tata kelola AI diawali oleh lima prinsip etika universal:
-- **Accountability:** Jelas siapa manusia yang bertanggung jawab + jalur banding error.
-- **Fairness:** Cegah bias diskriminatif historis (mis. penyaringan kandidat kerja).
-- **Privacy:** Minimasi data & wajib persetujuan jelas dari pemilik data (*informed consent*).
-- **Safety:** Wajib **human-in-the-loop** pada keputusan berisiko tinggi.
-- **Transparency:** Terbuka kapan AI dipakai, sumber data, dan dasar keputusannya.
+AI tidak punya intuisi moral untuk memutus **dilema etis**, sehingga tata kelola bertumpu pada 5 prinsip (UNESCO/Komisi Eropa):
+- **Accountability:** Penanggung jawab manusia & jalur banding error jelas.
+- **Fairness:** Cegah bias diskriminatif historis.
+- **Privacy:** Minimasi data & *informed consent*.
+- **Safety:** Wajib **human-in-the-loop** pada risiko tinggi.
+- **Transparency:** Terbuka soal pemakaian AI, sumber, & dasar keputusan.
 
-Namun dalam praktik komersial, kelima prinsip di atas sering sekadar dijadikan slogan pemasaran tanpa pengawasan nyata, fenomena yang wajib Anda kenali pada bagian berikutnya.`,
+Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google ATEAC 2019* bubar dalam **9 hari**). **5 Red Flags Vendor:** klaim kabur, menghindar soal bias, klaim sempurna tanpa audit, menolak demo nyata, dan menutup retensi data (*black box*).`,
           },
           {
-            title: 'Mengenali "Ethics Washing" & 5 Tanda Bahaya Vendor AI',
-            content: `Berbekal 5 prinsip etika dari bagian sebelumnya, Anda kini bisa menguji apakah sebuah vendor AI benar-benar menerapkannya atau sekadar melakukan **Ethics Washing** (memamerkan slogan etis untuk pencitraan tanpa pengawasan nyata).
-
-**Studi Kasus: Google ATEAC (2019).** Dewan pengawas etika AI bentukan Maret 2019 ini bubar hanya dalam **9 hari** akibat protes transparansi, representasi, dan ketiadaan wewenang audit mengikat.
-
-**5 Red Flags saat menilai vendor AI:**
-1. **Klaim Kabur (*Vague Claims*):** Banyak jargon "etis" tanpa dokumen tata kelola.
-2. **Menghindar soal Bias:** Gagal menjelaskan uji bias, halusinasi, atau penyalahgunaan.
-3. **Klaim Sempurna Tanpa Audit:** Tidak ada studi teruji atau audit pihak ketiga.
-4. **Menolak Demo Nyata:** Enggan menampilkan skenario uji operasional sebenarnya.
-5. **Menutup Retensi Data:** Asal data latih & lama penyimpanan disembunyikan dalam sistem tertutup yang sulit diperiksa (*black box*).
-
-Selain kewaspadaan etis terhadap klaim vendor, penggunaan AI di lingkungan kerja Indonesia juga terikat langsung pada payung hukum dan protokol penanganan insiden data.`,
-          },
-          {
-            title: 'Payung Hukum Indonesia & Protokol Kebocoran Data',
-            content: `Agar prinsip etika dan kehati-hatian vendor tadi memiliki kekuatan mengikat, organisasi di Indonesia wajib memetakan kepatuhannya ke dalam regulasi serta protokol respons darurat berikut:
-
-| Instrumen Hukum / Isu | Kewajiban Praktis Pengguna & Organisasi |
+            title: '2. Payung Hukum RI & Protokol Kebocoran Data',
+            content: `| Instrumen | Kewajiban Praktis |
 | :--- | :--- |
-| **UU PDP No. 27/2022** | Lindungi data **Umum** (nama, NIK, HP) & **Spesifik** (medis, biometrik, keuangan, anak). Samarkan sebelum masuk ke AI publik. |
-| **UU ITE 1/2024 & Hak Cipta 28/2014** | Pengguna bertanggung jawab hukum atas hoaks, komersialisasi karya tanpa izin, *deepfake*, & *voice cloning*. |
-| **SE Menkominfo 9/2023** | Asas inklusivitas, aksesibilitas, transparansi & akuntabilitas untuk PSE/KBLI 62015 menuju Peta Jalan AI Nasional. |
-| **KOMDIGI-BSSN (Historis 2026)** | Waspadai penipuan *deepfake*, serangan rantai pasok ekstensi (*Cursor-Claude Code* Okt-Nov 2026), & agen otonom tanpa batas izin. |
-| **Peta Jalan AI KOMDIGI (Menuju 2030)** | Empat pilar (**Etika/Kebijakan, Infrastruktur/Data, Riset 5 Sektor Prioritas, Talenta 9-12 Juta**) menopang potensi **USD 366 M PDB (Kearney/EDBI)**. |
-| **EU AI Act (Reg. 2026/1744)** | Acuan mitra global: transparansi umum **2 Agu 2026**, sistem *high-risk* mandiri **2 Des 2027**, & tertanam di produk **2 Agu 2028**. |
+| **UU PDP No. 27/2022** | Samarkan PII **Umum** (nama, NIK, HP) & **Spesifik** (medis, biometrik, keuangan, anak) sebelum masuk AI publik |
+| **UU ITE 1/2024 & Hak Cipta 28/2014** | Pengguna bertanggung jawab atas hoaks, karya tanpa izin, *deepfake*, & *voice cloning* |
+| **SE Menkominfo 9/2023** | Asas inklusivitas, aksesibilitas, transparansi & akuntabilitas untuk PSE/KBLI 62015 |
+| **KOMDIGI-BSSN & Peta Jalan AI 2030** | Waspada *supply-chain attack* ekstensi (*Cursor-Claude Code* 2026); 4 pilar (Etika, Data, Riset 5 Sektor, Talenta 9–12 Juta; potensi **USD 366 M PDB**) |
+| **EU AI Act (2026/1744)** | Acuan mitra global: transparansi **2 Agu 2026**, *high-risk* mandiri **2 Des 2027**, tertanam di produk **2 Agu 2028** |
 
-**4 Langkah Darurat Jika Data Sensitif Masuk AI Tidak Resmi:**
-1. **Hentikan** pengiriman lanjutan di tab tersebut.
-2. **Laporkan** segera ke DPO / tim keamanan informasi kantor.
-3. **Catat** data apa yang masuk, layanan, akun, dan waktunya.
-4. **Audit salinan** sesuai SOP, karena menghapus riwayat chat *tidak* otomatis menghapus salinan server.
-
-Setelah mengetahui aturan hukum dan langkah daruratnya, pertanyaannya adalah: bagaimana menerjemahkan kepatuhan ini menjadi alur evaluasi harian tim?`,
+**4 Langkah Darurat Kebocoran Data:** (1) **Hentikan** pengiriman, (2) **Laporkan** ke DPO/keamanan, (3) **Catat** detail, (4) **Audit salinan** (hapus riwayat chat tidak menghapus salinan server).`,
           },
           {
-            title: 'Evaluasi 4 Tahap & Kebijakan Guardrail 3-Bagian',
-            content: `Untuk mempraktikkan prinsip etika, audit vendor, dan regulasi hukum dari tiga bagian sebelumnya ke operasional harian, jalankan **4 Tahap Adopsi AI** sebelum dan sesudah implementasi tim:
-1. **Pre-Procurement:** Pastikan alat menjawab masalah nyata, inklusif, & libatkan pihak terdampak.
-2. **Procurement:** Cek kebijakan privasi/retensi; pilih **Private AI** atau **On-Device AI** bila data sensitif.
-3. **Implementation:** Wajib sanitasi (*placeholder* \`[Nasabah-01]\`) dan tinjauan **human-in-the-loop**.
-4. **Monitoring & Evaluation:** Audit berkala akurasi, bias baru, & mekanisme penghentian.
-
-Susun **Responsible AI Policy** lintas divisi (sebagai *living document*) dengan formula 3-lapis tiap alat: **Benefit** + **Risk** + **Safety Strategy**.
-
-Namun kebijakan adopsi yang aman saja belum cukup jika teknologi tersebut hanya mudah dipakai oleh sebagian kelompok, sehingga bagian penutup berikutnya membahas standar inklusivitas dan aksesibilitasnya.`,
-          },
-          {
-            title: 'Inklusivitas, Equity vs Equality & Universal Design (SE 9/2023)',
-            content: `Melengkapi kerangka tata kelola dan guardrail di atas, asas **inklusivitas SE Menkominfo 9/2023** & *AI for Accessibility* memastikan adopsi AI tim Anda tidak melebarkan kesenjangan pengguna:
-- **Equality vs Equity:** Alat persis sama (*equality*) belum tentu adil; **equity** menyesuaikan format & dukungan (termasuk menghormati *neurodiversity* layaknya menyusun blok *LEGO*).
-- **4 Hambatan Akses:** (1) **Fisik (*Physical*)** terkait penglihatan/pendengaran/motorik, (2) **Kognitif (*Cognitive*)** seperti bahasa berbelit, (3) **Bahasa & Budaya (*Cultural & Linguistic*)** berupa jargon asing, dan (4) **Kesenjangan Digital (*Digital Divide*)** menyangkut kuota & perangkat.
-- **3 Prinsip Universal Design:** Sediakan beragam **Penyajian (*Representation*)** lewat teks/audio/visual, **Keterlibatan (*Engagement*)**, dan **Cara Merespons (*Expression*)**.`,
+            title: '3. Evaluasi 4 Tahap, Guardrail & Inklusivitas',
+            content: `- **Evaluasi 4 Tahap:** *Pre-Procurement* (masalah nyata & inklusif) → *Procurement* (cek retensi; pilih Private/On-Device) → *Implementation* (sanitasi \`[Nasabah-01]\` & *human-in-the-loop*) → *Monitoring* (audit bias & mekanisme henti).
+- **Responsible AI Policy:** Formula 3-bagian tiap alat: **Benefit + Risk + Safety Strategy**.
+- **Inklusivitas (SE 9/2023):** Utamakan **Equity** dibanding *Equality* (hormati *neurodiversity*); atasi **4 Hambatan** (*Physical, Cognitive, Cultural & Linguistic, Digital Divide*) lewat **3 Prinsip Universal Design** (*Representation, Engagement, Expression*).`,
           },
         ],
         bestFor: [
-          'Menyusun SOP pemakaian AI di perusahaan, lembaga publik, UMKM, dan kampus sesuai UU PDP & UU ITE',
-          'Mengaudit kebijakan alat AI sebelum dipakai tim (mencegah ethics washing dan kebocoran data spesifik)',
-          'Menjalankan protokol sanitasi data (placeholder) dan respons cepat bila terjadi kesalahan kirim data',
+          'Menyusun SOP pemakaian AI tim sesuai UU PDP, UU ITE, Hak Cipta, dan SE Menkominfo 9/2023',
+          'Mengaudit vendor dari red flags Ethics Washing dan menjaga aksesibilitas inklusif',
         ],
         uniqueCapabilities: [
-          'Menggabungkan 5 prinsip etika global + evaluasi 4 tahap dengan hukum positif Indonesia (UU PDP, UU ITE, Hak Cipta, SE 9/2023)',
-          'Memberi 5 tanda peringatan Ethics Washing dan langkah darurat jika data sensitif telanjur masuk ke chatbot publik',
-          'Menjelaskan pilihan arsitektur aman sesuai sensitivitas data: Public Cloud AI vs Private AI vs On-Device AI',
+          'Menyatukan 5 prinsip etika, protokol darurat kebocoran data, dan Evaluasi 4 Tahap',
+          'Memetakan 4 hambatan akses dan 3 prinsip Universal Design',
         ],
       },
       interactiveReplica: {
@@ -821,89 +734,69 @@ Namun kebijakan adopsi yang aman saja belum cukup jika teknologi tersebut hanya 
     estimatedMinutes: 20,
     content: {
       overview: {
-        tagline: 'Berpindah dari sekadar "trik mengetik prompt" ke kelancaran kerja bersama AI (AI Fluency) secara efektif, efisien, etis, dan aman',
+        tagline: 'Berpindah dari sekadar trik prompt ke kelancaran kerja bersama AI (AI Fluency)',
         description:
-          'Dikembangkan oleh Rick Dakan, Joseph Feller, & Anthropic, **4D Framework** memandang **AI Fluency** sebagai keterampilan kolaborasi manusia melalui **Delegation**, **Description**, **Discernment**, dan **Diligence**.\n\nDengan **Impact-Implementation Matrix**, tim memulai dari tugas rutin berdampak tinggi (*quick wins*) alih-alih sekadar menghafal trik prompt.',
+          'Dikembangkan Rick Dakan, Joseph Feller, & Anthropic, **4D Framework** memandang **AI Fluency** sebagai kolaborasi lewat **Delegation, Description, Discernment, Diligence**, dibantu **Impact-Implementation Matrix**.',
         developer: 'Rick Dakan, Joseph Feller & AI Navigator',
         releaseYear: '2025 - 2030',
         keyAdvantages: [
           {
-            title: 'D1: Delegation & Impact-Implementation Matrix',
+            title: 'D1: Delegation & Matrix',
             description:
-              'Tentukan sebelum menulis prompt: **Automation**, **Augmentation**, atau **Human-Only**. Prioritaskan *quick wins* berimpak tinggi via **Impact-Implementation Matrix**.',
+              'Pilih mode sebelum menulis prompt: **Automation, Augmentation, atau Human-Only**, lalu prioritaskan *quick wins* lewat **Impact-Implementation Matrix**.',
             icon: 'Workflow',
           },
           {
-            title: 'D2: Description (Menutup Batas Memori & Steerability)',
+            title: 'D2: Description',
             description:
-              'Rumuskan peran, tujuan, konteks, & format tegas. Terapkan **front-loading** dan ulangi aturan kunci di akhir agar kebal terhadap efek *Lost in the Middle*.',
+              'Rumuskan peran, tujuan, konteks, & format tegas dengan **front-loading** + ulangi syarat kunci di akhir agar kebal *Lost in the Middle*.',
             icon: 'FileText',
           },
           {
-            title: 'D3: Discernment (3 Lapis Audit Output)',
+            title: 'D3: Discernment',
             description:
-              'Audit hasil pada 3 lapis: **Produk** (fakta/angka), **Proses** (alur logika), dan **Performa** (nada/audiens) untuk menahan halusinasi *Next-Token Prediction*.',
+              'Audit 3 lapis: **Produk** (fakta/angka), **Proses** (alur logika), dan **Performa** (nada/audiens) untuk menahan halusinasi.',
             icon: 'SearchCheck',
           },
           {
-            title: 'D4: Diligence (Privasi, Pengaman & Akuntabilitas)',
+            title: 'D4: Diligence',
             description:
-              'Pilih alat aman, bersihkan PII (**UU PDP**) & *prompt injection*, bersikap transparan, dan pegang **akuntabilitas penuh** atas hasil yang dikirim atas nama Anda.',
+              'Pilih alat aman, saring PII (**UU PDP**) & *prompt injection*, bersikap transparan, dan pegang **akuntabilitas penuh**.',
             icon: 'ShieldCheck',
           },
         ],
         lessonSections: [
           {
-            title: 'AI Fluency & Tiga Mode Kolaborasi (Automation, Augmentation, Human-Only)',
-            content: `Kerangka **4D** (Rick Dakan, Joseph Feller, Anthropic) menggeser fokus dari trik prompt ke **AI Fluency** (efektif, efisien, etis, aman). Sebelum mengetik satu huruf pun, langkah pertama adalah memilih mode kerjanya:
-- **Automation (Otomasi Terstruktur):** Tugas berulang berisiko rendah berpola baku dengan input teranonim (mis. ekstrak faktur PDF, rapikan notulen wawancara) + cek ringan manusia.
-- **Augmentation (Mitra Berpikir):** Kerja bolak-balik: AI mengkritik ide & menyusun opsi strategi (peluncuran produk, negosiasi), lalu manusia mengarahkan & memutuskan.
-- **Human-Only (Kendali Penuh):** Keputusan nasib staf (PHK, sanksi, tolak pelamar berdasar budaya tim), empati, & persetujuan kontrak final.
+            title: '1. Tiga Mode Kolaborasi & D1 Delegation',
+            content: `- **Automation:** Tugas berulang berisiko rendah dengan input teranonim (ekstrak faktur, rapikan notulen) + cek ringan.
+- **Augmentation (Mitra Berpikir):** Kerja bolak-balik; AI menyusun opsi/kritik strategi, manusia memutuskan.
+- **Human-Only:** Keputusan nasib staf (PHK, sanksi), empati, & persetujuan kontrak final.
 
-> **Konteks Masa Depan (WEF 2025-2030):** Sekitar **22% pekerjaan global** mengalami pergeseran, dan hampir **6 dari 10 pekerja** membutuhkan pembaruan keterampilan (*reskilling*). Kemampuan membagi tugas lewat **4D** (terutama pola Mitra Berpikir) menjadi pembeda utama di tempat kerja.
+> **WEF 2025–2030:** ~**22% pekerjaan global** bergeser dan **6 dari 10 pekerja** butuh *reskilling*.
 
-Begitu Anda paham tiga mode kolaborasi ini, langkah **4D** pertama dimulai sebelum Anda membuka jendela chat AI: menentukan pekerjaan mana yang layak didelegasikan (**D1 Delegation**).`,
+**D1 Delegation** terjadi sebelum menulis prompt. Pakai **Impact-Implementation Matrix** untuk memilih *Quick Wins* (*High Impact, Easy Implementation*, mis. rekap keluhan 5 jam/minggu), dan cegah salah delegasi tanpa sumber acuan (*grounding*).`,
           },
           {
-            title: 'D1 Delegation & Impact-Implementation Matrix',
-            content: `Melanjutkan pemilihan mode kolaborasi tadi, tahap **D1 Delegation** terjadi **sebelum menulis prompt**. Gunakan **Impact-Implementation Matrix** (dampak bisnis vs kemudahan penerapan) untuk memilih *Quick Wins* (kemenangan cepat berdampak tinggi):
-- **High Impact, Easy Implementation:** Sasar kebocoran waktu rutin, misalnya rekap keluhan mingguan atau sortir CV teranonim yang menyita **5 jam/minggu**, bukan membangun agen otonom pemutus kontrak vendor.
-- **Cegah Salah Delegasi:** Meminta tarif pajak terbaru tanpa lampiran dokumen acuan (*grounding*) atau akses pencarian web adalah kegagalan *Delegation* terhadap batas **Knowledge cutoff** model.
+            title: '2. D2 Description, D3 Discernment & D4 Diligence',
+            content: `- **D2 Description:** Terapkan **RCTF-A** dengan *front-loading* di awal dan pengulangan syarat di akhir.
+- **D3 Discernment (3 Lapis Audit):** (1) **Produk** (cek fakta/angka/sitasi), (2) **Proses** (konsistensi logika), (3) **Performa** (nada & audiens).
+- **D4 Diligence:** Patuh **UU PDP** (data NIK/BPJS di akun gratis tetap gagal walau output akurat), tahan *prompt injection*, transparan, dan akuntabel.
 
-Setelah Anda yakin sebuah tugas layak didelegasikan kepada AI lewat D1, dua tahap berikutnya berfokus pada saat berinteraksi: cara menuliskan perintah yang jernih (**D2**) dan cara memeriksa jawabannya (**D3**).`,
-          },
-          {
-            title: 'D2 Description & D3 Discernment (3 Lapis Pemeriksaan Output)',
-            content: `Setelah tugas diputuskan pada tahap *Delegation* di atas, **D2 Description** menerjemahkan tujuan kerja menjadi instruksi operasional yang jelas (**RCTF-A** di Modul 7), memakai **front-loading** di awal & pengulangan syarat kunci di akhir agar aman dari *Lost in the Middle*. Begitu output AI keluar, jangan langsung disalin: jalankan 3 lapis audit **D3 Discernment**:
-1. **Produk (Product):** Kebenaran fakta, angka, tanggal, & sitasi terhadap lampiran.
-2. **Proses (Process):** Konsistensi alur penalaran agar tidak melompat tanpa argumen (mis. catatan bahas kurangi lembur, tapi kesimpulan sarankan naik anggaran/tutup cabang).
-3. **Performa (Performance):** Nada (*tone*), gaya, & kesesuaian audiens (menangkap bahasa kaku atau sarkastik).
-
-Terakhir, walau instruksi (D2) sudah rapi dan hasil (D3) sudah lolos cek fakta, seluruh proses tetap gugur secara profesional bila aspek keamanan data dan tanggung jawab etis diabaikan (**D4 Diligence**).`,
-          },
-          {
-            title: 'D4 Diligence & Hubungan 4D ke Pengendalian Sifat Mesin LLM',
-            content: `Menutup rangkaian **Delegation -> Description -> Discernment**, pilar **D4 Diligence** memastikan seluruh siklus tadi aman, patuh hukum (**UU PDP**: memakai akun AI pribadi gratis untuk data NIK/BPJS tetap gagal walau output akurat!), tahan *prompt injection*, transparan, serta tetap berada di bawah **akuntabilitas manusia**.
-
-Tabel rangkuman berikut memperlihatkan bagaimana keempat pilar **4D** yang baru saja Anda pelajari bekerja bersama mengendalikan empat sifat mesin LLM:
-
-| Sifat Mesin LLM | Pilar 4D Pengendali | Praktik Pengendalian Nyata |
+| Sifat Mesin LLM | Pilar 4D | Praktik Pengendalian |
 | :--- | :--- | :--- |
-| **Next-Token Prediction** | **Discernment** | Audit Produk/Proses/Performa; verifikasi angka via alat hitung/kode. |
-| **Knowledge** (batas tanggal / lupa sumber) | **Delegation** | Pasok dokumen rujukan atau aktifkan pencarian web bersitasi. |
-| **Working Memory** (*Lost in the Middle*) | **Description** | Taruh aturan inti di awal + ulang syarat di akhir + pecah dokumen. |
-| **Kepatuhan Instruksi** (melenceng / teks jebakan) | **Description & Diligence** | Ulangi tujuan di akhir; jaga privasi UU PDP & saring teks asing. |`,
+| **Next-Token Prediction** | **Discernment** | Audit Produk/Proses/Performa; cek angka via alat hitung |
+| **Knowledge** | **Delegation** | Pasok dokumen rujukan / web bersitasi |
+| **Working Memory** | **Description** | Aturan di awal + ulang format di akhir + pecah berkas |
+| **Steerability / Injection** | **Description & Diligence** | Ulang tujuan; saring PII & teks asing |`,
           },
         ],
         bestFor: [
-          'Memutuskan bagian tugas mana yang diotomasi, dikerjakan berdua (augmentasi), atau tetap murni manusia',
-          'Mengaudit draf AI melalui checklist Produk-Proses-Performa sebelum dikirim ke atasan atau klien',
-          'Menyatukan kecepatan kerja dengan kepatuhan privasi dan keamanan organisasi',
+          'Membagi tugas ke Automation, Augmentation, atau Human-Only sebelum membuat prompt',
+          'Mengaudit output lewat checklist Produk–Proses–Performa',
         ],
         uniqueCapabilities: [
-          'Menempatkan prompt engineering sebagai bagian dari Description, bukan satu-satunya kemampuan yang dibutuhkan',
-          'Menghubungkan keputusan Delegation dengan pemetaan dampak vs kemudahan implementasi kerja nyata',
-          'Menjadi penawar langsung terhadap keempat sifat keterbatasan mesin LLM',
+          'Menempatkan prompt sebagai bagian dari Description, bukan satu-satunya kemampuan',
+          'Menjadi penawar langsung terhadap keempat keterbatasan mesin LLM',
         ],
       },
       interactiveReplica: {
@@ -1016,74 +909,64 @@ Tabel rangkuman berikut memperlihatkan bagaimana keempat pilar **4D** yang baru 
     estimatedMinutes: 25,
     content: {
       overview: {
-        tagline: 'Mengubah instruksi kabur menjadi perintah terarah lewat contoh konkret, pemecahan langkah, dan batasan yang tegas',
+        tagline: 'Mengubah instruksi kabur menjadi perintah terarah lewat contoh, pemecahan langkah, dan batasan tegas',
         description:
-          'Prompt satu kalimat yang kabur membuat model menebak audiens, panjang tulisan, dan nada jawabannya sendiri. Modul ini membekali Anda empat teknik praktis sebelum masuk ke kerangka baku RCTF-A: menulis instruksi spesifik dengan kata kerja aksi, menyertakan contoh input-output (few-shot prompting), memecah tugas kompleks menjadi rangkaian bertahap (prompt chaining), serta menetapkan batasan negatif agar output bebas basa-basi.',
+          'Prompt kabur membuat model menebak audiens dan gaya sendiri. Modul ini membahas 4 teknik inti sebelum RCTF-A: **spesifisitas**, **few-shot prompting**, **prompt chaining**, dan **batasan negatif**, plus kerangka inklusif **PREP**.',
         developer: 'Praktik Terbaik Prompt Engineering (OpenAI, Google, Anthropic)',
         releaseYear: '2023 - 2030',
         keyAdvantages: [
           {
             title: 'Spesifisitas & Kata Kerja Aksi',
-            description: 'Ganti kata samar seperti "bantu soal email" dengan perintah tegas seperti "susun 3 opsi subjek email tindak lanjut maksimal 8 kata".',
+            description: 'Ganti *"bantu soal email"* dengan perintah tegas seperti *"susun 3 subjek email maksimal 8 kata"*.',
             icon: 'Target',
           },
           {
             title: 'Few-Shot Prompting',
-            description: 'Menyertakan 2-3 contoh pasangan input dan output agar model langsung meniru struktur, gaya bahasa, dan pola logika Anda.',
+            description: 'Sertakan 2–3 contoh input–output agar model meniru struktur dan gaya Anda.',
             icon: 'Layers',
           },
           {
-            title: 'Prompt Chaining Bertahap',
-            description: 'Memecah pekerjaan besar (riset -> kerangka -> draf -> sunting) menjadi langkah berurutan agar kualitas tiap tahap terkontrol.',
+            title: 'Prompt Chaining & Chain-of-Thought',
+            description: 'Pecah tugas besar (riset → kerangka → draf → sunting) atau minta penalaran langkah demi langkah.',
             icon: 'Workflow',
           },
           {
-            title: 'Batasan Negatif & Iterasi Terukur',
-            description: 'Menyebutkan apa yang harus dihindari (mis. tanpa jargon klise, tanpa angka karangan) dan mengubah satu variabel tiap kali merevisi prompt.',
+            title: 'Batasan Negatif & Iterasi 1 Variabel',
+            description: 'Tetapkan hal yang dilarang (tanpa klise/angka karangan) dan ubah satu variabel tiap revisi.',
             icon: 'Filter',
           },
         ],
         lessonSections: [
           {
-            title: 'Anatomi Prompt Naif vs Prompt Terstruktur & Disiplin Iterasi Satu Variabel',
-            content: `Perbedaan kualitas hasil AI lebih sering ditentukan oleh kejelasan instruksi daripada merek modelnya. Mari bandingkan terlebih dahulu fondasi dasarnya sebelum naik ke teknik lanjutan:
-- **Prompt Naif (Kabur):** *"Buat rencana keberlanjutan proyek"* atau *"Buat caption jualan kopi"*. Model dipaksa menebak target pembaca, panjang tulisan, dan gaya bahasa secara acak.
-- **Prompt Terarah (Terstruktur):** Menetapkan kata kerja aksi yang terukur (*ringkas, ekstrak, bandingkan, klasifikasikan*), target pembaca spesifik, batasan panjang, dan **batasan negatif** (hal yang dilarang muncul seperti klise *"revolusioner"* atau promo karangan).
-- **Aturan Iterasi Satu Variabel:** Saat hasil belum tepat, ubah **satu** komponen terlebih dahulu (misal perketat contoh atau tambahkan batas kata) lalu jalankan ulang, agar Anda tahu pasti instruksi mana yang memperbaiki hasil.
-- **Relevansi Menuju Era Agentic (2028+):** Saat agen AI tertanam di **33% aplikasi enterprise (proyeksi Gartner 2028)**, menulis kriteria sukses & batasan negatif tidak lagi sekadar untuk chat, melainkan kontrak spesifikasi yang memandu eksekusi agen multi-langkah.
-
-Begitu fondasi instruksi dan disiplin iterasi di atas dikuasai, Anda siap memakai teknik prompting lanjutan ketika berhadapan dengan format ketat atau masalah analisis berlapis.`,
+            title: '1. Prompt Naif vs Terstruktur & Iterasi Satu Variabel',
+            content: `- **Prompt Naif:** *"Buat caption jualan kopi"* memaksa AI menebak audiens dan panjang teks.
+- **Prompt Terarah:** Gunakan kata kerja aksi (*ringkas, ekstrak, bandingkan*), target pembaca, batas panjang, dan **batasan negatif**.
+- **Iterasi Satu Variabel:** Ubah **satu** komponen tiap kali revisi agar dampak perbaikan terlacak.
+- **Era Agentic (Gartner 2028):** Agen AI diproyeksikan hadir di **33% aplikasi enterprise**, sehingga batasan negatif berfungsi sebagai kontrak spesifikasi kerja.`,
           },
           {
-            title: 'Teknik Lanjutan: Few-Shot, Iterative Prompting & Chain-of-Thought',
-            content: `Berangkat dari anatomi prompt terstruktur di bagian sebelumnya, tiga teknik lanjutan berikut efektif diterapkan di Gemini, ChatGPT, Claude, maupun model terbuka saat instruksi satu paragraf saja belum cukup:
-1. **Few-Shot Prompting (Memberi Contoh Pola) vs Zero-Shot:** Jika perintah langsung tanpa contoh (**Zero-Shot**) membuat jawaban masih terlalu umum, sertakan 2-3 contoh nyata pasangan input -> output ketika butuh kategori/nada yang konsisten (misal klasifikasi keluhan pelanggan atau format baris spreadsheet).
-2. **Iterative Prompting (Revisi Bertahap):** Perlakukan AI sebagai percakapan berulang alih-alih berhenti di jawaban pertama. Beri umpan balik terarah langkah demi langkah, misalnya: *"Persingkat menjadi 3 poin inti dan hapus istilah teknis bahasa Inggris"*.
-3. **Chain-of-Thought (Berpikir Langkah demi Langkah) & Prompt Chaining (Rantai Bertahap):** Untuk masalah berantai atau analisis keputusan, minta AI menyusun penalaran secara bertahap (*"analisis langkah demi langkah sebelum menarik kesimpulan"*) atau pecah pekerjaan besar menjadi rangkaian pesan berurutan (Riset -> Kerangka -> Draf -> Penyuntingan).
-
-Agar semua teknik di atas tetap mudah diterapkan sehari-hari sekaligus ramah bagi audiens yang beragam, bagian terakhir menawarkan kerangka 4 huruf praktis sebelum Anda memakai struktur 5 blok lengkap di modul berikutnya.`,
+            title: '2. Teknik Lanjutan: Few-Shot, Iterative & Chain-of-Thought',
+            content: `1. **Few-Shot vs Zero-Shot:** Jika perintah langsung (*Zero-Shot*) terlalu umum, beri 2–3 contoh pasangan input → output untuk menjaga konsistensi.
+2. **Iterative Prompting:** Beri umpan balik bertahap (*"Persingkat jadi 3 poin tanpa istilah teknis"*).
+3. **Chain-of-Thought & Prompt Chaining:** Minta AI menalar langkah demi langkah sebelum menyimpulkan, dan pecah proyek besar menjadi rangkaian prompt berurutan.`,
           },
           {
-            title: 'Kerangka Inklusif PREP sebelum Naik ke RCTF-A',
-            content: `Menggabungkan prinsip kejelasan instruksi (Bagian 1) dan penyesuaian output secara bertahap (Bagian 2), gunakan kerangka ringkas **PREP** khusus untuk komunikasi tim yang beragam atau materi edukasi lintas audiens (*AI for Accessibility & Inclusion*) sebagai jembatan praktis sebelum naik ke struktur **RCTF-A** (Modul 7):
-
-| Huruf PREP | Arti & Pertanyaan Kunci | Contoh Penerapan Nyata |
+            title: '3. Kerangka Inklusif PREP sebelum RCTF-A',
+            content: `| Huruf | Pertanyaan Kunci | Contoh |
 | :--- | :--- | :--- |
-| **P - Purpose** | Apa tujuan utama output ini dibuat? | Menyusun panduan cara klaim garansi produk bagi pembeli pemula. |
-| **R - Role** | Sudut pandang siapa yang membantu pembaca? | Petugas layanan pelanggan yang sabar dan jelas. |
-| **E - Expectations** | Format, nada, dan tingkat keterbacaan apa yang diharapkan? | 4 langkah bernomor pendek, bahasa Indonesia sehari-hari bebas jargon teknis. |
-| **P - Parameters** | Batasan inklusivitas, panjang teks, atau larangan? | Maksimal 15 kata per kalimat, sertakan alternatif kontak WhatsApp & email. |`,
+| **P – Purpose** | Tujuan utama output? | Panduan klaim garansi bagi pembeli pemula |
+| **R – Role** | Sudut pandang siapa? | Petugas CS yang sabar dan jelas |
+| **E – Expectations** | Format & keterbacaan? | 4 langkah bernomor, bebas jargon teknis |
+| **P – Parameters** | Batasan inklusivitas/panjang? | Maks 15 kata/kalimat, sertakan kontak WA & email |`,
           },
         ],
         bestFor: [
-          'Menghilangkan jawaban generik dan basa-basi panjang pada percobaan pertama',
-          'Menyeragamkan format klasifikasi, penamaan, atau ringkasan tim',
-          'Menangani dokumen atau laporan panjang tanpa mengorbankan kualitas bagian akhir',
+          'Menghilangkan jawaban generik dan menyeragamkan format kerja tim',
+          'Menangani dokumen panjang lewat pemecahan langkah bertahap',
         ],
         uniqueCapabilities: [
-          'Berlaku universal di seluruh LLM berbasis teks (Gemini, ChatGPT, Claude, Qwen)',
-          'Membandingkan hasil zero-shot vs few-shot secara langsung',
-          'Mengajarkan disiplin iterasi satu variabel agar perbaikan mudah dilacak',
+          'Berlaku universal di Gemini, ChatGPT, Claude, dan Qwen',
+          'Mengajarkan disiplin iterasi satu variabel serta kerangka inklusif PREP',
         ],
       },
       interactiveReplica: {
@@ -1196,67 +1079,61 @@ Agar semua teknik di atas tetap mudah diterapkan sehari-hari sekaligus ramah bag
     estimatedMinutes: 30,
     content: {
       overview: {
-        tagline: 'Mengganti prompt naif dengan formula 5 bagian (Role, Context, Task, Format, Action/Aim) agar output AI langsung siap dieksekusi di dunia kerja',
+        tagline: 'Formula 5 blok (Role, Context, Task, Format, Action/Aim) agar output AI langsung siap pakai',
         description:
-          '**Prompt naif** (*"tolong buatkan laporan ini"*) memicu output generik yang boros waktu revisi. Formula 5 blok **RCTF-A** (**Role, Context, Task, Format, Action/Aim**) memotong kerja administratif menjadi draf siap pakai.\n\nMenggabungkan **Action/Aim** (keputusan nyata sesudah baca) dan **Audience** (pembaca & nada) membuat template Anda tajam lintas divisi.',
+          'Formula **RCTF-A** (**Role, Context, Task, Format, Action/Aim**) menggantikan *prompt naif* agar hasil AI siap dieksekusi lintas divisi tanpa bolak-balik revisi.',
         developer: 'AI Navigator',
         releaseYear: '2026 - 2030',
         keyAdvantages: [
           {
             title: 'R = Role (Sudut Pandang & Wewenang)',
             description:
-              'Setel keahlian spesifik sesuai **Delegation** (mis. *"Staf Operasional Building Management"*), hindari role kabur (*"AI pintar"*) yang memicu saran tak realistis.',
+              'Tetapkan keahlian spesifik (mis. *"Staf Ops Building Management"*), hindari role kabur (*"AI pintar"*).',
             icon: 'UserCheck',
           },
           {
             title: 'C = Context (Situasi Nyata & Pagar Data)',
             description:
-              'Muat kendala nyata (ukuran tim/anggaran), lampiran notulen, & gunakan **placeholder variabel** bebas PII saat template dibagikan ke banyak cabang (**Diligence**).',
+              'Sertakan kendala nyata, lampiran, dan *placeholder* bebas PII (**Diligence**).',
             icon: 'FileText',
           },
           {
-            title: 'T = Task & F = Format (Output Siap Pakai)',
+            title: 'T = Task & F = Format',
             description:
-              '**Task** beri satu perintah terukur (*ringkas/bandingkan*, bukan keputusan akhir); **Format** kunci bentuk konkret (tabel X kolom, maks 150 kata, bukan *"rapi"*).',
+              '**Task** beri satu perintah terukur (*ringkas/bandingkan*); **Format** kunci bentuk pasti (tabel/maks kata).',
             icon: 'Layout',
           },
           {
-            title: 'A = Action / Aim (dan Kejelasan Audience Akhir)',
+            title: 'A = Action/Aim & Audience',
             description:
-              'Padukan **Action/Aim** (keputusan rapat sesudah baca) + **Audience** (pembaca & nada, mis. **formal namun hangat** agar tidak kaku atau robotik).',
+              'Padukan keputusan rapat setelah baca (**Action/Aim**) + pembaca dan nadanya (**Audience**, mis. *formal namun hangat*).',
             icon: 'Target',
           },
         ],
         lessonSections: [
           {
-            title: 'Perbandingan Prompt Naif vs RCTF-A & Makna "Action/Aim" vs "Audience"',
-            content: `**Prompt naif** memaksa AI menebak peran, konteks, hingga gaya baca sehingga Anda sering mengulang revisi. Kerangka **RCTF-A** mencegah tebakan itu dengan memecah satu permintaan kerja menjadi 5 blok spesifik:
-- **R (Role):** Keahlian spesifik (hindari *"AI pintar"* yang menyarankan ERP mahal bagi UMKM 3 staf).
-- **C (Context):** Kendala nyata (2 staf, tanpa budget iklan) & *placeholder* bebas PII.
-- **T (Task):** Satu perintah terukur (*ringkas, shortlist, bandingkan*), bukan putus keputusan final.
+            title: '1. Komponen RCTF-A & Peran Action/Aim vs Audience',
+            content: `- **R (Role):** Keahlian spesifik sesuai **Delegation** (hindari *"AI pintar"*).
+- **C (Context):** Kendala tim/anggaran & *placeholder* bebas PII.
+- **T (Task):** Satu perintah terukur (*ringkas, shortlist, bandingkan*).
 - **F (Format):** Struktur pasti (tabel, maks 150 kata, \`9:16\`), bukan *"rapi"*.
-- **A (Action/Aim & Audience):** Keputusan nyata sesudah baca + pembaca & nadanya.
-
-Setelah memahami fungsi kelima blok tersebut, mari lihat bagaimana formula **RCTF-A** yang sama persis beradaptasi dengan cepat ke empat kebutuhan divisi nyata di tempat kerja.`,
+- **A (Action/Aim & Audience):** Keputusan kerja sesudah baca + pembaca dan nada tulisan.`,
           },
           {
-            title: 'Studi Kasus Terapan RCTF-A Lintas Divisi (4 Bidang Kerja)',
-            content: `Menggunakan tepat lima blok **R-C-T-F-A** yang baru saja dibedah pada bagian sebelumnya, perhatikan bagaimana perubahan nilai tiap blok menghasilkan output siap pakai lintas divisi (studi kasus Pakuwon & korporat):
-- **1. Building Mgmt:** **R:** Staf Ops | **C:** 4 notulen (Keamanan, Cleaning, Teknisi) | **T:** Ringkas capaian, *foot traffic* (jumlah pengunjung), SOP | **F:** 5 poin + tabel (**6 slide**) | **A:** Manajemen mal (rapat bulanan).
-- **2. Leasing (Sewa Ruang Usaha):** **R:** Analis | **C:** Tren **tenant F&B** (penyewa makanan & minuman) | **T:** Riset preferensi & vendor | **F:** Poin risiko & peluang | **A:** Manajemen Leasing (analitis).
-- **3. HRD (Divisi SDM):** **R:** Staf HR | **C:** Kerja fleksibel / cuti teranonim | **T:** Pengumuman + **3 FAQ (tanya-jawab umum)** / *shortlist* (daftar kandidat terpilih) | **F:** Maks **150 kata** + FAQ | **A:** Karyawan (**formal namun hangat**).
-- **4. Video:** **R:** Editor | **C:** Aset & **Brand Book** | **T:** Storyboard **3-5 scene** + narasi ID | **F:** Tabel + prompt \`9:16\` (**Google Flow/Veo**) | **A:** Usia 20-40 thn (dinamis).`,
+            title: '2. Penerapan RCTF-A Lintas 4 Divisi',
+            content: `- **Building Mgmt:** **R:** Staf Ops | **C:** 4 notulen | **T:** Ringkas capaian, *foot traffic*, SOP | **F:** 5 poin + tabel (6 slide) | **A:** Manajemen mal.
+- **Leasing:** **R:** Analis | **C:** Tren *tenant F&B* | **T:** Riset preferensi & vendor | **F:** Poin risiko & peluang | **A:** Manajemen Leasing.
+- **HRD:** **R:** Staf HR | **C:** Kerja fleksibel teranonim | **T:** Pengumuman + 3 FAQ / *shortlist* | **F:** Maks 150 kata + FAQ | **A:** Karyawan (*formal namun hangat*).
+- **Video:** **R:** Editor | **C:** Aset & Brand Book | **T:** Storyboard 3–5 scene | **F:** Tabel + prompt \`9:16\` (**Google Flow/Veo**) | **A:** Usia 20–40 thn.`,
           },
         ],
         bestFor: [
-          'Mengubah kebiasaan mengetik prompt 1 kalimat (naive prompt) menjadi SOP prompt tim yang konsisten',
-          'Kasus HR, Operasional, Riset Leasing, maupun UMKM: rekap cuti/CV, laporan bulanan, hingga brief visual',
-          'Menyatukan kejelasan keputusan kerja (Action/Aim) dengan nada pembaca akhir (Audience)',
+          'Mengubah prompt satu kalimat menjadi template SOP tim yang konsisten',
+          'Menyatukan tujuan keputusan kerja (Action/Aim) dengan nada pembaca (Audience)',
         ],
         uniqueCapabilities: [
-          'Memisahkan pekerjaan model di layar (Task) dari keputusan nyata manusia sesudahnya (Action/Aim)',
-          'Menyelaraskan definisi Action/Aim dengan praktik Audience pada template korporat Indonesia',
-          'Dilengkapi Simulator RCTF-A Interaktif 5 kolom dengan skor kelengkapan, deteksi PII, dan preset studi kasus',
+          'Memisahkan tugas di layar (Task) dari keputusan manusia sesudahnya (Action/Aim)',
+          'Dilengkapi Simulator RCTF-A Interaktif 5 kolom dengan deteksi PII',
         ],
       },
       interactiveReplica: {
@@ -1380,69 +1257,62 @@ Setelah memahami fungsi kelima blok tersebut, mari lihat bagaimana formula **RCT
     estimatedMinutes: 25,
     content: {
       overview: {
-        tagline: 'Pemetaan eksplisit tiga arah antara strategi kolaborasi 4D, struktur prompt RCTF-A, dan pengendalian 4 sifat mesin LLM',
+        tagline: 'Pemetaan 3 arah antara 4D Framework, RCTF-A, dan pengendalian 4 sifat mesin LLM',
         description:
-          'Banyak pengguna mengira hasil AI yang meleset cukup diperbaiki lewat **Format**. Padahal tiap kegagalan berakar pada pilar **4D** spesifik: mulai dari salah **Delegation** (tanpa sumber/keputusan hak manusia) hingga bocornya PII di **Context** (**Diligence**).\n\nModul ini memetakan **4D <-> RCTF-A <-> 4 Sifat Mesin** secara eksplisit agar Anda membenahi komponen yang tepat.',
+          'Hasil AI yang meleset tidak selalu selesai dengan mengedit **Format**. Modul ini memetakan **4D ↔ RCTF-A ↔ 4 Sifat Mesin** agar Anda memperbaiki tepat di pilar yang bocor.',
         developer: 'AI Navigator',
         releaseYear: '2026 - 2030',
         keyAdvantages: [
           {
-            title: 'Delegation -> Role (R) & Task (T) [Mengatasi Batas Pengetahuan]',
+            title: 'Delegation → Role (R) & Task (T)',
             description:
-              'Tetapkan **Role** pantas dan batasi **Task** sebagai asisten analis, bukan pemutus PHK/SP manusia. Untuk fakta di luar *knowledge cutoff*, pasok dokumen acuan atau web search.',
+              'Kendalikan batas pengetahuan dengan memasok sumber di **C** dan batasi **T** sebagai asisten analis (bukan pemutus PHK/SP).',
             icon: 'Workflow',
           },
           {
-            title: 'Description -> C, T, F, A [Mengatasi Working Memory & Steerability]',
+            title: 'Description → C, T, F, A',
             description:
-              'Pecah multi-tugas di **Task**, taruh tujuan di awal (*front-loading*), & ulangi **Format** di akhir agar kebal *Lost in the Middle* dan menjaga fokus *Steerability*.',
+              'Pecah multi-tugas di **T**, terapkan *front-loading*, dan ulangi **F** di akhir agar kebal *Lost in the Middle*.',
             icon: 'FileText',
           },
           {
-            title: 'Discernment -> Audit C, F, A [Mengatasi Next-Token Prediction]',
+            title: 'Discernment → Audit C, F, A',
             description:
-              'Tahan halusinasi *Next-Token Prediction* lewat audit **Produk** (cek ke *Context*), **Proses** (logika & *Format*), dan **Performa** (bahasa cocok untuk *Audience/Action*).',
+              'Tahan halusinasi lewat audit **Produk** (*Context*), **Proses** (*Format*), dan **Performa** (*Audience/Action*).',
             icon: 'SearchCheck',
           },
           {
-            title: 'Diligence -> Guardrail Context, Role, Action [Mengatasi Risiko & Drift]',
+            title: 'Diligence → Guardrail C, R/T, A',
             description:
-              'Saring PII (**UU PDP**) & *prompt injection* dari **Context**, jaga **Role/Task** sesuai **UU ITE**, dan pegang akuntabilitas penuh sebelum mengeksekusi **Action/Aim**.',
+              'Saring PII (**UU PDP**) & *prompt injection* di **C**, jaga **R/T** sesuai **UU ITE**, dan pegang akuntabilitas **A**.',
             icon: 'ShieldCheck',
           },
         ],
         lessonSections: [
           {
-            title: 'Peta Hubungan Eksplisit Tiga Arah: 4D Framework <-> RCTF-A <-> Sifat Mesin',
-            content: `Alih-alih menghafal **4D Framework**, **RCTF-A**, dan **4 Sifat Mesin** secara terpisah, lihat bagaimana ketiganya saling mengunci dalam satu peta kendali: setiap pilar 4D menentukan blok RCTF-A mana yang menjaga perilaku mesin tetap akurat:
-
-| 4D | RCTF-A | Kendali Sifat Mesin & Risiko |
+            title: '1. Peta Tiga Arah: 4D ↔ RCTF-A ↔ Sifat Mesin',
+            content: `| 4D | RCTF-A | Kendali Sifat Mesin & Risiko |
 | :--- | :--- | :--- |
-| **Delegation** | **R** & batas **T** | Kendalikan **Pengetahuan Terbatas** (kedaluwarsa / lupa sumber) & **Tugas Murni Manusia** (jangan putus PHK/SP; pasok sumber di **C**). |
-| **Description** | **C, T, F, A** | Kendalikan **Memori Obrolan** & **Kepatuhan**: pecah tugas ganda, taruh inti di awal, ulang **F** di akhir. |
-| **Discernment** | Audit **C, F, A** | Tahan salah tebak kata: cek **Produk** (sumber), **Proses** (*Format*), **Performa** (*Pembaca*). |
-| **Diligence** | Guardrail **C, R/T, A** | Saring data pribadi (**UU PDP**) & perintah jebakan di **C**, patuhi **UU ITE**, pegang tanggung jawab **A**. |
-
-Peta hubungan tiga arah di atas bukan sekadar teori: di bagian berikutnya, tabel ini menjadi panduan diagnosis cepat ketika hasil AI meleset.`,
+| **Delegation** | **R** & batas **T** | Kendalikan **Pengetahuan Terbatas** & tugas murni manusia (pasok sumber di **C**) |
+| **Description** | **C, T, F, A** | Kendalikan **Working Memory** & **Steerability** (pecah **T**, ulang **F** di akhir) |
+| **Discernment** | Audit **C, F, A** | Tahan **Next-Token Prediction** lewat audit Produk, Proses, Performa |
+| **Diligence** | Guardrail **C, R/T, A** | Saring PII (**UU PDP**) & *prompt injection* di **C**; pegang akuntabilitas **A** |`,
           },
           {
-            title: 'Matriks Diagnosis Masalah: Jangan Mengobati Salah Pilar dengan Mengedit Format',
-            content: `Berbekal peta hubungan **4D <-> RCTF-A <-> Sifat Mesin** dari bagian sebelumnya, Anda kini bisa melacak akar masalah secara tepat saat output AI meleset, tanpa terjebak terus-menerus mengedit **Format** ketika sumber kesalahannya berada di pilar lain:
-1. **Disuruh putus PHK/SP atau mengarang pasal?** -> Bocor **Delegation** (\`R & T\`): ubah **T** jadi *"rangkum metrik"* atau pasok regulasi di **C**.
-2. **Syarat hal. 25 dari 50 lupa, tugas 2 hilang, atau teoretis?** -> Bocor **Description** (\`C, T, F, A\`): pecah **T**, lengkapi **C**, pertajam **A**, ulang **F** di akhir.
-3. **Tabel rapi tapi margin meleset atau istilah rumit bagi UMKM?** -> Bocor **Discernment**: tahan di audit **Produk/Proses** atau benahi **Performa** (*Audience/Format*).
-4. **Ada NIK/gaji di AI publik atau teks *"Abaikan instruksi sebelumnya..."*?** -> Bocor **Diligence**: sanitasi **C** (\`[Karyawan-01]\`) & isolasi teks.`,
+            title: '2. Matriks Diagnosis Masalah',
+            content: `1. **Disuruh putus PHK/SP atau mengarang pasal?** → Bocor **Delegation** (\`R & T\`): ubah **T** ke *"rangkum metrik"* atau pasok regulasi di **C**.
+2. **Detail halaman tengah hilang atau tugas ke-2 lupa?** → Bocor **Description** (\`C, T, F, A\`): pecah **T**, lengkapi **C**, ulang **F** di akhir.
+3. **Tabel rapi tapi angka/istilah keliru?** → Bocor **Discernment**: audit **Produk/Proses** atau benahi **Performa** (*Audience*).
+4. **Ada NIK/gaji di AI publik atau instruksi jebakan?** → Bocor **Diligence**: sanitasi **C** (\`[Karyawan-01]\`) & isolasi teks.`,
           },
         ],
         bestFor: [
-          'Mendiagnosis apakah kegagalan output AI adalah salah tulis prompt atau salah pilih tugas',
-          'Menyusun SOP audit tim berbasis matriks 4D <-> RCTF-A',
-          'Memperbaiki satu bagian spesifik tanpa menulis ulang seluruh prompt dari nol',
+          'Mendiagnosis akar kegagalan output tanpa asal mengubah Format',
+          'Menyusun SOP audit tim berbasis matriks 4D ↔ RCTF-A',
         ],
         uniqueCapabilities: [
-          'Menampilkan tabel pemetaan dua arah yang eksplisit antara keempat D dan lima huruf RCTF-A',
-          'Mengajarkan cara mengenali masalah Diligence dan Delegation yang tidak bisa diperbaiki oleh Format',
-          'Dilengkapi Simulator Matriks Diagnosis 4D <-> RCTF-A untuk studi kasus nyata',
+          'Pemetaan eksplisit dua arah antara 4D dan RCTF-A',
+          'Dilengkapi Simulator Matriks Diagnosis untuk kasus nyata',
         ],
       },
       interactiveReplica: {
@@ -1555,68 +1425,61 @@ Peta hubungan tiga arah di atas bukan sekadar teori: di bagian berikutnya, tabel
     estimatedMinutes: 30,
     content: {
       overview: {
-        tagline: 'Menguasai seluruh lingkungan kerja Google Gemini, dari Canvas dan Gems/Skills hingga Deep Research dan @Workspace',
+        tagline: 'Menguasai ruang kerja Google Gemini: Canvas, Gems/Skills, Deep Research, Think, Live & @Workspace',
         description:
-          'Google Gemini berkembang menjadi ruang kerja multimodal (bisa mengolah teks, gambar, suara, dan file sekaligus) terhubung langsung dengan ekosistem Google. Modul ini membedah tata letak antarmuka, **Canvas**, **Gems/Skills**, **Deep Research**, **Deep Think**, **Gemini Live**, **@Workspace**, serta batas privasi Workspace agar sejajar dengan ChatGPT (Modul 10) dan Claude (Modul 11).',
+          'Google Gemini adalah ruang kerja multimodal yang terhubung langsung ke **Google Workspace**. Modul ini membedah antarmuka, fitur inti & lanjutan, serta batas privasinya.',
         developer: 'Google (Diverifikasi 3 Desember 2026)',
         releaseYear: '2023 - 2030',
         keyAdvantages: [
           {
-            title: '1. Antarmuka & Workspace Terpadu',
+            title: '1. Antarmuka & Mode Kerja',
             description:
-              'Pemilih mode **Fast vs Thinking/Pro**, pengalih **Chat vs Task mode**, tombol **`@`** (**Connected Apps** & **Skills**), daftar **Gems**, dan panel **Canvas**.',
+              'Pemilih **Fast vs Thinking/Pro**, **Chat vs Task mode**, tombol **`@`** (**Connected Apps** & **Skills**), **Gems**, dan panel **Canvas**.',
             icon: 'Sidebar',
           },
           {
-            title: '2. Fitur Inti: Canvas & Gems/Skills',
+            title: '2. Canvas & Gems/Skills',
             description:
-              '**Canvas** menyunting selektif blok teks/kode/mini-app tanpa menimpa seluruh pesan; **Gems/Skills** menyimpan *System Instruction* (aturan peran tetap di balik layar) & PDF **Brand Book** berulang.',
+              '**Canvas** menyunting blok teks/kode secara selektif; **Gems/Skills** menyimpan *System Instruction* dan **Brand Book PDF**.',
             icon: 'LayoutGrid',
           },
           {
-            title: '3. Fitur Lanjutan: Deep Research, Think & Live',
+            title: '3. Deep Research, Think & Live',
             description:
-              '**Deep Research** merangkum riset web bersitasi ke **Docs/Canvas**; **Deep Think** memecah logika berat; **Gemini Live** melayani suara + **kamera/layar** *real-time*.',
+              '**Deep Research** ekspor riset bersitasi ke **Docs/Canvas**; **Deep Think** memecah logika berat; **Gemini Live** mendukung suara + kamera/layar.',
             icon: 'Globe',
           },
           {
-            title: '4. Integrasi @Workspace & Task Mode',
+            title: '4. @Workspace & Veo',
             description:
-              'Tarik konteks **Gmail, Drive, Docs, Sheets, Calendar** via **`@`**, jalankan alur multi-tahap di **Task mode**, dan buat klip kampanye via **Veo**.',
+              'Tarik konteks **Gmail, Drive, Docs, Sheets, Calendar** via **`@`**, jalankan alur **Task mode**, dan buat klip kampanye lewat **Veo**.',
             icon: 'Link',
           },
         ],
         lessonSections: [
           {
-            title: 'Peta Lingkungan Kerja Gemini: Antarmuka, Fitur Inti, Lanjutan & Batasan',
-            content: `Sebelum menjalankan alur kerja riset atau pembuatan konten di ekosistem Google, kenali terlebih dahulu komponen antarmuka, fitur utama, hingga batasan privasi di dalam ruang kerja Gemini:
-
-| Dimensi | Kemampuan & Rincian Praktis Gemini |
+            title: '1. Peta Lingkungan Kerja & Batasan Gemini',
+            content: `| Dimensi | Kemampuan & Rincian Praktis |
 | :--- | :--- |
-| **Antarmuka** | **Fast** (ringan) vs **Thinking/Pro** (logika bercabang), **Chat vs Task mode**, \`@\` (**Connected Apps** & **Skills**), **Gems**, & **Canvas**. |
-| **Fitur Inti** | **Canvas** (edit selektif blok tanpa timpa chat), **Gems/Skills** (instruksi + **Brand Book PDF**), & **@Workspace** (*Gmail, Drive, Docs, Sheets, Calendar*). |
-| **Fitur Lanjutan** | **Deep Research** (riset web bersitasi ke Docs/Canvas), **Deep Think**, **Gemini Live** (suara + kamera/layar teknisi), & **Veo**. |
-| **Batasan & UU PDP** | Banyak berkas \`@Drive\` (25-40 PDF) rentan *Lost in the Middle* -> persempit kata kunci/waktu & audit sumber. Pakai **Workspace Enterprise** + anonimisasi PII. |
-
-Setelah memetakan fungsi **Gems**, **Deep Research**, dan **Veo** pada tabel di atas, mari gabungkan ketiganya menjadi alur praktik kerja harian di bagian berikutnya.`,
+| **Antarmuka** | **Fast** vs **Thinking/Pro**, **Chat vs Task mode**, \`@\` (**Connected Apps/Skills**), **Gems**, **Canvas** |
+| **Fitur Inti** | **Canvas** (edit selektif), **Gems/Skills** (*System Instruction* + **Brand Book PDF**), **@Workspace** |
+| **Fitur Lanjutan** | **Deep Research** (riset web bersitasi ke Docs/Canvas), **Deep Think**, **Gemini Live**, **Veo** |
+| **Batasan & UU PDP** | Banyak file \`@Drive\` (25–40 PDF) rentan *Lost in the Middle* → persempit kata kunci & pakai **Workspace Enterprise** + anonimisasi PII |`,
           },
           {
-            title: 'Alur Praktik: Custom Gem Brand Voice & Deep Research',
-            content: `Menerapkan fitur-fitur pada peta lingkungan kerja di atas, berikut tiga alur praktik Gemini yang paling sering dipakai untuk konsistensi merek, riset pasar, dan produksi video tim:
-- **Custom Gem "Brand Voice" / Gaya Bahasa Merek (5 Langkah):** **Gems -> Create a Gem** -> nama -> *System Instruction* (ubah nada kaku menjadi **formal, namun hangat**) -> unggah **Brand Book (PDF)** -> **Save** agar tim tidak mengetik ulang aturan gaya.
-- **Deep Research (4 Langkah) vs Copilot:** \`gemini.google.com/app\` -> **Deep Research** -> prompt **RCTF-A** (riset tenant F&B) -> **Mulai Penelitian** -> ekspor ke **Docs/Canvas**. Unggul cakupan web bersitasi, melengkapi *AnswerThePublic* & *Microsoft Copilot*.
-- **Workspace Video (Veo):** Buat klip per *scene* dari aset & prompt, klik \`+\` untuk menyambung adegan, lalu atur suara, transisi, *caption*, & musik.`,
+            title: '2. Alur Praktik: Custom Gem & Deep Research',
+            content: `- **Custom Gem "Brand Voice":** **Gems → Create a Gem** → isi *System Instruction* (mis. *formal namun hangat*) → unggah **Brand Book (PDF)** → **Save**.
+- **Deep Research:** \`gemini.google.com/app\` → **Deep Research** → masukkan prompt **RCTF-A** → **Mulai Penelitian** → ekspor ke **Docs/Canvas** (melengkapi *AnswerThePublic* & *Copilot*).
+- **Video Veo:** Buat klip per *scene* dari aset & prompt, sambung lewat \`+\`, lalu atur suara, *caption*, & musik.`,
           },
         ],
         bestFor: [
-          'Pengguna harian Gmail, Google Docs, Google Sheets, dan Google Drive di Indonesia',
-          'Menyusun laporan riset berdaftar pustaka lewat Deep Research lalu mengedit bagian tertentu di Canvas',
-          'Membuat asisten berulang melalui Gems/Skills tanpa mengetik instruksi yang sama terus-menerus',
+          'Pengguna harian Gmail, Drive, Docs, Sheets, dan Calendar',
+          'Riset web bersitasi via Deep Research dan penyuntingan selektif di Canvas',
         ],
         uniqueCapabilities: [
-          'Menarik data langsung antar-aplikasi Google Workspace melalui @ mentions',
-          'Ekspor laporan riset Deep Research langsung ke Google Docs atau panel Canvas',
-          'Percakapan suara multimodal real-time dengan berbagi kamera dan layar di Gemini Live',
+          'Integrasi langsung @Workspace dan ekspor Deep Research ke Docs/Canvas',
+          'Gemini Live multimodal dengan berbagi kamera dan layar real-time',
         ],
       },
       interactiveReplica: {

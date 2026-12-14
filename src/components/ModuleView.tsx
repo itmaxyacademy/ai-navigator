@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { CourseModule, UserProgress } from '../types';
 import { ModuleOverview } from './ModuleOverview';
 import { InteractiveReplicaViewer } from './InteractiveReplicaViewer';
-import { PromptingGuideSection } from './PromptingGuideSection';
 import { QuizComponent } from './QuizComponent';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
@@ -17,7 +16,7 @@ interface ModuleViewProps {
   module: CourseModule;
   progress: UserProgress;
   onBackToPath: () => void;
-  onSectionChange: (section: 'overview' | 'replica' | 'prompting' | 'quiz') => void;
+  onSectionChange: (section: 'overview' | 'replica' | 'quiz') => void;
   onQuizComplete: (moduleId: number, score: number) => void;
   onNextModule?: () => void;
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
@@ -38,48 +37,41 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
 }) => {
   const { language, t } = useTranslation();
   const module = useLocalizedModule(rawModule) || rawModule;
-  const [pendingLeaveTarget, setPendingLeaveTarget] = useState<'path' | 'overview' | 'replica' | 'prompting' | null>(null);
+  const [pendingLeaveTarget, setPendingLeaveTarget] = useState<'path' | 'overview' | 'replica' | null>(null);
   useEscapeKey(Boolean(pendingLeaveTarget), () => setPendingLeaveTarget(null));
-  const activeSection = progress.activeSection || 'overview';
+  const rawActiveSection = progress.activeSection || 'overview';
+  const activeSection: 'overview' | 'replica' | 'quiz' =
+    (rawActiveSection as string) === 'prompting' ? 'replica' : rawActiveSection;
   const isCompleted = progress.completedModules.includes(module.id);
   const completedCheckpoints = progress.completedCheckpoints || [];
   const isCheckpointComplete = (checkpointId: string) => isCompleted || completedCheckpoints.includes(checkpointId);
 
   const hasFlipCards = Boolean(MODULE_FLIP_CARDS[module.id]?.cards?.length);
-  const canAdvanceToReplica =
-    isLocalDevEnv ||
-    isCompleted ||
-    (isCheckpointComplete(getSectionCheckpointQuestion(module, 'overview').id) &&
-      (!hasFlipCards || isCheckpointComplete(`m${module.id}-flipcards`)));
-  const canAdvanceToPrompting =
+  const canAdvanceToReplica = hasFlipCards
+    ? isCompleted || isCheckpointComplete(`m${module.id}-flipcards`)
+    : isLocalDevEnv || isCompleted || isCheckpointComplete(getSectionCheckpointQuestion(module, 'overview').id);
+  const canAdvanceToQuiz =
     isLocalDevEnv ||
     isCompleted ||
     (canAdvanceToReplica &&
       isCheckpointComplete(`m${module.id}-replica-practice`) &&
       isCheckpointComplete(getSectionCheckpointQuestion(module, 'replica').id));
-  const canAdvanceToQuiz =
-    isLocalDevEnv ||
-    isCompleted ||
-    (canAdvanceToPrompting && isCheckpointComplete(getSectionCheckpointQuestion(module, 'prompting').id));
 
-  const visibleSection =
+  const visibleSection: 'overview' | 'replica' | 'quiz' =
     activeSection === 'quiz' && !canAdvanceToQuiz
-      ? 'overview'
-      : activeSection === 'prompting' && !canAdvanceToPrompting
       ? 'overview'
       : activeSection === 'replica' && !canAdvanceToReplica
       ? 'overview'
       : activeSection;
 
   useEffect(() => {
-    if (visibleSection !== activeSection) onSectionChange(visibleSection);
-  }, [activeSection, onSectionChange, visibleSection]);
+    if (visibleSection !== rawActiveSection) onSectionChange(visibleSection);
+  }, [rawActiveSection, onSectionChange, visibleSection]);
 
-  const requestSectionChange = (section: 'overview' | 'replica' | 'prompting' | 'quiz') => {
+  const requestSectionChange = (section: 'overview' | 'replica' | 'quiz') => {
     const allowed =
       section === 'overview' ||
       (section === 'replica' && canAdvanceToReplica) ||
-      (section === 'prompting' && canAdvanceToPrompting) ||
       (section === 'quiz' && canAdvanceToQuiz);
     if (!allowed) return;
     if (visibleSection === 'quiz' && section !== 'quiz' && !isCompleted) {
@@ -110,14 +102,13 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
 
   const isCaseStudy = isCaseStudyModule(module.id);
   const steps: Array<{
-    id: 'overview' | 'replica' | 'prompting' | 'quiz';
+    id: 'overview' | 'replica' | 'quiz';
     label: string;
     enabled: boolean;
     done: boolean;
   }> = [
     { id: 'overview', label: t('module.stepOverview'), enabled: true, done: canAdvanceToReplica },
-    { id: 'replica', label: isCaseStudy ? t('module.stepCaseStudy') : t('module.stepPractice'), enabled: canAdvanceToReplica, done: canAdvanceToPrompting },
-    { id: 'prompting', label: t('module.stepGuide'), enabled: canAdvanceToPrompting, done: canAdvanceToQuiz },
+    { id: 'replica', label: isCaseStudy ? t('module.stepCaseStudy') : t('module.stepPractice'), enabled: canAdvanceToReplica, done: canAdvanceToQuiz },
     { id: 'quiz', label: t('module.stepQuiz'), enabled: canAdvanceToQuiz, done: isCompleted },
   ];
 
@@ -198,16 +189,6 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
 
         {visibleSection === 'replica' && (
           <InteractiveReplicaViewer
-            module={module}
-            canAdvance={canAdvanceToPrompting}
-            onAdvanceToQuiz={() => requestSectionChange('prompting')}
-            completedCheckpoints={progress.completedCheckpoints}
-            onCompleteCheckpoint={onCompleteCheckpoint}
-          />
-        )}
-
-        {visibleSection === 'prompting' && (
-          <PromptingGuideSection
             module={module}
             canAdvance={canAdvanceToQuiz}
             onAdvanceToQuiz={() => requestSectionChange('quiz')}

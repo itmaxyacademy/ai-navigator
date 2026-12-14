@@ -332,7 +332,7 @@
         {
           "id": "m1-q11",
           "source": "guide",
-          "question": "Mengacu Panduan Kerja Modul 1 saat mengaudit fitur produk AI, bagaimana cara paling hemat dan akurat menangani aturan batas diskon harga yang sudah 100% pasti?",
+          "question": "Mengacu Materi Modul 1 saat mengaudit fitur produk AI, bagaimana cara paling hemat dan akurat menangani aturan batas diskon harga yang sudah 100% pasti?",
           "options": [
             {
               "id": "a",
@@ -357,7 +357,7 @@
         {
           "id": "m1-q12",
           "source": "guide",
-          "question": "Sesuai Panduan Kerja Modul 1, sikap apa yang wajib dimiliki ketika melihat vendor menawarkan produk dengan klaim \"AI serba bisa\"?",
+          "question": "Sesuai Materi Modul 1, sikap apa yang wajib dimiliki ketika melihat vendor menawarkan produk dengan klaim \"AI serba bisa\"?",
           "options": [
             {
               "id": "a",
@@ -377,7 +377,7 @@
             }
           ],
           "correctOptionId": "b",
-          "explanation": "Panduan Modul 1 menekankan agar kita membedakan klasifikasi vs generasi, mewaspadai klaim berlebihan (seperti pelajaran dari AI Winter), dan mengecek batasan serta kontrol manusia."
+          "explanation": "Materi Modul 1 menekankan agar kita membedakan klasifikasi vs generasi, mewaspadai klaim berlebihan (seperti pelajaran dari AI Winter), dan mengecek batasan serta kontrol manusia."
         }
       ]
     },

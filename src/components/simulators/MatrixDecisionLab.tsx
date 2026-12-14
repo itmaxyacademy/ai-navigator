@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { CheckCircle2, XCircle, ShieldCheck, ArrowRight, RotateCcw } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { CheckCircle2, XCircle, ShieldCheck, ArrowRight } from 'lucide-react';
 import { MATRIX_LAB_CONFIGS } from '../../data/simulatorScenarios';
 import { localizeScenario, useContentLocale } from '../../i18n/contentRegistry';
 
@@ -93,8 +93,36 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
   const { language, enBundle } = useContentLocale();
   const en = language === 'en';
   const config = localizeScenario(moduleId, MATRIX_LAB_CONFIGS[moduleId], language, enBundle);
+  const storageKey = `ai_navigator_matrix_lab_v1_m${moduleId}`;
   const [scenarioIdx, setScenarioIdx] = useState(0);
-  const [selectedByScenario, setSelectedByScenario] = useState<Record<string, string>>({});
+  const [selectedByScenario, setSelectedByScenario] = useState<Record<string, string>>(() => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    setScenarioIdx(0);
+    try {
+      const raw = localStorage.getItem(storageKey);
+      const parsed = raw ? JSON.parse(raw) : null;
+      setSelectedByScenario(parsed && typeof parsed === 'object' ? parsed : {});
+    } catch {
+      setSelectedByScenario({});
+    }
+  }, [storageKey]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(selectedByScenario));
+    } catch {
+      // ignore storage errors
+    }
+  }, [selectedByScenario, storageKey]);
 
   // Acak urutan pilihan sekali saat mount/pindah modul agar opsi optimal tidak statis
   const shuffledScenarios = useMemo(() => {
@@ -273,11 +301,14 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
           <div className="space-y-2">
             {scenario.options.map((opt) => {
               const isSelected = pickedId === opt.id;
+              const isScenarioLocked = Boolean(pickedOption?.isOptimal);
               return (
                 <button
                   key={opt.id}
                   type="button"
+                  disabled={isScenarioLocked}
                   onClick={() => {
+                    if (isScenarioLocked) return;
                     const nextSelected = { ...selectedByScenario, [scenario.id]: opt.id };
                     setSelectedByScenario(nextSelected);
                     const nextCompletedCount = shuffledScenarios.filter((s) =>
@@ -287,7 +318,9 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
                       onInteract?.();
                     }
                   }}
-                  className="w-full min-h-[44px] p-3.5 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-2.5"
+                  className={`w-full min-h-[44px] p-3.5 rounded-xl border text-left transition-colors flex items-start gap-2.5 ${
+                    isScenarioLocked ? 'cursor-default' : 'cursor-pointer'
+                  }`}
                   style={
                     isSelected
                       ? opt.isOptimal
@@ -346,16 +379,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-1">
-          <button
-            type="button"
-            onClick={() => setSelectedByScenario({})}
-            className="min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-            style={{ color: 'var(--color-text-muted)' }}
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>{en ? 'Reset Choices' : 'Reset Pilihan'}</span>
-          </button>
+        <div className="flex items-center justify-end pt-1">
 
           {scenarioIdx < shuffledScenarios.length - 1 && (
             <button

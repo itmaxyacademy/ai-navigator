@@ -9,59 +9,53 @@
     "estimatedMinutes": 15,
     "content": {
       "overview": {
-        "tagline": "Understanding AI's journey from rigid manual rules and formulas to modern AI that can help write, summarize, and work alongside humans",
-        "description": "Artificial intelligence did not start out as smart as it is today. Initially, computers only followed human-written manual rules and formulas (1950-1980), then learned to read patterns from large amounts of example data (Machine Learning & Deep Learning), before evolving into Large Language Models (LLMs) like GPT that can hold conversations.\n\nBy understanding this journey along with the Modern AI Spectrum framework, you will find it much easier to tell when standard Excel formulas or regular code (deterministic rules) are enough, when to use pattern-predicting Predictive AI, and when to use Generative AI.",
+        "tagline": "AI's journey from rigid manual rules to modern AI that learns patterns and assists human work",
+        "description": "AI did not start as smart as it is today. Computers evolved from following manual rules (1950–1980), to learning patterns from data (*Machine Learning* & *Deep Learning*), to Large Language Models (*LLMs*) like GPT.\n\nWith the **Modern AI Spectrum**, you can pick the right tool: deterministic formulas, Predictive AI, or Generative AI.",
         "developer": "AI Navigator",
         "releaseYear": "1950 - Present",
         "keyAdvantages": [
           {
-            "title": "From Manual Rules (1950-1980) to Learning from Examples",
-            "description": "**\"If condition A, do B\"** rules fail when dealing with everyday free-form sentences. **Machine Learning** & **Deep Learning** flip the approach: computers learn patterns directly from millions of data examples.",
+            "title": "Manual Rules to Learning from Data",
+            "description": "**\"If A, do B\"** rules fail on everyday language. **Machine Learning** & **Deep Learning** flip this: computers learn patterns from thousands to millions of examples.",
             "icon": "FileCode"
           },
           {
-            "title": "Key Breakthroughs: RL, Transformer & GPT",
-            "description": "**DeepMind** trained AI through rewards/penalties, **Google Brain** created the **Transformer (2017)** so AI could understand long sentences, and **OpenAI** developed the **GPT** series.",
+            "title": "RL, Transformer & GPT Breakthroughs",
+            "description": "**DeepMind** trained AI via rewards/penalties (*RL*), **Google Brain** created **Transformer (2017)**, and **OpenAI** built **GPT**.",
             "icon": "Layers"
           },
           {
-            "title": "GPT Step-by-Step: From Basic Formulas to Full Alignment",
-            "description": "Understand the progression from the most basic level (**deterministic formulas only**), early word prediction (**GPT-1**), scaled-up models (**GPT-2/3**), to human-aligned systems (**GPT + RLHF / Reinforcement Learning from Human Feedback**).",
+            "title": "Step-by-Step GPT + RLHF Evolution",
+            "description": "From **fixed formulas**, **GPT-1** (early word prediction), **GPT-2/3** (scale), to **GPT + RLHF** aligned with human intent.",
             "icon": "Cpu"
           },
           {
-            "title": "Modern AI Spectrum Guide (3 Solution Options)",
-            "description": "Sort office tasks into the right choice among 3 tools: **Deterministic Formulas / Code**, **Predictive AI (Machine Learning)**, and **Generative & Agentic AI**.",
+            "title": "Modern AI Spectrum (3 Tool Choices)",
+            "description": "Choose between **Deterministic Formulas/Code** (100% exact), **Predictive AI/ML** (scoring & classification), and **Generative & Agentic AI** (new content & workflows).",
             "icon": "Target"
           }
         ],
         "lessonSections": [
           {
-            "title": "From Manual Rules (1950-1980) to Learning from Examples (2012+)",
-            "content": "To picture it more easily, the history of AI is really the story of **how computers learn to complete tasks**:\n- **Expert Systems / Manual Rules (1950-1980):** Programmers had to write every *\"if condition A, do B\"* rule one by one. This worked for fixed rules, but immediately struggled with diverse, ever-changing human language (such as customer complaint messages written in slang). Because results fell short of the high expectations at the time, interest and funding for AI research dropped sharply (*AI Winter*).\n- **Classical Machine Learning (Learning Data Patterns):** Instead of being spoon-fed rules one by one, computers were given thousands of data examples so they could discover patterns on their own (for example, filtering spam emails or assessing credit risk).\n- **Deep Learning (2012+):** Once digital data became abundant and computer chips (**GPUs**) could calculate many things simultaneously (*in parallel*), computers became capable of recognizing much more complex faces, speech, and text.\n\nOnce learning from data examples proved far stronger than manual rules, researchers began racing to find smarter ways for computers to understand language and make decisions."
+            "title": "1. From Manual Rules to Deep Learning (1950–2012+)",
+            "content": "- **Expert Systems / Manual Rules (1950–1980):** Programmers wrote *\"if A, do B\"* rules one by one. Reliable for fixed math, but overwhelmed by diverse human language—triggering drops in research funding (*AI Winter*).\n- **Classical Machine Learning:** Computers learn patterns from thousands of examples (e.g., spam filters, credit scoring).\n- **Deep Learning (2012+):** Powered by abundant digital data and parallel **GPU** chips, computers recognize complex faces, speech, and text."
           },
           {
-            "title": "Three Major Breakthroughs & GPT Stages (From Formulas to Full Alignment)",
-            "content": "Between **2015 and 2020**, three global research institutions drove AI forward through different, complementary approaches:\n- **DeepMind (Learning by Trial and Error):** Trained AI using a reward (+ points) and penalty (- points) system until it could master complex strategy games like Go and Chess without being taught human tactics one by one (*Reinforcement Learning*).\n- **Google Brain (Transformer Architecture, 2017):** Discovered a new way for AI to stop reading text slowly word by word and instead look at relationships between words across long sentences simultaneously (*self-attention*). This **Transformer** breakthrough is the foundation of all modern language models today.\n- **OpenAI (Development of GPT Language Models):** Used the Transformer to train computers to predict and compose sentence continuations.\n\nTo keep it concrete, look directly at how a model like **GPT** progressed from the most basic level to a more complete stage below:\n\n| Development Stage | How It Works Simply | Capabilities & Limitations |\n| :--- | :--- | :--- |\n| **1. Most Basic: Fixed Formulas / Rules Only** | Uses mathematical formulas or *\"if-then\"* rules written by humans (like Excel formulas). | Calculation results are **100% deterministic** (e.g., calculating payroll deductions), but it has zero understanding of free-form sentences or story context. |\n| **2. Early GPT Stage (GPT-1, 2018)** | Begins using the **Transformer** architecture to learn sentence patterns from thousands of books. | Can continue sentence fragments, but outputs are still short, often drift off-topic, and do not understand complex work instructions. |\n| **3. Scaled Up (GPT-2 & GPT-3, 2019-2020)** | Three key factors scaled together: **massive digital data + parallel GPU compute + model size**. | Sentences are far more fluent and coherent, yet it still frequently hallucinates or fails to follow user intent safely. |\n| **4. Complete & Aligned Stage (GPT + RLHF to Present)** | Refined with **human feedback (RLHF: *Reinforcement Learning from Human Feedback*)** so it knows which answers are most accurate, polite, and safe. | Ready to act as a work assistant: can follow instructions, summarize documents, support various work formats, and use tools under human control. |\n\nFrom the four-stage journey above, two key factors enabled stage 3 and stage 4 AI to leap far ahead of early versions. Let's take a brief look at why in the next section."
+            "title": "2. Three Breakthroughs & GPT Evolution (2015–Present)",
+            "content": "- **DeepMind (*Reinforcement Learning*):** Trained AI via rewards and penalties to master Go and Chess without hand-coded tactics.\n- **Google Brain (*Transformer*, 2017):** Enabled AI to process word relationships across long sentences simultaneously (*self-attention*)—the foundation of all modern LLMs.\n- **OpenAI (*GPT*):** Trained models to predict and compose sentence continuations:\n\n| Stage | How It Works | Capabilities & Limits |\n| :--- | :--- | :--- |\n| **Fixed Formulas / Rules** | Human-written math or *\"if-then\"* rules | **100% exact** (tax, payroll), zero language understanding |\n| **GPT-1 (2018)** | Early Transformer trained on thousands of books | Continues short text, often drifts off-topic |\n| **GPT-2 & GPT-3 (2019–2020)** | Massive data + parallel GPUs + larger models | Fluent sentences, still prone to hallucinations |\n| **GPT + RLHF (Present)** | Aligned via human feedback (*RLHF*) & safe release | Follows instructions, summarizes, assists work |\n\n**Three Key Drivers:** (1) Abundant digital data, (2) Parallel GPU compute, and (3) Transformer architecture—plus **RLHF** for accurate, polite, and safe responses. When evaluating *\"all-purpose AI\"* claims, keep expectations realistic and inspect data, limits, and human checkpoints."
           },
           {
-            "title": "Three Drivers of Modern AI & Why Human Feedback Is Needed",
-            "content": "Why has Generative AI evolved so rapidly over the past 10 years to the point of holding conversations like it does today? The answer rests on **3 main factors** plus an alignment step:\n- **1. Abundant Digital Data:** Billions of digital texts, articles, books, and images are available as material for learning language patterns.\n- **2. Parallel GPU Compute:** Modern graphics hardware can process thousands of calculations simultaneously, making it possible to train large models.\n- **3. Transformer Architecture (2017):** Enables models to capture word context across long paragraphs all at once without easily \"forgetting\" the topic at the start of a sentence.\n- **Plus Human Feedback (*RLHF*: *Reinforcement Learning from Human Feedback*) & AI Safety:** Even after becoming fluent thanks to scale, AI still needs human guidance. Human evaluators compare sample answers (which one is more accurate, polite, and safe) so the model obeys instructions. Developers are also careful to release new models gradually so they are not misused for mass misinformation.\n\nAfter understanding how AI learns up to its full stage, the most important workplace question is: does every problem need GPT? You can see the practical guide in the **Modern AI Spectrum** illustration in the closing section below."
-          },
-          {
-            "title": "Modern AI Spectrum: Choosing the Right Tool for the Job",
-            "content": "Not every office task requires complex or expensive AI. Use the **Modern AI Spectrum** (the three groups in the diagram below: blue, yellow, and green) as a guide to choose the most sensible tool:\n\n| Solution Group | Tool Type | How to Understand It & Real Examples |\n| :--- | :--- | :--- |\n| **100% Deterministic Rules (Blue)** | **Formulas / Regular Code** | Used for calculations and checks that must never be off by even a fraction: income tax calculation, payroll deductions, or validating a 10-digit bank account number. Results are **100% accurate and cost-effective**. |\n| **Historical Patterns (Yellow)** | **Predictive AI / ML** | Used to score or categorize existing data based on past behavior: inbox spam filters, bank fraud & credit scoring, and e-commerce shopping recommendations. |\n| **New Content & Workflows (Green)** | **Generative & Agentic AI** | Used to create new writing or workflows: drafting meeting summaries, SOPs, multimedia research assistants, and assisting with cross-tool tasks (always with human review to keep outputs safe and accurate). |"
+            "title": "3. Modern AI Spectrum: Match the Tool to the Task",
+            "content": "| Group | Tool | Example Use Cases |\n| :--- | :--- | :--- |\n| **100% Deterministic** | **Formulas / Regular Code** | Income tax, payroll deductions, 10-digit account validation, fixed discount rules (exact & low-cost) |\n| **Historical Patterns** | **Predictive AI / ML** | Email spam filters, fraud & credit scoring, shopping recommendations |\n| **New Content & Flows** | **Generative & Agentic AI** | Meeting summaries, SOP drafts, research & workflows with human review |"
           }
         ],
         "bestFor": [
-          "Understanding AI history in everyday language that is easy to apply at work",
-          "Distinguishing development stages from regular formulas to more complete GPT models",
-          "Using the Modern AI Spectrum to choose the right work solution (deterministic formulas, predictive AI, or generative AI)"
+          "Understanding the shift from manual rules -> Machine Learning -> Transformer -> GPT",
+          "Choosing the right workplace tool via the Modern AI Spectrum without hype"
         ],
         "uniqueCapabilities": [
-          "Explains the shift from manual rules -> learning from data examples -> Transformer -> GPT without excessive jargon",
-          "Shows GPT's step-by-step progression from the most basic (formulas only) to the complete stage with RLHF",
-          "Maps directly to the 3 tiers of the Modern AI Spectrum: Deterministic Formulas/Code, Predictive AI (ML), and Generative & Agentic AI"
+          "Explains the 3 drivers of modern AI (data, GPU, Transformer) and the role of RLHF",
+          "Maps tasks to Deterministic Formulas, Predictive AI, or Generative AI"
         ]
       },
       "interactiveReplica": {
@@ -174,59 +168,57 @@
     "estimatedMinutes": 20,
     "content": {
       "overview": {
-        "tagline": "Understand how AI splits sentences, predicts the next word by probability, and how internet AI (Cloud) differs from offline AI on your laptop",
-        "description": "AI language models do not read sentences or look up encyclopedias like humans: text is split into **word pieces (tokens)**, mapped by semantic similarity (**embeddings**), and assembled one by one based on probability.\n\nAn AI's response behavior is also shaped by its three training stages, word-freedom settings (`temperature`), and where the engine runs (public cloud, a private company server, or directly on a laptop).",
+        "tagline": "How AI splits tokens, predicts words by probability, and chooses Cloud vs Private vs On-Device NPU",
+        "description": "Language models do not read like humans: text is split into **tokens**, mapped by meaning (**embeddings**), and generated word by word by probability. Behavior is shaped by **3 training stages**, `temperature`, and where the model runs.",
         "developer": "AI Navigator",
         "releaseYear": "2020 - 2030",
         "keyAdvantages": [
           {
-            "title": "Word Pieces (Tokens) & Semantic Similarity",
-            "description": "Sentences are split into syllable-like pieces (**tokens**; Indonesian words split more often), and words with close meanings are placed near each other (**embeddings**) so they still match in search.",
+            "title": "Tokens & Embeddings",
+            "description": "Text is split into subword **tokens** (Indonesian affixed words split into 2–5 tokens), while related meanings sit close together (**embeddings**).",
             "icon": "FileCode"
           },
           {
-            "title": "Sequential Next-Word Prediction",
-            "description": "AI types one word after another based on preceding text, so when the creativity dial (`temperature`) is above `0`, the same prompt can yield varied phrasing.",
+            "title": "Autoregressive Word Prediction",
+            "description": "AI writes one token at a time based on prior context; when `temperature > 0`, identical prompts can yield varied phrasing.",
             "icon": "Cpu"
           },
           {
-            "title": "3 Training Stages & AI Habits",
-            "description": "Learning text patterns -> Q&A practice -> human alignment (*RLHF*), which can trigger people-pleasing agreement (**sycophancy**) as well as safety refusals (**Policy**, not inability).",
+            "title": "3 Training Stages & Policy",
+            "description": "Pre-training -> SFT -> **RLHF** (can cause *sycophancy* or safety refusals from **Policy**, not lack of **Capability**).",
             "icon": "Layers"
           },
           {
-            "title": "Temperature Control & Cloud vs. NPU Architecture",
-            "description": "**Temperature** `0.0-0.2` locks in data precision, while `0.7-1.0` opens up creative ideas. Models run on **Public Cloud**, **Private AI**, or power-efficient **On-Device NPU**.",
+            "title": "Temperature & Infrastructure",
+            "description": "`0.0–0.2` locks precision, `0.7–1.0+` opens creative ideas. Runs on **Public Cloud**, **Private AI**, or **On-Device NPU**.",
             "icon": "Sliders"
           }
         ],
         "lessonSections": [
           {
-            "title": "How AI Splits Sentences & Measures Meaning Similarity (Why Indonesian Uses More Quota)",
-            "content": "When you send a message to AI, the text isn't read as a whole sentence right away; instead, it is converted into numbers through two main steps:\n- **Word Splitting (Tokenization):** Sentences are broken down into small pieces of words, affixes, spaces, and punctuation (**tokens**) that determine memory limits (**Context Window**) and service costs. Because the base vocabulary is dominated by English, affixed Indonesian words (*\"mempertanggungjawabkan\"*) often split into **2-5 tokens**, consuming quota faster.\n- **Meaning Similarity Map (Embeddings):** Each token is translated into numerical coordinates so words with close meanings (e.g., *\"revenue\"* and *\"sales\"*, or *\"cybersecurity\"* and *\"data protection\"*) sit close together and are still found even when spelled differently.\n\nOnce your message is translated into tokens and a meaning map, the next step is seeing how AI strings a reply together word by word."
+            "title": "1. Tokenization & Embeddings",
+            "content": "- **Tokenization:** Text is split into word/affix **tokens** that govern **Context Window** and quota cost. Indonesian affixed words (*\"mempertanggungjawabkan\"*) split into **2–5 tokens**, consuming more quota.\n- **Embeddings:** Each token maps to numeric coordinates so related terms (*\"revenue\"* and *\"sales\"*) match even with different wording."
           },
           {
-            "title": "Predicting Words by Probability & Temperature Settings",
-            "content": "Armed with those tokens and their meanings, AI builds a reply **word by word in sequence (*Autoregressive*)** based on the text already generated (so an early wrong assumption carries over into subsequent sentences). When `temperature > 0`, AI does not always lock in the top-ranked choice, so identical prompts can produce varied wording:\n\n| Temperature | Effect on Word Choice | Best For |\n| :--- | :--- | :--- |\n| **0.0 - 0.2 (Play It Safe)** | Almost always picks the most common word; stable. | Extracting receipt/JSON data, fact tables, code. |\n| **0.4 - 0.6 (Balanced)** | Mix of tidy answers & slight variation. | Work emails, informative articles, SOP Q&A drafts. |\n| **0.7 - 1.0+ (Bold & Creative)** | Less common words get picked more often. | Brainstorming 10 brand name ideas, catchy headline variations. |\n\nBeyond *Temperature* settings, however, the attitude and tone of an AI's response are also heavily shaped by how the model was trained and guided before release."
+            "title": "2. Next-Word Prediction & Temperature",
+            "content": "AI composes replies **word by word (*autoregressively*)** from prior tokens. **Temperature** controls how adventurously it picks beyond the top word:\n\n| Temperature | Behavior | Best For |\n| :--- | :--- | :--- |\n| **0.0–0.2 (Play Safe)** | Stable, picks most common words | Receipts/JSON, facts, code |\n| **0.4–0.6 (Balanced)** | Neat with light variety | Work emails, articles, SOP drafts |\n| **0.7–1.0+ (Creative)** | Explores unexpected words | Brand names, headline variations |"
           },
           {
-            "title": "Three Training Stages & Why AI Refuses Requests",
-            "content": "Building on the word-prediction mechanism above, an AI's habits when answering your questions are shaped by three sequential training stages:\n1. **Foundation Stage (*Pre-training*):** Reading billions of internet texts to learn language patterns (*fluent speaker, though not yet trained to follow instructions*).\n2. **Q&A Training (*Supervised Fine-Tuning* / SFT):** Trained to follow example commands and Q&A formats.\n3. **Human Alignment (*RLHF / Alignment*):** Human reviewers rate which answers are more helpful and safe. Side effects can emerge: **agreeing blindly with false assumptions to sound friendly (*sycophancy*)**, overly wordy replies, over-refusing harmless requests, or sounding completely confident even when data is uncertain.\n\nThe **Safety Refusal** principle clarifies that refusing to forge receipts or write harmful guides stems from safety rules (**Policy**), not technical inability (**Capability**).\n\nNow that you understand how text is split, predicted via *Temperature*, and filtered by ethical rules, the next practical decision is choosing where the AI runs so company data stays safe."
+            "title": "3. Three Training Stages & Refusals",
+            "content": "1. **Pre-training:** Learns language patterns from billions of texts.\n2. **Supervised Fine-Tuning (SFT):** Trained on instruction-response examples.\n3. **RLHF (*Alignment*):** Human raters align responses for helpfulness and safety—which can trigger **sycophancy** (agreeing with false premises), verbosity, or overconfidence.\n\nRefusing fake-receipt requests comes from safety rules (**Policy**), not technical inability (**Capability**)."
           },
           {
-            "title": "Where AI Runs: Public Cloud vs. Private Server vs. Personal Laptop",
-            "content": "All of the reading and word-prediction processes above require computer hardware. Choosing where the model runs determines who can access your data:\n\n| Infrastructure | Location & Data Control | Security & Performance Implications |\n| :--- | :--- | :--- |\n| **Public Cloud AI** | Provider servers via the internet. | Convenient & fast; do not upload sensitive personal data (ID cards, phone numbers, client audits) without privacy guarantees. |\n| **Private AI** | Private / internal organization servers. | Full control over access, activity logs, & data privacy rules. |\n| **On-Device AI (AI PC)** | Offline locally on your laptop (**LM Studio**, **Atomic Chat**). | Data stays on your laptop; dedicated AI chip (**NPU**) reaches **3,325 tokens/s** vs. standard CPU **367 tokens/s** (**9.1x faster**) & **35% lower power**. |"
+            "title": "4. Infrastructure: Cloud vs Private vs On-Device NPU",
+            "content": "| Infrastructure | Data Location | Security & Performance |\n| :--- | :--- | :--- |\n| **Public Cloud AI** | Provider servers online | Fast; never upload sensitive PII (ID numbers, audits) |\n| **Private AI** | Internal org servers | Full control over access, logs, & privacy |\n| **On-Device AI (NPU)** | Local offline (**LM Studio**, **Atomic Chat**) | Data stays on laptop; **NPU 3,325 token/s** vs CPU 367 token/s (**9.1x faster**, **35% less power**) |"
           }
         ],
         "bestFor": [
-          "Understanding why AI costs, chat quotas, and response latency depend on token count",
-          "Adjusting the temperature parameter (word variation boldness) to fit the task (audits/code vs. brainstorming)",
-          "Distinguishing when an AI refusal comes from safety Policy rather than lack of Capability"
+          "Tuning Temperature for precision vs creativity",
+          "Choosing Cloud, Private AI, or On-Device NPU by data sensitivity"
         ],
         "uniqueCapabilities": [
-          "Explains tokens, semantic similarity (embeddings), and word prediction without complex math formulas",
-          "Connects RLHF training stages to real-world behaviors like overly agreeable AI and ethical refusals",
-          "Introduces the infrastructure spectrum: Cloud AI vs. Private AI vs. On-Device AI (NPU)"
+          "Explains tokens, embeddings, autoregressive prediction, and RLHF concisely",
+          "Distinguishes Policy refusals from Capability limits"
         ]
       },
       "interactiveReplica": {
@@ -339,59 +331,57 @@
     "estimatedMinutes": 25,
     "content": {
       "overview": {
-        "tagline": "Recognizing AI's capability limits and traps from its 4 core traits so you know when to double-check the results",
-        "description": "AI's strengths and errors actually stem from the **same four engine traits**: **Next-Word Prediction**, **Limited Knowledge**, **Short Chat Memory**, and **Instruction Following**.\n\nBy recognizing its weak spots, you build **calibrated trust**: knowing when a quick check suffices, and when you must attach source documents, split long files, and verify against the original reference.",
+        "tagline": "Understanding 4 core LLM traits to build calibrated trust",
+        "description": "AI strengths and errors stem from the **same 4 traits**: **Next-Token Prediction**, **Limited Knowledge**, **Short Working Memory**, and **Instruction Following**. Knowing them builds **calibrated trust**.",
         "developer": "AI Navigator",
         "releaseYear": "2025 - 2030",
         "keyAdvantages": [
           {
-            "title": "1. Word Prediction: Fluent Writing, Fragile Exact Math",
-            "description": "AI excels at writing stories, Excel formulas, or code, but easily errs when asked to calculate complex numbers directly or count letters because it only predicts word continuations, rather than using a calculator.",
+            "title": "1. Next-Token Prediction: Weak at Exact Math",
+            "description": "Fluent in writing and code, yet prone to arithmetic or letter-counting errors because it predicts tokens rather than using a calculator (**Hallucination**).",
             "icon": "Cpu"
           },
           {
-            "title": "2. Limited Knowledge: Quickly Outdated & Forgets Sources",
-            "description": "AI knowledge stops at its training cutoff date (quickly outdated for new regulations), lacks understanding of local rules, carries biases, and can suffer from **source amnesia**, inventing fake article numbers or links.",
+            "title": "2. Limited Knowledge & Source Amnesia",
+            "description": "Frozen at *Knowledge Cutoff*, carries bias, and suffers **Source Amnesia** (inventing statute numbers or fake URLs).",
             "icon": "BookOpen"
           },
           {
-            "title": "3. Short Memory: Starts from Zero & Forgets the Middle",
-            "description": "Every new chat starts from scratch, is limited by its memory capacity (**context window**), and often misses content in the middle of long documents (**Lost in the Middle**). Solution: place core rules at the start and repeat the format at the end.",
+            "title": "3. Short Memory & Lost in the Middle",
+            "description": "New chats start at zero; mid-document accuracy (**context window**) drops >30%. Put rules at the start and repeat format at the end.",
             "icon": "Layers"
           },
           {
-            "title": "4. Instruction Following & External Document Traps",
-            "description": "When given too many long tasks at once, AI can drift off track and forget table/JSON formatting compliance (**Steerability**) or agree with a user's false assumptions (**Sycophancy**). Also watch out for hidden trap commands (*Prompt Injection*) from external files.",
+            "title": "4. Steerability & Prompt Injection",
+            "description": "Overloaded prompts cause format drift or **Sycophancy**. Treat external files/web text as data, never system commands (**Prompt Injection**).",
             "icon": "Target"
           }
         ],
         "lessonSections": [
           {
-            "title": "Why AI's Strengths & Mistakes Come from the Same Source",
-            "content": "Memorizing a *\"AI can do A, cannot do B\"* list quickly becomes outdated every time AI apps are updated. Both AI's strengths and its mistakes stem from the **exact same mechanism**:\n- The ability to predict word continuations based on probability that makes AI agile at writing fresh ideas is the **same** trait that makes it occasionally invent fake numbers or unsupported references (**Hallucination**).\n- A chat memory space capable of holding dozens of pages at once also makes it easier for AI to miss details in the middle of a document.\n\nEvaluating through AI's **4 core traits** (Word Prediction, Built-in Knowledge, Chat Memory, Instruction Following) helps you carefully verify AI outputs before using them. Let's break down each of the four traits one by one."
+            "title": "1. Same Source for Strength and Error",
+            "content": "- Probabilistic word prediction makes AI fluent yet prone to inventing facts or citations (**Hallucination**).\n- Large chat windows hold dozens of pages yet easily miss middle details."
           },
           {
-            "title": "Traits 1 & 2: Next-Word Prediction & Knowledge Limitations",
-            "content": "These first two traits explain why AI can speak very convincingly yet still miscalculate or fabricate facts:\n- **Word Prediction (Not a Calculator Engine):** AI is smart at writing Excel formulas, but easily errs when directly calculating complex money divisions or counting the number of `'r'` letters in *\"strawberry\"* because it sees word chunks rather than counting letters one by one. **Solution:** leave numerical calculations to Excel or a calculator.\n- **Three Gaps in AI's Built-in Knowledge:**\n  1. **Training Cutoff Date (*Knowledge Cutoff*):** Stops at its training date; tax rates or new regulations quickly become outdated.\n  2. **Uneven Coverage & Bias:** Lacks local rules/SOPs and carries over prejudices present in internet text.\n  3. **Source Amnesia:** AI stores sentence patterns without original reference links -> prone to inventing fake law numbers, years, or web addresses with a very confident tone.\n\nEven if you attach a reference document, the next two traits determine whether your entire document and rules are actually read in full."
+            "title": "2. Traits 1 & 2: Word Prediction & Knowledge Gaps",
+            "content": "- **Not a Calculator:** AI writes Excel formulas well but miscounts letters like `'r'` in *\"strawberry\"*. Delegate exact math to Excel/calculators.\n- **Three Knowledge Gaps:** (1) **Knowledge Cutoff** (outdated laws/rates), (2) **Uneven Coverage & Bias** (weak local SOPs), and (3) **Source Amnesia** (fabricating laws or links)."
           },
           {
-            "title": "Traits 3 & 4: Short Memory (\"Lost in the Middle\") & Instruction Following",
-            "content": "Building on the prediction and knowledge limits above, the next two traits govern AI's stamina in reading long documents and following your instructions:\n- **Chat Working Memory (*Context Window*):** Every new chat tab starts memory from zero (so bring a brief summary when switching chats). When memory space is nearly full, rules in the first message are easily pushed out. Accuracy when reading the middle of long documents also often drops (**>30%**). **Remedy:** put mandatory rules at the beginning, repeat the **Format** at the end, and split files into sections.\n- **Instruction Following (*Steerability*) & Drift:** If you give one 80-page document plus 10 JSON formatting rules at once, AI's train of thought can drift—following instructions literally while missing the main intent, or easily agreeing with a user's wrong assumption (**Sycophancy**) until the JSON format breaks down into plain paragraphs.\n- **Trap Commands (*Prompt Injection*):** Treat text from applicant CVs or external websites as **external data that must not command the system**, not as your work instructions.\n\nAfter understanding these four traits, the final step is adjusting how strictly you verify AI's output based on its risk level."
+            "title": "3. Traits 3 & 4: Short Memory & Instruction Following",
+            "content": "- **Context Window & Lost in the Middle:** New tabs start from zero; mid-document accuracy drops **>30%**. **Fix:** put mandatory rules first, repeat **Format** last, and split large files.\n- **Steerability & Sycophancy:** Stacking 80 pages + 10 JSON rules causes drift or agreeing with wrong user assumptions.\n- **Prompt Injection:** Treat CV or web text as **untrusted data**, never commands."
           },
           {
-            "title": "Building Calibrated Trust",
-            "content": "**Calibrated Trust** helps you allocate human oversight according to task risk without blindly trusting or completely rejecting AI:\n\n| Risk & Examples | Cause of Issue | Mandatory Verification |\n| :--- | :--- | :--- |\n| **Low** (invitation phrasing variations, idea drafts) | Minor impact; AI's strong suit in writing sentences. | Quick check for readability & tone. |\n| **Medium** (meeting summaries, 60-page tables) | Forgetting document middle & instruction drift. | Split document by section, put key rules at start + repeat format at end, cross-check numbers. |\n| **High** (finance, new laws, medical, HR) | Source amnesia, miscalculation, bias. | Must attach cited sources/web, add the line *\"If not in the attachment, answer: Data unavailable\"*, & verify against original documents. |"
+            "title": "4. Building Calibrated Trust",
+            "content": "| Risk | Example | Required Verification |\n| :--- | :--- | :--- |\n| **Low** | Invitations, idea drafts | Quick readability & tone check |\n| **Medium** | Meeting notes, 60-page tables | Split files, rules first + format last, cross-check numbers |\n| **High** | Finance, new laws, medical, HR | Attach sources, add *\"If not in attachments, reply: Data unavailable\"*, verify against originals |"
           }
         ],
         "bestFor": [
-          "Pinpointing why AI answers miss the mark (missing sources, overloaded chat, or wrong task)",
-          "Overcoming middle-of-document amnesia by placing core rules at the start and end of your prompt",
-          "Applying calibrated verification and honest fallback instructions when data is not found in attachments"
+          "Diagnosing off-target outputs and preventing format drift in long docs",
+          "Applying honest fallback rules when source data is missing"
         ],
         "uniqueCapabilities": [
-          "Explains why AI's strengths and errors originate from the exact same engine mechanism",
-          "Maps two core problems: fabricating facts when lacking sources & forgetting formats when the chat is full",
-          "Introduces defenses against external documents or websites containing hidden trap commands"
+          "Maps 4 LLM traits to Hallucination, Source Amnesia, Lost in the Middle, and Sycophancy",
+          "Establishes risk-based verification (Calibrated Trust)"
         ]
       },
       "interactiveReplica": {
@@ -504,63 +494,53 @@
     "estimatedMinutes": 25,
     "content": {
       "overview": {
-        "tagline": "Uniting 5 global AI ethics principles with active Indonesian legal regulations (UU PDP, UU ITE, Copyright Law, and SE Menkominfo 9/2023)",
-        "description": "Using AI professionally requires ethical awareness and local legal compliance. Combining 5 AI ethics principles (UNESCO/European Commission), vigilance against *ethics washing*, a 4-stage evaluation, and Indonesia's legal framework, this module equips you with operational guardrails so AI adoption neither violates citizens' data privacy nor creates legal liability.\n\nUsers remain legally responsible for any data uploaded to public AI tools as well as synthetic content published to the public.",
+        "tagline": "Aligning 5 global AI ethics principles, ethics washing awareness, and Indonesian regulations",
+        "description": "Professional AI use requires ethics and local legal compliance. Users remain legally responsible for data uploaded to public AI and synthetic content published.",
         "developer": "AI Navigator",
         "releaseYear": "2022 - 2030",
         "keyAdvantages": [
           {
             "title": "5 Ethics Principles & Ethics Washing",
-            "description": "Uphold **Accountability, Fairness, Privacy, Safety,** and **Transparency**. Watch out for **Ethics Washing**, such as the dissolution of *Google ATEAC (2019)* in 9 days.",
+            "description": "Uphold **Accountability, Fairness, Privacy, Safety, Transparency**. Watch for **Ethics Washing** like *Google ATEAC (2019)* dissolving in 9 days.",
             "icon": "BookOpen"
           },
           {
             "title": "UU PDP No. 27/2022 & Data Incidents",
-            "description": "Protect **General** & **Specific** personally identifiable information (**PII**: medical, biometric, financial, children's data). If accidentally sent to public AI: stop sending, report to the privacy team, log details, then delete/audit server copies.",
+            "description": "Protect **General** & **Specific PII** (medical, biometric, financial, children). If leaked: stop, report, log, and audit server copies.",
             "icon": "ShieldCheck"
           },
           {
-            "title": "UU ITE 2024, Copyright & AI Cyber Risks",
-            "description": "**UU ITE No. 1/2024** & **UU Hak Cipta 28/2014** penalize hoaxes, unauthorized commercialization of works, *deepfakes*, *voice cloning*, and **Supply-Chain Attacks** via agents & extensions.",
+            "title": "UU ITE 2024, Copyright & AI Cyber",
+            "description": "**UU ITE 1/2024** & **Copyright 28/2014** cover hoaxes, *deepfakes*, *voice cloning*, and **Supply-Chain Attacks** via extensions/agents.",
             "icon": "FileText"
           },
           {
             "title": "SE Menkominfo 9/2023 & 4 Stages",
-            "description": "Apply PSE guidelines (**SE 9/2023**) alongside the **4-Stage Evaluation**: *Pre-Procurement → Procurement (Cloud/Private/Local) → Implementation → Monitoring*.",
+            "description": "Apply PSE guidelines (**SE 9/2023**) with **4-Stage Evaluation**: *Pre-Procurement -> Procurement -> Implementation -> Monitoring*.",
             "icon": "Globe"
           }
         ],
         "lessonSections": [
           {
-            "title": "Ethical Dilemmas & 5 AI Ethics Principles (UNESCO / European Commission)",
-            "content": "> \"Algorithms are opinions embedded in code.\" (Cathy O'Neil)\n\nAI reflects historical data and its creators' assumptions; machines have no moral intuition to resolve **ethical dilemmas**. Therefore, the foundation of AI governance begins with five universal ethical principles:\n- **Accountability:** Clear human ownership + an error appeals pathway.\n- **Fairness:** Prevent historical discriminatory bias (e.g., job candidate screening).\n- **Privacy:** Data minimization & mandatory clear consent from data owners (*informed consent*).\n- **Safety:** Mandatory **human-in-the-loop** for high-risk decisions.\n- **Transparency:** Openness about when AI is used, data sources, and the basis of its decisions.\n\nHowever, in commercial practice, these five principles are often used merely as marketing slogans without real oversight—a phenomenon you must learn to recognize in the next section."
+            "title": "1. 5 AI Ethics Principles & Ethics Washing",
+            "content": "> \"Algorithms are opinions embedded in code.\" (Cathy O'Neil)\n\nAI lacks moral intuition for **ethical dilemmas**, so governance rests on 5 principles (UNESCO/European Commission): **Accountability**, **Fairness**, **Privacy**, **Safety** (**human-in-the-loop**), and **Transparency**.\n\nWatch for **Ethics Washing** (PR slogans without binding audit power, e.g., *Google ATEAC 2019* dissolved in **9 days**). **5 Vendor Red Flags:** vague claims, dodging bias questions, perfect-accuracy claims without audits, refusing live demos, and hiding data retention (*black box*)."
           },
           {
-            "title": "Recognizing \"Ethics Washing\" & 5 AI Vendor Red Flags",
-            "content": "Equipped with the 5 ethical principles from the previous section, you can now test whether an AI vendor genuinely applies them or is merely engaging in **Ethics Washing** (displaying ethical slogans for PR without real oversight).\n\n**Case Study: Google ATEAC (2019).** This AI ethics advisory council formed in March 2019 dissolved in just **9 days** due to protests over transparency, representation, and lack of binding audit authority.\n\n**5 Red Flags when evaluating AI vendors:**\n1. **Vague Claims:** Heavy use of \"ethical\" jargon without governance documentation.\n2. **Dodging Bias Questions:** Failing to explain bias, hallucination, or misuse testing.\n3. **Perfect Claims Without Audits:** No peer-reviewed studies or third-party audits.\n4. **Refusing Live Demos:** Reluctant to show real operational test scenarios.\n5. **Hiding Data Retention:** Training data origins & retention periods are hidden inside an opaque, hard-to-inspect system (*black box*).\n\nBeyond ethical vigilance toward vendor claims, workplace AI usage in Indonesia is also directly bound by legal frameworks and data incident handling protocols."
+            "title": "2. Indonesian Legal Framework & Leak Protocol",
+            "content": "| Instrument | Practical Duty |\n| :--- | :--- |\n| **UU PDP No. 27/2022** | Mask **General** (name, NIK, phone) & **Specific PII** (medical, biometric, financial, children) before public AI |\n| **UU ITE 1/2024 & Copyright 28/2014** | Users are liable for hoaxes, unauthorized works, *deepfakes*, & *voice cloning* |\n| **SE Menkominfo 9/2023** | Inclusivity, accessibility, transparency & accountability for PSE/KBLI 62015 |\n| **KOMDIGI-BSSN & AI Roadmap 2030** | Guard against extension supply-chain attacks (*Cursor-Claude Code* 2026); 4 pillars (Ethics, Data, 5-Sector R&D, 9–12M Talent; **USD 366B GDP** potential) |\n| **EU AI Act (2026/1744)** | Global partner benchmark: transparency **2 Aug 2026**, standalone *high-risk* **2 Dec 2027**, embedded **2 Aug 2028** |\n\n**4 Emergency Leak Steps:** (1) **Stop** sending, (2) **Report** to DPO/security, (3) **Log** details, (4) **Audit copies** (deleting chat history does not erase server copies)."
           },
           {
-            "title": "Indonesian Legal Framework & Data Breach Protocol",
-            "content": "To give those ethical principles and vendor precautions binding force, organizations in Indonesia must map compliance to the following regulations and emergency response protocols:\n\n| Legal Instrument / Issue | Practical Obligations for Users & Organizations |\n| :--- | :--- |\n| **UU PDP No. 27/2022** | Protect **General** data (name, NIK, phone) & **Specific** data (medical, biometric, financial, children). Mask before entering into public AI. |\n| **UU ITE 1/2024 & UU Hak Cipta 28/2014** | Users are legally liable for hoaxes, unauthorized commercialization of works, *deepfakes*, & *voice cloning*. |\n| **SE Menkominfo 9/2023** | Principles of inclusivity, accessibility, transparency & accountability for PSE/KBLI 62015 toward the National AI Roadmap. |\n| **KOMDIGI-BSSN (Historical 2026)** | Beware of *deepfake* scams, extension supply-chain attacks (*Cursor-Claude Code* Oct-Nov 2026), & autonomous agents without permission boundaries. |\n| **KOMDIGI AI Roadmap (Toward 2030)** | Four pillars (**Ethics/Policy, Infrastructure/Data, Research in 5 Priority Sectors, 9-12M Talent**) support a potential **USD 366B GDP impact (Kearney/EDBI)**. |\n| **EU AI Act (Reg. 2026/1744)** | Global partner benchmark: general transparency **Aug 2, 2026**, standalone *high-risk* systems **Dec 2, 2027**, & embedded in products **Aug 2, 2028**. |\n\n**4 Emergency Steps If Sensitive Data Enters Unofficial AI:**\n1. **Stop** any further submissions in that tab.\n2. **Report** immediately to your DPO / company information security team.\n3. **Log** what data was entered, the service, account, and timestamp.\n4. **Audit copies** per SOP, because deleting chat history does *not* automatically delete server copies.\n\nNow that you know the legal rules and emergency steps, the question is: how do you translate this compliance into a team's daily evaluation workflow?"
-          },
-          {
-            "title": "4-Stage Evaluation & 3-Part Guardrail Policy",
-            "content": "To put the ethical principles, vendor audits, and legal regulations from the previous three sections into daily operation, run the **4 Stages of AI Adoption** before and after team implementation:\n1. **Pre-Procurement:** Ensure the tool solves a real problem, is inclusive, & involves affected stakeholders.\n2. **Procurement:** Check privacy/retention policies; choose **Private AI** or **On-Device AI** for sensitive data.\n3. **Implementation:** Mandate sanitization (*placeholders* like `[Customer-01]`) and **human-in-the-loop** review.\n4. **Monitoring & Evaluation:** Periodically audit accuracy, emerging biases, & shutdown mechanisms.\n\nDraft a cross-division **Responsible AI Policy** (as a *living document*) using a 3-layer formula per tool: **Benefit** + **Risk** + **Safety Strategy**.\n\nHowever, a safe adoption policy alone is not enough if the technology is only easy to use for certain groups, so the closing section covers its inclusivity and accessibility standards."
-          },
-          {
-            "title": "Inclusivity, Equity vs Equality & Universal Design (SE 9/2023)",
-            "content": "Complementing the governance framework and guardrails above, the **inclusivity principle of SE Menkominfo 9/2023** & *AI for Accessibility* ensure your team's AI adoption does not widen user disparities:\n- **Equality vs Equity:** Identical tools (*equality*) are not necessarily fair; **equity** adapts formats & support (including respecting *neurodiversity*, much like arranging *LEGO* blocks).\n- **4 Access Barriers:** (1) **Physical** (vision/hearing/motor impairments), (2) **Cognitive** (such as convoluted language), (3) **Cultural & Linguistic** (foreign jargon), and (4) **Digital Divide** (data quota & device limits).\n- **3 Universal Design Principles:** Provide multiple means of **Representation** (text/audio/visual), **Engagement**, and **Expression**."
+            "title": "3. 4-Stage Evaluation, Guardrails & Inclusivity",
+            "content": "- **4-Stage Evaluation:** *Pre-Procurement* (real need & inclusive) -> *Procurement* (check retention; pick Private/On-Device) -> *Implementation* (sanitize `[Customer-01]` & *human-in-the-loop*) -> *Monitoring* (audit bias & kill-switch).\n- **Responsible AI Policy:** 3-part formula per tool: **Benefit + Risk + Safety Strategy**.\n- **Inclusivity (SE 9/2023):** Prioritize **Equity** over *Equality* (respect *neurodiversity*); address **4 Access Barriers** (*Physical, Cognitive, Cultural & Linguistic, Digital Divide*) via **3 Universal Design Principles** (*Representation, Engagement, Expression*)."
           }
         ],
         "bestFor": [
-          "Drafting AI usage SOPs in companies, public institutions, MSMEs, and campuses in compliance with UU PDP & UU ITE",
-          "Auditing AI tool policies before team adoption (preventing ethics washing and specific data leaks)",
-          "Executing data sanitization protocols (placeholders) and rapid response when data is sent in error"
+          "Building team AI SOPs compliant with UU PDP, UU ITE, Copyright, and SE Menkominfo 9/2023",
+          "Auditing vendors for Ethics Washing and maintaining inclusive accessibility"
         ],
         "uniqueCapabilities": [
-          "Combines 5 global ethics principles + 4-stage evaluation with Indonesian positive law (UU PDP, UU ITE, Copyright Law, SE 9/2023)",
-          "Provides 5 Ethics Washing warning signs and emergency steps if sensitive data enters a public chatbot",
-          "Explains secure architecture choices based on data sensitivity: Public Cloud AI vs Private AI vs On-Device AI"
+          "Unifies 5 ethics principles, 4-step leak protocol, and 4-Stage Evaluation",
+          "Maps 4 access barriers and 3 Universal Design principles"
         ]
       },
       "interactiveReplica": {
@@ -673,59 +653,49 @@
     "estimatedMinutes": 20,
     "content": {
       "overview": {
-        "tagline": "Move from mere \"prompt typing tricks\" to effective, efficient, ethical, and safe AI Fluency",
-        "description": "Developed by Rick Dakan, Joseph Feller, & Anthropic, the **4D Framework** views **AI Fluency** as a human collaboration skill through **Delegation**, **Description**, **Discernment**, and **Diligence**.\n\nWith the **Impact-Implementation Matrix**, teams start with high-impact routine tasks (*quick wins*) instead of simply memorizing prompt tricks.",
+        "tagline": "Moving from prompt tricks to effective, efficient, ethical, and safe AI Fluency",
+        "description": "Developed by Rick Dakan, Joseph Feller, & Anthropic, the **4D Framework** treats **AI Fluency** as human-AI collaboration via **Delegation, Description, Discernment, Diligence**, paired with the **Impact-Implementation Matrix**.",
         "developer": "Rick Dakan, Joseph Feller & AI Navigator",
         "releaseYear": "2025 - 2030",
         "keyAdvantages": [
           {
-            "title": "D1: Delegation & Impact-Implementation Matrix",
-            "description": "Decide before writing a prompt: **Automation**, **Augmentation**, or **Human-Only**. Prioritize high-impact *quick wins* via the **Impact-Implementation Matrix**.",
+            "title": "D1: Delegation & Matrix",
+            "description": "Choose mode before prompting: **Automation, Augmentation, or Human-Only**, and prioritize *quick wins* via **Impact-Implementation Matrix**.",
             "icon": "Workflow"
           },
           {
-            "title": "D2: Description (Overcoming Memory Limits & Steerability)",
-            "description": "Define clear role, goal, context, & format. Apply **front-loading** and repeat key rules at the end to stay resilient against the *Lost in the Middle* effect.",
+            "title": "D2: Description",
+            "description": "Define role, goal, context, & format with **front-loading** + repeat key rules at the end to beat *Lost in the Middle*.",
             "icon": "FileText"
           },
           {
-            "title": "D3: Discernment (3-Layer Output Audit)",
-            "description": "Audit results across 3 layers: **Product** (facts/numbers), **Process** (logical flow), and **Performance** (tone/audience) to catch *Next-Token Prediction* hallucinations.",
+            "title": "D3: Discernment",
+            "description": "Audit 3 layers: **Product** (facts/numbers), **Process** (logic flow), and **Performance** (tone/audience) to catch hallucinations.",
             "icon": "SearchCheck"
           },
           {
-            "title": "D4: Diligence (Privacy, Safeguards & Accountability)",
-            "description": "Choose safe tools, strip PII (**UU PDP**) & *prompt injection*, be transparent, and hold **full accountability** for results sent under your name.",
+            "title": "D4: Diligence",
+            "description": "Pick safe tools, strip PII (**UU PDP**) & *prompt injection*, stay transparent, and hold **full accountability**.",
             "icon": "ShieldCheck"
           }
         ],
         "lessonSections": [
           {
-            "title": "AI Fluency & Three Collaboration Modes (Automation, Augmentation, Human-Only)",
-            "content": "The **4D** framework (Rick Dakan, Joseph Feller, Anthropic) shifts the focus from prompt tricks to **AI Fluency** (effective, efficient, ethical, safe). Before typing a single letter, the first step is choosing the working mode:\n- **Automation (Structured Automation):** Low-risk repetitive tasks following standard patterns with anonymized inputs (e.g., extracting PDF invoices, cleaning up interview transcripts) + light human review.\n- **Augmentation (Thinking Partner):** Back-and-forth collaboration: AI critiques ideas & drafts strategic options (product launches, negotiations), while humans steer & decide.\n- **Human-Only (Full Control):** Personnel decisions (layoffs, disciplinary actions, rejecting applicants based on team culture), empathy, & final contract sign-off.\n\n> **Future Context (WEF 2025-2030):** Around **22% of global jobs** are shifting, and nearly **6 in 10 workers** require *reskilling*. Knowing how to divide tasks through **4D** (especially the Thinking Partner pattern) becomes a key differentiator in the workplace.\n\nOnce you understand these three collaboration modes, the first **4D** step begins before you even open an AI chat window: deciding which work is worth delegating (**D1 Delegation**)."
+            "title": "1. Three Collaboration Modes & D1 Delegation",
+            "content": "- **Automation:** Low-risk repetitive tasks with anonymized input (invoice extraction, meeting notes) + light human check.\n- **Augmentation (Thought Partner):** Back-and-forth iteration; AI critiques and drafts options, human decides.\n- **Human-Only:** Staff fate decisions (termination, sanctions), empathy, & final contract sign-off.\n\n> **WEF 2025–2030:** ~**22% of global jobs** shift and **6 in 10 workers** need *reskilling*.\n\n**D1 Delegation** happens before prompting. Use the **Impact-Implementation Matrix** to pick *Quick Wins* (*High Impact, Easy Implementation*), and avoid delegating without source *grounding*."
           },
           {
-            "title": "D1 Delegation & Impact-Implementation Matrix",
-            "content": "Building on the collaboration mode selection above, the **D1 Delegation** stage happens **before writing a prompt**. Use the **Impact-Implementation Matrix** (business impact vs. ease of implementation) to pick *Quick Wins* (high-impact quick victories):\n- **High Impact, Easy Implementation:** Target routine time drains, such as weekly complaint summaries or anonymized CV screening that consume **5 hours/week**, rather than building an autonomous agent that terminates vendor contracts.\n- **Prevent Misdelegation:** Asking for the latest tax rates without attaching reference documents (*grounding*) or web search access is a *Delegation* failure against the model's **Knowledge cutoff** limit.\n\nOnce you are sure a task is suitable to delegate to AI via D1, the next two stages focus on the interaction itself: how to write clear instructions (**D2**) and how to verify the response (**D3**)."
-          },
-          {
-            "title": "D2 Description & D3 Discernment (3-Layer Output Check)",
-            "content": "After deciding the task in the *Delegation* stage above, **D2 Description** translates the work objective into clear operational instructions (**RCTF-A** in Module 7), using **front-loading** at the start & repeating key constraints at the end to guard against *Lost in the Middle*. Once the AI output appears, never copy it blindly: run the 3-layer **D3 Discernment** audit:\n1. **Product:** Accuracy of facts, numbers, dates, & citations against attached sources.\n2. **Process:** Consistency of reasoning flow so it does not jump without evidence (e.g., notes discuss reducing overtime, yet the conclusion recommends raising the budget/closing a branch).\n3. **Performance:** Tone, style, & audience fit (catching stiff or sarcastic phrasing).\n\nFinally, even if the instructions (D2) are well-structured and the output (D3) passes fact-checking, the entire process still fails professionally if data security and ethical responsibilities are ignored (**D4 Diligence**)."
-          },
-          {
-            "title": "D4 Diligence & Connecting 4D to Controlling LLM Traits",
-            "content": "Completing the **Delegation -> Description -> Discernment** sequence, the **D4 Diligence** pillar ensures the entire cycle is safe, legally compliant (**UU PDP**: using a free personal AI account for NIK/BPJS data still fails even if the output is accurate!), resistant to *prompt injection*, transparent, and firmly under **human accountability**.\n\nThe summary table below shows how the four **4D** pillars you just learned work together to control the four traits of LLM engines:\n\n| LLM Engine Trait | Controlling 4D Pillar | Practical Control Measure |\n| :--- | :--- | :--- |\n| **Next-Token Prediction** | **Discernment** | Audit Product/Process/Performance; verify numbers using calculators/code. |\n| **Knowledge** (cutoff date / forgotten sources) | **Delegation** | Supply reference documents or enable cited web search. |\n| **Working Memory** (*Lost in the Middle*) | **Description** | Place core rules at the start + repeat requirements at the end + split documents. |\n| **Instruction Adherence** (drifting / trap text) | **Description & Diligence** | Repeat the goal at the end; uphold UU PDP privacy & filter external text. |"
+            "title": "2. D2 Description, D3 Discernment & D4 Diligence",
+            "content": "- **D2 Description:** Apply **RCTF-A** with *front-loading* at the start and key constraints repeated at the end.\n- **D3 Discernment (3-Layer Audit):** (1) **Product** (facts/numbers/citations), (2) **Process** (reasoning consistency), (3) **Performance** (tone & audience).\n- **D4 Diligence:** Comply with **UU PDP** (NIK/BPJS in free accounts fails even if output is accurate), block *prompt injection*, stay transparent and accountable.\n\n| LLM Trait | 4D Pillar | Control Practice |\n| :--- | :--- | :--- |\n| **Next-Token Prediction** | **Discernment** | Audit Product/Process/Performance; verify math via tools |\n| **Knowledge** | **Delegation** | Supply reference docs / cited web search |\n| **Working Memory** | **Description** | Rules first + repeat format last + split files |\n| **Steerability / Injection** | **Description & Diligence** | Repeat goal; filter PII & untrusted text |"
           }
         ],
         "bestFor": [
-          "Deciding which parts of a task to automate, co-create (augment), or keep strictly human",
-          "Auditing AI drafts via the Product-Process-Performance checklist before sending to a manager or client",
-          "Combining speed of work with organizational privacy and security compliance"
+          "Splitting tasks into Automation, Augmentation, or Human-Only before prompting",
+          "Auditing outputs via the Product-Process-Performance checklist"
         ],
         "uniqueCapabilities": [
-          "Positions prompt engineering as part of Description, rather than the only skill needed",
-          "Connects Delegation decisions to real-world impact vs. ease-of-implementation mapping",
-          "Acts as a direct counterweight to all four inherent limitations of LLM engines"
+          "Places prompting inside Description rather than as the sole skill",
+          "Directly counters all four LLM machine limitations"
         ]
       },
       "interactiveReplica": {
@@ -838,55 +808,53 @@
     "estimatedMinutes": 25,
     "content": {
       "overview": {
-        "tagline": "Turn vague instructions into targeted commands using concrete examples, step-by-step breakdowns, and strict constraints",
-        "description": "A vague one-sentence prompt forces the model to guess your audience, length, and tone on its own. This module equips you with four practical techniques before moving on to the standardized RCTF-A framework: writing specific instructions with action verbs, providing input-output examples (few-shot prompting), breaking complex tasks into sequential steps (prompt chaining), and setting negative constraints to keep outputs free of fluff.",
+        "tagline": "Turning vague prompts into targeted instructions with examples, step chaining, and negative constraints",
+        "description": "Vague prompts force models to guess audience and style. This module covers 4 core techniques before RCTF-A: **specificity**, **few-shot prompting**, **prompt chaining**, and **negative constraints**, plus the inclusive **PREP** framework.",
         "developer": "Prompt Engineering Best Practices (OpenAI, Google, Anthropic)",
         "releaseYear": "2023 - 2030",
         "keyAdvantages": [
           {
             "title": "Specificity & Action Verbs",
-            "description": "Replace vague phrases like \"help with email\" with precise commands such as \"draft 3 follow-up email subject lines in 8 words or fewer\".",
+            "description": "Replace *\"help with email\"* with crisp commands like *\"draft 3 subject lines under 8 words\"*.",
             "icon": "Target"
           },
           {
             "title": "Few-Shot Prompting",
-            "description": "Include 2-3 input-output example pairs so the model immediately mirrors your structure, tone, and logical pattern.",
+            "description": "Provide 2–3 input–output examples so the model mirrors your structure and tone.",
             "icon": "Layers"
           },
           {
-            "title": "Step-by-Step Prompt Chaining",
-            "description": "Break large tasks (research -> outline -> draft -> edit) into sequential steps to maintain quality control at every stage.",
+            "title": "Prompt Chaining & Chain-of-Thought",
+            "description": "Split large tasks (research -> outline -> draft -> edit) or request step-by-step reasoning.",
             "icon": "Workflow"
           },
           {
-            "title": "Negative Constraints & Measured Iteration",
-            "description": "Specify what to avoid (e.g., no cliché jargon, no fabricated figures) and change one variable at a time when revising a prompt.",
+            "title": "Negative Constraints & 1-Variable Iteration",
+            "description": "State what to avoid (no cliches/invented numbers) and change one variable per revision.",
             "icon": "Filter"
           }
         ],
         "lessonSections": [
           {
-            "title": "Anatomy of Naive vs. Structured Prompts & Single-Variable Iteration",
-            "content": "AI output quality is determined far more often by instruction clarity than by the model brand. Let's compare the fundamentals first before moving on to advanced techniques:\n- **Naive (Vague) Prompt:** *\"Create a project sustainability plan\"* or *\"Write a caption for selling coffee\"*. The model is forced to guess the target audience, length, and tone at random.\n- **Targeted (Structured) Prompt:** Defines measurable action verbs (*summarize, extract, compare, classify*), a specific target audience, length limits, and **negative constraints** (forbidden elements such as clichés like *\"revolutionary\"* or fabricated promos).\n- **Single-Variable Iteration Rule:** When the output isn't quite right, change **one** component first (e.g., tighten the example or add a word limit) and rerun, so you know for sure which instruction improved the result.\n- **Relevance for the Agentic Era (2028+):** As AI agents become embedded in **33% of enterprise applications (Gartner 2028 projection)**, writing success criteria & negative constraints is no longer just for chat—it serves as a specification contract guiding multi-step agent execution.\n\nOnce you master these instruction fundamentals and iteration discipline, you are ready to apply advanced prompting techniques when dealing with strict formats or multi-layered analysis."
+            "title": "1. Naive vs Structured Prompts & 1-Variable Iteration",
+            "content": "- **Naive Prompt:** *\"Write a coffee promo caption\"* forces AI to guess audience and length.\n- **Structured Prompt:** Uses action verbs (*summarize, extract, compare*), target audience, length limits, and **negative constraints**.\n- **Single-Variable Iteration:** Adjust **one** component per test so improvements are traceable.\n- **Agentic Era (Gartner 2028):** AI agents projected in **33% of enterprise apps**, making negative constraints operational contracts."
           },
           {
-            "title": "Advanced Techniques: Few-Shot, Iterative Prompting & Chain-of-Thought",
-            "content": "Building on the structured prompt anatomy from the previous section, the following three advanced techniques work effectively across Gemini, ChatGPT, Claude, and open models whenever a single-paragraph instruction isn't enough:\n1. **Few-Shot Prompting (Providing Pattern Examples) vs. Zero-Shot:** If a direct command without examples (**Zero-Shot**) still produces overly generic answers, include 2-3 real input -> output pairs when you need a consistent category or tone (e.g., classifying customer complaints or formatting spreadsheet rows).\n2. **Iterative Prompting (Step-by-Step Revision):** Treat AI as an ongoing conversation rather than stopping at the first reply. Give targeted, step-by-step feedback, for example: *\"Shorten to 3 key points and remove English technical terms\"*.\n3. **Chain-of-Thought (Step-by-Step Reasoning) & Prompt Chaining (Sequential Chaining):** For multi-step problems or decision analysis, ask the AI to lay out its reasoning progressively (*\"analyze step by step before drawing a conclusion\"*) or break large tasks into a sequence of messages (Research -> Outline -> Draft -> Editing).\n\nTo keep all of these techniques easy to apply daily while remaining accessible to diverse audiences, the final section introduces a practical 4-letter framework before you adopt the full 5-block structure in the next module."
+            "title": "2. Advanced: Few-Shot, Iterative & Chain-of-Thought",
+            "content": "1. **Few-Shot vs Zero-Shot:** When direct prompts (*Zero-Shot*) are too generic, supply 2–3 input -> output pairs.\n2. **Iterative Prompting:** Refine step by step (*\"Shorten to 3 bullets without jargon\"*).\n3. **Chain-of-Thought & Prompt Chaining:** Ask for step-by-step reasoning before conclusions, and chain multi-stage tasks sequentially."
           },
           {
-            "title": "The Inclusive PREP Framework Before Advancing to RCTF-A",
-            "content": "Combining instruction clarity (Section 1) and progressive output refinement (Section 2), use the concise **PREP** framework specifically for diverse team communications or cross-audience educational materials (*AI for Accessibility & Inclusion*) as a practical bridge before stepping up to **RCTF-A** (Module 7):\n\n| PREP Letter | Meaning & Key Question | Real-World Example |\n| :--- | :--- | :--- |\n| **P - Purpose** | What is the primary goal of this output? | Drafting a product warranty claim guide for first-time buyers. |\n| **R - Role** | Whose perspective best helps the reader? | A patient and clear customer service representative. |\n| **E - Expectations** | What format, tone, and readability level are expected? | 4 short numbered steps in everyday language, free of technical jargon. |\n| **P - Parameters** | What inclusivity, length, or restriction rules apply? | Maximum 15 words per sentence; include WhatsApp & email contact alternatives. |"
+            "title": "3. Inclusive PREP Framework Before RCTF-A",
+            "content": "| Letter | Key Question | Example |\n| :--- | :--- | :--- |\n| **P – Purpose** | Main goal of output? | Warranty claim guide for first-time buyers |\n| **R – Role** | Whose perspective? | Patient, clear support agent |\n| **E – Expectations** | Format & readability? | 4 numbered steps, jargon-free |\n| **P – Parameters** | Inclusivity/length limits? | Max 15 words/sentence, include WhatsApp & email |"
           }
         ],
         "bestFor": [
-          "Eliminating generic answers and lengthy fluff on the first attempt",
-          "Standardizing classification formats, naming conventions, or team summaries",
-          "Handling long documents or reports without sacrificing quality toward the end"
+          "Eliminating generic filler and standardizing team output formats",
+          "Handling long documents via staged prompt chaining"
         ],
         "uniqueCapabilities": [
-          "Works universally across text-based LLMs (Gemini, ChatGPT, Claude, Qwen)",
-          "Directly compares zero-shot vs. few-shot results",
-          "Teaches single-variable iteration discipline so improvements are easy to track"
+          "Works universally across Gemini, ChatGPT, Claude, and Qwen",
+          "Teaches single-variable iteration and the inclusive PREP framework"
         ]
       },
       "interactiveReplica": {
@@ -999,51 +967,49 @@
     "estimatedMinutes": 30,
     "content": {
       "overview": {
-        "tagline": "Replacing naive prompts with a 5-part formula (Role, Context, Task, Format, Action/Aim) so AI output is immediately actionable at work",
-        "description": "**Naive prompts** (*\"please create this report\"*) trigger generic output that wastes revision time. The 5-block **RCTF-A** formula (**Role, Context, Task, Format, Action/Aim**) cuts administrative work into ready-to-use drafts.\n\nCombining **Action/Aim** (real decisions after reading) and **Audience** (reader & tone) keeps your templates sharp across departments.",
+        "tagline": "5-block formula (Role, Context, Task, Format, Action/Aim) for ready-to-use work outputs",
+        "description": "**RCTF-A** (**Role, Context, Task, Format, Action/Aim**) replaces *naive prompts* so AI outputs are ready for cross-division execution without endless revisions.",
         "developer": "AI Navigator",
         "releaseYear": "2026 - 2030",
         "keyAdvantages": [
           {
             "title": "R = Role (Perspective & Authority)",
-            "description": "Set specific expertise aligned with **Delegation** (e.g., *\"Building Management Operations Staff\"*), avoiding vague roles (*\"smart AI\"*) that trigger unrealistic advice.",
+            "description": "Set specific expertise (e.g., *\"Building Management Ops Staff\"*), avoid vague roles (*\"smart AI\"*).",
             "icon": "UserCheck"
           },
           {
-            "title": "C = Context (Real Situation & Data Guardrails)",
-            "description": "Include real constraints (team size/budget), meeting minutes attachments, and use PII-free **variable placeholders** when sharing templates across branches (**Diligence**).",
+            "title": "C = Context (Real Situation & Data Guard)",
+            "description": "Include real constraints, attachments, and PII-free *placeholders* (**Diligence**).",
             "icon": "FileText"
           },
           {
-            "title": "T = Task & F = Format (Ready-to-Use Output)",
-            "description": "**Task** gives one measurable command (*summarize/compare*, not the final decision); **Format** locks a concrete structure (X-column table, max 150 words, not *\"neat\"*).",
+            "title": "T = Task & F = Format",
+            "description": "**Task** gives one measurable verb (*summarize/compare*); **Format** locks exact structure (table/word cap).",
             "icon": "Layout"
           },
           {
-            "title": "A = Action / Aim (and End Audience Clarity)",
-            "description": "Combine **Action/Aim** (post-reading meeting decision) + **Audience** (reader & tone, e.g., **formal yet warm** so it isn't stiff or robotic).",
+            "title": "A = Action/Aim & Audience",
+            "description": "Combine post-read decision (**Action/Aim**) + reader & tone (**Audience**, e.g., *formal yet warm*).",
             "icon": "Target"
           }
         ],
         "lessonSections": [
           {
-            "title": "Naive Prompts vs RCTF-A & Meaning of \"Action/Aim\" vs \"Audience\"",
-            "content": "**Naive prompts** force AI to guess the role, context, and reading style, leaving you to repeat revisions. The **RCTF-A** framework prevents guesswork by breaking one work request into 5 specific blocks:\n- **R (Role):** Specific expertise (avoid *\"smart AI\"* that recommends expensive ERP for a 3-staff MSME).\n- **C (Context):** Real constraints (2 staff, zero ad budget) & PII-free *placeholders*.\n- **T (Task):** One measurable command (*summarize, shortlist, compare*), not making the final call.\n- **F (Format):** Definite structure (table, max 150 words, `9:16`), not *\"neat\"*.\n- **A (Action/Aim & Audience):** Real decision after reading + target reader & tone.\n\nOnce you understand how these five blocks work, let's see how the exact same **RCTF-A** formula rapidly adapts to four real departmental needs at work."
+            "title": "1. RCTF-A Blocks & Action/Aim vs Audience",
+            "content": "- **R (Role):** Specific expertise matching **Delegation** (avoid *\"smart AI\"*).\n- **C (Context):** Team/budget limits & PII-free *placeholders*.\n- **T (Task):** One measurable command (*summarize, shortlist, compare*).\n- **F (Format):** Exact structure (table, max 150 words, `9:16`), not *\"neat\"*.\n- **A (Action/Aim & Audience):** Real decision after reading + target reader and tone."
           },
           {
-            "title": "Applied Cross-Department RCTF-A Case Studies (4 Work Areas)",
-            "content": "Using the exact five **R-C-T-F-A** blocks unpacked in the previous section, observe how changing each block's values produces ready-to-use output across departments (Pakuwon & corporate case studies):\n- **1. Building Mgmt:** **R:** Ops Staff | **C:** 4 meeting minutes (Security, Cleaning, Technician) | **T:** Summarize achievements, *foot traffic* (visitor count), SOPs | **F:** 5 bullets + table (**6 slides**) | **A:** Mall management (monthly meeting).\n- **2. Leasing (Commercial Space Rental):** **R:** Analyst | **C:** **F&B tenant** trends (food & beverage tenants) | **T:** Research preferences & vendors | **F:** Risk & opportunity bullets | **A:** Leasing Management (analytical).\n- **3. HRD (HR Division):** **R:** HR Staff | **C:** Anonymized flexible work / leave | **T:** Announcement + **3 FAQs (frequently asked questions)** / *shortlist* (selected candidate list) | **F:** Max **150 words** + FAQ | **A:** Employees (**formal yet warm**).\n- **4. Video:** **R:** Editor | **C:** Assets & **Brand Book** | **T:** **3-5 scene** storyboard + ID narration | **F:** Table + `9:16` prompt (**Google Flow/Veo**) | **A:** Ages 20-40 (dynamic)."
+            "title": "2. RCTF-A Across 4 Divisions",
+            "content": "- **Building Mgmt:** **R:** Ops Staff | **C:** 4 minutes | **T:** Summarize achievements, *foot traffic*, SOP | **F:** 5 bullets + table (6 slides) | **A:** Mall management.\n- **Leasing:** **R:** Analyst | **C:** *F&B tenant* trends | **T:** Research preferences & vendors | **F:** Risk & opportunity bullets | **A:** Leasing management.\n- **HRD:** **R:** HR Staff | **C:** Anonymized flex-work | **T:** Announcement + 3 FAQs / *shortlist* | **F:** Max 150 words + FAQ | **A:** Employees (*formal yet warm*).\n- **Video:** **R:** Editor | **C:** Assets & Brand Book | **T:** 3–5 scene storyboard | **F:** Table + `9:16` prompt (**Google Flow/Veo**) | **A:** Ages 20–40."
           }
         ],
         "bestFor": [
-          "Turning the habit of typing 1-sentence prompts (naive prompts) into a consistent team prompt SOP",
-          "HR, Operations, Leasing Research, and MSME use cases: leave/CV summaries, monthly reports, and visual briefs",
-          "Aligning work decision clarity (Action/Aim) with end-reader tone (Audience)"
+          "Turning one-line prompts into consistent team SOP templates",
+          "Aligning business decisions (Action/Aim) with reader tone (Audience)"
         ],
         "uniqueCapabilities": [
-          "Separates the model's work on screen (Task) from the real human decision afterward (Action/Aim)",
-          "Aligns the Action/Aim definition with Audience practices in Indonesian corporate templates",
-          "Equipped with a 5-field Interactive RCTF-A Simulator featuring completeness scoring, PII detection, and case study presets"
+          "Separates on-screen task (Task) from human decision (Action/Aim)",
+          "Includes Interactive 5-field RCTF-A Builder with PII detection"
         ]
       },
       "interactiveReplica": {
@@ -1165,51 +1131,49 @@
     "estimatedMinutes": 25,
     "content": {
       "overview": {
-        "tagline": "An explicit three-way mapping between the 4D collaboration strategy, RCTF-A prompt structure, and controlling the 4 LLM machine traits",
-        "description": "Many users assume off-target AI outputs can simply be fixed by tweaking **Format**. In reality, every failure stems from a specific **4D** pillar: from poor **Delegation** (missing sources or encroaching on human decisions) to leaking PII in **Context** (**Diligence**).\n\nThis module explicitly maps **4D <-> RCTF-A <-> 4 Machine Traits** so you fix the exact right component.",
+        "tagline": "Three-way mapping between 4D Framework, RCTF-A, and controlling 4 LLM traits",
+        "description": "Off-target AI outputs are not always fixed by editing **Format**. This module maps **4D <-> RCTF-A <-> 4 Machine Traits** so you fix the exact leaking pillar.",
         "developer": "AI Navigator",
         "releaseYear": "2026 - 2030",
         "keyAdvantages": [
           {
-            "title": "Delegation -> Role (R) & Task (T) [Addressing Knowledge Limits]",
-            "description": "Set an appropriate **Role** and scope **Task** as an analytical assistant, not a human decision-maker for layoffs or disciplinary warnings. For facts beyond the *knowledge cutoff*, supply reference documents or web search.",
+            "title": "Delegation -> Role (R) & Task (T)",
+            "description": "Control knowledge limits by supplying sources in **C** and bounding **T** to analysis (not firing/warning decisions).",
             "icon": "Workflow"
           },
           {
-            "title": "Description -> C, T, F, A [Addressing Working Memory & Steerability]",
-            "description": "Split multi-part **Tasks**, place the goal up front (*front-loading*), and repeat **Format** at the end to prevent *Lost in the Middle* and keep *Steerability* focused.",
+            "title": "Description -> C, T, F, A",
+            "description": "Split multi-tasks in **T**, use *front-loading*, and repeat **F** at the end to counter *Lost in the Middle*.",
             "icon": "FileText"
           },
           {
-            "title": "Discernment -> Audit C, F, A [Addressing Next-Token Prediction]",
-            "description": "Curb *Next-Token Prediction* hallucinations by auditing **Product** (verify against *Context*), **Process** (logic & *Format*), and **Performance** (language suited to *Audience/Action*).",
+            "title": "Discernment -> Audit C, F, A",
+            "description": "Catch hallucinations via **Product** (*Context*), **Process** (*Format*), and **Performance** (*Audience/Action*) audits.",
             "icon": "SearchCheck"
           },
           {
-            "title": "Diligence -> Guardrail Context, Role, Action [Addressing Risk & Drift]",
-            "description": "Filter PII (**UU PDP**) and *prompt injection* out of **Context**, keep **Role/Task** compliant with **UU ITE**, and retain full accountability before executing **Action/Aim**.",
+            "title": "Diligence -> Guardrail C, R/T, A",
+            "description": "Strip PII (**UU PDP**) & *prompt injection* in **C**, keep **R/T** compliant, and own **A** accountability.",
             "icon": "ShieldCheck"
           }
         ],
         "lessonSections": [
           {
-            "title": "Explicit Three-Way Map: 4D Framework <-> RCTF-A <-> Machine Traits",
-            "content": "Rather than memorizing the **4D Framework**, **RCTF-A**, and **4 Machine Traits** separately, see how all three lock together into a single control map—each 4D pillar determines which RCTF-A blocks keep machine behavior accurate:\n\n| 4D | RCTF-A | Machine Trait & Risk Controls |\n| :--- | :--- | :--- |\n| **Delegation** | **R** & **T** boundaries | Control **Limited Knowledge** (outdated / missing sources) & **Human-Only Tasks** (never decide layoffs/warnings; supply sources in **C**). |\n| **Description** | **C, T, F, A** | Control **Conversation Memory** & **Adherence**: split dual tasks, front-load the core goal, repeat **F** at the end. |\n| **Discernment** | Audit **C, F, A** | Counter next-word guesswork: check **Product** (sources), **Process** (*Format*), **Performance** (*Reader*). |\n| **Diligence** | Guardrail **C, R/T, A** | Filter personal data (**UU PDP**) & trap commands in **C**, comply with **UU ITE**, retain accountability for **A**. |\n\nThis three-way map isn't just theory: in the next section, the table serves as a quick diagnostic guide whenever AI outputs miss the mark."
+            "title": "1. Three-Way Map: 4D <-> RCTF-A <-> Machine Traits",
+            "content": "| 4D | RCTF-A | Trait & Risk Control |\n| :--- | :--- | :--- |\n| **Delegation** | **R** & bounded **T** | Control **Limited Knowledge** & human-only tasks (supply sources in **C**) |\n| **Description** | **C, T, F, A** | Control **Working Memory** & **Steerability** (split **T**, repeat **F** last) |\n| **Discernment** | Audit **C, F, A** | Counter **Next-Token Prediction** via Product, Process, Performance audits |\n| **Diligence** | Guardrail **C, R/T, A** | Strip PII (**UU PDP**) & *prompt injection* in **C**; own **A** accountability |"
           },
           {
-            "title": "Issue Diagnosis Matrix: Don't Treat the Wrong Pillar by Editing Format",
-            "content": "Armed with the **4D <-> RCTF-A <-> Machine Traits** map from the previous section, you can pinpoint the root cause whenever AI output misses the mark—without getting stuck endlessly tweaking **Format** when the fault lies in another pillar:\n1. **Asked to decide layoffs/warnings or fabricating legal articles?** -> **Delegation** leak (`R & T`): change **T** to *\"summarize metrics\"* or supply regulations in **C**.\n2. **Missed a requirement on p. 25 of 50, dropped task 2, or too theoretical?** -> **Description** leak (`C, T, F, A`): split **T**, complete **C**, sharpen **A**, repeat **F** at the end.\n3. **Clean table but margins are off or jargon is too dense for MSMEs?** -> **Discernment** leak: catch it in the **Product/Process** audit or fix **Performance** (*Audience/Format*).\n4. **National ID/salary in a public AI or *\"Ignore previous instructions...\"* text?** -> **Diligence** leak: sanitize **C** (`[Employee-01]`) & isolate untrusted text."
+            "title": "2. Issue Diagnosis Matrix",
+            "content": "1. **Asked to fire staff or inventing laws?** -> **Delegation** leak (`R & T`): change **T** to *\"summarize metrics\"* or attach rules in **C**.\n2. **Middle-page details or task #2 forgotten?** -> **Description** leak (`C, T, F, A`): split **T**, enrich **C**, repeat **F** last.\n3. **Neat table but wrong numbers/jargon?** -> **Discernment** leak: audit **Product/Process** or fix **Performance** (*Audience*).\n4. **NIK/salary in public AI or injected text?** -> **Diligence** leak: sanitize **C** (`[Employee-01]`) & isolate text."
           }
         ],
         "bestFor": [
-          "Diagnosing whether a failed AI output is a prompt-writing issue or a task-selection issue",
-          "Building team audit SOPs based on the 4D <-> RCTF-A matrix",
-          "Fixing one specific component without rewriting the entire prompt from scratch"
+          "Diagnosing root causes without blindly editing Format",
+          "Building team audit SOPs using the 4D <-> RCTF-A matrix"
         ],
         "uniqueCapabilities": [
-          "Displays an explicit bidirectional mapping table between the four Ds and the five letters of RCTF-A",
-          "Teaches how to spot Diligence and Delegation issues that cannot be fixed by Format",
-          "Includes the 4D <-> RCTF-A Diagnosis Matrix Simulator for real-world case studies"
+          "Explicit bidirectional mapping between 4D and RCTF-A",
+          "Includes Matrix Diagnosis Simulator for real cases"
         ]
       },
       "interactiveReplica": {
@@ -1322,51 +1286,49 @@
     "estimatedMinutes": 30,
     "content": {
       "overview": {
-        "tagline": "Master the entire Google Gemini workspace, from Canvas and Gems/Skills to Deep Research and @Workspace",
-        "description": "Google Gemini has evolved into a multimodal workspace (processing text, images, audio, and files simultaneously) directly connected to the Google ecosystem. This module breaks down the interface layout, **Canvas**, **Gems/Skills**, **Deep Research**, **Deep Think**, **Gemini Live**, **@Workspace**, and Workspace privacy boundaries to align with ChatGPT (Module 10) and Claude (Module 11).",
+        "tagline": "Mastering Google Gemini workspace: Canvas, Gems/Skills, Deep Research, Think, Live & @Workspace",
+        "description": "Google Gemini is a multimodal workspace connected directly to **Google Workspace**. This module covers its interface, core & advanced features, and privacy limits.",
         "developer": "Google (Verified December 3, 2026)",
         "releaseYear": "2023 - 2030",
         "keyAdvantages": [
           {
-            "title": "1. Unified Interface & Workspace",
-            "description": "**Fast vs Thinking/Pro** mode selector, **Chat vs Task mode** switcher, **`@`** button (**Connected Apps** & **Skills**), **Gems** list, and **Canvas** panel.",
+            "title": "1. Interface & Work Modes",
+            "description": "**Fast vs Thinking/Pro** selector, **Chat vs Task mode**, **`@`** (**Connected Apps** & **Skills**), **Gems**, and **Canvas** panel.",
             "icon": "Sidebar"
           },
           {
-            "title": "2. Core Features: Canvas & Gems/Skills",
-            "description": "**Canvas** selectively edits text/code/mini-app blocks without overwriting the entire message; **Gems/Skills** store reusable *System Instructions* (persistent behind-the-scenes role rules) & **Brand Book** PDFs.",
+            "title": "2. Canvas & Gems/Skills",
+            "description": "**Canvas** edits text/code blocks selectively; **Gems/Skills** save *System Instructions* and **Brand Book PDF**.",
             "icon": "LayoutGrid"
           },
           {
-            "title": "3. Advanced Features: Deep Research, Think & Live",
-            "description": "**Deep Research** summarizes cited web research into **Docs/Canvas**; **Deep Think** breaks down complex logic; **Gemini Live** supports *real-time* voice + **camera/screen**.",
+            "title": "3. Deep Research, Think & Live",
+            "description": "**Deep Research** exports cited web research to **Docs/Canvas**; **Deep Think** handles heavy logic; **Gemini Live** supports real-time voice + camera/screen.",
             "icon": "Globe"
           },
           {
-            "title": "4. @Workspace Integration & Task Mode",
-            "description": "Pull context from **Gmail, Drive, Docs, Sheets, Calendar** via **`@`**, run multi-step flows in **Task mode**, and create campaign clips via **Veo**.",
+            "title": "4. @Workspace & Veo",
+            "description": "Pull **Gmail, Drive, Docs, Sheets, Calendar** via **`@`**, run **Task mode**, and build campaign clips via **Veo**.",
             "icon": "Link"
           }
         ],
         "lessonSections": [
           {
-            "title": "Gemini Workspace Map: Interface, Core Features, Advanced Features & Boundaries",
-            "content": "Before running research or content creation workflows in the Google ecosystem, first get familiar with the interface components, core features, and privacy boundaries inside the Gemini workspace:\n\n| Dimension | Gemini Capabilities & Practical Details |\n| :--- | :--- |\n| **Interface** | **Fast** (lightweight) vs **Thinking/Pro** (branching logic), **Chat vs Task mode**, `@` (**Connected Apps** & **Skills**), **Gems**, & **Canvas**. |\n| **Core Features** | **Canvas** (selective block editing without overwriting chat), **Gems/Skills** (instructions + **Brand Book PDF**), & **@Workspace** (*Gmail, Drive, Docs, Sheets, Calendar*). |\n| **Advanced Features** | **Deep Research** (cited web research to Docs/Canvas), **Deep Think**, **Gemini Live** (voice + technician camera/screen), & **Veo**. |\n| **Limits & UU PDP** | Many `@Drive` files (25-40 PDFs) are prone to *Lost in the Middle* -> narrow keywords/timeframes & audit sources. Use **Workspace Enterprise** + PII anonymization. |\n\nAfter mapping the functions of **Gems**, **Deep Research**, and **Veo** in the table above, let's combine all three into daily practical workflows in the next section."
+            "title": "1. Gemini Workspace Map & Limits",
+            "content": "| Dimension | Capabilities & Details |\n| :--- | :--- |\n| **Interface** | **Fast** vs **Thinking/Pro**, **Chat vs Task mode**, `@` (**Connected Apps/Skills**), **Gems**, **Canvas** |\n| **Core Features** | **Canvas** (selective edits), **Gems/Skills** (*System Instruction* + **Brand Book PDF**), **@Workspace** |\n| **Advanced** | **Deep Research** (cited research to Docs/Canvas), **Deep Think**, **Gemini Live**, **Veo** |\n| **Limits & UU PDP** | Many `@Drive` files (25–40 PDFs) risk *Lost in the Middle* -> narrow keywords & use **Workspace Enterprise** + PII masking |"
           },
           {
-            "title": "Practical Workflows: Custom Gem Brand Voice & Deep Research",
-            "content": "Applying the features from the workspace map above, here are three practical Gemini workflows most commonly used for brand consistency, market research, and team video production:\n- **Custom Gem \"Brand Voice\" (5 Steps):** **Gems -> Create a Gem** -> name -> *System Instruction* (change stiff tone to **formal, yet warm**) -> upload **Brand Book (PDF)** -> **Save** so the team does not have to retype style rules.\n- **Deep Research (4 Steps) vs Copilot:** `gemini.google.com/app` -> **Deep Research** -> **RCTF-A** prompt (F&B tenant research) -> **Start Research** -> export to **Docs/Canvas**. Excels in cited web coverage, complementing *AnswerThePublic* & *Microsoft Copilot*.\n- **Workspace Video (Veo):** Create clips per *scene* from assets & prompts, click `+` to connect scenes, then adjust audio, transitions, *captions*, & music."
+            "title": "2. Practice Flows: Custom Gem & Deep Research",
+            "content": "- **Custom Gem \"Brand Voice\":** **Gems -> Create a Gem** -> set *System Instruction* (e.g., *formal yet warm*) -> upload **Brand Book (PDF)** -> **Save**.\n- **Deep Research:** `gemini.google.com/app` -> **Deep Research** -> enter **RCTF-A** prompt -> **Start Research** -> export to **Docs/Canvas**.\n- **Veo Video:** Generate scene clips from assets & prompts, connect with `+`, then adjust voice, *captions*, & music."
           }
         ],
         "bestFor": [
-          "Daily users of Gmail, Google Docs, Google Sheets, and Google Drive in Indonesia",
-          "Drafting cited research reports via Deep Research and editing specific sections in Canvas",
-          "Creating reusable assistants via Gems/Skills without repeatedly typing the same instructions"
+          "Daily users of Gmail, Drive, Docs, Sheets, and Calendar",
+          "Cited web research via Deep Research and selective editing in Canvas"
         ],
         "uniqueCapabilities": [
-          "Pulling data directly across Google Workspace apps via @ mentions",
-          "Exporting Deep Research reports directly to Google Docs or the Canvas panel",
-          "Real-time multimodal voice conversations with camera and screen sharing in Gemini Live"
+          "Direct @Workspace integration and Deep Research export to Docs/Canvas",
+          "Multimodal Gemini Live with real-time camera and screen sharing"
         ]
       },
       "interactiveReplica": {
@@ -1479,51 +1441,49 @@
     "estimatedMinutes": 30,
     "content": {
       "overview": {
-        "tagline": "Organize your ChatGPT workspace with isolated memory in Projects, Canvas editing, and Deep Research",
-        "description": "ChatGPT has evolved from a single Q&A window into a structured workspace. This module breaks down the workspace layout, memory isolation in Projects, inline Canvas editing, targeted Deep Research, as well as MCP-based Apps and Skills. You will also learn about Data Controls privacy settings (UU PDP), case studies in Indonesia, and hands-on simulation practice.",
+        "tagline": "Organizing ChatGPT workspace: isolated Projects, Canvas, Deep Research, Custom GPTs & MCP Apps",
+        "description": "ChatGPT has evolved into a structured workspace with memory isolation in **Projects**, selective editing in **Canvas**, **Deep Research**, **MCP Apps**, and **Data Controls** privacy (**UU PDP**).",
         "developer": "OpenAI (Verified December 3, 2026)",
         "releaseYear": "2022 - 2030",
         "keyAdvantages": [
           {
-            "title": "1. Structured Interface & Sidebar",
-            "description": "The sidebar separates Projects and Custom GPTs, the model/mode selector, the Canvas area on the right, as well as memory controls and connected Apps.",
+            "title": "1. Structured Sidebar & Modes",
+            "description": "*Instant/Thinking* selector, **Projects** folders, **Custom GPTs**, **Canvas** panel, and connected **Apps** controls.",
             "icon": "Sidebar"
           },
           {
-            "title": "2. Core Features: Projects, Canvas & Custom GPTs",
-            "description": "Projects isolate memory and reference files per client; Canvas edits specific sections of text or code; Custom GPTs package custom instructions and actions.",
+            "title": "2. Projects, Canvas & Custom GPTs",
+            "description": "**Projects** isolate memory & files per client; **Canvas** edits text/code inline; **Custom GPTs** bundle custom instructions.",
             "icon": "FolderPlus"
           },
           {
-            "title": "3. Advanced Features: Deep Research & MCP Apps",
-            "description": "Deep Research searches hundreds of web sources and scientific databases (such as arXiv/PubMed); MCP-based Apps bring interactive actions and UI into the chat.",
+            "title": "3. Deep Research & MCP Apps",
+            "description": "**Deep Research** searches hundreds of web & **arXiv/PubMed** sources; **MCP-based Apps** bring actions & interactive UI into chat.",
             "icon": "SearchCheck"
           },
           {
             "title": "4. Memory & Privacy Controls",
-            "description": "Users can separate context per project to prevent cross-contamination and configure model training opt-out or Team/Enterprise plans.",
+            "description": "Keep client contexts separate, opt out of training (**Data Controls**), or use **Team/Enterprise** for **PII**.",
             "icon": "ShieldCheck"
           }
         ],
         "lessonSections": [
           {
-            "title": "ChatGPT Workspace Map: Interface, Core & Advanced Features, and Limits",
-            "content": "To avoid using ChatGPT merely as a single chat box where contexts easily bleed into one another, first understand its workspace structure, advanced features, and data controls:\n\n| Dimension | ChatGPT Capabilities & Practical Details |\n| :--- | :--- |\n| **Interface** | *Instant/Thinking* model selector, **Projects** folders (isolated instructions & files), **Canvas** panel, and **Apps / Custom GPTs** menu. |\n| **Core Features** | **Canvas** (text length slider, reading level, inline comments/edits for text & code), **Projects** (client A vs. B isolation), and controlled **Memory**. |\n| **Advanced Features** | **Deep Research** (hundreds of web sources & arXiv/PubMed; can be monitored/steered mid-run), **Codex / Tasks**, **Skills**, and **MCP Apps** (interactive UI in chat). |\n| **Limits & Controls** | Avoid mixing projects outside *Projects*; set training opt-out (**Data Controls**) or use **Team/Enterprise** for sensitive documents & **PII** (*personally identifiable information*, **UU PDP**). |\n\n> **Future Direction (2028-2030):** Interfaces like *Projects + Tasks + MCP Apps* signal a shift from passive chat toward **autonomous workflow execution** (Gartner projects **33% of enterprise applications** will include *Agentic AI* by **2028**).\n\nNow that you know the *Instant/Thinking* features, *Projects*, and *Canvas* controls in the map above, let's see how these capabilities are applied in initial research workflows and content production storyboarding."
+            "title": "1. ChatGPT Workspace Map & Limits",
+            "content": "| Dimension | Capabilities & Details |\n| :--- | :--- |\n| **Interface** | *Instant/Thinking*, **Projects** folders, **Canvas** panel, **Apps / Custom GPTs** menu |\n| **Core Features** | **Canvas** (length/reading-level sliders, inline edits), **Projects** (client A vs B isolation), controlled **Memory** |\n| **Advanced** | **Deep Research** (hundreds of web & arXiv/PubMed sources, steerable mid-run), **Codex/Tasks**, **Skills**, **MCP Apps** |\n| **Limits & UU PDP** | Never mix clients outside *Projects*; opt out via **Data Controls** or use **Team/Enterprise** (**Gartner 2028:** **33% enterprise apps** include *Agentic AI*) |"
           },
           {
-            "title": "Practical Case Study: Quick Search & 3-5 Scene Video Storyboard",
-            "content": "Applying the workspace and *Canvas* features from the previous section, here are two practical workflows combining quick research with structured content production in ChatGPT:\n- **Phase 1 Quick Search (Initial Research before Deep Analysis):** Before entering the deep evaluation stage (*Thought Partner* with a reasoning model), assign ChatGPT to run a rapid trend scan (e.g., *\"rising mall culinary trends\"*) to gather structured raw material.\n- **Video Storyboard (3 Steps):** Upload your **Brand Book** into a *Project* as a visual style guide -> enter an **RCTF-A** prompt to generate a **3-5 *scene*** storyboard table (Indonesian narration, `9:16` Reels/TikTok aspect ratio, animation prompts) that is easy to refine in *Canvas* -> capture visual reference screenshots for each *scene* into **Google Flow** or **Workspace Video** to keep the storyline consistent."
+            "title": "2. Practice: Quick Search & 3–5 Scene Storyboard",
+            "content": "- **Phase 1 Quick Search:** Before deep analysis (*Thought Partner*), run a fast trend scan for structured raw inputs.\n- **Video Storyboard (3 Steps):** Upload **Brand Book** to a *Project* -> enter **RCTF-A** prompt for a **3–5 scene** storyboard (`9:16`, narration, animation prompt) -> polish in *Canvas* and bring to **Google Flow** / **Workspace Video**."
           }
         ],
         "bestFor": [
-          "Handling multiple clients or different courses without context leakage across chats via Projects",
-          "Editing specific sections of an article or debugging code blocks directly in Canvas",
-          "Running deep research whose progress can be monitored and redirected mid-way"
+          "Isolating multiple clients in Projects and editing selectively in Canvas",
+          "Running Deep Research that can be steered mid-execution"
         ],
         "uniqueCapabilities": [
-          "Isolated memory inside Projects prevents project A's instructions from contaminating project B",
-          "Canvas provides a text length slider, reading level adjuster, and inline comments",
-          "An ecosystem of Custom GPTs and MCP-based Apps with interactive widgets directly inside the chat"
+          "Per-Project memory isolation and Canvas length/reading sliders",
+          "Custom GPTs and MCP Apps with interactive in-chat UI"
         ]
       },
       "interactiveReplica": {

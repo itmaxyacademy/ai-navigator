@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Film, Layers, Pause, Play, Sliders, CheckSquare, Square } from 'lucide-react';
+import { Layers, Pause, Play, Sliders, CheckSquare, Square } from 'lucide-react';
 import { MODULE_VISUALS, VisualNodeItem } from '../data/moduleVisualData';
 import { MODULE_ANIMATION_SCENES } from '../data/moduleAnimationScenes';
 import { ModuleAnimationStage } from './ModuleAnimationStage';
+import { WordPredictionSimulator } from './WordPredictionSimulator';
 import { localizeAnimation, localizeVisual, useContentLocale } from '../i18n/contentRegistry';
-
-const WEBM_MODULE_IDS = new Set([1, 2, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
@@ -37,39 +36,12 @@ const TONE_MAP: Record<NonNullable<VisualNodeItem['tone']>, { bar: string; badge
   },
 };
 
-const TEMP_DISTRIBUTIONS: Record<string, { word: string; pct: number; bar: string }[]> = {
-  '0.1': [
-    { word: 'terukur', pct: 92, bar: 'bg-emerald-500' },
-    { word: 'kreatif', pct: 5, bar: 'bg-[#FFB034]' },
-    { word: 'fokus', pct: 2, bar: 'bg-sky-500' },
-    { word: 'berani', pct: 1, bar: 'bg-violet-400' },
-  ],
-  '0.6': [
-    { word: 'terukur', pct: 55, bar: 'bg-emerald-500' },
-    { word: 'kreatif', pct: 25, bar: 'bg-[#FFB034]' },
-    { word: 'fokus', pct: 13, bar: 'bg-sky-500' },
-    { word: 'berani', pct: 7, bar: 'bg-violet-400' },
-  ],
-  '0.9': [
-    { word: 'terukur', pct: 32, bar: 'bg-emerald-500' },
-    { word: 'kreatif', pct: 27, bar: 'bg-[#FFB034]' },
-    { word: 'fokus', pct: 23, bar: 'bg-sky-500' },
-    { word: 'berani', pct: 18, bar: 'bg-violet-400' },
-  ],
-};
-
 export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ moduleId }) => {
   const { language, enBundle } = useContentLocale();
   const en = language === 'en';
   const config = localizeVisual(moduleId, MODULE_VISUALS[moduleId], language, enBundle);
   const animScene = localizeAnimation(moduleId, MODULE_ANIMATION_SCENES[moduleId], language, enBundle);
-  const webmUrl = WEBM_MODULE_IDS.has(moduleId)
-    ? `${import.meta.env.BASE_URL}illustrations/m${String(moduleId).padStart(2, '0')}.webm`
-    : null;
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [stageMode, setStageMode] = useState<'diagram' | 'video'>('diagram');
   const [activeStep, setActiveStep] = useState(0);
   const [isInView, setIsInView] = useState(true);
   const [isPaused, setIsPaused] = useState(prefersReducedMotion);
@@ -79,8 +51,6 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
   useEffect(() => {
     setActiveIndex(0);
     setActiveStep(0);
-    setVideoFailed(false);
-    setStageMode('diagram');
     setIsPaused(prefersReducedMotion());
     const defaultConfig = MODULE_VISUALS[moduleId];
     if (defaultConfig?.kind === 'layers' && defaultConfig.items.length > 0) {
@@ -104,26 +74,13 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
     return () => obs.disconnect();
   }, [moduleId]);
 
-  const hasWebm = Boolean(webmUrl && !videoFailed);
-  const showWebm = hasWebm && stageMode === 'video';
-
   useEffect(() => {
-    if (showWebm) {
-      const video = videoRef.current;
-      if (!video) return;
-      if (isPaused || !isInView) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
-      return;
-    }
     if (isPaused || !isInView || !animScene || animScene.stepCount <= 1) return;
     const timer = window.setInterval(() => {
       setActiveStep((prev) => (prev + 1) % animScene.stepCount);
     }, 1800);
     return () => window.clearInterval(timer);
-  }, [isPaused, isInView, animScene, showWebm]);
+  }, [isPaused, isInView, animScene]);
 
   if (!config) return null;
 
@@ -164,60 +121,21 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-[#A94F00] dark:text-[#FFC15C] shrink-0">
-              {showWebm ? <Film className="w-4 h-4" /> : <Layers className="w-4 h-4" />}
+              <Layers className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-[#17212F] dark:text-white truncate">
                 {config.animTitle}
               </h2>
               <p className="text-[11px] text-[#475569] dark:text-[#C0CAD8]">
-                {showWebm
-                  ? (en
-                      ? 'Short animated illustration (WebM): observe the concept flow below before interactive exploration'
-                      : 'Ilustrasi animasi ringkas (WebM): amati alur konsep di bawah sebelum eksplorasi interaktif')
-                  : (en
-                      ? 'Interactive visual illustration (React + SVG): click a card or step dot to inspect'
-                      : 'Ilustrasi visual interaktif (React + SVG): klik kartu atau titik tahap untuk inspeksi')}
+                {en
+                  ? 'Interactive visual illustration (React + SVG): click a card or step dot to inspect'
+                  : 'Ilustrasi visual interaktif (React + SVG): klik kartu atau titik tahap untuk inspeksi'}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {hasWebm && (
-              <div
-                role="group"
-                aria-label={en ? 'Illustration display mode' : 'Mode tampilan ilustrasi'}
-                className="inline-flex items-center rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] p-0.5"
-              >
-                <button
-                  type="button"
-                  aria-pressed={stageMode === 'diagram'}
-                  onClick={() => setStageMode('diagram')}
-                  className={`min-h-[40px] px-3 rounded-md text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                    stageMode === 'diagram'
-                      ? 'bg-[#FFB034] text-[#17212F]'
-                      : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Diagram</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={stageMode === 'video'}
-                  onClick={() => setStageMode('video')}
-                  className={`min-h-[40px] px-3 rounded-md text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                    stageMode === 'video'
-                      ? 'bg-[#FFB034] text-[#17212F]'
-                      : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
-                  }`}
-                >
-                  <Film className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Video</span>
-                </button>
-              </div>
-            )}
-
             <button
               type="button"
               onClick={togglePlayPause}
@@ -229,30 +147,12 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
           </div>
         </div>
 
-        {showWebm && webmUrl ? (
-          <div className="rounded-xl overflow-hidden border border-[#D7DEE7] dark:border-[#344154] bg-[#111827]">
-            <video
-              ref={videoRef}
-              src={webmUrl}
-              autoPlay={!isPaused}
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              onClick={togglePlayPause}
-              onError={() => setVideoFailed(true)}
-              aria-label={config.animTitle}
-              className="w-full h-auto block cursor-pointer"
-            />
-          </div>
-        ) : (
-          animScene && (
-            <ModuleAnimationStage
-              scene={animScene}
-              activeStep={activeStep}
-              onSelectStep={handleSelectStep}
-            />
-          )
+        {animScene && (
+          <ModuleAnimationStage
+            scene={animScene}
+            activeStep={activeStep}
+            onSelectStep={handleSelectStep}
+          />
         )}
 
         <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
@@ -277,72 +177,7 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
         </div>
 
         {config.kind === 'temperature' && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {config.items.map((item, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    className={`min-h-[44px] p-3 rounded-xl border text-left transition-colors cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#FFB034] border-amber-400 text-[#17212F]'
-                        : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white hover:border-[#94A3B8]'
-                    }`}
-                  >
-                    <span className="text-xs font-bold block">{item.label}</span>
-                    <span className={`text-[11px] ${isSelected ? 'text-[#17212F]/80' : 'text-[#475569] dark:text-[#C0CAD8]'}`}>
-                      {item.shortTag}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] space-y-3">
-              <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
-                <span className="text-[#475569] dark:text-[#C0CAD8] font-sans font-semibold mr-1">
-                  {en ? 'Word tokens:' : 'Potongan kata:'}
-                </span>
-                {(en ? ['MSME', 'marketing', 'strategy', 'must'] : ['Strategi', 'pemasaran', 'UMKM', 'harus']).map((tk) => (
-                  <span
-                    key={tk}
-                    className="px-2 py-0.5 rounded-md bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-[#F1F5F9]"
-                  >
-                    {tk}
-                  </span>
-                ))}
-                <span className="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-[#A94F00] dark:text-[#FFC15C] font-bold">
-                  [?]
-                </span>
-              </div>
-
-              <div className="space-y-2.5 pt-1">
-                {(TEMP_DISTRIBUTIONS[activeItem.id] || TEMP_DISTRIBUTIONS['0.1']).map((row) => (
-                  <div key={row.word} className="flex items-center gap-3 text-xs">
-                    <span className="w-16 font-mono font-bold text-[#17212F] dark:text-white shrink-0">
-                      {row.word}
-                    </span>
-                    <div className="flex-1 h-2.5 rounded-full bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${row.bar} transition-all duration-300`}
-                        style={{ width: `${row.pct}%` }}
-                      />
-                    </div>
-                    <span className="w-10 text-right font-mono font-bold text-[#475569] dark:text-[#C0CAD8] tabular-nums">
-                      {row.pct}%
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <p className="text-xs text-[#475569] dark:text-[#C0CAD8] leading-relaxed pt-1 border-t border-[#D7DEE7] dark:border-[#344154]">
-                {activeItem.summary}
-              </p>
-            </div>
-          </div>
+          <WordPredictionSimulator en={en} />
         )}
 
         {config.kind === 'layers' && (

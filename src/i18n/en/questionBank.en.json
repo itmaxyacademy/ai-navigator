@@ -130,7 +130,7 @@
     "explanation": "Fraud detection calculates the probability of an anomaly from prior transaction pattern history, placing it in the Predictive AI / Classification category."
   },
   "m1-q11": {
-    "question": "Referring to the Module 1 Work Guide when auditing an AI product feature, what is the most cost-effective and accurate way to handle 100% deterministic price discount limit rules?",
+    "question": "Referring to the Module 1 Lesson when auditing an AI product feature, what is the most cost-effective and accurate way to handle 100% deterministic price discount limit rules?",
     "options": {
       "a": "Write a spreadsheet formula or regular logic code, rather than using Generative AI.",
       "b": "Ask an LLM to creatively guess the discount amount on every transaction.",
@@ -140,7 +140,7 @@
     "explanation": "When decision rules are 100% certain (such as price discount limits or tax rates), a spreadsheet formula or regular code is far more accurate and cost-effective."
   },
   "m1-q12": {
-    "question": "According to the Module 1 Work Guide, what attitude should you have when a vendor pitches a product claiming \"all-capable AI\"?",
+    "question": "According to the Module 1 Lesson, what attitude should you have when a vendor pitches a product claiming \"all-capable AI\"?",
     "options": {
       "a": "Buy it right away without asking because the AI label guarantees zero errors.",
       "b": "Verify whether the system predicts old data or generates new content, and inspect the data, limitations, and human control points.",

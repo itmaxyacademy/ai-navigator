@@ -934,7 +934,7 @@ export default function App() {
     }
   }, []);
 
-  const handleSectionChange = useCallback((section: 'overview' | 'replica' | 'prompting' | 'quiz') => {
+  const handleSectionChange = useCallback((section: 'overview' | 'replica' | 'quiz') => {
     setProgress((prev) => (
       prev.activeSection === section
         ? prev

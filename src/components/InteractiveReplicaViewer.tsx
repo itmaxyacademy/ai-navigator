@@ -336,19 +336,10 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           </p>
           <p className="text-xs text-[#475569] dark:text-[#C0CAD8] pt-1">
             {language === 'en'
-              ? `Bridging from Overview (${module.title}): complete the interactive mission below, review key concepts & finish the Checkpoint underneath to unlock Prompting Guide.`
-              : `Jembatan dari tahap Materi (${module.title}): jalankan misi praktik di ruang simulator penuh di bawah, lalu cocokkan Poin Konsep dan selesaikan Checkpoint di bagian bawah halaman.`}
+              ? `Bridging from Lesson (${module.title}): complete the interactive mission below and finish the Checkpoint underneath to unlock the Quiz.`
+              : `Jembatan dari tahap Materi (${module.title}): jalankan misi praktik di bawah dan selesaikan Checkpoint di bagian bawah halaman untuk membuka Kuis.`}
           </p>
         </div>
-
-        <button
-          onClick={onAdvanceToQuiz}
-          disabled={!canAdvance}
-          className="shrink-0 min-h-[44px] px-5 py-2.5 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-[#17212F] dark:disabled:text-slate-400 font-bold text-xs sm:text-sm rounded-xl flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
-        >
-          <span>{t('replica.nextGuide')}</span>
-          <ChevronRight className="w-4 h-4" />
-        </button>
       </div>
 
       {/* Full-Width Interactive Workspace */}
@@ -491,8 +482,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
             {canAdvance ? (
               <p className="text-xs sm:text-sm text-[#13734D] dark:text-[#64D6A1] font-medium leading-relaxed">
                 {language === 'en'
-                  ? 'Practice verified. Continue to Prompting Guide for ready-to-use templates.'
-                  : 'Simulasi terverifikasi. Lanjut ke Panduan Prompting untuk aturan main & contoh template siap pakai.'}
+                  ? 'Practice verified. Continue to the Module Quiz.'
+                  : 'Simulasi terverifikasi. Lanjutkan ke Kuis Modul.'}
               </p>
             ) : (
               <p className="text-xs sm:text-sm text-[#8A4B00] dark:text-[#FFC15C] leading-relaxed">

@@ -116,7 +116,7 @@ export interface ModuleSectionContent {
   };
   promptingGuide?: PromptingGuide;
   quiz?: QuizQuestion[];
-  checkpoints?: Record<'overview' | 'replica' | 'prompting', Omit<QuizQuestion, 'id'> & { title: string }>;
+  checkpoints?: Partial<Record<'overview' | 'replica' | 'prompting', Omit<QuizQuestion, 'id'> & { title: string }>>;
 }
 
 export interface CourseModule {
@@ -165,7 +165,7 @@ export interface UserProgress {
   completedModules: number[]; // Module IDs
   moduleScores: Record<number, number>; // moduleId -> score out of questions length
   currentModuleId: number;
-  activeSection: 'overview' | 'replica' | 'prompting' | 'quiz';
+  activeSection: 'overview' | 'replica' | 'quiz';
   xp: number;
   streakDays: number;
   unlockedBadges: string[];
