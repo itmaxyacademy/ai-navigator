@@ -1,12 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import {
-  Bookmark, CheckCircle2, Info, Check, ChevronDown, ChevronRight, Layers, Loader2
+  Bookmark, Info, Check, ChevronDown, ChevronRight, Layers, Loader2
 } from 'lucide-react';
 import { CourseModule } from '../types';
-import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
 import { LessonSectionDiagram } from './LessonSectionDiagram';
-import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 import { TokenPlaygroundSimulator } from './simulators/TokenPlaygroundSimulator';
@@ -107,7 +105,6 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
 }) => {
   const { language, t } = useTranslation();
   const replica = module.content.interactiveReplica;
-  const replicaQuestion = getSectionCheckpointQuestion(module, 'replica', language);
   const practiceCheckpointId = `m${module.id}-replica-practice`;
   const isPracticeVerified = completedCheckpoints?.includes(practiceCheckpointId) ?? false;
 
@@ -117,8 +114,6 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   const [landscapeTab, setLandscapeTab] = useState<'selector' | 'flow' | 'muse'>('selector');
   const [extensionLabTab, setExtensionLabTab] = useState<'official' | 'matrix'>('official');
   const conceptsRef = useRef<HTMLDivElement>(null);
-  const checkpointRef = useRef<HTMLDivElement>(null);
-  const isCheckpointDone = completedCheckpoints?.includes(replicaQuestion.id) ?? false;
 
   const triggerPracticeVerified = () => {
     if (!isPracticeVerified && onCompleteCheckpoint) {
@@ -336,8 +331,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           </p>
           <p className="text-xs text-[#475569] dark:text-[#C0CAD8] pt-1">
             {language === 'en'
-              ? `Bridging from Lesson (${module.title}): complete the interactive mission below and finish the Checkpoint underneath to unlock the Quiz.`
-              : `Jembatan dari tahap Materi (${module.title}): jalankan misi praktik di bawah dan selesaikan Checkpoint di bagian bawah halaman untuk membuka Kuis.`}
+              ? `Bridging from Lesson (${module.title}): complete the interactive mission below to unlock the Quiz.`
+              : `Jembatan dari tahap Materi (${module.title}): selesaikan misi praktik di bawah untuk membuka Kuis.`}
           </p>
         </div>
       </div>
@@ -366,17 +361,6 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 <span>{t('replica.conceptsTab')} ({replica.hotspots.length})</span>
                 <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
-              {onCompleteCheckpoint && (
-                <button
-                  type="button"
-                  onClick={() => checkpointRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#222D3D] hover:border-[#A94F00] dark:hover:border-[#FFB034] text-[11px] font-bold text-[#17212F] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
-                  <CheckCircle2 className={`w-3.5 h-3.5 ${isCheckpointDone ? 'text-[#13734D] dark:text-[#64D6A1]' : 'text-[#A94F00] dark:text-[#FFC15C]'}`} aria-hidden="true" />
-                  <span>{t('replica.checkpointTab')}</span>
-                  {isCheckpointDone && <Check className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" aria-hidden="true" />}
-                </button>
-              )}
             </div>
           </div>
         )}
@@ -386,13 +370,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           conceptsCount={replica.hotspots.length}
           conceptsLabel={t('replica.conceptsTab')}
           checkpointLabel={t('replica.checkpointTab')}
-          isCheckpointDone={isCheckpointDone}
+          isCheckpointDone={false}
           onJumpConcepts={() => conceptsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          onJumpCheckpoint={
-            onCompleteCheckpoint
-              ? () => checkpointRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              : undefined
-          }
         />
 
         <div data-simulator-stage="true">
@@ -456,25 +435,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
         </div>
       </section>
 
-      {/* Checkpoint & Next Action Row */}
-      <div ref={checkpointRef} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch scroll-mt-24">
-        {onCompleteCheckpoint && (
-          <div className="lg:col-span-8 bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-5 shadow-xs">
-            <MiniQuizCheckpoint
-              checkpointId={replicaQuestion.id}
-              title={replicaQuestion.title}
-              question={replicaQuestion}
-              completedCheckpoints={completedCheckpoints}
-              onCompleteCheckpoint={onCompleteCheckpoint}
-            />
-          </div>
-        )}
-
-        <div
-          className={`${
-            onCompleteCheckpoint ? 'lg:col-span-4' : 'lg:col-span-12'
-          } bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-xs`}
-        >
+      {/* Next Action Footer */}
+      <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-bold text-[#475569] dark:text-[#C0CAD8] block">
               {language === 'en' ? 'Next Step' : 'Langkah Selanjutnya'}
@@ -495,12 +457,11 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
           <button
             onClick={onAdvanceToQuiz}
             disabled={!canAdvance}
-            className="w-full min-h-[44px] py-3.5 px-5 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-400 dark:disabled:bg-slate-700 text-[#17212F] font-bold text-xs sm:text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full sm:w-auto min-h-[44px] py-3 px-6 bg-[#FFB034] hover:bg-amber-400 disabled:bg-slate-400 dark:disabled:bg-slate-700 text-[#17212F] font-bold text-xs sm:text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 shrink-0"
           >
             <span>{t('replica.nextWorkGuide')}</span>
             <ChevronRight className="w-4 h-4" />
           </button>
-        </div>
       </div>
     </div>
   );

@@ -53,9 +53,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   const canAdvanceToQuiz =
     isLocalDevEnv ||
     isCompleted ||
-    (canAdvanceToReplica &&
-      isCheckpointComplete(`m${module.id}-replica-practice`) &&
-      isCheckpointComplete(getSectionCheckpointQuestion(module, 'replica').id));
+    (canAdvanceToReplica && isCheckpointComplete(`m${module.id}-replica-practice`));
 
   const visibleSection: 'overview' | 'replica' | 'quiz' =
     activeSection === 'quiz' && !canAdvanceToQuiz
