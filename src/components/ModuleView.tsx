@@ -47,9 +47,10 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   const isCheckpointComplete = (checkpointId: string) => isCompleted || completedCheckpoints.includes(checkpointId);
 
   const hasFlipCards = Boolean(MODULE_FLIP_CARDS[module.id]?.cards?.length);
-  const canAdvanceToReplica = hasFlipCards
-    ? isCompleted || isCheckpointComplete(`m${module.id}-flipcards`)
-    : isLocalDevEnv || isCompleted || isCheckpointComplete(getSectionCheckpointQuestion(module, 'overview').id);
+  const canAdvanceToReplica =
+    isCompleted ||
+    ((!hasFlipCards || isCheckpointComplete(`m${module.id}-flipcards`)) &&
+      isCheckpointComplete(getSectionCheckpointQuestion(module, 'overview').id));
   const canAdvanceToQuiz =
     isLocalDevEnv ||
     isCompleted ||

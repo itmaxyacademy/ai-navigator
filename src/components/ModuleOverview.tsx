@@ -11,7 +11,6 @@ import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { FormattedOutput } from './FormattedOutput';
 import { ConceptVisualWidget } from './ConceptVisualWidget';
 import { ModuleFlipCards } from './ModuleFlipCards';
-import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 
@@ -418,8 +417,8 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         onCompleteCheckpoint={onCompleteCheckpoint}
       />
 
-      {/* Fallback Inline Checkpoint when module has no flip cards */}
-      {onCompleteCheckpoint && !MODULE_FLIP_CARDS[module.id]?.cards?.length && (
+      {/* Inline Checkpoint (all modules) */}
+      {onCompleteCheckpoint && (
         <MiniQuizCheckpoint
           checkpointId={overviewQuestion.id}
           title={overviewQuestion.title}
