@@ -1,9 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowLeft, ArrowRight, Check, Layers, BookOpen, Cpu, ShieldCheck, FileText, Globe,
-  Workflow, SearchCheck, Filter, UserCheck, Layout, Sidebar, LayoutGrid, Link, FolderPlus,
-  Code2, Terminal, SlidersHorizontal, Mic, Video, Wand2, Store, Coins, FileCode, Target, Sliders
-} from 'lucide-react';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { CourseModule } from '../types';
 import { MODULES_DATA } from '../data/modulesData';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
@@ -14,12 +10,6 @@ import { ModuleFlipCards } from './ModuleFlipCards';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 
-const ADVANTAGE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  FileCode, Target, Layers, Cpu, Sliders, BookOpen, ShieldCheck, FileText,
-  Globe, Workflow, SearchCheck, Filter, UserCheck, Layout, Sidebar, LayoutGrid,
-  Link, FolderPlus, Code2, Terminal, SlidersHorizontal, Mic, Video, Wand2, Store, Coins,
-};
-
 interface ModuleOverviewProps {
   module: CourseModule;
   onAdvanceToReplica: () => void;
@@ -28,20 +18,6 @@ interface ModuleOverviewProps {
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
 }
-
-const RCTFA_EXAMPLES = [
-  'Contoh Role: "Bertindaklah sebagai staf HR / konsultan operasional UMKM yang menyusun SOP harian..."',
-  'Contoh Context: "Data teranonim [Staf-A..J] untuk kafe 4 staf atau tim mal dengan kebijakan kerja fleksibel terlampir..."',
-  'Contoh Task & Format: "Susun shortlist & tabel checklist 4 kolom maksimal 10 baris sesuai template standar..."',
-  'Contoh Action/Aim (serta Audience akhir): "Untuk diputuskan kepala shift Kamis sore / manajer HR dengan nada formal namun hangat."',
-];
-
-const RCTFA_EXAMPLES_EN = [
-  'Role Example: "Act as an HR specialist / MSME operations consultant drafting a daily SOP..."',
-  'Context Example: "Anonymized data [Staff-A..J] for a 4-person cafe or mall team with the attached flexible work policy..."',
-  'Task & Format Example: "Create a shortlist & 4-column checklist table (max 10 rows) matching the standard template..."',
-  'Action/Aim Example (plus target Audience): "To be decided by the shift lead on Thursday afternoon / HR manager in a formal yet warm tone."',
-];
 
 export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   module,
@@ -54,33 +30,12 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   const { language, t } = useTranslation();
   const overview = module.content.overview;
   const overviewQuestion = getSectionCheckpointQuestion(module, 'overview', language);
-  const isRCTFA = module.id === 7;
-  const [activeChapterIdx, setActiveChapterIdx] = useState(0);
-  const [showAllChapters, setShowAllChapters] = useState(true);
-  const chapterPanelRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    setActiveChapterIdx(0);
-    setShowAllChapters(true);
-  }, [module.id]);
-
   const sections = overview.lessonSections || [];
-  const safeChapterIdx = Math.min(activeChapterIdx, Math.max(0, sections.length - 1));
-
-  const goToChapter = (nextIdx: number, shouldScroll = false) => {
-    const clamped = Math.max(0, Math.min(sections.length - 1, nextIdx));
-    setActiveChapterIdx(clamped);
-    if (shouldScroll) {
-      setTimeout(() => {
-        chapterPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 20);
-    }
-  };
 
   return (
-    <article className="space-y-10 text-[#17212F] dark:text-[#F1F5F9]">
-      {/* Editorial Article Header */}
-      <header className="space-y-4 pb-8 border-b border-[#D7DEE7] dark:border-[#344154]">
+    <article className="space-y-8 text-[#17212F] dark:text-[#F1F5F9]">
+      {/* Compact Header */}
+      <header className="space-y-3 pb-6 border-b border-[#D7DEE7] dark:border-[#344154]">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
           <span className="font-mono px-2.5 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-bold tabular-nums">
             {language === 'en' ? `MODULE ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}` : `MODUL ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}`}
@@ -88,16 +43,12 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
           <span className="text-[#94A3B8]" aria-hidden="true">|</span>
           <span>{module.badge}</span>
           <span className="text-[#94A3B8]" aria-hidden="true">|</span>
-          <span className="font-mono tabular-nums">{language === 'en' ? `~${module.estimatedMinutes} ${t('overview.minutesSuffix')}` : `~${module.estimatedMinutes} ${t('overview.minutesSuffix')}`}</span>
+          <span className="font-mono tabular-nums">{`~${module.estimatedMinutes} ${t('overview.minutesSuffix')}`}</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#17212F] dark:text-white leading-[1.15]">
           {module.title}
         </h1>
-
-        <p className="font-reading text-base sm:text-[17px] font-semibold text-[#A94F00] dark:text-[#FFC15C] leading-snug pl-3.5 border-l-3 border-[#FFB034]">
-          {overview.tagline}
-        </p>
 
         <FormattedOutput
           text={overview.description}
@@ -105,311 +56,39 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         />
       </header>
 
-      {/* Contextual Pure-Code Animation & Interactive Visual Explorer */}
+      {/* Pure-Code Diagram (+ Interactive Sim on M2/M6) */}
       <ConceptVisualWidget moduleId={module.id} />
 
-      {/* Unified Single "Materi" Section */}
-      <section aria-label={language === 'en' ? 'Lesson Material' : 'Materi'} className="space-y-6">
-        <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold text-[#17212F] dark:text-white shrink-0">
-            {language === 'en' ? 'Lesson Material' : 'Materi'}
-          </h2>
-          <div className="flex-1 h-px bg-[#D7DEE7] dark:bg-[#344154]" aria-hidden="true" />
-        </div>
-
-        {(() => {
-          const renderConceptCard = (adv: typeof overview.keyAdvantages[number], idx: number, isLeadCard: boolean) => {
-            const IconComponent = (adv.icon && ADVANTAGE_ICONS[adv.icon]) || Layers;
-            return (
-              <div
-                key={idx}
-                className={`rounded-2xl border p-4 sm:p-5 flex flex-col gap-3 shadow-xs transition-colors ${isLeadCard
-                    ? 'bg-amber-50/45 dark:bg-amber-950/20 border-amber-300/80 dark:border-amber-700/60 border-l-4 border-l-[#FF8400]'
-                    : 'bg-white dark:bg-[#1A2230] border-[#D7DEE7] dark:border-[#344154]'
-                  }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-[#A94F00] dark:text-[#FFC15C] shrink-0">
-                    <IconComponent className="w-4 h-4" />
-                  </div>
-                  <span className={`font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md border tabular-nums ${isLeadCard
-                      ? 'bg-amber-100/80 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-[#A94F00] dark:text-[#FFC15C]'
-                      : 'bg-[#F8FAFC] dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
-                    }`}>
-                    {isLeadCard ? (language === 'en' ? 'Core Focus • 01' : 'Fokus Inti • 01') : `0${idx + 1}`}
-                  </span>
-                </div>
-                <div className="flex flex-col flex-1 min-w-0">
-                  <h3 className={`text-sm sm:text-[15px] font-bold text-[#17212F] dark:text-white leading-snug pb-2.5 border-b ${isLeadCard
-                      ? 'border-amber-200/80 dark:border-amber-700/50'
-                      : 'border-[#D7DEE7] dark:border-[#344154]'
-                    }`}>
-                    {adv.title}
-                  </h3>
-                  <div className="pt-2.5 space-y-2">
-                    <FormattedOutput
-                      text={adv.description}
-                      className="text-[13.5px] sm:text-sm text-[#475569] dark:text-[#C0CAD8] leading-[1.65]"
-                    />
-                    {isRCTFA && RCTFA_EXAMPLES[idx] && (
-                      <p className="text-xs font-mono text-[#17212F] dark:text-[#F1F5F9] bg-[#F8FAFC] dark:bg-[#222D3D] border-l-2 border-[#A94F00] dark:border-[#FFC15C] px-3 py-2 rounded-r-lg">
-                        {language === 'en' ? RCTFA_EXAMPLES_EN[idx] : RCTFA_EXAMPLES[idx]}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          };
-
-          if (overview.keyAdvantages.length === 4) {
-            return (
-              <div className="space-y-0">
-                {renderConceptCard(overview.keyAdvantages[0], 0, true)}
-
-                {/* Tree Connector Lines linking Fokus Inti 01 -> 02, 03, 04 */}
-                <div className="hidden md:block px-10" aria-hidden="true">
-                  <svg viewBox="0 0 600 32" className="w-full h-7 overflow-visible" preserveAspectRatio="none">
-                    <line x1="300" y1="0" x2="300" y2="14" stroke="#FF8400" strokeWidth="1.75" strokeOpacity="0.65" />
-                    <line x1="90" y1="14" x2="510" y2="14" stroke="#94A3B8" strokeWidth="1.5" strokeOpacity="0.55" />
-                    <line x1="90" y1="14" x2="90" y2="32" stroke="#94A3B8" strokeWidth="1.5" strokeOpacity="0.55" />
-                    <line x1="300" y1="14" x2="300" y2="32" stroke="#94A3B8" strokeWidth="1.5" strokeOpacity="0.55" />
-                    <line x1="510" y1="14" x2="510" y2="32" stroke="#94A3B8" strokeWidth="1.5" strokeOpacity="0.55" />
-                    <circle cx="300" cy="14" r="3" fill="#FFB034" />
-                    <circle cx="90" cy="14" r="2.5" fill="#94A3B8" />
-                    <circle cx="510" cy="14" r="2.5" fill="#94A3B8" />
-                  </svg>
-                </div>
-
-                {/* Mobile vertical connector stem */}
-                <div className="md:hidden flex justify-center py-1" aria-hidden="true">
-                  <div className="w-px h-4 bg-[#FFB034]/60" />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {overview.keyAdvantages.slice(1).map((adv, subIdx) => renderConceptCard(adv, subIdx + 1, false))}
-                </div>
-              </div>
-            );
-          }
-
-          return (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {overview.keyAdvantages.map((adv, idx) =>
-                renderConceptCard(adv, idx, idx === 0 && overview.keyAdvantages.length >= 3)
-              )}
-            </div>
-          );
-        })()}
-      {/* Deep Dive Lesson Chapters (inside same Materi flow) */}
+      {/* Single Unified "Materi" Section */}
       {sections.length > 0 && (
-        <div ref={chapterPanelRef} className="space-y-4 scroll-mt-20">
+        <section aria-label={language === 'en' ? 'Lesson Material' : 'Materi'} className="space-y-4">
+          <div className="flex items-center gap-3">
+            <h2 className="text-xl font-bold text-[#17212F] dark:text-white shrink-0">
+              {language === 'en' ? 'Lesson Material' : 'Materi'}
+            </h2>
+            <div className="flex-1 h-px bg-[#D7DEE7] dark:bg-[#344154]" aria-hidden="true" />
+          </div>
 
-          {!showAllChapters && sections.length > 1 && (
-            <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-3.5 sm:p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2.5">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="font-mono text-xs font-bold text-[#17212F] dark:text-white tabular-nums">
-                    {t('overview.chapterPrefix')} {safeChapterIdx + 1} / {sections.length}
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C] tabular-nums">
-                    {Math.round(((safeChapterIdx + 1) / sections.length) * 100)}%
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveChapterIdx((i) => Math.max(0, i - 1))}
-                    disabled={safeChapterIdx === 0}
-                    aria-label={t('overview.prevStep')}
-                    className="min-h-[44px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-xs font-bold text-[#17212F] dark:text-white hover:border-[#64748B] dark:hover:border-[#94A3B8] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">{t('overview.prevStep')}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveChapterIdx((i) => Math.min(sections.length - 1, i + 1))}
-                    disabled={safeChapterIdx >= sections.length - 1}
-                    aria-label={t('overview.nextStep')}
-                    className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
-                  >
-                    <span className="hidden sm:inline">{t('overview.nextStep')}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Thin chapter progress track */}
-              <div className="w-full h-1.5 rounded-full bg-[#D7DEE7] dark:bg-[#344154] overflow-hidden" aria-hidden="true">
-                <div
-                  className="h-full rounded-full bg-[#FFB034] transition-all duration-300"
-                  style={{ width: `${((safeChapterIdx + 1) / sections.length) * 100}%` }}
-                />
-              </div>
-
-              {/* Responsive Chapter Selector Grid (no hidden horizontal scroll or text cutoff) */}
+          <div className="space-y-4">
+            {sections.map((sec, idx) => (
               <div
-                className={`grid grid-cols-1 gap-2 ${
-                  sections.length === 3
-                    ? 'sm:grid-cols-3'
-                    : sections.length === 5
-                    ? 'sm:grid-cols-2 lg:grid-cols-3'
-                    : 'sm:grid-cols-2'
-                }`}
-              >
-                {sections.map((sec, idx) => {
-                  const isActive = idx === safeChapterIdx;
-                  const isPast = idx < safeChapterIdx;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setActiveChapterIdx(idx)}
-                      aria-current={isActive ? 'step' : undefined}
-                      className={`min-h-[56px] w-full px-3.5 py-2.5 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C] ${
-                        isActive
-                          ? 'bg-amber-50/90 dark:bg-amber-950/35 border-[#FFB034] ring-1 ring-[#FFB034]/40'
-                          : isPast
-                          ? 'bg-emerald-50/45 dark:bg-emerald-950/20 border-emerald-300/80 dark:border-emerald-800/70 hover:border-emerald-400 dark:hover:border-emerald-700'
-                          : 'bg-white dark:bg-[#222D3D] border-[#D7DEE7] dark:border-[#344154] hover:border-[#64748B] dark:hover:border-[#94A3B8]'
-                      }`}
-                    >
-                      <span
-                        className={`w-6 h-6 mt-0.5 rounded-lg font-mono text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums ${
-                          isActive
-                            ? 'bg-[#FFB034] text-[#17212F]'
-                            : isPast
-                            ? 'bg-[#13734D] text-white dark:bg-[#64D6A1] dark:text-[#052E22]'
-                            : 'bg-[#F8FAFC] dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
-                        }`}
-                      >
-                        {isPast ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <div className="min-w-0 flex-1 space-y-0.5">
-                        <div className="flex items-center justify-between gap-1.5">
-                          <span
-                            className={`font-mono text-[10px] font-bold uppercase tracking-wider ${
-                              isActive
-                                ? 'text-[#A94F00] dark:text-[#FFC15C]'
-                                : isPast
-                                ? 'text-[#13734D] dark:text-[#64D6A1]'
-                                : 'text-[#64748B] dark:text-[#94A3B8]'
-                            }`}
-                          >
-                            {isActive
-                              ? (language === 'en' ? 'Active' : 'Aktif')
-                              : isPast
-                                ? (language === 'en' ? 'Done' : 'Selesai')
-                                : (language === 'en' ? `Part 0${idx + 1}` : `Bagian 0${idx + 1}`)}
-                          </span>
-                        </div>
-                        <span className="block text-xs sm:text-[13px] font-bold text-[#17212F] dark:text-white leading-snug line-clamp-2">
-                          {sec.title}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          <div className={showAllChapters && sections.length > 1 ? 'relative pl-0 sm:pl-6 space-y-5' : 'space-y-5'}>
-            {showAllChapters && sections.length > 1 && (
-              <div
-                className="hidden sm:block absolute left-2.5 top-6 bottom-6 w-px bg-[#D7DEE7] dark:bg-[#344154]"
-                aria-hidden="true"
-              />
-            )}
-            {(showAllChapters ? sections.map((sec, idx) => ({ sec, idx })) : [{ sec: sections[safeChapterIdx], idx: safeChapterIdx }]).map(({ sec, idx }) => (
-              <section
                 key={idx}
-                className="relative rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-5 sm:p-6 space-y-4"
+                className="rounded-2xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-5 sm:p-6 space-y-3"
               >
-                {showAllChapters && sections.length > 1 && (
-                  <span
-                    className="hidden sm:flex absolute -left-[22px] top-6 w-5 h-5 rounded-full bg-[#FFB034] text-[#17212F] font-mono text-[10px] font-extrabold items-center justify-center ring-4 ring-[#F5F6F7] dark:ring-[#111722] tabular-nums"
-                    aria-hidden="true"
-                  >
-                    {idx + 1}
-                  </span>
-                )}
-                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#D7DEE7] dark:border-[#344154]">
-                  <div className="flex items-baseline gap-2.5 min-w-0">
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-[#A94F00] dark:text-[#FFC15C] shrink-0 tabular-nums">
-                      {t('overview.chapterPrefix')} {idx + 1}/{sections.length}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white leading-snug">
-                      {sec.title}
-                    </h3>
-                  </div>
-                </div>
-
+                <h3 className="text-base sm:text-lg font-bold text-[#17212F] dark:text-white leading-snug pb-2.5 border-b border-[#D7DEE7] dark:border-[#344154]">
+                  {sec.title}
+                </h3>
                 <FormattedOutput
                   text={sec.content}
                   className="text-[15px] sm:text-[15.5px] text-[#475569] dark:text-[#C0CAD8]"
                 />
-
-                {!showAllChapters && sections.length > 1 && (
-                  <div className="pt-4 border-t border-[#D7DEE7] dark:border-[#344154] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                    {safeChapterIdx > 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => goToChapter(safeChapterIdx - 1, true)}
-                        className="min-h-[48px] sm:max-w-[48%] px-3.5 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] hover:border-[#64748B] dark:hover:border-[#94A3B8] text-left cursor-pointer inline-flex items-center gap-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] dark:focus-visible:ring-[#FFC15C]"
-                      >
-                        <ArrowLeft className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
-                        <div className="min-w-0">
-                          <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
-                            {language === 'en' ? `Previous · Part ${safeChapterIdx}` : `Sebelumnya · Bagian 0${safeChapterIdx}`}
-                          </span>
-                          <span className="block text-xs font-bold text-[#17212F] dark:text-white line-clamp-1">
-                            {sections[safeChapterIdx - 1].title}
-                          </span>
-                        </div>
-                      </button>
-                    ) : (
-                      <div className="text-[11px] font-mono text-[#64748B] dark:text-[#94A3B8]">
-                        {language === 'en' ? 'Opening chapter' : 'Bagian pembuka materi'}
-                      </div>
-                    )}
-
-                    {safeChapterIdx < sections.length - 1 ? (
-                      <button
-                        type="button"
-                        onClick={() => goToChapter(safeChapterIdx + 1, true)}
-                        className="min-h-[48px] sm:max-w-[52%] sm:ml-auto px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-left cursor-pointer inline-flex items-center justify-between gap-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#17212F]/80">
-                            {language === 'en' ? `Next · Part ${safeChapterIdx + 2}` : `Lanjut ke Bagian 0${safeChapterIdx + 2}`}
-                          </span>
-                          <span className="block text-xs font-bold text-[#17212F] line-clamp-1">
-                            {sections[safeChapterIdx + 1].title}
-                          </span>
-                        </div>
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </button>
-                    ) : (
-                      <span className="sm:ml-auto font-mono text-[11px] font-semibold px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#13734D] dark:text-[#64D6A1]">
-                        {language === 'en'
-                          ? `All ${sections.length} chapters read · Continue to Summary below`
-                          : `Seluruh ${sections.length} bagian selesai · Lanjut ke Ringkasan Praktis di bawah`}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </section>
+              </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
-      </section>
-
-      {/* Active-Recall Q&A Flip Cards */}
+      {/* Click-all-cards check (on modules with cards) */}
       <ModuleFlipCards
         moduleId={module.id}
         isModuleCompleted={isModuleCompleted}
@@ -417,7 +96,7 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         onCompleteCheckpoint={onCompleteCheckpoint}
       />
 
-      {/* Inline Checkpoint (all modules) */}
+      {/* Understanding Checkpoint (all modules) */}
       {onCompleteCheckpoint && (
         <MiniQuizCheckpoint
           checkpointId={overviewQuestion.id}
@@ -428,13 +107,13 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         />
       )}
 
-      {/* Clean Step Footer */}
+      {/* Bottom Next Button */}
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#D7DEE7] dark:border-[#344154]">
         <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
           {canAdvance
             ? (language === 'en'
-                ? `Material complete. Next: practice "${module.title}" inside ${module.content.interactiveReplica.llmName}.`
-                : `Materi tuntas. Tahap berikutnya: praktikkan "${module.title}" langsung di ${module.content.interactiveReplica.llmName}.`)
+                ? `Material complete. Next: ${module.content.interactiveReplica.llmName}.`
+                : `Materi tuntas. Lanjut ke ${module.content.interactiveReplica.llmName}.`)
             : (isCaseStudyModule(module.id) ? t('overview.lockedCaseStudy') : t('overview.lockedNext'))}
         </p>
         <button

@@ -10,7 +10,7 @@
     "content": {
       "overview": {
         "tagline": "Maximizing Claude accuracy via Projects, Artifacts, Styles, Extended Thinking & Agent Skills",
-        "description": "Anthropic Claude excels at document analysis, structured writing, and software engineering. This module covers **Projects**, **Artifacts**, **Extended Thinking**, **MCP Connectors**, **Agent Skills**, and context efficiency.",
+        "description": "Anthropic Claude excels at document analysis, structured writing, and software engineering via **Projects**, **Artifacts**, **Extended Thinking**, **MCP**, and **Agent Skills**.",
         "developer": "Anthropic (Verified December 3, 2026)",
         "releaseYear": "2023 - 2030",
         "keyAdvantages": [
@@ -165,7 +165,7 @@
     "content": {
       "overview": {
         "tagline": "Grounding AI answers strictly in trusted source documents via NotebookLM (up to 50 sources)",
-        "description": "Grounded AI locks answers to your selected sources to curb hallucinations. This module covers **NotebookLM** (max 50 sources/notebook), click-to-paragraph citations, **Studio** panel, and **Gamma** export.",
+        "description": "Grounded AI locks answers strictly to your selected sources (**NotebookLM**, max 50 sources/notebook) with click-to-paragraph citations, **Studio** panel, and **Gamma** export.",
         "developer": "Google NotebookLM (Verified December 3, 2026)",
         "releaseYear": "2023 - 2030",
         "keyAdvantages": [
@@ -475,7 +475,7 @@
     "content": {
       "overview": {
         "tagline": "Connecting Gemini, ChatGPT, and Claude to work data sources via MCP & Connected Apps",
-        "description": "Connectors link AI directly to Drive, Gmail, Slack, GitHub, and databases. This module covers the open **MCP** standard (*\"AI USB-C\"*), comparisons across Gemini, ChatGPT, and Claude, and access security.",
+        "description": "Connectors link AI directly to Drive, Gmail, Slack, GitHub, and databases via the open **MCP** standard (*\"AI USB-C\"*) with **Least Privilege** & **Elicitation** controls.",
         "developer": "Open MCP Ecosystem, Google, OpenAI & Anthropic (Verified December 3, 2026)",
         "releaseYear": "2024 - 2030",
         "keyAdvantages": [
@@ -630,7 +630,7 @@
     "content": {
       "overview": {
         "tagline": "Turning recurring SOPs into context-efficient Skills (SKILL.md) across Gemini, GPT, and Claude",
-        "description": "While Connectors grant data access, **Skills** package SOP procedures for consistent quality. This module covers the open **`SKILL.md`** standard (*AAIF*), **Progressive Loading**, and cross-platform adoption.",
+        "description": "**Skills (`SKILL.md`)** package recurring SOPs across Gemini, ChatGPT, and Claude using **Progressive Loading** for context efficiency and consistency.",
         "developer": "Agentic AI Foundation (AAIF), Google, OpenAI & Anthropic (Verified December 3, 2026)",
         "releaseYear": "2025 - 2030",
         "keyAdvantages": [
@@ -785,7 +785,7 @@
     "content": {
       "overview": {
         "tagline": "Modern Plugins as complete packages (Connector + Skill + UI/Hooks), Marketplaces & security audits",
-        "description": "Modern plugins are installable bundles combining **Connector/MCP**, **Skills (`SKILL.md`)**, **hooks/commands**, and **UI**. This module compares Google, OpenAI, and Claude catalogs plus security auditing.",
+        "description": "Modern plugins are installable bundles combining **Connector/MCP**, **Skills (`SKILL.md`)**, **hooks**, and **UI** across Google, OpenAI, and Claude Marketplaces with permission audits.",
         "developer": "Google Workspace Marketplace, OpenAI App Directory & Claude Marketplace (Verified December 3, 2026)",
         "releaseYear": "2024 - 2030",
         "keyAdvantages": [
@@ -940,7 +940,7 @@
     "content": {
       "overview": {
         "tagline": "Mapping the AI landscape beyond the big three: Muse AI, Google Flow, Antigravity, Duck.ai, Qwen, Hugging Face & OpenRouter",
-        "description": "The AI ecosystem extends beyond Gemini, ChatGPT, and Claude. This module maps 7+ specialist platforms (Dec 2026 *baseline*) and **Hybrid Edge-Cloud** / multi-model routing to prevent *vendor lock-in*.",
+        "description": "Beyond the big three, 7+ specialist platforms (**Muse AI, Google Flow, Antigravity, Duck.ai, Qwen, Hugging Face, OpenRouter**) enable **Hybrid Edge-Cloud** and multi-model routing without *vendor lock-in*.",
         "developer": "Meta, Google, Alibaba, DuckDuckGo, Hugging Face & OpenRouter (Baseline Audit December 3, 2026)",
         "releaseYear": "2025 - 2030",
         "keyAdvantages": [
@@ -1095,7 +1095,7 @@
     "content": {
       "overview": {
         "tagline": "Safe, measurable daily productivity via Reclaim the Clock, CLEAR/PREP, and a 30-60-90 day roadmap",
-        "description": "This module combines **Reclaim the Clock** (reclaiming routine hours for strategy and empathy), **RCTF-A, CLEAR, PREP**, **Gamma & Sheets + Autocrat** automation, **3P checks**, and a **30-60-90 Day Plan**.",
+        "description": "Reclaim routine hours (**Reclaim the Clock**) using **RCTF-A, CLEAR, PREP**, **Gamma & Sheets + Autocrat** automation, **3P** checks, and a **30-60-90 Day Plan**.",
         "developer": "AI Navigator",
         "releaseYear": "2025 - 2030",
         "keyAdvantages": [
@@ -1254,7 +1254,7 @@
     "content": {
       "overview": {
         "tagline": "50 core AI vocabulary terms from Data to Human Oversight in a concise, structured map",
-        "description": "This module summarizes **50 essential AI terms** (*LLM, RAG, Vector Database, Hallucination*, to *Human Oversight*) from **Data** to **Human Oversight**, tested via case studies and **Drag & Drop Quiz**.",
+        "description": "**50 essential AI terms** (*LLM, RAG, Vector Database, Hallucination*, to *Human Oversight*) from **Data** to **Human Oversight**.",
         "developer": "AI Navigator · AI Compendium",
         "releaseYear": "2026",
         "keyAdvantages": [
@@ -1421,7 +1421,7 @@
     "content": {
       "overview": {
         "tagline": "Choosing 100+ free & freemium AI tools across 20 fields by job-to-be-done and 4 pre-upgrade checks",
-        "description": "This module maps **20 work fields with 100+ AI tools (2026 Edition)** from research, design, video, and coding to self-study, plus a 4-step selection flow and **Drag & Drop Quiz**.",
+        "description": "Practical map of **20 work fields with 100+ AI tools (2026 Edition)** from scientific research to self-study, plus a 4-step selection flow before subscribing.",
         "developer": "AI Navigator · AI Tools Guide",
         "releaseYear": "2026",
         "keyAdvantages": [

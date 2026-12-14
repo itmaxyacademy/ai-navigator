@@ -175,7 +175,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengoptimalkan ketelitian Claude lewat Projects, Artifacts, Styles, Extended Thinking & Agent Skills',
         description:
-          'Anthropic Claude unggul dalam analisis dokumen, penulisan terstruktur, dan rekayasa kode. Modul ini membedah **Projects**, **Artifacts**, **Extended Thinking**, **Connectors MCP**, **Agent Skills**, serta efisiensi konteks.',
+          'Anthropic Claude unggul dalam analisis dokumen, penulisan terstruktur, dan rekayasa kode lewat **Projects**, **Artifacts**, **Extended Thinking**, **MCP**, dan **Agent Skills**.',
         developer: 'Anthropic (Diverifikasi 3 Desember 2026)',
         releaseYear: '2023 - 2030',
         keyAdvantages: [
@@ -337,7 +337,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengunci jawaban AI hanya pada dokumen sumber tepercaya via NotebookLM (maks 50 sumber)',
         description:
-          'Grounded AI mengunci jawaban pada sumber yang Anda pilih untuk menekan halusinasi. Modul ini mengupas **NotebookLM** (maks 50 sumber/notebook), sitasi klik-ke-paragraf, panel **Studio**, serta alur ke **Gamma**.',
+          'Grounded AI mengunci jawaban hanya pada sumber pilihan Anda (**NotebookLM**, maks 50 sumber/notebook) dengan sitasi klik-ke-paragraf, panel **Studio**, dan ekspor ke **Gamma**.',
         developer: 'Google NotebookLM (Diverifikasi 3 Desember 2026)',
         releaseYear: '2023 - 2030',
         keyAdvantages: [
@@ -659,7 +659,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Menghubungkan Gemini, ChatGPT, dan Claude ke sumber data kerja melalui MCP & Connected Apps',
         description:
-          'Konektor menghubungkan AI langsung ke Drive, Gmail, Slack, GitHub, dan database. Modul ini membedah standar terbuka **MCP** (*"USB-C AI"*), perbandingannya di Gemini, ChatGPT, dan Claude, serta kontrol izin keamanannya.',
+          'Konektor menghubungkan AI langsung ke Drive, Gmail, Slack, GitHub, dan database memakai standar terbuka **MCP** (*"USB-C AI"*) dengan kontrol izin **Least Privilege** & **Elicitation**.',
         developer: 'Ekosistem Terbuka MCP, Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
         releaseYear: '2024 - 2030',
         keyAdvantages: [
@@ -821,7 +821,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Mengubah SOP berulang menjadi Skills (SKILL.md) yang hemat konteks di Gemini, GPT, dan Claude',
         description:
-          'Jika Connector memberi akses data, **Skills** membungkus prosedur SOP agar hasil konsisten. Modul ini membahas standar terbuka **`SKILL.md`** (*AAIF*), **Progressive Loading**, dan penerapannya di 3 ekosistem.',
+          '**Skills (`SKILL.md`)** membungkus SOP berulang lintas Gemini, ChatGPT, dan Claude dengan **Progressive Loading** agar hemat konteks dan konsisten.',
         developer: 'Agentic AI Foundation (AAIF), Google, OpenAI & Anthropic (Diverifikasi 3 Desember 2026)',
         releaseYear: '2025 - 2030',
         keyAdvantages: [
@@ -983,7 +983,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Plugin modern sebagai paket terpadu (Connector + Skill + UI/Hooks), Marketplace & audit keamanannya',
         description:
-          'Plugin modern adalah paket siap pasang berisi **Connector/MCP**, **Skills (`SKILL.md`)**, **hooks/perintah**, dan **UI**. Modul ini membandingkan katalog Google, OpenAI, dan Claude serta cara mengaudit keamanannya.',
+          'Plugin modern adalah paket siap pasang berisi **Connector/MCP**, **Skills (`SKILL.md`)**, **hooks**, dan **UI**—dari Google, OpenAI, hingga Claude Marketplace beserta audit izinnya.',
         developer: 'Google Workspace Marketplace, OpenAI App Directory & Claude Marketplace (Diverifikasi 3 Desember 2026)',
         releaseYear: '2024 - 2030',
         keyAdvantages: [
@@ -1144,7 +1144,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Memetakan ekosistem AI di luar trio utama: Muse AI, Google Flow, Antigravity, Duck.ai, Qwen, Hugging Face & OpenRouter',
         description:
-          'Ekosistem AI melampaui Gemini, ChatGPT, dan Claude. Modul ini memetakan 7+ platform spesialis (*baseline* Des 2026) serta arah arsitektur **Hybrid Edge-Cloud** dan multi-model agar tim terhindar dari *vendor lock-in*.',
+          'Di luar trio utama, 7+ platform spesialis (**Muse AI, Google Flow, Antigravity, Duck.ai, Qwen, Hugging Face, OpenRouter**) mendukung **Hybrid Edge-Cloud** dan multi-model tanpa *vendor lock-in*.',
         developer: 'Meta, Google, Alibaba, DuckDuckGo, Hugging Face & OpenRouter (Baseline Audit 3 Desember 2026)',
         releaseYear: '2025 - 2030',
         keyAdvantages: [
@@ -1310,7 +1310,7 @@ export const MODULES_PART_2: CourseModule[] = [
       overview: {
         tagline: 'Sistem produktivitas harian yang aman dan terukur lewat Reclaim the Clock, CLEAR/PREP, dan peta 30-60-90 hari',
         description:
-          'Modul ini memadukan misi **Reclaim the Clock** (mengambil kembali jam kerja rutin demi keputusan strategis dan empati), kerangka **RCTF-A, CLEAR, PREP**, otomasi **Gamma & Sheets + Autocrat**, cek **3P**, serta **Rencana 30-60-90 Hari**.',
+          'Ambil kembali jam kerja rutin (**Reclaim the Clock**) lewat kerangka **RCTF-A, CLEAR, PREP**, otomasi **Gamma & Sheets + Autocrat**, cek **3P**, dan **Rencana 30-60-90 Hari**.',
         developer: 'AI Navigator',
         releaseYear: '2025 - 2030',
         keyAdvantages: [
@@ -1490,7 +1490,7 @@ Audit **4 beban rutin** (riset info, jadwal, laporan berkala, komunikasi berulan
       overview: {
         tagline: '50 kosakata inti AI dari Data hingga Human Oversight secara ringkas dan terstruktur',
         description:
-          'Modul ini merangkum **50 kosakata esensial AI** (*LLM, RAG, Vector Database, Hallucination*, hingga *Human Oversight*) dari hulu **Data** hingga hilir **Pengawasan Manusia**, diuji lewat studi kasus dan **Kuis Drag & Drop**.',
+          '**50 kosakata esensial AI** (*LLM, RAG, Vector Database, Hallucination*, hingga *Human Oversight*) dari hulu **Data** sampai **Pengawasan Manusia**.',
         developer: 'AI Navigator · Kompendium AI',
         releaseYear: '2026',
         keyAdvantages: [
@@ -1696,7 +1696,7 @@ Audit **4 beban rutin** (riset info, jadwal, laporan berkala, komunikasi berulan
       overview: {
         tagline: 'Memilih 100+ AI tools gratis & freemium di 20 bidang sesuai pekerjaan dan 4 cek sebelum upgrade',
         description:
-          'Modul ini memetakan **20 bidang kerja dengan 100+ AI tools (Edisi 2026)** dari riset ilmiah, desain, video, coding, hingga belajar mandiri, dilengkapi alur seleksi 4 langkah dan **Kuis Drag & Drop**.',
+          'Pemetaan **20 bidang kerja dengan 100+ AI tools (Edisi 2026)** dari riset ilmiah hingga belajar mandiri, dilengkapi alur seleksi 4 langkah sebelum berlangganan.',
         developer: 'AI Navigator · Panduan AI Tools',
         releaseYear: '2026',
         keyAdvantages: [

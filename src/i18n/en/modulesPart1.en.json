@@ -10,7 +10,7 @@
     "content": {
       "overview": {
         "tagline": "AI's journey from rigid manual rules to modern AI that learns patterns and assists human work",
-        "description": "AI did not start as smart as it is today. Computers evolved from following manual rules (1950–1980), to learning patterns from data (*Machine Learning* & *Deep Learning*), to Large Language Models (*LLMs*) like GPT.\n\nWith the **Modern AI Spectrum**, you can pick the right tool: deterministic formulas, Predictive AI, or Generative AI.",
+        "description": "AI evolved from manual rules (1950–1980), *Machine Learning* & *Deep Learning*, to *LLMs* like GPT. Pick the right tool using the **Modern AI Spectrum**: deterministic formulas, Predictive AI, or Generative AI.",
         "developer": "AI Navigator",
         "releaseYear": "1950 - Present",
         "keyAdvantages": [
@@ -809,7 +809,7 @@
     "content": {
       "overview": {
         "tagline": "Turning vague prompts into targeted instructions with examples, step chaining, and negative constraints",
-        "description": "Vague prompts force models to guess audience and style. This module covers 4 core techniques before RCTF-A: **specificity**, **few-shot prompting**, **prompt chaining**, and **negative constraints**, plus the inclusive **PREP** framework.",
+        "description": "Replace vague prompts with 4 core techniques before RCTF-A: **specificity**, **few-shot prompting**, **prompt chaining**, and **negative constraints**, plus inclusive **PREP**.",
         "developer": "Prompt Engineering Best Practices (OpenAI, Google, Anthropic)",
         "releaseYear": "2023 - 2030",
         "keyAdvantages": [
@@ -1132,7 +1132,7 @@
     "content": {
       "overview": {
         "tagline": "Three-way mapping between 4D Framework, RCTF-A, and controlling 4 LLM traits",
-        "description": "Off-target AI outputs are not always fixed by editing **Format**. This module maps **4D <-> RCTF-A <-> 4 Machine Traits** so you fix the exact leaking pillar.",
+        "description": "Off-target AI outputs are rarely fixed by editing **Format** alone. Map **4D <-> RCTF-A <-> 4 Machine Traits** to fix the exact leaking pillar.",
         "developer": "AI Navigator",
         "releaseYear": "2026 - 2030",
         "keyAdvantages": [
@@ -1287,7 +1287,7 @@
     "content": {
       "overview": {
         "tagline": "Mastering Google Gemini workspace: Canvas, Gems/Skills, Deep Research, Think, Live & @Workspace",
-        "description": "Google Gemini is a multimodal workspace connected directly to **Google Workspace**. This module covers its interface, core & advanced features, and privacy limits.",
+        "description": "Google Gemini is a multimodal workspace wired directly into **Google Workspace** via **Canvas**, **Gems/Skills**, **Deep Research**, and `@Workspace`.",
         "developer": "Google (Verified December 3, 2026)",
         "releaseYear": "2023 - 2030",
         "keyAdvantages": [

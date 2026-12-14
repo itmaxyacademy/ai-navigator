@@ -13,7 +13,7 @@ export const MODULES_PART_1: CourseModule[] = [
       overview: {
         tagline: 'Perjalanan AI dari aturan manual kaku hingga AI modern yang membaca pola dan membantu kerja manusia',
         description:
-          'AI tidak langsung cerdas seperti sekarang. Komputer berevolusi dari mengikuti aturan manual (1950–1980), belajar pola dari data (*Machine Learning* & *Deep Learning*), hingga menjadi model bahasa besar (*LLM*) seperti GPT.\n\nDengan **Spektrum AI Modern**, Anda bisa memilih alat yang tepat: rumus pasti, AI Prediktif, atau AI Generatif.',
+          'AI berevolusi dari aturan manual (1950–1980), *Machine Learning* & *Deep Learning*, hingga *LLM* seperti GPT. Pilih alatnya lewat **Spektrum AI Modern**: rumus pasti, AI Prediktif, atau AI Generatif.',
         developer: 'AI Navigator',
         releaseYear: '1950 - Sekarang',
         keyAdvantages: [
@@ -911,7 +911,7 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
       overview: {
         tagline: 'Mengubah instruksi kabur menjadi perintah terarah lewat contoh, pemecahan langkah, dan batasan tegas',
         description:
-          'Prompt kabur membuat model menebak audiens dan gaya sendiri. Modul ini membahas 4 teknik inti sebelum RCTF-A: **spesifisitas**, **few-shot prompting**, **prompt chaining**, dan **batasan negatif**, plus kerangka inklusif **PREP**.',
+          'Ganti prompt kabur dengan 4 teknik inti sebelum RCTF-A: **spesifisitas**, **few-shot prompting**, **prompt chaining**, dan **batasan negatif**, plus kerangka inklusif **PREP**.',
         developer: 'Praktik Terbaik Prompt Engineering (OpenAI, Google, Anthropic)',
         releaseYear: '2023 - 2030',
         keyAdvantages: [
@@ -1259,7 +1259,7 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
       overview: {
         tagline: 'Pemetaan 3 arah antara 4D Framework, RCTF-A, dan pengendalian 4 sifat mesin LLM',
         description:
-          'Hasil AI yang meleset tidak selalu selesai dengan mengedit **Format**. Modul ini memetakan **4D ↔ RCTF-A ↔ 4 Sifat Mesin** agar Anda memperbaiki tepat di pilar yang bocor.',
+          'Hasil AI yang meleset jarang selesai hanya dengan mengedit **Format**. Petakan **4D ↔ RCTF-A ↔ 4 Sifat Mesin** agar perbaikan tepat di pilar yang bocor.',
         developer: 'AI Navigator',
         releaseYear: '2026 - 2030',
         keyAdvantages: [
@@ -1427,7 +1427,7 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
       overview: {
         tagline: 'Menguasai ruang kerja Google Gemini: Canvas, Gems/Skills, Deep Research, Think, Live & @Workspace',
         description:
-          'Google Gemini adalah ruang kerja multimodal yang terhubung langsung ke **Google Workspace**. Modul ini membedah antarmuka, fitur inti & lanjutan, serta batas privasinya.',
+          'Google Gemini adalah ruang kerja multimodal yang terhubung langsung ke **Google Workspace** lewat **Canvas**, **Gems/Skills**, **Deep Research**, dan `@Workspace`.',
         developer: 'Google (Diverifikasi 3 Desember 2026)',
         releaseYear: '2023 - 2030',
         keyAdvantages: [
