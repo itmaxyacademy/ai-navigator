@@ -1,6 +1,15 @@
 const API_BASE = (import.meta as unknown as { env?: { VITE_MAXY_API_URL?: string } }).env?.VITE_MAXY_API_URL || 'https://api.maxy.academy/api/v1';
 
-async function refreshAccessToken(): Promise<string | null> {
+// Parallel 401s on page load (profile + progress) must share one refresh call:
+// the API rotates refresh tokens, so a second concurrent refresh fails and logs the user out.
+let refreshInFlight: Promise<string | null> | null = null;
+
+function refreshAccessToken(): Promise<string | null> {
+  refreshInFlight ??= doRefreshAccessToken().finally(() => { refreshInFlight = null; });
+  return refreshInFlight;
+}
+
+async function doRefreshAccessToken(): Promise<string | null> {
   try {
     const refreshToken = localStorage.getItem('maxy_refresh_token');
     if (!refreshToken) return null;
@@ -89,6 +98,14 @@ export async function fetchUserProfile(token?: string) {
   }
 }
 
+// Cloud writes stay blocked until a cloud read succeeds, so an empty local
+// state (new device, cleared cache, slow network) can never overwrite saved progress.
+let cloudSyncReady = false;
+let cloudCompletedCount = 0;
+
+const countCompleted = (p: Record<string, unknown> | null | undefined) =>
+  Array.isArray(p?.completedModules) ? new Set(p!.completedModules as number[]).size : 0;
+
 export async function loadCloudProgress(token?: string): Promise<Record<string, unknown> | null> {
   try {
     const res = await fetchWithAuth(`${API_BASE}/progress`, {
@@ -106,8 +123,12 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
       delete progressObj.data;
       delete progressObj.message;
       delete progressObj.error;
+      cloudCompletedCount = Math.max(cloudCompletedCount, countCompleted(progressObj));
+      cloudSyncReady = true;
       return progressObj;
     }
+    // Server answered but has no record yet (new learner): safe to start writing.
+    cloudSyncReady = true;
     return null;
   } catch (err: unknown) {
     const error = err as { name?: string };
@@ -117,6 +138,12 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
 }
 
 export async function saveCloudProgress(token: string, progress: Record<string, unknown>, keepalive: boolean = false): Promise<boolean> {
+  const localCount = countCompleted(progress);
+  if (!cloudSyncReady) return false;
+  if (localCount < cloudCompletedCount) {
+    console.warn(`[CloudSync] Skipped: local ${localCount} < cloud ${cloudCompletedCount} completed modules`);
+    return false;
+  }
   try {
     const cleanProgress = { ...progress };
     delete cleanProgress.success;
@@ -143,6 +170,7 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
     if (!res.ok && res.status !== 502) {
       console.warn(`[CloudSync] Background sync status: ${res.status}`);
     }
+    if (res.ok) cloudCompletedCount = Math.max(cloudCompletedCount, localCount);
     return res.ok;
   } catch (err: unknown) {
     const error = err as { name?: string };

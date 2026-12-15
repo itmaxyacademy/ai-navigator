@@ -299,7 +299,6 @@ export default function App() {
 
     // 1. Process Auth Tokens immediately into storage (preserve progress on upgrade/same-account return)
     if (tokenFromUrl) {
-      const oldToken = localStorage.getItem('maxy_access_token');
       const isUpgradeReturn =
         upgradeParam === 'true' ||
         paymentParam === 'success' ||
@@ -308,7 +307,7 @@ export default function App() {
       const incomingEmail = readJwtEmail(tokenFromUrl);
       const isDifferentUser = Boolean(oldEmail && incomingEmail && oldEmail !== incomingEmail);
 
-      if (oldToken && oldToken !== tokenFromUrl && !isUpgradeReturn && isDifferentUser) {
+      if (!isUpgradeReturn && isDifferentUser) {
         localStorage.removeItem('maxy_user_name');
         localStorage.removeItem('maxy_user_email');
         localStorage.removeItem('maxy_user_tier');
@@ -492,26 +491,13 @@ export default function App() {
       return `https://ainavigator.maxy.academy?login=true&redirect=${encodeURIComponent(returnUrl)}`;
     };
 
+    // Expired session: drop only the tokens. Local progress and the cached email stay,
+    // so the same learner gets everything back after login; a different account is
+    // detected by email on return (token-from-URL handler) and cleared there.
     const redirectToLogin = () => {
       if (!isLocalDevEnv) {
         localStorage.removeItem('maxy_access_token');
         localStorage.removeItem('maxy_refresh_token');
- let isUpgradeFlow = new URLSearchParams(window.location.search).get('upgrade') === 'true'
- || new URLSearchParams(window.location.search).get('payment') === 'success';
- try {
- isUpgradeFlow = isUpgradeFlow || Boolean(sessionStorage.getItem('ai_navigator_pending_upgrade'));
- } catch (_) { /* session storage may be unavailable */ }
- if (!isUpgradeFlow) {
-        localStorage.removeItem('maxy_user_name');
-        localStorage.removeItem('maxy_user_email');
-        localStorage.removeItem('maxy_user_tier');
-        localStorage.removeItem('maxy_has_tier1');
-        localStorage.removeItem('maxy_has_tier2');
-        localStorage.removeItem('maxy_package_name');
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(BACKUP_KEY);
-        localStorage.removeItem('ai_navigator_opened_chests');
- }
         setIsAuthValidating(false);
         window.location.href = getLandingUrl();
       } else {
