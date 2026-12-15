@@ -1309,21 +1309,44 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     <span>{t('roadmap.certUpgradeBtn')}</span>
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={handleGraduationClick}
-                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] font-bold text-xs inline-flex items-center gap-2 cursor-pointer sm:shrink-0"
-                  >
-                    <Lock className="w-3.5 h-3.5" />
-                    <span>{t('roadmap.certLockedBtn')}</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+                    {hasTier2 && onOpenCapstoneModal && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenCapstoneModal()}
+                        className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Award className="w-3.5 h-3.5" />
+                        <span>
+                          {isCapApproved
+                            ? (en ? 'Capstone Approved' : 'Capstone Disetujui')
+                            : isCapRevision
+                            ? (en ? 'Revise Capstone' : 'Perbaiki Capstone')
+                            : isCapInReview
+                            ? (en ? 'Capstone Review Status' : 'Status Review Capstone')
+                            : (en ? 'Submit CAAI Capstone' : 'Kumpulkan Capstone CAAI')}
+                        </span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleGraduationClick}
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] font-bold text-xs inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>{t('roadmap.certLockedBtn')}</span>
+                    </button>
+                  </div>
                 )}
               </div>
 
-              {isFullyCompleted && hasTier2 && capTitle && (
+              {hasTier2 && (capTitle || isCapApproved || isCapInReview || isCapRevision) && (
                 <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#C0CAD8]">
                   <span>
-                    {en ? 'Capstone Project:' : 'Proyek Capstone:'} <strong className="text-[#17212F] dark:text-white">"{capTitle}"</strong>
+                    {en ? 'Capstone Project:' : 'Proyek Capstone:'}{' '}
+                    <strong className="text-[#17212F] dark:text-white">
+                      {capTitle ? `"${capTitle}"` : (isCapApproved ? (en ? 'Approved by Mentor' : 'Disetujui Mentor') : (en ? 'In Review' : 'Dalam Review'))}
+                    </strong>
                   </span>
                   {progress.capstoneScore != null && (
                     <span className="font-bold text-[#13734D] dark:text-[#64D6A1]">
