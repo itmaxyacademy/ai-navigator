@@ -127,8 +127,10 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
       cloudSyncReady = true;
       return progressObj;
     }
-    // Server answered but has no record yet (new learner): safe to start writing.
-    cloudSyncReady = true;
+    // Only unlock writes when the server explicitly confirms success (empty record for a new learner).
+    if (result?.success) {
+      cloudSyncReady = true;
+    }
     return null;
   } catch (err: unknown) {
     const error = err as { name?: string };

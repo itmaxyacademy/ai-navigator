@@ -65,8 +65,11 @@ function readJwtEmail(jwt: string): string | null {
   try {
     const part = jwt.split('.')[1];
     if (!part) return null;
-    const json = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/')));
-    return typeof json?.email === 'string' ? json.email.toLowerCase() : null;
+    const base64 = part.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const json = JSON.parse(atob(padded));
+    const email = json?.email ?? json?.user?.email;
+    return typeof email === 'string' ? email.toLowerCase() : null;
   } catch {
     return null;
   }
