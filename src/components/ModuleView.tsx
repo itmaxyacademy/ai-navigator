@@ -4,6 +4,7 @@ import { ModuleOverview } from './ModuleOverview';
 import { InteractiveReplicaViewer } from './InteractiveReplicaViewer';
 import { QuizComponent } from './QuizComponent';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
+import { normalizeModuleScore } from '../lib/gamification';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { isLocalDevEnv } from '../hooks/useTierAccess';
@@ -198,6 +199,8 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
         {visibleSection === 'quiz' && (
           <QuizComponent
             module={module}
+            isCompleted={isCompleted}
+            savedScore={normalizeModuleScore(progress.moduleScores?.[module.id])}
             onQuizComplete={(score) => onQuizComplete(module.id, score)}
             onNextModule={onNextModule}
           />

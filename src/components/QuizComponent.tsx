@@ -8,6 +8,8 @@ import { antiCopyHandlers, useAntiCopyGuard } from '../lib/antiCopy';
 
 interface QuizComponentProps {
   module: CourseModule;
+  isCompleted?: boolean;
+  savedScore?: number;
   onQuizComplete: (score: number) => void;
   onNextModule?: () => void;
   quizLength?: number;
@@ -68,6 +70,8 @@ function selectBalancedQuestions(pool: BankQuestion[], quizLength: number): Bank
 
 export const QuizComponent: React.FC<QuizComponentProps> = ({
   module,
+  isCompleted = false,
+  savedScore,
   onQuizComplete,
   onNextModule,
   quizLength = 10,
@@ -349,8 +353,36 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
       </div>
 
       {!isSubmitted ? (
-        /* Active Question Card */
         <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[18px] p-5 sm:p-7 space-y-6">
+          {isCompleted && (
+            <div className="rounded-xl border border-[#13734D]/35 bg-[#13734D]/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="flex items-start gap-2 text-[#17212F] dark:text-[#F1F5F9]">
+                <CheckCircle2 className="w-4 h-4 text-[#13734D] dark:text-[#64D6A1] shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="font-bold text-[#13734D] dark:text-[#64D6A1]">
+                    {language === 'en'
+                      ? (savedScore !== undefined ? `Module Completed · Saved Score: ${savedScore}/10` : 'Module Marked Completed · Quiz Score Not Recorded Yet')
+                      : (savedScore !== undefined ? `Modul Sudah Selesai · Nilai Tersimpan: ${savedScore}/10` : 'Modul Sudah Ditandai Selesai · Nilai Kuis Belum Tercatat')}
+                  </p>
+                  <p className="text-[#475569] dark:text-[#C0CAD8]">
+                    {language === 'en'
+                      ? 'You can retake this quiz below to practice or record a higher score, or jump straight to the next module.'
+                      : 'Anda tetap bisa mengerjakan ulang kuis di bawah untuk latihan atau mencatat skor lebih tinggi, atau langsung lanjut ke modul berikutnya.'}
+                  </p>
+                </div>
+              </div>
+              {onNextModule && (
+                <button
+                  type="button"
+                  onClick={onNextModule}
+                  className="min-h-[36px] px-3.5 py-2 rounded-lg bg-[#13734D] hover:bg-[#0f5c3d] text-white font-bold text-xs inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                >
+                  <span>{language === 'en' ? 'Next Module' : 'Modul Berikutnya'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          )}
           <div role="note" className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 p-3.5 text-xs text-[#475569] dark:text-[#C0CAD8] space-y-1">
             <p className="font-bold text-[#17212F] dark:text-white flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C] shrink-0" />

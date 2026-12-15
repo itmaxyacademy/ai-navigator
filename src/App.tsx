@@ -28,7 +28,7 @@ import confetti from 'canvas-confetti';
 import { Language, LanguageContext, translate } from './i18n/translations';
 import { ContentLocaleProvider } from './i18n/contentRegistry';
 
-import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
+import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, syncCloudCompletedFloor, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
 
 const STORAGE_KEY = 'ai_navigator_user_progress_v1';
 const BACKUP_KEY = 'ai_navigator_user_progress_backup_v1';
@@ -105,13 +105,23 @@ function buildSubscriptionPatch(
   const { userTier, maxAllowedModuleId, paidTiers, hasTier1, hasTier2 } = resolveSubscriptionPayload(sub);
 
   let fallbackModules = Array.isArray(prev.completedModules) ? prev.completedModules : [];
-  if (fallbackModules.length === 0 && Number(profileData?.progress?.completed_modules) > 0) {
-    const cCount = Number(profileData.progress.completed_modules);
-    fallbackModules = Array.from({ length: cCount }, (_, i) => i + 1);
+  const cmsCompletedCount = Math.min(
+    MODULES_DATA.length,
+    Math.max(0, Number(profileData?.progress?.completed_modules) || 0)
+  );
+  if (cmsCompletedCount > fallbackModules.length) {
+    const cmsModules = Array.from({ length: cmsCompletedCount }, (_, i) => i + 1);
+    fallbackModules = Array.from(new Set([...fallbackModules, ...cmsModules])).sort((a, b) => a - b);
+    syncCloudCompletedFloor(fallbackModules.length);
   }
+
+  const cmsXp = Number(profileData?.progress?.xp);
+  const cmsStreak = Number(profileData?.progress?.streak_days ?? profileData?.progress?.streakDays);
 
   return {
     completedModules: fallbackModules,
+    ...(Number.isFinite(cmsXp) && cmsXp > (prev.xp || 0) ? { xp: cmsXp } : {}),
+    ...(Number.isFinite(cmsStreak) && cmsStreak > (prev.streakDays || 1) ? { streakDays: cmsStreak } : {}),
     userTier,
     maxAllowedModuleId,
     paidTiers,

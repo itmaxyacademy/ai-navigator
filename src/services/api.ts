@@ -106,6 +106,12 @@ let cloudCompletedCount = 0;
 const countCompleted = (p: Record<string, unknown> | null | undefined) =>
   Array.isArray(p?.completedModules) ? new Set(p!.completedModules as number[]).size : 0;
 
+export function syncCloudCompletedFloor(count: number) {
+  if (Number.isFinite(count) && count > cloudCompletedCount) {
+    cloudCompletedCount = count;
+  }
+}
+
 export async function loadCloudProgress(token?: string): Promise<Record<string, unknown> | null> {
   try {
     const res = await fetchWithAuth(`${API_BASE}/progress`, {
