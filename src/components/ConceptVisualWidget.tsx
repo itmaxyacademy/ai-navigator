@@ -73,7 +73,6 @@ export const ConceptVisualWidget: React.FC<ConceptVisualWidgetProps> = ({ module
       className="space-y-5"
       aria-label={en ? `Visual diagram for module ${moduleId}` : `Diagram visual modul ${moduleId}`}
     >
-      {/* Pure-Code Interactive Diagram */}
       <div
         ref={stageRef}
         className="rounded-[18px] bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] p-4 sm:p-6 space-y-4"

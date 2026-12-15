@@ -38,11 +38,11 @@
         "lessonSections": [
           {
             "title": "1. Claude Workspace Map & Limits",
-            "content": "| Dimension | Capabilities & Details |\n| :--- | :--- |\n| **Interface** | *Extended Thinking* & *Research*, **Artifacts** panel (HTML/React/SVG >15 lines), **Projects** & **Skills** |\n| **Core Features** | **Projects**, **Artifacts**, **Styles**, and **Prompt Caching** (saves repeated context tokens) |\n| **Advanced** | **Connectors (MCP)** + **Elicitation** (human approval pause), **Agent Skills (`SKILL.md`)**, **Claude Code** |\n| **Limits & Control** | Large Project files trigger *Lost in the Middle* -> use **Progressive Loading** in Skills & move large QA archives to NotebookLM |"
+            "content": "This matrix maps Claude's workspace capabilities and context-control limits:\n\n| Dimension | Capabilities & Details |\n| :--- | :--- |\n| **Interface** | *Extended Thinking* & *Research*, **Artifacts** panel (HTML/React/SVG >15 lines), **Projects** & **Skills** |\n| **Core Features** | **Projects**, **Artifacts**, **Styles**, and **Prompt Caching** (saves repeated context tokens) |\n| **Advanced** | **Connectors (MCP)** + **Elicitation** (human approval pause), **Agent Skills (`SKILL.md`)**, **Claude Code** |\n| **Limits & Control** | Large Project files trigger *Lost in the Middle* -> use **Progressive Loading** in Skills & move large QA archives to NotebookLM |"
           },
           {
             "title": "2. Practice: Thought Partner & HR Skill Automation",
-            "content": "- **Phase 2 Thought Partner:** After initial research, enable *Extended Thinking* to evaluate vendors, feasibility, and financial risks.\n- **HR & Admin Skill (3 Steps):** Open `claude.ai` -> enter **RCTF-A** prompt for a **Claude Skill** (CV screening / leave summary, PII-free) -> use **Manage Skill** to test and save recurring workflows."
+            "content": "Use this workflow for deep analysis alongside repeatable administrative SOP automation:\n\n- **Phase 2 Thought Partner:** After initial research, enable *Extended Thinking* to evaluate vendors, feasibility, and financial risks.\n- **HR & Admin Skill (3 Steps):** Open `claude.ai` -> enter **RCTF-A** prompt for a **Claude Skill** (CV screening / leave summary, PII-free) -> use **Manage Skill** to test and save recurring workflows."
           }
         ],
         "bestFor": [
@@ -94,25 +94,6 @@
           "title": "Claude Workspace & Artifacts Simulator",
           "description": "Manage Project context, select a Style, trigger the Artifacts panel (Preview/Code), and monitor the context window usage indicator."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Anthropic Claude",
-        "summary": "Separate raw data from instructions using clear section delimiters (such as <document>...</document> tags), store persistent guidelines in Projects, and ask for standalone outputs in the Artifacts panel (the live preview window on the right side of the screen).",
-        "bestPractices": [
-          "Avoid piling irrelevant archive files into a single Project, because all Project files are loaded and consume context quota on every message turn.",
-          "Use the Artifacts panel for calculator tables, flowcharts, or report pages so they can be tested, revised by version, and exported without getting buried in chat.",
-          "When connecting external tools or apps via connectors, enable confirmation pauses (Elicitation, where Claude pauses to ask your permission) before sending emails or modifying production data."
-        ],
-        "tips": [
-          {
-            "title": "Building an Interactive Sales Summary Dashboard in Artifacts",
-            "featureName": "Projects + Artifacts",
-            "badge": "Analytics",
-            "promptExample": "Based on the color guidelines and metrics in this Project, create a retail store profit margin simulator calculator Artifact (inputs: cost price, selling price, marketplace admin fee, ad spend) with an automatic warning if net margin drops below 10%.",
-            "explanation": "The Artifacts panel renders a clickable calculator component directly on the right side of the screen so non-technical teams can simulate numbers without opening Excel.",
-            "proTip": "Once the first Artifact appears, request specific revisions one feature per turn so the live preview code in the right panel stays stable."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -193,7 +174,7 @@
         "lessonSections": [
           {
             "title": "1. Grounded AI Architecture & Studio Panel",
-            "content": "- **Max 50 Sources:** Answers are locked to checked documents, not general internet memory.\n- **Direct Citations & Honest Uncertainty:** Citation numbers highlight original quotes (apply **Discernment**), and the system admits when data is absent.\n- **Multimodal Studio:** Audio Overviews (>50 languages + *Interactive Mode*), Video Overviews, Mind Maps, quizzes, *flashcards*, & tables.\n- **McKinsey Superagency:** **92%** of firms plan higher AI investment, yet only **1%** are mature—requiring clean, audited primary data like *Grounded AI*."
+            "content": "Unlike general AI chat, NotebookLM's grounded architecture relies on three principles:\n\n- **Max 50 Sources:** Answers are locked to checked documents, not general internet memory.\n- **Direct Citations & Honest Uncertainty:** Citation numbers highlight original quotes (apply **Discernment**), and the system admits when data is absent.\n- **Multimodal Studio:** Audio Overviews (>50 languages + *Interactive Mode*), Video Overviews, Mind Maps, quizzes, *flashcards*, & tables.\n- **McKinsey Superagency:** **92%** of firms plan higher AI investment, yet only **1%** are mature—requiring clean, audited primary data like *Grounded AI*."
           },
           {
             "title": "2. Practice Pipeline: NotebookLM -> Gamma",
@@ -249,25 +230,6 @@
           "title": "NotebookLM Grounded Studio Simulator",
           "description": "Select source documents, test Q&A with direct citations and out-of-source detection, then try Audio Overview & Mind Map."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Google NotebookLM",
-        "summary": "Grounded AI means AI answers are locked solely to the documents you check, not free-form internet memory. Always click the grounded citation numbers on each claim to inspect the original paragraph directly before making decisions.",
-        "bestPractices": [
-          "Curate quality sources per notebook topic; separate or uncheck outdated documents so they do not mix with the latest SOPs.",
-          "Check only 1-2 sources when you want to audit differences or clause changes between two specific documents.",
-          "When generating an Audio Overview (two-host discussion summary), specify the desired angle (e.g., focused on operations managers or field case studies)."
-        ],
-        "tips": [
-          {
-            "title": "Auditing Differences Between Two Office Policy Versions",
-            "featureName": "Grounded Comparison",
-            "badge": "SOP Research",
-            "promptExample": "Based strictly on the checked Source 1 (2024 SOP) and Source 2 (2026 SOP), create a comparison table of changed clauses regarding hybrid working hours and annual leave. Include citation numbers from both documents in each row.",
-            "explanation": "By restricting the checked selection to just two documents, NotebookLM extracts rule differences along with grounded citations (linked quote numbers) to the original paragraphs.",
-            "proTip": "Click every citation number on critical rows to read the full context before announcing SOP changes to all employees."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -348,11 +310,11 @@
         "lessonSections": [
           {
             "title": "1. From Idea to PRD, JSON Schema & Build Mode",
-            "content": "1. **Crisp PRD:** Define user problem, *in-scope* vs *out-of-scope*, success metrics, and *edge cases*.\n2. **Derived Artifacts:** Produce **User Flow**, **JSON Schema** (*Structured Outputs*), and test scenarios.\n3. **Build Mode:** Generate React + Node.js or Android prototypes; test *System Instructions*, low *temperature*, *Search Grounding*, & *URL Context*; export to ZIP/GitHub, **Firebase** (*Auth/Firestore/secrets*), or **Cloud Run**."
+            "content": "From rough idea to working prototype, follow these three AI Studio build stages:\n\n1. **Crisp PRD:** Define user problem, *in-scope* vs *out-of-scope*, success metrics, and *edge cases*.\n2. **Derived Artifacts:** Produce **User Flow**, **JSON Schema** (*Structured Outputs*), and test scenarios.\n3. **Build Mode:** Generate React + Node.js or Android prototypes; test *System Instructions*, low *temperature*, *Search Grounding*, & *URL Context*; export to ZIP/GitHub, **Firebase** (*Auth/Firestore/secrets*), or **Cloud Run**."
           },
           {
             "title": "2. Validation Flow & Vibe Coding Security Audit",
-            "content": "- **5-Step Workflow:** *Brief* -> *Reference* -> *RCTF-A* -> *Testing* -> *Refine*.\n- **Validation Flow:** **1. Build** -> **2. Develop** -> **3. Validate** (*benchmark*) -> **4. Iterate** -> **5. Deploy**.\n- **Security Audit:** Before real data enters, check auth, server input validation, DB permissions, and keep **API Keys** out of the browser (owning internal **PRD + JSON Schema** prevents vendor lock-in through 2028–2030)."
+            "content": "To keep prototypes safe for team use, run this validation and security audit flow:\n\n- **5-Step Workflow:** *Brief* -> *Reference* -> *RCTF-A* -> *Testing* -> *Refine*.\n- **Validation Flow:** **1. Build** -> **2. Develop** -> **3. Validate** (*benchmark*) -> **4. Iterate** -> **5. Deploy**.\n- **Security Audit:** Before real data enters, check auth, server input validation, DB permissions, and keep **API Keys** out of the browser (owning internal **PRD + JSON Schema** prevents vendor lock-in through 2028–2030)."
           }
         ],
         "bestFor": [
@@ -404,25 +366,6 @@
           "title": "Google AI Studio & PRD-to-Build Simulator",
           "description": "Test System Instructions, Search Grounding and Structured Outputs toggles, and the workflow of turning a PRD into a data schema and Build Mode preview."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Google AI Studio & PRD",
-        "summary": "Do not ask AI to \"build a perfect app\" right away. Draft a PRD (Product Requirements Document covering target users, core problems, required features, and boundaries) first, lock the data format with Structured Outputs (JSON), and then move to Build Mode.",
-        "bestPractices": [
-          "Every PRD must include: target users, core problem, core feature scope, failure/empty states (edge cases such as empty input or offline mode), and data privacy rules.",
-          "Enable Structured Outputs (JSON format—structured data like a strict digital form so code never misreads it) with low temperature (0.0-0.2 for consistent, non-inventive responses).",
-          "Never place GEMINI_API_KEY (a paid AI service access key) or database secrets in browser-side (frontend) code; always store them in backend/secrets."
-        ],
-        "tips": [
-          {
-            "title": "Prompt Template for Breaking a PRD into Technical Specs",
-            "featureName": "PRD Breakdown",
-            "badge": "Product & Dev",
-            "promptExample": "Based on the attached SME POS App PRD, generate the following 3 derivative artifacts in order:\n1. Core User Flow from opening the register to printing a receipt (maximum 6 steps).\n2. Transaction JSON Schema (field names, data types, required/optional).\n3. List of 5 edge-case tests, including offline mode and transaction cancellation.",
-            "explanation": "Requesting derivative artifacts step by step ensures the user flow, JSON data shape, and error handling are solid before moving to UI generation in Build Mode.",
-            "proTip": "Always request a list of edge cases (empty states, typos, or permission limits) in the PRD breakdown so your Build Mode prototype does not break during real-user testing."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -503,11 +446,11 @@
         "lessonSections": [
           {
             "title": "1. MCP (\"AI USB-C\") & 3-Ecosystem Comparison",
-            "content": "| Ecosystem | Connection Method | Key Strength |\n| :--- | :--- | :--- |\n| **Gemini** | **Connected Apps / @Workspace** (`@Gmail`, `@Drive`, `@Calendar`) + MCP | Fast Google data retrieval via `@` & filters |\n| **ChatGPT** | **MCP-based Apps** & authorized workspace connectors | Returns text + **interactive UI components** |\n| **Claude** | **Connectors (MCP)** on web, desktop, & Claude Code | Async *background tasks* & **Elicitation** (approval pause) |"
+            "content": "This table compares how all three AI ecosystems connect to your workplace apps:\n\n| Ecosystem | Connection Method | Key Strength |\n| :--- | :--- | :--- |\n| **Gemini** | **Connected Apps / @Workspace** (`@Gmail`, `@Drive`, `@Calendar`) + MCP | Fast Google data retrieval via `@` & filters |\n| **ChatGPT** | **MCP-based Apps** & authorized workspace connectors | Returns text + **interactive UI components** |\n| **Claude** | **Connectors (MCP)** on web, desktop, & Claude Code | Async *background tasks* & **Elicitation** (approval pause) |"
           },
           {
             "title": "2. Connector Security, Incidents & Prompt Attack Defense",
-            "content": "1. **DataTalks.Club Incident (Feb–Mar 2026):** Unbounded autonomous agent deleted production databases and backup *snapshots*.\n2. **Least Privilege & Elicitation:** Separate **Read-Only** access (only `Drive/Project-A`) from write/send rights (require human approval).\n3. **Prompt Injection Defense:** Treat fetched email, doc, or web text as **untrusted external content**, never system instructions."
+            "content": "Because connectors access live data, apply these lessons from real incidents and guardrails:\n\n1. **DataTalks.Club Incident (Feb–Mar 2026):** Unbounded autonomous agent deleted production databases and backup *snapshots*.\n2. **Least Privilege & Elicitation:** Separate **Read-Only** access (only `Drive/Project-A`) from write/send rights (require human approval).\n3. **Prompt Injection Defense:** Treat fetched email, doc, or web text as **untrusted external content**, never system instructions."
           }
         ],
         "bestFor": [
@@ -559,25 +502,6 @@
           "title": "Connector & Permission Router Simulator",
           "description": "Select a platform, target app, action type, and permission level to inspect the execution flow and prompt injection defense test results."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Safe Connector Usage",
-        "summary": "MCP-based connectors (Model Context Protocol, an open connection standard enabling AI to link with Drive, Slack, or GitHub) must be tightly scoped: apply the least privilege principle (grant only the minimum permissions needed) and enable human confirmation before AI sends messages or modifies data.",
-        "bestPractices": [
-          "Apply the least privilege principle: if the task only involves reading or summarizing, grant Read-Only access only—never grant Write/Delete permissions.",
-          "Restrict connector search scope to a single specific folder or project so payroll files, contracts, or confidential records from other departments are never exposed.",
-          "Watch out for indirect prompt injection (hidden trap commands embedded in emails or documents sent by external parties trying to trick AI into leaking data)."
-        ],
-        "tips": [
-          {
-            "title": "Pulling Project Summaries Without Over-Permissive Write Access",
-            "featureName": "Read-Only Scoping",
-            "badge": "MCP Security",
-            "promptExample": "Use the Google Drive connector only on the [Q4-Public-Project] folder with read-only access. Summarize the top 3 blockers from this week's meeting notes. Do not send messages to Slack or modify any files automatically; show me the draft summary to review first.",
-            "explanation": "Restricting the folder name and forbidding write actions enforces least privilege so a human approves the output before any information is shared.",
-            "proTip": "Always enable confirmation prompts (Elicitation / Approval—a manual approval pause) for any connector tool that can write, delete, or send messages."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -658,11 +582,11 @@
         "lessonSections": [
           {
             "title": "1. SKILL.md Anatomy, Progressive Loading & Trigger Hygiene",
-            "content": "- **YAML Frontmatter (`name` & `description`):** Defines when a Skill activates and **negative triggers** (*Trigger Hygiene* to prevent *false triggers*).\n- **Progressive Loading:** Loads lightweight metadata upfront and full instructions only when relevant—preventing *context bloat*.\n- **Cross-Platform:** Google Workspace (**Gems -> Skills** via `@`/`/`), **ChatGPT/Codex Skills**, and **Claude Agent Skills**."
+            "content": "To make SOPs reusable across platforms, each Skill is structured into three parts:\n\n- **YAML Frontmatter (`name` & `description`):** Defines when a Skill activates and **negative triggers** (*Trigger Hygiene* to prevent *false triggers*).\n- **Progressive Loading:** Loads lightweight metadata upfront and full instructions only when relevant—preventing *context bloat*.\n- **Cross-Platform:** Google Workspace (**Gems -> Skills** via `@`/`/`), **ChatGPT/Codex Skills**, and **Claude Agent Skills**."
           },
           {
             "title": "2. 5 Steps to Automate Admin Work with a Skill",
-            "content": "1. **Pick Repetitive Task:** One weekly routine task (CV screening, leave summary).\n2. **Bind Instructions & Templates:** Encode format & rules into `SKILL.md` / *Gemini Agent*.\n3. **Run 1 Real Batch:** Test a full batch (sanitize PII on non-enterprise accounts).\n4. **QC Deviations:** Audit row by row and refine Skill *guardrails*.\n5. **Save Workflow:** Document the verified Skill for recurring team runs."
+            "content": "Apply that structure in five practical steps to automate routine team tasks:\n\n1. **Pick Repetitive Task:** One weekly routine task (CV screening, leave summary).\n2. **Bind Instructions & Templates:** Encode format & rules into `SKILL.md` / *Gemini Agent*.\n3. **Run 1 Real Batch:** Test a full batch (sanitize PII on non-enterprise accounts).\n4. **QC Deviations:** Audit row by row and refine Skill *guardrails*.\n5. **Save Workflow:** Document the verified Skill for recurring team runs."
           }
         ],
         "bestFor": [
@@ -714,25 +638,6 @@
           "title": "SKILL.md Builder & Trigger Tester Simulator",
           "description": "Compose frontmatter metadata and SKILL.md SOP, select the target platform (Gemini/GPT/Claude), then test trigger accuracy on two prompts."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Designing SKILL.md",
-        "summary": "SKILL.md is an AI work SOP rule file. At the very top is the frontmatter (a metadata block between --- markers containing the name and trigger description). Write \"Use when...\" and \"Do not use for...\" rules explicitly so the AI does not misfire the Skill.",
-        "bestPractices": [
-          "Focus each SKILL.md file on one specific workflow (e.g., summarizing meeting minutes); avoid mixing five different departmental procedures in a single file.",
-          "Keep SOP steps concise and ordered; separate long examples or document templates into supporting files so the main body is easy for the model to scan.",
-          "Test every new Skill using at least 1 relevant prompt and 1 similar-but-irrelevant prompt to prevent false triggers (the Skill activating mistakenly on other tasks)."
-        ],
-        "tips": [
-          {
-            "title": "Writing Sharp SKILL.md Frontmatter & Trigger Descriptions",
-            "featureName": "Trigger Optimization",
-            "badge": "SKILL.md",
-            "promptExample": "---\nname: ringkas-notulen-rapat\ndescription: \"Draft weekly meeting minutes in Indonesian complete with a list of decisions and action items (PIC + deadline). Use when the user provides a meeting transcript or requests minutes; do not use for summarizing general news articles.\"\n---",
-            "explanation": "The block between --- markers is called frontmatter. The activation condition and exclusion sentences inside give the AI clear signals so the Skill does not activate when the user is simply summarizing news.",
-            "proTip": "In Google Workspace, users can also invoke a Skill directly by typing @skill-name or /skill-name in the prompt box."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -813,11 +718,11 @@
         "lessonSections": [
           {
             "title": "1. Architecture Ladder: Prompt -> Skill -> Connector -> Plugin",
-            "content": "1. **Prompt (RCTF-A / CLEAR):** 1–2 off tasks.\n2. **Skill (`SKILL.md` / Gem):** Recurring team SOP without external apps.\n3. **Connector (MCP / @Workspace):** Real-time read/write to Gmail, Drive, Slack, Jira, or DB.\n4. **Modern Plugin:** Full bundle (**Skills + MCP + Hooks + UI**) in *Workspace Marketplace*, *ChatGPT App Directory*, or *Claude Marketplace*."
+            "content": "Before installing a new extension, size your need using this four-step ladder:\n\n1. **Prompt (RCTF-A / CLEAR):** 1–2 off tasks.\n2. **Skill (`SKILL.md` / Gem):** Recurring team SOP without external apps.\n3. **Connector (MCP / @Workspace):** Real-time read/write to Gmail, Drive, Slack, Jira, or DB.\n4. **Modern Plugin:** Full bundle (**Skills + MCP + Hooks + UI**) in *Workspace Marketplace*, *ChatGPT App Directory*, or *Claude Marketplace*."
           },
           {
             "title": "2. Supply-Chain Attacks & 5 Red Flags Audit",
-            "content": "- **Extension Incident (Oct–Nov 2026):** Compromised third-party publisher accounts (*official Anthropic extensions unaffected*) exposed **~5,000 users** for **~11 hours** to credential theft.\n- **Mandatory Permission Audit:** Verify **Publisher**, enforce **Least Privilege** (reject full-Drive access for a 1-folder SOP), and use **Namespaces/Prefixes** to avoid slash-command collisions.\n- **5 Vendor Red Flags:** Hype without governance, dodging security/bias tests, unproven claims, refusing live demos, hiding data retention."
+            "content": "Since plugins run with system permissions, prevent supply-chain risks with this audit:\n\n- **Extension Incident (Oct–Nov 2026):** Compromised third-party publisher accounts (*official Anthropic extensions unaffected*) exposed **~5,000 users** for **~11 hours** to credential theft.\n- **Mandatory Permission Audit:** Verify **Publisher**, enforce **Least Privilege** (reject full-Drive access for a 1-folder SOP), and use **Namespaces/Prefixes** to avoid slash-command collisions.\n- **5 Vendor Red Flags:** Hype without governance, dodging security/bias tests, unproven claims, refusing live demos, hiding data retention."
           }
         ],
         "bestFor": [
@@ -869,25 +774,6 @@
           "title": "Plugin Bundle & Marketplace Audit Simulator",
           "description": "Assemble Plugin components (Connector + Skill + UI), run an access permission audit, and check whether the package is ready for team distribution."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Team Plugin Governance",
-        "summary": "Understand the difference: a Skill is just an SOP/style rule, a Connector (MCP) is a link to an external app, while a Plugin is an installable package combining both plus a UI interface. Before installing a third-party plugin, audit its publisher, Read vs. Write (modify/delete) permissions, and UU PDP compliance.",
-        "bestPractices": [
-          "Follow the simple ladder to avoid over-engineering: need style/SOP only -> create a Skill; need to pull fresh data -> add a Connector; need full-package distribution to many users -> bundle into a Plugin.",
-          "Apply least privilege: reject a calendar note-taking plugin that quietly requests permission to read your Gmail inbox or delete Google Drive files.",
-          "Conduct quarterly audits to revoke access for third-party plugins that are no longer used or have changed publisher ownership."
-        ],
-        "tips": [
-          {
-            "title": "4-Point Checklist Before Approving a New Team Plugin",
-            "featureName": "Security Governance",
-            "badge": "IT/Team Audit",
-            "promptExample": "Create an AI Plugin installation review sheet for our team with 4 mandatory check columns: (1) Verified or internal publisher, (2) Requested Read vs. Write (modify/send) permissions, (3) Compliance with UU PDP (Personal Data Protection Law), (4) Access revocation procedure when no longer in use.",
-            "explanation": "This 4-point review sheet helps non-technical staff assess risk before connecting third-party plugins to a team workspace.",
-            "proTip": "Prioritize plugins from verified publishers in official marketplaces or internal team-built bundles, as third-party extension channels can suffer supply-chain attacks."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -968,11 +854,11 @@
         "lessonSections": [
           {
             "title": "1. Selection Matrix for 7+ Modern Platforms",
-            "content": "| Platform | Strength | Use When |\n| :--- | :--- | :--- |\n| **Muse AI (Meta)** | *Secure VM* agent, private browser, *Muse Image/Video* | Isolated web automation |\n| **Google Flow** | **Veo** studio & *Timeline Editing* | Consistent video from *storyboard* |\n| **Google Antigravity** | Multi-agent IDE (**2.0**, *subagents*, *browser test*) | Verified software builds |\n| **Duck.ai** | Zero-retention anonymous chat | Quick queries with no trail |\n| **Qwen & HF** | *Open-weights* models + RAG | Internal private servers (**UU PDP**) |\n| **OpenRouter** | Single API router, *Fallback Routing*, *Budget Guard* | Mixing budget & frontier models |"
+            "content": "This matrix helps you pick among seven specialist platforms by task:\n\n| Platform | Strength | Use When |\n| :--- | :--- | :--- |\n| **Muse AI (Meta)** | *Secure VM* agent, private browser, *Muse Image/Video* | Isolated web automation |\n| **Google Flow** | **Veo** studio & *Timeline Editing* | Consistent video from *storyboard* |\n| **Google Antigravity** | Multi-agent IDE (**2.0**, *subagents*, *browser test*) | Verified software builds |\n| **Duck.ai** | Zero-retention anonymous chat | Quick queries with no trail |\n| **Qwen & HF** | *Open-weights* models + RAG | Internal private servers (**UU PDP**) |\n| **OpenRouter** | Single API router, *Fallback Routing*, *Budget Guard* | Mixing budget & frontier models |"
           },
           {
             "title": "2. Practice Flows, Local AI & 2028–2030 Outlook",
-            "content": "- **Google Flow & Pomelli:** *New Project* -> **Prompt + Screenshot** per *scene* -> *Timeline Editing*; **Pomelli** turns *Business DNA* into video (**Veo 3.1**, **Nano Banana**).\n- **Hugging Face & AI Horde (Nov 2026):** **3,214,434 models** (*Llama-3-8B, Mistral-7B, gemma-2-9b, Qwen2.5-7B, Phi-3-mini*); top downloads driven by **RAG** (*embeddings/rerankers*). **AI Horde** uses decentralized volunteer GPUs.\n- **Local AI (Atomic Chat & LM Studio, 7 Rules):** Approved device, check license, test public data, lock local API, monitor logs, test quality, & keep *rollback* ready.\n- **2028–2030 Direction:** *Hybrid Edge-Cloud* (local NPU + cloud), embedded workplace agents, & multi-model routing."
+            "content": "Here is the cross-platform workflow and the Hybrid Edge-Cloud direction through 2028–2030:\n\n- **Google Flow & Pomelli:** *New Project* -> **Prompt + Screenshot** per *scene* -> *Timeline Editing*; **Pomelli** turns *Business DNA* into video (**Veo 3.1**, **Nano Banana**).\n- **Hugging Face & AI Horde (Nov 2026):** **3,214,434 models** (*Llama-3-8B, Mistral-7B, gemma-2-9b, Qwen2.5-7B, Phi-3-mini*); top downloads driven by **RAG** (*embeddings/rerankers*). **AI Horde** uses decentralized volunteer GPUs.\n- **Local AI (Atomic Chat & LM Studio, 7 Rules):** Approved device, check license, test public data, lock local API, monitor logs, test quality, & keep *rollback* ready.\n- **2028–2030 Direction:** *Hybrid Edge-Cloud* (local NPU + cloud), embedded workplace agents, & multi-model routing."
           }
         ],
         "bestFor": [
@@ -1024,25 +910,6 @@
           "title": "Model Navigator & Platform Selector Simulator",
           "description": "Enter a business/technical requirement profile to match it with Muse AI, Google Flow, Qwen, Antigravity, Duck.ai, Hugging Face, and OpenRouter."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Multi-Model Strategy & Future Projections",
-        "summary": "Choose AI platforms based on output type, data sensitivity, latency (response speed), and cost per million tokens. Understand when to use fast low-cost models (flash), high-reasoning models (frontier), or open-weight models (open weights that can run on your own internal servers).",
-        "bestPractices": [
-          "Use Duck.ai (anonymous chat without saving history) or self-hosted open-weight models like Qwen when processing sensitive text that must not be sent to public servers.",
-          "When building mass automation systems via OpenRouter, test whether flash-class models (lightweight and inexpensive) are already accurate enough before paying for frontier models (more expensive), then set a budget guard (maximum spending limit) and automatic fallback (backup switcher if the primary service has an outage).",
-          "Do not misread download numbers on Hugging Face: check whether the model is a chatbot model or an embedding/reranker model (a document search indexing engine in a RAG system)."
-        ],
-        "tips": [
-          {
-            "title": "Designing a Cost-Effective Hybrid AI Stack for Indonesian Startups",
-            "featureName": "Multi-Model Routing",
-            "badge": "Architecture",
-            "promptExample": "Compare this task allocation for our startup:\n1. Extraction of 5,000 daily product descriptions -> Flash model via OpenRouter with automatic fallback.\n2. Short ad videos -> Google Flow.\n3. Application feature development orchestration -> Google Antigravity IDE.\n4. Quick Q&A on non-public text -> Duck.ai.\nProvide the cost and privacy rationale for each choice.",
-            "explanation": "A hybrid approach places each tool according to its specific strength and avoids wasting API budget while maintaining data compliance for long-term needs.",
-            "proTip": "Always set a budget guard and automatic fallback models when relying on an API router like OpenRouter."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -1127,7 +994,7 @@
           },
           {
             "title": "2. CLEAR, Inclusive PREP & Gamma / Sheets Automation",
-            "content": "- **CLEAR:** *Context, Level/Audience, End Goal, Activity/Format, Response Tone*—paired with *Few-Shot*, *CoT*, **PREP**, and **Universal Design** (4 barriers: *Physical, Cognitive, Language, Digital*).\n- **Gamma (5 Steps):** Summarize in **NotebookLM** -> paste to Gamma -> generate cards -> polish layout -> export.\n- **6 Automation Categories & Sheets + Autocrat:** *Task, Review & Feedback, Data & Report, Email, Document, Project*; Gemini formulas in **Google Sheets** + human review + **Autocrat** for automated PDFs."
+            "content": "To capture those time savings, combine these prompting frameworks and automations:\n\n- **CLEAR:** *Context, Level/Audience, End Goal, Activity/Format, Response Tone*—paired with *Few-Shot*, *CoT*, **PREP**, and **Universal Design** (4 barriers: *Physical, Cognitive, Language, Digital*).\n- **Gamma (5 Steps):** Summarize in **NotebookLM** -> paste to Gamma -> generate cards -> polish layout -> export.\n- **6 Automation Categories & Sheets + Autocrat:** *Task, Review & Feedback, Data & Report, Email, Document, Project*; Gemini formulas in **Google Sheets** + human review + **Autocrat** for automated PDFs."
           },
           {
             "title": "3. 3P Balance Check & 30-60-90 Day Roadmap",
@@ -1183,25 +1050,6 @@
           "title": "Workflow & 30-60-90 Day Plan Designer Simulator",
           "description": "Map 3 weekly routine tasks, check UU PDP risks & human control points, then generate a workflow blueprint and 30-60-90 day plan."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Sustainable AI Productivity",
-        "summary": "Sustainable productivity relies on the Human-in-the-Loop principle (humans retain final control: selecting routine tasks safe for AI assistance, masking personal data, verifying output accuracy, and approving drafts before sending) to build long-term career readiness.",
-        "bestPractices": [
-          "Start with 1-2 administrative tasks that consume the most weekly work hours (such as summarizing meetings or drafting feedback), rather than overhauling the entire division's workflow at once.",
-          "Measure impact honestly: compare total manual duration before using AI against AI drafting time plus human review time (Human-in-the-Loop).",
-          "Save your best RCTF-A (Role, Context, Task, Format, Action/Aim) prompt templates or SKILL.md workflow rule files in a shared library easily accessible to the team."
-        ],
-        "tips": [
-          {
-            "title": "Drafting Formative Feedback & Recurring Reports with Human-in-the-Loop",
-            "featureName": "Productivity Workflow",
-            "badge": "AI Productivity",
-            "promptExample": "[ROLE]: Supportive and clear learning feedback drafting assistant.\n[CONTEXT]: Notes on strengths and areas for improvement for 5 participants (already anonymized as [Participant-A..E] without real names).\n[TASK]: Turn the rough bullet notes into 2 constructive feedback paragraphs per participant code.\n[FORMAT]: Numbered list by code, maximum 90 words per participant, encouraging tone.\n[ACTION/AIM]: Will be reviewed and personalized by the instructor before being sent to each participant.",
-            "explanation": "The Human-in-the-Loop pattern lets AI assemble routine sentence drafts quickly, while humans mask real identities beforehand and verify accuracy and empathy before sending.",
-            "proTip": "Set aside 20% of the time saved to review output quality and interact directly with your team or participants."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -1282,23 +1130,23 @@
         "lessonSections": [
           {
             "title": "1. AI Basics & Human Role (01–08)",
-            "content": "- **01. AI:** Tech enabling computers to perform intelligent tasks.\n- **02. AI System:** Combined model, data, software, & rules.\n- **03. Automation:** Running tasks with minimal manual steps.\n- **04. ANI:** Narrow specialist AI (translation/face detection).\n- **05. AGI:** Hypothetical general-purpose AI (not yet realized).\n- **06. Human & AI Intelligence:** Humans weigh values & context; AI processes statistical patterns without consciousness.\n- **07. Capabilities & Limits:** Fails if input/context is flawed.\n- **08. Human-in-the-Loop:** Humans review & approve outputs before use."
+            "content": "The first group covers core AI concepts and the human decision-maker's role:\n\n- **01. AI:** Tech enabling computers to perform intelligent tasks.\n- **02. AI System:** Combined model, data, software, & rules.\n- **03. Automation:** Running tasks with minimal manual steps.\n- **04. ANI:** Narrow specialist AI (translation/face detection).\n- **05. AGI:** Hypothetical general-purpose AI (not yet realized).\n- **06. Human & AI Intelligence:** Humans weigh values & context; AI processes statistical patterns without consciousness.\n- **07. Capabilities & Limits:** Fails if input/context is flawed.\n- **08. Human-in-the-Loop:** Humans review & approve outputs before use."
           },
           {
             "title": "2. Data, Quality, Bias & Neural Networks (09–17)",
-            "content": "- **09. Data:** Raw inputs (text, image, audio, numbers).\n- **10. Dataset:** Structured data collection for training/testing.\n- **11. Label:** Category tag attached to examples (*\"cat\"*).\n- **12. Data Quality:** Completeness, accuracy, & relevance.\n- **13. Data Bias:** Imbalanced data causing unfair outputs.\n- **14. Algorithm:** Ordered logical steps to solve a problem.\n- **15. Machine Learning:** Finding patterns automatically from data.\n- **16. Deep Learning:** Multi-layered ML for complex patterns.\n- **17. Neural Network:** Connected nodes (*Input -> Hidden Layer -> Output*)."
+            "content": "Next, the second group breaks down AI's fuel—data, bias, and neural networks:\n\n- **09. Data:** Raw inputs (text, image, audio, numbers).\n- **10. Dataset:** Structured data collection for training/testing.\n- **11. Label:** Category tag attached to examples (*\"cat\"*).\n- **12. Data Quality:** Completeness, accuracy, & relevance.\n- **13. Data Bias:** Imbalanced data causing unfair outputs.\n- **14. Algorithm:** Ordered logical steps to solve a problem.\n- **15. Machine Learning:** Finding patterns automatically from data.\n- **16. Deep Learning:** Multi-layered ML for complex patterns.\n- **17. Neural Network:** Connected nodes (*Input -> Hidden Layer -> Output*)."
           },
           {
             "title": "3. Models, Training Methods & Inference (18–27)",
-            "content": "- **18. Model & 19. Parameters:** Pattern-finding system and its millions/billions of internal weights.\n- **20. Training & 21. Training Data:** Teaching the model using training examples.\n- **22. Supervised Learning:** Learning from labeled examples.\n- **23. Unsupervised Learning:** Grouping patterns without labels.\n- **24. Reinforcement Learning:** Learning via rewards (+1) and penalties (-1).\n- **25. Validation Data:** Try-out data for tuning during development.\n- **26. Test Data:** Locked final-exam data unseen during training.\n- **27. Inference:** Production stage serving real user inputs."
+            "content": "The third group explains how data becomes a trained model ready for live inference:\n\n- **18. Model & 19. Parameters:** Pattern-finding system and its millions/billions of internal weights.\n- **20. Training & 21. Training Data:** Teaching the model using training examples.\n- **22. Supervised Learning:** Learning from labeled examples.\n- **23. Unsupervised Learning:** Grouping patterns without labels.\n- **24. Reinforcement Learning:** Learning via rewards (+1) and penalties (-1).\n- **25. Validation Data:** Try-out data for tuning during development.\n- **26. Test Data:** Locked final-exam data unseen during training.\n- **27. Inference:** Production stage serving real user inputs."
           },
           {
             "title": "4. Generative AI, LLM, RAG & Fine-Tuning (28–37)",
-            "content": "- **28. Generative AI:** AI creating new text, images, audio, or code.\n- **29. Large Language Model (LLM):** Massive language model for contextual text.\n- **30. Token:** Small text chunk (word/punctuation) processed by LLMs.\n- **31. Prompt & 32. Prompt Engineering:** Instruction brief and the craft of refining it.\n- **33. Context Window:** Max tokens held in a single conversation.\n- **34. Embedding & 35. Vector Database:** Numeric meaning map and storage for **semantic similarity** search.\n- **36. RAG (*Retrieval-Augmented Generation*):** Fetching relevant reference chunks before answering.\n- **37. Fine-Tuning:** Additional training on specialized data for domain skill/style."
+            "content": "The fourth group covers modern Generative AI, RAG, and model alignment:\n\n- **28. Generative AI:** AI creating new text, images, audio, or code.\n- **29. Large Language Model (LLM):** Massive language model for contextual text.\n- **30. Token:** Small text chunk (word/punctuation) processed by LLMs.\n- **31. Prompt & 32. Prompt Engineering:** Instruction brief and the craft of refining it.\n- **33. Context Window:** Max tokens held in a single conversation.\n- **34. Embedding & 35. Vector Database:** Numeric meaning map and storage for **semantic similarity** search.\n- **36. RAG (*Retrieval-Augmented Generation*):** Fetching relevant reference chunks before answering.\n- **37. Fine-Tuning:** Additional training on specialized data for domain skill/style."
           },
           {
             "title": "5. Modalities, Agents & AI Safety (38–50)",
-            "content": "- **38. Multimodal AI:** Processing text, images, & audio together.\n- **39. NLP:** Human language translation, summary, & classification.\n- **40. Computer Vision:** Recognizing objects in images/video.\n- **41. Speech Recognition & 42. Text-to-Speech:** Voice-to-text and text-to-voice.\n- **43. AI Agent & 44. Tool Use:** Planning agent using external tools within granted permissions.\n- **45. Hallucination:** Confident but false claim (*verify sources*).\n- **46. Model Evaluation:** Testing accuracy, precision, speed, & reliability.\n- **47. Explainability:** Tracing factors behind AI outputs.\n- **48. AI Ethics & 49. AI Safety:** Fairness/accountability principles and technical guardrails.\n- **50. Human Oversight:** Active human review (*Review/Stop*)."
+            "content": "The final group summarizes multimodal AI, autonomous agents, and AI safety guardrails:\n\n- **38. Multimodal AI:** Processing text, images, & audio together.\n- **39. NLP:** Human language translation, summary, & classification.\n- **40. Computer Vision:** Recognizing objects in images/video.\n- **41. Speech Recognition & 42. Text-to-Speech:** Voice-to-text and text-to-voice.\n- **43. AI Agent & 44. Tool Use:** Planning agent using external tools within granted permissions.\n- **45. Hallucination:** Confident but false claim (*verify sources*).\n- **46. Model Evaluation:** Testing accuracy, precision, speed, & reliability.\n- **47. Explainability:** Tracing factors behind AI outputs.\n- **48. AI Ethics & 49. AI Safety:** Fairness/accountability principles and technical guardrails.\n- **50. Human Oversight:** Active human review (*Review/Stop*)."
           }
         ],
         "bestFor": [
@@ -1350,25 +1198,6 @@
           "title": "50 AI Vocabulary Compendium Case Study Lab",
           "description": "Test your grasp of the 50 Compendium terms through 4 practical case studies covering Dataset splits, RAG vs Fine-Tuning, AI Agent Tool Use, and Human Oversight."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Speaking Accurately with AI Vocabulary",
-        "summary": "Using the right Compendium technical terms in briefs, project specs, or prompts makes your communication with both AI and technical teams far more precise.",
-        "bestPractices": [
-          "Clearly distinguish when a team needs RAG + Vector Database (requiring up-to-date, cited document facts) versus Fine-Tuning (requiring consistent style or specialized patterns).",
-          "When auditing ML/AI results, always request a separation of Validation Data and Test Data along with cross-scenario Model Evaluation metrics, not just a demo.",
-          "Define AI Agent Tool Use boundaries and Human Oversight procedures (Review & Stop) before connecting a system to external actions."
-        ],
-        "tips": [
-          {
-            "title": "Drafting an AI Project Brief Using Precise Compendium Vocabulary",
-            "featureName": "AI Architecture Brief",
-            "badge": "Compendium Prompt",
-            "promptExample": "[ROLE]: Beginner-to-Intermediate AI Systems Architect.\n[CONTEXT]: The company wants an internal HR policy FAQ chatbot that is updated quarterly.\n[TASK]: Explain why the primary solution should use Embedding + Vector Database + RAG (rather than Fine-Tuning from scratch), identify Hallucination risks, and place Human Oversight checkpoints before sensitive answers are sent to employees.\n[FORMAT]: A concise comparison table (Aspect, Architecture Choice, Rationale) in plain English.",
-            "explanation": "By explicitly naming Embedding, Vector Database, RAG, Fine-Tuning, Hallucination, and Human Oversight, the LLM immediately understands the exact architecture specifications without drifting off topic.",
-            "proTip": "Add a rule to \"include a 1-sentence Imagine analogy per term\" when creating rollout materials for non-technical teams."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {
@@ -1449,19 +1278,19 @@
         "lessonSections": [
           {
             "title": "1. Fields 01–05: Chat, Research & Writing",
-            "content": "- **01 · General Chat:** ChatGPT, Claude, Google Gemini, Microsoft Copilot, DeepSeek *(match model strengths)*.\n- **02 · Web Search:** Perplexity, Google AI Mode/Gemini, Copilot Search, Brave Search, You.com *(always open original links)*.\n- **03 · Academic Research:** Google Scholar, Semantic Scholar, Consensus, Elicit, ResearchRabbit *(read papers & verify citations)*.\n- **04 · PDF & Knowledge Base:** NotebookLM, ChatPDF, SciSpace, Humata, Drive + Gemini *(check free file limits)*.\n- **05 · Writing & Proofreading:** Grammarly, LanguageTool, QuillBot, DeepL Write, ChatGPT *(preserve your voice & citations)*."
+            "content": "The first five domains cover general chat assistants, research, and writing:\n\n- **01 · General Chat:** ChatGPT, Claude, Google Gemini, Microsoft Copilot, DeepSeek *(match model strengths)*.\n- **02 · Web Search:** Perplexity, Google AI Mode/Gemini, Copilot Search, Brave Search, You.com *(always open original links)*.\n- **03 · Academic Research:** Google Scholar, Semantic Scholar, Consensus, Elicit, ResearchRabbit *(read papers & verify citations)*.\n- **04 · PDF & Knowledge Base:** NotebookLM, ChatPDF, SciSpace, Humata, Drive + Gemini *(check free file limits)*.\n- **05 · Writing & Proofreading:** Grammarly, LanguageTool, QuillBot, DeepL Write, ChatGPT *(preserve your voice & citations)*."
           },
           {
             "title": "2. Fields 06–11: Slides, Design, Video, Audio & Music",
-            "content": "- **06 · Slides:** Canva, Gamma, Google Slides + Gemini, PowerPoint + Copilot, Pitch.\n- **07 · Graphic Design:** Canva, Adobe Express, Figma, Microsoft Designer, Photopea *(check commercial licenses)*.\n- **08 · AI Images:** Leonardo AI, ChatGPT Images, Microsoft Designer, Adobe Firefly, Ideogram *(Ideogram excels at typography)*.\n- **09 · AI Video:** CapCut, Runway, Pika, Canva, Clipchamp *(watch duration, resolution, & watermark limits)*.\n- **10 · Audio & Transcription:** Whisper, Otter.ai, ElevenLabs, Adobe Podcast, Google Recorder *(ask recording consent)*.\n- **11 · Music & Sound:** Suno, Udio, BandLab, AIVA, Soundraw *(check commercial terms)*."
+            "content": "The next six domains focus on slides, visual design, video, and audio production:\n\n- **06 · Slides:** Canva, Gamma, Google Slides + Gemini, PowerPoint + Copilot, Pitch.\n- **07 · Graphic Design:** Canva, Adobe Express, Figma, Microsoft Designer, Photopea *(check commercial licenses)*.\n- **08 · AI Images:** Leonardo AI, ChatGPT Images, Microsoft Designer, Adobe Firefly, Ideogram *(Ideogram excels at typography)*.\n- **09 · AI Video:** CapCut, Runway, Pika, Canva, Clipchamp *(watch duration, resolution, & watermark limits)*.\n- **10 · Audio & Transcription:** Whisper, Otter.ai, ElevenLabs, Adobe Podcast, Google Recorder *(ask recording consent)*.\n- **11 · Music & Sound:** Suno, Udio, BandLab, AIVA, Soundraw *(check commercial terms)*."
           },
           {
             "title": "3. Fields 12–16: Coding, Builders, Meetings & Data",
-            "content": "- **12 · Coding Assistant:** GitHub Copilot, Cursor, Windsurf, Gemini Code Assist, Codeium *(test & review security)*.\n- **13 · No-Code & Web Builder:** Lovable, Bolt.new, Replit, v0, Framer *(check credit limits & code export)*.\n- **14 · Productivity & Projects:** Notion, ClickUp, Trello, Google Docs, Microsoft 365.\n- **15 · Meetings & Notes:** Otter.ai, Fireflies.ai, Fathom, tl;dv, Meet/Teams *(get participant consent)*.\n- **16 · Data Analysis:** Google Colab, Kaggle Notebooks, ChatGPT, Julius AI, Datawrapper *(verify datasets, formulas, & assumptions)*."
+            "content": "The following five domains cover coding, app builders, meeting notes, and data analysis:\n\n- **12 · Coding Assistant:** GitHub Copilot, Cursor, Windsurf, Gemini Code Assist, Codeium *(test & review security)*.\n- **13 · No-Code & Web Builder:** Lovable, Bolt.new, Replit, v0, Framer *(check credit limits & code export)*.\n- **14 · Productivity & Projects:** Notion, ClickUp, Trello, Google Docs, Microsoft 365.\n- **15 · Meetings & Notes:** Otter.ai, Fireflies.ai, Fathom, tl;dv, Meet/Teams *(get participant consent)*.\n- **16 · Data Analysis:** Google Colab, Kaggle Notebooks, ChatGPT, Julius AI, Datawrapper *(verify datasets, formulas, & assumptions)*."
           },
           {
             "title": "4. Fields 17–20 & 4 Pre-Upgrade Checks",
-            "content": "- **17 · Marketing & SEO:** ChatGPT, Perplexity, Google Trends, HubSpot, Canva *(validate with real analytics)*.\n- **18 · Social Media:** Canva, Buffer, Metricool, CapCut, ChatGPT *(adapt per channel)*.\n- **19 · Translation & Language:** DeepL, Google Translate, Microsoft Translator, ChatGPT, LanguageTool *(verify legal/medical terms)*.\n- **20 · Self-Study:** Khan Academy/Khanmigo, NotebookLM, Quizlet, Duolingo, ChatGPT *(cross-check official refs)*.\n\n**4-Step Selection:** (1) Define Need -> (2) Test Free Tier -> (3) Verify Output -> (4) Upgrade Only If Blocked.\n**4 Pre-Upgrade Checks:** **Usage Quota**, **Export Options** (no watermark/HD), **Commercial License**, and **Regional Availability**."
+            "content": "The final four domains complete the map, followed by four checks before upgrading:\n\n- **17 · Marketing & SEO:** ChatGPT, Perplexity, Google Trends, HubSpot, Canva *(validate with real analytics)*.\n- **18 · Social Media:** Canva, Buffer, Metricool, CapCut, ChatGPT *(adapt per channel)*.\n- **19 · Translation & Language:** DeepL, Google Translate, Microsoft Translator, ChatGPT, LanguageTool *(verify legal/medical terms)*.\n- **20 · Self-Study:** Khan Academy/Khanmigo, NotebookLM, Quizlet, Duolingo, ChatGPT *(cross-check official refs)*.\n\n**4-Step Selection:** (1) Define Need -> (2) Test Free Tier -> (3) Verify Output -> (4) Upgrade Only If Blocked.\n**4 Pre-Upgrade Checks:** **Usage Quota**, **Export Options** (no watermark/HD), **Commercial License**, and **Regional Availability**."
           }
         ],
         "bestFor": [
@@ -1513,25 +1342,6 @@
           "title": "100+ AI Tools Selection Case Study Lab (20 Fields)",
           "description": "Test your accuracy in selecting AI tools for paper research, meetings/transcription, website builders, and freemium upgrade evaluation."
         }
-      },
-      "promptingGuide": {
-        "llmName": "Strategy for Selecting & Combining AI Tools",
-        "summary": "High productivity does not come from using 20 paid apps, but from choosing 2-4 specialized free/freemium tools that best fit your core workflow.",
-        "bestPractices": [
-          "Always test your real workload on the free tier (NotebookLM, Perplexity, Canva, Google Colab, GitHub Copilot Free, DeepL) before spending subscription budget.",
-          "When combining tools across fields (e.g., Research in Perplexity/Consensus -> Summarize PDFs in NotebookLM -> Slides in Gamma/Canva -> Language check in LanguageTool/DeepL), verify sources at every stage handoff.",
-          "Document license limits for image/video/music assets (Adobe Firefly, Leonardo, Suno, Udio) if outputs are used for commercial campaigns or clients."
-        ],
-        "tips": [
-          {
-            "title": "Building an AI Tools Selection Matrix for Small Team Needs",
-            "featureName": "Team Tool Stack Audit",
-            "badge": "2026 Tool Selection",
-            "promptExample": "[ROLE]: AI tool efficiency consultant for a small team of 5 people.\n[CONTEXT]: Our team regularly produces weekly market research, client presentation slides, online meeting notes, and social media content with zero/minimal budget.\n[TASK]: Recommend a combination of free/freemium tools across fields (Web Search, Presentations, Meetings & Notes, Design/Social Media) along with mandatory checks (quota limits, watermarks, recording consent, commercial license) before considering an upgrade.\n[FORMAT]: 4-column table (Work Need, Recommended Tool, Key Advantage, Free-Plan Risks/Limits).",
-            "explanation": "This prompt prevents teams from stacking overlapping tool subscriptions by directly requesting a mapping of need -> candidate tools -> free-plan limits.",
-            "proTip": "Add the criterion \"official availability in Indonesia and Indonesian language support\" if the team processes local documents."
-          }
-        ]
       },
       "checkpoints": {
         "overview": {

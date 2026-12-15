@@ -58,22 +58,6 @@ export interface LLMAdvantage {
   icon: string;
 }
 
-export interface PromptingTip {
-  title: string;
-  featureName: string;
-  badge: string;
-  promptExample: string;
-  explanation: string;
-  proTip: string;
-}
-
-export interface PromptingGuide {
-  llmName: string;
-  summary: string;
-  bestPractices: string[];
-  tips: PromptingTip[];
-}
-
 export interface LessonSection {
   title: string;
   content: string;
@@ -114,7 +98,6 @@ export interface ModuleSectionContent {
       description: string;
     };
   };
-  promptingGuide?: PromptingGuide;
   quiz?: QuizQuestion[];
   checkpoints?: Partial<Record<'overview' | 'replica' | 'prompting', Omit<QuizQuestion, 'id'> & { title: string }>>;
 }

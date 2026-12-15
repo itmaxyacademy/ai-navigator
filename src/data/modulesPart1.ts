@@ -45,13 +45,17 @@ export const MODULES_PART_1: CourseModule[] = [
         lessonSections: [
           {
             title: '1. Dari Aturan Manual ke Deep Learning (1950–2012+)',
-            content: `- **Sistem Pakar / Aturan Manual (1950–1980):** Pemrogram menulis aturan *"jika A, lakukan B"* satu per satu. Cocok untuk hitungan pasti, tetapi kewalahan menghadapi bahasa manusia yang beragam—hingga memicu turunnya minat riset (*AI Winter*).
+            content: `Perjalanan AI modern bermula dari aturan kaku hingga jaringan saraf yang belajar dari data:
+
+- **Sistem Pakar / Aturan Manual (1950–1980):** Pemrogram menulis aturan *"jika A, lakukan B"* satu per satu. Cocok untuk hitungan pasti, tetapi kewalahan menghadapi bahasa manusia yang beragam—hingga memicu turunnya minat riset (*AI Winter*).
 - **Machine Learning Klasik:** Komputer diberi ribuan contoh data untuk menemukan pola sendiri (mis. filter spam dan skor kredit).
 - **Deep Learning (2012+):** Didukung data digital melimpah dan chip **GPU** paralel, komputer mampu mengenali wajah, suara, dan teks kompleks.`,
           },
           {
             title: '2. Tiga Terobosan & Evolusi GPT (2015–Sekarang)',
-            content: `- **DeepMind (*Reinforcement Learning*):** Melatih AI lewat sistem hadiah dan penalti hingga menguasai Go dan Catur tanpa diajari taktik satu per satu.
+            content: `Dari fondasi Deep Learning itu, tiga terobosan berikut melahirkan AI generatif modern:
+
+- **DeepMind (*Reinforcement Learning*):** Melatih AI lewat sistem hadiah dan penalti hingga menguasai Go dan Catur tanpa diajari taktik satu per satu.
 - **Google Brain (*Transformer*, 2017):** Memungkinkan AI membaca hubungan antarkata dalam kalimat panjang secara serentak (*self-attention*)—fondasi semua LLM modern.
 - **OpenAI (*GPT*):** Melatih model menebak dan menyusun kelanjutan kalimat:
 
@@ -66,7 +70,9 @@ export const MODULES_PART_1: CourseModule[] = [
           },
           {
             title: '3. Spektrum AI Modern: Pilih Alat Sesuai Tugas',
-            content: `| Kelompok | Alat | Contoh Penggunaan |
+            content: `Agar tidak salah pilih teknologi di tempat kerja, petakan tugas ke spektrum berikut:
+
+| Kelompok | Alat | Contoh Penggunaan |
 | :--- | :--- | :--- |
 | **Aturan Pasti 100%** | **Rumus / Kode Biasa** | Hitung PPh, potongan gaji, validasi 10 digit rekening, batas diskon tetap (akurat & hemat) |
 | **Pola Historis** | **AI Prediktif / ML** | Filter spam email, skor *fraud* & kredit, rekomendasi belanja |
@@ -122,25 +128,6 @@ export const MODULES_PART_1: CourseModule[] = [
           title: 'Latihan Klasifikasi Studi Kasus',
           description: 'Kelompokkan fitur aplikasi sehari-hari ke kategori AI Klasik/Prediktif atau AI Generatif beserta alasannya.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Kerangka Berpikir Sejarah AI',
-        summary: 'Saat melihat produk berlabel AI, selalu tanyakan: apakah sistem ini memprediksi/mengklasifikasi dari data lama, atau menghasilkan konten baru?',
-        bestPractices: [
-          'Identifikasi apakah masalah Anda butuh kepastian aturan (pakai logika/kode biasa), klasifikasi pola (ML klasik), atau sintesis bahasa/media (AI generatif).',
-          'Waspadai klaim "AI serba bisa" yang tidak menjelaskan data, batasan, maupun titik kontrol manusia.',
-          'Gunakan sejarah AI winter sebagai pengingat agar ekspektasi bisnis tetap realistis.',
-        ],
-        tips: [
-          {
-            title: 'Audit Fitur Produk AI Sebelum Membeli',
-            featureName: 'Evaluasi Teknologi',
-            badge: 'Fondasi',
-            promptExample: 'Bandingkan kebutuhan tim kami: menyaring email spam otomatis vs menyusun draf balasan keluhan pelanggan. Jelaskan mana yang cukup pakai aturan/klasifikasi klasik dan mana yang cocok memakai AI generatif.',
-            explanation: 'Tidak semua pekerjaan butuh LLM mahal. Pemisahan masalah sejak awal menghemat biaya dan mengurangi risiko kesalahan.',
-            proTip: 'Jika aturan keputusan 100% pasti (misal batas diskon harga), tulis rumus spreadsheet atau kode biasa, bukan AI generatif.',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -226,7 +213,9 @@ export const MODULES_PART_1: CourseModule[] = [
         lessonSections: [
           {
             title: '1. Tokenisasi & Embeddings',
-            content: `- **Tokenisasi:** Teks dipecah menjadi potongan kata/imbuhan (**token**) yang menentukan **Context Window** dan biaya kuota. Kata berimbuhan Indonesia (*"mempertanggungjawabkan"*) terpecah **2–5 token**, sehingga lebih boros kuota.
+            content: `Sebelum menjawab, model memecah teks input menjadi unit angka lewat dua proses ini:
+
+- **Tokenisasi:** Teks dipecah menjadi potongan kata/imbuhan (**token**) yang menentukan **Context Window** dan biaya kuota. Kata berimbuhan Indonesia (*"mempertanggungjawabkan"*) terpecah **2–5 token**, sehingga lebih boros kuota.
 - **Embeddings:** Setiap token dipetakan ke posisi angka sehingga kata bermakna dekat (*"omzet"* dan *"penjualan"*) tetap cocok saat dicari.`,
           },
           {
@@ -241,7 +230,9 @@ export const MODULES_PART_1: CourseModule[] = [
           },
           {
             title: '3. Tiga Tahap Pelatihan & Alasan Penolakan',
-            content: `1. **Pre-training:** Belajar pola bahasa dari miliaran teks internet.
+            content: `Kemampuan menebak kata tersebut dibentuk oleh tiga tahap pelatihan berikut:
+
+1. **Pre-training:** Belajar pola bahasa dari miliaran teks internet.
 2. **Supervised Fine-Tuning (SFT):** Dilatih mengikuti contoh perintah tanya-jawab.
 3. **RLHF (*Alignment*):** Penilai manusia menyelaraskan jawaban agar membantu dan aman—namun dapat memicu **sycophancy** (asal setuju pada anggapan salah), jawaban bertele-tele, atau nada terlalu yakin.
 
@@ -249,7 +240,9 @@ Penolakan membuat dokumen palsu berasal dari aturan keselamatan (**Policy**), bu
           },
           {
             title: '4. Infrastruktur: Cloud vs Private vs On-Device NPU',
-            content: `| Infrastruktur | Lokasi Data | Keamanan & Kinerja |
+            content: `Tempat model dijalankan menentukan privasi data, kecepatan, dan biayanya:
+
+| Infrastruktur | Lokasi Data | Keamanan & Kinerja |
 | :--- | :--- | :--- |
 | **Public Cloud AI** | Server penyedia via internet | Cepat; dilarang unggah data sensitif (KTP, HP, audit) |
 | **Private AI** | Server internal instansi | Kendali penuh atas akses, log, & privasi |
@@ -305,25 +298,6 @@ Penolakan membuat dokumen palsu berasal dari aturan keselamatan (**Policy**), bu
           title: 'Token & Next-Token Prediction Playground',
           description: 'Ketik kalimat Indonesia atau Inggris dan geser slider temperature untuk mengamati pecahan token serta probabilitas token berikutnya.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Pengaturan Inferensi & Token',
-        summary: 'Pahami cara mengatur kreativitas jawaban (Temperature) dan menghemat kuota pemakaian teks (Token) tanpa harus hafal istilah teknis.',
-        bestPractices: [
-          'Untuk olah data angka, faktur, atau merapikan tabel: atur Temperature rendah (0.0-0.2) di panel pengaturan API/AI Studio, atau minta di chat biasa agar AI menjawab kaku sesuai data.',
-          'Untuk cari ide judul, slogan, atau sudut pandang baru: naikkan Temperature (0.7-1.0) atau minta AI menghasilkan minimal 5 opsi yang kontras.',
-          'Hemat kuota token saat mengolah banyak dokumen dengan membuang basa-basi panjang dan langsung memberi inti teks serta format outputnya.',
-        ],
-        tips: [
-          {
-            title: 'Mengatur Ketepatan vs Kreativitas AI (Temperature)',
-            featureName: 'Temperature (Ketepatan vs Kreativitas)',
-            badge: 'Panduan Praktis',
-            promptExample: '[Jika pakai API / Google AI Studio - geser pengatur Temperature = 0.1]\n"Ekstrak tanggal, nominal, dan nama vendor dari teks nota berikut ke dalam tabel rapi."\n\n[Jika cari ide kreatif - geser Temperature = 0.9 atau tulis di chat biasa]\n"Berikan 5 konsep nama kedai kopi yang unik untuk mahasiswa di Bandung."',
-            explanation: 'Temperature bukan kata yang diketik di dalam prompt, melainkan pengatur tingkat "keberanian variasi kata" di panel AI/API. Nilai 0.1 menjaga AI tetap lurus dan konsisten untuk olah data; nilai 0.9 membuka pilihan kata lebih kreatif.',
-            proTip: 'Jika jawaban AI di aplikasi atau AI Studio mulai melantur saat mengolah data faktur, turunkan Temperature ke 0.1.',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -409,23 +383,31 @@ Penolakan membuat dokumen palsu berasal dari aturan keselamatan (**Policy**), bu
         lessonSections: [
           {
             title: '1. Sumber Kekuatan = Sumber Kesalahan',
-            content: `- Kemampuan menebak sambungan kata berdasar peluang membuat AI lincah menulis, namun juga membuatnya mengarang fakta atau rujukan palsu (**Hallucination**).
+            content: `Kekuatan utama LLM sekaligus menjadi sumber risikonya dalam tiga pola berikut:
+
+- Kemampuan menebak sambungan kata berdasar peluang membuat AI lincah menulis, namun juga membuatnya mengarang fakta atau rujukan palsu (**Hallucination**).
 - Kapasitas obrolan yang mampu memuat puluhan halaman sekaligus membuat detail di bagian tengah rentan terlewat.`,
           },
           {
             title: '2. Sifat 1 & 2: Tebak Kata & Batas Pengetahuan',
-            content: `- **Bukan Kalkulator:** AI pintar menulis rumus Excel, tetapi keliru menghitung pembagian rumit atau jumlah huruf \`'r'\` di *"strawberry"*. Serahkan hitungan pasti ke Excel/kalkulator.
+            content: `Dua sifat pertama menjelaskan mengapa AI fasih menulis namun keliru soal fakta dan hitungan:
+
+- **Bukan Kalkulator:** AI pintar menulis rumus Excel, tetapi keliru menghitung pembagian rumit atau jumlah huruf \`'r'\` di *"strawberry"*. Serahkan hitungan pasti ke Excel/kalkulator.
 - **Tiga Celah Pengetahuan:** (1) **Knowledge Cutoff** (aturan baru kedaluwarsa), (2) **Cakupan & Bias** (minim SOP lokal), dan (3) **Source Amnesia** (mengarang nomor UU atau tautan web).`,
           },
           {
             title: '3. Sifat 3 & 4: Memori Pendek & Kepatuhan Instruksi',
-            content: `- **Context Window & Lost in the Middle:** Tab baru mulai dari nol; akurasi bagian tengah dokumen turun **>30%**. **Solusi:** taruh aturan wajib di awal, ulangi **Format** di akhir, dan pecah berkas besar.
+            content: `Dua sifat berikutnya berkaitan dengan batas memori obrolan dan kerentanan instruksi:
+
+- **Context Window & Lost in the Middle:** Tab baru mulai dari nol; akurasi bagian tengah dokumen turun **>30%**. **Solusi:** taruh aturan wajib di awal, ulangi **Format** di akhir, dan pecah berkas besar.
 - **Steerability & Sycophancy:** Tugas bertumpuk (80 halaman + 10 aturan JSON) membuat format melenceng atau AI asal setuju pada anggapan salah pengguna.
 - **Prompt Injection:** Perlakukan teks CV atau web luar sebagai **data**, bukan instruksi sistem.`,
           },
           {
             title: '4. Kepercayaan Terukur (Calibrated Trust)',
-            content: `| Risiko | Contoh | Pemeriksaan Wajib |
+            content: `Karena risikonya berbeda-beda, sesuaikan tingkat pemeriksaan dengan dampak tugasnya:
+
+| Risiko | Contoh | Pemeriksaan Wajib |
 | :--- | :--- | :--- |
 | **Rendah** | Undangan, draf ide | Cek cepat keterbacaan & nada |
 | **Sedang** | Ringkasan rapat, tabel 60 hal | Pecah berkas, aturan di awal + format di akhir, cek silang angka |
@@ -481,25 +463,6 @@ Penolakan membuat dokumen palsu berasal dari aturan keselamatan (**Policy**), bu
           title: 'Simulator Audit 4 Sifat & Kepercayaan Terkalibrasi',
           description: 'Uji skenario tugas nyata, pilih tingkat kepercayaan atau langkah mitigasi, lalu bandingkan output jebakan dengan output terverifikasi.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Mitigasi Limitasi AI',
-        summary: 'Setiap limitasi punya obatnya sendiri: beri dokumen sumber untuk mengatasi batas pengetahuan, dan pecah tugas panjang untuk menjaga memori kerja.',
-        bestPractices: [
-          'Jangan meminta fakta pasca-pelatihan tanpa mengaktifkan pencarian web atau melampirkan dokumen acuan.',
-          'Jika percakapan sudah terlalu panjang dan jawaban mulai melantur, rangkum poin penting lalu mulai sesi chat baru.',
-          'Untuk hitungan keuangan atau data besar, minta AI membuat rumus atau kode kalkulasi, bukan menebak angka secara langsung.',
-        ],
-        tips: [
-          {
-            title: 'Mengurangi Halusinasi dengan Klausul Ketidakpastian',
-            featureName: 'Calibrated Grounding',
-            badge: 'Anti-Halusinasi',
-            promptExample: 'Jawab pertanyaan ini hanya berdasarkan teks lampiran di bawah. Jika informasi tidak tercantum di lampiran, tulis tegas: "Data tidak tersedia dalam dokumen yang diberikan." Jangan menebak.',
-            explanation: 'Memberi izin eksplisit bagi model untuk menjawab "tidak tahu" menurunkan kecenderungan model mengisi kekosongan dengan karangan.',
-            proTip: 'Selalu uji 1 pertanyaan yang jawabannya memang tidak ada di dokumen untuk mengecek apakah model patuh.',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -598,7 +561,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           },
           {
             title: '2. Payung Hukum RI & Protokol Kebocoran Data',
-            content: `| Instrumen | Kewajiban Praktis |
+            content: `Di Indonesia, prinsip etika tersebut ditopang oleh tiga instrumen hukum dan protokol berikut:
+
+| Instrumen | Kewajiban Praktis |
 | :--- | :--- |
 | **UU PDP No. 27/2022** | Samarkan PII **Umum** (nama, NIK, HP) & **Spesifik** (medis, biometrik, keuangan, anak) sebelum masuk AI publik |
 | **UU ITE 1/2024 & Hak Cipta 28/2014** | Pengguna bertanggung jawab atas hoaks, karya tanpa izin, *deepfake*, & *voice cloning* |
@@ -610,7 +575,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           },
           {
             title: '3. Evaluasi 4 Tahap, Guardrail & Inklusivitas',
-            content: `- **Evaluasi 4 Tahap:** *Pre-Procurement* (masalah nyata & inklusif) → *Procurement* (cek retensi; pilih Private/On-Device) → *Implementation* (sanitasi \`[Nasabah-01]\` & *human-in-the-loop*) → *Monitoring* (audit bias & mekanisme henti).
+            content: `Untuk menerapkannya sehari-hari di organisasi, jalankan evaluasi dan pagar inklusif berikut:
+
+- **Evaluasi 4 Tahap:** *Pre-Procurement* (masalah nyata & inklusif) → *Procurement* (cek retensi; pilih Private/On-Device) → *Implementation* (sanitasi \`[Nasabah-01]\` & *human-in-the-loop*) → *Monitoring* (audit bias & mekanisme henti).
 - **Responsible AI Policy:** Formula 3-bagian tiap alat: **Benefit + Risk + Safety Strategy**.
 - **Inklusivitas (SE 9/2023):** Utamakan **Equity** dibanding *Equality* (hormati *neurodiversity*); atasi **4 Hambatan** (*Physical, Cognitive, Cultural & Linguistic, Digital Divide*) lewat **3 Prinsip Universal Design** (*Representation, Engagement, Expression*).`,
           },
@@ -664,25 +631,6 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           title: 'Simulator Triase Data & Kepatuhan Regulasi Indonesia',
           description: 'Uji skenario prompt yang mengandung data karyawan, nasabah, atau visual tokoh publik, lalu lihat status risikonya dan versi prompt tersanitasi.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Protokol Menyamarkan Data (Anonimisasi) & Etika',
-        summary: 'Selalu bersihkan identitas nyata dengan kode samaran (placeholder) sebelum mengirim data ke AI, dan beri label transparan bila materi publik memakai gambar atau suara buatan AI.',
-        bestPractices: [
-          'Ganti nama lengkap, NIK, email, nomor HP, dan nomor rekening dengan kode samaran (anonimisasi / placeholder, mis. [Pelanggan-01]) sebelum menganalisis tabel di AI.',
-          'Matikan opsi pelatihan ulang riwayat obrolan pada akun AI bila tersedia, atau gunakan akun kerja berbayar (enterprise) maupun AI lokal untuk data internal.',
-          'Jangan pernah membuat gambar atau suara tiruan orang nyata (deepfake) tanpa persetujuan tertulis pemilik identitas.',
-        ],
-        tips: [
-          {
-            title: 'Templat Menyembunyikan Identitas (Sanitasi Data) Sebelum Analisis AI',
-            featureName: 'Anonimisasi Prompt (Kode Samaran)',
-            badge: 'Standar Aman',
-            promptExample: 'Analisis pola keterlambatan pembayaran dari tabel teranonim ini (Kolom: ID_Pelanggan [P-001..P-050], Kategori_Usaha, Nominal_Tagihan, Hari_Telat). Jangan meminta nama asli atau nomor kontak.',
-            explanation: 'AI tidak membutuhkan nama asli atau NIK untuk menghitung pola keterlambatan maupun menulis draf pengingat pembayaran.',
-            proTip: 'Lakukan pencarian cepat kata kunci "@" atau deretan 16 digit (NIK) sebelum menekan tombol kirim.',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -768,7 +716,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
         lessonSections: [
           {
             title: '1. Tiga Mode Kolaborasi & D1 Delegation',
-            content: `- **Automation:** Tugas berulang berisiko rendah dengan input teranonim (ekstrak faktur, rapikan notulen) + cek ringan.
+            content: `Langkah pertama adalah membagi porsi kerja manusia dan AI lewat tiga mode kolaborasi ini:
+
+- **Automation:** Tugas berulang berisiko rendah dengan input teranonim (ekstrak faktur, rapikan notulen) + cek ringan.
 - **Augmentation (Mitra Berpikir):** Kerja bolak-balik; AI menyusun opsi/kritik strategi, manusia memutuskan.
 - **Human-Only:** Keputusan nasib staf (PHK, sanksi), empati, & persetujuan kontrak final.
 
@@ -778,7 +728,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           },
           {
             title: '2. D2 Description, D3 Discernment & D4 Diligence',
-            content: `- **D2 Description:** Terapkan **RCTF-A** dengan *front-loading* di awal dan pengulangan syarat di akhir.
+            content: `Setelah pembagian peran jelas, tiga pilar 4D berikutnya menjaga kualitas dan keamanan hasil:
+
+- **D2 Description:** Terapkan **RCTF-A** dengan *front-loading* di awal dan pengulangan syarat di akhir.
 - **D3 Discernment (3 Lapis Audit):** (1) **Produk** (cek fakta/angka/sitasi), (2) **Proses** (konsistensi logika), (3) **Performa** (nada & audiens).
 - **D4 Diligence:** Patuh **UU PDP** (data NIK/BPJS di akun gratis tetap gagal walau output akurat), tahan *prompt injection*, transparan, dan akuntabel.
 
@@ -839,25 +791,6 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           title: 'Simulator Triase & Audit 4D Framework',
           description: 'Pilih tugas kerja harian, tentukan porsi Delegation, verifikasi Discernment, dan cek Diligence untuk mendapatkan kartu skor 4D.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Kebiasaan Kerja 4D',
-        summary: 'Sebelum mengetik prompt, tentukan bagian tugas yang layak dibantu AI (Delegation / pembagian peran); setelah jawaban keluar, periksa faktanya (Discernment / uji hasil) serta lindungi data dan tanggung jawab Anda (Diligence / kepatuhan).',
-        bestPractices: [
-          'Gunakan mode Augmentasi (manusia dan AI bertukar draf secara bertahap) untuk pekerjaan strategis, bukan mode lepas tangan.',
-          'Audit tiga hal pada setiap output penting: fakta dan angka (Produk), alur alasan (Proses), serta kesopanan konteks lokal (Performa).',
-          'Selalu cantumkan catatan bila data riset atau ringkasan masih perlu dicek ke dokumen asli sumbernya (sumber primer).',
-        ],
-        tips: [
-          {
-            title: 'Checklist 30 Detik Sebelum Mengirim Output AI ke Atasan/Klien',
-            featureName: 'Audit Hasil (Discernment) & Tanggung Jawab (Diligence)',
-            badge: 'Standar Kerja',
-            promptExample: 'Tinjau ulang draf laporan ini dari sudut pandang manajer keuangan: bagian asumsi mana yang belum memiliki data pendukung, dan kalimat mana yang terdengar terlalu umum?',
-            explanation: 'Anda dapat memanfaatkan AI sebagai peninjau awal di tahap pemeriksaan hasil (Discernment), tetapi verifikasi akhir tetap menjadi tugas manusia.',
-            proTip: 'Jangan pernah meneruskan angka, kutipan hukum, atau janji harga dari output AI tanpa memverifikasi ke dokumen asli.',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -939,20 +872,26 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
         lessonSections: [
           {
             title: '1. Prompt Naif vs Terstruktur & Iterasi Satu Variabel',
-            content: `- **Prompt Naif:** *"Buat caption jualan kopi"* memaksa AI menebak audiens dan panjang teks.
+            content: `Sebelum merangkai instruksi lanjutan, pastikan lima elemen dasar CLEAR berikut terpenuhi:
+
+- **Prompt Naif:** *"Buat caption jualan kopi"* memaksa AI menebak audiens dan panjang teks.
 - **Prompt Terarah:** Gunakan kata kerja aksi (*ringkas, ekstrak, bandingkan*), target pembaca, batas panjang, dan **batasan negatif**.
 - **Iterasi Satu Variabel:** Ubah **satu** komponen tiap kali revisi agar dampak perbaikan terlacak.
 - **Era Agentic (Gartner 2028):** Agen AI diproyeksikan hadir di **33% aplikasi enterprise**, sehingga batasan negatif berfungsi sebagai kontrak spesifikasi kerja.`,
           },
           {
             title: '2. Teknik Lanjutan: Few-Shot, Iterative & Chain-of-Thought',
-            content: `1. **Few-Shot vs Zero-Shot:** Jika perintah langsung (*Zero-Shot*) terlalu umum, beri 2–3 contoh pasangan input → output untuk menjaga konsistensi.
+            content: `Jika hasil awal masih meleset, tambahkan tiga teknik pengarah berikut:
+
+1. **Few-Shot vs Zero-Shot:** Jika perintah langsung (*Zero-Shot*) terlalu umum, beri 2–3 contoh pasangan input → output untuk menjaga konsistensi.
 2. **Iterative Prompting:** Beri umpan balik bertahap (*"Persingkat jadi 3 poin tanpa istilah teknis"*).
 3. **Chain-of-Thought & Prompt Chaining:** Minta AI menalar langkah demi langkah sebelum menyimpulkan, dan pecah proyek besar menjadi rangkaian prompt berurutan.`,
           },
           {
             title: '3. Kerangka Inklusif PREP sebelum RCTF-A',
-            content: `| Huruf | Pertanyaan Kunci | Contoh |
+            content: `Sebelum masuk ke formula RCTF-A, cek kembali aspek inklusivitas prompt lewat PREP:
+
+| Huruf | Pertanyaan Kunci | Contoh |
 | :--- | :--- | :--- |
 | **P – Purpose** | Tujuan utama output? | Panduan klaim garansi bagi pembeli pemula |
 | **R – Role** | Sudut pandang siapa? | Petugas CS yang sabar dan jelas |
@@ -1009,25 +948,6 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           title: 'Simulator Before-After Prompt Lab',
           description: 'Bandingkan hasil prompt mentah dengan prompt yang diperkuat Target Audiens, Few-Shot, dan Batasan Negatif.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Teknik Effective Prompting',
-        summary: 'Tulis tujuan spesifik, tunjukkan contoh pola bila formatnya ketat (few-shot), pecah pekerjaan berat menjadi beberapa giliran bertahap (chaining), dan tutup celah basa-basi dengan batasan negatif.',
-        bestPractices: [
-          'Awali tugas dengan kata kerja terukur: ringkas, bandingkan, ekstrak, klasifikasikan, atau tulis ulang.',
-          'Saat butuh nada suara merek tertentu, tempelkan 2 contoh teks asli perusahaan sebagai acuan langsung (few-shot).',
-          'Jika output belum tepat, ubah hanya satu bagian prompt per percobaan (iterasi terukur) agar perbaikan mudah dilacak.',
-        ],
-        tips: [
-          {
-            title: 'Menyeragamkan Kategori Keluhan Pelanggan dengan Few-Shot',
-            featureName: 'Memberi Contoh Pola (Few-Shot)',
-            badge: 'Praktis',
-            promptExample: 'Kategorikan keluhan berikut menjadi [Pengiriman | Kualitas Produk | Pembayaran].\nContoh:\n- "Paket belum datang 5 hari" -> Pengiriman\n- "Tutup botol bocor saat dibuka" -> Kualitas Produk\n- "Saldo terpotong tapi status gagal" -> Pembayaran\n\nSekarang kategorikan:\n1. "Kurir salah antar ke alamat tetangga"\n2. "QRIS error saat bayar"',
-            explanation: 'Memberi beberapa contoh nyata membuat model langsung memahami format jawaban ringkas tanpa menulis paragraf pembuka yang tidak perlu.',
-            proTip: 'Sertakan minimal satu contoh kasus per kategori agar model tidak mencampur nama label.',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -1113,7 +1033,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
         lessonSections: [
           {
             title: '1. Komponen RCTF-A & Peran Action/Aim vs Audience',
-            content: `- **R (Role):** Keahlian spesifik sesuai **Delegation** (hindari *"AI pintar"*).
+            content: `Agar instruksi tidak ambigu, susun prompt Anda dengan lima komponen RCTF-A berikut:
+
+- **R (Role):** Keahlian spesifik sesuai **Delegation** (hindari *"AI pintar"*).
 - **C (Context):** Kendala tim/anggaran & *placeholder* bebas PII.
 - **T (Task):** Satu perintah terukur (*ringkas, shortlist, bandingkan*).
 - **F (Format):** Struktur pasti (tabel, maks 150 kata, \`9:16\`), bukan *"rapi"*.
@@ -1121,7 +1043,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           },
           {
             title: '2. Penerapan RCTF-A Lintas 4 Divisi',
-            content: `- **Building Mgmt:** **R:** Staf Ops | **C:** 4 notulen | **T:** Ringkas capaian, *foot traffic*, SOP | **F:** 5 poin + tabel (6 slide) | **A:** Manajemen mal.
+            content: `Berikut contoh penerapan nyata RCTF-A di empat skenario kerja lintas divisi:
+
+- **Building Mgmt:** **R:** Staf Ops | **C:** 4 notulen | **T:** Ringkas capaian, *foot traffic*, SOP | **F:** 5 poin + tabel (6 slide) | **A:** Manajemen mal.
 - **Leasing:** **R:** Analis | **C:** Tren *tenant F&B* | **T:** Riset preferensi & vendor | **F:** Poin risiko & peluang | **A:** Manajemen Leasing.
 - **HRD:** **R:** Staf HR | **C:** Kerja fleksibel teranonim | **T:** Pengumuman + 3 FAQ / *shortlist* | **F:** Maks 150 kata + FAQ | **A:** Karyawan (*formal namun hangat*).
 - **Video:** **R:** Editor | **C:** Aset & Brand Book | **T:** Storyboard 3–5 scene | **F:** Tabel + prompt \`9:16\` (**Google Flow/Veo**) | **A:** Usia 20–40 thn.`,
@@ -1187,25 +1111,6 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           title: 'Simulator RCTF-A Interactive Prompt Builder',
           description: 'Lengkapi 5 kolom Role, Context, Task, Format, dan Action/Aim untuk melihat prompt gabungan, skor kelengkapan, dan pemetaannya ke 4D Framework.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Formula Lengkap RCTF-A',
-        summary: 'Tulis seluruh 5 bagian RCTF-A (Peran/Role, Latar Situasi/Context, Tugas/Task, Bentuk Hasil/Format, Tujuan Aksi/Action-Aim) secara terpisah agar mudah dicek dan diperbaiki per komponen.',
-        bestPractices: [
-          'Pastikan kolom Task (Tugas) berisi pekerjaan AI di dalam chat (mis. "bandingkan 3 opsi"), sedangkan Action/Aim (Tujuan Aksi) berisi keputusan nyata Anda sesudahnya (mis. "untuk memilih 1 vendor minggu ini").',
-          'Isi kolom Context (Latar Situasi) dengan batasan sumber daya nyata di Indonesia (anggaran, ukuran tim, durasi, saluran distribusi).',
-          'Jangan menaruh data pribadi (NIK, rekening, nama lengkap pelanggan) di kolom Context, dan ganti dengan kode samaran (placeholder).',
-        ],
-        tips: [
-          {
-            title: 'Template RCTF-A untuk Evaluasi Vendor Logistik',
-            featureName: 'RCTF-A Lengkap',
-            badge: 'Siap Pakai',
-            promptExample: '[ROLE]: Analis rantai pasok untuk toko online fashion.\n[CONTEXT]: Pengiriman 300 paket per minggu dari Bandung ke Jabodetabek. Prioritas utama kami adalah ketepatan waktu di bawah 2 hari dengan biaya terjangkau.\n[TASK]: Buat daftar 6 kriteria penilaian untuk membandingkan 3 jasa ekspedisi.\n[FORMAT]: Tabel skor berbobot (Kriteria, Bobot %, Cara Cek, Skor 1-5).\n[ACTION/AIM]: Tabel ini akan dipakai tim operasional dalam rapat Jumat untuk memutuskan kontrak ekspedisi utama kuartal depan.',
-            explanation: 'Karena tujuan tindakan (Action/Aim) jelas untuk memilih kontrak kuartal depan, AI memprioritaskan kriteria yang bisa diukur saat rapat, bukan teori umum.',
-            proTip: 'Jika jawaban AI terasa terlalu teoritis, periksa apakah kolom Action/Aim (tujuan keputusan) sudah cukup konkret.',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -1291,7 +1196,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
         lessonSections: [
           {
             title: '1. Peta Tiga Arah: 4D ↔ RCTF-A ↔ Sifat Mesin',
-            content: `| 4D | RCTF-A | Kendali Sifat Mesin & Risiko |
+            content: `Tabel berikut memetakan hubungan antara pilar 4D, elemen RCTF-A, dan kendali sifat mesin:
+
+| 4D | RCTF-A | Kendali Sifat Mesin & Risiko |
 | :--- | :--- | :--- |
 | **Delegation** | **R** & batas **T** | Kendalikan **Pengetahuan Terbatas** & tugas murni manusia (pasok sumber di **C**) |
 | **Description** | **C, T, F, A** | Kendalikan **Working Memory** & **Steerability** (pecah **T**, ulang **F** di akhir) |
@@ -1300,7 +1207,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           },
           {
             title: '2. Matriks Diagnosis Masalah',
-            content: `1. **Disuruh putus PHK/SP atau mengarang pasal?** → Bocor **Delegation** (\`R & T\`): ubah **T** ke *"rangkum metrik"* atau pasok regulasi di **C**.
+            content: `Saat hasil AI meleset, gunakan diagnosis empat langkah ini untuk memperbaiki pilar yang bocor:
+
+1. **Disuruh putus PHK/SP atau mengarang pasal?** → Bocor **Delegation** (\`R & T\`): ubah **T** ke *"rangkum metrik"* atau pasok regulasi di **C**.
 2. **Detail halaman tengah hilang atau tugas ke-2 lupa?** → Bocor **Description** (\`C, T, F, A\`): pecah **T**, lengkapi **C**, ulang **F** di akhir.
 3. **Tabel rapi tapi angka/istilah keliru?** → Bocor **Discernment**: audit **Produk/Proses** atau benahi **Performa** (*Audience*).
 4. **Ada NIK/gaji di AI publik atau instruksi jebakan?** → Bocor **Diligence**: sanitasi **C** (\`[Karyawan-01]\`) & isolasi teks.`,
@@ -1355,25 +1264,6 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           title: 'Simulator Matriks Diagnosis 4D <-> RCTF-A',
           description: 'Diagnosis 3 kasus nyata: identifikasi pilar 4D yang bermasalah dan komponen RCTF-A yang harus diubah.',
         },
-      },
-      promptingGuide: {
-        llmName: 'SOP Audit Terpadu 4D + RCTF-A',
-        summary: 'Gunakan 4D (pembagian tugas, kejelasan perintah, uji hasil, kepatuhan etika) sebagai kompas keputusan, lalu gunakan RCTF-A (Peran, Situasi, Tugas, Bentuk, Tujuan Aksi) sebagai cetak biru penulisan prompt.',
-        bestPractices: [
-          'Saat hasil mengecewakan, diagnosis dulu pilar 4D yang bermasalah sebelum mengutak-atik kata di Format.',
-          'Jika masalah ada di Diligence (keamanan & privasi), misalnya ada NIK klien di prompt, hapus data tersebut dari Context sebelum menjalankan ulang.',
-          'Pastikan setiap komponen Action/Aim (tujuan tindakan nyata) memiliki pemilik keputusan manusia yang jelas.',
-        ],
-        tips: [
-          {
-            title: 'Memperbaiki Tugas Berisiko Tinggi dengan Mengubah Delegation -> Task',
-            featureName: 'Audit Batas Tugas',
-            badge: '4D <-> RCTF-A',
-            promptExample: 'Buruk (Delegation salah): "Tentukan siapa 3 staf yang harus di-PHK dari catatan ini."\nPerbaikan (Role + Task aman): "[ROLE]: Asisten analis beban kerja. [CONTEXT]: Data teranonim [Staf-A..Staf-J]. [TASK]: Rangkum metrik objektif dan area pelatihan yang dibutuhkan tiap kode staf. [FORMAT]: Tabel netral. [ACTION/AIM]: Menjadi bahan diskusi empat mata manajer HR sebelum mengambil keputusan manusia."',
-            explanation: 'Menggeser tugas dari "mengambil keputusan nasib orang" menjadi "merangkum data dengan kode samaran (placeholder)" menjaga prinsip Delegation dan Diligence sekaligus.',
-            proTip: 'Selalu tanyakan: apakah Role dan Task ini melewati batas wewenang manusia?',
-          },
-        ],
       },
       checkpoints: {
         overview: {
@@ -1459,7 +1349,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
         lessonSections: [
           {
             title: '1. Peta Lingkungan Kerja & Batasan Gemini',
-            content: `| Dimensi | Kemampuan & Rincian Praktis |
+            content: `Ringkasan berikut memetakan fitur utama Google Gemini beserta batasan keamanannya:
+
+| Dimensi | Kemampuan & Rincian Praktis |
 | :--- | :--- |
 | **Antarmuka** | **Fast** vs **Thinking/Pro**, **Chat vs Task mode**, \`@\` (**Connected Apps/Skills**), **Gems**, **Canvas** |
 | **Fitur Inti** | **Canvas** (edit selektif), **Gems/Skills** (*System Instruction* + **Brand Book PDF**), **@Workspace** |
@@ -1468,7 +1360,9 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           },
           {
             title: '2. Alur Praktik: Custom Gem & Deep Research',
-            content: `- **Custom Gem "Brand Voice":** **Gems → Create a Gem** → isi *System Instruction* (mis. *formal namun hangat*) → unggah **Brand Book (PDF)** → **Save**.
+            content: `Untuk langsung mempraktikkannya di alur kerja Google, ikuti dua langkah inti berikut:
+
+- **Custom Gem "Brand Voice":** **Gems → Create a Gem** → isi *System Instruction* (mis. *formal namun hangat*) → unggah **Brand Book (PDF)** → **Save**.
 - **Deep Research:** \`gemini.google.com/app\` → **Deep Research** → masukkan prompt **RCTF-A** → **Mulai Penelitian** → ekspor ke **Docs/Canvas** (melengkapi *AnswerThePublic* & *Copilot*).
 - **Video Veo:** Buat klip per *scene* dari aset & prompt, sambung lewat \`+\`, lalu atur suara, *caption*, & musik.`,
           },
@@ -1522,25 +1416,6 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
           title: 'Simulator Gemini Workspace & Canvas',
           description: 'Uji peralihan antara Standard Chat, Canvas, Deep Research, Gems/Skills, dan @Workspace dalam antarmuka replika Gemini.',
         },
-      },
-      promptingGuide: {
-        llmName: 'Google Gemini',
-        summary: 'Gunakan tanda @ untuk memanggil aplikasi Google yang relevan, aktifkan Deep Research (riset web mendalam) untuk laporan bersumber tautan, dan pindahkan draf panjang ke panel editor Canvas.',
-        bestPractices: [
-          'Gunakan mode Canvas (panel editor berdampingan) sejak awal ketika output berupa dokumen panjang, tabel perbandingan, atau kode web.',
-          'Gunakan Deep Research bila butuh rangkuman lintas banyak situs dengan daftar sumber (sitasi), bukan sekadar satu jawaban cepat.',
-          'Periksa pengaturan privasi: bedakan akun Google pribadi gratis dengan akun Google Workspace berbayar (Business/Enterprise) untuk data kerja.',
-        ],
-        tips: [
-          {
-            title: 'Alur Kerja Riset UMKM ke Proposal di Canvas',
-            featureName: 'Deep Research (Riset Web) -> Canvas',
-            badge: 'Alur Kerja',
-            promptExample: '[Gunakan Mode Deep Research] Cari tren kemasan ramah lingkungan untuk makanan ringan UMKM di Indonesia menuju 2028-2030 beserta proyeksi biaya supplier dan standar regulasinya. Setelah selesai, buka di Canvas dan susun ringkasan 1 halaman untuk pemilik usaha.',
-            explanation: 'Deep Research mengumpulkan sumber dan tautan terlebih dahulu, lalu panel Canvas memudahkan Anda memangkas atau memoles bagian tertentu tanpa mengulang chat.',
-            proTip: 'Verifikasi ulang tautan harga supplier dari hasil Deep Research sebelum memasukkan angka ke anggaran.',
-          },
-        ],
       },
       checkpoints: {
         overview: {

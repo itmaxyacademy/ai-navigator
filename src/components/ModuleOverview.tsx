@@ -34,7 +34,6 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
 
   return (
     <article className="space-y-8 text-[#17212F] dark:text-[#F1F5F9]">
-      {/* Compact Header */}
       <header className="space-y-3 pb-6 border-b border-[#D7DEE7] dark:border-[#344154]">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
           <span className="font-mono px-2.5 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-bold tabular-nums">
@@ -56,10 +55,8 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         />
       </header>
 
-      {/* Pure-Code Diagram (+ Interactive Sim on M2/M6) */}
       <ConceptVisualWidget moduleId={module.id} />
 
-      {/* Single Unified "Materi" Section */}
       {sections.length > 0 && (
         <section aria-label={language === 'en' ? 'Lesson Material' : 'Materi'} className="space-y-4">
           <div className="flex items-center gap-3">
@@ -88,7 +85,6 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         </section>
       )}
 
-      {/* Click-all-cards check (on modules with cards) */}
       <ModuleFlipCards
         moduleId={module.id}
         isModuleCompleted={isModuleCompleted}
@@ -96,7 +92,6 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         onCompleteCheckpoint={onCompleteCheckpoint}
       />
 
-      {/* Understanding Checkpoint (all modules) */}
       {onCompleteCheckpoint && (
         <MiniQuizCheckpoint
           checkpointId={overviewQuestion.id}
@@ -107,7 +102,6 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         />
       )}
 
-      {/* Bottom Next Button */}
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#D7DEE7] dark:border-[#344154]">
         <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">
           {canAdvance

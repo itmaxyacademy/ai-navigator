@@ -8,12 +8,10 @@ const DEFAULT_PORT = parseInt(process.env.PORT || "5173", 10);
 
 app.use(express.json());
 
-// Health check endpoint
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", mode: "offline-interactive" });
 });
 
-// AI Image Generation Endpoint
 app.post("/api/generate-image", async (req, res) => {
   try {
     const { prompt, style, aspectRatio, excludedWords } = req.body;

@@ -115,7 +115,6 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
 
   return (
     <div className="space-y-8 pb-16 relative">
-      {/* Calm Top Course Bar */}
       <div className="border-b border-[#D7DEE7] dark:border-[#344154]">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
           <button
