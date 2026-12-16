@@ -138,7 +138,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
       // Fetch official database-backed certificate UUID & number once per modal open/certType/user
       const syncKey = `${certType}:${uName}:${uEmail}`;
-      if (uName && uEmail && syncedKeyRef.current !== syncKey) {
+      // Never request a certificate from the server until its own requirement is met.
+      const canIssueNow = isCapstoneType
+        ? progress.capstoneStatus === 'approved'
+        : isCertificateEligible(progress);
+      if (canIssueNow && uName && uEmail && syncedKeyRef.current !== syncKey) {
         syncedKeyRef.current = syncKey;
         setIsIssuing(true);
         issueCertificateApi(uName, uEmail, certType, extraData)
@@ -174,7 +178,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             setIsIssuing(false);
           });
       }
-  }, [isOpen, certType, progress?.userName, progress?.userEmail, progress?.capstoneCertUuid, progress?.completionCertUuid, progress?.certUuid]);
+  }, [isOpen, certType, progress?.userName, progress?.userEmail, progress?.capstoneCertUuid, progress?.completionCertUuid, progress?.certUuid, progress?.capstoneStatus, (progress?.completedModules || []).length]);
 
   if (!isOpen) return null;
 
@@ -184,7 +188,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const hasCapstone = Boolean(progress.capstoneSubmission || (progress.capstoneTitle && progress.capstoneUrl));
   const isEligible = isCertificateEligible(progress);
 
-  if (!isEligible) {
+  // Completion certificate = all modules done. The CAAI certificate (capstone) has its own rule below.
+  if (certType === 'completion' && !isEligible) {
     const targetTotal = hasTier2 ? 20 : 10;
     const completedCount = (progress.completedModules || []).filter(id => id <= targetTotal).length;
     const remainingCount = Math.max(0, targetTotal - completedCount);
@@ -434,7 +439,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const part3Modules = displayModules.slice(20);
 
   const actualCapstoneTitle = progress.capstoneTitle || progress.capstoneSubmission?.title || (progress as any).certTitle || null;
-  const capstoneTitle = (hasTier2 && certType === 'capstone')
+  const capstoneTitle = (certType === 'capstone')
     ? actualCapstoneTitle
     : null;
 
@@ -462,7 +467,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
     }
 
     // Validation for CAAI Capstone Certificate: requires Capstone Project & Mentor Approval
-    if (hasTier2 && certType === 'capstone') {
+    if (certType === 'capstone') {
       if (!hasCapstone) {
         if (onOpenCapstone) {
           onClose();
@@ -650,7 +655,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   };
 
   // Helper: render a single module row for the full-width transcript table
-  const renderModuleRow = (m: (typeof MODULES_DATA)[0], globalIdx: number, localIdx: number) => (
+  const completedIds = progress.completedModules || [];
+  const completedCredits = displayModules.filter((m) => completedIds.includes(m.id)).length;
+  const renderModuleRow = (m: (typeof MODULES_DATA)[0], globalIdx: number, localIdx: number) => {
+    const isDone = completedIds.includes(m.id);
+    return (
     <tr key={m.id} style={{ backgroundColor: localIdx % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
       <td style={{ padding: '4px 8px', fontFamily: 'monospace', color: '#334155', fontWeight: 800, textAlign: 'center', borderRight: '1px solid #cbd5e1', fontSize: '13px', width: '42px' }}>
         {globalIdx}
@@ -660,13 +669,14 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         <span style={{ display: 'block', fontSize: '11px', color: '#475569', fontWeight: 500, marginTop: '1px' }}>{m.subtitle}</span>
       </td>
       <td style={{ padding: '4px 8px', textAlign: 'center', fontWeight: 700, color: '#0f172a', borderLeft: '1px solid #cbd5e1', fontSize: '12.5px', width: '70px' }}>
-        {en ? '1 Credit' : '1 JP'}
+        {isDone ? (en ? '1 Credit' : '1 JP') : '-'}
       </td>
       <td style={{ padding: '4px 8px', textAlign: 'center', borderLeft: '1px solid #cbd5e1', width: '80px', fontWeight: 700, color: '#0f172a', fontSize: '11.5px', letterSpacing: '0.03em' }}>
-        {en ? 'PASSED' : 'LULUS'}
+        {isDone ? (en ? 'PASSED' : 'LULUS') : (en ? 'NOT YET' : 'BELUM')}
       </td>
     </tr>
-  );
+    );
+  };
 
   const totalPages = 1 + 1 + (part2Modules.length > 0 ? 1 : 0) + (part3Modules.length > 0 ? 1 : 0);
 
@@ -780,11 +790,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 </div>
               )}
 
-              {/* Tier 2 Mentor & Capstone Prerequisites Info Box */}
-              {hasTier2 && (
+              {/* CAAI (capstone) certificate prerequisites */}
+              {certType === 'capstone' && (
                 <div className="space-y-2.5 pt-2">
                   <span className="font-black text-slate-500 dark:text-slate-400 text-[10.5px] uppercase tracking-wider block">
-                    {en ? 'Tier 2 VIP Master Certification Requirements:' : 'Syarat Sertifikasi Tier 2 VIP Master:'}
+                    {en ? 'CAAI Certificate Requirements:' : 'Syarat Sertifikat CAAI:'}
                   </span>
                   
                   {/* Mentor Requirement */}
@@ -923,9 +933,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
               <button
                 type="submit"
-                disabled={isIssuing || (hasTier2 && certType === 'capstone' && progress.capstoneStatus !== 'approved')}
+                disabled={isIssuing || (certType === 'capstone' && progress.capstoneStatus !== 'approved')}
                 className={`w-full py-3.5 rounded-2xl font-black text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 mt-3 ${
-                  hasTier2 && certType === 'capstone' && progress.capstoneStatus !== 'approved'
+                  certType === 'capstone' && progress.capstoneStatus !== 'approved'
                     ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed border border-slate-300 dark:border-slate-700'
                     : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md cursor-pointer'
                 }`}
@@ -934,7 +944,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 <span>
                   {isIssuing
                     ? (en ? 'Loading UUID...' : 'Memuat UUID...')
-                    : hasTier2 && certType === 'capstone' && progress.capstoneStatus !== 'approved'
+                    : certType === 'capstone' && progress.capstoneStatus !== 'approved'
                     ? (en ? 'Awaiting Mentor Capstone Approval' : 'Menunggu Approval Capstone dari Mentor')
                     : (en ? 'Issue Certificate & Transcript' : 'Terbitkan Certificate & Transkrip')}
                 </span>
@@ -1213,9 +1223,13 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                     <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed mt-3">
                       {en ? (
-                        <>has successfully completed all <strong>{displayModules.length} AI Navigator Learning Modules ({displayModules.length} Credits)</strong>{certType === 'capstone' ? ' and official Capstone Project assessment' : ''} with distinction <strong className="text-emerald-700">PASSED</strong>.</>
+                        certType === 'capstone'
+                        ? <>has successfully completed the official <strong>Capstone Project assessment</strong> of the AI Navigator program with distinction <strong className="text-emerald-700">PASSED</strong>.</>
+                        : <>has successfully completed all <strong>{displayModules.length} AI Navigator Learning Modules ({displayModules.length} Credits)</strong> with distinction <strong className="text-emerald-700">PASSED</strong>.</>
                       ) : (
-                        <>telah berhasil menyelesaikan seluruh <strong>{displayModules.length} Modul Pembelajaran AI Navigator ({displayModules.length} JP)</strong>{certType === 'capstone' ? ' serta pengujian Capstone Project resmi' : ''} dengan predikat <strong className="text-emerald-700">LULUS</strong>.</>
+                        certType === 'capstone'
+                        ? <>telah berhasil menyelesaikan <strong>pengujian Capstone Project resmi</strong> program AI Navigator dengan predikat <strong className="text-emerald-700">LULUS</strong>.</>
+                        : <>telah berhasil menyelesaikan seluruh <strong>{displayModules.length} Modul Pembelajaran AI Navigator ({displayModules.length} JP)</strong> dengan predikat <strong className="text-emerald-700">LULUS</strong>.</>
                       )}
                     </p>
 
@@ -1310,7 +1324,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   ) : (
                     <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                        <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{displayModules.length} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                        <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
                         <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
                         <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
                         <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
@@ -1399,7 +1413,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   ) : (
                     <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                        <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{displayModules.length} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                        <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
                         <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
                         <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
                         <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
@@ -1483,7 +1497,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   {/* Summary & Legal Verification Footer */}
                   <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                      <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{displayModules.length} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                      <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
                       <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
                       <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
                       <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>

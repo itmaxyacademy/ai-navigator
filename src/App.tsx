@@ -1296,7 +1296,6 @@ export default function App() {
     const userTier = progress.userTier || 'free';
     const maxModuleForTier = progress.maxAllowedModuleId || (userTier === 'tier2' ? MODULES_DATA.length : userTier === 'tier1' ? 10 : 3);
     const completedCount = progress.completedModules.filter((id) => id <= maxModuleForTier).length;
-    const hasCapstoneSubmitted = Boolean(progress.capstoneSubmission || (progress.capstoneTitle && progress.capstoneUrl));
     const nextId = selectedModuleId + 1;
 
     if (nextId > MODULES_DATA.length || !canAccessModule(nextId)) {
@@ -1304,11 +1303,9 @@ export default function App() {
         setExpiredModalOpen(true);
       } else if (completedCount >= maxModuleForTier && userTier !== 'free') {
         setActiveTab('path');
-        if (userTier === 'tier2' && !hasCapstoneSubmitted) {
-          setCapstoneModalOpen(true);
-        } else {
-          setCertificateOpen(true);
-        }
+        // Finishing all modules earns the Completion certificate (the CAAI one comes from the capstone).
+        setSelectedCertType('completion');
+        setCertificateOpen(true);
       } else {
         setTargetUpgradeModuleId(Math.min(nextId, MODULES_DATA.length));
         setUpgradeModalOpen(true);
@@ -1489,6 +1486,7 @@ export default function App() {
   }, []);
   const handleOpenCertificateFromMilestone = useCallback(() => {
     setMilestoneModalState((prev) => ({ ...prev, isOpen: false }));
+    setSelectedCertType('completion');
     setCertificateOpen(true);
   }, []);
 
@@ -1579,7 +1577,7 @@ export default function App() {
         activeTab={activeTab === 'module' ? 'path' : activeTab}
         onSelectTab={handleSelectTab}
         onLogout={handleLogout}
-        onOpenCertificate={allModulesCompleted ? () => handleOpenCertificateModal() : handleOpenCertificateSection}
+        onOpenCertificate={allModulesCompleted ? () => handleOpenCertificateModal('completion') : handleOpenCertificateSection}
         onOpenStreakModal={handleOpenStreakModal}
         onOpenAchievements={handleOpenAchievements}
         onOpenUpgradeModal={handleOpenUpgradeModal}
@@ -1808,6 +1806,7 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   setExpiredModalOpen(false);
+                  setSelectedCertType('completion');
                   setCertificateOpen(true);
                 }}
                 className="w-full min-h-[44px] py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-2"

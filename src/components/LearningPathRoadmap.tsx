@@ -552,11 +552,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
       origin: { y: 0.5 }
     });
 
-    const hasCapstoneSubmitted = Boolean(progress.capstoneSubmission || (progress.capstoneTitle && progress.capstoneUrl));
-    if (hasTier2 && !hasCapstoneSubmitted && onOpenCapstoneModal) {
-      onOpenCapstoneModal();
-    } else if (onOpenCertificateModal) {
-      onOpenCertificateModal();
+    if (onOpenCertificateModal) {
+      onOpenCertificateModal('completion');
     } else {
       setShowGraduationModal(true);
     }
@@ -1260,44 +1257,13 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                             ? 'The entire curriculum is complete. You can print your accredited digital certificate and academic transcript.'
                             : 'Seluruh kurikulum telah selesai. Anda dapat mencetak sertifikat digital dan transkrip akademik terakreditasi.')
                         : (en
-                            ? `Complete ${requiredModulesCount - completedCount} remaining modules to unlock your digital certificate and academic transcript.`
-                            : `Selesaikan ${requiredModulesCount - completedCount} modul tersisa untuk membuka penerbitan sertifikat digital dan transkrip akademik.`)}
+                            ? 'Finish all modules for the Completion certificate, or get your capstone approved for the CAAI certificate.'
+                            : 'Selesaikan semua modul untuk Sertifikat Penyelesaian, atau dapatkan persetujuan capstone untuk Sertifikat CAAI.')}
                     </p>
                   </div>
                 </div>
 
-                {isFullyCompleted ? (
-                  <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleGraduationClick()}
-                      className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
-                    >
-                      <Award className="w-4 h-4" />
-                      <span>
-                        {hasTier2
-                          ? isCapApproved
-                            ? (en ? 'Print CAAI Certificate' : 'Cetak Sertifikat CAAI')
-                            : (en ? 'Download Completion Certificate (20 JP)' : 'Unduh Sertifikat Completion (20 JP)')
-                          : (en ? 'Download Certificate & Transcript (10 JP)' : 'Unduh Sertifikat & Transkrip (10 JP)')}
-                      </span>
-                    </button>
-
-                    {canSubmitCapstone && !isCapApproved && onOpenCapstoneModal && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenCapstoneModal()}
-                        className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs hover:border-[#94A3B8] transition-colors cursor-pointer"
-                      >
-                        {isCapRevision
-                          ? (en ? 'Revise Capstone' : 'Perbaiki Capstone')
-                          : isCapInReview
-                          ? (en ? 'Capstone Review Status' : 'Status Review Capstone')
-                          : (en ? 'Submit CAAI Capstone' : 'Kumpulkan Capstone CAAI')}
-                      </button>
-                    )}
-                  </div>
-                ) : userTier === 'free' && onOpenUpgradeModal ? (
+                {userTier === 'free' && onOpenUpgradeModal && (
                   <button
                     type="button"
                     onClick={() => onOpenUpgradeModal(4)}
@@ -1306,37 +1272,102 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                     <Lock className="w-3.5 h-3.5" />
                     <span>{t('roadmap.certUpgradeBtn')}</span>
                   </button>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
-                    {canSubmitCapstone && onOpenCapstoneModal && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenCapstoneModal()}
-                        className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
-                      >
-                        <Award className="w-3.5 h-3.5" />
-                        <span>
-                          {isCapApproved
-                            ? (en ? 'Capstone Approved' : 'Capstone Disetujui')
-                            : isCapRevision
-                            ? (en ? 'Revise Capstone' : 'Perbaiki Capstone')
-                            : isCapInReview
-                            ? (en ? 'Capstone Review Status' : 'Status Review Capstone')
-                            : (en ? 'Submit CAAI Capstone' : 'Kumpulkan Capstone CAAI')}
-                        </span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={handleGraduationClick}
-                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8] font-bold text-xs inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <Lock className="w-3.5 h-3.5" />
-                      <span>{t('roadmap.certLockedBtn')}</span>
-                    </button>
-                  </div>
                 )}
               </div>
+
+              {userTier !== 'free' && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {/* 1. Completion certificate: finish every module */}
+                  <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-col gap-3">
+                    <div className="space-y-1">
+                      <span className="text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8]">
+                        {en ? 'Certificate 1' : 'Sertifikat 1'}
+                      </span>
+                      <h4 className="text-sm font-bold text-[#17212F] dark:text-white">
+                        {en ? 'Certificate of Completion' : 'Sertifikat Penyelesaian'}
+                      </h4>
+                      <p className="text-xs text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
+                        {isFullyCompleted
+                          ? (en ? 'All modules are complete. Your certificate and transcript are ready.' : 'Semua modul selesai. Sertifikat dan transkrip Anda siap dicetak.')
+                          : (en ? `Finish all ${requiredModulesCount} modules (${completedCount}/${requiredModulesCount} done).` : `Selesaikan seluruh ${requiredModulesCount} modul (${completedCount}/${requiredModulesCount} selesai).`)}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleGraduationClick()}
+                      className={`mt-auto min-h-[44px] px-4 py-2.5 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                        isFullyCompleted
+                          ? 'bg-[#FFB034] hover:bg-amber-400 text-[#17212F]'
+                          : 'bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#475569] dark:text-[#C0CAD8]'
+                      }`}
+                    >
+                      {isFullyCompleted ? <Award className="w-4 h-4" /> : <Lock className="w-3.5 h-3.5" />}
+                      <span>
+                        {isFullyCompleted
+                          ? (en ? 'Download Completion Certificate' : 'Unduh Sertifikat Penyelesaian')
+                          : t('roadmap.certLockedBtn')}
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* 2. CAAI certificate: capstone approved by mentor (no module requirement) */}
+                  {canSubmitCapstone && onOpenCapstoneModal && (
+                    <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-col gap-3">
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8]">
+                          {en ? 'Certificate 2' : 'Sertifikat 2'}
+                        </span>
+                        <h4 className="text-sm font-bold text-[#17212F] dark:text-white">
+                          {en ? 'CAAI Certificate (Capstone)' : 'Sertifikat CAAI (Capstone)'}
+                        </h4>
+                        <p className="text-xs text-[#475569] dark:text-[#C0CAD8] leading-relaxed">
+                          {isCapApproved
+                            ? (en ? 'Your capstone is approved by the mentor. You can print your CAAI certificate now.' : 'Capstone Anda disetujui mentor. Sertifikat CAAI siap dicetak.')
+                            : isCapRevision
+                            ? (en ? 'Your mentor asked for revisions. Update and resubmit your capstone.' : 'Mentor meminta revisi. Perbaiki dan kumpulkan ulang capstone Anda.')
+                            : isCapInReview
+                            ? (en ? 'Your capstone is being reviewed. The certificate unlocks once it is approved.' : 'Capstone Anda sedang direview. Sertifikat terbuka setelah disetujui mentor.')
+                            : (en ? 'Submit your capstone anytime, no need to finish the modules first. The certificate unlocks after mentor approval.' : 'Kumpulkan capstone kapan saja, tanpa harus menyelesaikan modul dulu. Sertifikat terbuka setelah disetujui mentor.')}
+                        </p>
+                      </div>
+                      {isCapApproved ? (
+                        <div className="mt-auto flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => onOpenCertificateModal?.('capstone')}
+                            className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                          >
+                            <Award className="w-4 h-4" />
+                            <span>{en ? 'Print CAAI Certificate' : 'Cetak Sertifikat CAAI'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onOpenCapstoneModal()}
+                            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] text-[#17212F] dark:text-white font-bold text-xs cursor-pointer"
+                          >
+                            {en ? 'View Capstone' : 'Lihat Capstone'}
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onOpenCapstoneModal()}
+                          className="mt-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 text-[#17212F] font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                        >
+                          <Award className="w-4 h-4" />
+                          <span>
+                            {isCapRevision
+                              ? (en ? 'Revise Capstone' : 'Perbaiki Capstone')
+                              : isCapInReview
+                              ? (en ? 'Capstone Review Status' : 'Status Review Capstone')
+                              : (en ? 'Submit CAAI Capstone' : 'Kumpulkan Capstone CAAI')}
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {canSubmitCapstone && (capTitle || isCapApproved || isCapInReview || isCapRevision) && (
                 <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#C0CAD8]">
