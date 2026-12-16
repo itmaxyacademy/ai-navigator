@@ -161,8 +161,8 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="relative bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-lg my-8 text-[#17212F] dark:text-[#F1F5F9]">
+    <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex p-3 sm:p-4 overflow-y-auto overscroll-contain">
+      <div className="relative bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-2xl w-full p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-lg m-auto text-[#17212F] dark:text-[#F1F5F9]">
         {/* Close Button (Min 44x44px touch target) */}
         <button
           onClick={onClose}
@@ -173,7 +173,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
         </button>
 
         {/* Header */}
-        <div className="text-center space-y-2">
+        <div className="text-center space-y-2 pt-10 sm:pt-0">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
             <Award className="w-4 h-4 text-[#A94F00] dark:text-amber-400" />
             <span>{en ? `CAAI Certification & Capstone Project: ${isTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Basic'}` : `Sertifikasi CAAI & Capstone Project: ${isTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Basic'}`}</span>
