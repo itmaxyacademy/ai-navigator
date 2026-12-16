@@ -288,188 +288,173 @@
     }
   },
   "capstoneBank": {
-    "rag-customer-support": {
-      "id": "rag-customer-support",
-      "title": "AI Customer Support & RAG Knowledge Base Automation",
-      "category": "E-Commerce & SaaS Support",
-      "difficulty": "Intermediate",
-      "description": "Build a Retrieval-Augmented Generation (RAG) AI assistant that accurately answers customer inquiries based on company SOPs, FAQs, and product catalogs without hallucinations.",
-      "objectives": [
-        "Create a knowledge base document processing pipeline (PDF/Markdown)",
-        "Configure vector embeddings and a retrieval database",
-        "Integrate RCTF-A grounding prompts to ensure factual responses"
-      ],
-      "recommendedTools": [
-        "Gemini 1.5 Pro / GPT-4o",
-        "LangChain / LlamaIndex",
-        "ChromaDB / Pinecone",
-        "Streamlit / Next.js"
-      ],
-      "deliverables": [
-        "GitHub Repository / Demo App",
-        "Knowledge Base & Prompt SOP Document",
-        "Response Accuracy Evaluation Report (PDF)"
-      ]
-    },
-    "marketing-content-engine": {
-      "id": "marketing-content-engine",
-      "title": "AI Marketing & Content Personalization Engine",
-      "category": "Digital Marketing & Growth",
+    "social-media-planner": {
+      "id": "social-media-planner",
+      "title": "1-Month Social Media Plan with AI",
+      "category": "Marketing & Content",
       "difficulty": "Beginner",
-      "description": "Automated omnichannel promotional content generation system (Instagram copywriting, TikTok/Reels video scripts, email blast subjects & bodies) using the RCTF-A prompt framework and a consistent brand voice.",
+      "description": "Create a 30-day posting schedule for your business or account: content ideas, Instagram captions, and short video scripts. Just ask the AI using the RCTF-A format, no design skills needed.",
       "objectives": [
-        "Design a modular prompt system for multi-channel copy generation",
-        "Automate A/B testing variations for ad content",
-        "Integrate n8n or Make.com automation workflows"
+        "Write RCTF-A prompts so AI output matches your brand voice",
+        "Produce a 30-day schedule of ideas, captions, and video scripts",
+        "Check and polish AI results before using them (Diligence principle)"
       ],
       "recommendedTools": [
-        "Claude Projects & Artifacts",
-        "ChatGPT Canvas",
-        "Google Flow",
-        "Gemini Workspace"
+        "ChatGPT / Claude / Gemini",
+        "Google Docs or Sheets"
       ],
       "deliverables": [
-        "RCTF-A Prompt Framework Templates",
-        "10 Sample Campaign Content Variations",
-        "Marketing Workflow Strategy Document"
+        "30-day content schedule table (Docs/Sheets)",
+        "The RCTF-A prompt you used",
+        "5 sample final captions"
       ]
     },
-    "financial-report-analyzer": {
-      "id": "financial-report-analyzer",
-      "title": "Automated Financial Report Analyzer & Summary AI",
-      "category": "Finance & Corporate Strategy",
-      "difficulty": "Advanced",
-      "description": "An AI agent to analyze quarterly financial reports (PDF/Excel), detect operational cost anomalies, compare YoY growth, and compile presentation-ready executive summaries.",
+    "chat-reply-assistant": {
+      "id": "chat-reply-assistant",
+      "title": "Customer Chat Reply Assistant with AI",
+      "category": "Customer Service",
+      "difficulty": "Beginner",
+      "description": "Set up a personal AI assistant that knows your FAQs, prices, and store rules, so it can help draft customer chat replies quickly, politely, and consistently.",
       "objectives": [
-        "Extract financial tables and ratio metrics from annual report files",
-        "Compare revenue trends and identify potential liquidity risks",
-        "Automatically generate structured Executive Summaries"
+        "Compile FAQs and business rules as the assistant's source material",
+        "Create a dedicated assistant (Custom GPT, Gem, or Claude Project)",
+        "Test 10 customer questions and improve the answers"
       ],
       "recommendedTools": [
-        "Gemini 1.5 Pro (Long Context)",
-        "Python (Pandas, OpenPyXL)",
+        "Custom GPT / Gemini Gem / Claude Projects",
+        "Google Docs (for the FAQ)"
+      ],
+      "deliverables": [
+        "FAQ & business rules document",
+        "Link or screenshot of your assistant",
+        "Results of the 10-question test"
+      ]
+    },
+    "study-companion": {
+      "id": "study-companion",
+      "title": "Personal Study Tutor from Your Own Notes",
+      "category": "Education & Learning",
+      "difficulty": "Beginner",
+      "description": "Turn your notes, modules, or PDFs into a study buddy: summaries, flashcards, and practice questions. Answers come only from your own material, so they are more trustworthy.",
+      "objectives": [
+        "Upload study material to NotebookLM as a trusted source",
+        "Create a summary, flashcards, and 10 practice questions",
+        "Compare AI answers with the source to catch mistakes"
+      ],
+      "recommendedTools": [
+        "NotebookLM",
+        "ChatGPT / Gemini (for comparison)"
+      ],
+      "deliverables": [
+        "Notebook link or screenshot",
+        "1-page summary",
+        "10 practice questions with answer key"
+      ]
+    },
+    "meeting-to-actions": {
+      "id": "meeting-to-actions",
+      "title": "Meeting Summary & To-Do List with AI",
+      "category": "Work Productivity",
+      "difficulty": "Beginner",
+      "description": "Turn messy meeting notes or transcripts into tidy minutes, a task list with owners and deadlines, and a follow-up email draft.",
+      "objectives": [
+        "Build a reusable prompt template for every meeting",
+        "Extract decisions, tasks, owners, and deadlines",
+        "Draft a ready-to-send follow-up email"
+      ],
+      "recommendedTools": [
+        "ChatGPT / Claude / Gemini",
+        "Google Docs / Notion"
+      ],
+      "deliverables": [
+        "Meeting summary prompt template",
+        "Sample minutes and task list from 1 meeting",
+        "Follow-up email draft"
+      ]
+    },
+    "fair-hiring-assistant": {
+      "id": "fair-hiring-assistant",
+      "title": "Fair Job Post & CV Screening with AI",
+      "category": "HR & Recruiting",
+      "difficulty": "Intermediate",
+      "description": "Write a clear, inclusive job post, then build a fair CV scoring rubric. AI helps shortlist, but the final decision stays with a human.",
+      "objectives": [
+        "Write a job post with the inclusive PREP and RCTF-A frameworks",
+        "Build an objective, consistent CV scoring rubric",
+        "Protect applicant data and avoid bias (ethics & data-protection law)"
+      ],
+      "recommendedTools": [
+        "ChatGPT / Claude / Gemini",
+        "Google Sheets"
+      ],
+      "deliverables": [
+        "Job post draft",
+        "CV scoring rubric",
+        "Results on 3 sample CVs (fictional data)"
+      ]
+    },
+    "research-to-slides": {
+      "id": "research-to-slides",
+      "title": "From Research to Slides with AI",
+      "category": "Research & Presentation",
+      "difficulty": "Intermediate",
+      "description": "Gather sources on one topic, let AI summarize them with clear references, then turn the result into a ready-to-present deck in minutes.",
+      "objectives": [
+        "Collect 3-5 sources and summarize them in NotebookLM",
+        "Outline an 8-10 slide presentation",
+        "Build the slides in Gamma and fact-check each claim"
+      ],
+      "recommendedTools": [
+        "NotebookLM",
+        "Gamma",
+        "ChatGPT / Gemini"
+      ],
+      "deliverables": [
+        "Presentation link (Gamma/Slides)",
+        "List of sources used",
+        "Fact-check notes"
+      ]
+    },
+    "safe-ai-guideline": {
+      "id": "safe-ai-guideline",
+      "title": "Safe AI Use Guideline for Your Team",
+      "category": "AI Ethics & Safety",
+      "difficulty": "Intermediate",
+      "description": "Write an easy 1-2 page guide: what data may and may not go into AI, how to verify results, and what to do if a leak happens.",
+      "objectives": [
+        "Map AI risks at work (hallucination, bias, data leaks)",
+        "Apply the 5 AI ethics principles and data-protection rules",
+        "Write a \"do\" and \"don't\" list with incident steps"
+      ],
+      "recommendedTools": [
+        "ChatGPT / Claude / Gemini",
+        "Google Docs"
+      ],
+      "deliverables": [
+        "1-2 page guideline document",
+        "Do/don't checklist",
+        "Data-leak response flow"
+      ]
+    },
+    "no-code-app-blueprint": {
+      "id": "no-code-app-blueprint",
+      "title": "Design a Simple App Without Coding",
+      "category": "Building Products with AI",
+      "difficulty": "Advanced",
+      "description": "Bring a small app idea (such as a calculator, quiz, or tracker) to life without writing code: write the requirements as a PRD, then ask AI to build the prototype.",
+      "objectives": [
+        "Write a simple PRD: problem, users, and key features",
+        "Build a clickable prototype in Google AI Studio",
+        "Test the prototype and check safety with the 5 red flags"
+      ],
+      "recommendedTools": [
         "Google AI Studio",
-        "Markdown Exporter"
+        "Gemini / ChatGPT"
       ],
       "deliverables": [
-        "Data Analysis Script Source Code",
-        "Executive Summary Report (PDF)",
-        "Sample Input Data & Ratio Analysis"
-      ]
-    },
-    "hr-resume-screening": {
-      "id": "hr-resume-screening",
-      "title": "AI Resume Screening & Candidate Shortlisting",
-      "category": "Human Resources & Talent",
-      "difficulty": "Intermediate",
-      "description": "A candidate CV ranking system based on Job Descriptions and technical qualifications, using objective, bias-free criteria and a standardized scoring rubric output.",
-      "objectives": [
-        "Extract skills, experience, and education data from PDF resumes",
-        "Score candidate profile fit using a standardized rubric",
-        "Generate tailored interview question recommendations for each candidate"
-      ],
-      "recommendedTools": [
-        "OpenAI API / Gemini API",
-        "PDFPlumber / PyPDF",
-        "Structured JSON Output",
-        "Airtable / Google Sheets"
-      ],
-      "deliverables": [
-        "Candidate Extraction & Scoring Code",
-        "HR AI Evaluation Rubric",
-        "Comparison Report of 5 Sample CVs"
-      ]
-    },
-    "legal-contract-review": {
-      "id": "legal-contract-review",
-      "title": "AI Legal Contract Review & Risk Assessment Agent",
-      "category": "Legal & Risk Compliance",
-      "difficulty": "Advanced",
-      "description": "A cooperation agreement analysis assistant (MOU/NDA/Vendor Contract) to detect risky clauses, non-compliance with Indonesian legal regulations, and recommend alternative clause wording.",
-      "objectives": [
-        "Automated scanning of indemnity, confidentiality, and termination clauses",
-        "Clause risk level classification (Low, Medium, High Risk Matrix)",
-        "Redlining drafts and suggested wording improvements for clauses"
-      ],
-      "recommendedTools": [
-        "Claude 3.5 Sonnet",
-        "Gemini Document AI",
-        "Docx / PDF Parser",
-        "Legal Prompt Rubric"
-      ],
-      "deliverables": [
-        "Annotated Contract Audit Report",
-        "Risk Matrix Assessment Template",
-        "Legal Review Prompt Guide"
-      ]
-    },
-    "ai-code-reviewer": {
-      "id": "ai-code-reviewer",
-      "title": "AI Code Reviewer & Security Vulnerability Scanner",
-      "category": "Software Engineering & DevOps",
-      "difficulty": "Intermediate",
-      "description": "An automated Pull Request review tool for GitHub/GitLab to detect potential security vulnerabilities (OWASP Top 10), algorithm efficiency issues (Big-O), and clean code compliance automatically.",
-      "objectives": [
-        "Integrate a review bot into the CI/CD pipeline via GitHub Actions / Webhooks",
-        "Scan code for SQL Injection, XSS, and Secret Leaks",
-        "Provide efficient code refactoring suggestions along with unit tests"
-      ],
-      "recommendedTools": [
-        "GitHub Actions API",
-        "Claude Code / Qwen-Coder",
-        "Node.js / Python",
-        "ESLint"
-      ],
-      "deliverables": [
-        "GitHub Action Workflow Script",
-        "Sample PR Review & Vulnerability Report",
-        "Setup Guide & Documentation"
-      ]
-    },
-    "smart-medical-summarizer": {
-      "id": "smart-medical-summarizer",
-      "title": "Smart Clinical Notes & SOAP Record Summarizer",
-      "category": "Healthcare & Medical AI",
-      "difficulty": "Intermediate",
-      "description": "Extract doctor consultation notes and patient complaint histories into the standardized medical SOAP format (Subjective, Objective, Assessment, Plan) while preserving data privacy.",
-      "objectives": [
-        "Restructure patient complaint narratives into an organized medical SOAP format",
-        "Check basic drug interactions based on prescriptions and allergy history",
-        "Mask personal identifiers (de-identification) prior to AI processing"
-      ],
-      "recommendedTools": [
-        "Gemini Flash 1.5",
-        "Medical Terminology Prompts",
-        "FHIR Data Mapping",
-        "Vue / React UI"
-      ],
-      "deliverables": [
-        "Medical Record to SOAP Conversion System",
-        "Medical Evaluation Rubric",
-        "Data Privacy Security Report"
-      ]
-    },
-    "adaptive-learning-tutor": {
-      "id": "adaptive-learning-tutor",
-      "title": "Adaptive AI Socratic Tutor & Quiz Generator",
-      "category": "Education & EdTech",
-      "difficulty": "Beginner",
-      "description": "An interactive AI tutor using the Socratic method that avoids giving direct answers, instead guiding student logic through critical questions and generating tiered adaptive quizzes.",
-      "objectives": [
-        "Apply Socratic Dialogue prompting techniques for active learning",
-        "Build a dynamic multiple-choice question generator by subject topic",
-        "Track topic comprehension and recommend learning improvements"
-      ],
-      "recommendedTools": [
-        "OpenAI GPT-4o Mini",
-        "React / Tailwind CSS",
-        "Local Storage State",
-        "Latex Rendering"
-      ],
-      "deliverables": [
-        "Interactive AI Tutor Web App",
-        "Collection of Socratic System Prompts",
-        "User Testing Document"
+        "PRD document",
+        "Prototype app link",
+        "Test and improvement notes"
       ]
     }
   },

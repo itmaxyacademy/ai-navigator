@@ -590,9 +590,9 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
               <Info className="w-4 h-4 text-[#A94F00] dark:text-amber-400 shrink-0 mt-0.5" />
               <p className="text-[11px] leading-relaxed">
                 {en ? (
-                  <>Pick an industry case study topic from the <strong>Capstone Bank</strong> below if you don't have one yet or haven't been assigned by a mentor. Click <strong>"Select Topic"</strong> to auto-fill the submission form.</>
+                  <>Not sure where to start? Pick a project idea from the <strong>Capstone Bank</strong> below. All of them are beginner-friendly, need no coding, and use tools you learned in the modules. Click <strong>"Select Topic"</strong> to auto-fill the submission form.</>
                 ) : (
-                  <>Pilih salah satu topik studi kasus industri dari <strong>Bank Capstone</strong> di bawah ini jika Anda belum memiliki topik sendiri atau belum ditentukan oleh mentor. Klik <strong>"Pilih Topik Ini"</strong> untuk otomatis mengisinya ke formulir pengajuan.</>
+                  <>Bingung mau mulai dari mana? Pilih satu ide proyek dari <strong>Bank Capstone</strong> di bawah ini. Semuanya bisa dikerjakan pemula tanpa coding, memakai alat yang sudah Anda pelajari di modul. Klik <strong>"Pilih Topik Ini"</strong> untuk otomatis mengisinya ke formulir pengajuan.</>
                 )}
               </p>
             </div>
@@ -622,7 +622,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                               ? 'bg-amber-50 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
                               : 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300'
                           }`}>
-                            {item.difficulty}
+                            {en ? item.difficulty : ({ Beginner: 'Pemula', Intermediate: 'Menengah', Advanced: 'Mahir' } as const)[item.difficulty]}
                           </span>
                         </div>
                         <h4 className="font-extrabold text-sm text-slate-900 dark:text-white leading-tight">
@@ -651,21 +651,29 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] bg-slate-200/50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80">
                       <div>
                         <span className="font-bold text-[#A94F00] dark:text-amber-400 block mb-0.5">
-                          {en ? 'Key Objectives:' : 'Objektif Utama:'}
+                          {en ? 'What You Will Do:' : 'Yang Akan Anda Kerjakan:'}
                         </span>
                         <ul className="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-0.5 text-[10.5px]">
-                          {item.objectives.slice(0, 2).map((obj, i) => (
-                            <li key={i} className="truncate">{obj}</li>
+                          {item.objectives.map((obj, i) => (
+                            <li key={i}>{obj}</li>
                           ))}
                         </ul>
                       </div>
                       <div>
                         <span className="font-bold text-cyan-700 dark:text-cyan-400 block mb-0.5">
-                          {en ? 'Recommended Tools:' : 'Rekomendasi Tools:'}
+                          {en ? 'Tools You Will Use:' : 'Alat yang Dipakai:'}
                         </span>
                         <p className="text-slate-600 dark:text-slate-300 text-[10.5px]">
                           {item.recommendedTools.join(', ')}
                         </p>
+                        <span className="font-bold text-emerald-700 dark:text-emerald-400 block mt-2 mb-0.5">
+                          {en ? 'What You Submit:' : 'Yang Dikumpulkan:'}
+                        </span>
+                        <ul className="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-0.5 text-[10.5px]">
+                          {item.deliverables.map((d, i) => (
+                            <li key={i}>{d}</li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   </div>
