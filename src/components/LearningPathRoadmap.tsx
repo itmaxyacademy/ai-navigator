@@ -368,6 +368,8 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
 
   const userTier = progress.userTier || 'free';
   const hasTier2 = isLocalDevEnv || Boolean(progress.hasTier2 || progress.paidTiers?.includes('tier2') || userTier === 'tier2');
+  // Capstone can be submitted by any paid tier at any progress; only the certificate needs all modules.
+  const canSubmitCapstone = hasTier2 || Boolean(progress.hasTier1 || progress.paidTiers?.includes('tier1') || userTier === 'tier1');
   const { canAccessModule } = useTierAccess(userTier, progress.maxAllowedModuleId, progress.isExpired);
   const [selectedNodeModuleId, setSelectedNodeModuleId] = useState<number | null>(null);
   const selectedNodeModule = useMemo(
@@ -1281,7 +1283,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                       </span>
                     </button>
 
-                    {hasTier2 && !isCapApproved && onOpenCapstoneModal && (
+                    {canSubmitCapstone && !isCapApproved && onOpenCapstoneModal && (
                       <button
                         type="button"
                         onClick={() => onOpenCapstoneModal()}
@@ -1306,7 +1308,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   </button>
                 ) : (
                   <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
-                    {hasTier2 && onOpenCapstoneModal && (
+                    {canSubmitCapstone && onOpenCapstoneModal && (
                       <button
                         type="button"
                         onClick={() => onOpenCapstoneModal()}
@@ -1336,7 +1338,7 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                 )}
               </div>
 
-              {hasTier2 && (capTitle || isCapApproved || isCapInReview || isCapRevision) && (
+              {canSubmitCapstone && (capTitle || isCapApproved || isCapInReview || isCapRevision) && (
                 <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#C0CAD8]">
                   <span>
                     {en ? 'Capstone Project:' : 'Proyek Capstone:'}{' '}

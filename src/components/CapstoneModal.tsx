@@ -46,7 +46,9 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const completedModulesCount = (progress?.completedModules || []).length;
-  const isProgress100 = completedModulesCount >= 20;
+  const isTier2 = Boolean(progress?.hasTier2 || progress?.paidTiers?.includes('tier2') || progress?.userTier === 'tier2');
+  const requiredModules = isTier2 ? 20 : 10;
+  const isProgress100 = completedModulesCount >= requiredModules;
 
   // Sync state whenever modal opens or progress changes
   useEffect(() => {
@@ -174,7 +176,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
             <Award className="w-4 h-4 text-[#A94F00] dark:text-amber-400" />
-            <span>{en ? 'CAAI Certification & Capstone Project: Tier 2 VIP Master' : 'Sertifikasi CAAI & Capstone Project: Tier 2 VIP Master'}</span>
+            <span>{en ? `CAAI Certification & Capstone Project: ${isTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Basic'}` : `Sertifikasi CAAI & Capstone Project: ${isTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Basic'}`}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -352,9 +354,9 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                   </span>
                   <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                     {en ? (
-                      <>You have completed <strong>{completedModulesCount}/20 modules</strong>. You can already submit your Capstone Project for mentor review and grading, while certificate printing unlocks after completing all 20 modules.</>
+                      <>You have completed <strong>{completedModulesCount}/{requiredModules} modules</strong>. You can already submit your Capstone Project for mentor review and grading, while certificate printing unlocks after completing all {requiredModules} modules.</>
                     ) : (
-                      <>Progres modul Anda saat ini <strong>{completedModulesCount}/20 modul</strong>. Anda sudah bisa mengumpulkan Capstone Project sekarang agar ditinjau dan dinilai Mentor di CMS, sedangkan cetak sertifikat tetap dibuka setelah 20 modul selesai.</>
+                      <>Progres modul Anda saat ini <strong>{completedModulesCount}/{requiredModules} modul</strong>. Anda sudah bisa mengumpulkan Capstone Project sekarang agar ditinjau dan dinilai Mentor di CMS, sedangkan cetak sertifikat tetap dibuka setelah {requiredModules} modul selesai.</>
                     )}
                   </p>
                 </div>
@@ -476,7 +478,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                   <span>
                     {isProgress100
                       ? (en ? 'Project Approved • Close & Ready to Print Certificate' : 'Proyek Disetujui • Tutup & Siap Cetak Sertifikat')
-                      : (en ? 'Project Approved • Complete 20 Modules to Print Certificate' : 'Proyek Disetujui • Selesaikan 20 Modul untuk Cetak Sertifikat')}
+                      : (en ? `Project Approved • Complete ${requiredModules} Modules to Print Certificate` : `Proyek Disetujui • Selesaikan ${requiredModules} Modul untuk Cetak Sertifikat`)}
                   </span>
                 </button>
               ) : (

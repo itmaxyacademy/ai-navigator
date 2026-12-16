@@ -1394,20 +1394,9 @@ export default function App() {
   }, []);
 
   const handleOpenCapstoneModal = useCallback(() => {
-    const completedCount = (progress.completedModules || []).length;
-    const requiredCount = 20;
-    if (completedCount < requiredCount) {
-      setAppNotice({
-        title: language === 'en' ? 'Capstone Project Submission Locked' : 'Pengumpulan Capstone Project Terkunci',
-        message:
-          language === 'en'
-            ? `Complete all ${requiredCount} learning modules (100%) first. Current progress: ${completedCount}/${requiredCount} modules (${Math.round((completedCount / requiredCount) * 100)}%).`
-            : `Selesaikan seluruh ${requiredCount} modul pembelajaran (100%) terlebih dahulu. Progres Anda saat ini: ${completedCount}/${requiredCount} modul (${Math.round((completedCount / requiredCount) * 100)}%).`,
-      });
-      return;
-    }
+    // Capstone can be submitted anytime; only the certificate requires 20/20 modules.
     setCapstoneModalOpen(true);
-  }, [progress.completedModules]);
+  }, []);
   const handleCloseCapstoneModal = useCallback(() => setCapstoneModalOpen(false), []);
 
   const handleOpenInvoiceModal = useCallback(() => setInvoiceModalOpen(true), []);
