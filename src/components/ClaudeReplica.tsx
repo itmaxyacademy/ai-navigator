@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Sparkles,
   Search,
   PanelLeft,
   Folder,
@@ -25,7 +24,6 @@ import {
   Plug,
   Volume2,
   Lock,
-  Sparkle,
 } from 'lucide-react';
 import { ReplicaModalShell } from './ReplicaModalShell';
 import { useReplicaToast } from './simulators/useReplicaToast';
@@ -516,7 +514,6 @@ export const ClaudeReplica: React.FC = () => {
                   className="font-semibold text-sm flex items-center gap-2 min-h-[44px] sm:min-h-[36px]"
                   style={{ color: 'var(--cds-text-primary)' }}
                 >
-                  <Sparkles className="w-4 h-4" style={{ color: 'var(--cds-clay)' }} />
                   <span>Claude</span>
                 </button>
                 <button
@@ -865,7 +862,6 @@ export const ClaudeReplica: React.FC = () => {
                   <div className="my-auto max-w-[656px] w-full mx-auto space-y-6 py-6">
                     <div className="text-center space-y-2">
                       <div className="inline-flex items-center gap-2.5">
-                        <Sparkle className="w-6 h-6" style={{ color: 'var(--cds-clay)' }} />
                         <h1
                           className="text-2xl sm:text-[34px] font-light tracking-tight"
                           style={{ fontFamily: 'var(--cds-font-voice)' }}

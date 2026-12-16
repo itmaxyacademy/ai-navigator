@@ -110,7 +110,7 @@ export const MODULES_PART_1: CourseModule[] = [
             y: 50,
             title: 'AI Generatif',
             description: 'Menyusun teks, gambar, audio, atau kode baru berdasarkan pola distribusi data pelatihan.',
-            iconName: 'Sparkles',
+            iconName: 'Wand2',
             tag: 'Konsep 2',
           },
           {
@@ -994,7 +994,7 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
     slug: 'rctf-a-prompting',
     title: 'RCTF-A Prompting',
     subtitle: 'Formula Role, Context, Task, Format, dan Action/Aim Beserta Simulator Wajib',
-    icon: 'Sparkles',
+    icon: 'PenTool',
     badge: 'Tier 1 • Modul 7',
     estimatedMinutes: 30,
     content: {
@@ -1310,7 +1310,7 @@ Waspadai **Ethics Washing** (slogan etis tanpa wewenang audit, contoh: *Google A
     slug: 'gemini-environment',
     title: 'Gemini Environment',
     subtitle: 'Workspace, Canvas, Gems/Skills, Deep Research, Deep Think, Live & Simulator',
-    icon: 'Sparkles',
+    icon: 'Globe',
     badge: 'Tier 1 • Modul 9',
     estimatedMinutes: 30,
     content: {

@@ -4,7 +4,7 @@ import { getTodayChallengeSet, DailyChallengeSet, DailyQuestion } from '../data/
 import { localizeDailySet, useContentLocale } from '../i18n/contentRegistry';
 import { antiCopyHandlers } from '../lib/antiCopy';
 import { 
-  Flame, CheckCircle2, XCircle, Sparkles, 
+  Flame, CheckCircle2, XCircle, 
   HelpCircle, ArrowRight, Clock, ShieldCheck
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -416,7 +416,6 @@ export const DailyChallengeWidget: React.FC<DailyChallengeWidgetProps> = React.m
                 className="animate-fadeIn mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 text-xs text-amber-900 dark:text-amber-200 space-y-1"
               >
                 <div className="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                   <span>{en ? 'Explanation:' : 'Pembahasan Penjelasan:'}</span>
                 </div>
                 <p className="leading-relaxed text-xs text-slate-700 dark:text-slate-300 break-words">

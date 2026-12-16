@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { LEARNING_TIPS, LearningTip } from '../data/learningTips';
 import { 
-  Lightbulb, Sparkles, Copy, Check, Bookmark, BookmarkCheck, 
+  Lightbulb, Copy, Check, Bookmark, BookmarkCheck, 
   ChevronLeft, ChevronRight, Shuffle
 } from 'lucide-react';
 import { getLocalDateString } from '../lib/gamification';
@@ -243,7 +243,7 @@ export const LearningTipsWidget: React.FC<LearningTipsWidgetProps> = React.memo(
               </>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-amber-300 dark:text-slate-950" />
+                <Lightbulb className="w-3.5 h-3.5 text-amber-300 dark:text-slate-950" />
                 <span>{en ? 'Mark Understood (+10 XP)' : 'Pahami Tip Ini (+10 XP)'}</span>
               </>
             )}

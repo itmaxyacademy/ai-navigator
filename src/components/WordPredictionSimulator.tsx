@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Dices, RefreshCw, Sparkles } from 'lucide-react';
+import { Dices, RefreshCw } from 'lucide-react';
 
 interface WordPredictionSimulatorProps {
   en?: boolean;
@@ -150,7 +150,7 @@ export const WordPredictionSimulator: React.FC<WordPredictionSimulatorProps> = (
       <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-[11px] font-bold text-[#A94F00] dark:text-[#FFC15C]">
-            <Sparkles className="w-3 h-3" aria-hidden="true" />
+            <Dices className="w-3 h-3" aria-hidden="true" />
             <span>{en ? 'Simulation' : 'Simulasi'}</span>
           </span>
           <span className="text-[11px] font-mono text-[#475569] dark:text-[#C0CAD8]">

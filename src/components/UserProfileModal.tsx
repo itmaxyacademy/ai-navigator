@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Phone, Building2, Mail, Sparkles, ArrowRight, ShieldCheck, X } from 'lucide-react';
+import { User, Phone, Building2, Mail, ArrowRight, ShieldCheck, X } from 'lucide-react';
 import { UserProgress } from '../types';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useContentLocale } from '../i18n/contentRegistry';
@@ -81,7 +81,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
         {/* Header */}
         <div className="text-center space-y-2 pt-2">
           <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mx-auto mb-1">
-            <Sparkles className="w-6 h-6" />
+            <User className="w-6 h-6" />
           </div>
           <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
             {en ? 'Complete Learning Profile' : 'Lengkapi Profil Belajar'}

@@ -289,7 +289,7 @@ export const ChatGPTReplica: React.FC = () => {
       setCanvasContent((c) => c.replace(/\s+/g, ' ').trim());
       notify(en ? 'Add final polish applied' : 'Add final polish diterapkan');
     } else if (action === 'emoji') {
-      setCanvasContent((c) => `✨ ${c} 🚀`);
+      setCanvasContent((c) => `💡 ${c} 🚀`);
       notify(en ? 'Add emojis applied' : 'Add emojis diterapkan');
     }
     if (level) {

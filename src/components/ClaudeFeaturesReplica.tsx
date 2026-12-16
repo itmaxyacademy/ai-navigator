@@ -13,7 +13,6 @@ import {
   Trash2,
   BookOpen,
   Lock,
-  Sparkles,
   Check,
   Info,
 } from 'lucide-react';
@@ -317,7 +316,7 @@ export const ClaudeFeaturesReplica: React.FC = () => {
             color: 'var(--cds-text-primary)',
           }}
         >
-          <Sparkles className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--cds-text-pro)' }} />
+          <Info className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--cds-text-pro)' }} />
           <div>
             {en ? (
               <>

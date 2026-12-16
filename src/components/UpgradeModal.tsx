@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Lock, Sparkles, Check, X, Tag, CheckCircle2 } from 'lucide-react';
+import { Lock, Check, X, Tag, CheckCircle2 } from 'lucide-react';
 import { UserTier } from '../types';
 import { verifyVoucher } from '../services/api';
 import { useEscapeKey } from '../hooks/useEscapeKey';

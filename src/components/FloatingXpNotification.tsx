@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Sparkles, Flame, Award, Zap, Trophy, CheckCircle2 } from 'lucide-react';
+import { Flame, Award, Zap, Trophy, CheckCircle2 } from 'lucide-react';
 
 export interface FloatingXpItem {
   id: string;
@@ -24,7 +24,7 @@ const XpToastCard: React.FC<{ item: FloatingXpItem; onDismiss: (id: string) => v
 
   let borderColor = 'border-indigo-400';
   let textColor = 'text-amber-300';
-  let Icon = Sparkles;
+  let Icon = Zap;
 
   if (item.type === 'xp_repeat') {
     borderColor = 'border-emerald-500';

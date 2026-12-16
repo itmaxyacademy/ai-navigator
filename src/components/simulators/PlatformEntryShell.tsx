@@ -12,7 +12,6 @@ import {
   RotateCcw,
   Search,
   Settings,
-  Sparkles,
   Terminal,
   User,
 } from 'lucide-react';
@@ -582,7 +581,6 @@ export const PlatformEntryShell: React.FC<PlatformEntryShellProps> = ({
         <div className="flex-1 p-5 flex flex-col justify-center">
           <div className="max-w-lg mx-auto w-full space-y-4 text-center">
             <div className="text-xl font-semibold flex items-center justify-center gap-2">
-              <Sparkles className="w-5 h-5" style={{ color: 'var(--gem-accent-link)' }} />
               <span>{en ? 'Where should we start?' : 'Sebaiknya kita mulai dari mana?'}</span>
             </div>
             <div

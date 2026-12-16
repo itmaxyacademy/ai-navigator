@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Sparkles,
   Code2,
   Eye,
   Send,
@@ -194,7 +193,6 @@ export const GoogleAIStudioReplica: React.FC = () => {
         style={{ backgroundColor: 'var(--ais-container)', borderColor: 'var(--ais-outline-var)' }}
       >
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4" style={{ color: 'var(--ais-link)' }} />
           <span className="font-semibold">Google AI Studio</span>
           <span className="px-2 py-0.5 rounded-full text-[11px]" style={{ backgroundColor: 'var(--ais-btn)' }}>
             Build Mode

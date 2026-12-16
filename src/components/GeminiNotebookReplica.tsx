@@ -17,7 +17,6 @@ import {
   PanelRight,
   Copy,
   Award,
-  Sparkles,
   AlertCircle,
 } from 'lucide-react';
 import { ReplicaModalShell } from './ReplicaModalShell';
@@ -212,7 +211,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         { id: 'report', label: 'Reports', desc: 'Study guide', icon: FileText },
         { id: 'flashcards', label: 'Flashcards', desc: 'Recall practice', icon: BookOpen },
         { id: 'quiz', label: 'Quiz', desc: 'Knowledge check (simulated)', icon: Award },
-        { id: 'infographic', label: 'Infographic', desc: 'Visual summary', icon: Sparkles },
+        { id: 'infographic', label: 'Infographic', desc: 'Visual summary', icon: Layers },
       ] as const)
     : ([
         { id: 'audio', label: 'Ringkasan Audio', desc: 'Podcast AI 2-host', icon: Mic },
@@ -222,7 +221,7 @@ export const GeminiNotebookReplica: React.FC = () => {
         { id: 'report', label: 'Laporan', desc: 'Panduan belajar', icon: FileText },
         { id: 'flashcards', label: 'Kartu tanya jawab', desc: 'Latihan hafalan', icon: BookOpen },
         { id: 'quiz', label: 'Kuis', desc: 'Uji pemahaman (simulasi)', icon: Award },
-        { id: 'infographic', label: 'Infografis', desc: 'Ringkasan visual', icon: Sparkles },
+        { id: 'infographic', label: 'Infografis', desc: 'Ringkasan visual', icon: Layers },
       ] as const);
 
   const SLIDES = en

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { Trophy, Award, Sparkles, CheckCircle2, ArrowRight, X } from 'lucide-react';
+import { Trophy, Award, CheckCircle2, ArrowRight, X } from 'lucide-react';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useContentLocale } from '../i18n/contentRegistry';
 

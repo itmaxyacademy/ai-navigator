@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
-  Sparkles, MessageSquare, Feather, Sparkle, Search, Bot, Share2, BrainCircuit, BookOpen,
+  MessageSquare, Feather, Search, Bot, Share2, BrainCircuit, BookOpen,
   CheckCircle2, Lock, ArrowRight, Trophy, Clock, Star, Award, Compass,
   Gift, X, ChevronRight, Check, Video, Music, Terminal, Gem,
   Download, ShieldCheck, Cpu, AlertTriangle, Layers, PenTool, Workflow, Code, Link, Wand2, Store, Globe
@@ -74,7 +74,7 @@ const PATH_GROUPS: GroupData[] = [
     solidColor: "bg-amber-500",
     borderColor: "border-amber-500/40",
     badgeBg: "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30",
-    iconName: "Sparkles",
+    iconName: "Layers",
   },
   {
     id: 4,
@@ -272,14 +272,10 @@ const CHECKPOINT_MILESTONES: CheckpointMilestone[] = [
 // Helper pemetaan ikon modul
 const getModuleIcon = (iconName: string) => {
   switch (iconName) {
-    case 'Sparkles':
-      return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
     case 'MessageSquare':
       return <MessageSquare className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-700 dark:text-emerald-300" />;
     case 'Feather':
       return <Feather className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
-    case 'Sparkle':
-      return <Sparkle className="w-6 h-6 sm:w-7 sm:h-7 text-blue-700 dark:text-blue-300" />;
     case 'Search':
       return <Search className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-800 dark:text-cyan-300" />;
     case 'Bot':
@@ -325,7 +321,7 @@ const getModuleIcon = (iconName: string) => {
     case 'Trophy':
       return <Trophy className="w-6 h-6 sm:w-7 sm:h-7 text-amber-700 dark:text-amber-300" />;
     default:
-      return <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-700 dark:text-indigo-300" />;
+      return <Cpu className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-700 dark:text-indigo-300" />;
   }
 };
 

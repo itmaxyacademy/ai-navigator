@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Flame, Sparkles, Award, CheckCircle2, ShieldCheck, X, Clock, Zap, ArrowRight, Trophy, Star
+  Flame, Award, CheckCircle2, ShieldCheck, X, Clock, Zap, ArrowRight, Trophy, Star
 } from 'lucide-react';
 import { UserProgress } from '../types';
 import { getUserLevelInfo, getLocalDateString, getDaysDifference } from '../lib/gamification';
@@ -173,7 +173,7 @@ const StreakModalComponent: React.FC<StreakModalProps> = ({
           {/* XP Rules & Rewards Section */}
           <div className="bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
             <h3 className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" /> {en ? 'XP & Streak Rules' : 'Aturan Perolehan XP & Streak'}
+              <Zap className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" /> {en ? 'XP & Streak Rules' : 'Aturan Perolehan XP & Streak'}
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">

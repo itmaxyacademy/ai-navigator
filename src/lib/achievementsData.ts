@@ -5,7 +5,7 @@ export interface BadgeDefinition {
   title: string;
   category: 'milestone';
   description: string;
-  iconName: 'Zap' | 'Trophy' | 'Flame' | 'Sparkles' | 'Target' | 'CheckCircle2' | 'Award' | 'Star' | 'Compass' | 'ShieldCheck' | 'Video' | 'Music' | 'Bot' | 'Layers';
+  iconName: 'Zap' | 'Trophy' | 'Flame' | 'Target' | 'CheckCircle2' | 'Award' | 'Star' | 'Compass' | 'ShieldCheck' | 'Video' | 'Music' | 'Bot' | 'Layers';
   gradientBg: string;
   borderColor: string;
   iconColor: string;

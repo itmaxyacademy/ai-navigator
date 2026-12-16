@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Sparkles, CheckCircle2, AlertCircle, Send, Copy, Check, ArrowRightLeft } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Send, Copy, Check, ArrowRightLeft } from 'lucide-react';
 import { generateWithGemini } from '../../services/gemini';
 import { FormattedOutput } from '../FormattedOutput';
 import { useContentLocale } from '../../i18n/contentRegistry';
@@ -372,7 +372,6 @@ export const PromptBuilderLab: React.FC<PromptBuilderLabProps> = ({ mode, onInte
     <div className="rounded-2xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] overflow-hidden shadow-sm">
       <div className="px-5 py-3.5 bg-[#F8FAFC] dark:bg-[#222D3D] border-b border-[#D7DEE7] dark:border-[#344154] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#A94F00] dark:text-[#FFC15C]" />
           <span className="text-sm font-bold text-[#17212F] dark:text-[#F1F5F9]">RCTF-A Interactive Prompt Builder</span>
         </div>
         <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/50 text-[#8A4B00] dark:text-[#FFC15C]">

@@ -33,9 +33,6 @@
   <rect x="338" y="155" width="36" height="8" rx="4" fill="#f59e0b"/>
   <rect x="338" y="175" width="36" height="50" rx="10" fill="#fde68a"/>
 
-  <!-- Golden Sparkle in header -->
-  <path d="M 375 100 Q 375 115 390 115 Q 375 115 375 130 Q 375 115 360 115 Q 375 115 375 100 Z" fill="#fbb041"/>
-
   <!-- Title -->
   <text x="256" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="4">MAXY CANVAS</text>
   

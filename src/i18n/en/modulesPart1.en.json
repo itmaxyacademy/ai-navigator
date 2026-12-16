@@ -80,7 +80,7 @@
             "y": 50,
             "title": "Generative AI",
             "description": "Produces new text, images, audio, or code based on patterns in training data distributions.",
-            "iconName": "Sparkles",
+            "iconName": "Wand2",
             "tag": "Concept 2"
           },
           {
@@ -848,7 +848,7 @@
     "slug": "rctf-a-prompting",
     "title": "RCTF-A Prompting",
     "subtitle": "Role, Context, Task, Format, and Action/Aim Formula with Mandatory Simulator",
-    "icon": "Sparkles",
+    "icon": "PenTool",
     "badge": "Tier 1 • Module 7",
     "estimatedMinutes": 30,
     "content": {
@@ -1129,7 +1129,7 @@
     "slug": "gemini-environment",
     "title": "Gemini Environment",
     "subtitle": "Workspace, Canvas, Gems/Skills, Deep Research, Deep Think, Live & Simulator",
-    "icon": "Sparkles",
+    "icon": "Globe",
     "badge": "Tier 1 • Module 9",
     "estimatedMinutes": 30,
     "content": {

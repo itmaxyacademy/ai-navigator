@@ -21,7 +21,6 @@ import {
   Search,
   Settings,
   Smartphone,
-  Sparkles,
   Trash2,
   Upload,
   UserCheck,
@@ -596,7 +595,6 @@ export const GoogleFlowReplica: React.FC = () => {
               }}
             >
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 shrink-0" style={{ color: 'var(--flow-blue)' }} />
                 <div>
                   <span className="font-bold block">Introducing Gemini Omni 1.2 Flash</span>
                   <span className="text-[11px]" style={{ color: 'var(--flow-text-muted)' }}>

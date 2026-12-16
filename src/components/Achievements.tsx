@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Award, Trophy, Flame, Sparkles, Target, CheckCircle2, ShieldCheck, Lock, Star, Zap, Compass, Filter, Check, X, ArrowUpRight,
+  Award, Trophy, Flame, Target, CheckCircle2, ShieldCheck, Lock, Star, Zap, Compass, Filter, Check, X, ArrowUpRight,
   Video, Music, Bot, Layers
 } from 'lucide-react';
 import { UserProgress } from '../types';
@@ -62,7 +62,6 @@ export const Achievements: React.FC<AchievementsProps> = ({
       case 'Zap': return <Zap {...iconProps} />;
       case 'Trophy': return <Trophy {...iconProps} />;
       case 'Flame': return <Flame {...iconProps} />;
-      case 'Sparkles': return <Sparkles {...iconProps} />;
       case 'Target': return <Target {...iconProps} />;
       case 'CheckCircle2': return <CheckCircle2 {...iconProps} />;
       case 'Award': return <Award {...iconProps} />;
@@ -204,7 +203,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
 
                 <div className="flex items-center gap-1.5">
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 flex items-center gap-1">
-                    <Sparkles className="w-2.5 h-2.5" /> +{badge.xpReward} XP
+                    <Zap className="w-2.5 h-2.5" /> +{badge.xpReward} XP
                   </span>
 
                   {isUnlocked ? (
@@ -354,7 +353,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                 onClick={handleTestConfetti}
                 className="w-full min-h-[42px] py-2.5 bg-[#FFB034] hover:bg-amber-400 text-[#17212F] text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
-                <Sparkles className="w-4 h-4" /> {en ? 'Celebrate This Badge' : 'Rayakan Lencana Ini'}
+                <Trophy className="w-4 h-4" /> {en ? 'Celebrate This Badge' : 'Rayakan Lencana Ini'}
               </button>
             )}
 

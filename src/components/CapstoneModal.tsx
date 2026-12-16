@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Award, X, Send, Info, CheckCircle2, Link2, FileText, User, Mail, Clock, AlertCircle, BookOpen, Sparkles, Check, ChevronRight, RefreshCw } from 'lucide-react';
+import { Award, X, Send, Info, CheckCircle2, Link2, FileText, User, Mail, Clock, AlertCircle, BookOpen, Check, ChevronRight, RefreshCw } from 'lucide-react';
 import { UserProgress, CapstoneSubmission } from '../types';
 import { CAPSTONE_BANK, CapstoneTopic } from '../data/capstoneBank';
 import { useEscapeKey } from '../hooks/useEscapeKey';
@@ -309,7 +309,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <BookOpen className="w-3.5 h-3.5 text-amber-400" />
             <span>{en ? 'Topic Bank' : 'Bank Topik'}</span>
           </button>
         </div>
@@ -585,7 +585,7 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
         {activeTab === 'bank' && (
           <div className="space-y-3.5 animate-fadeIn max-h-[420px] overflow-y-auto pr-1">
             <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2.5">
-              <Sparkles className="w-4 h-4 text-[#A94F00] dark:text-amber-400 shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 text-[#A94F00] dark:text-amber-400 shrink-0 mt-0.5" />
               <p className="text-[11px] leading-relaxed">
                 {en ? (
                   <>Pick an industry case study topic from the <strong>Capstone Bank</strong> below if you don't have one yet or haven't been assigned by a mentor. Click <strong>"Select Topic"</strong> to auto-fill the submission form.</>

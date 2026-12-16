@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AnimTone, ModuleAnimationScene } from '../data/moduleAnimationScenes';
 import { useContentLocale } from '../i18n/contentRegistry';
 
@@ -172,7 +172,6 @@ export const ModuleAnimationStage: React.FC<ModuleAnimationStageProps> = ({
 
       {/* Bottom Takeaway Strip */}
       <div className="rounded-lg bg-[#1A2230] border border-[#344154] px-3.5 py-2 flex items-center gap-2 text-[11px] sm:text-xs text-[#C0CAD8]">
-        <Sparkles className="w-3.5 h-3.5 text-[#FFB034] shrink-0" />
         <span className="leading-snug">{scene.footer}</span>
       </div>
     </div>

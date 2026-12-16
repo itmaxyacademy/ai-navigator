@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Sparkles,
   Search,
   Plus,
   Settings,
@@ -211,7 +210,6 @@ export const GeminiReplica: React.FC = () => {
         style={{ backgroundColor: 'var(--gem-sidebar-bg)', borderColor: 'var(--gem-divider)' }}
       >
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4" style={{ color: 'var(--gem-accent-link)' }} />
           <span className="font-semibold">Google Gemini</span>
           <span
             className="px-2 py-0.5 rounded-full text-[11px]"
