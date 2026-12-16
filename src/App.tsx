@@ -260,6 +260,24 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<'path' | 'module'>('path');
   const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
+
+  // Browser Back from a module returns to the map instead of leaving the app (no router: one history entry per open module).
+  useEffect(() => {
+    if (window.history.state?.maxyView === 'module') window.history.replaceState(null, '');
+    const onPop = () => {
+      if (window.history.state?.maxyView !== 'module') {
+        setActiveTab('path');
+        setSelectedModuleId(null);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  useEffect(() => {
+    const inModuleEntry = window.history.state?.maxyView === 'module';
+    if (activeTab === 'module' && !inModuleEntry) window.history.pushState({ maxyView: 'module' }, '');
+    if (activeTab === 'path' && inModuleEntry) window.history.back();
+  }, [activeTab]);
   const [searchQuery, setSearchQuery] = useState('');
   const [certificateOpen, setCertificateOpen] = useState(false);
   const [streakModalOpen, setStreakModalOpen] = useState(false);
