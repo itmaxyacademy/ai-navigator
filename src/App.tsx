@@ -43,6 +43,19 @@ const defaultProgress: UserProgress = {
   unlockedBadges: [],
 };
 
+const WIDGET_STATE_PREFIXES = [
+  'ai_navigator_quiz_session_v5_',
+  'ai_navigator_flipcards_v1_',
+  'ai_navigator_checkpoint_v1_',
+];
+
+// Per-learner widget state is not user-scoped: drop it whenever the account's progress is dropped.
+function clearWidgetState() {
+  Object.keys(localStorage)
+    .filter((k) => WIDGET_STATE_PREFIXES.some((p) => k.startsWith(p)))
+    .forEach((k) => localStorage.removeItem(k));
+}
+
 function resolveSubscriptionPayload(sub: Record<string, any> | undefined) {
   const rawTier = String(sub?.active_tier || sub?.tier || (sub?.is_paid ? 'tier1' : 'free')).toLowerCase();
   const paidTiers: UserTier[] = Array.isArray(sub?.paid_tiers)
@@ -330,6 +343,7 @@ export default function App() {
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(BACKUP_KEY);
         localStorage.removeItem('ai_navigator_opened_chests');
+        clearWidgetState();
       }
       sessionStorage.removeItem('ai_navigator_checkout_in_progress');
       localStorage.setItem('maxy_access_token', tokenFromUrl);
@@ -704,6 +718,7 @@ export default function App() {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(BACKUP_KEY);
     localStorage.removeItem('ai_navigator_opened_chests');
+    clearWidgetState();
     sessionStorage.clear();
 
     const isLocalDev = typeof window !== 'undefined' && (

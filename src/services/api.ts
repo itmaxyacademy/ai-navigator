@@ -10,29 +10,28 @@ function refreshAccessToken(): Promise<string | null> {
 }
 
 async function doRefreshAccessToken(): Promise<string | null> {
-  try {
-    const refreshToken = localStorage.getItem('maxy_refresh_token');
-    if (!refreshToken) return null;
+  const refreshToken = localStorage.getItem('maxy_refresh_token');
+  if (!refreshToken) return null;
+  const tokenBefore = localStorage.getItem('maxy_access_token');
 
-    const res = await fetch(`${API_BASE}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: refreshToken }),
-    });
+  // A network failure throws on purpose: callers treat it as "offline", not "session expired", so the learner is not logged out.
+  const res = await fetch(`${API_BASE}/auth/refresh`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: refreshToken }),
+  });
 
-    const data = await res.json();
-    if (data.success && data.data?.access_token) {
-      localStorage.setItem('maxy_access_token', data.data.access_token);
-      if (data.data.refresh_token) {
-        localStorage.setItem('maxy_refresh_token', data.data.refresh_token);
-      }
-      return data.data.access_token;
+  const data = await res.json();
+  if (data.success && data.data?.access_token) {
+    localStorage.setItem('maxy_access_token', data.data.access_token);
+    if (data.data.refresh_token) {
+      localStorage.setItem('maxy_refresh_token', data.data.refresh_token);
     }
-    return null;
-  } catch (err) {
-    console.error('API refreshAccessToken failed:', err);
-    return null;
+    return data.data.access_token;
   }
+  // Another tab may have rotated the refresh token first: reuse the token it stored.
+  const tokenNow = localStorage.getItem('maxy_access_token');
+  return tokenNow && tokenNow !== tokenBefore ? tokenNow : null;
 }
 
 async function fetchWithAuth(url: string, options: RequestInit = {}, customToken?: string, timeoutMs: number = 4000): Promise<Response> {
@@ -102,6 +101,7 @@ export async function fetchUserProfile(token?: string) {
 // state (new device, cleared cache, slow network) can never overwrite saved progress.
 let cloudSyncReady = false;
 let cloudCompletedCount = 0;
+let cloudXp = 0;
 
 const countCompleted = (p: Record<string, unknown> | null | undefined) =>
   Array.isArray(p?.completedModules) ? new Set(p!.completedModules as number[]).size : 0;
@@ -130,6 +130,7 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
       delete progressObj.message;
       delete progressObj.error;
       cloudCompletedCount = Math.max(cloudCompletedCount, countCompleted(progressObj));
+      cloudXp = Math.max(cloudXp, Number(progressObj.xp) || 0);
       cloudSyncReady = true;
       return progressObj;
     }
@@ -148,8 +149,9 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
 export async function saveCloudProgress(token: string, progress: Record<string, unknown>, keepalive: boolean = false): Promise<boolean> {
   const localCount = countCompleted(progress);
   if (!cloudSyncReady) return false;
-  if (localCount < cloudCompletedCount) {
-    console.warn(`[CloudSync] Skipped: local ${localCount} < cloud ${cloudCompletedCount} completed modules`);
+  const localXp = Number(progress.xp) || 0;
+  if (localCount < cloudCompletedCount || localXp < cloudXp) {
+    console.warn(`[CloudSync] Skipped: local (${localCount} modules, ${localXp} xp) behind cloud (${cloudCompletedCount}, ${cloudXp})`);
     return false;
   }
   try {
@@ -178,7 +180,10 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
     if (!res.ok && res.status !== 502) {
       console.warn(`[CloudSync] Background sync status: ${res.status}`);
     }
-    if (res.ok) cloudCompletedCount = Math.max(cloudCompletedCount, localCount);
+    if (res.ok) {
+      cloudCompletedCount = Math.max(cloudCompletedCount, localCount);
+      cloudXp = Math.max(cloudXp, localXp);
+    }
     return res.ok;
   } catch (err: unknown) {
     const error = err as { name?: string };

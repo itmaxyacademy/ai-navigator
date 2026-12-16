@@ -54,6 +54,12 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
     }
   }, [moduleId, isModuleCompleted, completedCheckpoints]);
 
+  const storedAllOpened = Boolean(deck?.cards.length) && openedIds.length >= (deck?.cards.length ?? 0);
+  // All cards were opened before but the checkpoint record is gone: re-register it, else Lanjut stays locked.
+  useEffect(() => {
+    if (storedAllOpened && !isDeckCompleted && onCompleteCheckpoint) onCompleteCheckpoint(checkpointId, 25);
+  }, [storedAllOpened, isDeckCompleted, onCompleteCheckpoint, checkpointId]);
+
   if (!deck || deck.cards.length === 0) return null;
 
   const total = deck.cards.length;

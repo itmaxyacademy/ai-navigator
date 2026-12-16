@@ -82,6 +82,13 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
     setSelectedOrigIdx(isAlreadyCompleted ? question.correctAnswer : null);
   }, [checkpointId, isAlreadyCompleted, question.correctAnswer]);
 
+  // Saved answer survived but the progress record did not (cleared/overwritten): re-register it, else Lanjut stays locked.
+  useEffect(() => {
+    if (!isAlreadyCompleted && selectedOrigIdx === question.correctAnswer) {
+      onCompleteCheckpoint(checkpointId, 25);
+    }
+  }, [isAlreadyCompleted, selectedOrigIdx, question.correctAnswer, checkpointId, onCompleteCheckpoint]);
+
   const hasAnswered = selectedOrigIdx !== null;
   const isCorrect = isAlreadyCompleted || selectedOrigIdx === question.correctAnswer;
   const isLocked = isCorrect;
