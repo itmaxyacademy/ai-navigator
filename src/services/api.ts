@@ -132,6 +132,7 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
       cloudCompletedCount = Math.max(cloudCompletedCount, countCompleted(progressObj));
       cloudXp = Math.max(cloudXp, Number(progressObj.xp) || 0);
       cloudSyncReady = true;
+      cloudSnapshot = { ...progressObj };
       return progressObj;
     }
     // Only unlock writes when the server explicitly confirms success (empty record for a new learner).
@@ -142,6 +143,56 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
   } catch (err: unknown) {
     const error = err as { name?: string };
     if (error?.name === 'AbortError') return null;
+    return null;
+  }
+}
+
+const UNION_KEYS = ['completedModules', 'completedCheckpoints', 'unlockedBadges', 'openedChests'];
+const MAX_MAP_KEYS = ['moduleScores', 'moduleRevisits', 'dailyXpHistory', 'dailyMinutesHistory'];
+const MAX_NUM_KEYS = ['xp', 'streakDays', 'currentModuleId'];
+
+// The server overwrites on POST, so merge the latest cloud copy in first (union / max, same rules as BACKEND_PROGRESS_MERGE.md).
+// shortcut: read-then-write is not atomic; saveCloudProgress re-reads after writing and retries (max 3), so only a sustained 3-way race can still lose data. Server-side merge closes it fully.
+export function mergeProgress(local: Record<string, unknown>, cloud: Record<string, unknown> | null): Record<string, unknown> {
+  if (!cloud) return local;
+  const out: Record<string, unknown> = { ...local };
+  for (const k of UNION_KEYS) {
+    const a = Array.isArray(local[k]) ? (local[k] as unknown[]) : [];
+    const b = Array.isArray(cloud[k]) ? (cloud[k] as unknown[]) : [];
+    if (a.length || b.length) out[k] = Array.from(new Set([...a, ...b]));
+  }
+  if (Array.isArray(out.completedModules)) out.completedModules = (out.completedModules as number[]).sort((x, y) => x - y);
+  for (const k of MAX_MAP_KEYS) {
+    const a = (local[k] && typeof local[k] === 'object' ? local[k] : {}) as Record<string, number>;
+    const b = (cloud[k] && typeof cloud[k] === 'object' ? cloud[k] : {}) as Record<string, number>;
+    const m: Record<string, number> = { ...a };
+    for (const [id, v] of Object.entries(b)) m[id] = Math.max(Number(m[id]) || 0, Number(v) || 0);
+    if (Object.keys(m).length) out[k] = m;
+  }
+  for (const k of MAX_NUM_KEYS) {
+    if (local[k] !== undefined || cloud[k] !== undefined) out[k] = Math.max(Number(local[k]) || 0, Number(cloud[k]) || 0);
+  }
+  return out;
+}
+
+// True when the cloud copy already holds everything in `mine` (nothing of ours was overwritten).
+function cloudCovers(cloud: Record<string, unknown>, mine: Record<string, unknown>): boolean {
+  const c = mergeProgress(cloud, mine);
+  const same = (k: string) => JSON.stringify(c[k]) === JSON.stringify(cloud[k]);
+  return UNION_KEYS.every((k) => (Array.isArray(c[k]) ? (c[k] as unknown[]).length : 0) === (Array.isArray(cloud[k]) ? (cloud[k] as unknown[]).length : 0))
+    && MAX_MAP_KEYS.every(same) && MAX_NUM_KEYS.every(same);
+}
+
+let cloudSnapshot: Record<string, unknown> | null = null;
+
+async function fetchCloudSnapshot(token: string): Promise<Record<string, unknown> | null> {
+  try {
+    const res = await fetchWithAuth(`${API_BASE}/progress`, { method: 'GET', headers: { 'Content-Type': 'application/json' } }, token);
+    if (!res.ok) return null;
+    let obj = (await res.json())?.data as Record<string, unknown> | undefined;
+    while (obj && typeof obj === 'object' && obj.data && typeof obj.data === 'object') obj = obj.data as Record<string, unknown>;
+    return obj && typeof obj === 'object' ? obj : {}; // ok but empty = new learner, not a failure
+  } catch {
     return null;
   }
 }
@@ -171,12 +222,26 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
     delete cleanProgress.userName;
     delete cleanProgress.userEmail;
 
-    const res = await fetchWithAuth(`${API_BASE}/progress`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ progress: cleanProgress }),
-      keepalive,
-    }, token, keepalive ? 10000 : 4000);
+    // Unload flushes cannot wait for a GET, so they merge with the last snapshot we saw.
+    // Normal saves verify after writing: if another tab/device overwrote us in between, merge again and rewrite (max 3 rounds).
+    let res: Response | null = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const latest = keepalive ? cloudSnapshot : await fetchCloudSnapshot(token);
+      if (!keepalive && !latest) return false; // cannot verify cloud state: keep local, retry on next change
+      const merged = mergeProgress(cleanProgress, latest);
+      cloudSnapshot = merged;
+
+      res = await fetchWithAuth(`${API_BASE}/progress`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ progress: merged }),
+        keepalive,
+      }, token, keepalive ? 10000 : 4000);
+      if (!res.ok || keepalive) break;
+      const after = await fetchCloudSnapshot(token);
+      if (!after || cloudCovers(after, merged)) break;
+    }
+    if (!res) return false;
     if (!res.ok && res.status !== 502) {
       console.warn(`[CloudSync] Background sync status: ${res.status}`);
     }
