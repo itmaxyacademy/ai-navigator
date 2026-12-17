@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Award, Menu, X, Compass, Trophy, LogOut, FileText, Moon, Sun, Languages, NotebookPen } from 'lucide-react';
+import { Award, Menu, X, Compass, Trophy, LogOut, FileText, Moon, Sun, Languages, NotebookPen, Cloud, CloudOff, Check } from 'lucide-react';
 import { UserProgress } from '../types';
 import { getUserLevelInfo } from '../lib/gamification';
 import { Tooltip } from './Tooltip';
 import { Language, translate } from '../i18n/translations';
+
+export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'unsynced' | 'offline';
 
 interface HeaderProps {
   progress: UserProgress;
@@ -22,6 +24,8 @@ interface HeaderProps {
   onOpenUserProfile?: () => void;
   onOpenNotes?: () => void;
   allModulesCompleted: boolean;
+  syncStatus?: SyncStatus;
+  onRetrySync?: () => void;
 }
 
 const HeaderComponent: React.FC<HeaderProps> = ({
@@ -41,11 +45,54 @@ const HeaderComponent: React.FC<HeaderProps> = ({
   onOpenUserProfile,
   onOpenNotes,
   allModulesCompleted,
+  syncStatus = 'idle',
+  onRetrySync,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const levelInfo = getUserLevelInfo(progress.xp);
   const userTier = progress.userTier || 'free';
   const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
+
+  // Quiet by default: a warning badge only when progress is not safely in the cloud.
+  let syncIndicator: React.ReactNode = null;
+  if (syncStatus === 'unsynced' || syncStatus === 'offline') {
+    const label = syncStatus === 'offline' ? t('sync.offline') : t('sync.unsynced');
+    syncIndicator = (
+      <button
+        type="button"
+        onClick={onRetrySync}
+        disabled={!onRetrySync}
+        aria-label={`${label}. ${t('sync.retry')}`}
+        title={t('sync.retry')}
+        className="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 text-[11px] font-bold text-[#A94F00] dark:text-[#FFC15C] transition-colors cursor-pointer whitespace-nowrap"
+      >
+        <CloudOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <span className="hidden sm:inline">{label}</span>
+      </button>
+    );
+  } else if (syncStatus === 'syncing') {
+    syncIndicator = (
+      <span
+        role="status"
+        title={t('sync.syncing')}
+        aria-label={t('sync.syncing')}
+        className="min-h-[34px] min-w-[26px] inline-flex items-center justify-center text-[#475569] dark:text-[#C0CAD8] opacity-70"
+      >
+        <Cloud className="w-4 h-4" aria-hidden="true" />
+      </span>
+    );
+  } else if (syncStatus === 'synced') {
+    syncIndicator = (
+      <span
+        role="status"
+        title={t('sync.synced')}
+        aria-label={t('sync.synced')}
+        className="min-h-[34px] min-w-[26px] inline-flex items-center justify-center text-[#13734D] dark:text-[#6EE7B7] opacity-80"
+      >
+        <Check className="w-4 h-4" aria-hidden="true" />
+      </span>
+    );
+  }
 
   return (
     <header
@@ -111,6 +158,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
 
           {/* 3. RIGHT UTILITIES (Restrained, functional controls) */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
+            {syncIndicator}
             {/* Progress summary button */}
             <Tooltip
               content={
@@ -226,6 +274,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
 
           {/* MOBILE ACTIONS */}
           <div className="flex lg:hidden items-center gap-2 shrink-0">
+            {syncIndicator}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

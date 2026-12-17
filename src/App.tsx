@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, Suspense, useRef } from 'react
 import { MODULES_DATA } from './data/modulesData';
 import { UserProgress, CapstoneSubmission, UserTier, UserLearningNote } from './types';
 import { Header } from './components/Header';
+import type { SyncStatus } from './components/Header';
 import { LearningPathRoadmap } from './components/LearningPathRoadmap';
 import { ModuleView } from './components/ModuleView';
 import { StreakModal } from './components/StreakModal';
@@ -28,10 +29,14 @@ import confetti from 'canvas-confetti';
 import { Language, LanguageContext, translate } from './i18n/translations';
 import { ContentLocaleProvider } from './i18n/contentRegistry';
 
-import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, updateAccountProfile, syncCloudCompletedFloor, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
+import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, mergeProgress, updateAccountProfile, syncCloudCompletedFloor, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
 
 const STORAGE_KEY = 'ai_navigator_user_progress_v1';
 const BACKUP_KEY = 'ai_navigator_user_progress_backup_v1';
+// Auto retry after a failed cloud save: 3s -> 8s -> 20s, then wait for a new change, 'online' or a manual retry.
+const SYNC_RETRY_DELAYS_MS = [3000, 8000, 20000];
+// Minimum gap between cloud refetches triggered by tab focus / visibility / reconnect.
+const CLOUD_REFETCH_THROTTLE_MS = 30_000;
 
 const defaultProgress: UserProgress = {
   completedModules: [],
@@ -516,6 +521,129 @@ export default function App() {
  } catch { /* language preference is optional */ }
  }, [language]);
 
+  // Merges a cloud progress record into local state (union / max, never loses local data).
+  // Safe to call repeatedly: returns the same state object when the cloud brings nothing new.
+  const applyCloudProgress = useCallback((cloudDataRaw: Record<string, unknown>) => {
+    const cloudData = { ...(cloudDataRaw as unknown as UserProgress) };
+    const cloudRecord = cloudData as unknown as Record<string, unknown>;
+    // Subscription fields come from /auth/me only, never from the progress record.
+    for (const key of ['userTier', 'tier', 'maxAllowedModuleId', 'paidTiers', 'hasTier1', 'hasTier2', 'packageName', 'subscriptionExpiredAt']) {
+      delete cloudRecord[key];
+    }
+
+    setProgress((prev) => {
+      const cloudModules = Array.isArray(cloudData.completedModules) ? cloudData.completedModules : [];
+      const prevModules = Array.isArray(prev.completedModules) ? prev.completedModules : [];
+      const mergedCompletedModules = Array.from(new Set([...prevModules, ...cloudModules])).sort((a, b) => a - b);
+
+      const mergedUnlockedBadges = Array.from(new Set([
+        ...(Array.isArray(prev.unlockedBadges) ? prev.unlockedBadges : []),
+        ...(Array.isArray(cloudData.unlockedBadges) ? cloudData.unlockedBadges : [])
+      ]));
+
+      const cloudChests = Array.isArray(cloudData.openedChests) ? cloudData.openedChests : [];
+      const prevChests = Array.isArray(prev.openedChests) ? prev.openedChests : [];
+      let standaloneChests: number[] = [];
+      try {
+        const s = localStorage.getItem('ai_navigator_opened_chests');
+        if (s) {
+          const parsedS = JSON.parse(s);
+          if (Array.isArray(parsedS)) standaloneChests = parsedS;
+        }
+      } catch (_) {}
+      const mergedOpenedChests = Array.from(new Set([...cloudChests, ...prevChests, ...standaloneChests])).sort((a, b) => a - b);
+
+      const mergedCompletedCheckpoints = Array.from(new Set([
+        ...(Array.isArray(prev.completedCheckpoints) ? prev.completedCheckpoints : []),
+        ...(Array.isArray(cloudData.completedCheckpoints) ? cloudData.completedCheckpoints : [])
+      ]));
+
+      const mergedModuleScores: Record<number, number> = normalizeModuleScores(prev.moduleScores);
+      if (cloudData.moduleScores && typeof cloudData.moduleScores === 'object') {
+        for (const [k, v] of Object.entries(cloudData.moduleScores as Record<string, number>)) {
+          const modId = Number(k);
+          const normalized = normalizeModuleScore(Number(v)) ?? 0;
+          mergedModuleScores[modId] = Math.max(mergedModuleScores[modId] || 0, normalized);
+        }
+      }
+
+      const mergedModuleRevisits: Record<number, number> = { ...(prev.moduleRevisits || {}) };
+      if (cloudData.moduleRevisits && typeof cloudData.moduleRevisits === 'object') {
+        for (const [k, v] of Object.entries(cloudData.moduleRevisits as Record<string, number>)) {
+          const modId = Number(k);
+          const count = Number(v) || 0;
+          mergedModuleRevisits[modId] = Math.max(mergedModuleRevisits[modId] || 0, count);
+        }
+      }
+
+      const mergedXp = Math.max(Number(prev.xp || 0), Number(cloudData.xp || 0));
+      const mergedStreakDays = Math.max(Number(prev.streakDays || 1), Number(cloudData.streakDays || 1));
+      const mergedCurrentModuleId = Math.max(Number(prev.currentModuleId || 1), Number(cloudData.currentModuleId || 1));
+
+      const mergedDailyXp: Record<string, number> = { ...(prev.dailyXpHistory || {}) };
+      if (cloudData.dailyXpHistory && typeof cloudData.dailyXpHistory === 'object') {
+        for (const [d, amount] of Object.entries(cloudData.dailyXpHistory as Record<string, number>)) {
+          mergedDailyXp[d] = Math.max(mergedDailyXp[d] || 0, Number(amount) || 0);
+        }
+      }
+
+      const mergedDailyMins: Record<string, number> = { ...(prev.dailyMinutesHistory || {}) };
+      if (cloudData.dailyMinutesHistory && typeof cloudData.dailyMinutesHistory === 'object') {
+        for (const [d, mins] of Object.entries(cloudData.dailyMinutesHistory as Record<string, number>)) {
+          mergedDailyMins[d] = Math.max(mergedDailyMins[d] || 0, Number(mins) || 0);
+        }
+      }
+
+      const noteMap = new Map<string, UserLearningNote>();
+      const prevNotes = Array.isArray(prev.learningNotes) ? prev.learningNotes : [];
+      const cloudNotes = Array.isArray(cloudData.learningNotes) ? cloudData.learningNotes : [];
+      [...prevNotes, ...cloudNotes].forEach((note) => {
+        if (!note || typeof note.id !== 'string') return;
+        const existing = noteMap.get(note.id);
+        if (!existing || new Date(note.updatedAt || 0).getTime() >= new Date(existing.updatedAt || 0).getTime()) {
+          noteMap.set(note.id, note);
+        }
+      });
+      const mergedLearningNotes = Array.from(noteMap.values());
+
+      const patch = {
+        // Identity follows the Maxy account, not the local copy
+        userPhone: cloudData.userPhone || prev.userPhone,
+        userInstitution: cloudData.userInstitution || prev.userInstitution,
+        certName: cloudData.certName || prev.certName,
+        completedModules: mergedCompletedModules,
+        unlockedBadges: mergedUnlockedBadges,
+        completedCheckpoints: mergedCompletedCheckpoints,
+        openedChests: mergedOpenedChests,
+        moduleScores: mergedModuleScores,
+        moduleRevisits: mergedModuleRevisits,
+        learningNotes: mergedLearningNotes,
+        dailyXpHistory: mergedDailyXp,
+        dailyMinutesHistory: mergedDailyMins,
+        xp: mergedXp,
+        streakDays: mergedStreakDays,
+        currentModuleId: mergedCurrentModuleId,
+      };
+
+      // Nothing new from the cloud: keep the same reference to avoid a re-render and a redundant save.
+      const prevRecord = prev as unknown as Record<string, unknown>;
+      const unchanged = (Object.keys(patch) as Array<keyof typeof patch>).every(
+        (k) => JSON.stringify(prevRecord[k]) === JSON.stringify(patch[k])
+      );
+      if (unchanged) return prev;
+
+      try {
+        const cleanToStore = { ...prev, ...patch };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanToStore));
+        if (mergedCompletedModules.length > 0) {
+          localStorage.setItem(BACKUP_KEY, JSON.stringify(cleanToStore));
+        }
+      } catch (_) {}
+
+      return { ...prev, ...patch };
+    });
+  }, []);
+
   // Auth Guard: Sync user profile & active tier subscription from API Gateway api.maxy.academy
   useEffect(() => {
     const token = localStorage.getItem('maxy_access_token');
@@ -569,133 +697,7 @@ export default function App() {
     // 1. Fetch Cloud Progress independently & apply immediately
     loadCloudProgress(token)
       .then((cloudDataRaw) => {
-        if (!cloudDataRaw) return;
-
-        const cloudData = { ...(cloudDataRaw as unknown as UserProgress) };
-        delete (cloudData as Record<string, unknown>).userTier;
-        delete (cloudData as Record<string, unknown>).tier;
-        delete (cloudData as Record<string, unknown>).maxAllowedModuleId;
-        delete (cloudData as Record<string, unknown>).paidTiers;
-        delete (cloudData as Record<string, unknown>).hasTier1;
-        delete (cloudData as Record<string, unknown>).hasTier2;
-        delete (cloudData as Record<string, unknown>).packageName;
-        delete (cloudData as Record<string, unknown>).subscriptionExpiredAt;
-
-        setProgress((prev) => {
-          let cloudModules = Array.isArray(cloudData.completedModules) ? cloudData.completedModules : [];
-          const prevModules = Array.isArray(prev.completedModules) ? prev.completedModules : [];
-          const mergedCompletedModules = Array.from(new Set([...prevModules, ...cloudModules])).sort((a, b) => a - b);
-
-          const mergedUnlockedBadges = Array.from(new Set([
-            ...(Array.isArray(prev.unlockedBadges) ? prev.unlockedBadges : []),
-            ...(Array.isArray(cloudData.unlockedBadges) ? cloudData.unlockedBadges : [])
-          ]));
-
-          const cloudChests = Array.isArray(cloudData.openedChests) ? cloudData.openedChests : [];
-          const prevChests = Array.isArray(prev.openedChests) ? prev.openedChests : [];
-          let standaloneChests: number[] = [];
-          try {
-            const s = localStorage.getItem('ai_navigator_opened_chests');
-            if (s) {
-              const parsedS = JSON.parse(s);
-              if (Array.isArray(parsedS)) standaloneChests = parsedS;
-            }
-          } catch (_) {}
-          const mergedOpenedChests = Array.from(new Set([...cloudChests, ...prevChests, ...standaloneChests])).sort((a, b) => a - b);
-
-          const mergedCompletedCheckpoints = Array.from(new Set([
-            ...(Array.isArray(prev.completedCheckpoints) ? prev.completedCheckpoints : []),
-            ...(Array.isArray(cloudData.completedCheckpoints) ? cloudData.completedCheckpoints : [])
-          ]));
-
-          const mergedModuleScores: Record<number, number> = normalizeModuleScores(prev.moduleScores);
-          if (cloudData.moduleScores && typeof cloudData.moduleScores === 'object') {
-            for (const [k, v] of Object.entries(cloudData.moduleScores as Record<string, number>)) {
-              const modId = Number(k);
-              const normalized = normalizeModuleScore(Number(v)) ?? 0;
-              mergedModuleScores[modId] = Math.max(mergedModuleScores[modId] || 0, normalized);
-            }
-          }
-
-          const mergedModuleRevisits: Record<number, number> = { ...(prev.moduleRevisits || {}) };
-          if (cloudData.moduleRevisits && typeof cloudData.moduleRevisits === 'object') {
-            for (const [k, v] of Object.entries(cloudData.moduleRevisits as Record<string, number>)) {
-              const modId = Number(k);
-              const count = Number(v) || 0;
-              mergedModuleRevisits[modId] = Math.max(mergedModuleRevisits[modId] || 0, count);
-            }
-          }
-
-          const mergedXp = Math.max(Number(prev.xp || 0), Number(cloudData.xp || 0));
-          const mergedStreakDays = Math.max(Number(prev.streakDays || 1), Number(cloudData.streakDays || 1));
-          const mergedCurrentModuleId = Math.max(Number(prev.currentModuleId || 1), Number(cloudData.currentModuleId || 1));
-
-          const mergedDailyXp: Record<string, number> = { ...(prev.dailyXpHistory || {}) };
-          if (cloudData.dailyXpHistory && typeof cloudData.dailyXpHistory === 'object') {
-            for (const [d, amount] of Object.entries(cloudData.dailyXpHistory as Record<string, number>)) {
-              mergedDailyXp[d] = Math.max(mergedDailyXp[d] || 0, Number(amount) || 0);
-            }
-          }
-
-          const mergedDailyMins: Record<string, number> = { ...(prev.dailyMinutesHistory || {}) };
-          if (cloudData.dailyMinutesHistory && typeof cloudData.dailyMinutesHistory === 'object') {
-            for (const [d, mins] of Object.entries(cloudData.dailyMinutesHistory as Record<string, number>)) {
-              mergedDailyMins[d] = Math.max(mergedDailyMins[d] || 0, Number(mins) || 0);
-            }
-          }
-
-          const noteMap = new Map<string, UserLearningNote>();
-          const prevNotes = Array.isArray(prev.learningNotes) ? prev.learningNotes : [];
-          const cloudNotes = Array.isArray(cloudData.learningNotes) ? cloudData.learningNotes : [];
-          [...prevNotes, ...cloudNotes].forEach((note) => {
-            if (!note || typeof note.id !== 'string') return;
-            const existing = noteMap.get(note.id);
-            if (!existing || new Date(note.updatedAt || 0).getTime() >= new Date(existing.updatedAt || 0).getTime()) {
-              noteMap.set(note.id, note);
-            }
-          });
-          const mergedLearningNotes = Array.from(noteMap.values());
-
-          try {
-            const cleanToStore = {
-              ...prev,
-              completedModules: mergedCompletedModules,
-              unlockedBadges: mergedUnlockedBadges,
-              completedCheckpoints: mergedCompletedCheckpoints,
-              openedChests: mergedOpenedChests,
-              moduleScores: mergedModuleScores,
-              moduleRevisits: mergedModuleRevisits,
-              learningNotes: mergedLearningNotes,
-              xp: mergedXp,
-              streakDays: mergedStreakDays,
-              currentModuleId: mergedCurrentModuleId,
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanToStore));
-            if (mergedCompletedModules.length > 0) {
-              localStorage.setItem(BACKUP_KEY, JSON.stringify(cleanToStore));
-            }
-          } catch (_) {}
-
-          return {
-            ...prev,
-            // Identity follows the Maxy account, not the local copy
-            userPhone: cloudData.userPhone || prev.userPhone,
-            userInstitution: cloudData.userInstitution || prev.userInstitution,
-            certName: cloudData.certName || prev.certName,
-            completedModules: mergedCompletedModules,
-            unlockedBadges: mergedUnlockedBadges,
-            completedCheckpoints: mergedCompletedCheckpoints,
-            openedChests: mergedOpenedChests,
-            moduleScores: mergedModuleScores,
-            moduleRevisits: mergedModuleRevisits,
-            learningNotes: mergedLearningNotes,
-            dailyXpHistory: mergedDailyXp,
-            dailyMinutesHistory: mergedDailyMins,
-            xp: mergedXp,
-            streakDays: mergedStreakDays,
-            currentModuleId: mergedCurrentModuleId,
-          };
-        });
+        if (cloudDataRaw) applyCloudProgress(cloudDataRaw);
       })
       .catch((err) => console.warn('loadCloudProgress non-critical error:', err))
       .finally(() => {
@@ -820,25 +822,141 @@ export default function App() {
   progressRef.current = progress;
   const lastSavedLocalRef = useRef<string>('');
 
-  // Unload & visibility change listener: immediately flush progress to cloud when user leaves/switches tab
+  // --- Cloud sync state: dirty flag + auto retry + refetch on resume ---
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+  const dirtyRef = useRef(false);
+  const syncSeqRef = useRef(0);
+  const retryCountRef = useRef(0);
+  const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastCloudRefetchRef = useRef<number>(Date.now()); // the initial load counts as the first fetch
+  const lastFlushRef = useRef(0);
+  const syncNowRef = useRef<(pullFirst: boolean) => Promise<boolean>>(async () => false);
+
+  const clearRetryTimer = useCallback(() => {
+    if (retryTimerRef.current) {
+      clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+  }, []);
+
+  // Saves the latest local progress. With pullFirst it also reads the cloud copy and merges it in first,
+  // which is what recovers from "local behind cloud" and from a failed first read.
+  const syncNow = useCallback(async (pullFirst: boolean): Promise<boolean> => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
+    if (!token) return false;
+
+    const seq = ++syncSeqRef.current;
+    setSyncStatus('syncing');
+
+    let cloud: Record<string, unknown> | null = null;
+    if (pullFirst) {
+      cloud = await loadCloudProgress(token);
+      if (cloud) applyCloudProgress(cloud);
+    }
+    const local = progressRef.current as unknown as Record<string, unknown>;
+    const ok = await saveCloudProgress(token, cloud ? mergeProgress(local, cloud) : local);
+
+    // A newer sync superseded this one: let it decide the status.
+    if (seq !== syncSeqRef.current) return ok;
+
+    if (ok) {
+      dirtyRef.current = false;
+      retryCountRef.current = 0;
+      clearRetryTimer();
+      setSyncStatus('synced');
+      return true;
+    }
+
+    dirtyRef.current = true;
+    setSyncStatus(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'unsynced');
+    if (!retryTimerRef.current && retryCountRef.current < SYNC_RETRY_DELAYS_MS.length) {
+      const delay = SYNC_RETRY_DELAYS_MS[retryCountRef.current++];
+      retryTimerRef.current = setTimeout(() => {
+        retryTimerRef.current = null;
+        void syncNowRef.current(true);
+      }, delay);
+    }
+    return false;
+  }, [applyCloudProgress, clearRetryTimer]);
+  syncNowRef.current = syncNow;
+
+  const retryManualSync = useCallback(async () => {
+    retryCountRef.current = 0;
+    clearRetryTimer();
+    await syncNow(true);
+  }, [syncNow, clearRetryTimer]);
+
+  // Pull the latest cloud progress when the tab/app becomes active again (phone -> laptop),
+  // and push pending changes as soon as the connection is back.
+  useEffect(() => {
+    const refetchOnResume = async () => {
+      const token = localStorage.getItem('maxy_access_token');
+      if (!token) return;
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      const now = Date.now();
+      if (!dirtyRef.current && now - lastCloudRefetchRef.current < CLOUD_REFETCH_THROTTLE_MS) return;
+      lastCloudRefetchRef.current = now;
+
+      if (dirtyRef.current) {
+        retryCountRef.current = 0;
+        clearRetryTimer();
+        await syncNowRef.current(true);
+        return;
+      }
+      const cloud = await loadCloudProgress(token);
+      if (cloud) applyCloudProgress(cloud);
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') void refetchOnResume();
+    };
+    const handleFocus = () => { void refetchOnResume(); };
+    const handleOnline = () => { void refetchOnResume(); };
+    const handleOffline = () => {
+      if (dirtyRef.current) setSyncStatus('offline');
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('focus', handleFocus);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('focus', handleFocus);
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [applyCloudProgress, clearRetryTimer]);
+
+  useEffect(() => clearRetryTimer, [clearRetryTimer]);
+
+  // Unload, pagehide & visibility change listener: immediately flush progress to cloud when user leaves/switches tab.
+  // pagehide covers Safari iOS and in-app browsers (WhatsApp etc.) where beforeunload often never fires.
   useEffect(() => {
     const handleFlushSync = () => {
       const token = typeof window !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
-      if (token && progressRef.current) {
-        saveCloudProgress(token, progressRef.current as unknown as Record<string, unknown>, true);
-      }
+      if (!token || !progressRef.current) return;
+      // visibilitychange + pagehide + beforeunload usually fire together: send once.
+      const now = Date.now();
+      if (now - lastFlushRef.current < 1000) return;
+      lastFlushRef.current = now;
+      saveCloudProgress(token, progressRef.current as unknown as Record<string, unknown>, { keepalive: true })
+        .then((ok) => { if (!ok) dirtyRef.current = true; })
+        .catch(() => { dirtyRef.current = true; });
     };
 
-    window.addEventListener('beforeunload', handleFlushSync);
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
         handleFlushSync();
       }
     };
+    window.addEventListener('beforeunload', handleFlushSync);
+    window.addEventListener('pagehide', handleFlushSync);
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       window.removeEventListener('beforeunload', handleFlushSync);
+      window.removeEventListener('pagehide', handleFlushSync);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
@@ -899,11 +1017,14 @@ export default function App() {
     if (!token) return;
 
     const timer = setTimeout(() => {
-      saveCloudProgress(token, progress as unknown as Record<string, unknown>);
+      // A fresh change starts a new retry cycle and supersedes any pending retry.
+      retryCountRef.current = 0;
+      clearRetryTimer();
+      void syncNow(false);
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [progress]);
+  }, [progress, syncNow, clearRetryTimer]);
 
   const handleSelectModule = useCallback((moduleId: number) => {
     if (!isLocalDevEnv && progress.isExpired && progress.userTier !== 'free') {
@@ -1593,6 +1714,8 @@ export default function App() {
         onOpenUserProfile={handleOpenUserProfile}
         onOpenNotes={() => handleOpenNotes(null)}
         allModulesCompleted={allModulesCompleted}
+        syncStatus={syncStatus}
+        onRetrySync={retryManualSync}
       />
 
       {/* Main Container */}

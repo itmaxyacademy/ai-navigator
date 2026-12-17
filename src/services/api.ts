@@ -112,39 +112,66 @@ export function syncCloudCompletedFloor(count: number) {
   }
 }
 
-export async function loadCloudProgress(token?: string): Promise<Record<string, unknown> | null> {
-  try {
-    const res = await fetchWithAuth(`${API_BASE}/progress`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
-    }, token);
-    if (!res.ok) return null;
-    const result = await res.json();
-    if (result?.success && result?.data) {
-      let progressObj = result.data as Record<string, unknown>;
-      while (progressObj && typeof progressObj === 'object' && 'data' in progressObj && progressObj.data && typeof progressObj.data === 'object') {
-        progressObj = progressObj.data as Record<string, unknown>;
-      }
-      delete progressObj.success;
-      delete progressObj.data;
-      delete progressObj.message;
-      delete progressObj.error;
-      cloudCompletedCount = Math.max(cloudCompletedCount, countCompleted(progressObj));
-      cloudXp = Math.max(cloudXp, Number(progressObj.xp) || 0);
-      cloudSyncReady = true;
-      cloudSnapshot = { ...progressObj };
-      return progressObj;
-    }
-    // Only unlock writes when the server explicitly confirms success (empty record for a new learner).
-    if (result?.success) {
-      cloudSyncReady = true;
-    }
-    return null;
-  } catch (err: unknown) {
-    const error = err as { name?: string };
-    if (error?.name === 'AbortError') return null;
-    return null;
+// Mobile networks regularly need more than the default 4s; progress calls get a longer budget.
+const PROGRESS_TIMEOUT_MS = 12_000;
+// Best-effort snapshot reads must never hold up a save for long.
+const SNAPSHOT_TIMEOUT_MS = 6_000;
+const LOAD_BACKOFF_MS = [0, 1000, 2500];
+// Browsers cap keepalive request bodies at 64 KiB and drop larger ones silently.
+const KEEPALIVE_MAX_BYTES = 60_000;
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+// The API may wrap the record in one or more { success, data } envelopes.
+function unwrapProgress(payload: unknown): Record<string, unknown> | null {
+  let obj = payload as Record<string, unknown> | null | undefined;
+  while (obj && typeof obj === 'object' && 'data' in obj && obj.data && typeof obj.data === 'object') {
+    obj = obj.data as Record<string, unknown>;
   }
+  if (!obj || typeof obj !== 'object') return null;
+  const clean = { ...obj };
+  delete clean.success;
+  delete clean.data;
+  delete clean.message;
+  delete clean.error;
+  return clean;
+}
+
+export async function loadCloudProgress(token?: string): Promise<Record<string, unknown> | null> {
+  for (let attempt = 0; attempt < LOAD_BACKOFF_MS.length; attempt++) {
+    if (LOAD_BACKOFF_MS[attempt] > 0) await sleep(LOAD_BACKOFF_MS[attempt]);
+    try {
+      const res = await fetchWithAuth(`${API_BASE}/progress`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      }, token, PROGRESS_TIMEOUT_MS);
+      // Auth failures will not fix themselves by retrying.
+      if (res.status === 401 || res.status === 403) return null;
+      if (!res.ok) {
+        if (res.status >= 500) continue;
+        return null;
+      }
+      const result = await res.json();
+      if (result?.success && result?.data) {
+        const progressObj = unwrapProgress(result.data);
+        if (progressObj) {
+          cloudCompletedCount = Math.max(cloudCompletedCount, countCompleted(progressObj));
+          cloudXp = Math.max(cloudXp, Number(progressObj.xp) || 0);
+          cloudSyncReady = true;
+          cloudSnapshot = { ...progressObj };
+          return progressObj;
+        }
+      }
+      // Only unlock writes when the server explicitly confirms success (empty record for a new learner).
+      if (result?.success) {
+        cloudSyncReady = true;
+      }
+      return null;
+    } catch {
+      // Network failure or timeout: try again after the next backoff step.
+    }
+  }
+  return null;
 }
 
 const UNION_KEYS = ['completedModules', 'completedCheckpoints', 'unlockedBadges', 'openedChests'];
@@ -187,19 +214,71 @@ let cloudSnapshot: Record<string, unknown> | null = null;
 
 async function fetchCloudSnapshot(token: string): Promise<Record<string, unknown> | null> {
   try {
-    const res = await fetchWithAuth(`${API_BASE}/progress`, { method: 'GET', headers: { 'Content-Type': 'application/json' } }, token);
+    const res = await fetchWithAuth(`${API_BASE}/progress`, { method: 'GET', headers: { 'Content-Type': 'application/json' } }, token, SNAPSHOT_TIMEOUT_MS);
     if (!res.ok) return null;
-    let obj = (await res.json())?.data as Record<string, unknown> | undefined;
-    while (obj && typeof obj === 'object' && obj.data && typeof obj.data === 'object') obj = obj.data as Record<string, unknown>;
-    return obj && typeof obj === 'object' ? obj : {}; // ok but empty = new learner, not a failure
+    return unwrapProgress((await res.json())?.data) ?? {}; // ok but empty = new learner, not a failure
   } catch {
     return null;
   }
 }
 
-export async function saveCloudProgress(token: string, progress: Record<string, unknown>, keepalive: boolean = false): Promise<boolean> {
+// Reads the merged record the server returns after a POST ({ success: true, data: mergedProgress }).
+async function readMergedFromResponse(res: Response): Promise<Record<string, unknown> | null> {
+  try {
+    const json = await res.json();
+    if (!json?.success) return null;
+    const merged = unwrapProgress(json.data);
+    return merged && Object.keys(merged).length > 0 ? merged : null;
+  } catch {
+    return null;
+  }
+}
+
+const utf8Bytes = (s: string) => new TextEncoder().encode(s).length;
+
+// Keep only the newest `limit` entries (date-keyed maps sort chronologically as strings).
+function keepRecentEntries(value: unknown, limit: number): unknown {
+  if (!value || typeof value !== 'object') return value;
+  const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b));
+  return entries.length <= limit ? value : Object.fromEntries(entries.slice(-limit));
+}
+
+// Shrinks the least critical fields until the body fits the keepalive limit.
+// Omitted keys are not erased server-side (it merges monotonically), and the next normal save sends everything again.
+function buildKeepaliveBody(merged: Record<string, unknown>): string {
+  let body = JSON.stringify({ progress: merged });
+  if (utf8Bytes(body) <= KEEPALIVE_MAX_BYTES) return body;
+
+  const slim: Record<string, unknown> = { ...merged };
+  for (const k of ['dailyXpHistory', 'dailyMinutesHistory']) {
+    if (k in slim) slim[k] = keepRecentEntries(slim[k], 60);
+  }
+  body = JSON.stringify({ progress: slim });
+  if (utf8Bytes(body) <= KEEPALIVE_MAX_BYTES) return body;
+
+  delete slim.learningNotes;
+  body = JSON.stringify({ progress: slim });
+  if (utf8Bytes(body) <= KEEPALIVE_MAX_BYTES) return body;
+
+  delete slim.dailyXpHistory;
+  delete slim.dailyMinutesHistory;
+  return JSON.stringify({ progress: slim });
+}
+
+export interface SaveCloudOptions {
+  /** Unload/hidden flush: no extra GETs, body capped to the browser keepalive limit. */
+  keepalive?: boolean;
+}
+
+export async function saveCloudProgress(token: string, progress: Record<string, unknown>, options: SaveCloudOptions | boolean = {}): Promise<boolean> {
+  const keepalive = typeof options === 'boolean' ? options : options.keepalive === true;
+  if (!cloudSyncReady) {
+    // An unload flush cannot wait for the network. Otherwise self-heal: a failed first read must not block saving forever.
+    if (keepalive) return false;
+    await loadCloudProgress(token);
+    if (!cloudSyncReady) return false;
+  }
   const localCount = countCompleted(progress);
-  if (!cloudSyncReady) return false;
   const localXp = Number(progress.xp) || 0;
   if (localCount < cloudCompletedCount || localXp < cloudXp) {
     console.warn(`[CloudSync] Skipped: local (${localCount} modules, ${localXp} xp) behind cloud (${cloudCompletedCount}, ${cloudXp})`);
@@ -222,22 +301,30 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
     delete cleanProgress.userName;
     delete cleanProgress.userEmail;
 
+    // The backend merges monotonically and answers with the merged record, so the GET snapshot before
+    // and the verification GET after the POST are best-effort: a slow GET never fails an accepted save.
     // Unload flushes cannot wait for a GET, so they merge with the last snapshot we saw.
-    // Normal saves verify after writing: if another tab/device overwrote us in between, merge again and rewrite (max 3 rounds).
     let res: Response | null = null;
+    let serverMerged: Record<string, unknown> | null = null;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const latest = keepalive ? cloudSnapshot : await fetchCloudSnapshot(token);
-      if (!keepalive && !latest) return false; // cannot verify cloud state: keep local, retry on next change
+      const latest = keepalive ? cloudSnapshot : ((await fetchCloudSnapshot(token)) ?? cloudSnapshot);
       const merged = mergeProgress(cleanProgress, latest);
       cloudSnapshot = merged;
 
       res = await fetchWithAuth(`${API_BASE}/progress`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ progress: merged }),
+        body: keepalive ? buildKeepaliveBody(merged) : JSON.stringify({ progress: merged }),
         keepalive,
-      }, token, keepalive ? 10000 : 4000);
+      }, token, PROGRESS_TIMEOUT_MS);
       if (!res.ok || keepalive) break;
+
+      serverMerged = await readMergedFromResponse(res);
+      if (serverMerged) {
+        cloudSnapshot = serverMerged;
+        break;
+      }
+      // Older backend without a merged response: verify, but only as a best-effort check.
       const after = await fetchCloudSnapshot(token);
       if (!after || cloudCovers(after, merged)) break;
     }
@@ -246,8 +333,8 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
       console.warn(`[CloudSync] Background sync status: ${res.status}`);
     }
     if (res.ok) {
-      cloudCompletedCount = Math.max(cloudCompletedCount, localCount);
-      cloudXp = Math.max(cloudXp, localXp);
+      cloudCompletedCount = Math.max(cloudCompletedCount, localCount, serverMerged ? countCompleted(serverMerged) : 0);
+      cloudXp = Math.max(cloudXp, localXp, serverMerged ? Number(serverMerged.xp) || 0 : 0);
     }
     return res.ok;
   } catch (err: unknown) {
