@@ -127,12 +127,17 @@ function buildSubscriptionPatch(
   }
 
   let fallbackModules = Array.isArray(prev.completedModules) ? prev.completedModules : [];
+  // CMS may send a count (20) or a list of ids ([1..20]); accept both, plus camelCase.
+  const cmsRaw = profileData?.progress?.completed_modules ?? profileData?.progress?.completedModules;
+  const cmsIds = Array.isArray(cmsRaw)
+    ? (cmsRaw as unknown[]).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= MODULES_DATA.length)
+    : [];
   const cmsCompletedCount = Math.min(
     MODULES_DATA.length,
-    Math.max(0, Number(profileData?.progress?.completed_modules) || 0)
+    Array.isArray(cmsRaw) ? cmsIds.length : Math.max(0, Number(cmsRaw) || 0)
   );
   if (cmsCompletedCount > fallbackModules.length) {
-    const cmsModules = Array.from({ length: cmsCompletedCount }, (_, i) => i + 1);
+    const cmsModules = cmsIds.length ? cmsIds : Array.from({ length: cmsCompletedCount }, (_, i) => i + 1);
     fallbackModules = Array.from(new Set([...fallbackModules, ...cmsModules])).sort((a, b) => a - b);
     syncCloudCompletedFloor(fallbackModules.length);
   }
