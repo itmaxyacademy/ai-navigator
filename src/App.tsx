@@ -121,6 +121,10 @@ function buildSubscriptionPatch(
   const sub = profileData.subscription;
   const user = profileData.user;
   const { userTier, maxAllowedModuleId, paidTiers, hasTier1, hasTier2 } = resolveSubscriptionPayload(sub);
+  const serverUserName = typeof user?.name === 'string' ? user.name.trim() : '';
+  if (serverUserName) {
+    try { localStorage.setItem('maxy_user_name', serverUserName); } catch (_) {}
+  }
 
   let fallbackModules = Array.isArray(prev.completedModules) ? prev.completedModules : [];
   const cmsCompletedCount = Math.min(
@@ -145,7 +149,10 @@ function buildSubscriptionPatch(
     paidTiers,
     hasTier1,
     hasTier2,
-    userName: user?.name || prev.userName || undefined,
+    // Server account name (users.name) always wins over any local copy
+    ...(serverUserName
+      ? { userName: serverUserName, certName: serverUserName }
+      : { userName: prev.userName || undefined }),
     userEmail: user?.email || prev.userEmail || undefined,
     packageName: sub?.package_name || prev.packageName || undefined,
     subscriptionExpiredAt: sub?.expired_at || null,
@@ -606,11 +613,17 @@ export default function App() {
       });
       const mergedLearningNotes = Array.from(noteMap.values());
 
+      const serverName = typeof cloudData.userName === 'string' ? cloudData.userName.trim() : '';
+      if (serverName) {
+        try { localStorage.setItem('maxy_user_name', serverName); } catch (_) {}
+      }
+
       const patch = {
         // Identity follows the Maxy account, not the local copy
         userPhone: cloudData.userPhone || prev.userPhone,
         userInstitution: cloudData.userInstitution || prev.userInstitution,
-        certName: cloudData.certName || prev.certName,
+        certName: serverName || cloudData.certName || prev.certName,
+        ...(serverName ? { userName: serverName } : {}),
         completedModules: mergedCompletedModules,
         unlockedBadges: mergedUnlockedBadges,
         completedCheckpoints: mergedCompletedCheckpoints,
@@ -1623,6 +1636,7 @@ export default function App() {
       const next = {
         ...prev,
         userName: data.name,
+        certName: data.name,
         userEmail: data.email,
         userPhone: data.phone,
         userInstitution: data.institution,
@@ -1775,7 +1789,7 @@ export default function App() {
           progress={progress}
           onSubmit={handleSubmitCapstone}
           onSubmitCapstone={handleSubmitCapstone}
-          initialName={progress.certName || ''}
+          initialName={progress.userName || progress.certName || ''}
           initialEmail={progress.certEmail || ''}
         />
       </Suspense>
@@ -1811,7 +1825,7 @@ export default function App() {
           notes={progress.learningNotes || []}
           modules={MODULES_DATA}
           initialModuleId={notesInitialModuleId}
-          authorName={progress.userName || progress.certName}
+          authorName={progress.userName || progress.certName || ''}
           onUpsertNote={handleUpsertNote}
           onDeleteNote={handleDeleteNote}
           onSyncDatabase={handleSyncNotesToDatabase}

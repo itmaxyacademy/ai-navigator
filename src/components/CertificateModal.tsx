@@ -34,8 +34,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   onOpenCapstone,
   packages,
 }) => {
-  // Prioritize logged-in user name from account over stored certName
-  const actualUserName = (progress as any)?.userName || progress?.capstoneSubmission?.name || progress?.certName || '';
+  // Fixed name priority: official account name (userName) > certName. Never the capstone submission name.
+  const actualUserName = (progress as any)?.userName || progress?.certName || '';
   const actualUserEmail = (progress as any)?.userEmail || progress?.capstoneSubmission?.email || progress?.certEmail || '';
   const actualUserPhone = (progress as any)?.userPhone || progress?.certPhone || '';
   const actualUserInstitution = (progress as any)?.userInstitution || progress?.certInstitution || '';
@@ -94,7 +94,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
       setVerifyError(null);
       return;
     }
-    const uName = (progress as any)?.userName || progress?.certName || progress?.capstoneSubmission?.name || '';
+    const uName = (progress as any)?.userName || progress?.certName || '';
       const uEmail = (progress as any)?.userEmail || progress?.certEmail || progress?.capstoneSubmission?.email || '';
       const uPhone = (progress as any)?.userPhone || progress?.certPhone || '';
       const uInst = (progress as any)?.userInstitution || progress?.certInstitution || '';
@@ -178,7 +178,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             setIsIssuing(false);
           });
       }
-  }, [isOpen, certType, progress?.userName, progress?.userEmail, progress?.capstoneCertUuid, progress?.completionCertUuid, progress?.certUuid, progress?.capstoneStatus, (progress?.completedModules || []).length]);
+  }, [isOpen, certType, progress?.userName, progress?.certName, progress?.userEmail, progress?.capstoneCertUuid, progress?.completionCertUuid, progress?.certUuid, progress?.capstoneStatus, (progress?.completedModules || []).length]);
 
   if (!isOpen) return null;
 
