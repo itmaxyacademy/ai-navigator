@@ -755,7 +755,8 @@ export default function App() {
   const handleLogout = async () => {
     // Unsynced progress (offline / failed save) would be wiped below: give it one short chance to reach the cloud first.
     if (dirtyRef.current && localStorage.getItem('maxy_access_token')) {
-      await Promise.race([syncNowRef.current(false), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
+      const saved = await Promise.race([syncNowRef.current(false), new Promise<boolean>((r) => setTimeout(() => r(false), 3000))]).catch(() => false);
+      if (!saved && !window.confirm('Progres terbaru belum tersimpan ke server (koneksi bermasalah). Jika keluar sekarang, progres itu akan hilang. Tetap keluar?')) return;
     }
     localStorage.removeItem('maxy_access_token');
     localStorage.removeItem('maxy_refresh_token');
