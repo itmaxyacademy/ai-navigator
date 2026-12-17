@@ -178,8 +178,32 @@ function buildSubscriptionPatch(
   };
 }
 
+// Local progress is not keyed per user, so a different account on the same browser must not inherit it.
+// Runs before the first state is built: wiping later (in an effect) is too late, state would re-save it.
+function wipeLocalAccountData() {
+  ['maxy_user_name', 'maxy_user_email', 'maxy_user_tier', 'maxy_has_tier1', 'maxy_has_tier2', 'maxy_package_name',
+    STORAGE_KEY, BACKUP_KEY, 'ai_navigator_opened_chests'].forEach((k) => localStorage.removeItem(k));
+  clearWidgetState();
+}
+
+// shortcut: needs an email claim in the JWT; without it the account cannot be told apart here.
+function dropForeignAccountData() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const token = q.get('token') || localStorage.getItem('maxy_access_token');
+    const incoming = token ? readJwtEmail(token) : null;
+    // maxy_user_email is only written after /auth/me; the owner tag inside saved progress covers the gap.
+    const owner = (localStorage.getItem('maxy_user_email')
+      || JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}').userEmail || '').toLowerCase();
+    const isUpgradeReturn = q.get('upgrade') === 'true' || q.get('payment') === 'success'
+      || Boolean(sessionStorage.getItem('ai_navigator_checkout_in_progress'));
+    if (incoming && owner && incoming !== owner && !isUpgradeReturn) wipeLocalAccountData();
+  } catch { /* unreadable storage: keep as is */ }
+}
+
 export default function App() {
   const [progress, setProgress] = useState<UserProgress>(() => {
+    dropForeignAccountData();
     let parsed: Partial<UserProgress> = {};
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -360,26 +384,6 @@ export default function App() {
 
     // 1. Process Auth Tokens immediately into storage (preserve progress on upgrade/same-account return)
     if (tokenFromUrl) {
-      const isUpgradeReturn =
-        upgradeParam === 'true' ||
-        paymentParam === 'success' ||
-        Boolean(sessionStorage.getItem('ai_navigator_checkout_in_progress'));
-      const oldEmail = localStorage.getItem('maxy_user_email')?.toLowerCase() || null;
-      const incomingEmail = readJwtEmail(tokenFromUrl);
-      const isDifferentUser = Boolean(oldEmail && incomingEmail && oldEmail !== incomingEmail);
-
-      if (!isUpgradeReturn && isDifferentUser) {
-        localStorage.removeItem('maxy_user_name');
-        localStorage.removeItem('maxy_user_email');
-        localStorage.removeItem('maxy_user_tier');
-        localStorage.removeItem('maxy_has_tier1');
-        localStorage.removeItem('maxy_has_tier2');
-        localStorage.removeItem('maxy_package_name');
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(BACKUP_KEY);
-        localStorage.removeItem('ai_navigator_opened_chests');
-        clearWidgetState();
-      }
       sessionStorage.removeItem('ai_navigator_checkout_in_progress');
       localStorage.setItem('maxy_access_token', tokenFromUrl);
     }
@@ -748,19 +752,14 @@ export default function App() {
       });
   }, []);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    // Unsynced progress (offline / failed save) would be wiped below: give it one short chance to reach the cloud first.
+    if (dirtyRef.current && localStorage.getItem('maxy_access_token')) {
+      await Promise.race([syncNowRef.current(false), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
+    }
     localStorage.removeItem('maxy_access_token');
     localStorage.removeItem('maxy_refresh_token');
-    localStorage.removeItem('maxy_user_name');
-    localStorage.removeItem('maxy_user_email');
-    localStorage.removeItem('maxy_user_tier');
-    localStorage.removeItem('maxy_has_tier1');
-    localStorage.removeItem('maxy_has_tier2');
-    localStorage.removeItem('maxy_package_name');
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(BACKUP_KEY);
-    localStorage.removeItem('ai_navigator_opened_chests');
-    clearWidgetState();
+    wipeLocalAccountData();
     sessionStorage.clear();
 
     const isLocalDev = typeof window !== 'undefined' && (
