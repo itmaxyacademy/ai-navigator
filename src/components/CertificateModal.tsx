@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Award, X, CheckCircle2, Download, Printer, Compass, ShieldCheck, Mail, User, Crown, ExternalLink, BookOpen, Loader2, Lock, FileText, Clock, AlertCircle } from 'lucide-react';
 import { UserProgress } from '../types';
-import { issueCertificateApi } from '../services/api';
+import { issueCertificateApi, updateAccountProfile } from '../services/api';
 import { MODULES_DATA } from '../data/modulesData';
 import { isCertificateEligible } from '../lib/gamification';
 import { useEscapeKey } from '../hooks/useEscapeKey';
@@ -502,6 +502,21 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
         completed_modules_count: (progress.completedModules || []).length || 20,
       };
+
+      // Sinkronkan nama (dan phone/institusi) ke akun agar users.name ikut terbarui.
+      // Kegagalan jaringan tidak boleh menghentikan penerbitan sertifikat.
+      try {
+        const accountToken = typeof localStorage !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
+        if (accountToken) {
+          await updateAccountProfile(accountToken, {
+            name: userName.trim(),
+            phone: userPhone.trim(),
+            institution: userInstitution.trim(),
+          });
+        }
+      } catch (profileErr) {
+        console.warn('updateAccountProfile failed, continuing certificate issuance:', profileErr);
+      }
 
       const res = await issueCertificateApi(userName.trim(), userEmail.trim(), certType, extraData);
       if (res.success && res.data) {
