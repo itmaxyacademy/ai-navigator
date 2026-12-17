@@ -257,6 +257,21 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
   }
 }
 
+// Saves the profile form to the Maxy account (shared with the LMS and certificates).
+// Progress auto-sync never carries the name, so a stale tab cannot overwrite it.
+export async function updateAccountProfile(token: string, data: { name: string; phone: string; institution: string }): Promise<boolean> {
+  try {
+    const res = await fetchWithAuth(`${API_BASE}/profile`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    }, token);
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export async function verifyVoucher(code: string, amount?: number, packageId?: number, tierKey?: string) {
   try {
     const res = await fetch(`${API_BASE}/payments/verify-voucher`, {

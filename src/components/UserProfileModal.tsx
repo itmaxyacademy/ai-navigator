@@ -8,7 +8,7 @@ interface UserProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
   progress: UserProgress;
-  onSaveProfile: (data: { name: string; email: string; phone: string; institution: string }) => void;
+  onSaveProfile: (data: { name: string; email: string; phone: string; institution: string }) => Promise<boolean>;
 }
 
 const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
@@ -40,7 +40,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
     if (!name.trim() || !email.trim() || !phone.trim() || !institution.trim()) {
@@ -52,14 +52,23 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
       return;
     }
 
+    if (phone.trim().length < 10 || phone.trim().length > 20) {
+      setFormError(en ? 'Phone number must be 10 to 20 characters.' : 'Nomor telepon harus 10 sampai 20 karakter.');
+      return;
+    }
+
     setIsSubmitting(true);
-    onSaveProfile({
+    const saved = await onSaveProfile({
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
       institution: institution.trim(),
     });
     setIsSubmitting(false);
+    if (!saved) {
+      setFormError(en ? 'Profile was not saved. Please try again.' : 'Profil belum tersimpan. Silakan coba lagi.');
+      return;
+    }
     onClose();
   };
 
@@ -121,6 +130,7 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
               <input
                 type="email"
                 value={email}
+                readOnly={Boolean(progress.userEmail)}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. student@maxy.academy"
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl font-medium text-slate-900 dark:text-white focus:outline-none focus-visible:outline-2 focus-visible:outline-[#A94F00] focus:border-amber-500 transition-all"

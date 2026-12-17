@@ -28,7 +28,7 @@ import confetti from 'canvas-confetti';
 import { Language, LanguageContext, translate } from './i18n/translations';
 import { ContentLocaleProvider } from './i18n/contentRegistry';
 
-import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, syncCloudCompletedFloor, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
+import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, updateAccountProfile, syncCloudCompletedFloor, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
 
 const STORAGE_KEY = 'ai_navigator_user_progress_v1';
 const BACKUP_KEY = 'ai_navigator_user_progress_backup_v1';
@@ -678,6 +678,10 @@ export default function App() {
 
           return {
             ...prev,
+            // Identity follows the Maxy account, not the local copy
+            userPhone: cloudData.userPhone || prev.userPhone,
+            userInstitution: cloudData.userInstitution || prev.userInstitution,
+            certName: cloudData.certName || prev.certName,
             completedModules: mergedCompletedModules,
             unlockedBadges: mergedUnlockedBadges,
             completedCheckpoints: mergedCompletedCheckpoints,
@@ -1490,7 +1494,10 @@ export default function App() {
     setCertificateOpen(true);
   }, []);
 
-  const handleSaveProfile = useCallback((data: { name: string; email: string; phone: string; institution: string }) => {
+  const handleSaveProfile = useCallback(async (data: { name: string; email: string; phone: string; institution: string }): Promise<boolean> => {
+    const accountToken = localStorage.getItem('maxy_access_token');
+    if (accountToken && !(await updateAccountProfile(accountToken, data))) return false;
+    localStorage.setItem('maxy_user_name', data.name);
     setProgress((prev) => {
       const next = {
         ...prev,
@@ -1507,6 +1514,7 @@ export default function App() {
       return next;
     });
     setUserProfileModalOpen(false);
+    return true;
   }, []);
 
   const handleOpenChest = useCallback((chestId: number, xpReward: number, chestTitle: string) => {
