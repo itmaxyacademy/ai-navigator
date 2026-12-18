@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { GoogleGenAI } from "@google/genai";
+import translate from "google-translate-api-x";
 
 const app = express();
 const DEFAULT_PORT = parseInt(process.env.PORT || "5173", 10);
@@ -11,6 +12,67 @@ app.use(express.json());
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", mode: "offline-interactive" });
 });
+
+const capstoneTranslationCache = new Map<string, { primaryText: string; translatedText: string }>();
+
+const handleTranslateCapstone: express.RequestHandler = async (req, res) => {
+  try {
+    const rawText = typeof req.body?.text === "string" ? req.body.text.trim() : "";
+    if (!rawText) {
+      return res.status(400).json({ error: "Teks capstone tidak boleh kosong." });
+    }
+
+    const cached = capstoneTranslationCache.get(rawText);
+    if (cached) {
+      return res.json(cached);
+    }
+
+    const resAutoEn = (await translate(rawText, { from: "auto", to: "en" })) as {
+      text?: string;
+      from?: { language?: { iso?: string } };
+    };
+    const detectedIso = (resAutoEn?.from?.language?.iso || "").toLowerCase();
+    const autoEnText = (resAutoEn?.text || "").trim();
+
+    let translatedText = autoEnText || rawText;
+
+    if (detectedIso === "en") {
+      // Original capstone is in English -> keep English on top, translate to Bahasa Indonesia below
+      const resEnToId = (await translate(rawText, { from: "en", to: "id" })) as { text?: string };
+      translatedText = (resEnToId?.text || "").trim() || rawText;
+    } else if (detectedIso === "id" || detectedIso === "ms" || detectedIso === "jw") {
+      // Original capstone is in Indonesian -> keep Indonesian on top, translate to English below
+      if (!translatedText || translatedText.toLowerCase() === rawText.toLowerCase()) {
+        const resIdToEn = (await translate(rawText, { from: "id", to: "en" })) as { text?: string };
+        translatedText = (resIdToEn?.text || "").trim() || rawText;
+      }
+    } else {
+      // Ambiguous/short mixed phrase: check id->en first, otherwise translate en->id
+      const resIdToEn = (await translate(rawText, { from: "id", to: "en" })) as { text?: string };
+      const candidateEn = (resIdToEn?.text || "").trim();
+      if (candidateEn && candidateEn.toLowerCase() !== rawText.toLowerCase()) {
+        translatedText = candidateEn;
+      } else {
+        const resEnToId = (await translate(rawText, { from: "en", to: "id" })) as { text?: string };
+        translatedText = (resEnToId?.text || "").trim() || candidateEn || rawText;
+      }
+    }
+
+    const payload = { primaryText: rawText, translatedText };
+    if (capstoneTranslationCache.size >= 500) {
+      const firstKey = capstoneTranslationCache.keys().next().value;
+      if (firstKey !== undefined) capstoneTranslationCache.delete(firstKey);
+    }
+    capstoneTranslationCache.set(rawText, payload);
+    return res.json(payload);
+  } catch (err: any) {
+    console.error("Capstone translation error:", err?.message || err);
+    const fallback = typeof req.body?.text === "string" ? req.body.text.trim() : "";
+    return res.json({ primaryText: fallback, translatedText: fallback, fallback: true });
+  }
+};
+
+app.post(["/api/translate-capstone", "/app/api/translate-capstone"], handleTranslateCapstone);
 
 app.post("/api/generate-image", async (req, res) => {
   try {

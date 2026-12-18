@@ -469,6 +469,7 @@ export async function issueCertificateApi(
     capstone_title?: string | null;
     capstone_url?: string | null;
     capstone_status?: string | null;
+    capstone_score?: number | null;
     mentor_name?: string | null;
     completed_modules_count?: number;
   }
@@ -500,5 +501,68 @@ export async function issueCertificateApi(
     console.error('API issueCertificateApi failed:', err);
     return { success: false, message: 'Gagal menerbitkan sertifikat' };
   }
+}
+
+const localCapstoneTranslateMemCache = new Map<string, { primaryText: string; translatedText: string }>();
+
+export async function translateCapstoneTitleApi(text: string): Promise<{ primaryText: string; translatedText: string }> {
+  const cleaned = text.trim();
+  if (!cleaned) return { primaryText: '', translatedText: '' };
+
+  const memCached = localCapstoneTranslateMemCache.get(cleaned);
+  if (memCached) return memCached;
+
+  const storageKey = `ainav_cap_bilingual_v2_${cleaned}`;
+  if (typeof localStorage !== 'undefined') {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.primaryText && parsed?.translatedText) {
+          localCapstoneTranslateMemCache.set(cleaned, parsed);
+          return parsed;
+        }
+      }
+    } catch {
+      // Ignore storage parse error
+    }
+  }
+
+  const baseUrl = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/app/').replace(/\/?$/, '/');
+  const candidateUrls = [`${baseUrl}api/translate-capstone`, '/api/translate-capstone'];
+
+  for (const url of candidateUrls) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: cleaned }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data?.primaryText && data?.translatedText) {
+        const result = { primaryText: String(data.primaryText), translatedText: String(data.translatedText) };
+        if (!data.fallback) {
+          localCapstoneTranslateMemCache.set(cleaned, result);
+          if (typeof localStorage !== 'undefined') {
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(result));
+            } catch {
+              // Ignore quota error
+            }
+          }
+        }
+        return result;
+      }
+    } catch {
+      clearTimeout(timeoutId);
+    }
+  }
+
+  return { primaryText: cleaned, translatedText: cleaned };
 }
 

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Award, X, CheckCircle2, Download, Printer, Compass, ShieldCheck, Mail, User, Crown, ExternalLink, BookOpen, Loader2, Lock, FileText, Clock, AlertCircle } from 'lucide-react';
 import { UserProgress } from '../types';
-import { issueCertificateApi, updateAccountProfile } from '../services/api';
+import { issueCertificateApi, translateCapstoneTitleApi, updateAccountProfile } from '../services/api';
 import { MODULES_DATA } from '../data/modulesData';
 import { isCertificateEligible } from '../lib/gamification';
 import { useEscapeKey } from '../hooks/useEscapeKey';
@@ -23,6 +23,37 @@ export interface CertificateModalProps {
   ) => void;
   onOpenCapstone?: () => void;
   packages?: Record<string, { price: number; fake_price: number; name?: string; certificate_bg_image?: string | null; certificate_bg_image_capstone?: string | null }>;
+}
+
+const DEFAULT_NAME_FONT_PX = 33;
+const MAX_NAME_WIDTH_PX = 720;
+const MIN_NAME_FONT_PX = 12;
+
+function measureSingleLineNameFontSize(nameText: string): number {
+  const trimmed = nameText.trim();
+  if (!trimmed) return DEFAULT_NAME_FONT_PX;
+
+  let widthAtDefault = trimmed.length * 18.8;
+  if (typeof document !== 'undefined') {
+    try {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.font = `700 ${DEFAULT_NAME_FONT_PX}px "Garet", "Plus Jakarta Sans", sans-serif`;
+        const measured = ctx.measureText(trimmed).width * 1.035;
+        if (measured > 0) widthAtDefault = measured;
+      }
+    } catch {
+      // Fallback to character estimate
+    }
+  }
+
+  if (widthAtDefault <= MAX_NAME_WIDTH_PX) {
+    return DEFAULT_NAME_FONT_PX;
+  }
+
+  const scaled = (MAX_NAME_WIDTH_PX / widthAtDefault) * DEFAULT_NAME_FONT_PX;
+  return Math.max(MIN_NAME_FONT_PX, Math.floor(scaled * 10) / 10);
 }
 
 const CertificateModalComponent: React.FC<CertificateModalProps> = ({
@@ -53,18 +84,69 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const [verifyError, setVerifyError] = useState<string | null>(null);
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
   const [activePageTab, setActivePageTab] = useState<number>(1);
+  const [bilingualCapstone, setBilingualCapstone] = useState<{ source: string; primaryText: string; translatedText: string } | null>(null);
+  const [isTranslatingCapstone, setIsTranslatingCapstone] = useState<boolean>(false);
 
   const page1Ref = useRef<HTMLDivElement>(null);
   const page2Ref = useRef<HTMLDivElement>(null);
   const page3Ref = useRef<HTMLDivElement>(null);
   const page4Ref = useRef<HTMLDivElement>(null);
   const previewAreaRef = useRef<HTMLDivElement>(null);
+  const recipientNameRef = useRef<HTMLSpanElement>(null);
   const [certWidth, setCertWidth] = useState(850);
+  const resolvedDisplayName = (userName || '').trim() || 'AI Navigator Student';
+  const [nameFontSize, setNameFontSize] = useState<number>(() => measureSingleLineNameFontSize(resolvedDisplayName));
+  const [nameScaleX, setNameScaleX] = useState<number>(1);
   const syncedKeyRef = useRef<string>('');
   useEscapeKey(isOpen, onClose);
   const { language } = useContentLocale();
   const en = language === 'en';
   const localizedModules = useLocalizedModules(MODULES_DATA);
+
+  React.useLayoutEffect(() => {
+    const computeFit = () => {
+      let nextSize = measureSingleLineNameFontSize(resolvedDisplayName);
+      let nextScaleX = 1;
+
+      const el = recipientNameRef.current;
+      if (el) {
+        const prevSize = el.style.fontSize;
+        const prevTransform = el.style.transform;
+        el.style.transform = 'none';
+        el.style.fontSize = `${DEFAULT_NAME_FONT_PX}px`;
+        const domWidthAtDefault = el.scrollWidth;
+
+        if (domWidthAtDefault <= MAX_NAME_WIDTH_PX) {
+          nextSize = DEFAULT_NAME_FONT_PX;
+        } else if (domWidthAtDefault > 0) {
+          const exactScaled = ((MAX_NAME_WIDTH_PX - 4) / domWidthAtDefault) * DEFAULT_NAME_FONT_PX;
+          nextSize = Math.max(MIN_NAME_FONT_PX, Math.floor(exactScaled * 10) / 10);
+          el.style.fontSize = `${nextSize}px`;
+          const fittedWidth = el.scrollWidth;
+          if (fittedWidth > MAX_NAME_WIDTH_PX && fittedWidth > 0) {
+            nextScaleX = Number((MAX_NAME_WIDTH_PX / fittedWidth).toFixed(4));
+          }
+        }
+
+        el.style.fontSize = prevSize;
+        el.style.transform = prevTransform;
+      }
+
+      setNameFontSize((prev) => (Math.abs(prev - nextSize) > 0.05 ? nextSize : prev));
+      setNameScaleX((prev) => (Math.abs(prev - nextScaleX) > 0.001 ? nextScaleX : prev));
+    };
+
+    computeFit();
+    let active = true;
+    if (typeof document !== 'undefined' && (document as any).fonts?.ready) {
+      (document as any).fonts.ready.then(() => {
+        if (active) computeFit();
+      });
+    }
+    return () => {
+      active = false;
+    };
+  }, [isOpen, isVerified, certType, activePageTab, resolvedDisplayName]);
 
   React.useEffect(() => {
     if (!isOpen || !isVerified) return;
@@ -89,95 +171,129 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   }, [isOpen, isVerified, activePageTab]);
 
   React.useEffect(() => {
+    setActivePageTab(1);
+  }, [isOpen, certType]);
+
+  const rawCapstoneTitleForEffect = progress?.capstoneTitle || progress?.capstoneSubmission?.title || (progress as any)?.certTitle || null;
+
+  React.useEffect(() => {
+    if (!isOpen || certType !== 'capstone' || !rawCapstoneTitleForEffect) return;
+    const trimmed = String(rawCapstoneTitleForEffect).trim();
+    if (!trimmed) return;
+    if (bilingualCapstone?.source === trimmed) return;
+
+    let cancelled = false;
+    setIsTranslatingCapstone(true);
+    translateCapstoneTitleApi(trimmed)
+      .then((res) => {
+        if (!cancelled) {
+          setBilingualCapstone({
+            source: trimmed,
+            primaryText: res.primaryText || trimmed,
+            translatedText: res.translatedText || trimmed,
+          });
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsTranslatingCapstone(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, certType, rawCapstoneTitleForEffect, bilingualCapstone?.source]);
+
+  React.useEffect(() => {
     if (!isOpen) {
       syncedKeyRef.current = '';
       setVerifyError(null);
       return;
     }
     const uName = (progress as any)?.userName || progress?.certName || '';
-      const uEmail = (progress as any)?.userEmail || progress?.certEmail || progress?.capstoneSubmission?.email || '';
-      const uPhone = (progress as any)?.userPhone || progress?.certPhone || '';
-      const uInst = (progress as any)?.userInstitution || progress?.certInstitution || '';
+    const uEmail = (progress as any)?.userEmail || progress?.certEmail || progress?.capstoneSubmission?.email || '';
+    const uPhone = (progress as any)?.userPhone || progress?.certPhone || '';
+    const uInst = (progress as any)?.userInstitution || progress?.certInstitution || '';
 
-      if (uName) setUserName(uName);
-      if (uEmail) setUserEmail(uEmail);
-      if (uPhone) setUserPhone(uPhone);
-      if (uInst) setUserInstitution(uInst);
+    if (uName) setUserName(uName);
+    if (uEmail) setUserEmail(uEmail);
+    if (uPhone) setUserPhone(uPhone);
+    if (uInst) setUserInstitution(uInst);
 
-      const isCapstoneType = (certType === 'capstone');
-      const emailKey = uEmail || progress.userEmail || 'user';
-      const localKeyUuid = `ainav_cert_uuid_${emailKey}_${certType}`;
-      const localKeyNum = `ainav_cert_num_${emailKey}_${certType}`;
-      const cachedLocalUuid = typeof localStorage !== 'undefined' ? localStorage.getItem(localKeyUuid) : null;
-      const cachedLocalNum = typeof localStorage !== 'undefined' ? localStorage.getItem(localKeyNum) : null;
+    const isCapstoneType = (certType === 'capstone');
+    const emailKey = uEmail || progress.userEmail || 'user';
+    const localKeyUuid = `ainav_cert_uuid_${emailKey}_${certType}`;
+    const localKeyNum = `ainav_cert_num_${emailKey}_${certType}`;
+    const cachedLocalUuid = typeof localStorage !== 'undefined' ? localStorage.getItem(localKeyUuid) : null;
+    const cachedLocalNum = typeof localStorage !== 'undefined' ? localStorage.getItem(localKeyNum) : null;
 
-      const initialUuid = isCapstoneType
-        ? (progress.capstoneCertUuid || cachedLocalUuid || '')
-        : (progress.completionCertUuid || progress.certUuid || cachedLocalUuid || (progress as any)?.uuid || '');
-      const initialNum = isCapstoneType
-        ? (progress.capstoneCertNumber || cachedLocalNum || '')
-        : (progress.completionCertNumber || progress.certNumber || cachedLocalNum || '');
+    const initialUuid = isCapstoneType
+      ? (progress.capstoneCertUuid || cachedLocalUuid || '')
+      : (progress.completionCertUuid || progress.certUuid || cachedLocalUuid || (progress as any)?.uuid || '');
+    const initialNum = isCapstoneType
+      ? (progress.capstoneCertNumber || cachedLocalNum || '')
+      : (progress.completionCertNumber || progress.certNumber || cachedLocalNum || '');
 
-      if (initialUuid) setCertUuid(initialUuid);
-      if (initialNum) setCertNumber(initialNum);
+    if (initialUuid) setCertUuid(initialUuid);
+    if (initialNum) setCertNumber(initialNum);
 
-      // Auto-verify if all required details exist or if certificate was already requested
-      if (progress?.certRequested || (uName && uEmail)) {
-        setIsVerified(true);
-      } else {
-        setIsVerified(false);
-      }
+    // Auto-verify if all required details exist or if certificate was already requested
+    if (progress?.certRequested || (uName && uEmail)) {
+      setIsVerified(true);
+    } else {
+      setIsVerified(false);
+    }
 
-      const extraData = {
-        capstone_title: progress.capstoneTitle || progress.capstoneSubmission?.title || null,
-        capstone_url: progress.capstoneUrl || progress.capstoneSubmission?.capstoneUrl || '#',
-        capstone_status: progress.capstoneStatus || 'approved',
-        mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
-        completed_modules_count: (progress.completedModules || []).length || 20,
-      };
+    const extraData = {
+      capstone_title: progress.capstoneTitle || progress.capstoneSubmission?.title || null,
+      capstone_url: progress.capstoneUrl || progress.capstoneSubmission?.capstoneUrl || '#',
+      capstone_status: progress.capstoneStatus || 'approved',
+      capstone_score: progress.capstoneScore ?? (progress.capstoneSubmission as any)?.score ?? null,
+      mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
+      completed_modules_count: (progress.completedModules || []).length || 20,
+    };
 
-      // Fetch official database-backed certificate UUID & number once per modal open/certType/user
-      const syncKey = `${certType}:${uName}:${uEmail}`;
-      // Never request a certificate from the server until its own requirement is met.
-      const canIssueNow = isCapstoneType
-        ? progress.capstoneStatus === 'approved'
-        : isCertificateEligible(progress);
-      if (canIssueNow && uName && uEmail && syncedKeyRef.current !== syncKey) {
-        syncedKeyRef.current = syncKey;
-        setIsIssuing(true);
-        issueCertificateApi(uName, uEmail, certType, extraData)
-          .then((res) => {
-            setIsIssuing(false);
-            if (res?.success && res?.data?.uuid) {
-              setCertUuid(res.data.uuid);
-              if (typeof localStorage !== 'undefined') {
-                localStorage.setItem(localKeyUuid, res.data.uuid);
-                if (res.data.certificate_number) localStorage.setItem(localKeyNum, res.data.certificate_number);
-              }
-              if (res.data.certificate_number) setCertNumber(res.data.certificate_number);
-              if (res.data.verify_url) setVerifyUrl(res.data.verify_url);
-              if (onSaveCertDetails) {
-                onSaveCertDetails(uName, uEmail, uPhone, uInst, res.data.uuid, res.data.certificate_number, certType);
-              }
-            } else if (!initialUuid) {
-              // Fallback generated UUID only if no existing UUID
-              const fallbackUuid = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-                ? crypto.randomUUID()
-                : `${Math.random().toString(36).substring(2, 10)}-${Math.random().toString(36).substring(2, 6)}-4${Math.random().toString(36).substring(2, 5)}-a${Math.random().toString(36).substring(2, 5)}-${Date.now().toString(36)}${Math.random().toString(36).substring(2, 6)}`;
-              setCertUuid(fallbackUuid);
-              const numPrefix = isCapstoneType ? '/AIN/CAPSTONE/' : '/AIN/NAV/';
-              const fallbackNum = `No. ${String(Date.now()).slice(-4)}${numPrefix}${new Date().getFullYear()}`;
-              setCertNumber(fallbackNum);
-              if (typeof localStorage !== 'undefined') {
-                localStorage.setItem(localKeyUuid, fallbackUuid);
-                localStorage.setItem(localKeyNum, fallbackNum);
-              }
+    // Fetch official database-backed certificate UUID & number once per modal open/certType/user
+    const syncKey = `${certType}:${uName}:${uEmail}`;
+    // Never request a certificate from the server until its own requirement is met.
+    const canIssueNow = isCapstoneType
+      ? progress.capstoneStatus === 'approved'
+      : isCertificateEligible(progress);
+    if (canIssueNow && uName && uEmail && syncedKeyRef.current !== syncKey) {
+      syncedKeyRef.current = syncKey;
+      setIsIssuing(true);
+      issueCertificateApi(uName, uEmail, certType, extraData)
+        .then((res) => {
+          setIsIssuing(false);
+          if (res?.success && res?.data?.uuid) {
+            setCertUuid(res.data.uuid);
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(localKeyUuid, res.data.uuid);
+              if (res.data.certificate_number) localStorage.setItem(localKeyNum, res.data.certificate_number);
             }
-          })
-          .catch(() => {
-            setIsIssuing(false);
-          });
-      }
+            if (res.data.certificate_number) setCertNumber(res.data.certificate_number);
+            if (res.data.verify_url) setVerifyUrl(res.data.verify_url);
+            if (onSaveCertDetails) {
+              onSaveCertDetails(uName, uEmail, uPhone, uInst, res.data.uuid, res.data.certificate_number, certType);
+            }
+          } else if (!initialUuid) {
+            // Fallback generated UUID only if no existing UUID
+            const fallbackUuid = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+              ? crypto.randomUUID()
+              : `${Math.random().toString(36).substring(2, 10)}-${Math.random().toString(36).substring(2, 6)}-4${Math.random().toString(36).substring(2, 5)}-a${Math.random().toString(36).substring(2, 5)}-${Date.now().toString(36)}${Math.random().toString(36).substring(2, 6)}`;
+            setCertUuid(fallbackUuid);
+            const numPrefix = isCapstoneType ? '/AIN/CAPSTONE/' : '/AIN/NAV/';
+            const fallbackNum = `No. ${String(Date.now()).slice(-4)}${numPrefix}${new Date().getFullYear()}`;
+            setCertNumber(fallbackNum);
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(localKeyUuid, fallbackUuid);
+              localStorage.setItem(localKeyNum, fallbackNum);
+            }
+          }
+        })
+        .catch(() => {
+          setIsIssuing(false);
+        });
+    }
   }, [isOpen, certType, progress?.userName, progress?.certName, progress?.userEmail, progress?.capstoneCertUuid, progress?.completionCertUuid, progress?.certUuid, progress?.capstoneStatus, (progress?.completedModules || []).length]);
 
   if (!isOpen) return null;
@@ -247,11 +363,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
           <p className="text-xs font-semibold text-slate-400">
             {userTier === 'free'
               ? (en
-                  ? 'Please upgrade to Tier 1 or Tier 2 and complete all modules to unlock your certificate.'
-                  : 'Silakan upgrade ke Paket Tier 1 atau Tier 2 dan selesaikan seluruh modul untuk membuka sertifikat.')
+                ? 'Please upgrade to Tier 1 or Tier 2 and complete all modules to unlock your certificate.'
+                : 'Silakan upgrade ke Paket Tier 1 atau Tier 2 dan selesaikan seluruh modul untuk membuka sertifikat.')
               : (en
-                  ? `Complete ${remainingCount} remaining modules to claim your graduation certificate!`
-                  : `Selesaikan ${remainingCount} modul tersisa untuk klaim sertifikat kelulusan Anda!`)}
+                ? `Complete ${remainingCount} remaining modules to claim your graduation certificate!`
+                : `Selesaikan ${remainingCount} modul tersisa untuk klaim sertifikat kelulusan Anda!`)}
           </p>
 
           <button
@@ -269,7 +385,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const isCapstoneRevision = progress.capstoneStatus === 'revision' || progress.capstoneStatus === 'rejected';
   const isCapstoneInReview = progress.capstoneStatus === 'in_review' || progress.capstoneStatus === 'submitted';
 
- // Capstone requirement ONLY applies when student wants to open/print the CAAI Capstone Certificate
+  // Capstone requirement ONLY applies when student wants to open/print the CAAI Capstone Certificate
   if (certType === 'capstone' && !isCapstoneApproved) {
     return (
       <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#17212F]/70">
@@ -283,44 +399,42 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             <X className="w-5 h-5" />
           </button>
 
-          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto border ${
-            isCapstoneRevision
-              ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400'
-              : 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C]'
-          }`}>
+          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto border ${isCapstoneRevision
+            ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400'
+            : 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/60 text-[#A94F00] dark:text-[#FFC15C]'
+            }`}>
             {isCapstoneRevision ? <AlertCircle className="w-7 h-7" /> : <Clock className="w-7 h-7" />}
           </div>
 
           <div>
-            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold mb-2 border ${
-              isCapstoneRevision
-                ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/40'
-                : 'bg-amber-50 dark:bg-amber-500/20 text-[#A94F00] dark:text-[#FFC15C] border-amber-200 dark:border-amber-500/40'
-            }`}>
+            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold mb-2 border ${isCapstoneRevision
+              ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/40'
+              : 'bg-amber-50 dark:bg-amber-500/20 text-[#A94F00] dark:text-[#FFC15C] border-amber-200 dark:border-amber-500/40'
+              }`}>
               <Award className="w-3.5 h-3.5" />
- <span>
-   {isCapstoneRevision
-     ? (en ? 'Capstone Needs Revision' : 'Capstone Perlu Revisi')
-     : (en ? 'Official CAAI Certificate: Capstone Review' : 'Sertifikat Resmi CAAI: Review Capstone')}
- </span>
+              <span>
+                {isCapstoneRevision
+                  ? (en ? 'Capstone Needs Revision' : 'Capstone Perlu Revisi')
+                  : (en ? 'Official CAAI Certificate: Capstone Review' : 'Sertifikat Resmi CAAI: Review Capstone')}
+              </span>
             </div>
             <h3 className="font-black text-xl text-slate-900 dark:text-white">
               {!hasCapstone
                 ? (en ? 'Capstone Project Not Submitted Yet' : 'Capstone Project Belum Dikumpulkan')
                 : isCapstoneRevision
-                ? (en ? 'Capstone Task Needs Revision' : 'Tugas Capstone Perlu Revisi')
-                : (en ? 'Awaiting Mentor Approval' : 'Menunggu Approval Mentor')}
+                  ? (en ? 'Capstone Task Needs Revision' : 'Tugas Capstone Perlu Revisi')
+                  : (en ? 'Awaiting Mentor Approval' : 'Menunggu Approval Mentor')}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               {!hasCapstone
                 ? (en
-                    ? 'The official CAAI Level 1 certificate requires submitting a Capstone Project (Title & Project Link).'
-                    : 'Sertifikat resmi CAAI Level 1 mewajibkan pengumpulan Capstone Project (Judul & Link Proyek).')
+                  ? 'The official CAAI Level 1 certificate requires submitting a Capstone Project (Title & Project Link).'
+                  : 'Sertifikat resmi CAAI Level 1 mewajibkan pengumpulan Capstone Project (Judul & Link Proyek).')
                 : isCapstoneRevision
-                ? (en
+                  ? (en
                     ? 'Your mentor has reviewed your Capstone submission and requested revisions. Check the feedback notes below and resubmit.'
                     : 'Mentor telah meninjau tugas Capstone Anda dan meminta perbaikan. Silakan cek catatan feedback mentor di bawah ini dan kumpulkan ulang tugas Anda.')
-                : (en
+                  : (en
                     ? 'Your Capstone Project submission is saved and under mentor review. Your official CAAI certificate can be printed once approved.'
                     : 'Pengajuan Capstone Project Anda telah tersimpan dan sedang direview oleh Mentor. Sertifikat resmi CAAI dapat dicetak setelah disetujui (Approved).')}
             </p>
@@ -339,18 +453,17 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             </div>
             <div className="flex justify-between items-center text-slate-700 dark:text-slate-300">
               <span className="font-bold">{en ? 'Review Status:' : 'Status Review:'}</span>
-              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border ${
-                isCapstoneRevision
-                  ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/40'
-                  : isCapstoneInReview
+              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border ${isCapstoneRevision
+                ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/40'
+                : isCapstoneInReview
                   ? 'bg-amber-50 dark:bg-amber-500/20 text-[#A94F00] dark:text-amber-300 border-amber-200 dark:border-amber-500/40'
                   : 'bg-slate-100 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-500/40'
-              }`}>
+                }`}>
                 {!hasCapstone
                   ? (en ? 'Not Submitted' : 'Belum Mengajukan')
                   : isCapstoneRevision
-                  ? (en ? 'Needs Revision' : 'Perlu Revisi')
-                  : (en ? 'Under Review' : 'Sedang Direview')}
+                    ? (en ? 'Needs Revision' : 'Perlu Revisi')
+                    : (en ? 'Under Review' : 'Sedang Direview')}
               </span>
             </div>
             {progress.capstoneNotes && (
@@ -371,19 +484,18 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   onClose();
                   onOpenCapstone();
                 }}
-                className={`flex-1 py-3 rounded-2xl font-black text-xs transition-all shadow-lg cursor-pointer flex items-center justify-center gap-1.5 ${
-                  isCapstoneRevision
-                    ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/20'
-                    : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
-                }`}
+                className={`flex-1 py-3 rounded-2xl font-black text-xs transition-all shadow-lg cursor-pointer flex items-center justify-center gap-1.5 ${isCapstoneRevision
+                  ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/20'
+                  : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
+                  }`}
               >
                 <FileText className="w-4 h-4" />
                 <span>
                   {isCapstoneRevision
                     ? (en ? 'Fix & Resubmit' : 'Perbaiki & Kumpulkan Ulang')
                     : !hasCapstone
-                    ? (en ? 'Fill & Submit Capstone' : 'Isi & Kumpulkan Capstone')
-                    : (en ? 'View / Edit Capstone Submission' : 'Lihat / Edit Pengajuan Capstone')}
+                      ? (en ? 'Fill & Submit Capstone' : 'Isi & Kumpulkan Capstone')
+                      : (en ? 'View / Edit Capstone Submission' : 'Lihat / Edit Pengajuan Capstone')}
                 </span>
               </button>
             )}
@@ -400,35 +512,12 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
     );
   }
 
-  const tierKey = hasTier2 ? 'tier2' : 'tier1';
-  const pkgObj = packages?.[tierKey] || packages?.['tier2'] || packages?.['tier1'];
-
   const isCapstone = certType === 'capstone';
-  const bgImage = isCapstone
-    ? (pkgObj?.certificate_bg_image_capstone || packages?.['tier2']?.certificate_bg_image_capstone || null)
-    : (pkgObj?.certificate_bg_image || packages?.['tier2']?.certificate_bg_image || packages?.['tier1']?.certificate_bg_image || null);
-
-  const templateDataRaw = isCapstone
-    ? ((pkgObj as any)?.certificate_template_data_capstone || (packages?.['tier2'] as any)?.certificate_template_data_capstone || null)
-    : ((pkgObj as any)?.certificate_template_data || (packages?.['tier2'] as any)?.certificate_template_data || (packages?.['tier1'] as any)?.certificate_template_data || null);
-
-  let templateObjects: Array<any> = [];
-  if (templateDataRaw) {
-    try {
-      const parsed = typeof templateDataRaw === 'string' ? JSON.parse(templateDataRaw) : templateDataRaw;
-      if (parsed && Array.isArray(parsed.objects)) {
-        templateObjects = parsed.objects;
-      }
-    } catch (e) {
-      console.error('Failed to parse template JSON:', e);
-    }
-  }
-
-  const hasCustomCapstoneCanvasObj = templateObjects.length > 0 && templateObjects.some(
-    (obj: any) => obj.id === 'CAPSTONE_TITLE' || obj.id === 'CAPSTONE' || (typeof obj.text === 'string' && (obj.text.includes('Judul Capstone') || obj.text.includes('CAPSTONE_TITLE')))
-  );
-
-  const hasCmsTemplate = Boolean(bgImage || templateObjects.length > 0);
+  const assetBaseUrl = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/app/').replace(/\/?$/, '/');
+  const baseTemplateImage = isCapstone
+    ? `${assetBaseUrl}certificates/caai-template.png`
+    : `${assetBaseUrl}certificates/completion-template.png`;
+  const showTranscriptPages = !isCapstone;
 
   const isTier1 = !hasTier2;
   const displayModules = isTier1 ? localizedModules.slice(0, 10) : localizedModules;
@@ -440,15 +529,40 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
   const actualCapstoneTitle = progress.capstoneTitle || progress.capstoneSubmission?.title || (progress as any).certTitle || null;
   const capstoneTitle = (certType === 'capstone')
-    ? actualCapstoneTitle
+    ? (actualCapstoneTitle ? String(actualCapstoneTitle).trim() : null)
     : null;
+  const capstonePrimaryText = capstoneTitle
+    ? (bilingualCapstone?.source === capstoneTitle ? bilingualCapstone.primaryText : capstoneTitle)
+    : '';
+  const capstoneTranslatedText = capstoneTitle
+    ? (bilingualCapstone?.source === capstoneTitle ? bilingualCapstone.translatedText : '')
+    : '';
+
+  const rawCapstoneScore =
+    progress.capstoneScore ??
+    (progress.capstoneSubmission as any)?.score ??
+    (progress as any)?.score ??
+    null;
+  const capstoneScoreValue =
+    isCapstone &&
+      rawCapstoneScore !== null &&
+      rawCapstoneScore !== undefined &&
+      String(rawCapstoneScore).trim() !== ''
+      ? rawCapstoneScore
+      : null;
 
   const now = new Date();
   const monthName = now.toLocaleDateString(en ? 'en-US' : 'id-ID', { month: 'long' });
+  const monthNameEn = now.toLocaleDateString('en-US', { month: 'long' });
   const dayNum = now.getDate();
   const yearNum = now.getFullYear();
-  const todayStr = `Jakarta, ${monthName} ${dayNum}, ${yearNum}`;
+  const certIssueDateStr = `Jakarta, ${monthNameEn} ${dayNum}, ${yearNum}`;
   const validUntilStr = `${dayNum} ${monthName} ${yearNum + 2}`;
+  const cleanUuidValue = (certUuid || (progress as any)?.certUuid || '').replace(/^UUID:\s*/i, '');
+  const displayUuidLine = cleanUuidValue ? `UUID: ${cleanUuidValue}` : (isIssuing ? 'UUID: Loading...' : 'UUID:');
+  const recipientDisplayName = resolvedDisplayName;
+  const recipientStrokePx = Number(((nameFontSize / DEFAULT_NAME_FONT_PX) * 0.85).toFixed(2));
+  const headingGradId = `cert-heading-grad-${certType}`;
 
   const handleVerifyCert = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -483,8 +597,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         const statusMsg = progress.capstoneStatus === 'revision'
           ? (en ? 'Needs Revision (Notes: ' + (progress.capstoneNotes || 'Revise your project') + ')' : 'Perlu Revisi (Catatan: ' + (progress.capstoneNotes || 'Perbaiki proyek Anda') + ')')
           : progress.capstoneStatus === 'in_review'
-          ? (en ? 'Under Mentor Review' : 'Sedang Direview Mentor')
-          : (en ? 'Awaiting Mentor Approval' : 'Menunggu Approval Mentor');
+            ? (en ? 'Under Mentor Review' : 'Sedang Direview Mentor')
+            : (en ? 'Awaiting Mentor Approval' : 'Menunggu Approval Mentor');
         setVerifyError(en
           ? 'Issuing the official CAAI Certificate requires Mentor approval for your Capstone Project. Current status: ' + statusMsg + '.'
           : 'Penerbitan Sertifikat Resmi CAAI memerlukan persetujuan Capstone Project oleh Mentor. Status saat ini: ' + statusMsg + '.');
@@ -499,6 +613,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         capstone_title: progress.capstoneTitle || progress.capstoneSubmission?.title || null,
         capstone_url: progress.capstoneUrl || progress.capstoneSubmission?.capstoneUrl || '#',
         capstone_status: progress.capstoneStatus || 'approved',
+        capstone_score: progress.capstoneScore ?? (progress.capstoneSubmission as any)?.score ?? null,
         mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
         completed_modules_count: (progress.completedModules || []).length || 20,
       };
@@ -607,15 +722,15 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
     // Give React a tick to mount all 4 page refs in DOM before capturing offscreen clones
     await new Promise((r) => setTimeout(r, 80));
 
-    if (!page1Ref.current || !page2Ref.current) {
+    if (!page1Ref.current || (showTranscriptPages && !page2Ref.current)) {
       setIsDownloading(false);
       return;
     }
 
     const p1 = page1Ref.current;
-    const p2 = page2Ref.current;
-    const p3 = page3Ref.current;
-    const p4 = page4Ref.current;
+    const p2 = showTranscriptPages ? page2Ref.current : null;
+    const p3 = showTranscriptPages ? page3Ref.current : null;
+    const p4 = showTranscriptPages ? page4Ref.current : null;
 
     const safeName = (userName || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
 
@@ -627,7 +742,10 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
       // Capture off-screen clones so the visible preview on screen NEVER flickers or expands
       const imgData1 = await captureOffscreenNode(p1, toJpeg);
-      const imgData2 = await captureOffscreenNode(p2, toJpeg);
+      let imgData2: string | null = null;
+      if (p2) {
+        imgData2 = await captureOffscreenNode(p2, toJpeg);
+      }
       let imgData3: string | null = null;
       if (p3) {
         imgData3 = await captureOffscreenNode(p3, toJpeg);
@@ -644,9 +762,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
       // Page 1: Sertifikat Utama
       pdf.addImage(imgData1, 'JPEG', 0, 0, pdfWidth, pdfHeight);
 
-      // Page 2: Transkrip Part 1
-      pdf.addPage();
-      pdf.addImage(imgData2, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+      // Page 2: Transkrip Part 1 (only for Completion Certificate)
+      if (imgData2) {
+        pdf.addPage();
+        pdf.addImage(imgData2, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+      }
 
       // Page 3: Transkrip Part 2
       if (imgData3) {
@@ -660,7 +780,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         pdf.addImage(imgData4, 'JPEG', 0, 0, pdfWidth, pdfHeight);
       }
 
-      pdf.save(`Sertifikat_AI_Navigator_${safeName}.pdf`);
+      pdf.save(isCapstone ? `Sertifikat_CAAI_Capstone_${safeName}.pdf` : `Sertifikat_AI_Navigator_${safeName}.pdf`);
     } catch (err) {
       console.warn('html-to-image PDF error, triggering print dialog:', err);
       window.print();
@@ -675,25 +795,27 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const renderModuleRow = (m: (typeof MODULES_DATA)[0], globalIdx: number, localIdx: number) => {
     const isDone = completedIds.includes(m.id);
     return (
-    <tr key={m.id} style={{ backgroundColor: localIdx % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-      <td style={{ padding: '4px 8px', fontFamily: 'monospace', color: '#334155', fontWeight: 800, textAlign: 'center', borderRight: '1px solid #cbd5e1', fontSize: '13px', width: '42px' }}>
-        {globalIdx}
-      </td>
-      <td style={{ padding: '4px 10px', fontWeight: 800, color: '#0f172a', fontSize: '13.5px', lineHeight: 1.3 }}>
-        {m.title}
-        <span style={{ display: 'block', fontSize: '11px', color: '#475569', fontWeight: 500, marginTop: '1px' }}>{m.subtitle}</span>
-      </td>
-      <td style={{ padding: '4px 8px', textAlign: 'center', fontWeight: 700, color: '#0f172a', borderLeft: '1px solid #cbd5e1', fontSize: '12.5px', width: '70px' }}>
-        {isDone ? (en ? '1 Credit' : '1 JP') : '-'}
-      </td>
-      <td style={{ padding: '4px 8px', textAlign: 'center', borderLeft: '1px solid #cbd5e1', width: '80px', fontWeight: 700, color: '#0f172a', fontSize: '11.5px', letterSpacing: '0.03em' }}>
-        {isDone ? (en ? 'PASSED' : 'LULUS') : (en ? 'NOT YET' : 'BELUM')}
-      </td>
-    </tr>
+      <tr key={m.id} style={{ backgroundColor: localIdx % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
+        <td style={{ padding: '4px 8px', fontFamily: 'monospace', color: '#334155', fontWeight: 800, textAlign: 'center', borderRight: '1px solid #cbd5e1', fontSize: '13px', width: '42px' }}>
+          {globalIdx}
+        </td>
+        <td style={{ padding: '4px 10px', fontWeight: 800, color: '#0f172a', fontSize: '13.5px', lineHeight: 1.3 }}>
+          {m.title}
+          <span style={{ display: 'block', fontSize: '11px', color: '#475569', fontWeight: 500, marginTop: '1px' }}>{m.subtitle}</span>
+        </td>
+        <td style={{ padding: '4px 8px', textAlign: 'center', fontWeight: 700, color: '#0f172a', borderLeft: '1px solid #cbd5e1', fontSize: '12.5px', width: '70px' }}>
+          {isDone ? (en ? '1 Credit' : '1 JP') : '-'}
+        </td>
+        <td style={{ padding: '4px 8px', textAlign: 'center', borderLeft: '1px solid #cbd5e1', width: '80px', fontWeight: 700, color: '#0f172a', fontSize: '11.5px', letterSpacing: '0.03em' }}>
+          {isDone ? (en ? 'PASSED' : 'LULUS') : (en ? 'NOT YET' : 'BELUM')}
+        </td>
+      </tr>
     );
   };
 
-  const totalPages = 1 + 1 + (part2Modules.length > 0 ? 1 : 0) + (part3Modules.length > 0 ? 1 : 0);
+  const totalPages = showTranscriptPages
+    ? 1 + 1 + (part2Modules.length > 0 ? 1 : 0) + (part3Modules.length > 0 ? 1 : 0)
+    : 1;
 
   return (
     <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-start justify-center p-2 sm:p-4 overflow-y-auto">
@@ -811,7 +933,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                   <span className="font-black text-slate-500 dark:text-slate-400 text-[10.5px] uppercase tracking-wider block">
                     {en ? 'CAAI Certificate Requirements:' : 'Syarat Sertifikat CAAI:'}
                   </span>
-                  
+
                   {/* Mentor Requirement */}
                   {hasMentor ? (
                     <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 text-emerald-950 dark:text-emerald-300 text-xs flex items-center justify-between shadow-xs">
@@ -891,41 +1013,39 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                   {/* Mentor Approval Status Requirement (Only for CAAI Capstone Cert) */}
                   {certType === 'capstone' && (
-                    <div className={`p-3 rounded-2xl border text-xs flex items-center justify-between shadow-xs ${
-                      progress.capstoneStatus === 'approved'
-                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-500/30 text-emerald-950 dark:text-emerald-300'
-                        : progress.capstoneStatus === 'revision'
+                    <div className={`p-3 rounded-2xl border text-xs flex items-center justify-between shadow-xs ${progress.capstoneStatus === 'approved'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-500/30 text-emerald-950 dark:text-emerald-300'
+                      : progress.capstoneStatus === 'revision'
                         ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-500/30 text-rose-950 dark:text-rose-300'
                         : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-500/30 text-amber-950 dark:text-amber-300'
-                    }`}>
+                      }`}>
                       <div>
-                        <span className={`text-[10px] font-extrabold block uppercase tracking-wider ${
-                          progress.capstoneStatus === 'approved'
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : progress.capstoneStatus === 'revision'
+                        <span className={`text-[10px] font-extrabold block uppercase tracking-wider ${progress.capstoneStatus === 'approved'
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : progress.capstoneStatus === 'revision'
                             ? 'text-rose-700 dark:text-rose-400'
                             : 'text-amber-700 dark:text-amber-400'
-                        }`}>
+                          }`}>
                           {en ? 'CAAI Certification Approval Status:' : 'Status Approval Sertifikasi CAAI :'}
                         </span>
                         <span className="font-black text-slate-900 dark:text-white text-xs block">
                           {progress.capstoneStatus === 'approved'
                             ? `${en ? 'Mentor Approved' : 'Disetujui Mentor (Approved)'} ${progress.capstoneScore ? `• ${en ? 'Score:' : 'Skor:'} ${progress.capstoneScore}/100` : ''}`
                             : progress.capstoneStatus === 'revision'
-                            ? (en ? 'Needs Student Revision' : 'Perlu Revisi dari Siswa')
-                            : (progress.capstoneStatus === 'in_review'
-                              ? (en ? 'Under Mentor Review' : 'Sedang Direview Mentor')
-                              : (en ? 'Awaiting Mentor Approval' : 'Menunggu Approval Mentor'))}
+                              ? (en ? 'Needs Student Revision' : 'Perlu Revisi dari Siswa')
+                              : (progress.capstoneStatus === 'in_review'
+                                ? (en ? 'Under Mentor Review' : 'Sedang Direview Mentor')
+                                : (en ? 'Awaiting Mentor Approval' : 'Menunggu Approval Mentor'))}
                         </span>
                         {progress.capstoneStatus !== 'approved' && (
                           <p className="text-[10.5px] text-amber-800/90 dark:text-amber-200/90 mt-0.5 font-medium leading-relaxed">
                             {progress.capstoneStatus === 'revision'
                               ? (en
-                                  ? `Revision Notes: "${progress.capstoneNotes || 'Update your project link'}". Please revise via the Capstone form.`
-                                  : `Catatan Revisi: "${progress.capstoneNotes || 'Perbaiki link proyek'}". Silakan perbaiki melalui form Capstone.`)
+                                ? `Revision Notes: "${progress.capstoneNotes || 'Update your project link'}". Please revise via the Capstone form.`
+                                : `Catatan Revisi: "${progress.capstoneNotes || 'Perbaiki link proyek'}". Silakan perbaiki melalui form Capstone.`)
                               : (en
-                                  ? 'Waiting for mentor approval confirmation so the official CAAI Certificate can be issued.'
-                                  : 'Menunggu konfirmasi approval dari mentor agar Sertifikat Resmi CAAI dapat diterbitkan.')}
+                                ? 'Waiting for mentor approval confirmation so the official CAAI Certificate can be issued.'
+                                : 'Menunggu konfirmasi approval dari mentor agar Sertifikat Resmi CAAI dapat diterbitkan.')}
                           </p>
                         )}
                       </div>
@@ -949,19 +1069,18 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
               <button
                 type="submit"
                 disabled={isIssuing || (certType === 'capstone' && progress.capstoneStatus !== 'approved')}
-                className={`w-full py-3.5 rounded-2xl font-black text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 mt-3 ${
-                  certType === 'capstone' && progress.capstoneStatus !== 'approved'
-                    ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed border border-slate-300 dark:border-slate-700'
-                    : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md cursor-pointer'
-                }`}
+                className={`w-full py-3.5 rounded-2xl font-black text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 mt-3 ${certType === 'capstone' && progress.capstoneStatus !== 'approved'
+                  ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed border border-slate-300 dark:border-slate-700'
+                  : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md cursor-pointer'
+                  }`}
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>
                   {isIssuing
                     ? (en ? 'Loading UUID...' : 'Memuat UUID...')
                     : certType === 'capstone' && progress.capstoneStatus !== 'approved'
-                    ? (en ? 'Awaiting Mentor Capstone Approval' : 'Menunggu Approval Capstone dari Mentor')
-                    : (en ? 'Issue Certificate & Transcript' : 'Terbitkan Certificate & Transkrip')}
+                      ? (en ? 'Awaiting Mentor Capstone Approval' : 'Menunggu Approval Capstone dari Mentor')
+                      : (en ? 'Issue Certificate & Transcript' : 'Terbitkan Certificate & Transkrip')}
                 </span>
               </button>
             </form>
@@ -979,7 +1098,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
               <button
                 onClick={handleDownloadPDF}
-                disabled={isDownloading || isIssuing}
+                disabled={isDownloading || isIssuing || (isCapstone && isTranslatingCapstone)}
                 className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white font-black text-xs sm:text-sm rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer"
               >
                 {isDownloading ? (
@@ -990,543 +1109,729 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                 <span>
                   {isDownloading
                     ? (en ? 'Generating Full PDF...' : 'Mengekstrak PDF Lengkap...')
-                    : (en ? `Download Certificate PDF (${totalPages} Official Pages)` : `Download Sertifikat PDF (${totalPages} Halaman Resmi)`)}
+                    : (en ? `Download Certificate PDF (${totalPages} Official ${totalPages === 1 ? 'Page' : 'Pages'})` : `Download Sertifikat PDF (${totalPages} Halaman Resmi)`)}
                 </span>
               </button>
             </div>
 
-            {/* Page Tabs Switcher (Render 1 page at a time for high-performance viewing) */}
-            <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-x-auto">
-              <button
-                type="button"
-                onClick={() => setActivePageTab(1)}
-                className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                  activePageTab === 1
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-              >
-                <Award className="w-3.5 h-3.5" />
-                <span>{en ? 'Page 1: Certificate' : 'Hal 1: Sertifikat'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActivePageTab(2)}
-                className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                  activePageTab === 2
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>{en ? 'Page 2: Transcript (1-10)' : 'Hal 2: Transkrip (1-10)'}</span>
-              </button>
-              {part2Modules.length > 0 && (
+            {/* Page Tabs Switcher (Only displayed when multiple pages / transcript pages exist) */}
+            {showTranscriptPages && (
+              <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-x-auto">
                 <button
                   type="button"
-                  onClick={() => setActivePageTab(3)}
-                  className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    activePageTab === 3
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                  }`}
+                  onClick={() => setActivePageTab(1)}
+                  className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${activePageTab === 1
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+                    }`}
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>{en ? `Page 3: Transcript (11-${displayModules.length})` : `Hal 3: Transkrip (11-${displayModules.length})`}</span>
+                  <Award className="w-3.5 h-3.5" />
+                  <span>{en ? 'Page 1: Certificate' : 'Hal 1: Sertifikat'}</span>
                 </button>
-              )}
-              {part3Modules.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setActivePageTab(4)}
-                  className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    activePageTab === 4
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
-                  }`}
+                  onClick={() => setActivePageTab(2)}
+                  className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${activePageTab === 2
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+                    }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>{en ? `Page 4: Transcript (21-${displayModules.length})` : `Hal 4: Transkrip (21-${displayModules.length})`}</span>
+                  <span>{en ? 'Page 2: Transcript (1-10)' : 'Hal 2: Transkrip (1-10)'}</span>
                 </button>
-              )}
-            </div>
+                {part2Modules.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setActivePageTab(3)}
+                    className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${activePageTab === 3
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+                      }`}
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>{en ? `Page 3: Transcript (11-${displayModules.length})` : `Hal 3: Transkrip (11-${displayModules.length})`}</span>
+                  </button>
+                )}
+                {part3Modules.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setActivePageTab(4)}
+                    className={`flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${activePageTab === 4
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-900'
+                      }`}
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>{en ? `Page 4: Transcript (21-${displayModules.length})` : `Hal 4: Transkrip (21-${displayModules.length})`}</span>
+                  </button>
+                )}
+              </div>
+            )}
 
             <div id="printable-certificate-area" ref={previewAreaRef} className="w-full space-y-6 relative">
 
-            {/* HALAMAN 1: SERTIFIKAT */}
-            {(activePageTab === 1 || isDownloading) && (
-              <div
-                ref={page1Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
-                style={{ display: activePageTab === 1 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600' }}
-              >
-                <div 
-                  className="cert-scaler absolute top-0 left-0"
-                  style={{
-                    width: '850px',
-                    height: '600px',
-                    transformOrigin: 'top left',
-                    transform: `scale(${certWidth / 850})`
-                  }}
+              {/* HALAMAN 1: SERTIFIKAT */}
+              {(activePageTab === 1 || isDownloading || !showTranscriptPages) && (
+                <div
+                  ref={page1Ref}
+                  className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
+                  style={{ display: activePageTab === 1 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600' }}
                 >
-                {hasCmsTemplate ? (
                   <div
-                    data-cert-bg
-                    className="relative w-full h-full bg-cover bg-center bg-no-repeat overflow-hidden bg-slate-900"
+                    className="cert-scaler absolute top-0 left-0"
                     style={{
-                      backgroundImage: bgImage ? `url(${bgImage})` : undefined,
+                      width: '850px',
+                      height: '600px',
+                      transformOrigin: 'top left',
+                      transform: `scale(${certWidth / 850})`
                     }}
                   >
-                    {bgImage && (
+                    <div
+                      data-cert-bg
+                      className="relative w-full h-full bg-white overflow-hidden select-none"
+                    >
                       <img
-                        src={bgImage}
-                        crossOrigin="anonymous"
-                        alt="Certificate Template Background"
+                        src={baseTemplateImage}
+                        alt="Certificate Base Template"
                         loading="eager"
                         decoding="async"
                         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                       />
-                    )}
-                    {templateObjects.length > 0 ? (
-                      templateObjects.map((obj: any, i: number) => {
-                        if (obj.text === 'UID' || obj.text === 'uid') return null; // Skip stray duplicate label
 
-                        const isUuidObj = obj.id === 'UUID' || (typeof obj.text === 'string' && (obj.text.includes('f7ad0d5c') || obj.text.includes('1a1d2a89') || obj.text.toLowerCase().includes('uuid') || /^[0-9a-f]{8}-[0-9a-f]{4}/i.test(obj.text.trim())));
-                        const isNameObj = obj.id === 'NAME' || (typeof obj.text === 'string' && (obj.text.includes('Nama Siswa') || obj.text.includes('John Doe') || obj.text.includes('Ww') || obj.text.includes('Stefen')));
-                        const isCertNumObj = obj.id === 'NO_SERTIF' || (typeof obj.text === 'string' && (obj.text.includes('/AIN/') || obj.text.includes('No. 0255') || obj.text.includes('No. 0256') || obj.text.includes('No. 0257')));
-                        const isDateObj = obj.id === 'DATE' || (typeof obj.text === 'string' && (obj.text.includes('Jakarta,') || obj.text.includes('2026') || obj.text.includes('2025')));
-                        const isCapstoneTitleObj = obj.id === 'CAPSTONE_TITLE' || obj.id === 'CAPSTONE' || (typeof obj.text === 'string' && (obj.text.includes('Judul Capstone') || obj.text.includes('CAPSTONE_TITLE')));
-
-                        let content = obj.text || '';
-                        if (isNameObj) content = userName || 'Siswa AI Navigator';
-                        else if (isUuidObj) {
-                          const cleanUuid = (certUuid || (progress as any)?.certUuid || '').replace(/^UUID:\s*/i, '');
-                          content = cleanUuid ? `UUID: ${cleanUuid}` : (isIssuing ? 'Memuat...' : '-');
-                        }
-                        else if (isCertNumObj) content = certNumber || (progress as any)?.certNumber || (isIssuing ? 'Memuat...' : '-');
-                        else if (isDateObj) content = todayStr;
-                        else if (isCapstoneTitleObj) content = capstoneTitle ? `Judul Capstone: ${capstoneTitle}` : '';
-
-                        // Canvas editor (Fabric.js 850x600) stores top/left as pixel coords
-                        let isCentered = obj.textAlign === 'center' || obj.originX === 'center';
-                        let topPercent = ((obj.top || 0) / 600) * 100;
-                        let leftPercent = ((obj.left || 0) / 850) * 100;
-
-                        // Keep the recipient name position aligned perfectly
-                        if (isNameObj) {
-                          leftPercent = 49.5;
-                          isCentered = true;
-                          if (!obj.top || (obj.top >= 160 && obj.top <= 280)) {
-                            topPercent = 41;
-                          }
-                        }
-
-                        // LARGER & BOLDER FONT SIZES FOR RECIPIENT NAME, DATE & UUID AS REQUESTED
-                        const finalFontSize = isNameObj
-                          ? Math.max(26, Math.round(obj.fontSize ? obj.fontSize * 1.15 : 32))
-                          : isUuidObj
-                          ? Math.max(13, Math.round(obj.fontSize ? obj.fontSize * 1.05 : 13))
-                          : isDateObj
-                          ? Math.max(14, Math.round(obj.fontSize ? obj.fontSize * 1.05 : 14))
-                          : isCertNumObj
-                          ? Math.max(14, Math.round(obj.fontSize ? obj.fontSize * 1.05 : 14))
-                          : Math.max(12, Math.round(obj.fontSize ? obj.fontSize * 0.9 : 14));
-
-                        return (
+                      {/* Main Centered Certificate Content (Exact Canva Layout, Fonts, Sizes & Colors) */}
+                      {isCapstone ? (
+                        /* CAAI Certificate (Capstone): Exact 1:1 Canva Spec over CAII Template.png */
+                        <>
+                          {/* 1. CERTIFIED: Droid Serif 66 Bold Uppercase Gradient */}
                           <div
-                            key={i}
-                            className="absolute whitespace-nowrap pointer-events-none z-10"
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10"
+                            style={{ top: '78px' }}
+                          >
+                            <svg
+                              width="520"
+                              height="74"
+                              viewBox="0 0 520 74"
+                              style={{ display: 'block', overflow: 'visible' }}
+                              aria-hidden="true"
+                            >
+                              <defs>
+                                <linearGradient id={headingGradId} x1="10%" y1="0%" x2="90%" y2="0%">
+                                  <stop offset="0%" stopColor="#97c4ff" />
+                                  <stop offset="52%" stopColor="#297ee2" />
+                                  <stop offset="100%" stopColor="#023b7c" />
+                                </linearGradient>
+                              </defs>
+                              <text
+                                x="260"
+                                y="61"
+                                textAnchor="middle"
+                                fill={`url(#${headingGradId})`}
+                                fontFamily="'Droid Serif', Georgia, serif"
+                                fontSize="66"
+                                fontWeight="700"
+                                letterSpacing="1"
+                              >
+                                CERTIFIED
+                              </text>
+                            </svg>
+                          </div>
+
+                          {/* 2. Applied AI CAAI™ Level 1: Garet 20.2 Regular + Flanking Lines */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 flex items-center justify-center"
                             style={{
-                              top: `${topPercent}%`,
-                              left: `${leftPercent}%`,
-                              transform: isCentered ? 'translateX(-50%)' : 'none',
-                              fontSize: `${finalFontSize}px`,
-                              fontFamily: obj.fontFamily || (isUuidObj ? 'Courier New, monospace' : 'Poppins, sans-serif'),
-                              fontWeight: obj.fontWeight || (isNameObj ? 900 : 700),
-                              color: obj.fill || (isNameObj ? '#d97706' : (isUuidObj ? '#2563eb' : '#0f172a')),
-                              textAlign: isCentered ? 'center' : ((obj.textAlign as any) || 'left'),
-                              lineHeight: 1.2,
-                              textShadow: isNameObj ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
+                              top: '162px',
+                              width: '660px',
+                              gap: '14px',
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
                             }}
                           >
-                            {content}
+                            <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
+                            <div
+                              style={{
+                                fontSize: '20.2px',
+                                fontWeight: 400,
+                                WebkitTextStroke: '0.25px #1c54b5',
+                                color: '#1c54b5',
+                                lineHeight: 1.2,
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              Applied AI CAAI™ Level 1
+                            </div>
+                            <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
                           </div>
-                        );
-                      })
-                    ) : (
-                      <>
-                        <div className="absolute top-[42%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
-                          <h3 className="text-3xl sm:text-5xl font-black text-amber-500 drop-shadow-md">{userName || 'Siswa AI Navigator'}</h3>
-                        </div>
-                        <div className="absolute bottom-[10%] left-[8%] pointer-events-none text-sm text-slate-800 font-bold">
-                          {todayStr}
-                        </div>
-                        <div className="absolute bottom-[10%] right-[8%] pointer-events-none text-sm text-blue-800 font-mono font-bold">
-                          {certUuid ? (certUuid.startsWith('UUID:') ? certUuid : `UUID: ${certUuid}`) : ''}
-                        </div>
-                      </>
-                    )}
-                    {capstoneTitle && !hasCustomCapstoneCanvasObj && (
+
+                          {/* 3. This certification is proudly awarded to: Garet 15 Regular Black */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center whitespace-nowrap"
+                            style={{
+                              top: '202px',
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                              fontSize: '15px',
+                              fontWeight: 400,
+                              WebkitTextStroke: '0.2px #000000',
+                              color: '#000000',
+                              lineHeight: 1.25,
+                            }}
+                          >
+                            This certification is proudly awarded to
+                          </div>
+
+                          {/* 4. Recipient Name: Garet 33 Bold Navy (#0d45a2), Single-Line Auto-Fit + Underline */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 flex items-end justify-center"
+                            style={{
+                              top: '228px',
+                              height: '39px',
+                              width: `${MAX_NAME_WIDTH_PX}px`,
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                            }}
+                          >
+                            <span
+                              ref={recipientNameRef}
+                              style={{
+                                display: 'inline-block',
+                                fontSize: `${nameFontSize}px`,
+                                fontWeight: 700,
+                                WebkitTextStroke: `${recipientStrokePx}px #0d45a2`,
+                                color: '#0d45a2',
+                                lineHeight: 1.15,
+                                whiteSpace: 'nowrap',
+                                transform: nameScaleX < 1 ? `scaleX(${nameScaleX})` : 'none',
+                                transformOrigin: 'center bottom',
+                              }}
+                            >
+                              {recipientDisplayName}
+                            </span>
+                          </div>
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10"
+                            style={{
+                              top: '269px',
+                              width: '533px',
+                              height: '1.2px',
+                              backgroundColor: '#b8c7e6',
+                            }}
+                          />
+
+                          {/* 5. 2-Line Recognition & Score Intro: Garet 13 Regular Black */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center whitespace-nowrap"
+                            style={{
+                              top: '280px',
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                              fontSize: '13px',
+                              fontWeight: 400,
+                              WebkitTextStroke: '0.2px #000000',
+                              color: '#000000',
+                              lineHeight: 1.42,
+                            }}
+                          >
+                            <div>in recognition of successfully completing the AI capstone Project</div>
+                            <div>by MAXY Academy with score:</div>
+                          </div>
+
+                          {/* 6. Score Value: Garet 24.4 Bold Navy */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center whitespace-nowrap"
+                            style={{
+                              top: '318px',
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                              fontSize: '24.4px',
+                              fontWeight: 700,
+                              WebkitTextStroke: '0.7px #0d45a2',
+                              color: '#0d45a2',
+                              lineHeight: 1.15,
+                            }}
+                          >
+                            {capstoneScoreValue !== null ? capstoneScoreValue : '-'}
+                          </div>
+
+                          {/* 7. Bilingual Capstone Block: Original language Bold on top, (Capstone: Translation) Smaller Italic below */}
+                          {capstoneTitle && (
+                            <div
+                              className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center"
+                              style={{
+                                top: '347px',
+                                width: '680px',
+                                fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                                lineHeight: 1.28,
+                                wordBreak: 'break-word',
+                              }}
+                            >
+                              <div
+                                style={{
+                                  fontSize: capstonePrimaryText.length > 56 ? '11.5px' : '13px',
+                                  fontWeight: 700,
+                                  WebkitTextStroke: '0.45px #0d45a2',
+                                  color: '#0d45a2',
+                                  whiteSpace: 'nowrap',
+                                }}
+                              >
+                                Capstone: {capstonePrimaryText}
+                              </div>
+                              {capstoneTranslatedText && (
+                                <div
+                                  style={{
+                                    fontSize: capstoneTranslatedText.length > 58 ? '9.5px' : '10.4px',
+                                    fontWeight: 400,
+                                    fontStyle: 'italic',
+                                    WebkitTextStroke: '0.18px #1c54b5',
+                                    color: '#1c54b5',
+                                    marginTop: '1px',
+                                    whiteSpace: 'nowrap',
+                                  }}
+                                >
+                                  (Capstone: {capstoneTranslatedText})
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        /* Certificate of Completion: Exact 1:1 Canva Coordinates, Fonts, Sizes & Colors */
+                        <>
+                          {/* 1. CERTIFICATE: Droid Serif 66 Bold Uppercase Gradient */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10"
+                            style={{ top: '112px' }}
+                          >
+                            <svg
+                              width="560"
+                              height="76"
+                              viewBox="0 0 560 76"
+                              style={{ display: 'block', overflow: 'visible' }}
+                              aria-hidden="true"
+                            >
+                              <defs>
+                                <linearGradient id={headingGradId} x1="6%" y1="0%" x2="94%" y2="0%">
+                                  <stop offset="0%" stopColor="#97c4ff" />
+                                  <stop offset="52%" stopColor="#297ee2" />
+                                  <stop offset="100%" stopColor="#023b7c" />
+                                </linearGradient>
+                              </defs>
+                              <text
+                                x="280"
+                                y="63"
+                                textAnchor="middle"
+                                fill={`url(#${headingGradId})`}
+                                fontFamily="'Droid Serif', Georgia, serif"
+                                fontSize="66"
+                                fontWeight="700"
+                                letterSpacing="1.2"
+                              >
+                                CERTIFICATE
+                              </text>
+                            </svg>
+                          </div>
+
+                          {/* 2. Of Completion AI Navigator Maxy Academy: Garet 20.2 Regular + Flanking Lines */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 flex items-center justify-center"
+                            style={{
+                              top: '207px',
+                              width: '660px',
+                              gap: '14px',
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                            }}
+                          >
+                            <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
+                            <div
+                              style={{
+                                fontSize: '20.2px',
+                                fontWeight: 400,
+                                WebkitTextStroke: '0.25px #1c54b5',
+                                color: '#1c54b5',
+                                lineHeight: 1.2,
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              Of Completion AI Navigator Maxy Academy
+                            </div>
+                            <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
+                          </div>
+
+                          {/* 3. This certificate is proudly presented to:: Garet 15 Regular Black */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center whitespace-nowrap"
+                            style={{
+                              top: '248px',
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                              fontSize: '15px',
+                              fontWeight: 400,
+                              WebkitTextStroke: '0.2px #000000',
+                              color: '#000000',
+                              lineHeight: 1.25,
+                            }}
+                          >
+                            This certificate is proudly presented to:
+                          </div>
+
+                          {/* 4. Recipient Name: Garet 33 Bold Navy (#0d45a2), Single-Line Auto-Fit + Underline at y=336 */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 flex items-end justify-center"
+                            style={{
+                              top: '285px',
+                              height: '40px',
+                              width: `${MAX_NAME_WIDTH_PX}px`,
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                            }}
+                          >
+                            <span
+                              ref={recipientNameRef}
+                              style={{
+                                display: 'inline-block',
+                                fontSize: `${nameFontSize}px`,
+                                fontWeight: 700,
+                                WebkitTextStroke: `${recipientStrokePx}px #0d45a2`,
+                                color: '#0d45a2',
+                                lineHeight: 1.18,
+                                whiteSpace: 'nowrap',
+                                transform: nameScaleX < 1 ? `scaleX(${nameScaleX})` : 'none',
+                                transformOrigin: 'center bottom',
+                              }}
+                            >
+                              {recipientDisplayName}
+                            </span>
+                          </div>
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10"
+                            style={{
+                              top: '336px',
+                              width: '530px',
+                              height: '1.2px',
+                              backgroundColor: '#ccc6e8',
+                            }}
+                          />
+
+                          {/* 5. Successfully completed the AI Navigator by Maxy Academy: Garet 13 Regular Black */}
+                          <div
+                            className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center whitespace-nowrap"
+                            style={{
+                              top: '352px',
+                              fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                              fontSize: '13px',
+                              fontWeight: 400,
+                              WebkitTextStroke: '0.2px #000000',
+                              color: '#000000',
+                              lineHeight: 1.25,
+                            }}
+                          >
+                            Successfully completed the AI Navigator by Maxy Academy
+                          </div>
+                        </>
+                      )}
+
+                      {/* Bottom-Left: Issue Date above Baked Signature (Garet 10.4 Bold on CAAI, 14 Bold on Completion) */}
                       <div
-                        className="absolute pointer-events-none z-10 text-center"
+                        className="absolute pointer-events-none z-10 text-center whitespace-nowrap"
                         style={{
-                          top: '51.5%',
-                          left: '49.5%',
+                          left: isCapstone ? '31.3%' : '29.93%',
+                          top: isCapstone ? '395px' : '403px',
                           transform: 'translateX(-50%)',
-                          fontSize: '11.5px',
-                          fontFamily: 'Poppins, sans-serif',
+                          fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                          fontSize: isCapstone ? '10.4px' : '14px',
                           fontWeight: 700,
-                          color: '#b45309',
-                          backgroundColor: 'rgba(254, 243, 199, 0.95)',
-                          padding: '3px 14px',
-                          borderRadius: '8px',
-                          border: '1px solid rgba(245, 158, 11, 0.5)',
-                          maxWidth: '85%',
-                          whiteSpace: 'normal',
-                          wordBreak: 'break-word',
-                          boxShadow: '0 2px 4px rgba(0,0,0,0.06)',
+                          WebkitTextStroke: isCapstone ? '0.38px #1c4fa8' : '0.45px #1c4fa8',
+                          color: '#1c4fa8',
+                          lineHeight: 1.2,
                         }}
                       >
-                        Judul Capstone Project: "{capstoneTitle}"
+                        {certIssueDateStr}
                       </div>
-                    )}
-                  </div>
-                ) : (
-                  /* Fallback: Digital Certificate */
-                  <div className="w-full h-full bg-white relative flex flex-col items-center justify-center p-8 text-center">
-                    {/* Gold border accent */}
-                    <div className="absolute inset-2 border-2 border-amber-400/60 rounded-lg pointer-events-none" />
-                    <div className="absolute inset-3.5 border border-amber-300/30 rounded pointer-events-none" />
 
-                    {/* Top decorative line */}
-                    <div className="absolute top-5 left-1/2 -translate-x-1/2 flex items-center gap-3">
-                      <div className="w-12 h-[1px] bg-amber-400" />
-                      <img
-                        src="https://cms.maxy.academy/uploads/LogoMaxy.png"
-                        crossOrigin="anonymous"
-                        alt="Maxy Academy Logo"
-                        className="h-7 w-auto object-contain"
-                      />
-                      <div className="w-12 h-[1px] bg-amber-400" />
-                    </div>
-
-                    <div className="space-y-1 mt-4">
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold tracking-[0.3em] uppercase block">Maxy Academy: AI Navigator Program</span>
-                      <h2 className="text-3xl sm:text-4xl font-black text-slate-800 tracking-wide" style={{ fontFamily: 'Georgia, serif' }}>
-                        CERTIFICATE
-                      </h2>
-                      <p className="text-sm text-amber-600 font-black italic">
-                        {certType === 'capstone'
-                          ? 'Of Capstone Project & AI Mastery (CAAI)'
-                          : 'Of Completion (CAAI Practitioner)'}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-slate-500 mt-3">This certificate is proudly presented to:</p>
-
-                    <div className="mt-2 pb-1.5 border-b-2 border-amber-400/50 px-8">
-                      <h3 className="text-2xl sm:text-4xl font-black text-amber-500" style={{ fontFamily: 'Georgia, serif' }}>
-                        {userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}
-                      </h3>
-                    </div>
-
-                    {capstoneTitle && (
-                      <div className="mt-2.5 text-xs font-bold text-amber-900 bg-amber-50/95 border border-amber-300 px-4 py-1.5 rounded-xl inline-block max-w-md shadow-xs">
-                        {en ? 'Capstone Project Title:' : 'Judul Capstone Project:'} "{capstoneTitle}"
+                      {/* Bottom-Left: Signatory Title below Baked "Andy Febrico Bintoro, S.Kom, BCL, M.B.A." */}
+                      <div
+                        className="absolute pointer-events-none z-10 text-center whitespace-nowrap"
+                        style={{
+                          left: isCapstone ? '31.3%' : '29.93%',
+                          top: isCapstone ? '515px' : '536px',
+                          transform: 'translateX(-50%)',
+                          fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                          fontSize: isCapstone ? '10.8px' : '12.5px',
+                          fontWeight: 700,
+                          WebkitTextStroke: isCapstone ? '0.38px #000000' : '0.45px #000000',
+                          color: '#000000',
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        <div>Head of Institutional Learning</div>
+                        <div>&amp; Technology Strategy</div>
                       </div>
-                    )}
 
-                    <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed mt-3">
-                      {en ? (
-                        certType === 'capstone'
-                        ? <>has successfully completed the official <strong>Capstone Project assessment</strong> of the AI Navigator program with distinction <strong className="text-emerald-700">PASSED</strong>.</>
-                        : <>has successfully completed all <strong>{displayModules.length} AI Navigator Learning Modules ({displayModules.length} Credits)</strong> with distinction <strong className="text-emerald-700">PASSED</strong>.</>
-                      ) : (
-                        certType === 'capstone'
-                        ? <>telah berhasil menyelesaikan <strong>pengujian Capstone Project resmi</strong> program AI Navigator dengan predikat <strong className="text-emerald-700">LULUS</strong>.</>
-                        : <>telah berhasil menyelesaikan seluruh <strong>{displayModules.length} Modul Pembelajaran AI Navigator ({displayModules.length} JP)</strong> dengan predikat <strong className="text-emerald-700">LULUS</strong>.</>
+                      {/* Bottom: Certificate UUID (Bottom-Left on CAAI, Bottom-Center-Right on Completion per Canva) */}
+                      {displayUuidLine && (
+                        <div
+                          className="absolute pointer-events-none z-10 whitespace-nowrap"
+                          style={{
+                            left: isCapstone ? '32px' : '439px',
+                            top: '568px',
+                            fontFamily: "'Garet', 'Plus Jakarta Sans', sans-serif",
+                            fontSize: '12px',
+                            fontWeight: 400,
+                            WebkitTextStroke: '0.2px #000000',
+                            color: '#000000',
+                            lineHeight: 1.2,
+                          }}
+                        >
+                          {displayUuidLine}
+                        </div>
                       )}
-                    </p>
-
-                    {/* Bottom section */}
-                    <div className="flex items-end justify-between w-full max-w-md mt-auto pt-4">
-                      <div className="text-left">
-                        <p className="text-xs text-slate-700 font-bold">{todayStr}</p>
-                        {certNumber && <p className="text-xs text-slate-500 font-mono mt-0.5">{certNumber}</p>}
-                        <p className="text-[10.5px] text-emerald-700 font-bold mt-0.5">{en ? `Valid for: 2 Years (until ${validUntilStr})` : `Masa Berlaku: 2 Tahun (s.d. ${validUntilStr})`}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-xs text-blue-700 font-mono font-bold">{certUuid ? (certUuid.startsWith('UUID:') ? certUuid : `UUID: ${certUuid}`) : ''}</p>
-                        <p className="text-xs text-amber-600 font-bold mt-0.5">CTO &amp; Founder, Maxy Academy</p>
-                      </div>
                     </div>
                   </div>
-                )}
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* HALAMAN 2: TRANSKRIP PART 1 (FULL-WIDTH 1-COLUMN TABLE) */}
-            {(activePageTab === 2 || isDownloading) && (
-              <div
-                ref={page2Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
-                style={{ display: activePageTab === 2 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
-              >
-                <div 
-                  className="cert-scaler absolute top-0 left-0"
-                  style={{
-                    width: '850px',
-                    height: '600px',
-                    transformOrigin: 'top left',
-                    transform: `scale(${certWidth / 850})`
-                  }}
+              {/* HALAMAN 2: TRANSKRIP PART 1 (FULL-WIDTH 1-COLUMN TABLE) */}
+              {showTranscriptPages && (activePageTab === 2 || isDownloading) && (
+                <div
+                  ref={page2Ref}
+                  className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
+                  style={{ display: activePageTab === 2 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
                 >
-                  <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
-                    {/* Header */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
-                      <img
-                        src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
-                        crossOrigin="anonymous"
-                        alt="Maxy Academy Logo"
-                        style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
-                      />
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                          {en ? 'Learning Curriculum Transcript (Part 1)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 1)'}
-                        </div>
-                        <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
-                          {certType === 'capstone'
-                            ? (en
-                                ? 'Official Attachment of Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)'
-                                : 'Lampiran Resmi Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)')
-                            : (en
+                  <div
+                    className="cert-scaler absolute top-0 left-0"
+                    style={{
+                      width: '850px',
+                      height: '600px',
+                      transformOrigin: 'top left',
+                      transform: `scale(${certWidth / 850})`
+                    }}
+                  >
+                    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
+                      {/* Header */}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
+                          <img
+                            src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
+                            crossOrigin="anonymous"
+                            alt="Maxy Academy Logo"
+                            style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
+                          />
+                          <div>
+                            <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              {en ? 'Learning Curriculum Transcript (Part 1)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 1)'}
+                            </div>
+                            <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
+                              {en
                                 ? `Official Attachment of Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`
-                                : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`)}
+                                : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
+                            </div>
+                          </div>
+                        </div>
+                        <div style={{ textAlign: 'right', flexShrink: 0, maxWidth: '290px' }}>
+                          <div style={{ fontSize: recipientDisplayName.length > 48 ? '9px' : recipientDisplayName.length > 34 ? '10.5px' : '12px', fontWeight: 900, color: '#1e3a5f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
+                          <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
                         </div>
                       </div>
-                    </div>
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: '12px', fontWeight: 900, color: '#1e3a5f' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
-                      <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
-                    </div>
-                  </div>
 
-                  {/* Full-Width 1-Column Table Part 1 */}
-                  <div style={{ border: '1.5px solid #cbd5e1', borderRadius: '8px', overflow: 'hidden', flex: 1, minHeight: 0 }}>
-                    <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
-                      <thead>
-                        <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
-                          <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {part1Modules.map((m, idx) => renderModuleRow(m, idx + 1, idx))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Footer Part 1 (or Summary if Tier 1 10 modules) */}
-                  {part2Modules.length > 0 ? (
-                    <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
-                      <span>{en ? `Page 2 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 2 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
-                      <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-')}</span>
-                    </div>
-                  ) : (
-                    <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                        <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
-                        <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
-                        <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
-                        <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                      {/* Full-Width 1-Column Table Part 1 */}
+                      <div style={{ border: '1.5px solid #cbd5e1', borderRadius: '8px', overflow: 'hidden', flex: 1, minHeight: 0 }}>
+                        <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
+                          <thead>
+                            <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
+                              <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {part1Modules.map((m, idx) => renderModuleRow(m, idx + 1, idx))}
+                          </tbody>
+                        </table>
                       </div>
-                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                        <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
-                        <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                </div>
-              </div>
-            )}
 
-            {/* HALAMAN 3: TRANSKRIP PART 2 (FULL-WIDTH 1-COLUMN TABLE) */}
-            {part2Modules.length > 0 && (activePageTab === 3 || isDownloading) && (
-              <div
-                ref={page3Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
-                style={{ display: activePageTab === 3 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
-              >
-              <div 
-                className="cert-scaler absolute top-0 left-0"
-                style={{
-                  width: '850px',
-                  height: '600px',
-                  transformOrigin: 'top left',
-                  transform: `scale(${certWidth / 850})`
-                }}
-              >
-                <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
-                  {/* Header */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
-                    <img
-                      src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
-                      crossOrigin="anonymous"
-                      alt="Maxy Academy Logo"
-                      style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
-                    />
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                          {en ? 'Learning Curriculum Transcript (Part 2)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 2)'}
+                      {/* Footer Part 1 (or Summary if Tier 1 10 modules) */}
+                      {part2Modules.length > 0 ? (
+                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
+                          <span>{en ? `Page 2 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 2 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
+                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-')}</span>
                         </div>
-                        <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
-                          {certType === 'capstone'
-                            ? (en
-                                ? 'Official Attachment of Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)'
-                                : 'Lampiran Resmi Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)')
-                            : (en
+                      ) : (
+                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
+                            <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                            <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
+                            <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
+                            <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                          </div>
+                          <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                            <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
+                            <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* HALAMAN 3: TRANSKRIP PART 2 (FULL-WIDTH 1-COLUMN TABLE) */}
+              {showTranscriptPages && part2Modules.length > 0 && (activePageTab === 3 || isDownloading) && (
+                <div
+                  ref={page3Ref}
+                  className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
+                  style={{ display: activePageTab === 3 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
+                >
+                  <div
+                    className="cert-scaler absolute top-0 left-0"
+                    style={{
+                      width: '850px',
+                      height: '600px',
+                      transformOrigin: 'top left',
+                      transform: `scale(${certWidth / 850})`
+                    }}
+                  >
+                    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
+                      {/* Header */}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
+                          <img
+                            src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
+                            crossOrigin="anonymous"
+                            alt="Maxy Academy Logo"
+                            style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
+                          />
+                          <div>
+                            <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              {en ? 'Learning Curriculum Transcript (Part 2)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 2)'}
+                            </div>
+                            <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
+                              {en
                                 ? `Official Attachment of Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`
-                                : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`)}
+                                : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
+                            </div>
+                          </div>
+                        </div>
+                        <div style={{ textAlign: 'right', flexShrink: 0, maxWidth: '290px' }}>
+                          <div style={{ fontSize: recipientDisplayName.length > 48 ? '9px' : recipientDisplayName.length > 34 ? '10.5px' : '12px', fontWeight: 900, color: '#1e3a5f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
+                          <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
                         </div>
                       </div>
-                    </div>
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: '12px', fontWeight: 900, color: '#1e3a5f' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
-                      <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
-                    </div>
-                  </div>
 
-                  {/* Full-Width 1-Column Table Part 2 */}
-                  <div style={{ border: '1.5px solid #cbd5e1', borderRadius: '8px', overflow: 'hidden', flex: 1, minHeight: 0 }}>
-                    <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
-                      <thead>
-                        <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
-                          <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {part2Modules.map((m, idx) => renderModuleRow(m, part1Modules.length + idx + 1, idx))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Footer Part 2 or Summary */}
-                  {part3Modules.length > 0 ? (
-                    <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
-                      <span>{en ? `Page 3 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 3 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
-                      <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-')}</span>
-                    </div>
-                  ) : (
-                    <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                        <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
-                        <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
-                        <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
-                        <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                      {/* Full-Width 1-Column Table Part 2 */}
+                      <div style={{ border: '1.5px solid #cbd5e1', borderRadius: '8px', overflow: 'hidden', flex: 1, minHeight: 0 }}>
+                        <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
+                          <thead>
+                            <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
+                              <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {part2Modules.map((m, idx) => renderModuleRow(m, part1Modules.length + idx + 1, idx))}
+                          </tbody>
+                        </table>
                       </div>
 
-                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                        <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
-                        <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
-                      </div>
+                      {/* Footer Part 2 or Summary */}
+                      {part3Modules.length > 0 ? (
+                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
+                          <span>{en ? `Page 3 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 3 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
+                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-')}</span>
+                        </div>
+                      ) : (
+                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
+                            <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                            <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
+                            <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
+                            <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                          </div>
+
+                          <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                            <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
+                            <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* HALAMAN 4: TRANSKRIP PART 3 (IF > 20 MODULES) */}
-            {part3Modules.length > 0 && (activePageTab === 4 || isDownloading) && (
-              <div
-                ref={page4Ref}
-                className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
-                style={{ display: activePageTab === 4 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
-              >
-              <div 
-                className="cert-scaler absolute top-0 left-0"
-                style={{
-                  width: '850px',
-                  height: '600px',
-                  transformOrigin: 'top left',
-                  transform: `scale(${certWidth / 850})`
-                }}
-              >
-                <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
-                  {/* Header */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
-                    <img
-                      src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
-                      crossOrigin="anonymous"
-                      alt="Maxy Academy Logo"
-                      style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
-                    />
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                          {en ? 'Learning Curriculum Transcript (Part 3)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 3)'}
-                        </div>
-                        <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
-                          {certType === 'capstone'
-                            ? (en
-                                ? 'Official Attachment of Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)'
-                                : 'Lampiran Resmi Certificate of Capstone Project & AI Mastery - AI Navigator (Tier 2 VIP Master)')
-                            : (en
+              {/* HALAMAN 4: TRANSKRIP PART 3 (IF > 20 MODULES) */}
+              {showTranscriptPages && part3Modules.length > 0 && (activePageTab === 4 || isDownloading) && (
+                <div
+                  ref={page4Ref}
+                  className="relative w-full rounded-xl overflow-hidden shadow-md border border-slate-300 dark:border-slate-700"
+                  style={{ display: activePageTab === 4 || isDownloading ? 'block' : 'none', aspectRatio: '850 / 600', backgroundColor: '#ffffff' }}
+                >
+                  <div
+                    className="cert-scaler absolute top-0 left-0"
+                    style={{
+                      width: '850px',
+                      height: '600px',
+                      transformOrigin: 'top left',
+                      transform: `scale(${certWidth / 850})`
+                    }}
+                  >
+                    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 20px' }}>
+                      {/* Header */}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '2px solid #1e3a5f', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1, paddingRight: '12px' }}>
+                          <img
+                            src="https://cms.maxy.academy/uploads/LogoMaxyBgWhite.png"
+                            crossOrigin="anonymous"
+                            alt="Maxy Academy Logo"
+                            style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
+                          />
+                          <div>
+                            <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              {en ? 'Learning Curriculum Transcript (Part 3)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 3)'}
+                            </div>
+                            <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
+                              {en
                                 ? 'Official Attachment of Certificate of Completion - AI Navigator (Tier 2 VIP Master)'
-                                : 'Lampiran Resmi Certificate of Completion - AI Navigator (Tier 2 VIP Master)')}
+                                : 'Lampiran Resmi Certificate of Completion - AI Navigator (Tier 2 VIP Master)'}
+                            </div>
+                          </div>
+                        </div>
+                        <div style={{ textAlign: 'right', flexShrink: 0, maxWidth: '290px' }}>
+                          <div style={{ fontSize: recipientDisplayName.length > 48 ? '9px' : recipientDisplayName.length > 34 ? '10.5px' : '12px', fontWeight: 900, color: '#1e3a5f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
+                          <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
+                        </div>
+                      </div>
+
+                      {/* Full-Width 1-Column Table Part 3 */}
+                      <div style={{ border: '1.5px solid #cbd5e1', borderRadius: '8px', overflow: 'hidden', flex: 1, minHeight: 0 }}>
+                        <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
+                          <thead>
+                            <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
+                              <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {part3Modules.map((m, idx) => renderModuleRow(m, part1Modules.length + part2Modules.length + idx + 1, idx))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Summary & Legal Verification Footer */}
+                      <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
+                          <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                          <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
+                          <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
+                          <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                        </div>
+
+                        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                          <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
+                          <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                         </div>
                       </div>
                     </div>
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: '12px', fontWeight: 900, color: '#1e3a5f' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
-                      <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
-                    </div>
-                  </div>
-
-                  {/* Full-Width 1-Column Table Part 3 */}
-                  <div style={{ border: '1.5px solid #cbd5e1', borderRadius: '8px', overflow: 'hidden', flex: 1, minHeight: 0 }}>
-                    <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
-                      <thead>
-                        <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
-                          <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
-                          <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {part3Modules.map((m, idx) => renderModuleRow(m, part1Modules.length + part2Modules.length + idx + 1, idx))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Summary & Legal Verification Footer */}
-                  <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                      <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
-                      <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
-                      <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
-                      <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
-                    </div>
-
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
-                      <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
-                    </div>
-                  </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
             </div>
 
             {/* Verification Link */}
