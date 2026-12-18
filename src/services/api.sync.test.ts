@@ -203,3 +203,19 @@ describe('saveCloudProgress', () => {
     assert.equal(calls.length, 0);
   });
 });
+
+describe('saveCloudProgress skipSnapshot', () => {
+  test('after a fresh load it POSTs directly without a second snapshot GET', async () => {
+    const api = await freshApi();
+    enqueue(
+      json(200, { success: true, data: { completedModules: [1], xp: 100 } }),
+      json(200, { success: true, data: { completedModules: [1, 2], xp: 200 } }),
+    );
+
+    await api.loadCloudProgress('tok');
+    const ok = await api.saveCloudProgress('tok', { completedModules: [1, 2], xp: 200 }, { skipSnapshot: true });
+
+    assert.equal(ok, true);
+    assert.deepEqual(calls.map((c) => c.method), ['GET', 'POST']);
+  });
+});

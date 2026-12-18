@@ -113,17 +113,26 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({
     }
   });
 
+  // Reset to the first case only when the module changes, never on a cloud draft update.
   useEffect(() => {
     setScenarioIdx(0);
     try {
       const raw = localStorage.getItem(storageKey);
       const parsed = raw ? JSON.parse(raw) : null;
-      const localMap = parsed && typeof parsed === 'object' ? parsed : {};
-      setSelectedByScenario({ ...(cloudSelectedByScenario || {}), ...localMap });
+      setSelectedByScenario(parsed && typeof parsed === 'object' ? parsed : {});
     } catch {
-      setSelectedByScenario({ ...(cloudSelectedByScenario || {}) });
+      setSelectedByScenario({});
     }
-  }, [storageKey, cloudSelectedByScenario]);
+  }, [storageKey]);
+
+  // Cloud picks from another device only fill gaps; the learner's local picks and current case stay put.
+  useEffect(() => {
+    if (!cloudSelectedByScenario) return;
+    setSelectedByScenario((prev) => {
+      const missing = Object.keys(cloudSelectedByScenario).filter((k) => !(k in prev));
+      return missing.length ? { ...cloudSelectedByScenario, ...prev } : prev;
+    });
+  }, [cloudSelectedByScenario]);
 
   useEffect(() => {
     try {

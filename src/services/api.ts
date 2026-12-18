@@ -336,6 +336,8 @@ function buildKeepaliveBody(merged: Record<string, unknown>): string {
 export interface SaveCloudOptions {
   /** Unload/hidden flush: no extra GETs, body capped to the browser keepalive limit. */
   keepalive?: boolean;
+  /** Caller just read /progress: reuse that snapshot instead of a second GET before the POST. */
+  skipSnapshot?: boolean;
 }
 
 export async function saveCloudProgress(token: string | undefined, progress: Record<string, unknown>, options: SaveCloudOptions | boolean = {}): Promise<boolean> {
@@ -377,7 +379,8 @@ export async function saveCloudProgress(token: string | undefined, progress: Rec
     let res: Response | null = null;
     let serverMerged: Record<string, unknown> | null = null;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const latest = keepalive ? cloudSnapshot : ((await fetchCloudSnapshot(token)) ?? cloudSnapshot);
+      const reuseSnapshot = keepalive || (attempt === 0 && typeof options === 'object' && options.skipSnapshot === true);
+      const latest = reuseSnapshot ? cloudSnapshot : ((await fetchCloudSnapshot(token)) ?? cloudSnapshot);
       const merged = mergeProgress(cleanProgress, latest);
       cloudSnapshot = merged;
 

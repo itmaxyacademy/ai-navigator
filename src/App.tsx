@@ -75,6 +75,8 @@ const BACKUP_KEY = 'ai_navigator_user_progress_backup_v1';
 const SYNC_RETRY_DELAYS_MS = [3000, 8000, 20000];
 // Minimum gap between cloud refetches triggered by tab focus / visibility / reconnect.
 const CLOUD_REFETCH_THROTTLE_MS = 30_000;
+// Longest a single sync may keep the UI in "Menyimpan…" before it is reported as failed and retried.
+const SYNC_HARD_TIMEOUT_MS = 20_000;
 
 const defaultProgress: UserProgress = {
   completedModules: [],
@@ -1066,13 +1068,23 @@ export default function App() {
     if (source === 'manual' || source === 'retry') setIsManualSyncing(true);
     setSavingSections(new Set(targetSections.length > 0 ? targetSections : ['general']));
 
-    let cloud: Record<string, unknown> | null = null;
-    if (pullFirst) {
-      cloud = await loadCloudProgress(token);
-      if (cloud) applyCloudProgress(cloud);
-    }
-    const local = progressRef.current as unknown as Record<string, unknown>;
-    const ok = await saveCloudProgress(token, cloud ? mergeProgress(local, cloud) : local);
+    const startedAt = Date.now();
+    const work = (async () => {
+      let cloud: Record<string, unknown> | null = null;
+      if (pullFirst) {
+        cloud = await loadCloudProgress(token);
+        if (cloud) applyCloudProgress(cloud);
+      }
+      const local = progressRef.current as unknown as Record<string, unknown>;
+      // A fresh pull already set the snapshot: skip the extra GET before POST.
+      return saveCloudProgress(token, cloud ? mergeProgress(local, cloud) : local, { skipSnapshot: Boolean(cloud) });
+    })().catch(() => false);
+    // Hard cap so "Menyimpan…" never spins for minutes on a slow network; the retry timer picks it up again.
+    const ok = await Promise.race([
+      work,
+      new Promise<boolean>((resolve) => setTimeout(() => resolve(false), SYNC_HARD_TIMEOUT_MS)),
+    ]);
+    console.info(`[CloudSync] ${source} ${ok ? 'saved' : 'failed'} in ${Date.now() - startedAt} ms`);
 
     if (ok) {
       const nowTs = Date.now();
@@ -1200,7 +1212,8 @@ export default function App() {
       if (!dirtyRef.current && !fromOnlineEvent && now - lastCloudRefetchRef.current < CLOUD_REFETCH_THROTTLE_MS) return;
       lastCloudRefetchRef.current = now;
 
-      if (dirtyRef.current || fromOnlineEvent) {
+      // Only push when there is something to push; iOS fires online/focus often and a forced pull+save each time disrupts work.
+      if (dirtyRef.current) {
         retryCountRef.current = 0;
         clearRetryTimer();
         await syncNowRef.current(true, fromOnlineEvent ? 'reconnect' : 'auto');

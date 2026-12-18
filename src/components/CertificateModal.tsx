@@ -290,7 +290,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
       : isCertificateEligible(progress);
     if (canIssueNow && uName && uEmail && syncedKeyRef.current !== syncKey) {
       syncedKeyRef.current = syncKey;
-      setIsIssuing(true);
+      // A certificate that already has a UUID refreshes quietly; only a first issuance blocks the Download button.
+      if (!initialUuid) setIsIssuing(true);
       issueCertificateApi(uName, uEmail, certType, extraData)
         .then((res) => {
           setIsIssuing(false);
@@ -1774,7 +1775,6 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           </div>
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
                             <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-'))}</div>
-                            <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                           </div>
                         </div>
                       )}
@@ -1860,7 +1860,6 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
                             <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-'))}</div>
-                            <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                           </div>
                         </div>
                       )}
@@ -1940,7 +1939,6 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                         <div style={{ textAlign: 'right', flexShrink: 0 }}>
                           <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
-                          <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                         </div>
                       </div>
                     </div>

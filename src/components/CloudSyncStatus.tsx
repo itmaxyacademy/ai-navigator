@@ -243,6 +243,15 @@ export const GlobalCloudSyncControl: React.FC<{ mobileDrawerMode?: boolean }> = 
     en,
     summary.unsavedCount
   );
+  const tinyLabel =
+    summary.state === 'synced'
+      ? formatSyncTime(summary.lastSyncedAt) || visuals.shortLabel
+      : summary.state === 'unsaved'
+      ? (en ? 'Unsaved' : 'Belum sync')
+      : summary.state === 'error'
+      ? (en ? 'Failed' : 'Gagal')
+      : visuals.shortLabel;
+  const isError = summary.state === 'error';
 
   if (mobileDrawerMode) {
     return (
@@ -330,11 +339,16 @@ export const GlobalCloudSyncControl: React.FC<{ mobileDrawerMode?: boolean }> = 
       >
         <Cloud className="w-3.5 h-3.5 shrink-0 hidden sm:inline opacity-80" aria-hidden="true" />
         {visuals.icon}
-        <span role="status" aria-live="polite" aria-atomic="true" className="hidden min-[400px]:inline">
-          {visuals.shortLabel}
+        <span role="status" aria-live="polite" aria-atomic="true">
+          {/* Phones get a short label so logo, status and menu fit on one row at 375px. */}
+          <span className="sm:hidden">{tinyLabel}</span>
+          <span className="hidden sm:inline">{visuals.shortLabel}</span>
         </span>
-        <ChevronDown className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+        <ChevronDown className="w-3.5 h-3.5 shrink-0 opacity-75 hidden sm:inline" aria-hidden="true" />
       </button>
+
+      {/* Phones use the button inside the panel and the menu drawer instead. */}
+      <span className="hidden sm:contents">
 
       {/* Direct Manual Save / Sync Button */}
       {summary.state === 'error' ? (
@@ -374,16 +388,16 @@ export const GlobalCloudSyncControl: React.FC<{ mobileDrawerMode?: boolean }> = 
               ? 'Save / Sync now'
               : 'Simpan / Sync sekarang'}
           </span>
-          <span className="sm:hidden">{isSyncing ? '…' : 'Sync'}</span>
         </button>
       )}
+      </span>
 
       {/* Per-Section Cloud Breakdown Popover */}
       {panelOpen && (
         <div
           role="dialog"
           aria-label={en ? 'Cloud Sync Details' : 'Rincian Penyimpanan Cloud'}
-          className="absolute right-0 top-[calc(100%+8px)] z-50 w-[340px] max-w-[calc(100vw-24px)] rounded-[18px] border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] shadow-xl p-4 space-y-3.5 text-left"
+          className="fixed inset-x-3 top-[72px] max-h-[calc(100dvh-88px)] overflow-y-auto sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[340px] sm:max-h-none sm:overflow-visible z-50 rounded-[18px] border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] shadow-xl p-4 space-y-3.5 text-left"
         >
           <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#D7DEE7] dark:border-[#344154]">
             <div className="space-y-0.5">
@@ -439,7 +453,7 @@ export const GlobalCloudSyncControl: React.FC<{ mobileDrawerMode?: boolean }> = 
           <div className="pt-1 flex flex-col gap-2">
             <button
               type="button"
-              onClick={() => void manualSync()}
+              onClick={() => void (isError ? retrySync() : manualSync())}
               disabled={isSyncing}
               className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFB034] hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-[#17212F] text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
             >
@@ -453,6 +467,8 @@ export const GlobalCloudSyncControl: React.FC<{ mobileDrawerMode?: boolean }> = 
                   ? en
                     ? 'Saving to cloud…'
                     : 'Menyimpan ke cloud…'
+                  : isError
+                  ? (en ? 'Retry' : 'Coba lagi')
                   : en
                   ? 'Save / Sync now'
                   : 'Simpan / Sync sekarang'}
