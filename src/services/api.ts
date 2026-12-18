@@ -554,6 +554,7 @@ export async function issueCertificateApi(
     capstone_score?: number | null;
     mentor_name?: string | null;
     completed_modules_count?: number;
+    lang?: 'id' | 'en';
   }
 ) {
   try {

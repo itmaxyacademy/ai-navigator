@@ -280,6 +280,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
       capstone_score: progress.capstoneScore ?? (progress.capstoneSubmission as any)?.score ?? null,
       mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
       completed_modules_count: (progress.completedModules || []).length || 20,
+      lang: certLang,
     };
 
     // Fetch official database-backed certificate UUID & number once per modal open/certType/user
@@ -650,6 +651,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         capstone_score: progress.capstoneScore ?? (progress.capstoneSubmission as any)?.score ?? null,
         mentor_name: progress.assignedMentorName || 'Admin / Mentor Maxy',
         completed_modules_count: (progress.completedModules || []).length || 20,
+        lang: certLang,
       };
 
       // Sinkronkan nama (dan phone/institusi) ke akun agar users.name ikut terbarui.
@@ -1951,7 +1953,13 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
             {(verifyUrl || certUuid) && (
               <div className="text-center pt-2">
                 <a
-                  href={certUuid ? `https://maxy.academy/verifier?uuid=${certUuid}` : (verifyUrl || 'https://maxy.academy/verifier')}
+                  href={
+                    certUuid
+                      ? `https://maxy.academy/verifier?uuid=${certUuid}&lang=${certLang}`
+                      : (/[?&]lang=/.test(verifyUrl || '')
+                        ? verifyUrl
+                        : `${verifyUrl || 'https://maxy.academy/verifier'}${(verifyUrl || '').includes('?') ? '&' : '?'}lang=${certLang}`)
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs text-indigo-400 hover:text-indigo-300 font-bold underline inline-flex items-center gap-1 cursor-pointer"
