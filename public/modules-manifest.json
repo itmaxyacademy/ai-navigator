@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "title": {
+      "id": "Sejarah AI",
+      "en": "History of AI"
+    },
+    "subtitle": {
+      "id": "Dari Sistem Pakar Berbasis Aturan hingga Transformer dan AI Generatif",
+      "en": "From Rule-Based Expert Systems to Transformers and Generative AI"
+    }
+  },
+  {
+    "id": 2,
+    "title": {
+      "id": "How AI Works",
+      "en": "How AI Works"
+    },
+    "subtitle": {
+      "id": "Potongan Kata (Token), Cara AI Menebak Kata, Pelatihan & Temperature",
+      "en": "Word Pieces (Tokens), Next-Word Prediction, Training & Temperature"
+    }
+  },
+  {
+    "id": 3,
+    "title": {
+      "id": "Limitasi AI",
+      "en": "AI Limitations"
+    },
+    "subtitle": {
+      "id": "Empat Sifat Mesin AI dan Membangun Kepercayaan yang Terukur",
+      "en": "Four Traits of AI Engines and Building Calibrated Trust"
+    }
+  },
+  {
+    "id": 4,
+    "title": {
+      "id": "Etika AI & Regulasi di Indonesia",
+      "en": "AI Ethics & Regulations in Indonesia"
+    },
+    "subtitle": {
+      "id": "UU PDP, UU ITE 2024, SE Menkominfo No. 9/2023, dan Peta Jalan AI Nasional",
+      "en": "UU PDP, UU ITE 2024, SE Menkominfo No. 9/2023, and the National AI Roadmap"
+    }
+  },
+  {
+    "id": 5,
+    "title": {
+      "id": "4D Framework",
+      "en": "4D Framework"
+    },
+    "subtitle": {
+      "id": "Delegation, Description, Discernment, dan Diligence untuk AI Fluency",
+      "en": "Delegation, Description, Discernment, and Diligence for AI Fluency"
+    }
+  },
+  {
+    "id": 6,
+    "title": {
+      "id": "Effective Prompting",
+      "en": "Effective Prompting"
+    },
+    "subtitle": {
+      "id": "Spesifisitas, Few-Shot Prompting, Prompt Chaining, dan Batasan Negatif",
+      "en": "Specificity, Few-Shot Prompting, Prompt Chaining, and Negative Constraints"
+    }
+  },
+  {
+    "id": 7,
+    "title": {
+      "id": "RCTF-A Prompting",
+      "en": "RCTF-A Prompting"
+    },
+    "subtitle": {
+      "id": "Formula Role, Context, Task, Format, dan Action/Aim Beserta Simulator Wajib",
+      "en": "Role, Context, Task, Format, and Action/Aim Formula with Mandatory Simulator"
+    }
+  },
+  {
+    "id": 8,
+    "title": {
+      "id": "Hubungan RCTF-A dengan 4D Framework",
+      "en": "Connecting RCTF-A with the 4D Framework"
+    },
+    "subtitle": {
+      "id": "Pemetaan Eksplisit 4D <-> RCTF-A dan Matriks Diagnosis Masalah",
+      "en": "Explicit 4D <-> RCTF-A Mapping and Issue Diagnosis Matrix"
+    }
+  },
+  {
+    "id": 9,
+    "title": {
+      "id": "Gemini Environment",
+      "en": "Gemini Environment"
+    },
+    "subtitle": {
+      "id": "Workspace, Canvas, Gems/Skills, Deep Research, Deep Think, Live & Simulator",
+      "en": "Workspace, Canvas, Gems/Skills, Deep Research, Deep Think, Live & Simulator"
+    }
+  },
+  {
+    "id": 10,
+    "title": {
+      "id": "GPT Environment",
+      "en": "GPT Environment"
+    },
+    "subtitle": {
+      "id": "Projects, Canvas, Deep Research, Custom GPTs, Apps/MCP & Simulator Wajib",
+      "en": "Projects, Canvas, Deep Research, Custom GPTs, Apps/MCP & Required Simulator"
+    }
+  },
+  {
+    "id": 11,
+    "title": {
+      "id": "Claude Environment",
+      "en": "Claude Environment"
+    },
+    "subtitle": {
+      "id": "Projects, Artifacts, Styles, Extended Thinking, MCP, Agent Skills & Simulator Wajib",
+      "en": "Projects, Artifacts, Styles, Extended Thinking, MCP, Agent Skills & Mandatory Simulator"
+    }
+  },
+  {
+    "id": 12,
+    "title": {
+      "id": "NotebookLM & Grounded AI",
+      "en": "NotebookLM & Grounded AI"
+    },
+    "subtitle": {
+      "id": "Riset Terikat Sumber, Sitasi Langsung, Audio/Video Overview, dan Mind Maps",
+      "en": "Source-Grounded Research, Direct Citations, Audio/Video Overviews, and Mind Maps"
+    }
+  },
+  {
+    "id": 13,
+    "title": {
+      "id": "Google AI Studio, PRD, dan Turunannya",
+      "en": "Google AI Studio, PRD, and Derivatives"
+    },
+    "subtitle": {
+      "id": "System Instructions, Structured Outputs, PRD, Build Mode & Jalur Produksi",
+      "en": "System Instructions, Structured Outputs, PRD, Build Mode & Production Paths"
+    }
+  },
+  {
+    "id": 14,
+    "title": {
+      "id": "Connector: Gemini, GPT, Claude",
+      "en": "Connector: Gemini, GPT, Claude"
+    },
+    "subtitle": {
+      "id": "Arsitektur MCP, Connected Apps, Izin Baca/Tulis & Keamanan Konektor",
+      "en": "MCP Architecture, Connected Apps, Read/Write Permissions & Connector Security"
+    }
+  },
+  {
+    "id": 15,
+    "title": {
+      "id": "Skills: Gemini, GPT, Claude",
+      "en": "Skills: Gemini, GPT, Claude"
+    },
+    "subtitle": {
+      "id": "Standar Terbuka SKILL.md, Pemicu Akurat, dan Progressive Loading",
+      "en": "SKILL.md Open Standard, Accurate Triggers, and Progressive Loading"
+    }
+  },
+  {
+    "id": 16,
+    "title": {
+      "id": "Plugin: Gemini, GPT, Claude",
+      "en": "Plugins: Gemini, GPT, Claude"
+    },
+    "subtitle": {
+      "id": "Paket Lengkap Siap Pasang (MCP + Skill + UI), Marketplace & Audit Keamanan",
+      "en": "All-in-One Installable Packages (MCP + Skill + UI), Marketplaces & Security Audits"
+    }
+  },
+  {
+    "id": 17,
+    "title": {
+      "id": "Lanskap AI Terkini",
+      "en": "Current AI Landscape"
+    },
+    "subtitle": {
+      "id": "Muse AI, Google Flow, Qwen, Antigravity, Duck.ai, Hugging Face & OpenRouter",
+      "en": "Muse AI, Google Flow, Qwen, Antigravity, Duck.ai, Hugging Face & OpenRouter"
+    }
+  },
+  {
+    "id": 18,
+    "title": {
+      "id": "AI for Productivity",
+      "en": "AI for Productivity"
+    },
+    "subtitle": {
+      "id": "Human-in-the-Loop, Prompt Library, Otomasi Workflow & Rencana 30-60-90 Hari",
+      "en": "Human-in-the-Loop, Prompt Library, Workflow Automation & 30-60-90 Day Plan"
+    }
+  },
+  {
+    "id": 19,
+    "title": {
+      "id": "AI Compendium: 50 Kosakata AI",
+      "en": "AI Compendium: 50 AI Vocabulary Terms"
+    },
+    "subtitle": {
+      "id": "50 Konsep Kunci AI: Dasar AI, Data & Pelatihan, LLM & RAG, hingga Agen & Pengawasan",
+      "en": "50 Key AI Concepts: AI Basics, Data & Training, LLM & RAG, to Agents & Oversight"
+    }
+  },
+  {
+    "id": 20,
+    "title": {
+      "id": "AI Tools Terbaik untuk 20 Bidang",
+      "en": "Best AI Tools for 20 Fields"
+    },
+    "subtitle": {
+      "id": "Panduan Praktis Memilih 100+ Tools AI Gratis & Freemium Sesuai Kebutuhan Kerja",
+      "en": "A Practical Guide to Choosing 100+ Free & Freemium AI Tools for Your Work Needs"
+    }
+  }
+]
