@@ -122,8 +122,6 @@ describe('saveCloudProgress', () => {
     enqueue(
       // self-heal read (loadCloudProgress)
       json(200, { success: true, data: { completedModules: [1, 2], xp: 200 } }),
-      // best-effort snapshot read before the POST
-      json(200, { success: true, data: { completedModules: [1, 2], xp: 200 } }),
       // POST answered with the merged record
       json(200, { success: true, data: { completedModules: [1, 2, 3], xp: 300 } }),
     );
@@ -131,9 +129,9 @@ describe('saveCloudProgress', () => {
     const ok = await api.saveCloudProgress('tok', { completedModules: [1, 2, 3], xp: 300 });
 
     assert.equal(ok, true);
-    assert.deepEqual(calls.map((c) => c.method), ['GET', 'GET', 'POST']);
+    assert.deepEqual(calls.map((c) => c.method), ['GET', 'POST']);
     assert.ok(calls.every(isProgress));
-    const sent = JSON.parse(calls[2].body!);
+    const sent = JSON.parse(calls[1].body!);
     assert.deepEqual(sent.progress.completedModules, [1, 2, 3]);
     assert.equal(sent.progress.xp, 300);
   });
@@ -148,24 +146,76 @@ describe('saveCloudProgress', () => {
     assert.ok(calls.every((c) => c.method === 'GET'));
   });
 
-  test('best-effort snapshot GET: failed GET does not cancel an accepted POST that returns data', async () => {
+  test('POST response updates the snapshot, so the next save merges it without any GET', async () => {
     const api = await freshApi();
-    enqueue(
-      json(200, { success: true, data: { completedModules: [1], xp: 100 } }), // unlock via load
-    );
+    enqueue(json(200, { success: true, data: { completedModules: [1], xp: 100 } }));
     await api.loadCloudProgress('tok');
     calls.length = 0;
 
     enqueue(
-      new DOMException('The operation was aborted', 'AbortError'), // snapshot timeout
-      json(200, { success: true, data: { completedModules: [1, 2, 3, 4, 5], xp: 500 } }), // POST
+      // Server merged in a module (9) saved from another device.
+      json(200, { success: true, data: { completedModules: [1, 2, 9], xp: 900 } }),
+      json(200, { success: true, data: { completedModules: [1, 2, 3, 9], xp: 900 } }),
     );
 
-    const ok = await api.saveCloudProgress('tok', { completedModules: [1, 2, 3, 4, 5], xp: 500 });
+    assert.equal(await api.saveCloudProgress('tok', { completedModules: [1, 2], xp: 200 }), true);
+    assert.equal(await api.saveCloudProgress('tok', { completedModules: [1, 2, 3], xp: 900 }), true);
 
-    assert.equal(ok, true);
-    assert.deepEqual(calls.map((c) => c.method), ['GET', 'POST']);
+    assert.deepEqual(calls.map((c) => c.method), ['POST', 'POST']);
+    const second = JSON.parse(calls[1].body!).progress;
+    assert.deepEqual(second.completedModules, [1, 2, 3, 9]);
     assert.equal(queue.length, 0);
+  });
+
+  test('a failed POST returns false and issues no verification GET', async () => {
+    const api = await freshApi();
+    enqueue(json(200, { success: true, data: { completedModules: [1], xp: 100 } }));
+    await api.loadCloudProgress('tok');
+    calls.length = 0;
+
+    enqueue(json(503, { success: false }));
+    const ok = await api.saveCloudProgress('tok', { completedModules: [1, 2], xp: 200 });
+
+    assert.equal(ok, false);
+    assert.deepEqual(calls.map((c) => c.method), ['POST']);
+  });
+
+  test('single-flight: overlapping saves never POST concurrently and coalesce into one follow-up with the newest data', async () => {
+    const api = await freshApi();
+    enqueue(json(200, { success: true, data: { completedModules: [1], xp: 100 } }));
+    await api.loadCloudProgress('tok');
+    calls.length = 0;
+
+    let active = 0;
+    let maxActive = 0;
+    let releaseFirst!: () => void;
+    const gate = new Promise<void>((resolve) => { releaseFirst = resolve; });
+    enqueue(
+      async () => {
+        active++; maxActive = Math.max(maxActive, active);
+        await gate;
+        active--;
+        return json(200, { success: true, data: { completedModules: [1, 2], xp: 200 } });
+      },
+      async (call) => {
+        active++; maxActive = Math.max(maxActive, active);
+        const sent = JSON.parse(call.body!).progress;
+        active--;
+        return json(200, { success: true, data: sent });
+      },
+    );
+
+    const p1 = api.saveCloudProgress('tok', { completedModules: [1, 2], xp: 200 });
+    const p2 = api.saveCloudProgress('tok', { completedModules: [1, 2, 3], xp: 300 });
+    const p3 = api.saveCloudProgress('tok', { completedModules: [1, 2, 3, 4], xp: 400 });
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(calls.length, 1, 'second POST must wait for the first');
+    releaseFirst();
+
+    assert.deepEqual(await Promise.all([p1, p2, p3]), [true, true, true]);
+    assert.equal(maxActive, 1);
+    assert.deepEqual(calls.map((c) => c.method), ['POST', 'POST']);
+    assert.deepEqual(JSON.parse(calls[1].body!).progress.completedModules, [1, 2, 3, 4]);
   });
 
   test('keepalive body stays under 60000 bytes while completedModules and xp are intact', async () => {
@@ -204,8 +254,8 @@ describe('saveCloudProgress', () => {
   });
 });
 
-describe('saveCloudProgress skipSnapshot', () => {
-  test('after a fresh load it POSTs directly without a second snapshot GET', async () => {
+describe('saveCloudProgress normal save', () => {
+  test('after a fresh load it is exactly one POST (no pre/post GET)', async () => {
     const api = await freshApi();
     enqueue(
       json(200, { success: true, data: { completedModules: [1], xp: 100 } }),
@@ -213,7 +263,7 @@ describe('saveCloudProgress skipSnapshot', () => {
     );
 
     await api.loadCloudProgress('tok');
-    const ok = await api.saveCloudProgress('tok', { completedModules: [1, 2], xp: 200 }, { skipSnapshot: true });
+    const ok = await api.saveCloudProgress('tok', { completedModules: [1, 2], xp: 200 });
 
     assert.equal(ok, true);
     assert.deepEqual(calls.map((c) => c.method), ['GET', 'POST']);

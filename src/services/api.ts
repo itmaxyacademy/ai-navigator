@@ -114,8 +114,6 @@ export function syncCloudCompletedFloor(count: number) {
 
 // Mobile networks regularly need more than the default 4s; progress calls get a longer budget.
 const PROGRESS_TIMEOUT_MS = 12_000;
-// Best-effort snapshot reads must never hold up a save for long.
-const SNAPSHOT_TIMEOUT_MS = 6_000;
 const LOAD_BACKOFF_MS = [0, 1000, 2500];
 // Browsers cap keepalive request bodies at 64 KiB and drop larger ones silently.
 const KEEPALIVE_MAX_BYTES = 60_000;
@@ -217,8 +215,8 @@ function parseUpdatedAtMs(val: unknown): number {
   return Number.isFinite(ms) ? ms : 0;
 }
 
-// The server overwrites on POST, so merge the latest cloud copy in first (union / max, same rules as BACKEND_PROGRESS_MERGE.md).
-// shortcut: read-then-write is not atomic; saveCloudProgress re-reads after writing and retries (max 3), so only a sustained 3-way race can still lose data. Server-side merge closes it fully.
+// Merges two progress records (union / max, same rules as BACKEND_PROGRESS_MERGE.md).
+// The backend also merges monotonically on POST, so this is only a client-side safety net using the last known snapshot.
 export function mergeProgress(local: Record<string, unknown>, cloud: Record<string, unknown> | null): Record<string, unknown> {
   if (!cloud) return local;
   const out: Record<string, unknown> = { ...local };
@@ -267,25 +265,8 @@ export function mergeProgress(local: Record<string, unknown>, cloud: Record<stri
   return out;
 }
 
-// True when the cloud copy already holds everything in `mine` (nothing of ours was overwritten).
-function cloudCovers(cloud: Record<string, unknown>, mine: Record<string, unknown>): boolean {
-  const c = mergeProgress(cloud, mine);
-  const same = (k: string) => JSON.stringify(c[k]) === JSON.stringify(cloud[k]);
-  return UNION_KEYS.every((k) => (Array.isArray(c[k]) ? (c[k] as unknown[]).length : 0) === (Array.isArray(cloud[k]) ? (cloud[k] as unknown[]).length : 0))
-    && MAX_MAP_KEYS.every(same) && MAX_NUM_KEYS.every(same);
-}
-
+// Last cloud record we know of (from a GET or from a POST response). Used to merge the outgoing payload without extra requests.
 let cloudSnapshot: Record<string, unknown> | null = null;
-
-async function fetchCloudSnapshot(token?: string): Promise<Record<string, unknown> | null> {
-  try {
-    const res = await fetchWithAuth(getProgressEndpoint(token), { method: 'GET', headers: { 'Content-Type': 'application/json' } }, token, SNAPSHOT_TIMEOUT_MS);
-    if (!res.ok) return null;
-    return unwrapProgress((await res.json())?.data) ?? {}; // ok but empty = new learner, not a failure
-  } catch {
-    return null;
-  }
-}
 
 // Reads the merged record the server returns after a POST ({ success: true, data: mergedProgress }).
 async function readMergedFromResponse(res: Response): Promise<Record<string, unknown> | null> {
@@ -334,16 +315,46 @@ function buildKeepaliveBody(merged: Record<string, unknown>): string {
 }
 
 export interface SaveCloudOptions {
-  /** Unload/hidden flush: no extra GETs, body capped to the browser keepalive limit. */
+  /** Unload/hidden flush: bypasses the single-flight queue, body capped to the browser keepalive limit. */
   keepalive?: boolean;
-  /** Caller just read /progress: reuse that snapshot instead of a second GET before the POST. */
-  skipSnapshot?: boolean;
 }
 
-export async function saveCloudProgress(token: string | undefined, progress: Record<string, unknown>, options: SaveCloudOptions | boolean = {}): Promise<boolean> {
+// Single-flight: at most one non-keepalive POST in flight. Calls arriving meanwhile coalesce into ONE
+// follow-up save that carries the newest progress (merges are monotonic, so the latest state wins).
+let saveInFlight: Promise<boolean> | null = null;
+let saveQueued: { token: string | undefined; progress: Record<string, unknown>; promise: Promise<boolean> } | null = null;
+
+function startSave(token: string | undefined, progress: Record<string, unknown>): Promise<boolean> {
+  const p: Promise<boolean> = performSave(token, progress, false)
+    .catch(() => false)
+    .finally(() => {
+      if (saveInFlight === p) saveInFlight = null;
+    });
+  saveInFlight = p;
+  return p;
+}
+
+export function saveCloudProgress(token: string | undefined, progress: Record<string, unknown>, options: SaveCloudOptions | boolean = {}): Promise<boolean> {
+  const keepalive = typeof options === 'boolean' ? options : options.keepalive === true;
+  if (keepalive) return performSave(token, progress, true).catch(() => false);
+  if (!saveInFlight) return startSave(token, progress);
+  if (saveQueued) {
+    saveQueued.token = token;
+    saveQueued.progress = progress;
+    return saveQueued.promise;
+  }
+  const queued: NonNullable<typeof saveQueued> = { token, progress, promise: Promise.resolve(false) };
+  queued.promise = saveInFlight.then(() => {
+    saveQueued = null;
+    return startSave(queued.token, queued.progress);
+  });
+  saveQueued = queued;
+  return queued.promise;
+}
+
+async function performSave(token: string | undefined, progress: Record<string, unknown>, keepalive: boolean): Promise<boolean> {
   if (!canSyncWithCloud(token)) return false;
   const endpoint = getProgressEndpoint(token);
-  const keepalive = typeof options === 'boolean' ? options : options.keepalive === true;
   if (!cloudSyncReady) {
     // An unload flush cannot wait for the network. Otherwise self-heal: a failed first read must not block saving forever.
     if (keepalive) return false;
@@ -373,52 +384,37 @@ export async function saveCloudProgress(token: string | undefined, progress: Rec
     delete cleanProgress.userName;
     delete cleanProgress.userEmail;
 
-    // The backend merges monotonically and answers with the merged record, so the GET snapshot before
-    // and the verification GET after the POST are best-effort: a slow GET never fails an accepted save.
-    // Unload flushes cannot wait for a GET, so they merge with the last snapshot we saw.
-    let res: Response | null = null;
-    let serverMerged: Record<string, unknown> | null = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const reuseSnapshot = keepalive || (attempt === 0 && typeof options === 'object' && options.skipSnapshot === true);
-      const latest = reuseSnapshot ? cloudSnapshot : ((await fetchCloudSnapshot(token)) ?? cloudSnapshot);
-      const merged = mergeProgress(cleanProgress, latest);
-      cloudSnapshot = merged;
+    // The backend merges monotonically and answers with { success, data: mergedProgress }, so a normal
+    // save is exactly one POST: no GET before (we merge with the last known snapshot) and none after.
+    const merged = mergeProgress(cleanProgress, cloudSnapshot);
 
-      const simulateHeader: Record<string, string> =
-        typeof window !== 'undefined' &&
-        Boolean((window as unknown as { __AINAV_SIMULATE_SYNC_ERROR__?: boolean }).__AINAV_SIMULATE_SYNC_ERROR__)
-          ? { 'x-simulate-sync-error': '1' }
-          : {};
-      if (simulateHeader['x-simulate-sync-error'] === '1' && !isLocalBrowserWithoutToken(token)) {
-        return false;
-      }
+    const simulateHeader: Record<string, string> =
+      typeof window !== 'undefined' &&
+      Boolean((window as unknown as { __AINAV_SIMULATE_SYNC_ERROR__?: boolean }).__AINAV_SIMULATE_SYNC_ERROR__)
+        ? { 'x-simulate-sync-error': '1' }
+        : {};
+    if (simulateHeader['x-simulate-sync-error'] === '1' && !isLocalBrowserWithoutToken(token)) {
+      return false;
+    }
 
-      res = await fetchWithAuth(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...simulateHeader },
-        body: keepalive ? buildKeepaliveBody(merged) : JSON.stringify({ progress: merged }),
-        keepalive,
-      }, token, PROGRESS_TIMEOUT_MS);
-      if (!res.ok || keepalive) break;
+    const res = await fetchWithAuth(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...simulateHeader },
+      body: keepalive ? buildKeepaliveBody(merged) : JSON.stringify({ progress: merged }),
+      keepalive,
+    }, token, PROGRESS_TIMEOUT_MS);
 
-      serverMerged = await readMergedFromResponse(res);
-      if (serverMerged) {
-        cloudSnapshot = serverMerged;
-        break;
-      }
-      // Older backend without a merged response: verify, but only as a best-effort check.
-      const after = await fetchCloudSnapshot(token);
-      if (!after || cloudCovers(after, merged)) break;
+    if (!res.ok) {
+      if (res.status !== 502) console.warn(`[CloudSync] Background sync status: ${res.status}`);
+      return false;
     }
-    if (!res) return false;
-    if (!res.ok && res.status !== 502) {
-      console.warn(`[CloudSync] Background sync status: ${res.status}`);
-    }
-    if (res.ok) {
-      cloudCompletedCount = Math.max(cloudCompletedCount, localCount, serverMerged ? countCompleted(serverMerged) : 0);
-      cloudXp = Math.max(cloudXp, localXp, serverMerged ? Number(serverMerged.xp) || 0 : 0);
-    }
-    return res.ok;
+
+    // Keepalive responses may be dropped by the browser on unload, so do not wait on them.
+    const serverMerged = keepalive ? null : await readMergedFromResponse(res);
+    cloudSnapshot = serverMerged ?? merged;
+    cloudCompletedCount = Math.max(cloudCompletedCount, localCount, serverMerged ? countCompleted(serverMerged) : 0);
+    cloudXp = Math.max(cloudXp, localXp, serverMerged ? Number(serverMerged.xp) || 0 : 0);
+    return true;
   } catch (err: unknown) {
     const error = err as { name?: string };
     if (error?.name === 'AbortError') return false; // Debounce abort
