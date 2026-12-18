@@ -137,11 +137,41 @@ function unwrapProgress(payload: unknown): Record<string, unknown> | null {
   return clean;
 }
 
+function isLocalBrowserWithoutToken(customToken?: string): boolean {
+  if (customToken) return false;
+  if (typeof window === 'undefined' || !window.location) return false;
+  const host = window.location.hostname || '';
+  if (host !== 'localhost' && host !== '127.0.0.1') return false;
+  const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
+  const fromQuery = typeof window.location.search === 'string' && window.location.search
+    ? new URLSearchParams(window.location.search).get('token')
+    : null;
+  return !stored && !fromQuery;
+}
+
+function getProgressEndpoint(customToken?: string): string {
+  if (isLocalBrowserWithoutToken(customToken)) {
+    const base = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/').replace(/\/?$/, '/');
+    return `${base}api/dev-cloud-progress`;
+  }
+  return `${API_BASE}/progress`;
+}
+
+export function canSyncWithCloud(customToken?: string): boolean {
+  if (customToken) return true;
+  if (typeof window !== 'undefined') {
+    const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
+    if (stored) return true;
+  }
+  return isLocalBrowserWithoutToken(customToken);
+}
+
 export async function loadCloudProgress(token?: string): Promise<Record<string, unknown> | null> {
+  const endpoint = getProgressEndpoint(token);
   for (let attempt = 0; attempt < LOAD_BACKOFF_MS.length; attempt++) {
     if (LOAD_BACKOFF_MS[attempt] > 0) await sleep(LOAD_BACKOFF_MS[attempt]);
     try {
-      const res = await fetchWithAuth(`${API_BASE}/progress`, {
+      const res = await fetchWithAuth(endpoint, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
       }, token, PROGRESS_TIMEOUT_MS);
@@ -177,6 +207,15 @@ export async function loadCloudProgress(token?: string): Promise<Record<string, 
 const UNION_KEYS = ['completedModules', 'completedCheckpoints', 'unlockedBadges', 'openedChests'];
 const MAX_MAP_KEYS = ['moduleScores', 'moduleRevisits', 'dailyXpHistory', 'dailyMinutesHistory'];
 const MAX_NUM_KEYS = ['xp', 'streakDays', 'currentModuleId'];
+const TIMESTAMPED_DRAFT_MAP_KEYS = ['quizDrafts', 'practiceDrafts', 'overviewDrafts'] as const;
+
+function parseUpdatedAtMs(val: unknown): number {
+  if (!val || typeof val !== 'object') return 0;
+  const raw = (val as { updatedAt?: unknown }).updatedAt;
+  if (typeof raw !== 'string') return 0;
+  const ms = new Date(raw).getTime();
+  return Number.isFinite(ms) ? ms : 0;
+}
 
 // The server overwrites on POST, so merge the latest cloud copy in first (union / max, same rules as BACKEND_PROGRESS_MERGE.md).
 // shortcut: read-then-write is not atomic; saveCloudProgress re-reads after writing and retries (max 3), so only a sustained 3-way race can still lose data. Server-side merge closes it fully.
@@ -199,6 +238,32 @@ export function mergeProgress(local: Record<string, unknown>, cloud: Record<stri
   for (const k of MAX_NUM_KEYS) {
     if (local[k] !== undefined || cloud[k] !== undefined) out[k] = Math.max(Number(local[k]) || 0, Number(cloud[k]) || 0);
   }
+  if (Array.isArray(local.learningNotes) || Array.isArray(cloud.learningNotes)) {
+    const noteMap = new Map<string, Record<string, unknown>>();
+    const localNotes = Array.isArray(local.learningNotes) ? (local.learningNotes as Record<string, unknown>[]) : [];
+    const cloudNotes = Array.isArray(cloud.learningNotes) ? (cloud.learningNotes as Record<string, unknown>[]) : [];
+    for (const note of [...cloudNotes, ...localNotes]) {
+      if (!note || typeof note.id !== 'string') continue;
+      const existing = noteMap.get(note.id);
+      if (!existing || parseUpdatedAtMs(note) >= parseUpdatedAtMs(existing)) {
+        noteMap.set(note.id, note);
+      }
+    }
+    out.learningNotes = Array.from(noteMap.values());
+  }
+  for (const k of TIMESTAMPED_DRAFT_MAP_KEYS) {
+    const a = local[k] && typeof local[k] === 'object' ? (local[k] as Record<string, unknown>) : null;
+    const b = cloud[k] && typeof cloud[k] === 'object' ? (cloud[k] as Record<string, unknown>) : null;
+    if (!a && !b) continue;
+    const mergedMap: Record<string, unknown> = { ...(b || {}) };
+    for (const [modKey, entry] of Object.entries(a || {})) {
+      const prev = mergedMap[modKey];
+      if (!prev || parseUpdatedAtMs(entry) >= parseUpdatedAtMs(prev)) {
+        mergedMap[modKey] = entry;
+      }
+    }
+    if (Object.keys(mergedMap).length) out[k] = mergedMap;
+  }
   return out;
 }
 
@@ -212,9 +277,9 @@ function cloudCovers(cloud: Record<string, unknown>, mine: Record<string, unknow
 
 let cloudSnapshot: Record<string, unknown> | null = null;
 
-async function fetchCloudSnapshot(token: string): Promise<Record<string, unknown> | null> {
+async function fetchCloudSnapshot(token?: string): Promise<Record<string, unknown> | null> {
   try {
-    const res = await fetchWithAuth(`${API_BASE}/progress`, { method: 'GET', headers: { 'Content-Type': 'application/json' } }, token, SNAPSHOT_TIMEOUT_MS);
+    const res = await fetchWithAuth(getProgressEndpoint(token), { method: 'GET', headers: { 'Content-Type': 'application/json' } }, token, SNAPSHOT_TIMEOUT_MS);
     if (!res.ok) return null;
     return unwrapProgress((await res.json())?.data) ?? {}; // ok but empty = new learner, not a failure
   } catch {
@@ -257,6 +322,9 @@ function buildKeepaliveBody(merged: Record<string, unknown>): string {
   if (utf8Bytes(body) <= KEEPALIVE_MAX_BYTES) return body;
 
   delete slim.learningNotes;
+  delete slim.quizDrafts;
+  delete slim.practiceDrafts;
+  delete slim.overviewDrafts;
   body = JSON.stringify({ progress: slim });
   if (utf8Bytes(body) <= KEEPALIVE_MAX_BYTES) return body;
 
@@ -270,7 +338,9 @@ export interface SaveCloudOptions {
   keepalive?: boolean;
 }
 
-export async function saveCloudProgress(token: string, progress: Record<string, unknown>, options: SaveCloudOptions | boolean = {}): Promise<boolean> {
+export async function saveCloudProgress(token: string | undefined, progress: Record<string, unknown>, options: SaveCloudOptions | boolean = {}): Promise<boolean> {
+  if (!canSyncWithCloud(token)) return false;
+  const endpoint = getProgressEndpoint(token);
   const keepalive = typeof options === 'boolean' ? options : options.keepalive === true;
   if (!cloudSyncReady) {
     // An unload flush cannot wait for the network. Otherwise self-heal: a failed first read must not block saving forever.
@@ -311,9 +381,18 @@ export async function saveCloudProgress(token: string, progress: Record<string, 
       const merged = mergeProgress(cleanProgress, latest);
       cloudSnapshot = merged;
 
-      res = await fetchWithAuth(`${API_BASE}/progress`, {
+      const simulateHeader: Record<string, string> =
+        typeof window !== 'undefined' &&
+        Boolean((window as unknown as { __AINAV_SIMULATE_SYNC_ERROR__?: boolean }).__AINAV_SIMULATE_SYNC_ERROR__)
+          ? { 'x-simulate-sync-error': '1' }
+          : {};
+      if (simulateHeader['x-simulate-sync-error'] === '1' && !isLocalBrowserWithoutToken(token)) {
+        return false;
+      }
+
+      res = await fetchWithAuth(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...simulateHeader },
         body: keepalive ? buildKeepaliveBody(merged) : JSON.stringify({ progress: merged }),
         keepalive,
       }, token, PROGRESS_TIMEOUT_MS);

@@ -1,12 +1,13 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { CourseModule } from '../types';
+import { CourseModule, OverviewDraftRecord } from '../types';
 import { MODULES_DATA } from '../data/modulesData';
 import { MiniQuizCheckpoint } from './MiniQuizCheckpoint';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { FormattedOutput } from './FormattedOutput';
 import { ConceptVisualWidget } from './ConceptVisualWidget';
 import { ModuleFlipCards } from './ModuleFlipCards';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 
@@ -17,6 +18,8 @@ interface ModuleOverviewProps {
   isModuleCompleted?: boolean;
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
+  savedOverviewDraft?: OverviewDraftRecord;
+  onUpdateOverviewDraft?: (patch: Partial<OverviewDraftRecord>) => void;
 }
 
 export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
@@ -26,6 +29,8 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   isModuleCompleted = false,
   completedCheckpoints,
   onCompleteCheckpoint,
+  savedOverviewDraft,
+  onUpdateOverviewDraft,
 }) => {
   const { language, t } = useTranslation();
   const overview = module.content.overview;
@@ -35,14 +40,17 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
   return (
     <article className="space-y-8 text-[#17212F] dark:text-[#F1F5F9]">
       <header className="space-y-3 pb-6 border-b border-[#D7DEE7] dark:border-[#344154]">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
-          <span className="font-mono px-2.5 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-bold tabular-nums">
-            {language === 'en' ? `MODULE ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}` : `MODUL ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}`}
-          </span>
-          <span className="text-[#94A3B8]" aria-hidden="true">|</span>
-          <span>{module.badge}</span>
-          <span className="text-[#94A3B8]" aria-hidden="true">|</span>
-          <span className="font-mono tabular-nums">{`~${module.estimatedMinutes} ${t('overview.minutesSuffix')}`}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono px-2.5 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] text-[#A94F00] dark:text-[#FFC15C] font-bold tabular-nums">
+              {language === 'en' ? `MODULE ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}` : `MODUL ${String(module.id).padStart(2, '0')} / ${MODULES_DATA.length}`}
+            </span>
+            <span className="text-[#94A3B8]" aria-hidden="true">|</span>
+            <span>{module.badge}</span>
+            <span className="text-[#94A3B8]" aria-hidden="true">|</span>
+            <span className="font-mono tabular-nums">{`~${module.estimatedMinutes} ${t('overview.minutesSuffix')}`}</span>
+          </div>
+          <SectionSyncBadge sectionId={`m${module.id}:overview`} />
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#17212F] dark:text-white leading-[1.15]">
@@ -90,6 +98,10 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
         isModuleCompleted={isModuleCompleted}
         completedCheckpoints={completedCheckpoints}
         onCompleteCheckpoint={onCompleteCheckpoint}
+        cloudOpenedCards={savedOverviewDraft?.openedFlipCards}
+        onOpenedCardsChange={
+          onUpdateOverviewDraft ? (openedFlipCards) => onUpdateOverviewDraft({ openedFlipCards }) : undefined
+        }
       />
 
       {onCompleteCheckpoint && (
@@ -99,6 +111,18 @@ export const ModuleOverview: React.FC<ModuleOverviewProps> = ({
           question={overviewQuestion}
           completedCheckpoints={completedCheckpoints}
           onCompleteCheckpoint={onCompleteCheckpoint}
+          cloudSelectedAnswer={savedOverviewDraft?.selectedCheckpoints?.[overviewQuestion.id]}
+          onSelectAnswer={
+            onUpdateOverviewDraft
+              ? (origIdx) =>
+                  onUpdateOverviewDraft({
+                    selectedCheckpoints: {
+                      ...(savedOverviewDraft?.selectedCheckpoints || {}),
+                      [overviewQuestion.id]: origIdx,
+                    },
+                  })
+              : undefined
+          }
         />
       )}
 

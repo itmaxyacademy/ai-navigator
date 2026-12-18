@@ -31,6 +31,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { CourseModule, UserLearningNote } from '../types';
+import { SectionSyncBadge, useCloudSync } from './CloudSyncStatus';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useContentLocale, useLocalizedModules } from '../i18n/contentRegistry';
 import {
@@ -175,6 +176,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
   const [exportError, setExportError] = useState<string | null>(null);
   const [syncState, setSyncState] = useState<'idle' | 'saving' | 'cloud' | 'local' | 'error'>('idle');
   const [lastSyncTime, setLastSyncTime] = useState<string>('');
+  const { isSyncing: isGlobalCloudSyncing } = useCloudSync();
   const [mobilePane, setMobilePane] = useState<'list' | 'editor'>('editor');
   const [activeFormats, setActiveFormats] = useState<Record<string, boolean>>({});
   const [currentBlock, setCurrentBlock] = useState<'P' | 'H1' | 'H2' | 'BLOCKQUOTE' | 'PRE'>('P');
@@ -486,18 +488,20 @@ export const NotesModal: React.FC<NotesModalProps> = ({
             <button
               type="button"
               onClick={handleManualSaveToDatabase}
-              disabled={syncState === 'saving'}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 disabled:opacity-60 text-[#17212F] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
+              disabled={syncState === 'saving' || isGlobalCloudSyncing}
+              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFB034] hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-[#17212F] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
             >
-              {syncState === 'saving' ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              {syncState === 'saving' || isGlobalCloudSyncing ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
               ) : (
                 <Save className="w-3.5 h-3.5" />
               )}
               <span className="hidden sm:inline">
-                {syncState === 'saving' ? (en ? 'Saving...' : 'Menyimpan...') : (en ? 'Save Note' : 'Simpan Catatan')}
+                {syncState === 'saving' || isGlobalCloudSyncing
+                  ? (en ? 'Saving…' : 'Menyimpan…')
+                  : (en ? 'Save / Sync now' : 'Simpan / Sync sekarang')}
               </span>
-              <span className="sm:hidden">{en ? 'Save' : 'Simpan'}</span>
+              <span className="sm:hidden">{en ? 'Sync' : 'Simpan'}</span>
             </button>
 
             {/* Download dropdown */}
@@ -803,25 +807,7 @@ export const NotesModal: React.FC<NotesModalProps> = ({
                           ))}
                         </select>
 
-                        <span className="text-[11px] text-[#475569] dark:text-[#C0CAD8] inline-flex items-center gap-1.5">
-                          {syncState === 'cloud' ? (
-                            <>
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
-                              <span>{en ? `Note Saved (${lastSyncTime})` : `Catatan Tersimpan (${lastSyncTime})`}</span>
-                            </>
-                          ) : syncState === 'local' ? (
-                            <>
-                              <Cloud className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" />
-                              <span>{en ? `Saved in Browser (${lastSyncTime})` : `Tersimpan di Browser (${lastSyncTime})`}</span>
-                            </>
-                          ) : syncState === 'error' ? (
-                            <span className="text-[#B42335] dark:text-[#FDA4AF]">
-                              {en ? 'Cloud sync failed (saved locally)' : 'Gagal sinkronisasi ke cloud (tersimpan lokal)'}
-                            </span>
-                          ) : (
-                            <span>{en ? 'Auto-save active' : 'Auto-simpan aktif'}</span>
-                          )}
-                        </span>
+                        <SectionSyncBadge sectionId="notes" />
                       </div>
 
                       <input

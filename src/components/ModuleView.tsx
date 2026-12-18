@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { CourseModule, UserProgress } from '../types';
+import { CourseModule, OverviewDraftRecord, PracticeDraftRecord, QuizDraftRecord, UserProgress } from '../types';
 import { ModuleOverview } from './ModuleOverview';
 import { InteractiveReplicaViewer } from './InteractiveReplicaViewer';
 import { QuizComponent } from './QuizComponent';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { getSectionCheckpointQuestion } from '../lib/miniQuizData';
 import { normalizeModuleScore } from '../lib/gamification';
 import { MODULE_FLIP_CARDS } from '../data/moduleFlipCards';
@@ -23,6 +24,9 @@ interface ModuleViewProps {
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
   onOpenNotes?: (moduleId: number) => void;
   onOpenGlossary?: (moduleId: number) => void;
+  onUpdateQuizDraft?: (moduleId: number, draft: QuizDraftRecord) => void;
+  onUpdatePracticeDraft?: (moduleId: number, draft: PracticeDraftRecord) => void;
+  onUpdateOverviewDraft?: (moduleId: number, patch: Partial<OverviewDraftRecord>) => void;
 }
 
 export const ModuleView: React.FC<ModuleViewProps> = ({
@@ -35,6 +39,9 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   onCompleteCheckpoint,
   onOpenNotes,
   onOpenGlossary,
+  onUpdateQuizDraft,
+  onUpdatePracticeDraft,
+  onUpdateOverviewDraft,
 }) => {
   const { language, t } = useTranslation();
   const module = useLocalizedModule(rawModule) || rawModule;
@@ -118,13 +125,16 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
     <div className="space-y-8 pb-16 relative">
       <div className="border-b border-[#D7DEE7] dark:border-[#344154]">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
-          <button
-            onClick={handleBackToPath}
-            className="min-h-[44px] inline-flex items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white transition-colors cursor-pointer self-start focus-visible:outline-2 focus-visible:outline-[#A94F00]"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>{t('nav.learningPath')}</span>
-          </button>
+          <div className="flex items-center justify-between sm:justify-start gap-2.5">
+            <button
+              onClick={handleBackToPath}
+              className="min-h-[44px] inline-flex items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white transition-colors cursor-pointer self-start focus-visible:outline-2 focus-visible:outline-[#A94F00]"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>{t('nav.learningPath')}</span>
+            </button>
+            <SectionSyncBadge moduleId={module.id} compact />
+          </div>
 
           <nav aria-label={language === 'en' ? 'Module sections' : 'Tahapan modul'} className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
             {steps.map((step) => {
@@ -183,6 +193,10 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             onAdvanceToReplica={() => requestSectionChange('replica')}
             completedCheckpoints={progress.completedCheckpoints}
             onCompleteCheckpoint={onCompleteCheckpoint}
+            savedOverviewDraft={progress.overviewDrafts?.[module.id]}
+            onUpdateOverviewDraft={
+              onUpdateOverviewDraft ? (patch) => onUpdateOverviewDraft(module.id, patch) : undefined
+            }
           />
         )}
 
@@ -193,6 +207,10 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             onAdvanceToQuiz={() => requestSectionChange('quiz')}
             completedCheckpoints={progress.completedCheckpoints}
             onCompleteCheckpoint={onCompleteCheckpoint}
+            savedPracticeDraft={progress.practiceDrafts?.[module.id]}
+            onUpdatePracticeDraft={
+              onUpdatePracticeDraft ? (draft) => onUpdatePracticeDraft(module.id, draft) : undefined
+            }
           />
         )}
 
@@ -203,6 +221,10 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             savedScore={normalizeModuleScore(progress.moduleScores?.[module.id])}
             onQuizComplete={(score) => onQuizComplete(module.id, score)}
             onNextModule={onNextModule}
+            savedDraft={progress.quizDrafts?.[module.id]}
+            onUpdateQuizDraft={
+              onUpdateQuizDraft ? (draft) => onUpdateQuizDraft(module.id, draft) : undefined
+            }
           />
         )}
       </div>

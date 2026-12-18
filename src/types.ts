@@ -132,6 +132,26 @@ export interface UserLearningNote {
   deleted?: boolean;
 }
 
+export interface QuizDraftRecord {
+  selectedAnswers: Record<number, string>;
+  dragAnswers: Record<number, Record<string, string>>;
+  currentQuestionIdx: number;
+  answeredCount: number;
+  updatedAt: string;
+}
+
+export interface PracticeDraftRecord {
+  selectedByScenario?: Record<string, string>;
+  lastAction?: string;
+  updatedAt: string;
+}
+
+export interface OverviewDraftRecord {
+  openedFlipCards?: string[];
+  selectedCheckpoints?: Record<string, number>;
+  updatedAt: string;
+}
+
 export interface UserProgress {
   userTier?: UserTier; // 'free' (Free Trial), 'tier1' (Modul 1-10), 'tier2' (VIP Master Modul 1-20)
   maxAllowedModuleId?: number; // e.g. 3 for free, 10 for tier1, 20 for tier2
@@ -188,6 +208,9 @@ export interface UserProgress {
   capstoneAssignedAt?: string | null;
   capstoneSubmission?: CapstoneSubmission;
   learningNotes?: UserLearningNote[];
+  quizDrafts?: Record<number, QuizDraftRecord>;
+  practiceDrafts?: Record<number, PracticeDraftRecord>;
+  overviewDrafts?: Record<number, OverviewDraftRecord>;
   adminOverrideAt?: string;
 }
 

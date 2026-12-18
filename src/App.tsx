@@ -1,8 +1,35 @@
-import React, { useState, useEffect, useCallback, Suspense, useRef } from 'react';
+import React, { useState, useEffect, useCallback, Suspense, useRef, useMemo } from 'react';
 import { MODULES_DATA } from './data/modulesData';
-import { UserProgress, CapstoneSubmission, UserTier, UserLearningNote } from './types';
+import {
+  UserProgress,
+  CapstoneSubmission,
+  UserTier,
+  UserLearningNote,
+  QuizDraftRecord,
+  PracticeDraftRecord,
+  OverviewDraftRecord,
+} from './types';
 import { Header } from './components/Header';
 import type { SyncStatus } from './components/Header';
+import {
+  CloudSyncContext,
+  CloudSyncToast,
+  SyncToastData,
+} from './components/CloudSyncStatus';
+import {
+  AUTO_SAVE_DEBOUNCE_MS,
+  SYNC_META_STORAGE_KEY,
+  SyncSectionId,
+  computeSectionFingerprints,
+  deriveGlobalSyncSummary,
+  deriveModuleAggregateStatus,
+  deriveSectionStatus,
+  diffDirtySections,
+  formatSyncTime,
+  loadPersistedSyncMeta,
+  savePersistedSyncMeta,
+  shouldBlockBeforeUnload,
+} from './lib/cloudSync';
 import { LearningPathRoadmap } from './components/LearningPathRoadmap';
 import { ModuleView } from './components/ModuleView';
 import { StreakModal } from './components/StreakModal';
@@ -29,7 +56,18 @@ import confetti from 'canvas-confetti';
 import { Language, LanguageContext, translate } from './i18n/translations';
 import { ContentLocaleProvider } from './i18n/contentRegistry';
 
-import { fetchUserProfile, checkoutUpgrade, loadCloudProgress, saveCloudProgress, mergeProgress, updateAccountProfile, syncCloudCompletedFloor, fetchAiNavigatorPackages, verifyPaymentOrder } from './services/api';
+import {
+  fetchUserProfile,
+  checkoutUpgrade,
+  loadCloudProgress,
+  saveCloudProgress,
+  mergeProgress,
+  updateAccountProfile,
+  syncCloudCompletedFloor,
+  fetchAiNavigatorPackages,
+  verifyPaymentOrder,
+  canSyncWithCloud,
+} from './services/api';
 
 const STORAGE_KEY = 'ai_navigator_user_progress_v1';
 const BACKUP_KEY = 'ai_navigator_user_progress_backup_v1';
@@ -182,7 +220,7 @@ function buildSubscriptionPatch(
 // Runs before the first state is built: wiping later (in an effect) is too late, state would re-save it.
 function wipeLocalAccountData() {
   ['maxy_user_name', 'maxy_user_email', 'maxy_user_tier', 'maxy_has_tier1', 'maxy_has_tier2', 'maxy_package_name',
-    STORAGE_KEY, BACKUP_KEY, 'ai_navigator_opened_chests'].forEach((k) => localStorage.removeItem(k));
+    STORAGE_KEY, BACKUP_KEY, SYNC_META_STORAGE_KEY, 'ai_navigator_opened_chests'].forEach((k) => localStorage.removeItem(k));
   clearWidgetState();
 }
 
@@ -622,6 +660,26 @@ export default function App() {
       });
       const mergedLearningNotes = Array.from(noteMap.values());
 
+      const mergeTimestampMap = <T extends { updatedAt?: string }>(
+        localRec?: Record<number, T>,
+        cloudRec?: Record<number, T>
+      ): Record<number, T> | undefined => {
+        if (!localRec && !cloudRec) return undefined;
+        const out: Record<number, T> = { ...(cloudRec || {}) };
+        for (const [k, v] of Object.entries(localRec || {})) {
+          const id = Number(k);
+          const existing = out[id];
+          const vTime = new Date(v?.updatedAt || 0).getTime() || 0;
+          const eTime = new Date(existing?.updatedAt || 0).getTime() || 0;
+          if (!existing || vTime >= eTime) out[id] = v;
+        }
+        return Object.keys(out).length > 0 ? out : undefined;
+      };
+
+      const mergedQuizDrafts = mergeTimestampMap(prev.quizDrafts, cloudData.quizDrafts);
+      const mergedPracticeDrafts = mergeTimestampMap(prev.practiceDrafts, cloudData.practiceDrafts);
+      const mergedOverviewDrafts = mergeTimestampMap(prev.overviewDrafts, cloudData.overviewDrafts);
+
       const serverName = typeof cloudData.userName === 'string' ? cloudData.userName.trim() : '';
       if (serverName) {
         try { localStorage.setItem('maxy_user_name', serverName); } catch (_) {}
@@ -640,6 +698,16 @@ export default function App() {
         moduleScores: mergedModuleScores,
         moduleRevisits: mergedModuleRevisits,
         learningNotes: mergedLearningNotes,
+        ...(mergedQuizDrafts ? { quizDrafts: mergedQuizDrafts } : {}),
+        ...(mergedPracticeDrafts ? { practiceDrafts: mergedPracticeDrafts } : {}),
+        ...(mergedOverviewDrafts ? { overviewDrafts: mergedOverviewDrafts } : {}),
+        ...(cloudData.capstoneSubmission && !prev.capstoneSubmission
+          ? {
+              capstoneSubmission: cloudData.capstoneSubmission,
+              capstoneTitle: prev.capstoneTitle || cloudData.capstoneTitle || cloudData.capstoneSubmission.title,
+              capstoneUrl: prev.capstoneUrl || cloudData.capstoneUrl || cloudData.capstoneSubmission.capstoneUrl,
+            }
+          : {}),
         dailyXpHistory: mergedDailyXp,
         dailyMinutesHistory: mergedDailyMins,
         xp: mergedXp,
@@ -652,17 +720,24 @@ export default function App() {
       const unchanged = (Object.keys(patch) as Array<keyof typeof patch>).every(
         (k) => JSON.stringify(prevRecord[k]) === JSON.stringify(patch[k])
       );
+      const nextState = { ...prev, ...patch };
+      const mergedFp = computeSectionFingerprints(nextState, MODULES_DATA.length);
+      for (const [secKey, fp] of Object.entries(mergedFp)) {
+        if (!dirtySectionsRef.current.has(secKey)) {
+          syncedFingerprintsRef.current[secKey] = fp;
+        }
+      }
+
       if (unchanged) return prev;
 
       try {
-        const cleanToStore = { ...prev, ...patch };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanToStore));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
         if (mergedCompletedModules.length > 0) {
-          localStorage.setItem(BACKUP_KEY, JSON.stringify(cleanToStore));
+          localStorage.setItem(BACKUP_KEY, JSON.stringify(nextState));
         }
       } catch (_) {}
 
-      return { ...prev, ...patch };
+      return nextState;
     });
   }, []);
 
@@ -705,8 +780,20 @@ export default function App() {
         redirectToLogin();
         return;
       }
-      setIsCloudProgressLoaded(true);
-      setIsAuthValidating(false);
+      loadCloudProgress()
+        .then((cloudDataRaw) => {
+          if (cloudDataRaw) applyCloudProgress(cloudDataRaw);
+          const nowTs = Date.now();
+          setGlobalLastSyncedAt((prevTs) => prevTs ?? nowTs);
+          if (dirtyRef.current && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+            void syncNowRef.current(false, 'reconnect');
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          setIsCloudProgressLoaded(true);
+          setIsAuthValidating(false);
+        });
       return;
     }
 
@@ -720,6 +807,11 @@ export default function App() {
     loadCloudProgress(token)
       .then((cloudDataRaw) => {
         if (cloudDataRaw) applyCloudProgress(cloudDataRaw);
+        const nowTs = Date.now();
+        setGlobalLastSyncedAt((prevTs) => prevTs ?? nowTs);
+        if (dirtyRef.current && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+          void syncNowRef.current(false, 'reconnect');
+        }
       })
       .catch((err) => console.warn('loadCloudProgress non-critical error:', err))
       .finally(() => {
@@ -754,8 +846,8 @@ export default function App() {
 
   const handleLogout = async () => {
     // Unsynced progress (offline / failed save) would be wiped below: give it one short chance to reach the cloud first.
-    if (dirtyRef.current && localStorage.getItem('maxy_access_token')) {
-      const saved = await Promise.race([syncNowRef.current(false), new Promise<boolean>((r) => setTimeout(() => r(false), 3000))]).catch(() => false);
+    if (dirtyRef.current && canSyncWithCloud()) {
+      const saved = await Promise.race([syncNowRef.current(false, 'manual'), new Promise<boolean>((r) => setTimeout(() => r(false), 3000))]).catch(() => false);
       if (!saved && !window.confirm('Progres terbaru belum tersimpan ke server (koneksi bermasalah). Jika keluar sekarang, progres itu akan hilang. Tetap keluar?')) return;
     }
     localStorage.removeItem('maxy_access_token');
@@ -838,17 +930,85 @@ export default function App() {
 
   const progressRef = useRef(progress);
   progressRef.current = progress;
+  const languageRef = useRef(language);
+  languageRef.current = language;
   const lastSavedLocalRef = useRef<string>('');
 
-  // --- Cloud sync state: dirty flag + auto retry + refetch on resume ---
+  // --- Cloud sync state: per-section dirty tracking + 2.5s debounce + offline/retry + toasts ---
+  const initialSyncState = useMemo(() => {
+    const persisted = loadPersistedSyncMeta();
+    const initialFp = computeSectionFingerprints(progress, MODULES_DATA.length);
+    if (persisted && Object.keys(persisted.syncedFingerprints).length > 0) {
+      const mergedSyncedFp = { ...initialFp, ...persisted.syncedFingerprints };
+      const initialDirty = diffDirtySections(initialFp, mergedSyncedFp);
+      return {
+        syncedFp: mergedSyncedFp,
+        dirty: initialDirty,
+        globalLastSyncedAt: persisted.globalLastSyncedAt,
+        sectionSyncedAt: persisted.sectionSyncedAt,
+      };
+    }
+    return {
+      syncedFp: initialFp,
+      dirty: [] as string[],
+      globalLastSyncedAt: null as number | null,
+      sectionSyncedAt: {} as Record<string, number>,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const syncedFingerprintsRef = useRef<Record<string, string>>(initialSyncState.syncedFp);
+  const [dirtySections, setDirtySections] = useState<Set<string>>(() => new Set(initialSyncState.dirty));
+  const dirtySectionsRef = useRef<Set<string>>(dirtySections);
+  dirtySectionsRef.current = dirtySections;
+
+  const [savingSections, setSavingSections] = useState<Set<string>>(() => new Set());
+  const [failedSections, setFailedSections] = useState<Set<string>>(() => new Set());
+  const [isManualSyncing, setIsManualSyncing] = useState(false);
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine !== false : true
+  );
+  const [globalLastSyncedAt, setGlobalLastSyncedAt] = useState<number | null>(
+    initialSyncState.globalLastSyncedAt
+  );
+  const [sectionSyncedAt, setSectionSyncedAt] = useState<Record<string, number>>(
+    initialSyncState.sectionSyncedAt
+  );
+  const sectionSyncedAtRef = useRef(sectionSyncedAt);
+  sectionSyncedAtRef.current = sectionSyncedAt;
+  const globalLastSyncedAtRef = useRef(globalLastSyncedAt);
+  globalLastSyncedAtRef.current = globalLastSyncedAt;
+
+  const [syncToast, setSyncToast] = useState<SyncToastData | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showSyncToast = useCallback((variant: SyncToastData['variant'], title: string, message: string) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setSyncToast({ id: Date.now(), variant, title, message });
+    toastTimerRef.current = setTimeout(() => {
+      setSyncToast(null);
+      toastTimerRef.current = null;
+    }, variant === 'error' ? 7500 : 4500);
+  }, []);
+
+  const dismissSyncToast = useCallback(() => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setSyncToast(null);
+  }, []);
+
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
-  const dirtyRef = useRef(false);
+  const dirtyRef = useRef(initialSyncState.dirty.length > 0);
   const syncSeqRef = useRef(0);
   const retryCountRef = useRef(0);
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastCloudRefetchRef = useRef<number>(Date.now()); // the initial load counts as the first fetch
+  const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastCloudRefetchRef = useRef<number>(Date.now());
   const lastFlushRef = useRef(0);
-  const syncNowRef = useRef<(pullFirst: boolean) => Promise<boolean>>(async () => false);
+  type SyncSource = 'auto' | 'manual' | 'reconnect' | 'retry';
+  const syncNowRef = useRef<(pullFirst: boolean, source?: SyncSource) => Promise<boolean>>(async () => false);
 
   const clearRetryTimer = useCallback(() => {
     if (retryTimerRef.current) {
@@ -857,14 +1017,54 @@ export default function App() {
     }
   }, []);
 
-  // Saves the latest local progress. With pullFirst it also reads the cloud copy and merges it in first,
-  // which is what recovers from "local behind cloud" and from a failed first read.
-  const syncNow = useCallback(async (pullFirst: boolean): Promise<boolean> => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
-    if (!token) return false;
+  const clearAutoSaveTimer = useCallback(() => {
+    if (autoSaveTimerRef.current) {
+      clearTimeout(autoSaveTimerRef.current);
+      autoSaveTimerRef.current = null;
+    }
+  }, []);
 
+  const syncNow = useCallback(async (pullFirst: boolean, source: SyncSource = 'auto'): Promise<boolean> => {
+    const en = languageRef.current === 'en';
+    const onlineNow = typeof navigator === 'undefined' || navigator.onLine !== false;
+    if (!onlineNow) {
+      setIsOnline(false);
+      setSyncStatus('offline');
+      if (source === 'manual' || source === 'retry') {
+        showSyncToast(
+          'error',
+          en ? 'You are offline' : 'Perangkat sedang offline',
+          en
+            ? 'Your work is saved locally in this browser and will sync automatically when you reconnect.'
+            : 'Pekerjaan Anda tersimpan aman di perangkat ini dan otomatis disinkronkan saat internet kembali aktif.'
+        );
+      }
+      return false;
+    }
+
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('maxy_access_token') || undefined) : undefined;
+    if (!canSyncWithCloud(token)) {
+      if (source === 'manual' || source === 'retry') {
+        showSyncToast(
+          'error',
+          en ? 'Cloud session unavailable' : 'Sesi cloud belum aktif',
+          en
+            ? 'Changes remain saved locally in your browser.'
+            : 'Perubahan tetap tersimpan aman di browser ini.'
+        );
+      }
+      return false;
+    }
+
+    clearAutoSaveTimer();
     const seq = ++syncSeqRef.current;
+    const sendingProgress = progressRef.current;
+    const sentFp = computeSectionFingerprints(sendingProgress, MODULES_DATA.length);
+    const targetSections = diffDirtySections(sentFp, syncedFingerprintsRef.current);
+
     setSyncStatus('syncing');
+    if (source === 'manual' || source === 'retry') setIsManualSyncing(true);
+    setSavingSections(new Set(targetSections.length > 0 ? targetSections : ['general']));
 
     let cloud: Record<string, unknown> | null = null;
     if (pullFirst) {
@@ -874,51 +1074,136 @@ export default function App() {
     const local = progressRef.current as unknown as Record<string, unknown>;
     const ok = await saveCloudProgress(token, cloud ? mergeProgress(local, cloud) : local);
 
-    // A newer sync superseded this one: let it decide the status.
-    if (seq !== syncSeqRef.current) return ok;
-
     if (ok) {
-      dirtyRef.current = false;
-      retryCountRef.current = 0;
-      clearRetryTimer();
-      setSyncStatus('synced');
+      const nowTs = Date.now();
+      const nextSyncedFp = { ...syncedFingerprintsRef.current, ...sentFp };
+      syncedFingerprintsRef.current = nextSyncedFp;
+
+      const nextSectionTimes = { ...sectionSyncedAtRef.current };
+      const touched = targetSections.length > 0 ? targetSections : ['general'];
+      for (const sec of touched) {
+        nextSectionTimes[sec] = nowTs;
+      }
+
+      if (seq === syncSeqRef.current) {
+        const latestFp = computeSectionFingerprints(progressRef.current, MODULES_DATA.length);
+        const remainingDirty = diffDirtySections(latestFp, syncedFingerprintsRef.current);
+        dirtyRef.current = remainingDirty.length > 0;
+        setDirtySections(new Set(remainingDirty));
+        setFailedSections(new Set());
+        setSavingSections(new Set());
+        setIsManualSyncing(false);
+        setSectionSyncedAt(nextSectionTimes);
+        setGlobalLastSyncedAt(nowTs);
+        savePersistedSyncMeta({
+          globalLastSyncedAt: nowTs,
+          sectionSyncedAt: nextSectionTimes,
+          syncedFingerprints: syncedFingerprintsRef.current,
+        });
+        retryCountRef.current = 0;
+        clearRetryTimer();
+        setSyncStatus(remainingDirty.length > 0 ? 'unsynced' : 'synced');
+
+        const timeLabel = formatSyncTime(nowTs);
+        if (source === 'manual') {
+          showSyncToast(
+            'success',
+            en ? 'Saved to cloud' : 'Berhasil disimpan ke cloud',
+            en
+              ? `All sections synced at ${timeLabel}.`
+              : `Seluruh pekerjaan berhasil disinkronkan pukul ${timeLabel}.`
+          );
+        } else if (source === 'retry') {
+          showSyncToast(
+            'success',
+            en ? 'Sync recovered' : 'Sinkronisasi berhasil',
+            en
+              ? `Pending changes saved to cloud at ${timeLabel}.`
+              : `Perubahan tertunda berhasil disimpan ke cloud pukul ${timeLabel}.`
+          );
+        } else if (source === 'reconnect' && targetSections.length > 0) {
+          showSyncToast(
+            'success',
+            en ? 'Back online · Synced' : 'Kembali online · Tersinkron',
+            en
+              ? `Offline changes synced to cloud at ${timeLabel}.`
+              : `Perubahan saat offline berhasil disinkronkan pukul ${timeLabel}.`
+          );
+        }
+      }
       return true;
     }
 
+    if (seq !== syncSeqRef.current) return false;
+
+    const offlineAfter = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (offlineAfter) setIsOnline(false);
+
     dirtyRef.current = true;
-    setSyncStatus(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'unsynced');
-    if (!retryTimerRef.current && retryCountRef.current < SYNC_RETRY_DELAYS_MS.length) {
+    setSavingSections(new Set());
+    setIsManualSyncing(false);
+    const failedTargets = targetSections.length > 0 ? targetSections : Array.from(dirtySectionsRef.current);
+    if (!offlineAfter) {
+      setFailedSections(new Set(failedTargets.length > 0 ? failedTargets : ['general']));
+    }
+    setSyncStatus(offlineAfter ? 'offline' : 'unsynced');
+
+    if (source === 'manual' || source === 'retry') {
+      showSyncToast(
+        'error',
+        offlineAfter
+          ? en
+            ? 'You are offline'
+            : 'Koneksi terputus (Offline)'
+          : en
+          ? 'Cloud sync failed'
+          : 'Gagal sinkron ke cloud',
+        en
+          ? 'Your changes are safely stored on this device. You can retry anytime.'
+          : 'Perubahan Anda tetap tersimpan aman di perangkat ini dan dapat dicoba ulang.'
+      );
+    }
+
+    if (!offlineAfter && !retryTimerRef.current && retryCountRef.current < SYNC_RETRY_DELAYS_MS.length) {
       const delay = SYNC_RETRY_DELAYS_MS[retryCountRef.current++];
       retryTimerRef.current = setTimeout(() => {
         retryTimerRef.current = null;
-        void syncNowRef.current(true);
+        void syncNowRef.current(true, 'auto');
       }, delay);
     }
     return false;
-  }, [applyCloudProgress, clearRetryTimer]);
+  }, [applyCloudProgress, clearAutoSaveTimer, clearRetryTimer, showSyncToast]);
   syncNowRef.current = syncNow;
 
-  const retryManualSync = useCallback(async () => {
+  const triggerManualSync = useCallback(async (): Promise<boolean> => {
     retryCountRef.current = 0;
     clearRetryTimer();
-    await syncNow(true);
-  }, [syncNow, clearRetryTimer]);
+    clearAutoSaveTimer();
+    return syncNow(true, 'manual');
+  }, [syncNow, clearRetryTimer, clearAutoSaveTimer]);
+
+  const retryManualSync = useCallback(async (): Promise<boolean> => {
+    retryCountRef.current = 0;
+    clearRetryTimer();
+    clearAutoSaveTimer();
+    return syncNow(true, 'retry');
+  }, [syncNow, clearRetryTimer, clearAutoSaveTimer]);
 
   // Pull the latest cloud progress when the tab/app becomes active again (phone -> laptop),
-  // and push pending changes as soon as the connection is back.
+  // and push pending changes automatically as soon as the connection is back.
   useEffect(() => {
-    const refetchOnResume = async () => {
-      const token = localStorage.getItem('maxy_access_token');
-      if (!token) return;
-      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    const refetchOnResume = async (fromOnlineEvent = false) => {
+      const token = localStorage.getItem('maxy_access_token') || undefined;
+      if (!canSyncWithCloud(token)) return;
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden' && !fromOnlineEvent) return;
       const now = Date.now();
-      if (!dirtyRef.current && now - lastCloudRefetchRef.current < CLOUD_REFETCH_THROTTLE_MS) return;
+      if (!dirtyRef.current && !fromOnlineEvent && now - lastCloudRefetchRef.current < CLOUD_REFETCH_THROTTLE_MS) return;
       lastCloudRefetchRef.current = now;
 
-      if (dirtyRef.current) {
+      if (dirtyRef.current || fromOnlineEvent) {
         retryCountRef.current = 0;
         clearRetryTimer();
-        await syncNowRef.current(true);
+        await syncNowRef.current(true, fromOnlineEvent ? 'reconnect' : 'auto');
         return;
       }
       const cloud = await loadCloudProgress(token);
@@ -926,12 +1211,20 @@ export default function App() {
     };
 
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') void refetchOnResume();
+      if (document.visibilityState === 'visible') void refetchOnResume(false);
     };
-    const handleFocus = () => { void refetchOnResume(); };
-    const handleOnline = () => { void refetchOnResume(); };
+    const handleFocus = () => { void refetchOnResume(false); };
+    const handleOnline = () => {
+      setIsOnline(true);
+      void refetchOnResume(true);
+    };
     const handleOffline = () => {
-      if (dirtyRef.current) setSyncStatus('offline');
+      setIsOnline(false);
+      clearRetryTimer();
+      clearAutoSaveTimer();
+      setSavingSections(new Set());
+      setIsManualSyncing(false);
+      setSyncStatus('offline');
     };
 
     document.addEventListener('visibilitychange', handleVisibility);
@@ -944,17 +1237,21 @@ export default function App() {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [applyCloudProgress, clearRetryTimer]);
+  }, [applyCloudProgress, clearAutoSaveTimer, clearRetryTimer]);
 
-  useEffect(() => clearRetryTimer, [clearRetryTimer]);
+  useEffect(() => () => {
+    clearRetryTimer();
+    clearAutoSaveTimer();
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+  }, [clearRetryTimer, clearAutoSaveTimer]);
 
-  // Unload, pagehide & visibility change listener: immediately flush progress to cloud when user leaves/switches tab.
-  // pagehide covers Safari iOS and in-app browsers (WhatsApp etc.) where beforeunload often never fires.
+  // Unload, pagehide & visibility change listener: warn beforeunload if unsynced changes remain,
+  // and attempt immediate keepalive flush when leaving/hiding tab.
   useEffect(() => {
     const handleFlushSync = () => {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
-      if (!token || !progressRef.current) return;
-      // visibilitychange + pagehide + beforeunload usually fire together: send once.
+      const token = typeof window !== 'undefined' ? (localStorage.getItem('maxy_access_token') || undefined) : undefined;
+      if (!canSyncWithCloud(token) || !progressRef.current) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       const now = Date.now();
       if (now - lastFlushRef.current < 1000) return;
       lastFlushRef.current = now;
@@ -963,26 +1260,35 @@ export default function App() {
         .catch(() => { dirtyRef.current = true; });
     };
 
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      const hasUnsynced = shouldBlockBeforeUnload(dirtySectionsRef.current.size);
+      handleFlushSync();
+      if (hasUnsynced) {
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+      }
+      return undefined;
+    };
+
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
+      if (document.visibilityState === 'hidden' && dirtyRef.current) {
         handleFlushSync();
       }
     };
-    window.addEventListener('beforeunload', handleFlushSync);
+    window.addEventListener('beforeunload', handleBeforeUnload);
     window.addEventListener('pagehide', handleFlushSync);
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
-      window.removeEventListener('beforeunload', handleFlushSync);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('pagehide', handleFlushSync);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 
-  // Save progress to local storage & sync to cloud database (debounced 500ms)
+  // Save progress immediately to local storage & debounce cloud sync (2.5s: belum tersimpan -> menyimpan -> tersimpan)
   useEffect(() => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
-
     try {
       const cleanLocal = { ...progress } as Record<string, unknown>;
       delete cleanLocal.userTier;
@@ -1008,11 +1314,8 @@ export default function App() {
       const err = e as { name?: string; code?: number };
       if (err?.name === 'QuotaExceededError' || err?.code === 22) {
         try {
-          // Prune older extraneous cache keys
           const keysToPrune = ['notion_ai_state', 'ai_navigator_flashcards_confidence_v1'];
-          keysToPrune.forEach(k => localStorage.removeItem(k));
-
-          // Save essential only
+          keysToPrune.forEach((k) => localStorage.removeItem(k));
           const essential = {
             completedModules: progress.completedModules,
             currentModuleId: progress.currentModuleId,
@@ -1021,28 +1324,96 @@ export default function App() {
             streakDays: progress.streakDays,
             unlockedBadges: progress.unlockedBadges,
             hasSeenCertPopup: progress.hasSeenCertPopup,
+            learningNotes: progress.learningNotes,
+            capstoneSubmission: progress.capstoneSubmission,
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(essential));
           if (Array.isArray(progress.completedModules) && progress.completedModules.length > 0) {
             localStorage.setItem(BACKUP_KEY, JSON.stringify(essential));
           }
-        } catch (_) {
-          // Ignore fallback storage error
-        }
+        } catch (_) {}
       }
     }
 
-    if (!token) return;
+    const currentFp = computeSectionFingerprints(progress, MODULES_DATA.length);
+    const nextDirty = diffDirtySections(currentFp, syncedFingerprintsRef.current);
+    const nextDirtySet = new Set(nextDirty);
+    dirtyRef.current = nextDirty.length > 0;
+    setDirtySections((prev) => {
+      if (prev.size === nextDirtySet.size && nextDirty.every((k) => prev.has(k))) return prev;
+      return nextDirtySet;
+    });
+    // Fresh user edits transition failed sections back into 'unsaved' ahead of the new debounce attempt
+    setFailedSections((prev) => {
+      if (prev.size === 0) return prev;
+      return new Set();
+    });
 
-    const timer = setTimeout(() => {
-      // A fresh change starts a new retry cycle and supersedes any pending retry.
+    savePersistedSyncMeta({
+      globalLastSyncedAt: globalLastSyncedAtRef.current,
+      sectionSyncedAt: sectionSyncedAtRef.current,
+      syncedFingerprints: syncedFingerprintsRef.current,
+    });
+
+    if (nextDirty.length === 0) {
+      setSyncStatus(isOnline ? 'synced' : 'offline');
+      return;
+    }
+
+    setSyncStatus(isOnline ? 'unsynced' : 'offline');
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('maxy_access_token') || undefined) : undefined;
+    if (!isOnline || !canSyncWithCloud(token)) return;
+
+    if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
+    autoSaveTimerRef.current = setTimeout(() => {
+      autoSaveTimerRef.current = null;
       retryCountRef.current = 0;
       clearRetryTimer();
-      void syncNow(false);
-    }, 500);
+      void syncNow(false, 'auto');
+    }, AUTO_SAVE_DEBOUNCE_MS);
 
-    return () => clearTimeout(timer);
-  }, [progress, syncNow, clearRetryTimer]);
+    return () => {
+      if (autoSaveTimerRef.current) {
+        clearTimeout(autoSaveTimerRef.current);
+        autoSaveTimerRef.current = null;
+      }
+    };
+  }, [progress, isOnline, syncNow, clearRetryTimer]);
+
+  const cloudSyncContextValue = useMemo(() => {
+    const baseCtx = {
+      dirtySet: dirtySections,
+      savingSet: savingSections,
+      failedSet: failedSections,
+      isOnline,
+      sectionSyncedAt,
+      globalLastSyncedAt,
+    };
+    const summary = deriveGlobalSyncSummary({
+      ...baseCtx,
+      totalModules: MODULES_DATA.length,
+      isManualSyncing,
+    });
+    return {
+      summary,
+      isOnline,
+      isSyncing: isManualSyncing || savingSections.size > 0,
+      getSectionStatus: (sectionId: SyncSectionId) => deriveSectionStatus({ ...baseCtx, sectionId }),
+      getModuleStatus: (modId: number) => deriveModuleAggregateStatus(modId, baseCtx),
+      manualSync: triggerManualSync,
+      retrySync: retryManualSync,
+    };
+  }, [
+    dirtySections,
+    savingSections,
+    failedSections,
+    isOnline,
+    sectionSyncedAt,
+    globalLastSyncedAt,
+    isManualSyncing,
+    triggerManualSync,
+    retryManualSync,
+  ]);
 
   const handleSelectModule = useCallback((moduleId: number) => {
     if (!isLocalDevEnv && progress.isExpired && progress.userTier !== 'free') {
@@ -1358,25 +1729,21 @@ export default function App() {
   };
 
   const handleSubmitCapstone = useCallback((submission: CapstoneSubmission) => {
-    setProgress((prev) => {
-      const next = {
-        ...prev,
-        capstoneSubmission: submission,
-        capstoneTitle: submission.title,
-        certTitle: submission.title,
-        capstoneUrl: submission.capstoneUrl,
-        capstoneStatus: prev.capstoneStatus === 'approved' ? 'approved' : 'submitted',
-        capstoneAssignedAt: submission.submittedAt,
-        certName: submission.name,
-        certEmail: submission.email,
-        certRequested: true,
-      };
-      const token = localStorage.getItem('maxy_access_token');
-      if (token) {
-        saveCloudProgress(token, next as unknown as Record<string, unknown>).catch(() => { });
-      }
-      return next;
-    });
+    setProgress((prev) => ({
+      ...prev,
+      capstoneSubmission: submission,
+      capstoneTitle: submission.title,
+      certTitle: submission.title,
+      capstoneUrl: submission.capstoneUrl,
+      capstoneStatus: prev.capstoneStatus === 'approved' ? 'approved' : 'submitted',
+      capstoneAssignedAt: submission.submittedAt,
+      certName: submission.name,
+      certEmail: submission.email,
+      certRequested: true,
+    }));
+    setTimeout(() => {
+      void syncNowRef.current(false, 'manual');
+    }, 0);
     setCapstoneModalOpen(false);
     addFloatingXp(500, 'Capstone Project Berhasil Disimpan!', 'xp_graduation');
     setTimeout(() => {
@@ -1400,7 +1767,7 @@ export default function App() {
   ) => {
     setProgress((prev) => {
       const isCapstone = certType === 'capstone';
-      const next = {
+      return {
         ...prev,
         certName: name,
         certEmail: email,
@@ -1423,13 +1790,70 @@ export default function App() {
             certNumber: certNumber || prev.certNumber || undefined,
           }),
       };
-      const token = localStorage.getItem('maxy_access_token');
-      if (token) {
-        saveCloudProgress(token, next as unknown as Record<string, unknown>).catch((err) =>
-          console.error('Failed to sync cert details to cloud:', err)
-        );
+    });
+  }, []);
+
+  const handleUpdateQuizDraft = useCallback((moduleId: number, draft: QuizDraftRecord) => {
+    setProgress((prev) => {
+      const existing = prev.quizDrafts?.[moduleId];
+      if (
+        existing &&
+        JSON.stringify(existing.selectedAnswers) === JSON.stringify(draft.selectedAnswers) &&
+        JSON.stringify(existing.dragAnswers) === JSON.stringify(draft.dragAnswers)
+      ) {
+        return prev;
       }
-      return next;
+      return {
+        ...prev,
+        quizDrafts: {
+          ...(prev.quizDrafts || {}),
+          [moduleId]: draft,
+        },
+      };
+    });
+  }, []);
+
+  const handleUpdatePracticeDraft = useCallback((moduleId: number, draft: PracticeDraftRecord) => {
+    setProgress((prev) => {
+      const existing = prev.practiceDrafts?.[moduleId];
+      if (
+        existing &&
+        JSON.stringify(existing.selectedByScenario || {}) === JSON.stringify(draft.selectedByScenario || {}) &&
+        (existing.lastAction || '') === (draft.lastAction || '')
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        practiceDrafts: {
+          ...(prev.practiceDrafts || {}),
+          [moduleId]: draft,
+        },
+      };
+    });
+  }, []);
+
+  const handleUpdateOverviewDraft = useCallback((moduleId: number, patch: Partial<OverviewDraftRecord>) => {
+    setProgress((prev) => {
+      const existing = prev.overviewDrafts?.[moduleId] || { updatedAt: '' };
+      const nextEntry: OverviewDraftRecord = {
+        ...existing,
+        ...patch,
+        updatedAt: new Date().toISOString(),
+      };
+      if (
+        JSON.stringify(existing.openedFlipCards || []) === JSON.stringify(nextEntry.openedFlipCards || []) &&
+        JSON.stringify(existing.selectedCheckpoints || {}) === JSON.stringify(nextEntry.selectedCheckpoints || {})
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        overviewDrafts: {
+          ...(prev.overviewDrafts || {}),
+          [moduleId]: nextEntry,
+        },
+      };
     });
   }, []);
 
@@ -1585,14 +2009,10 @@ export default function App() {
   }, []);
 
   const handleSyncNotesToDatabase = useCallback(async (): Promise<'cloud' | 'local' | 'error'> => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('maxy_access_token') : null;
-    if (!token) return 'local';
-    try {
-      const ok = await saveCloudProgress(token, progressRef.current as unknown as Record<string, unknown>);
-      return ok ? 'cloud' : 'error';
-    } catch {
-      return 'error';
-    }
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('maxy_access_token') || undefined) : undefined;
+    if (!canSyncWithCloud(token)) return 'local';
+    const ok = await syncNowRef.current(false, 'manual');
+    return ok ? 'cloud' : 'error';
   }, []);
 
   const handleOpenUserProfile = useCallback(() => setUserProfileModalOpen(true), []);
@@ -1637,22 +2057,18 @@ export default function App() {
     const accountToken = localStorage.getItem('maxy_access_token');
     if (accountToken && !(await updateAccountProfile(accountToken, data))) return false;
     localStorage.setItem('maxy_user_name', data.name);
-    setProgress((prev) => {
-      const next = {
-        ...prev,
-        userName: data.name,
-        certName: data.name,
-        userEmail: data.email,
-        userPhone: data.phone,
-        userInstitution: data.institution,
-        hasDismissedOnboarding: true,
-      };
-      const token = localStorage.getItem('maxy_access_token');
-      if (token) {
-        saveCloudProgress(token, next as unknown as Record<string, unknown>).catch(() => { });
-      }
-      return next;
-    });
+    setProgress((prev) => ({
+      ...prev,
+      userName: data.name,
+      certName: data.name,
+      userEmail: data.email,
+      userPhone: data.phone,
+      userInstitution: data.institution,
+      hasDismissedOnboarding: true,
+    }));
+    setTimeout(() => {
+      void syncNowRef.current(false, 'manual');
+    }, 0);
     setUserProfileModalOpen(false);
     return true;
   }, []);
@@ -1714,6 +2130,7 @@ export default function App() {
   return (
  <LanguageContext.Provider value={language}>
  <ContentLocaleProvider language={language}>
+ <CloudSyncContext.Provider value={cloudSyncContextValue}>
  <div className="app-shell min-h-screen flex flex-col font-sans bg-app-canvas text-[var(--color-text)] selection:bg-[#ffb034] selection:text-slate-950">
       {/* Header */}
       <Header
@@ -1768,6 +2185,9 @@ export default function App() {
             onCompleteCheckpoint={handleCompleteCheckpoint}
             onOpenNotes={(modId) => handleOpenNotes(modId)}
             onOpenGlossary={(modId) => handleOpenGlossary(modId)}
+            onUpdateQuizDraft={handleUpdateQuizDraft}
+            onUpdatePracticeDraft={handleUpdatePracticeDraft}
+            onUpdateOverviewDraft={handleUpdateOverviewDraft}
           />
         )}
       </main>
@@ -2177,7 +2597,13 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <CloudSyncToast
+        toast={syncToast}
+        onDismiss={dismissSyncToast}
+        onRetry={() => void retryManualSync()}
+      />
     </div>
+    </CloudSyncContext.Provider>
     </ContentLocaleProvider>
     </LanguageContext.Provider>
   );

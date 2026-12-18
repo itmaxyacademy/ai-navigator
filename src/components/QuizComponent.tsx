@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { CheckCircle2, XCircle, Trophy, RefreshCw, ArrowRight, Award, RotateCcw, ShieldAlert, GripVertical, X } from 'lucide-react';
-import { CourseModule, BankQuestion, QuestionSource } from '../types';
+import { CourseModule, BankQuestion, QuestionSource, QuizDraftRecord } from '../types';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { useTranslation } from '../i18n/translations';
 import { localizeQuestion, useContentLocale } from '../i18n/contentRegistry';
 import { antiCopyHandlers, useAntiCopyGuard } from '../lib/antiCopy';
@@ -13,6 +14,8 @@ interface QuizComponentProps {
   onQuizComplete: (score: number) => void;
   onNextModule?: () => void;
   quizLength?: number;
+  savedDraft?: QuizDraftRecord;
+  onUpdateQuizDraft?: (draft: QuizDraftRecord) => void;
 }
 
 // Utility to shuffle an array
@@ -75,6 +78,8 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
   onQuizComplete,
   onNextModule,
   quizLength = 10,
+  savedDraft,
+  onUpdateQuizDraft,
 }) => {
   const { t, language } = useTranslation();
   const { enBundle } = useContentLocale();
@@ -205,15 +210,23 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
     }
   }, [bankPoolSize, currentQuestionIdx, dragAnswers, isSubmitted, module.id, preparedForModuleId, quizQuestions, quizStorageKey, selectedAnswers]);
 
- useEffect(() => {
- if (isSubmitted || preparedForModuleId !== module.id) return;
- const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
- event.preventDefault();
- event.returnValue = '';
- };
- window.addEventListener('beforeunload', warnBeforeLeaving);
- return () => window.removeEventListener('beforeunload', warnBeforeLeaving);
- }, [isSubmitted, module.id, preparedForModuleId]);
+  const emitQuizDraft = (
+    nextSelected: Record<number, string>,
+    nextDrag: Record<number, Record<string, string>>,
+    idx: number
+  ) => {
+    if (!onUpdateQuizDraft) return;
+    const answeredCount =
+      Object.keys(nextSelected).length +
+      Object.values(nextDrag).filter((m) => m && Object.keys(m).length > 0).length;
+    onUpdateQuizDraft({
+      selectedAnswers: nextSelected,
+      dragAnswers: nextDrag,
+      currentQuestionIdx: idx,
+      answeredCount,
+      updatedAt: new Date().toISOString(),
+    });
+  };
 
  const localizedQuestions = React.useMemo(
     () => quizQuestions.map((q) => localizeQuestion(q, language, enBundle)),
@@ -258,38 +271,42 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
 
   const handleSelectOption = (optionId: string) => {
     if (isSubmitted) return;
-    setSelectedAnswers({
+    const nextSelected = {
       ...selectedAnswers,
       [safeQuestionIdx]: optionId,
-    });
+    };
+    setSelectedAnswers(nextSelected);
+    emitQuizDraft(nextSelected, dragAnswers, safeQuestionIdx);
   };
 
   const assignCardToSlot = (slotId: string, cardId: string) => {
     if (isSubmitted || !cardId) return;
-    setDragAnswers((prev) => {
-      const existing = { ...(prev[safeQuestionIdx] || {}) };
-      for (const [k, v] of Object.entries(existing)) {
-        if (v === cardId) delete existing[k];
-      }
-      existing[slotId] = cardId;
-      return { ...prev, [safeQuestionIdx]: existing };
-    });
+    const existing = { ...(dragAnswers[safeQuestionIdx] || {}) };
+    for (const [k, v] of Object.entries(existing)) {
+      if (v === cardId) delete existing[k];
+    }
+    existing[slotId] = cardId;
+    const nextDrag = { ...dragAnswers, [safeQuestionIdx]: existing };
+    setDragAnswers(nextDrag);
+    emitQuizDraft(selectedAnswers, nextDrag, safeQuestionIdx);
     setSelectedDragCardId(null);
     setDragOverSlotId(null);
   };
 
   const removeCardFromSlot = (slotId: string) => {
     if (isSubmitted) return;
-    setDragAnswers((prev) => {
-      const existing = { ...(prev[safeQuestionIdx] || {}) };
-      delete existing[slotId];
-      return { ...prev, [safeQuestionIdx]: existing };
-    });
+    const existing = { ...(dragAnswers[safeQuestionIdx] || {}) };
+    delete existing[slotId];
+    const nextDrag = { ...dragAnswers, [safeQuestionIdx]: existing };
+    setDragAnswers(nextDrag);
+    emitQuizDraft(selectedAnswers, nextDrag, safeQuestionIdx);
   };
 
   const clearCurrentDragSlots = () => {
     if (isSubmitted) return;
-    setDragAnswers((prev) => ({ ...prev, [safeQuestionIdx]: {} }));
+    const nextDrag = { ...dragAnswers, [safeQuestionIdx]: {} };
+    setDragAnswers(nextDrag);
+    emitQuizDraft(selectedAnswers, nextDrag, safeQuestionIdx);
     setSelectedDragCardId(null);
     setDragOverSlotId(null);
   };
@@ -347,9 +364,12 @@ export const QuizComponent: React.FC<QuizComponentProps> = ({
             {module.title}
           </h2>
         </div>
-        <span className="text-xs font-mono font-bold text-[#475569] dark:text-[#C0CAD8] shrink-0">
-          {t('quiz.questionCounter', { current: currentQuestionIdx + 1, total: quizQuestions.length })}
-        </span>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <SectionSyncBadge sectionId={`m${module.id}:quiz`} />
+          <span className="text-xs font-mono font-bold text-[#475569] dark:text-[#C0CAD8]">
+            {t('quiz.questionCounter', { current: currentQuestionIdx + 1, total: quizQuestions.length })}
+          </span>
+        </div>
       </div>
 
       {!isSubmitted ? (

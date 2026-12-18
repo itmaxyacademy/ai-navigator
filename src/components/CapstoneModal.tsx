@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Award, X, Send, Info, CheckCircle2, Link2, FileText, User, Mail, Clock, AlertCircle, BookOpen, Check, ChevronRight, RefreshCw } from 'lucide-react';
 import { UserProgress, CapstoneSubmission } from '../types';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { CAPSTONE_BANK, CapstoneTopic } from '../data/capstoneBank';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { localizeCapstoneTopic, useContentLocale } from '../i18n/contentRegistry';
@@ -201,8 +202,9 @@ const CapstoneModalComponent: React.FC<CapstoneModalProps> = ({
             : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
         }`}>
           <div className="flex items-center justify-between font-bold flex-wrap gap-2">
-            <span className="flex items-center gap-1.5 font-bold">
+            <span className="flex items-center gap-2 font-bold flex-wrap">
               <span>{en ? 'Capstone Status:' : 'Status Capstone:'}</span>
+              <SectionSyncBadge sectionId="capstone" />
             </span>
             {isApproved ? (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 font-extrabold text-[11px]">

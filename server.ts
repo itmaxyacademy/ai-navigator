@@ -74,6 +74,33 @@ const handleTranslateCapstone: express.RequestHandler = async (req, res) => {
 
 app.post(["/api/translate-capstone", "/app/api/translate-capstone"], handleTranslateCapstone);
 
+let devCloudProgressStore: Record<string, unknown> = {};
+let devCloudSimulateFailCount = 0;
+
+app.get(["/api/dev-cloud-progress", "/app/api/dev-cloud-progress"], (req, res) => {
+  if (req.headers["x-simulate-sync-error"] === "1" || devCloudSimulateFailCount > 0) {
+    if (devCloudSimulateFailCount > 0) devCloudSimulateFailCount--;
+    return res.status(503).json({ success: false, message: "Simulasi gangguan server cloud" });
+  }
+  return res.json({ success: true, data: devCloudProgressStore });
+});
+
+app.post(["/api/dev-cloud-progress", "/app/api/dev-cloud-progress"], (req, res) => {
+  if (req.query.simulateFail !== undefined) {
+    devCloudSimulateFailCount = Math.max(0, Number(req.query.simulateFail) || 0);
+    return res.json({ success: true, simulateFailCount: devCloudSimulateFailCount });
+  }
+  if (req.headers["x-simulate-sync-error"] === "1" || devCloudSimulateFailCount > 0) {
+    if (devCloudSimulateFailCount > 0) devCloudSimulateFailCount--;
+    return res.status(503).json({ success: false, message: "Simulasi gangguan server cloud" });
+  }
+  const incoming = req.body?.progress;
+  if (incoming && typeof incoming === "object") {
+    devCloudProgressStore = { ...devCloudProgressStore, ...(incoming as Record<string, unknown>) };
+  }
+  return res.json({ success: true, data: devCloudProgressStore });
+});
+
 app.post("/api/generate-image", async (req, res) => {
   try {
     const { prompt, style, aspectRatio, excludedWords } = req.body;

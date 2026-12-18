@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import { BookOpenCheck, X } from 'lucide-react';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useTranslation } from '../i18n/translations';
 
@@ -57,14 +58,17 @@ export const SelfStudyModal: React.FC<SelfStudyModalProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('nav.closeSelfStudy')}
-            className="min-h-[44px] min-w-[44px] rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white flex items-center justify-center cursor-pointer transition-colors"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <SectionSyncBadge sectionId="general" compact />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t('nav.closeSelfStudy')}
+              className="min-h-[44px] min-w-[44px] rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-white dark:bg-[#1A2230] text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div className="p-4 sm:p-6">

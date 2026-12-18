@@ -19,6 +19,8 @@ interface MiniQuizCheckpointProps {
   question: MiniQuizQuestion;
   completedCheckpoints?: string[];
   onCompleteCheckpoint: (checkpointId: string, xpBonus: number) => void;
+  cloudSelectedAnswer?: number;
+  onSelectAnswer?: (origIdx: number) => void;
 }
 
 function deterministicOrder(options: string[], correctAnswer: number, seedKey: string) {
@@ -43,6 +45,8 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
   question,
   completedCheckpoints = [],
   onCompleteCheckpoint,
+  cloudSelectedAnswer,
+  onSelectAnswer,
 }) => {
   const { t, language } = useTranslation();
   const displayTitle = title || (language === 'en' ? 'Understanding Check' : 'Cek Pemahaman');
@@ -111,6 +115,8 @@ export const MiniQuizCheckpoint: React.FC<MiniQuizCheckpointProps> = ({
       if (!isAlreadyCompleted) {
         onCompleteCheckpoint(checkpointId, 25);
       }
+    } else {
+      onSelectAnswer?.(origIdx);
     }
   };
 

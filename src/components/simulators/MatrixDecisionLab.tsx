@@ -6,6 +6,8 @@ import { localizeScenario, useContentLocale } from '../../i18n/contentRegistry';
 interface MatrixDecisionLabProps {
   moduleId: number;
   onInteract?: () => void;
+  cloudSelectedByScenario?: Record<string, string>;
+  onSelectionChange?: (selectedByScenario: Record<string, string>) => void;
 }
 
 interface EcosystemBadge {
@@ -89,7 +91,12 @@ const MODULE_17_ECOSYSTEMS: EcosystemBadge[] = [
   },
 ];
 
-export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, onInteract }) => {
+export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({
+  moduleId,
+  onInteract,
+  cloudSelectedByScenario,
+  onSelectionChange,
+}) => {
   const { language, enBundle } = useContentLocale();
   const en = language === 'en';
   const config = localizeScenario(moduleId, MATRIX_LAB_CONFIGS[moduleId], language, enBundle);
@@ -99,9 +106,10 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
     try {
       const raw = localStorage.getItem(storageKey);
       const parsed = raw ? JSON.parse(raw) : null;
-      return parsed && typeof parsed === 'object' ? parsed : {};
+      const localMap = parsed && typeof parsed === 'object' ? parsed : {};
+      return { ...(cloudSelectedByScenario || {}), ...localMap };
     } catch {
-      return {};
+      return { ...(cloudSelectedByScenario || {}) };
     }
   });
 
@@ -110,11 +118,12 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
     try {
       const raw = localStorage.getItem(storageKey);
       const parsed = raw ? JSON.parse(raw) : null;
-      setSelectedByScenario(parsed && typeof parsed === 'object' ? parsed : {});
+      const localMap = parsed && typeof parsed === 'object' ? parsed : {};
+      setSelectedByScenario({ ...(cloudSelectedByScenario || {}), ...localMap });
     } catch {
-      setSelectedByScenario({});
+      setSelectedByScenario({ ...(cloudSelectedByScenario || {}) });
     }
-  }, [storageKey]);
+  }, [storageKey, cloudSelectedByScenario]);
 
   useEffect(() => {
     try {
@@ -311,6 +320,7 @@ export const MatrixDecisionLab: React.FC<MatrixDecisionLabProps> = ({ moduleId, 
                     if (isScenarioLocked) return;
                     const nextSelected = { ...selectedByScenario, [scenario.id]: opt.id };
                     setSelectedByScenario(nextSelected);
+                    onSelectionChange?.(nextSelected);
                     const nextCompletedCount = shuffledScenarios.filter((s) =>
                       s.options.some((o) => o.id === nextSelected[s.id] && o.isOptimal)
                     ).length;

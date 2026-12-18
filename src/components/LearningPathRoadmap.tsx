@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CourseModule, UserProgress } from '../types';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { useTierAccess, isLocalDevEnv } from '../hooks/useTierAccess';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { calculateRemainingTimeMinutes, getUserLevelInfo, normalizeModuleScore } from '../lib/gamification';
@@ -819,7 +820,17 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                           <p className="text-xs text-[#475569] dark:text-[#C0CAD8] truncate">{module.subtitle}</p>
                         </div>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
+                      <div className="flex items-center gap-2.5 shrink-0">
+                        {(isCompleted ||
+                          isCurrent ||
+                          Boolean(progress.quizDrafts?.[module.id]) ||
+                          Boolean(progress.practiceDrafts?.[module.id]) ||
+                          Boolean(progress.overviewDrafts?.[module.id]) ||
+                          (progress.completedCheckpoints || []).some((c) => c.startsWith(`m${module.id}-`))) && (
+                          <SectionSyncBadge moduleId={module.id} compact nonInteractive />
+                        )}
+                        <ChevronRight className="w-4 h-4 text-[#475569] dark:text-[#C0CAD8] shrink-0" />
+                      </div>
                     </button>
                   );
                 })
@@ -1314,9 +1325,12 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
                   {canSubmitCapstone && onOpenCapstoneModal && (
                     <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] border border-[#D7DEE7] dark:border-[#344154] flex flex-col gap-3">
                       <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8]">
-                          {en ? 'Certificate 2' : 'Sertifikat 2'}
-                        </span>
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="text-[11px] font-bold text-[#475569] dark:text-[#C0CAD8]">
+                            {en ? 'Certificate 2' : 'Sertifikat 2'}
+                          </span>
+                          <SectionSyncBadge sectionId="capstone" compact />
+                        </div>
                         <h4 className="text-sm font-bold text-[#17212F] dark:text-white">
                           {en ? 'CAAI Certificate (Capstone)' : 'Sertifikat CAAI (Capstone)'}
                         </h4>
@@ -1413,10 +1427,13 @@ export const LearningPathRoadmap: React.FC<LearningPathRoadmapProps> = React.mem
               </button>
 
               <div className="space-y-1.5 pr-8">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C]">
-                  <span>{en ? `Module ${selectedNodeModule.id}` : `Modul ${selectedNodeModule.id}`}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{selectedNodeModule.badge}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#A94F00] dark:text-[#FFC15C]">
+                    <span>{en ? `Module ${selectedNodeModule.id}` : `Modul ${selectedNodeModule.id}`}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{selectedNodeModule.badge}</span>
+                  </div>
+                  <SectionSyncBadge moduleId={selectedNodeModule.id} compact />
                 </div>
                 <h3 className="text-xl font-bold text-[#17212F] dark:text-white">{selectedNodeModule.title}</h3>
                 <p className="text-xs text-[#475569] dark:text-[#C0CAD8]">{selectedNodeModule.subtitle}</p>

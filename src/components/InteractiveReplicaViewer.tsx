@@ -3,8 +3,9 @@ import confetti from 'canvas-confetti';
 import {
   Bookmark, Info, Check, ChevronDown, ChevronRight, Layers, Loader2
 } from 'lucide-react';
-import { CourseModule } from '../types';
+import { CourseModule, PracticeDraftRecord } from '../types';
 import { LessonSectionDiagram } from './LessonSectionDiagram';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { isCaseStudyModule } from '../data/simulatorScenarios';
 import { useTranslation } from '../i18n/translations';
 import { TokenPlaygroundSimulator } from './simulators/TokenPlaygroundSimulator';
@@ -48,6 +49,8 @@ interface InteractiveReplicaViewerProps {
   canAdvance?: boolean;
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
+  savedPracticeDraft?: PracticeDraftRecord;
+  onUpdatePracticeDraft?: (draft: PracticeDraftRecord) => void;
 }
 
 const PRACTICE_MISSIONS: Record<number, string> = {
@@ -102,6 +105,8 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   canAdvance = true,
   completedCheckpoints,
   onCompleteCheckpoint,
+  savedPracticeDraft,
+  onUpdatePracticeDraft,
 }) => {
   const { language, t } = useTranslation();
   const replica = module.content.interactiveReplica;
@@ -124,6 +129,13 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
         // Ignore confetti failures in headless environments
       }
     }
+  };
+
+  const handleMatrixSelectionChange = (selectedByScenario: Record<string, string>) => {
+    onUpdatePracticeDraft?.({
+      selectedByScenario,
+      updatedAt: new Date().toISOString(),
+    });
   };
 
   const handleSimulatorInteraction = (e: React.SyntheticEvent) => {
@@ -212,7 +224,12 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 moduleId={module.id}
                 diagramKey={`practice-${module.id}`}
               />
-              <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
+              <MatrixDecisionLab
+                moduleId={module.id}
+                onInteract={triggerPracticeVerified}
+                cloudSelectedByScenario={savedPracticeDraft?.selectedByScenario}
+                onSelectionChange={handleMatrixSelectionChange}
+              />
             </div>
           );
         }
@@ -256,7 +273,12 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 </button>
               </div>
               {landscapeTab === 'selector' ? (
-                <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
+                <MatrixDecisionLab
+                moduleId={module.id}
+                onInteract={triggerPracticeVerified}
+                cloudSelectedByScenario={savedPracticeDraft?.selectedByScenario}
+                onSelectionChange={handleMatrixSelectionChange}
+              />
               ) : landscapeTab === 'flow' ? (
                 wrapReplicaInteraction(<GoogleFlowReplica />)
               ) : (
@@ -300,7 +322,12 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
                 <PluginMarketplaceLab onInteract={triggerPracticeVerified} />
               )
             ) : (
-              <MatrixDecisionLab moduleId={module.id} onInteract={triggerPracticeVerified} />
+              <MatrixDecisionLab
+                moduleId={module.id}
+                onInteract={triggerPracticeVerified}
+                cloudSelectedByScenario={savedPracticeDraft?.selectedByScenario}
+                onSelectionChange={handleMatrixSelectionChange}
+              />
             )}
           </div>
         );
@@ -310,7 +337,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
   return (
     <div className="brand-simulator space-y-6 text-[#17212F] dark:text-[#F1F5F9]">
       {/* Compact Workspace Header */}
-      <div className="pb-5 border-b border-[#D7DEE7] dark:border-[#344154] flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="pb-5 border-b border-[#D7DEE7] dark:border-[#344154] flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#475569] dark:text-[#C0CAD8]">
             <span>{isCaseStudy ? t('replica.partConcept') : t('replica.partPractice')}</span>
@@ -335,6 +362,7 @@ export const InteractiveReplicaViewer: React.FC<InteractiveReplicaViewerProps> =
               : `Jembatan dari tahap Materi (${module.title}): selesaikan misi praktik di bawah untuk membuka Kuis.`}
           </p>
         </div>
+        <SectionSyncBadge sectionId={`m${module.id}:practice`} className="shrink-0" />
       </div>
 
       {/* Full-Width Interactive Workspace */}

@@ -1,11 +1,11 @@
 import React, { useState, useRef } from 'react';
-import { Award, X, CheckCircle2, Download, Printer, Compass, ShieldCheck, Mail, User, Crown, ExternalLink, BookOpen, Loader2, Lock, FileText, Clock, AlertCircle } from 'lucide-react';
+import { Award, X, CheckCircle2, Download, Printer, Compass, ShieldCheck, Mail, User, Crown, ExternalLink, BookOpen, Loader2, Lock, FileText, Clock, AlertCircle, Languages } from 'lucide-react';
 import { UserProgress } from '../types';
 import { issueCertificateApi, translateCapstoneTitleApi, updateAccountProfile } from '../services/api';
 import { MODULES_DATA } from '../data/modulesData';
 import { isCertificateEligible } from '../lib/gamification';
 import { useEscapeKey } from '../hooks/useEscapeKey';
-import { useContentLocale, useLocalizedModules } from '../i18n/contentRegistry';
+import { EnContentBundle, loadEnContentBundle, useContentLocale } from '../i18n/contentRegistry';
 
 export interface CertificateModalProps {
   isOpen: boolean;
@@ -99,9 +99,39 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const [nameScaleX, setNameScaleX] = useState<number>(1);
   const syncedKeyRef = useRef<string>('');
   useEscapeKey(isOpen, onClose);
-  const { language } = useContentLocale();
+  const { language, enBundle: ctxEnBundle } = useContentLocale();
   const en = language === 'en';
-  const localizedModules = useLocalizedModules(MODULES_DATA);
+  const [certLang, setCertLang] = useState<'id' | 'en'>(language);
+  const [certEnBundle, setCertEnBundle] = useState<EnContentBundle | null>(ctxEnBundle);
+  const certEn = certLang === 'en';
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setCertLang(language);
+    }
+  }, [isOpen, language]);
+
+  React.useEffect(() => {
+    if (certLang !== 'en') return;
+    if (ctxEnBundle) {
+      setCertEnBundle(ctxEnBundle);
+      return;
+    }
+    let cancelled = false;
+    loadEnContentBundle()
+      .then((b) => {
+        if (!cancelled) setCertEnBundle(b);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [certLang, ctxEnBundle]);
+
+  const localizedModules = React.useMemo(() => {
+    if (!certEn || !certEnBundle) return MODULES_DATA;
+    return MODULES_DATA.map((m) => certEnBundle.modules[String(m.id)] || m);
+  }, [certEn, certEnBundle]);
 
   React.useLayoutEffect(() => {
     const computeFit = () => {
@@ -552,11 +582,14 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
       : null;
 
   const now = new Date();
-  const monthName = now.toLocaleDateString(en ? 'en-US' : 'id-ID', { month: 'long' });
+  const monthName = now.toLocaleDateString(certEn ? 'en-US' : 'id-ID', { month: 'long' });
   const monthNameEn = now.toLocaleDateString('en-US', { month: 'long' });
+  const monthNameId = now.toLocaleDateString('id-ID', { month: 'long' });
   const dayNum = now.getDate();
   const yearNum = now.getFullYear();
-  const certIssueDateStr = `Jakarta, ${monthNameEn} ${dayNum}, ${yearNum}`;
+  const certIssueDateStr = certEn
+    ? `Jakarta, ${monthNameEn} ${dayNum}, ${yearNum}`
+    : `Jakarta, ${dayNum} ${monthNameId} ${yearNum}`;
   const validUntilStr = `${dayNum} ${monthName} ${yearNum + 2}`;
   const cleanUuidValue = (certUuid || (progress as any)?.certUuid || '').replace(/^UUID:\s*/i, '');
   const displayUuidLine = cleanUuidValue ? `UUID: ${cleanUuidValue}` : (isIssuing ? 'UUID: Loading...' : 'UUID:');
@@ -804,10 +837,10 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
           <span style={{ display: 'block', fontSize: '11px', color: '#475569', fontWeight: 500, marginTop: '1px' }}>{m.subtitle}</span>
         </td>
         <td style={{ padding: '4px 8px', textAlign: 'center', fontWeight: 700, color: '#0f172a', borderLeft: '1px solid #cbd5e1', fontSize: '12.5px', width: '70px' }}>
-          {isDone ? (en ? '1 Credit' : '1 JP') : '-'}
+          {isDone ? (certEn ? '1 Credit' : '1 JP') : '-'}
         </td>
         <td style={{ padding: '4px 8px', textAlign: 'center', borderLeft: '1px solid #cbd5e1', width: '80px', fontWeight: 700, color: '#0f172a', fontSize: '11.5px', letterSpacing: '0.03em' }}>
-          {isDone ? (en ? 'PASSED' : 'LULUS') : (en ? 'NOT YET' : 'BELUM')}
+          {isDone ? (certEn ? 'PASSED' : 'LULUS') : (certEn ? 'NOT YET' : 'BELUM')}
         </td>
       </tr>
     );
@@ -820,15 +853,17 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-[#17212F]/70 flex items-start justify-center p-2 sm:p-4 overflow-y-auto">
       <div className="bg-white dark:bg-[#1A2230] border border-[#D7DEE7] dark:border-[#344154] rounded-[24px] max-w-5xl w-full p-4 sm:p-8 space-y-6 shadow-lg relative my-4 sm:my-8 text-[#17212F] dark:text-[#F1F5F9]">
-        {/* Close Button */}
-        <button
-          type="button"
-          aria-label={en ? 'Close certificate modal' : 'Tutup modal sertifikat'}
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2.5 text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-lg bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] transition-colors cursor-pointer z-10"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {/* Close Button (shown floating only on verification form; verified view integrates it in the header bar so it never overlaps controls) */}
+        {!isVerified && (
+          <button
+            type="button"
+            aria-label={en ? 'Close certificate modal' : 'Tutup modal sertifikat'}
+            onClick={onClose}
+            className="absolute top-4 right-4 min-h-[44px] min-w-[44px] p-2.5 flex items-center justify-center text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] border border-[#D7DEE7] dark:border-[#344154] transition-colors cursor-pointer z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        )}
 
         {/* Verification Step Form (Request Sertifikasi) */}
         {!isVerified ? (
@@ -1088,30 +1123,83 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
         ) : (
           /* Official Certificate & Transcript View */
           <div className="space-y-5">
-            {/* Action Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 mt-8 sm:mt-2 pr-10 sm:pr-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-[#13734D] dark:text-[#64D6A1] border border-emerald-200 dark:border-emerald-500/40 text-[11px] font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" /> {en ? 'Verified Certificate' : 'Sertifikat Terverifikasi'}
+            {/* Action Bar (Flex layout with zero overlap + ID/EN Certificate Version Switcher) */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7DEE7] dark:border-[#344154] pb-4">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-[#13734D] dark:text-[#64D6A1] border border-emerald-200 dark:border-emerald-500/40 text-[11px] font-bold inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#13734D] dark:text-[#64D6A1]" />
+                  <span>{certEn ? 'Verified Certificate' : 'Sertifikat Terverifikasi'}</span>
                 </span>
+
+                {/* Certificate Language Version Selector (Indonesia vs English) */}
+                <div
+                  role="group"
+                  aria-label={en ? 'Certificate language version' : 'Pilihan bahasa sertifikat'}
+                  className="inline-flex items-center p-1 rounded-xl border border-[#D7DEE7] dark:border-[#344154] bg-[#F8FAFC] dark:bg-[#222D3D]"
+                >
+                  <span className="px-2 text-[11px] font-semibold text-[#475569] dark:text-[#C0CAD8] inline-flex items-center gap-1">
+                    <Languages className="w-3.5 h-3.5 text-[#A94F00] dark:text-[#FFC15C]" aria-hidden="true" />
+                    <span className="hidden sm:inline">{en ? 'Version:' : 'Versi:'}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCertLang('id')}
+                    aria-pressed={certLang === 'id'}
+                    data-testid="cert-lang-id"
+                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] ${
+                      certLang === 'id'
+                        ? 'bg-[#FFB034] text-[#17212F]'
+                        : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
+                    }`}
+                  >
+                    Indonesia
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCertLang('en')}
+                    aria-pressed={certLang === 'en'}
+                    data-testid="cert-lang-en"
+                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00] ${
+                      certLang === 'en'
+                        ? 'bg-[#FFB034] text-[#17212F]'
+                        : 'text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white'
+                    }`}
+                  >
+                    English
+                  </button>
+                </div>
               </div>
 
-              <button
-                onClick={handleDownloadPDF}
-                disabled={isDownloading || isIssuing || (isCapstone && isTranslatingCapstone)}
-                className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white font-black text-xs sm:text-sm rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer"
-              >
-                {isDownloading ? (
-                  <Loader2 className="w-4.5 h-4.5 animate-spin" />
-                ) : (
-                  <Download className="w-4.5 h-4.5" />
-                )}
-                <span>
-                  {isDownloading
-                    ? (en ? 'Generating Full PDF...' : 'Mengekstrak PDF Lengkap...')
-                    : (en ? `Download Certificate PDF (${totalPages} Official ${totalPages === 1 ? 'Page' : 'Pages'})` : `Download Sertifikat PDF (${totalPages} Halaman Resmi)`)}
-                </span>
-              </button>
+              <div className="flex items-center gap-2.5 ml-auto">
+                <button
+                  type="button"
+                  onClick={handleDownloadPDF}
+                  disabled={isDownloading || isIssuing || (isCapstone && isTranslatingCapstone)}
+                  className="min-h-[44px] px-4 sm:px-5 py-2.5 bg-[#FFB034] hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-[#17212F] font-extrabold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
+                >
+                  {isDownloading ? (
+                    <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none shrink-0" />
+                  ) : (
+                    <Download className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>
+                    {isDownloading
+                      ? (certEn ? 'Generating Full PDF…' : 'Menyiapkan PDF…')
+                      : (certEn
+                          ? `Download Certificate PDF (${totalPages} Official ${totalPages === 1 ? 'Page' : 'Pages'})`
+                          : `Unduh Sertifikat PDF (${totalPages} Halaman Resmi)`)}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-label={en ? 'Close certificate modal' : 'Tutup modal sertifikat'}
+                  onClick={onClose}
+                  className="min-h-[44px] min-w-[44px] p-2.5 flex items-center justify-center text-[#475569] dark:text-[#C0CAD8] hover:text-[#17212F] dark:hover:text-white rounded-xl bg-[#F8FAFC] dark:bg-[#222D3D] hover:bg-[#E2E8F0] dark:hover:bg-[#344154] border border-[#D7DEE7] dark:border-[#344154] transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A94F00]"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             {/* Page Tabs Switcher (Only displayed when multiple pages / transcript pages exist) */}
@@ -1126,7 +1214,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                     }`}
                 >
                   <Award className="w-3.5 h-3.5" />
-                  <span>{en ? 'Page 1: Certificate' : 'Hal 1: Sertifikat'}</span>
+                  <span>{certEn ? 'Page 1: Certificate' : 'Hal 1: Sertifikat'}</span>
                 </button>
                 <button
                   type="button"
@@ -1137,7 +1225,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                     }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>{en ? 'Page 2: Transcript (1-10)' : 'Hal 2: Transkrip (1-10)'}</span>
+                  <span>{certEn ? 'Page 2: Transcript (1-10)' : 'Hal 2: Transkrip (1-10)'}</span>
                 </button>
                 {part2Modules.length > 0 && (
                   <button
@@ -1149,7 +1237,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                       }`}
                   >
                     <FileText className="w-3.5 h-3.5" />
-                    <span>{en ? `Page 3: Transcript (11-${displayModules.length})` : `Hal 3: Transkrip (11-${displayModules.length})`}</span>
+                    <span>{certEn ? `Page 3: Transcript (11-${displayModules.length})` : `Hal 3: Transkrip (11-${displayModules.length})`}</span>
                   </button>
                 )}
                 {part3Modules.length > 0 && (
@@ -1162,7 +1250,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                       }`}
                   >
                     <FileText className="w-3.5 h-3.5" />
-                    <span>{en ? `Page 4: Transcript (21-${displayModules.length})` : `Hal 4: Transkrip (21-${displayModules.length})`}</span>
+                    <span>{certEn ? `Page 4: Transcript (21-${displayModules.length})` : `Hal 4: Transkrip (21-${displayModules.length})`}</span>
                   </button>
                 )}
               </div>
@@ -1227,11 +1315,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                                 textAnchor="middle"
                                 fill={`url(#${headingGradId})`}
                                 fontFamily="'Droid Serif', Georgia, serif"
-                                fontSize="66"
+                                fontSize={certEn ? '66' : '54'}
                                 fontWeight="700"
                                 letterSpacing="1"
                               >
-                                CERTIFIED
+                                {certEn ? 'CERTIFIED' : 'TERSERTIFIKASI'}
                               </text>
                             </svg>
                           </div>
@@ -1257,7 +1345,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                                 whiteSpace: 'nowrap',
                               }}
                             >
-                              Applied AI CAAI™ Level 1
+                              {certEn ? 'Applied AI CAAI™ Level 1' : 'AI Terapan CAAI™ Level 1'}
                             </div>
                             <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
                           </div>
@@ -1275,7 +1363,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                               lineHeight: 1.25,
                             }}
                           >
-                            This certification is proudly awarded to
+                            {certEn
+                              ? 'This certification is proudly awarded to'
+                              : 'Sertifikasi ini dengan bangga dianugerahkan kepada'}
                           </div>
 
                           {/* 4. Recipient Name: Garet 33 Bold Navy (#0d45a2), Single-Line Auto-Fit + Underline */}
@@ -1328,8 +1418,14 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                               lineHeight: 1.42,
                             }}
                           >
-                            <div>in recognition of successfully completing the AI capstone Project</div>
-                            <div>by MAXY Academy with score:</div>
+                            <div>
+                              {certEn
+                                ? 'in recognition of successfully completing the AI capstone Project'
+                                : 'sebagai pengakuan atas keberhasilan menyelesaikan Proyek Capstone AI'}
+                            </div>
+                            <div>
+                              {certEn ? 'by MAXY Academy with score:' : 'oleh MAXY Academy dengan nilai:'}
+                            </div>
                           </div>
 
                           {/* 6. Score Value: Garet 24.4 Bold Navy */}
@@ -1417,11 +1513,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                                 textAnchor="middle"
                                 fill={`url(#${headingGradId})`}
                                 fontFamily="'Droid Serif', Georgia, serif"
-                                fontSize="66"
+                                fontSize={certEn ? '66' : '62'}
                                 fontWeight="700"
                                 letterSpacing="1.2"
                               >
-                                CERTIFICATE
+                                {certEn ? 'CERTIFICATE' : 'SERTIFIKAT'}
                               </text>
                             </svg>
                           </div>
@@ -1439,7 +1535,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
                             <div
                               style={{
-                                fontSize: '20.2px',
+                                fontSize: certEn ? '20.2px' : '19.4px',
                                 fontWeight: 400,
                                 WebkitTextStroke: '0.25px #1c54b5',
                                 color: '#1c54b5',
@@ -1447,7 +1543,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                                 whiteSpace: 'nowrap',
                               }}
                             >
-                              Of Completion AI Navigator Maxy Academy
+                              {certEn
+                                ? 'Of Completion AI Navigator Maxy Academy'
+                                : 'Penyelesaian AI Navigator Maxy Academy'}
                             </div>
                             <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
                           </div>
@@ -1465,7 +1563,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                               lineHeight: 1.25,
                             }}
                           >
-                            This certificate is proudly presented to:
+                            {certEn
+                              ? 'This certificate is proudly presented to:'
+                              : 'Sertifikat ini dengan bangga diberikan kepada:'}
                           </div>
 
                           {/* 4. Recipient Name: Garet 33 Bold Navy (#0d45a2), Single-Line Auto-Fit + Underline at y=336 */}
@@ -1518,7 +1618,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                               lineHeight: 1.25,
                             }}
                           >
-                            Successfully completed the AI Navigator by Maxy Academy
+                            {certEn
+                              ? 'Successfully completed the AI Navigator by Maxy Academy'
+                              : 'Telah berhasil menyelesaikan program AI Navigator oleh Maxy Academy'}
                           </div>
                         </>
                       )}
@@ -1611,17 +1713,17 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           />
                           <div>
                             <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                              {en ? 'Learning Curriculum Transcript (Part 1)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 1)'}
+                              {certEn ? 'Learning Curriculum Transcript (Part 1)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 1)'}
                             </div>
                             <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
-                              {en
+                              {certEn
                                 ? `Official Attachment of Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`
                                 : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
                             </div>
                           </div>
                         </div>
                         <div style={{ textAlign: 'right', flexShrink: 0, maxWidth: '290px' }}>
-                          <div style={{ fontSize: recipientDisplayName.length > 48 ? '9px' : recipientDisplayName.length > 34 ? '10.5px' : '12px', fontWeight: 900, color: '#1e3a5f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
+                          <div style={{ fontSize: recipientDisplayName.length > 48 ? '9px' : recipientDisplayName.length > 34 ? '10.5px' : '12px', fontWeight: 900, color: '#1e3a5f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userName || (certEn ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
                           <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
                         </div>
                       </div>
@@ -1632,8 +1734,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           <thead>
                             <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                               <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
-                              <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
-                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
+                              <th style={{ padding: '6px 10px' }}>{certEn ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{certEn ? 'Weight' : 'Bobot'}</th>
                               <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
                             </tr>
                           </thead>
@@ -1646,19 +1748,19 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                       {/* Footer Part 1 (or Summary if Tier 1 10 modules) */}
                       {part2Modules.length > 0 ? (
                         <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
-                          <span>{en ? `Page 2 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 2 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
-                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-')}</span>
+                          <span>{certEn ? `Page 2 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 2 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
+                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-')}</span>
                         </div>
                       ) : (
                         <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                           <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                            <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
-                            <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
-                            <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
-                            <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                            <div>* {certEn ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {certEn ? 'Credits' : 'JP'}</strong> ({certEn ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                            <div>* {certEn ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{certEn ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
+                            <div>* {certEn ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{certEn ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
+                            <div>* {certEn ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
                           </div>
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                            <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
+                            <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-'))}</div>
                             <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                           </div>
                         </div>
@@ -1696,17 +1798,17 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           />
                           <div>
                             <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                              {en ? 'Learning Curriculum Transcript (Part 2)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 2)'}
+                              {certEn ? 'Learning Curriculum Transcript (Part 2)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 2)'}
                             </div>
                             <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
-                              {en
+                              {certEn
                                 ? `Official Attachment of Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`
                                 : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
                             </div>
                           </div>
                         </div>
                         <div style={{ textAlign: 'right', flexShrink: 0, maxWidth: '290px' }}>
-                          <div style={{ fontSize: recipientDisplayName.length > 48 ? '9px' : recipientDisplayName.length > 34 ? '10.5px' : '12px', fontWeight: 900, color: '#1e3a5f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userName || (en ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
+                          <div style={{ fontSize: recipientDisplayName.length > 48 ? '9px' : recipientDisplayName.length > 34 ? '10.5px' : '12px', fontWeight: 900, color: '#1e3a5f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userName || (certEn ? 'AI Navigator Student' : 'Siswa AI Navigator')}</div>
                           <div style={{ fontSize: '10px', color: '#475569', fontFamily: 'monospace', fontWeight: 700 }}>{certNumber || 'No. 0255/AIN/NAV/2026'}</div>
                         </div>
                       </div>
@@ -1717,8 +1819,8 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           <thead>
                             <tr style={{ backgroundColor: '#1e3a5f', color: '#ffffff', fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                               <th style={{ padding: '6px 8px', textAlign: 'center', width: '42px', borderRight: '1px solid #2d4a6f' }}>No</th>
-                              <th style={{ padding: '6px 10px' }}>{en ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
-                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{en ? 'Weight' : 'Bobot'}</th>
+                              <th style={{ padding: '6px 10px' }}>{certEn ? 'Module Title & Topic Description' : 'Judul Modul Pembelajaran & Deskripsi Materi'}</th>
+                              <th style={{ padding: '6px 8px', textAlign: 'center', width: '70px', borderLeft: '1px solid #2d4a6f' }}>{certEn ? 'Weight' : 'Bobot'}</th>
                               <th style={{ padding: '6px 8px', textAlign: 'center', width: '80px', borderLeft: '1px solid #2d4a6f' }}>Status</th>
                             </tr>
                           </thead>
@@ -1731,20 +1833,20 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                       {/* Footer Part 2 or Summary */}
                       {part3Modules.length > 0 ? (
                         <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
-                          <span>{en ? `Page 3 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 3 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
-                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-')}</span>
+                          <span>{certEn ? `Page 3 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 3 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
+                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-')}</span>
                         </div>
                       ) : (
                         <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                           <div style={{ fontSize: '10.5px', color: '#334155', lineHeight: 1.4 }}>
-                            <div>* {en ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {en ? 'Credits' : 'JP'}</strong> ({en ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
-                            <div>* {en ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{en ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
-                            <div>* {en ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{en ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
-                            <div>* {en ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
+                            <div>* {certEn ? 'Total Credit Hours:' : 'Total Beban Belajar:'} <strong style={{ color: '#1e3a5f', fontSize: '11px' }}>{completedCredits} {certEn ? 'Credits' : 'JP'}</strong> ({certEn ? '1 Credit = 45 minutes structured learning & assessment' : '1 JP = 45 menit pembelajaran terstruktur & evaluasi'}).</div>
+                            <div>* {certEn ? 'Completion Status:' : 'Status Kelulusan:'} <strong style={{ color: '#0f172a' }}>{certEn ? '100% VERIFIED PASS' : '100% LULUS TERVERIFIKASI'}</strong>.</div>
+                            <div>* {certEn ? 'Validity Period:' : 'Masa Berlaku:'} <strong style={{ color: '#1e3a5f' }}>{certEn ? `2 Years (until ${validUntilStr})` : `2 Tahun (s.d. ${validUntilStr})`}</strong>.</div>
+                            <div>* {certEn ? 'Verify Authenticity:' : 'Verifikasi Keaslian:'} <strong style={{ color: '#1e3a5f' }}>https://maxy.academy/verifier</strong></div>
                           </div>
 
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                            <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (en ? 'Loading...' : 'Memuat...') : '-'))}</div>
+                            <div style={{ fontSize: '10px', fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 900 }}>UUID: {certUuid ? certUuid.replace(/^UUID:\s*/i, '') : ((progress as any)?.certUuid ? (progress as any).certUuid.replace(/^UUID:\s*/i, '') : (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-'))}</div>
                             <div style={{ fontSize: '10.5px', color: '#b45309', fontWeight: 800, marginTop: '1px' }}>Maxy Academy - Executive Education Board</div>
                           </div>
                         </div>

@@ -10,6 +10,8 @@ interface ModuleFlipCardsProps {
   isModuleCompleted?: boolean;
   completedCheckpoints?: string[];
   onCompleteCheckpoint?: (checkpointId: string, xpBonus: number) => void;
+  cloudOpenedCards?: string[];
+  onOpenedCardsChange?: (openedIds: string[]) => void;
 }
 
 const getStorageKey = (moduleId: number) => `ai_navigator_flipcards_v1_m${moduleId}`;
@@ -30,6 +32,8 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
   isModuleCompleted = false,
   completedCheckpoints = [],
   onCompleteCheckpoint,
+  cloudOpenedCards,
+  onOpenedCardsChange,
 }) => {
   const { language } = useTranslation();
   const { enBundle } = useContentLocale();
@@ -41,7 +45,8 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
   const [openedIds, setOpenedIds] = useState<string[]>(() => {
     const deckIds = MODULE_FLIP_CARDS[moduleId]?.cards?.map((c) => c.id) || [];
     if (isDeckCompleted) return deckIds;
-    return loadOpenedCards(moduleId).filter((id) => deckIds.includes(id));
+    const merged = Array.from(new Set([...loadOpenedCards(moduleId), ...(cloudOpenedCards || [])]));
+    return merged.filter((id) => deckIds.includes(id));
   });
 
   useEffect(() => {
@@ -50,9 +55,10 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
     if (done) {
       setOpenedIds(deckIds);
     } else {
-      setOpenedIds(loadOpenedCards(moduleId).filter((id) => deckIds.includes(id)));
+      const merged = Array.from(new Set([...loadOpenedCards(moduleId), ...(cloudOpenedCards || [])]));
+      setOpenedIds(merged.filter((id) => deckIds.includes(id)));
     }
-  }, [moduleId, isModuleCompleted, completedCheckpoints]);
+  }, [moduleId, isModuleCompleted, completedCheckpoints, cloudOpenedCards]);
 
   const storedAllOpened = Boolean(deck?.cards.length) && openedIds.length >= (deck?.cards.length ?? 0);
   // All cards were opened before but the checkpoint record is gone: re-register it, else Lanjut stays locked.
@@ -78,6 +84,8 @@ export const ModuleFlipCards: React.FC<ModuleFlipCardsProps> = ({
     }
     if (nextIds.length >= total && onCompleteCheckpoint && !isDeckCompleted) {
       onCompleteCheckpoint(checkpointId, 25);
+    } else {
+      onOpenedCardsChange?.(nextIds);
     }
   };
 

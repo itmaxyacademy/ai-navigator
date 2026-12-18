@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Phone, Building2, Mail, ArrowRight, ShieldCheck, X } from 'lucide-react';
 import { UserProgress } from '../types';
+import { SectionSyncBadge } from './CloudSyncStatus';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useContentLocale } from '../i18n/contentRegistry';
 
@@ -100,6 +101,9 @@ const UserProfileModalComponent: React.FC<UserProfileModalProps> = ({
               ? 'To ensure your learning experience and certificate issuance go smoothly, please complete your profile below.'
               : 'Agar pengalaman belajar dan klaim sertifikat Anda berjalan lancar, mohon lengkapi data diri berikut.'}
           </p>
+          <div className="flex justify-center pt-1">
+            <SectionSyncBadge sectionId="general" />
+          </div>
         </div>
 
         {/* Form */}
