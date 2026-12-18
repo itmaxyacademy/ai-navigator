@@ -1315,11 +1315,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                                 textAnchor="middle"
                                 fill={`url(#${headingGradId})`}
                                 fontFamily="'Droid Serif', Georgia, serif"
-                                fontSize={certEn ? '66' : '54'}
+                                fontSize="66"
                                 fontWeight="700"
                                 letterSpacing="1"
                               >
-                                {certEn ? 'CERTIFIED' : 'TERSERTIFIKASI'}
+                                {certEn ? 'CERTIFIED' : 'SERTIFIKAT'}
                               </text>
                             </svg>
                           </div>
@@ -1345,12 +1345,12 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                                 whiteSpace: 'nowrap',
                               }}
                             >
-                              {certEn ? 'Applied AI CAAI™ Level 1' : 'AI Terapan CAAI™ Level 1'}
+                              Applied AI CAAI™ Level 1
                             </div>
                             <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
                           </div>
 
-                          {/* 3. This certification is proudly awarded to: Garet 15 Regular Black */}
+                          {/* 3. This certification is proudly awarded to / Dengan ini menyatakan bahwa: Garet 15 Regular Black */}
                           <div
                             className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center whitespace-nowrap"
                             style={{
@@ -1365,7 +1365,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           >
                             {certEn
                               ? 'This certification is proudly awarded to'
-                              : 'Sertifikasi ini dengan bangga dianugerahkan kepada'}
+                              : 'Dengan ini menyatakan bahwa'}
                           </div>
 
                           {/* 4. Recipient Name: Garet 33 Bold Navy (#0d45a2), Single-Line Auto-Fit + Underline */}
@@ -1419,12 +1419,16 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             }}
                           >
                             <div>
-                              {certEn
-                                ? 'in recognition of successfully completing the AI capstone Project'
-                                : 'sebagai pengakuan atas keberhasilan menyelesaikan Proyek Capstone AI'}
+                              {certEn ? (
+                                'in recognition of successfully completing the AI capstone Project'
+                              ) : (
+                                <>
+                                  telah berhasil menyelesaikan Proyek <em style={{ fontStyle: 'italic' }}>Capstone</em> AI oleh
+                                </>
+                              )}
                             </div>
                             <div>
-                              {certEn ? 'by MAXY Academy with score:' : 'oleh MAXY Academy dengan nilai:'}
+                              {certEn ? 'by MAXY Academy with score:' : 'MAXY Academy dengan nilai'}
                             </div>
                           </div>
 
@@ -1513,7 +1517,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                                 textAnchor="middle"
                                 fill={`url(#${headingGradId})`}
                                 fontFamily="'Droid Serif', Georgia, serif"
-                                fontSize={certEn ? '66' : '62'}
+                                fontSize="66"
                                 fontWeight="700"
                                 letterSpacing="1.2"
                               >
@@ -1522,7 +1526,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             </svg>
                           </div>
 
-                          {/* 2. Of Completion AI Navigator Maxy Academy: Garet 20.2 Regular + Flanking Lines */}
+                          {/* 2. Of Completion AI Navigator Maxy Academy / Penyelesaian AI Navigator Maxy Academy: Garet 20.2 Regular + Flanking Lines */}
                           <div
                             className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 flex items-center justify-center"
                             style={{
@@ -1535,7 +1539,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
                             <div
                               style={{
-                                fontSize: certEn ? '20.2px' : '19.4px',
+                                fontSize: '20.2px',
                                 fontWeight: 400,
                                 WebkitTextStroke: '0.25px #1c54b5',
                                 color: '#1c54b5',
@@ -1550,7 +1554,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             <div style={{ width: '84px', height: '1px', backgroundColor: '#9ab9e8', flexShrink: 0 }} />
                           </div>
 
-                          {/* 3. This certificate is proudly presented to:: Garet 15 Regular Black */}
+                          {/* 3. This certificate is proudly presented to: / Dengan ini menyatakan bahwa: Garet 15 Regular Black */}
                           <div
                             className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-10 text-center whitespace-nowrap"
                             style={{
@@ -1565,7 +1569,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           >
                             {certEn
                               ? 'This certificate is proudly presented to:'
-                              : 'Sertifikat ini dengan bangga diberikan kepada:'}
+                              : 'Dengan ini menyatakan bahwa'}
                           </div>
 
                           {/* 4. Recipient Name: Garet 33 Bold Navy (#0d45a2), Single-Line Auto-Fit + Underline at y=336 */}
@@ -1620,7 +1624,7 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           >
                             {certEn
                               ? 'Successfully completed the AI Navigator by Maxy Academy'
-                              : 'Telah berhasil menyelesaikan program AI Navigator oleh Maxy Academy'}
+                              : 'telah berhasil menyelesaikan modul AI Navigator oleh MAXY Academy'}
                           </div>
                         </>
                       )}
@@ -1658,8 +1662,17 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                           lineHeight: 1.35,
                         }}
                       >
-                        <div>Head of Institutional Learning</div>
-                        <div>&amp; Technology Strategy</div>
+                        {certEn ? (
+                          <>
+                            <div>Head of Institutional Learning</div>
+                            <div>&amp; Technology Strategy</div>
+                          </>
+                        ) : (
+                          <>
+                            <div>Pemimpin Pembelajaran Institusi &amp;</div>
+                            <div>Strategi Teknologi</div>
+                          </>
+                        )}
                       </div>
 
                       {/* Bottom: Certificate UUID (Bottom-Left on CAAI, Bottom-Center-Right on Completion per Canva) */}
