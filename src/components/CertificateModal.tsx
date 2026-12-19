@@ -1727,11 +1727,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             alt="Maxy Academy Logo"
                             style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
                           />
-                          <div>
-                            <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0, flex: 1 }}>
+                            <div style={{ fontSize: '12.5px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.02em', lineHeight: 1.3 }}>
                               {certEn ? 'Learning Curriculum Transcript (Part 1)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 1)'}
                             </div>
-                            <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
+                            <div style={{ fontSize: '10.5px', color: '#475569', fontWeight: 600, lineHeight: 1.35 }}>
                               {certEn
                                 ? `Official Attachment of Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`
                                 : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
@@ -1763,9 +1763,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                       {/* Footer Part 1 (or Summary if Tier 1 10 modules) */}
                       {part2Modules.length > 0 ? (
-                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
-                          <span>{certEn ? `Page 2 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 2 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
-                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-')}</span>
+                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', fontSize: '9.5px', lineHeight: 1.3, color: '#475569' }}>
+                          <span style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>{certEn ? `Page 2 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 2 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
+                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800, whiteSpace: 'nowrap', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-')}</span>
                         </div>
                       ) : (
                         <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -1811,11 +1811,11 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
                             alt="Maxy Academy Logo"
                             style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
                           />
-                          <div>
-                            <div style={{ fontSize: '14px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0, flex: 1 }}>
+                            <div style={{ fontSize: '12.5px', fontWeight: 900, color: '#1e3a5f', textTransform: 'uppercase', letterSpacing: '0.02em', lineHeight: 1.3 }}>
                               {certEn ? 'Learning Curriculum Transcript (Part 2)' : 'Transkrip Kurikulum Modul Pembelajaran (Bagian 2)'}
                             </div>
-                            <div style={{ fontSize: '10.5px', color: '#475569', marginTop: '1px', fontWeight: 600 }}>
+                            <div style={{ fontSize: '10.5px', color: '#475569', fontWeight: 600, lineHeight: 1.35 }}>
                               {certEn
                                 ? `Official Attachment of Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`
                                 : `Lampiran Resmi Certificate of Completion - AI Navigator (${hasTier2 ? 'Tier 2 VIP Master' : 'Tier 1 Self-Paced Basic'})`}
@@ -1847,9 +1847,9 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
 
                       {/* Footer Part 2 or Summary */}
                       {part3Modules.length > 0 ? (
-                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '10px', color: '#475569' }}>
-                          <span>{certEn ? `Page 3 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 3 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
-                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800 }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-')}</span>
+                        <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', fontSize: '9.5px', lineHeight: 1.3, color: '#475569' }}>
+                          <span style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>{certEn ? `Page 3 of ${totalPages} • AI Navigator Curriculum Transcript` : `Halaman 3 dari ${totalPages} • Transkrip Kurikulum Modul Pembelajaran AI Navigator`}</span>
+                          <span style={{ fontFamily: 'monospace', color: '#1e3a5f', fontWeight: 800, whiteSpace: 'nowrap', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>UUID: {certUuid || (progress as any)?.certUuid || (isIssuing ? (certEn ? 'Loading...' : 'Memuat...') : '-')}</span>
                         </div>
                       ) : (
                         <div style={{ paddingTop: '6px', marginTop: '6px', borderTop: '2px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
