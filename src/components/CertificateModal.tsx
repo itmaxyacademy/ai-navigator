@@ -207,10 +207,15 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
   const rawCapstoneTitleForEffect = progress?.capstoneTitle || progress?.capstoneSubmission?.title || (progress as any)?.certTitle || null;
 
   React.useEffect(() => {
-    if (!isOpen || certType !== 'capstone' || !rawCapstoneTitleForEffect) return;
+    if (!isOpen || certType !== 'capstone' || !rawCapstoneTitleForEffect) {
+      setIsTranslatingCapstone(false);
+      return;
+    }
     const trimmed = String(rawCapstoneTitleForEffect).trim();
-    if (!trimmed) return;
-    if (bilingualCapstone?.source === trimmed) return;
+    if (!trimmed || bilingualCapstone?.source === trimmed) {
+      setIsTranslatingCapstone(false);
+      return;
+    }
 
     let cancelled = false;
     setIsTranslatingCapstone(true);
@@ -231,7 +236,10 @@ const CertificateModalComponent: React.FC<CertificateModalProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, certType, rawCapstoneTitleForEffect, bilingualCapstone?.source]);
+    // bilingualCapstone?.source sengaja tidak masuk deps: setBilingualCapstone di dalam
+    // effect akan memicu cleanup (cancelled = true) sebelum .finally() sempat reset loading.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, certType, rawCapstoneTitleForEffect]);
 
   React.useEffect(() => {
     if (!isOpen) {
